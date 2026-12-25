@@ -1,0 +1,47 @@
+---
+title: "3. Công thức trung điểm"
+author: "Trần Đăng Quang Minh"
+description: "Công thức trung điểm giải phương trình vi phân: đi nửa bước, lấy hệ số góc ở giữa rồi đi cả bước, kèm ví dụ và hình."
+---
+
+**▸ Ý TƯỞNG**
+
+Đi thử nửa bước bằng Euler hiện để tới giữa khoảng. Đo hệ số góc ở đó, rồi quay về $(x_n, y_n)$ và đi cả bước theo hệ số góc vừa đo.
+
+**▸ CÔNG THỨC**
+
+<Formula title="Công thức trung điểm">
+
+$$
+\begin{cases}
+y_{n + \frac{1}{2}} = y_n + \dfrac{h}{2} f(x_n, y_n) \\[6pt]
+y_{n+1} = y_n + h f\left( x_{n + \frac{1}{2}}, y_{n + \frac{1}{2}} \right)
+\end{cases}
+$$
+
+</Formula>
+
+Trong đó $x_{n + \frac{1}{2}} = x_n + \dfrac{h}{2}$.
+
+**▸ VÍ DỤ**
+
+Dùng công thức trung điểm tính $y_1$ với $h = 0{,}1$ của bài toán:
+
+$$
+\begin{cases} y' = x + y^2 \\ y(1) = 2 \end{cases}
+$$
+
+- **Bước 1 (nửa bước):** $y_{\frac{1}{2}} = 2 + 0{,}05(1 + 2^2) = 2{,}25$.
+- **Bước 2 (cả bước):** $y_1 = 2 + 0{,}1(1{,}05 + 2{,}25^2) = 2{,}61125$.
+
+**▸ MINH HỌA TỪNG BƯỚC**
+
+![Đi nửa bước, lấy hệ số góc ở giữa rồi đi cả bước](/content/MAT2404/C7/trung-diem.svg)
+
+**▸ SAI SỐ**
+
+Công thức trung điểm có **bậc 2**, giống hình thang, và mỗi bước cũng tính $f$ hai lần.
+
+**▸ ⚠️ LƯU Ý**
+
+Ở bước 2, đi cả bước $h$ nhưng xuất phát từ $y_n$, không phải từ $y_{n + \frac{1}{2}}$.

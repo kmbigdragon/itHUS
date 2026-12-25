@@ -1,0 +1,115 @@
+---
+title: "3. So sánh và chọn số đoạn chia"
+author: "Trần Đăng Quang Minh"
+description: "So sánh tốc độ hội tụ của trung điểm, hình thang, Simpson và cách tính số đoạn chia để đạt sai số cho trước."
+---
+
+**▸ TỐC ĐỘ HỘI TỤ**
+
+![Sai số của ba công thức theo số đoạn chia n](/content/MAT2404/C6/sai-so-tich-phan.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Công thức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sai số cỡ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Gấp đôi $n$ thì sai số giảm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đúng tuyệt đối với đa thức bậc</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Trung điểm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$h^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4 lần</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Không quá 1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hình thang</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$h^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4 lần</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Không quá 1</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Simpson</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$h^4$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">16 lần</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Không quá 3</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CHỌN SỐ ĐOẠN CHIA**
+
+Cho trước sai số $\varepsilon$. Cách làm:
+
+- **Bước 1:** Tìm $K = \max |f''|$ (hoặc $\max |f^{(4)}|$ với Simpson) trên $[a, b]$.
+- **Bước 2:** Cho cận sai số không quá $\varepsilon$, giải ra $h$.
+- **Bước 3:** Lấy $n \ge \dfrac{b - a}{h}$, làm tròn lên. Với Simpson phải lấy $n$ chẵn.
+
+**▸ VÍ DỤ**
+
+Tính $\displaystyle\int_1^2 \frac{dx}{x} = \ln 2$ với sai số không quá $10^{-4}$. Cần chia bao nhiêu đoạn?
+
+**Hình thang.** $f''(x) = \dfrac{2}{x^3} \le 2$ trên $[1, 2]$:
+
+$$
+\frac{1}{12} h^2 \cdot 2 \le 10^{-4} \iff h \le 0{,}02449 \implies n \ge 40{,}8 \implies n = 41
+$$
+
+**Simpson.** $f^{(4)}(x) = \dfrac{24}{x^5} \le 24$ trên $[1, 2]$:
+
+$$
+\frac{1}{180} h^4 \cdot 24 \le 10^{-4} \iff h \le 0{,}1655 \implies n \ge 6{,}04 \implies n = 8
+$$
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Công thức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết quả</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sai số thật</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hình thang</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">41</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}693184$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3{,}7 \cdot 10^{-5}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Simpson</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}693155$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$7{,}4 \cdot 10^{-6}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Simpson chỉ cần 9 giá trị của $f$, hình thang cần 42.
+
+**▸ KHI KHÔNG TÍNH ĐƯỢC ĐẠO HÀM**
+
+Tính với $h$ rồi với $h/2$ và so hai kết quả:
+
+<Formula title="Ước lượng sai số bằng cách chia đôi bước">
+
+$$
+|I - T_{h/2}| \approx \frac{|T_{h/2} - T_h|}{3}, \qquad
+|I - S_{h/2}| \approx \frac{|S_{h/2} - S_h|}{15}
+$$
+
+</Formula>
+
+Ví dụ với $\displaystyle\int_1^2 \frac{e^x}{x}\,dx$: $S_{1/4} \approx 3{,}0592392$ và $S_{1/8} \approx 3{,}0591249$. Ước lượng sai số của $S_{1/8}$ là $\dfrac{0{,}0001143}{15} \approx 7{,}6 \cdot 10^{-6}$, gần với sai số thật $8{,}3 \cdot 10^{-6}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Bài này viết theo giáo trình vì tài liệu gốc chỉ có tên chương.
+- Các công thức sai số chỉ dùng được khi $f$ đủ trơn. Hàm có góc nhọn hoặc đạo hàm vô hạn thì Simpson không còn lợi thế.

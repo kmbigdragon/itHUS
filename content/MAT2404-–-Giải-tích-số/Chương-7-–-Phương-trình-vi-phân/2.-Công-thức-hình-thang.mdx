@@ -1,0 +1,72 @@
+---
+title: "2. Công thức hình thang"
+author: "Trần Đăng Quang Minh"
+description: "Công thức hình thang hiện (Heun) và hình thang ẩn giải phương trình vi phân, ví dụ y' = x + y² với h = 0,1."
+---
+
+**▸ Ý TƯỞNG**
+
+Euler chỉ dùng hệ số góc ở một đầu của bước. Công thức hình thang lấy **trung bình** hệ số góc ở hai đầu nên chính xác hơn.
+
+Tên gọi có từ việc tính $y_{n+1} - y_n = \displaystyle\int_{x_n}^{x_{n+1}} f(x, y(x))\,dx$ bằng công thức hình thang.
+
+**▸ CÔNG THỨC**
+
+<Formula title="Hình thang ẩn">
+
+$$
+y_{n+1} = y_n + \frac{h}{2} \left[ f(x_n, y_n) + f(x_{n+1}, y_{n+1}) \right]
+$$
+
+</Formula>
+
+Muốn khỏi giải phương trình, ta dự đoán $y_{n+1}$ bằng Euler hiện rồi mới thay vào vế phải:
+
+<Formula title="Hình thang hiện">
+
+$$
+\begin{cases}
+y_{n+1}^* = y_n + h f(x_n, y_n) \\[4pt]
+y_{n+1} = y_n + \dfrac{h}{2} \left[ f(x_n, y_n) + f(x_{n+1}, y_{n+1}^*) \right]
+\end{cases}
+$$
+
+</Formula>
+
+Bước đầu gọi là **dự đoán**, bước sau gọi là **hiệu chỉnh**. Cách này còn có tên là phương pháp Heun.
+
+**▸ VÍ DỤ**
+
+Dùng hình thang hiện và hình thang ẩn tính $y_1$ với $h = 0{,}1$ của bài toán:
+
+$$
+\begin{cases} y' = x + y^2 \\ y(1) = 2 \end{cases}
+$$
+
+**Hình thang hiện**
+
+- **Dự đoán:** $y_1^* = 2 + 0{,}1(1 + 2^2) = 2{,}5$.
+- **Hiệu chỉnh:** $y_1 = 2 + \dfrac{0{,}1}{2} \left[ (1 + 2^2) + (1{,}1 + 2{,}5^2) \right] = 2{,}6175$.
+
+**▸ MINH HỌA TỪNG BƯỚC**
+
+![Dự đoán và hiệu chỉnh trong một bước hình thang hiện](/content/MAT2404/C7/hinh-thang.svg)
+
+**Hình thang ẩn**
+
+$$
+y_1 = 2 + \frac{0{,}1}{2} \left[ (1 + 2^2) + (1{,}1 + y_1^2) \right]
+\iff 0{,}05y_1^2 - y_1 + 2{,}305 = 0
+$$
+
+Lấy nghiệm gần $y_0 = 2$: $y_1 \approx 2{,}65834$. Nghiệm còn lại là $17{,}34$, loại.
+
+Giá trị đúng là $y(1{,}1) \approx 2{,}63354$.
+
+**▸ SAI SỐ**
+
+Cả hai công thức đều có **bậc 2**: chia đôi $h$ thì sai số giảm khoảng 4 lần.
+
+**▸ ⚠️ LƯU Ý**
+
+Phân biệt $y_{n+1}^*$ (dự đoán) và $y_{n+1}$ (kết quả cuối). Ở bước tiếp theo phải dùng $y_{n+1}$, không dùng $y_{n+1}^*$.

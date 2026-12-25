@@ -20,9 +20,11 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ithus.bigdragon.info.vn"),
   title: "itHUS - From Big DragoN",
   description:
     "itHUS is a summary site for knowledge in various subjects at the Faculty of Mathematics, Mechanics and Informatics - Hanoi University of Science (HUS-VNU)",
+  openGraph: { siteName: "itHUS", locale: "vi_VN", type: "website" },
 };
 
 export default function RootLayout({

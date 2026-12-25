@@ -1,0 +1,97 @@
+---
+title: "3. Phân tích LU"
+author: "Trần Đăng Quang Minh"
+description: "Phân tích A = LU từ quá trình khử Gauss, giải hệ bằng thế xuôi Ly = b và thế ngược Ux = y, kèm ví dụ ma trận 3×3."
+---
+
+**▸ Ý TƯỞNG**
+
+Nhiều hệ có cùng ma trận $A$ nhưng vế phải $b$ khác nhau. Thay vì khử lại từ đầu, ta phân tích sẵn $A$ thành tích của hai ma trận tam giác. Mỗi lần có $b$ mới chỉ cần thế hai lần.
+
+<Formula title="Phân tích LU">
+
+$$
+A = LU, \qquad
+L = \begin{pmatrix}
+1 & 0 & \cdots & 0 \\
+l_{21} & 1 & \cdots & 0 \\
+\vdots & \vdots & \ddots & \vdots \\
+l_{n1} & l_{n2} & \cdots & 1
+\end{pmatrix}, \quad
+U = \begin{pmatrix}
+u_{11} & u_{12} & \cdots & u_{1n} \\
+0 & u_{22} & \cdots & u_{2n} \\
+\vdots & \vdots & \ddots & \vdots \\
+0 & 0 & \cdots & u_{nn}
+\end{pmatrix}
+$$
+
+</Formula>
+
+$U$ là ma trận thu được sau khi khử Gauss. $L$ chứa các hệ số đã dùng để khử.
+
+**▸ THUẬT TOÁN PHÂN TÍCH**
+
+- **Bước 0:** Đặt $U^{(0)} = A$.
+- **Bước k** ($k = 1, \dots, n - 1$): với mỗi hàng $i > k$ tính
+
+<Formula title="Bước k của phân tích LU">
+
+$$
+l_{ik} = \frac{u_{ik}^{(k-1)}}{u_{kk}^{(k-1)}}, \qquad
+u_{ij}^{(k)} = u_{ij}^{(k-1)} - l_{ik} \, u_{kj}^{(k-1)}, \quad j = k, \dots, n
+$$
+
+</Formula>
+
+Kết thúc, $U = U^{(n-1)}$.
+
+**▸ GIẢI HỆ**
+
+$Ax = b$ trở thành $LUx = b$. Đặt $y = Ux$:
+
+- **Bước 1 (thế xuôi):** giải $Ly = b$ từ trên xuống.
+- **Bước 2 (thế ngược):** giải $Ux = y$ từ dưới lên.
+
+<Formula title="Thế xuôi và thế ngược">
+
+$$
+y_k = b_k - \sum_{j=1}^{k-1} l_{kj} y_j, \qquad
+x_k = \frac{1}{u_{kk}} \left( y_k - \sum_{j=k+1}^{n} u_{kj} x_j \right)
+$$
+
+</Formula>
+
+**▸ VÍ DỤ**
+
+Dùng phân tích LU giải hệ
+
+$$
+\begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 10 \end{pmatrix}
+\begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix}
+=
+\begin{pmatrix} 2 \\ 5 \\ 8 \end{pmatrix}
+$$
+
+Khử và ghi hệ số khử vào chính chỗ của số 0 vừa tạo ra:
+
+$$
+\begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 10 \end{pmatrix}
+\xrightarrow[H_3 - 7H_1]{H_2 - 4H_1}
+\begin{pmatrix} 1 & 2 & 3 \\ \mathbf{4} & -3 & -6 \\ \mathbf{7} & -6 & -11 \end{pmatrix}
+\xrightarrow{H_3 - 2H_2}
+\begin{pmatrix} 1 & 2 & 3 \\ \mathbf{4} & -3 & -6 \\ \mathbf{7} & \mathbf{2} & 1 \end{pmatrix}
+$$
+
+Phần dưới đường chéo (in đậm) là $L$, phần từ đường chéo trở lên là $U$.
+
+**▸ MINH HỌA TỪNG BƯỚC**
+
+![Phân tích A = LU rồi thế xuôi, thế ngược](/content/MAT2404/C3/phan-tich-lu.svg)
+
+Nghiệm của hệ là $x = (0, 1, 0)^T$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Phân tích này cần mọi phần tử trụ khác 0. Nếu phải đổi hàng thì ta được $PA = LU$ với $P$ là ma trận hoán vị, khi đó giải $Ly = Pb$.
+- Phân tích mất khoảng $\dfrac{2}{3}n^3$ phép tính nhưng chỉ làm một lần. Mỗi vế phải mới chỉ mất khoảng $2n^2$ phép tính.

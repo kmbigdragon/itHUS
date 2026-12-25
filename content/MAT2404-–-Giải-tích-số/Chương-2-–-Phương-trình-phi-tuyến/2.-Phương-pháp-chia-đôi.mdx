@@ -1,0 +1,124 @@
+---
+title: "2. Phương pháp chia đôi"
+author: "Trần Đăng Quang Minh"
+description: "Thuật toán chia đôi giải phương trình f(x) = 0, công thức sai số, số bước cần thiết và ví dụ x³ − x − 1 = 0 trên (1, 2)."
+---
+
+**▸ BÀI TOÁN**
+
+Giả sử $f$ liên tục trên $[a, b]$ và $(a, b)$ là khoảng phân ly nghiệm của phương trình $f(x) = 0$. Tìm nghiệm gần đúng trong $(a, b)$ với sai số $\varepsilon$.
+
+**▸ Ý TƯỞNG**
+
+Lấy điểm giữa của khoảng. Nghiệm nằm ở nửa nào thì $f$ đổi dấu ở nửa đó. Giữ nửa này, bỏ nửa kia rồi lặp lại.
+
+**▸ THUẬT TOÁN**
+
+Với $k = 1, 2, 3, \dots$
+
+- **Bước 1:** Tính điểm giữa $x^{(k)} = \dfrac{a + b}{2}$.
+- **Bước 2:** Nếu $f(x^{(k)})$ và $f(a)$ cùng dấu thì gán $a = x^{(k)}$, ngược lại gán $b = x^{(k)}$.
+- **Bước 3:** Nếu $|b - a| \le \varepsilon$ thì dừng và lấy $x^{(k)}$ làm nghiệm gần đúng. Nếu không thì sang bước $k + 1$.
+
+Nếu gặp $f(x^{(k)}) = 0$ thì $x^{(k)}$ chính là nghiệm, dừng luôn.
+
+**▸ ĐÁNH GIÁ SAI SỐ**
+
+Sau mỗi bước, độ dài khoảng giảm một nửa. Gọi $x^*$ là nghiệm chính xác, $a$ và $b$ là hai đầu của khoảng ban đầu:
+
+<Formula title="Sai số của phương pháp chia đôi">
+
+$$
+|x^{(k)} - x^*| \le \frac{b - a}{2^k}
+$$
+
+</Formula>
+
+Suy ra số bước cần thiết để sai số không quá $\varepsilon$:
+
+<Formula title="Số bước lặp">
+
+$$
+k \ge \log_2 \frac{b - a}{\varepsilon}
+$$
+
+</Formula>
+
+**▸ VÍ DỤ**
+
+Giải $f(x) = x^3 - x - 1 = 0$ trên $(1, 2)$.
+
+Ta có $f(1) \cdot f(2) = -1 \cdot 5 < 0$ và $f'(x) = 3x^2 - 1 > 0$ trên $(1, 2)$, nên $(1, 2)$ là khoảng phân ly nghiệm.
+
+**▸ MINH HỌA TỪNG BƯỚC**
+
+![Bảy bước chia đôi cho x^3 - x - 1 trên đoạn từ 1 đến 2](/content/MAT2404/C2/chia-doi.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$k$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$a$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$b$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x^{(k)}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dấu của $f(x^{(k)})$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cận sai số</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1{,}5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$+$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}5$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1{,}5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1{,}25$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}25$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1{,}25$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1{,}5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1{,}375$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$+$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}125$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1{,}25$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1{,}375$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1{,}3125$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}0625$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1{,}3125$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1{,}375$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1{,}34375$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$+$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}03125$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Muốn sai số không quá $0{,}0001$ thì cần $k \ge \log_2 10000 \approx 13{,}3$, tức là 14 bước.
+
+**▸ ƯU ĐIỂM VÀ HẠN CHẾ**
+
+- Luôn hội tụ, chỉ cần $f$ liên tục và đổi dấu, không cần đạo hàm.
+- Biết trước số bước cần làm.
+- Chậm: cứ khoảng 3,3 bước mới thêm được một chữ số thập phân đúng.
+
+**▸ ⚠️ LƯU Ý**
+
+Sai số thật không phải lúc nào cũng giảm. Trong ví dụ trên, $x^{(4)} = 1{,}3125$ gần nghiệm $1{,}3247$ hơn $x^{(5)} = 1{,}34375$. Chỉ có **cận** sai số là chắc chắn giảm một nửa.

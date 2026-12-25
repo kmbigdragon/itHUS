@@ -1,0 +1,204 @@
+---
+title: "4. Ví dụ tìm đa thức bằng QR"
+author: "Trần Đăng Quang Minh"
+description: "Ba ví dụ giải chi tiết bài toán bình phương tối thiểu bằng phân tích QR và Gram-Schmidt, có hình vẽ và kiểm tra kết quả."
+---
+
+![Đồ thị ba đa thức bình phương tối thiểu và các điểm dữ liệu](/content/MAT2404/C5/ba-vi-du.svg)
+
+**▸ VÍ DỤ 1**
+
+Tìm $P(x) = a_0 + a_1 x$ sao cho tổng bình phương sai số tại các mốc nhỏ nhất.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_i$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$-1$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$0$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$1$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$2$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$y_i$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3{,}1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Lập ma trận:
+
+$$
+A = \begin{pmatrix} 1 & -1 \\ 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{pmatrix}, \qquad
+b = \begin{pmatrix} 1 \\ 2 \\ 3{,}1 \\ 4 \end{pmatrix}
+$$
+
+- **Bước 1:** $r_{11} = \sqrt{A_1^T A_1} = 2$, $\ q_1 = \frac{1}{2}(1, 1, 1, 1)^T$.
+- **Bước 2:** $r_{12} = q_1^T A_2 = 1$, $\ v = A_2 - r_{12} q_1 = \left( -\frac{3}{2}, -\frac{1}{2}, \frac{1}{2}, \frac{3}{2} \right)^T$,
+  $r_{22} = \sqrt{v^T v} = \sqrt{5}$, $\ q_2 = \frac{v}{\sqrt{5}} = \left( -\frac{3\sqrt{5}}{10}, -\frac{\sqrt{5}}{10}, \frac{\sqrt{5}}{10}, \frac{3\sqrt{5}}{10} \right)^T$.
+
+Vậy
+
+$$
+\hat{Q} = \begin{pmatrix}
+\frac{1}{2} & -\frac{3\sqrt{5}}{10} \\[4pt]
+\frac{1}{2} & -\frac{\sqrt{5}}{10} \\[4pt]
+\frac{1}{2} & \frac{\sqrt{5}}{10} \\[4pt]
+\frac{1}{2} & \frac{3\sqrt{5}}{10}
+\end{pmatrix}, \qquad
+\hat{R} = \begin{pmatrix} 2 & 1 \\ 0 & \sqrt{5} \end{pmatrix}, \qquad
+\hat{Q}^T b = \begin{pmatrix} 5{,}05 \\ 1{,}01\sqrt{5} \end{pmatrix}
+$$
+
+Giải $\hat{R}x = \hat{Q}^T b$:
+
+$$
+\begin{cases} 2a_0 + a_1 = 5{,}05 \\ \sqrt{5}\,a_1 = 1{,}01\sqrt{5} \end{cases}
+\implies
+\begin{cases} a_0 = 2{,}02 \\ a_1 = 1{,}01 \end{cases}
+$$
+
+Kết quả: $P(x) = 2{,}02 + 1{,}01x$, trùng với cách dùng hệ phương trình chuẩn.
+
+**▸ VÍ DỤ 2**
+
+Tìm $P(x) = a_0 + a_1 x + a_2 x^2$ với dữ liệu:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_i$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$-1$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$0$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$1$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$2$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$y_i$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3{,}7$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+$$
+A = \begin{pmatrix} 1 & -1 & 1 \\ 1 & 0 & 0 \\ 1 & 1 & 1 \\ 1 & 2 & 4 \end{pmatrix}, \qquad
+b = \begin{pmatrix} 1 \\ 2 \\ 3 \\ 3{,}7 \end{pmatrix}
+$$
+
+- **Bước 1, 2:** giống ví dụ 1, vì hai cột đầu của $A$ không đổi.
+- **Bước 3**, đặt $v = A_3 = (1, 0, 1, 4)^T$:
+  - $i = 1$: $r_{13} = q_1^T v = 3$, $\ v = v - 3q_1 = \left( -\frac{1}{2}, -\frac{3}{2}, -\frac{1}{2}, \frac{5}{2} \right)^T$.
+  - $i = 2$: $r_{23} = q_2^T v = \sqrt{5}$, $\ v = v - \sqrt{5}\,q_2 = (1, -1, -1, 1)^T$.
+  - $r_{33} = \sqrt{v^T v} = 2$, $\ q_3 = \left( \frac{1}{2}, -\frac{1}{2}, -\frac{1}{2}, \frac{1}{2} \right)^T$.
+
+Vậy
+
+$$
+\hat{R} = \begin{pmatrix} 2 & 1 & 3 \\ 0 & \sqrt{5} & \sqrt{5} \\ 0 & 0 & 2 \end{pmatrix}, \qquad
+\hat{Q}^T b = \begin{pmatrix} 4{,}85 \\ 0{,}91\sqrt{5} \\ -0{,}15 \end{pmatrix}
+$$
+
+$$
+\begin{cases}
+2a_0 + a_1 + 3a_2 = 4{,}85 \\
+\sqrt{5}\,a_1 + \sqrt{5}\,a_2 = 0{,}91\sqrt{5} \\
+2a_2 = -0{,}15
+\end{cases}
+\implies
+\begin{cases} a_0 = 2{,}045 \\ a_1 = 0{,}985 \\ a_2 = -0{,}075 \end{cases}
+$$
+
+Kết quả: $P(x) = 2{,}045 + 0{,}985x - 0{,}075x^2$, tổng bình phương sai số là $0{,}0045$.
+
+**▸ VÍ DỤ 3**
+
+Cho các mốc giá trị của hàm $f(x)$:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_i$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$-3$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$-1$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$0$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$1$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$3$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$y_i$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Tìm đa thức bình phương tối thiểu của $f$ có dạng $P(x) = a_0 + a_1 x + a_2 x^2$:
+- (a) Viết tổng bình phương sai số dưới dạng $\lVert b - Ax \rVert_2^2$ với $A$, $b$, $x$ thích hợp.
+- (b) Dùng phân tích QR rút gọn của $A$, tìm $x$ để $\lVert b - Ax \rVert_2^2$ nhỏ nhất.
+
+**(a)** Với
+
+$$
+A = \begin{pmatrix} 1 & -3 & 9 \\ 1 & -1 & 1 \\ 1 & 0 & 0 \\ 1 & 1 & 1 \\ 1 & 3 & 9 \end{pmatrix}, \quad
+x = \begin{pmatrix} a_0 \\ a_1 \\ a_2 \end{pmatrix}, \quad
+b = \begin{pmatrix} -1 \\ 0 \\ 2 \\ 3 \\ 3 \end{pmatrix}
+\quad \text{ta có} \quad
+\sum_{i=0}^{4} (P(x_i) - y_i)^2 = \lVert b - Ax \rVert_2^2
+$$
+
+**(b)** Trực giao hóa các cột của $A$:
+
+- **Bước 1:** $r_{11} = \sqrt{5}$, $\ q_1 = \frac{1}{\sqrt{5}}(1, 1, 1, 1, 1)^T$.
+- **Bước 2:** $r_{12} = q_1^T A_2 = 0$, $\ v = (-3, -1, 0, 1, 3)^T$, $\ r_{22} = \sqrt{20} = 2\sqrt{5}$, $\ q_2 = \frac{1}{2\sqrt{5}}(-3, -1, 0, 1, 3)^T$.
+- **Bước 3:** $r_{13} = q_1^T A_3 = \frac{20}{\sqrt{5}}$, $\ v = A_3 - r_{13}q_1 = (5, -3, -4, -3, 5)^T$,
+  $r_{23} = q_2^T v = 0$, $\ r_{33} = \sqrt{84} = 2\sqrt{21}$, $\ q_3 = \frac{1}{2\sqrt{21}}(5, -3, -4, -3, 5)^T$.
+
+$$
+\hat{R} = \begin{pmatrix} \sqrt{5} & 0 & \frac{20}{\sqrt{5}} \\[4pt] 0 & 2\sqrt{5} & 0 \\[4pt] 0 & 0 & 2\sqrt{21} \end{pmatrix}, \qquad
+\hat{Q}^T b = \begin{pmatrix} \frac{7}{\sqrt{5}} \\[4pt] \frac{15}{2\sqrt{5}} \\[4pt] -\frac{7}{2\sqrt{21}} \end{pmatrix}
+$$
+
+$$
+\begin{cases}
+\sqrt{5}\,a_0 + \frac{20}{\sqrt{5}}a_2 = \frac{7}{\sqrt{5}} \\[4pt]
+2\sqrt{5}\,a_1 = \frac{15}{2\sqrt{5}} \\[4pt]
+2\sqrt{21}\,a_2 = -\frac{7}{2\sqrt{21}}
+\end{cases}
+\implies
+\begin{cases} a_0 = \frac{26}{15} \\[4pt] a_1 = \frac{3}{4} \\[4pt] a_2 = -\frac{1}{12} \end{cases}
+$$
+
+<Formula title="Kết quả ví dụ 3">
+
+$$
+P(x) = \frac{26}{15} + \frac{3}{4}x - \frac{1}{12}x^2
+$$
+
+</Formula>
+
+**Kiểm tra** bằng hệ phương trình chuẩn $A^T A x = A^T b$: ba phương trình $5a_0 + 20a_2 = 7$, $20a_1 = 15$, $20a_0 + 164a_2 = 21$ đều đúng.
+
+**▸ ⚠️ LƯU Ý**
+
+Trong tài liệu gốc, ví dụ 3 ra $a_1 = \frac{7}{2}$. Nguyên nhân là thành phần thứ hai của $\hat{Q}^T b$ bị ghi thành $\frac{7}{\sqrt{5}}$. Tính lại: $q_2^T b = \dfrac{(-3)(-1) + 0 + 0 + 3 + 9}{2\sqrt{5}} = \dfrac{15}{2\sqrt{5}}$, nên $a_1 = \frac{3}{4}$.

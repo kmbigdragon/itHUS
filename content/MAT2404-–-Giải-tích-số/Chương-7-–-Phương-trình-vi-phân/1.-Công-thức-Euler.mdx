@@ -1,0 +1,118 @@
+---
+title: "1. Công thức Euler"
+author: "Trần Đăng Quang Minh"
+description: "Bài toán Cauchy cấp 1, công thức Euler hiện và Euler ẩn, ví dụ y' = y − 2x/y tính y₁, y₂ và so với nghiệm chính xác."
+---
+
+**▸ BÀI TOÁN CAUCHY**
+
+Tìm hàm $y(x)$ thỏa mãn phương trình vi phân cấp 1 và điều kiện ban đầu:
+
+<Formula title="Bài toán giá trị ban đầu">
+
+$$
+\begin{cases}
+y' = f(x, y), & x_0 < x < X \\
+y(x_0) = y_0
+\end{cases}
+$$
+
+</Formula>
+
+Ta không tìm công thức của $y$ mà tính giá trị gần đúng $y_n \approx y(x_n)$ tại các nút $x_n = x_0 + nh$. Số $h$ gọi là **bước lưới**.
+
+**▸ Ý TƯỞNG**
+
+Đã biết điểm $(x_n, y_n)$ thì biết hệ số góc của tiếp tuyến là $f(x_n, y_n)$. Đi theo hướng đó một bước $h$ để được $y_{n+1}$.
+
+![Một bước của Euler hiện và Euler ẩn](/content/MAT2404/C7/euler-mot-buoc.svg)
+
+**▸ CÔNG THỨC**
+
+<Formula title="Euler hiện">
+
+$$
+y_{n+1} = y_n + h f(x_n, y_n)
+$$
+
+</Formula>
+
+<Formula title="Euler ẩn">
+
+$$
+y_{n+1} = y_n + h f(x_{n+1}, y_{n+1})
+$$
+
+</Formula>
+
+- **Euler hiện:** vế phải đã biết hết, chỉ việc thay số.
+- **Euler ẩn:** $y_{n+1}$ có ở cả hai vế, mỗi bước phải giải một phương trình.
+
+**▸ VÍ DỤ**
+
+Tính $y_1$, $y_2$ với bước lưới $h = 0{,}2$ của bài toán sau bằng Euler hiện và Euler ẩn.
+
+$$
+\begin{cases} y' = y - \dfrac{2x}{y} \\ y(0) = 1 \end{cases}
+$$
+
+**Euler hiện**
+
+- **Bước 1:** $y_1 = 1 + 0{,}2 \left( 1 - \dfrac{2 \cdot 0}{1} \right) = 1{,}2$.
+- **Bước 2:** $y_2 = 1{,}2 + 0{,}2 \left( 1{,}2 - \dfrac{2 \cdot 0{,}2}{1{,}2} \right) \approx 1{,}37333$.
+
+**Euler ẩn**
+
+- **Bước 1:** $y_1 = 1 + 0{,}2 \left( y_1 - \dfrac{0{,}4}{y_1} \right)$. Nhân hai vế với $y_1$ rồi chuyển vế:
+  $$
+  0{,}8y_1^2 - y_1 + 0{,}08 = 0 \implies y_1 \approx 1{,}16410
+  $$
+- **Bước 2:** $y_2 = 1{,}16410 + 0{,}2 \left( y_2 - \dfrac{0{,}8}{y_2} \right)$, tức là
+  $$
+  0{,}8y_2^2 - 1{,}16410y_2 + 0{,}16 = 0 \implies y_2 \approx 1{,}30145
+  $$
+
+Mỗi phương trình bậc hai có hai nghiệm, ta lấy nghiệm gần giá trị ở bước trước. Ở bước 1 nghiệm còn lại là $0{,}0859$, quá xa $y_0 = 1$.
+
+**▸ MINH HỌA TỪNG BƯỚC**
+
+Bài toán này có nghiệm chính xác $y = \sqrt{1 + 2x}$ nên kiểm tra được sai số.
+
+![Kết quả Euler hiện, Euler ẩn và nghiệm chính xác trên đoạn từ 0 đến 1](/content/MAT2404/C7/euler.svg)
+
+**▸ SAI SỐ**
+
+Euler hiện và Euler ẩn đều có **bậc 1**: sai số toàn cục tỉ lệ với $h$, chia đôi $h$ thì sai số giảm khoảng một nửa.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Euler hiện</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Euler ẩn</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Khối lượng tính mỗi bước</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Một lần tính $f$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Giải một phương trình</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Ổn định khi $h$ lớn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Kém, có thể dao động rồi tăng vọt</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tốt</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bậc chính xác</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+Trong tài liệu gốc, $y_2$ của Euler ẩn là $1{,}30131$ do làm tròn $y_1$ thành $1{,}164$ trước khi tính tiếp. Giữ đủ chữ số thì $y_2 \approx 1{,}30145$. Khi bấm máy nên lưu $y_1$ vào biến nhớ thay vì gõ lại số đã làm tròn.

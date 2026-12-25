@@ -1,0 +1,125 @@
+---
+title: "3. Bất đẳng thức Cauchy Schwarz"
+author: "Trần Đăng Quang Minh"
+description: "Tích vô hướng, không gian Hilbert, phát biểu và chứng minh bất đẳng thức Cauchy-Schwarz trên trường thực và phức."
+---
+
+**▸ TÍCH VÔ HƯỚNG**
+
+<Formula title="Định nghĩa: Dạng song tuyến tính, đối xứng, xác định dương">
+
+Cho $X$ là không gian tuyến tính trên trường $K$. Ánh xạ $\varphi : X \times X \to K$ thỏa mãn với mọi $x, y, z \in X$, $\lambda \in K$:
+
+- (1) $\varphi(x + y, z) = \varphi(x, z) + \varphi(y, z)$.
+- (2) $\varphi(\lambda x, y) = \lambda \varphi(x, y)$.
+- (3) $\varphi(y, x) = \overline{\varphi(x, y)}$.
+- (4) $\varphi(x, x) \ge 0$.
+
+</Formula>
+
+Dấu gạch ngang ở (3) là liên hợp phức. Khi $K = \mathbb{R}$, (3) trở thành $\varphi(y, x) = \varphi(x, y)$. Từ (2) và (3) suy ra $\varphi(x, \lambda y) = \overline{\lambda} \varphi(x, y)$.
+
+Nếu có thêm $\varphi(x, x) = 0 \iff x = \theta$ thì $\varphi$ là một **tích vô hướng**, ký hiệu $(x, y)$.
+
+**▸ BẤT ĐẲNG THỨC CAUCHY-SCHWARZ**
+
+<Formula title="Bất đẳng thức Cauchy-Schwarz">
+
+$$
+|(x, y)|^2 \le (x, x)(y, y), \quad \forall x, y \in X
+$$
+
+</Formula>
+
+**Chứng minh.**
+
+**Trường hợp $(x, y) = 0$:** bất đẳng thức đúng vì vế phải không âm.
+
+**Trường hợp $(x, y) \ne 0$:** với mọi $\lambda \in K$,
+
+$$
+0 \le (x + \lambda y, x + \lambda y) = (x, x) + \lambda (y, x) + \overline{\lambda} (x, y) + \lambda \overline{\lambda} (y, y)
+$$
+
+Chọn $\lambda = t(x, y)$ với $t \in \mathbb{R}$. Vì $(x, y)(y, x) = (x, y)\overline{(x, y)} = |(x, y)|^2$ nên
+
+$$
+|(x, y)|^2 (y, y)\, t^2 + 2|(x, y)|^2\, t + (x, x) \ge 0, \quad \forall t \in \mathbb{R}
+$$
+
+Nếu $(y, y) = 0$ thì vế trái là hàm bậc nhất của $t$ với hệ số khác 0, không thể không âm với mọi $t$. Vậy $(y, y) > 0$ và vế trái là tam thức bậc hai $At^2 + 2Bt + C$ với
+
+$$
+A = |(x, y)|^2 (y, y), \qquad B = |(x, y)|^2, \qquad C = (x, x)
+$$
+
+Tam thức không âm với mọi $t$ nên $B^2 - AC \le 0$:
+
+$$
+|(x, y)|^4 \le |(x, y)|^2 (x, x)(y, y) \implies |(x, y)|^2 \le (x, x)(y, y)
+$$
+
+(đpcm)
+
+![Tam thức không âm và ví dụ số trong mặt phẳng](/content/MAT3409/C3/cauchy-schwarz.svg)
+
+Với tích vô hướng, dấu bằng xảy ra khi và chỉ khi $x$, $y$ phụ thuộc tuyến tính.
+
+**▸ KHÔNG GIAN HILBERT**
+
+Tích vô hướng sinh ra chuẩn:
+
+<Formula title="Chuẩn sinh bởi tích vô hướng">
+
+$$
+\lVert x \rVert = \sqrt{(x, x)}, \qquad |(x, y)| \le \lVert x \rVert \cdot \lVert y \rVert
+$$
+
+</Formula>
+
+Bất đẳng thức tam giác suy ra từ Cauchy-Schwarz:
+
+$$
+\lVert x + y \rVert^2 = \lVert x \rVert^2 + 2\operatorname{Re}(x, y) + \lVert y \rVert^2 \le \lVert x \rVert^2 + 2\lVert x \rVert \lVert y \rVert + \lVert y \rVert^2 = (\lVert x \rVert + \lVert y \rVert)^2
+$$
+
+**Định nghĩa.** Không gian có tích vô hướng và **đầy đủ** với chuẩn sinh bởi tích vô hướng đó gọi là **không gian Hilbert**.
+
+**▸ VÍ DỤ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Không gian</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tích vô hướng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cauchy-Schwarz viết thành</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{R}^n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(x, y) = \sum x_i y_i$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\left( \sum x_i y_i \right)^2 \le \sum x_i^2 \sum y_i^2$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\ell^2$ thực</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(x, y) = \sum_{n=1}^{\infty} x_n y_n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\left( \sum x_n y_n \right)^2 \le \sum x_n^2 \sum y_n^2$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$C[a, b]$ thực</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(f, g) = \int_a^b f(x)g(x)\,dx$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\left( \int_a^b fg\,dx \right)^2 \le \int_a^b f^2\,dx \int_a^b g^2\,dx$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+$\mathbb{R}^n$ và $\ell^2$ là không gian Hilbert. $C[a, b]$ với tích vô hướng trên không đầy đủ nên không phải Hilbert.
+
+**▸ ⚠️ LƯU Ý**
+
+- Chứng minh trên chỉ dùng (1) đến (4), nên bất đẳng thức đúng cả khi có $x \ne \theta$ mà $(x, x) = 0$.
+- Trên trường phức, điều kiện (3) phải có liên hợp. Nếu bỏ liên hợp thì $(ix, ix) = -(x, x)$, mâu thuẫn với (4).
+- Mọi không gian Hilbert là không gian Banach, chiều ngược lại không đúng.

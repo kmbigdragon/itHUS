@@ -1,0 +1,82 @@
+---
+title: "1. Phương pháp khử Gauss"
+author: "Trần Đăng Quang Minh"
+description: "Thuật toán khử Gauss giải hệ Ax = b: quá trình khử, quá trình thế ngược, công thức từng phần tử và ví dụ minh họa."
+---
+
+**▸ BÀI TOÁN**
+
+Giải hệ $n$ phương trình tuyến tính $n$ ẩn $Ax = b$:
+
+$$
+\begin{pmatrix}
+a_{11} & a_{12} & \cdots & a_{1n} \\
+a_{21} & a_{22} & \cdots & a_{2n} \\
+\vdots & \vdots & \ddots & \vdots \\
+a_{n1} & a_{n2} & \cdots & a_{nn}
+\end{pmatrix}
+\begin{pmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{pmatrix}
+=
+\begin{pmatrix} b_1 \\ b_2 \\ \vdots \\ b_n \end{pmatrix}
+$$
+
+**▸ Ý TƯỞNG**
+
+Biến đổi ma trận mở rộng $[A \mid b]$ về dạng tam giác trên, rồi tính các ẩn từ dưới lên. Thuật toán gồm hai quá trình: **khử** và **thế ngược**.
+
+**▸ THUẬT TOÁN**
+
+**Quá trình khử**
+
+- **Bước 0:** Đặt $A^{(0)} = [A \mid b]$, cột $n + 1$ là vector $b$.
+- **Bước k** ($k = 1, 2, \dots, n - 1$): giữ nguyên các hàng $1, \dots, k$. Với mỗi hàng $i > k$, lấy hàng $i$ trừ đi một bội của hàng $k$ để phần tử ở cột $k$ bằng 0.
+
+<Formula title="Công thức khử ở bước k">
+
+$$
+a_{ij}^{(k)} = a_{ij}^{(k-1)} - \frac{a_{ik}^{(k-1)}}{a_{kk}^{(k-1)}} \, a_{kj}^{(k-1)}, \qquad i > k, \quad j = k, \dots, n + 1
+$$
+
+</Formula>
+
+Số $a_{kk}^{(k-1)}$ gọi là **phần tử trụ** ở bước $k$. Nếu các phần tử trụ đều khác 0 thì sau $n - 1$ bước ta được hệ tam giác trên tương đương với hệ ban đầu.
+
+**Quá trình thế ngược**
+
+<Formula title="Công thức thế ngược">
+
+$$
+x_n = \frac{b_n}{a_{nn}}, \qquad
+x_k = \frac{1}{a_{kk}} \left( b_k - \sum_{j=k+1}^{n} a_{kj} x_j \right), \quad k = n - 1, \dots, 1
+$$
+
+</Formula>
+
+Ở đây $a_{kj}$, $b_k$ là các phần tử sau khi khử xong.
+
+**▸ VÍ DỤ**
+
+Giải hệ
+
+$$
+\begin{cases}
+x_1 + 2x_2 + 3x_3 = 2 \\
+4x_1 + 5x_2 + 6x_3 = 5 \\
+7x_1 + 8x_2 + 10x_3 = 8
+\end{cases}
+$$
+
+**▸ MINH HỌA TỪNG BƯỚC**
+
+![Hai bước khử Gauss trên ma trận mở rộng và bước thế ngược](/content/MAT2404/C3/khu-gauss.svg)
+
+Nghiệm của hệ là $x = (0, 1, 0)^T$.
+
+**▸ ĐỘ PHỨC TẠP**
+
+Quá trình khử cần khoảng $\dfrac{2}{3}n^3$ phép tính, quá trình thế cần khoảng $n^2$ phép tính. Phần tốn thời gian là quá trình khử.
+
+**▸ ⚠️ LƯU Ý**
+
+- Gặp $a_{kk}^{(k-1)} = 0$ thì thuật toán dừng, dù hệ vẫn có thể có nghiệm. Xem cách xử lý ở bài sau.
+- Khi biến đổi hàng phải biến đổi cả cột $b$.

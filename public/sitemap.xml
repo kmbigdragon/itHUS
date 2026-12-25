@@ -3,48 +3,496 @@
 
   <url>
     <loc>https://ithus.bigdragon.info.vn/</loc>
-    <lastmod>2026-04-30</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ithus.bigdragon.info.vn/subjects/</loc>
+    <loc>https://ithus.bigdragon.info.vn/subjects</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-0-loi-noi-dau</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-1-sai-so</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-1-sai-so/1-sai-so-tuyet-doi-va-sai-so-tuong-doi</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-1-sai-so/2-sai-so-lam-tron-va-sai-so-cat-cut</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-2-phuong-trinh-phi-tuyen</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-2-phuong-trinh-phi-tuyen/1-khoang-phan-ly-nghiem</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-2-phuong-trinh-phi-tuyen/2-phuong-phap-chia-doi</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-2-phuong-trinh-phi-tuyen/3-phuong-phap-day-cung</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-2-phuong-trinh-phi-tuyen/4-phuong-phap-lap-don</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-2-phuong-trinh-phi-tuyen/5-phuong-phap-newton</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-3-he-phuong-trinh-tuyen-tinh</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-3-he-phuong-trinh-tuyen-tinh/1-phuong-phap-khu-gauss</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-3-he-phuong-trinh-tuyen-tinh/2-khu-gauss-voi-phan-tu-tru</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-3-he-phuong-trinh-tuyen-tinh/3-phan-tich-lu</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-3-he-phuong-trinh-tuyen-tinh/4-phan-tich-cholesky</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-3-he-phuong-trinh-tuyen-tinh/5-chuan-cua-vector-va-ma-tran</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-3-he-phuong-trinh-tuyen-tinh/6-phuong-phap-lap-don-cho-he</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-3-he-phuong-trinh-tuyen-tinh/7-phuong-phap-jacobi</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-3-he-phuong-trinh-tuyen-tinh/8-phuong-phap-gauss-seidel</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-4-tinh-gan-dung-tich-phan</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-4-tinh-gan-dung-tich-phan/1-cong-thuc-simpson</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-5-xap-xi-binh-phuong-toi-thieu</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-5-xap-xi-binh-phuong-toi-thieu/1-bai-toan-binh-phuong-toi-thieu</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-5-xap-xi-binh-phuong-toi-thieu/2-tiep-can-bang-phan-tich-qr</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-5-xap-xi-binh-phuong-toi-thieu/3-truc-giao-hoa-gram-schmidt</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-5-xap-xi-binh-phuong-toi-thieu/4-vi-du-tim-da-thuc-bang-qr</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-6-dao-ham-va-tich-phan-xac-dinh</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-6-dao-ham-va-tich-phan-xac-dinh/1-tinh-gan-dung-dao-ham</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-6-dao-ham-va-tich-phan-xac-dinh/2-cong-thuc-trung-diem-va-hinh-thang</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-6-dao-ham-va-tich-phan-xac-dinh/3-so-sanh-va-chon-so-doan-chia</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-7-phuong-trinh-vi-phan</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-7-phuong-trinh-vi-phan/1-cong-thuc-euler</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-7-phuong-trinh-vi-phan/2-cong-thuc-hinh-thang</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-7-phuong-trinh-vi-phan/3-cong-thuc-trung-diem</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/chuong-7-phuong-trinh-vi-phan/4-cong-thuc-runge-kutta-4</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat2407-toi-uu-hoa</loc>
     <lastmod>2026-04-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://ithus.bigdragon.info.vn/subjects/mat2404-giai-tich-so/</loc>
-    <lastmod>2026-04-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  
-  <url>
-    <loc>https://ithus.bigdragon.info.vn/subjects/mat2407-toi-uu-hoa/</loc>
-    <lastmod>2026-04-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://ithus.bigdragon.info.vn/subjects/mat3323-toi-uu-roi-rac/</loc>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3323-toi-uu-roi-rac</loc>
     <lastmod>2026-11-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://ithus.bigdragon.info.vn/subjects/mat3562-thi-giac-may-tinh/</loc>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3409-giai-tich-ham-ung-dung</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3409-giai-tich-ham-ung-dung/chuong-0-loi-noi-dau</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3409-giai-tich-ham-ung-dung/chuong-1-tap-hop</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3409-giai-tich-ham-ung-dung/chuong-1-tap-hop/1-tap-hop-va-anh-xa</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3409-giai-tich-ham-ung-dung/chuong-1-tap-hop/2-tap-dem-duoc</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3409-giai-tich-ham-ung-dung/chuong-1-tap-hop/3-luc-luong-continuum</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3409-giai-tich-ham-ung-dung/chuong-1-tap-hop/4-luc-luong-cua-tap-hop</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3409-giai-tich-ham-ung-dung/chuong-1-tap-hop/5-bai-tap-ve-tap-hop</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3409-giai-tich-ham-ung-dung/chuong-2-khong-gian-metric</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3409-giai-tich-ham-ung-dung/chuong-2-khong-gian-metric/1-khong-gian-metric</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3409-giai-tich-ham-ung-dung/chuong-2-khong-gian-metric/2-tap-mo</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3409-giai-tich-ham-ung-dung/chuong-2-khong-gian-metric/3-su-hoi-tu-va-tap-dong</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3409-giai-tich-ham-ung-dung/chuong-2-khong-gian-metric/4-diem-dinh-va-bao-dong</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3409-giai-tich-ham-ung-dung/chuong-2-khong-gian-metric/5-tap-tru-mat-va-khong-gian-kha-ly</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3409-giai-tich-ham-ung-dung/chuong-2-khong-gian-metric/6-anh-xa-lien-tuc</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3409-giai-tich-ham-ung-dung/chuong-2-khong-gian-metric/7-khong-gian-day-du</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3409-giai-tich-ham-ung-dung/chuong-2-khong-gian-metric/8-nguyen-ly-anh-xa-co-banach</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3409-giai-tich-ham-ung-dung/chuong-2-khong-gian-metric/9-tap-compact</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3409-giai-tich-ham-ung-dung/chuong-2-khong-gian-metric/10-bai-tap-ve-metric-va-tap-mo</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3409-giai-tich-ham-ung-dung/chuong-2-khong-gian-metric/11-bai-tap-ve-anh-xa-co-va-compact</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3409-giai-tich-ham-ung-dung/chuong-3-khong-gian-dinh-chuan-va-hilbert</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3409-giai-tich-ham-ung-dung/chuong-3-khong-gian-dinh-chuan-va-hilbert/1-chuan-va-khong-gian-banach</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3409-giai-tich-ham-ung-dung/chuong-3-khong-gian-dinh-chuan-va-hilbert/2-anh-xa-tuyen-tinh-lien-tuc</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3409-giai-tich-ham-ung-dung/chuong-3-khong-gian-dinh-chuan-va-hilbert/3-bat-dang-thuc-cauchy-schwarz</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3409-giai-tich-ham-ung-dung/chuong-3-khong-gian-dinh-chuan-va-hilbert/4-khai-trien-truc-giao</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3409-giai-tich-ham-ung-dung/chuong-3-khong-gian-dinh-chuan-va-hilbert/5-dinh-ly-riesz</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3409-giai-tich-ham-ung-dung/chuong-4-on-tap-thi-cuoi-ki</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3409-giai-tich-ham-ung-dung/chuong-4-on-tap-thi-cuoi-ki/1-cau-hoi-ly-thuyet</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3409-giai-tich-ham-ung-dung/chuong-4-on-tap-thi-cuoi-ki/2-cau-hoi-bai-tap</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3562-thi-giac-may-tinh</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://ithus.bigdragon.info.vn/subjects/mat3565-nhap-mon-khai-pha-cac-tap-du-lieu-lon/</loc>
+    <loc>https://ithus.bigdragon.info.vn/subjects/mat3565-nhap-mon-khai-pha-cac-tap-du-lieu-lon</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

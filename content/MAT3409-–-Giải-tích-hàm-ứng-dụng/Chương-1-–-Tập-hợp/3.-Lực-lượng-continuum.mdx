@@ -1,0 +1,88 @@
+---
+title: "3. Lực lượng continuum"
+author: "Trần Đăng Quang Minh"
+description: "Chứng minh đoạn [0, 1] không đếm được, định nghĩa lực lượng continuum, hợp và tích của các tập continuum, tập Rⁿ."
+---
+
+**▸ ĐỊNH LÝ 3.1**
+
+Không phải mọi tập vô hạn đều đếm được. Cụ thể, đoạn $U = [0, 1]$ không đếm được.
+
+**Chứng minh.** Phản chứng, giả sử $U$ đếm được, tức là $U = \{ x_1, x_2, \dots, x_n, \dots \}$.
+
+- Chia $[0, 1]$ thành 3 đoạn bằng nhau. Có ít nhất một đoạn không chứa $x_1$, gọi là $U_1$.
+- Chia $U_1$ thành 3 đoạn bằng nhau. Có ít nhất một đoạn không chứa $x_2$, gọi là $U_2$.
+- Tiếp tục mãi, ta được dãy đoạn lồng nhau $U \supset U_1 \supset U_2 \supset \dots$ với $x_n \notin U_n$ và độ dài $|U_n| = \dfrac{1}{3^n} \to 0$.
+
+Theo nguyên lý Cantor về dãy đoạn lồng nhau, tồn tại duy nhất $\xi \in \bigcap_{n=1}^{\infty} U_n$. Vì $\xi \in U$ nên $\xi = x_{n_0}$ với một $n_0$ nào đó. Khi đó $x_{n_0} \in U_{n_0}$, trái với cách chọn $U_{n_0}$. Vậy $U$ không đếm được. (đpcm)
+
+![Mỗi bước chọn một phần ba không chứa số hạng tương ứng](/content/MAT3409/C1/chia-ba-doan.svg)
+
+Phải chia 3 chứ không chia 2, vì nếu chia 2 thì $x_n$ có thể nằm đúng điểm giữa và thuộc cả hai đoạn.
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Định nghĩa 3.1: Lực lượng continuum">
+
+Nếu $A \sim [0, 1]$ thì ta nói tập $A$ có **lực lượng continuum**.
+
+</Formula>
+
+**Ví dụ:** $[a, b] \sim [0, 1]$ nên $[a, b]$ có lực lượng continuum.
+
+**▸ MỆNH ĐỀ 3.1**
+
+Cho $A$ là tập vô hạn không đếm được, $D \subset A$ là tập hữu hạn hoặc đếm được. Khi đó $(A \setminus D) \sim A$.
+
+**Chứng minh.** Đặt $A_1 = A \setminus D$. Tập $A_1$ vô hạn, vì nếu $A_1$ hữu hạn thì $A = A_1 \cup D$ không quá đếm được. Lấy $D_1 \subset A_1$ là một tập đếm được. Khi đó
+
+$$
+A = D \cup D_1 \cup (A_1 \setminus D_1), \qquad A_1 = D_1 \cup (A_1 \setminus D_1)
+$$
+
+Ta có $D \cup D_1 \sim D_1$ (cùng đếm được) và $A_1 \setminus D_1 \sim A_1 \setminus D_1$. Ghép lại được $A \sim A_1$. (đpcm)
+
+**Hệ quả:** $(0, 1)$, $[0, 1)$, $(0, 1]$ có lực lượng continuum, vì chỉ bớt đi một hoặc hai điểm từ $[0, 1]$.
+
+**▸ MỆNH ĐỀ 3.2**
+
+Cho $A_1, \dots, A_n$ có lực lượng continuum, đôi một rời nhau. Khi đó $A = \bigcup_{i=1}^{n} A_i$ có lực lượng continuum.
+
+**Chứng minh.** Lấy $0 = c_0 < c_1 < \dots < c_n = 1$. Ta có $[0, 1) = [c_0, c_1) \cup [c_1, c_2) \cup \dots \cup [c_{n-1}, c_n)$, các khúc rời nhau. Mỗi $[c_{i-1}, c_i)$ có lực lượng continuum nên $A_i \sim [c_{i-1}, c_i)$. Ghép lại được $A \sim [0, 1)$. (đpcm)
+
+**▸ MỆNH ĐỀ 3.3**
+
+Cho $A_1, A_2, \dots, A_n, \dots$ có lực lượng continuum, đôi một rời nhau. Khi đó $A = \bigcup_{n=1}^{\infty} A_n$ có lực lượng continuum.
+
+**Chứng minh.** Lấy dãy tăng $0 = c_0 < c_1 < c_2 < \dots$ với $\lim c_n = 1$. Ta chứng minh $[0, 1) = \bigcup_{n=1}^{\infty} [c_{n-1}, c_n)$:
+- Mỗi khúc $[c_{n-1}, c_n) \subset [0, 1)$ nên hợp của chúng nằm trong $[0, 1)$.
+- Lấy $x \in [0, 1)$. Vì $c_n \to 1 > x$ nên có $n$ nhỏ nhất để $c_n > x$. Khi đó $c_{n-1} \le x < c_n$, tức là $x \in [c_{n-1}, c_n)$.
+
+Vì $A_n \sim [c_{n-1}, c_n)$ với mọi $n$ nên ghép lại được $A \sim [0, 1)$. (đpcm)
+
+![Ghép vô hạn tập continuum vào các khúc của nửa khoảng từ 0 đến 1](/content/MAT3409/C1/hop-continuum.svg)
+
+**▸ MỆNH ĐỀ 3.4**
+
+Nếu mỗi phần tử $a \in A$ xác định bởi một bộ $n$ chỉ số độc lập, mỗi chỉ số chạy trên một tập có lực lượng continuum, thì $A$ có lực lượng continuum.
+
+**Chứng minh** (tài liệu gốc bỏ qua, phần này viết thêm). Bằng quy nạp, chỉ cần xét $n = 2$, tức là chứng minh $[0, 1) \times [0, 1) \sim [0, 1)$.
+
+- Viết $x = 0{,}x_1x_2x_3\dots$ và $y = 0{,}y_1y_2y_3\dots$ dưới dạng thập phân không có đuôi toàn số 9. Ánh xạ xen kẽ chữ số
+  $$
+  (x, y) \mapsto 0{,}x_1y_1x_2y_2x_3y_3\dots
+  $$
+  là đơn ánh từ $[0, 1) \times [0, 1)$ vào $[0, 1)$, vì từ kết quả đọc lại được từng chữ số của $x$ và $y$.
+- Ngược lại, $x \mapsto (x, 0)$ là đơn ánh từ $[0, 1)$ vào $[0, 1) \times [0, 1)$.
+
+Theo định lý Cantor-Bernstein (có đơn ánh theo cả hai chiều thì có song ánh), hai tập tương đương. (đpcm)
+
+<Formula title="Hệ quả">
+
+$\mathbb{R}^n$ có lực lượng continuum với mọi $n \ge 1$.
+
+</Formula>
+
+**▸ ⚠️ LƯU Ý**
+
+Mệnh đề 3.4 nói rằng một đoạn thẳng, một hình vuông và cả không gian có "số điểm" như nhau. Song ánh ở đây không liên tục, nên không mâu thuẫn với việc chúng khác số chiều.

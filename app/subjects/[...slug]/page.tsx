@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { notFound } from "next/navigation";
 import { getContentBySlug, buildBreadcrumb, getPrevNext } from "@/utils/slug";
@@ -59,6 +60,75 @@ type PageProps = {
     slug: string[];
   }>;
 };
+
+/* =========================
+   SEO
+========================= */
+/** "1. Công thức Euler" → "Công thức Euler", "Chương 2 – Tập mở" → "Tập mở" */
+function stripNumber(name: string) {
+  return name.replace(/^(chương\s+\d+\s*[–—-]|\d+(\.\d+)*\.)\s*/i, "").trim();
+}
+
+function describePage(
+  subject: string,
+  name: string,
+  data: ReturnType<typeof getContentBySlug>,
+  node: TreeNode | null,
+) {
+  if (data?.type === "mdx") {
+    return data.description ?? `${name}, bài học môn ${subject} tại HUS.`;
+  }
+  if (data?.type === "pdf") return `${name}, tài liệu PDF môn ${subject} tại HUS.`;
+
+  // Liệt kê mục con, dừng ở khoảng 160 ký tự vì Google cắt phần dài hơn
+  const intro = name === subject ? "Tài liệu môn" : `${name}, môn`;
+  let text = `${intro} ${subject} tại HUS`;
+  let separator = ": ";
+  for (const child of node?.children ?? []) {
+    const item = stripNumber(child.name);
+    if (item === "Lời nói đầu") continue;
+    if (text.length + separator.length + item.length > 157) return `${text}...`;
+    text += separator + item;
+    separator = ", ";
+  }
+  return `${text}.`;
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+
+  const data = getContentBySlug(slug);
+  const node = findNode(buildTree(), slug);
+  if (!data && !node) return {};
+
+  const names = buildBreadcrumb(slug).map((item) => item.name);
+  const code = getSubjectCode(names[0]);
+  const subject = `${getSubjectTitle(names[0])}${code ? ` (${code})` : ""}`;
+  const name = slug.length === 1 ? subject : (names.at(-1) ?? subject);
+
+  const title =
+    slug.length === 1
+      ? `${subject} | itHUS`
+      : `${data ? stripNumber(name) : name} - ${subject} | itHUS`;
+  const description = describePage(subject, name, data, node);
+  const url = `/subjects/${slug.join("/")}`;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: "itHUS",
+      locale: "vi_VN",
+      type: data ? "article" : "website",
+    },
+  };
+}
 
 const langIcons: Record<string, React.ReactNode> = {
   c: <SiCplusplus className="text-blue-500" />,

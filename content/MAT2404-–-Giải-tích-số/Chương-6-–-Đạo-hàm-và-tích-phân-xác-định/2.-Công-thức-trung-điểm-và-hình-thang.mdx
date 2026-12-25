@@ -1,0 +1,101 @@
+---
+title: "2. Công thức trung điểm và hình thang"
+author: "Trần Đăng Quang Minh"
+description: "Công thức trung điểm, công thức hình thang tính gần đúng tích phân xác định, sai số và liên hệ với công thức Simpson."
+---
+
+**▸ Ý TƯỞNG**
+
+Chia $[a, b]$ thành $n$ đoạn bằng nhau, $h = \dfrac{b - a}{n}$, $x_i = a + ih$. Trên mỗi đoạn, thay $f$ bằng một hàm đơn giản:
+- **Trung điểm:** thay bằng hằng số, lấy giá trị ở giữa đoạn.
+- **Hình thang:** thay bằng đoạn thẳng nối hai đầu.
+- **Simpson:** thay bằng parabol (xem [Chương 4](/subjects/mat2404-giai-tich-so/chuong-4-tinh-gan-dung-tich-phan/1-cong-thuc-simpson)).
+
+![Diện tích dùng trong công thức trung điểm, hình thang và Simpson](/content/MAT2404/C6/ba-cong-thuc-tich-phan.svg)
+
+**▸ CÔNG THỨC**
+
+<Formula title="Công thức trung điểm">
+
+$$
+M_h = h \sum_{i=0}^{n-1} f\left( \frac{x_i + x_{i+1}}{2} \right)
+$$
+
+</Formula>
+
+<Formula title="Công thức hình thang">
+
+$$
+T_h = \frac{h}{2} \left[ f(a) + f(b) + 2 \sum_{i=1}^{n-1} f(x_i) \right]
+$$
+
+</Formula>
+
+**▸ SAI SỐ**
+
+<Formula title="Sai số của hai công thức">
+
+$$
+|I - M_h| \le \frac{b - a}{24} h^2 \max_{[a, b]} |f''(x)|, \qquad
+|I - T_h| \le \frac{b - a}{12} h^2 \max_{[a, b]} |f''(x)|
+$$
+
+</Formula>
+
+Với $I$ là giá trị đúng của tích phân. Cận của trung điểm bằng một nửa cận của hình thang.
+
+**▸ VÍ DỤ**
+
+Tính $I = \displaystyle\int_1^2 \frac{e^x}{x}\,dx$ với $n = 8$, $h = \dfrac{1}{8}$. Các giá trị $f(x_i)$ lấy từ bảng ở bài Simpson.
+
+- **Hình thang:**
+  $$
+  T_{1/8} = \frac{1}{16} \left[ 2{,}718282 + 3{,}694528 + 2(2{,}737971 + 2{,}792274 + \dots + 3{,}477770) \right] \approx 3{,}061520
+  $$
+- **Trung điểm:** tính $f$ tại $1 + \frac{1}{16}, 1 + \frac{3}{16}, \dots, 1 + \frac{15}{16}$, được $M_{1/8} \approx 3{,}057916$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Công thức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết quả</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sai số so với $I \approx 3{,}059117$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Trung điểm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3{,}057916$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0{,}001201$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hình thang</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3{,}061520$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$+0{,}002403$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Simpson</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3{,}059125$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$+0{,}000008$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ LIÊN HỆ VỚI SIMPSON**
+
+Trong bảng trên, sai số của hình thang gần bằng hai lần sai số của trung điểm và ngược dấu. Lấy trung bình có trọng số thì hai sai số gần như triệt tiêu, và kết quả chính là công thức Simpson:
+
+<Formula title="Simpson từ trung điểm và hình thang">
+
+$$
+S_{h/2} = \frac{2M_h + T_h}{3}
+$$
+
+</Formula>
+
+**▸ ⚠️ LƯU Ý**
+
+- Bài này viết theo giáo trình vì tài liệu gốc chỉ có tên chương.
+- Nếu $f'' > 0$ (đồ thị lõm lên) thì hình thang cho kết quả lớn hơn, trung điểm cho kết quả nhỏ hơn giá trị đúng. Nếu $f'' < 0$ thì ngược lại.

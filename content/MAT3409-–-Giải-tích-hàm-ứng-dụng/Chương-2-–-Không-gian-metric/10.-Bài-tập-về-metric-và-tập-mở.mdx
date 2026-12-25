@@ -1,0 +1,116 @@
+---
+title: "10. Bài tập về metric và tập mở"
+author: "Trần Đăng Quang Minh"
+description: "Năm bài tập có lời giải: metric tích phân, không gian dãy, phần trong là tập mở, tập hàm bị kẹp, điểm cô lập."
+---
+
+**▸ BÀI 1**
+
+Cho $X = C[a, b]$, đặt $d(f, g) = \displaystyle\int_a^b |f(x) - g(x)|\,dx$. Chứng minh $(X, d)$ là không gian metric.
+
+**Lời giải.** Kiểm tra ba tiên đề.
+
+**(i)** $|f(x) - g(x)| \ge 0$ và liên tục trên $[a, b]$ nên $d(f, g) \ge 0$. Nếu $f = g$ thì $d(f, g) = 0$. Ngược lại, giả sử $d(f, g) = 0$ mà $h(x) = |f(x) - g(x)|$ dương tại một điểm $c$. Vì $h$ liên tục nên $h(x) > \dfrac{h(c)}{2}$ trên một đoạn nhỏ chứa $c$ có độ dài $\ell > 0$, do đó $\displaystyle\int_a^b h(x)\,dx \ge \frac{h(c)}{2}\,\ell > 0$. Vô lý. Vậy $f(x) = g(x)$ với mọi $x$.
+
+**(ii)** $|f(x) - g(x)| = |g(x) - f(x)|$ nên $d(f, g) = d(g, f)$.
+
+**(iii)** Với mọi $f, g, h \in X$:
+
+$$
+\begin{aligned}
+d(f, g) &= \int_a^b |f(x) - h(x) + h(x) - g(x)|\,dx \\
+&\le \int_a^b |f(x) - h(x)|\,dx + \int_a^b |h(x) - g(x)|\,dx = d(f, h) + d(h, g)
+\end{aligned}
+$$
+
+Vậy $(X, d)$ là không gian metric. (đpcm)
+
+**▸ BÀI 2**
+
+Cho $X = \Big\{ x = (x_1, x_2, \dots, x_n, \dots) \ \Big|\ \displaystyle\sum_{n=1}^{\infty} x_n^2 < \infty \Big\}$, đặt $d(x, y) = \displaystyle\sqrt{\sum_{n=1}^{\infty} (x_n - y_n)^2}$. Chứng minh $(X, d)$ là không gian metric.
+
+**Lời giải.**
+
+**$d$ xác định:** $(x_n - y_n)^2 \le 2x_n^2 + 2y_n^2$ nên chuỗi $\sum (x_n - y_n)^2$ hội tụ khi $x, y \in X$.
+
+**(i), (ii)** Tổng các số không âm bằng 0 khi và chỉ khi mọi số hạng bằng 0, tức là $x_n = y_n$ với mọi $n$. Tính đối xứng rõ ràng.
+
+**(iii)** Với mỗi $N$, bất đẳng thức tam giác trong $\mathbb{R}^N$ cho
+
+$$
+\sqrt{\sum_{n=1}^{N} (x_n - y_n)^2} \le \sqrt{\sum_{n=1}^{N} (x_n - z_n)^2} + \sqrt{\sum_{n=1}^{N} (z_n - y_n)^2}
+$$
+
+Cho $N \to \infty$ được $d(x, y) \le d(x, z) + d(z, y)$. (đpcm)
+
+Không gian này ký hiệu là $\ell^2$.
+
+**▸ BÀI 3**
+
+Chứng minh phần trong của một tập là tập mở.
+
+**Lời giải.** Có hai tính chất:
+- **(a)** Nếu $A$ mở thì $\operatorname{int} A = A$. Vì $A$ mở nên mọi điểm của $A$ là điểm trong, tức là $A \subset \operatorname{int} A$. Mà luôn có $\operatorname{int} A \subset A$.
+- **(b)** Nếu $A \subset B$ thì $\operatorname{int} A \subset \operatorname{int} B$. Lấy $x_0 \in \operatorname{int} A$, có $B(x_0, r) \subset A \subset B$ nên $x_0 \in \operatorname{int} B$.
+
+Lấy $A$ bất kỳ và $x_0 \in \operatorname{int} A$, có $B(x_0, r) \subset A$. Hình cầu $B(x_0, r)$ là tập mở, nên theo (a) và (b):
+
+$$
+B(x_0, r) = \operatorname{int} B(x_0, r) \subset \operatorname{int} A
+$$
+
+Vậy $x_0$ là điểm trong của $\operatorname{int} A$. Do đó $\operatorname{int} A$ mở. (đpcm)
+
+**▸ BÀI 4**
+
+Cho $X = C[a, b]$, $d(f, g) = \max_{[a, b]} |f(x) - g(x)|$, và $f_1, f_2 \in X$ thỏa mãn $f_1(x) < f_2(x)$ với mọi $x \in [a, b]$. Chứng minh
+
+$$
+G = \{ f \in X \mid f_1(x) < f(x) < f_2(x),\ \forall x \in [a, b] \}
+$$
+
+là tập mở của $X$.
+
+**Lời giải.** Lấy $f_0 \in G$. Hai hàm $f_2 - f_0$ và $f_0 - f_1$ liên tục và dương trên đoạn $[a, b]$ nên đạt giá trị nhỏ nhất dương:
+
+$$
+\alpha = \min_{[a, b]} (f_2(x) - f_0(x)) > 0, \qquad \beta = \min_{[a, b]} (f_0(x) - f_1(x)) > 0
+$$
+
+Đặt $r = \min\{\alpha, \beta\}$. Ta chứng minh $B(f_0, r) \subset G$. Lấy $f \in B(f_0, r)$, với mọi $x \in [a, b]$ có $|f(x) - f_0(x)| < r$, nên
+
+$$
+\begin{aligned}
+f(x) &< f_0(x) + r \le f_0(x) + (f_2(x) - f_0(x)) = f_2(x) \\
+f(x) &> f_0(x) - r \ge f_0(x) - (f_0(x) - f_1(x)) = f_1(x)
+\end{aligned}
+$$
+
+Vậy $f \in G$, suy ra $B(f_0, r) \subset G$. Do đó $G$ mở. (đpcm)
+
+![Dải bán kính r quanh f0 không chạm f1 và f2](/content/MAT3409/C2/tap-g.svg)
+
+**▸ BÀI 5**
+
+Cho $X$ là không gian metric khả ly, $A \subset X$. Điểm $x_0 \in A$ gọi là **điểm cô lập** nếu tồn tại $\delta > 0$ sao cho $B(x_0, \delta) \cap A = \{x_0\}$. Chứng minh tập $C(A)$ các điểm cô lập của $A$ không quá đếm được.
+
+**Lời giải.** Vì $X$ khả ly nên có $D \subset X$ không quá đếm được với $\overline{D} = X$.
+
+Với mỗi $x \in C(A)$, có $r_x > 0$ để $B(x, r_x) \cap A = \{x\}$. Vì $D$ trù mật nên chọn được một điểm $\varphi(x) \in D \cap B\left(x, \frac{r_x}{2}\right)$. Ta được ánh xạ $\varphi : C(A) \to D$.
+
+Chứng minh $\varphi$ là đơn ánh. Lấy $x_1 \ne x_2$ trong $C(A)$, giả sử $r_{x_1} \le r_{x_2}$. Phản chứng, giả sử $\varphi(x_1) = \varphi(x_2) = z$. Khi đó
+
+$$
+d(x_1, x_2) \le d(x_1, z) + d(z, x_2) < \frac{r_{x_1}}{2} + \frac{r_{x_2}}{2} \le r_{x_2}
+$$
+
+nên $x_1 \in B(x_2, r_{x_2}) \cap A = \{x_2\}$, tức là $x_1 = x_2$. Vô lý.
+
+Vậy $\varphi$ là đơn ánh vào tập không quá đếm được $D$, suy ra $C(A)$ không quá đếm được. (đpcm)
+
+![Các hình cầu bán kính một nửa quanh các điểm cô lập không cắt nhau](/content/MAT3409/C2/diem-co-lap.svg)
+
+**▸ ⚠️ LƯU Ý**
+
+- **Bài 1:** bước $d(f, g) = 0 \implies f = g$ cần tính liên tục. Với hàm chỉ khả tích thì sai, vì có thể đổi giá trị tại một điểm mà tích phân không đổi.
+- **Bài 4:** đánh giá đúng là $f_0 - f_1 \ge r$ (tài liệu gốc ghi dấu $>$), dấu bằng xảy ra được tại điểm đạt min.

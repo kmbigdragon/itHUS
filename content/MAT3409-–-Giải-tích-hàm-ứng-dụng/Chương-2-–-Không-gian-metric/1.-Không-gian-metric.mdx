@@ -1,0 +1,108 @@
+---
+title: "1. Không gian metric"
+author: "Trần Đăng Quang Minh"
+description: "Định nghĩa khoảng cách, không gian metric, các ví dụ trên R, Rⁿ, C[a, b], metric rời rạc và hình cầu mở, hình cầu đóng."
+---
+
+**▸ KHOẢNG CÁCH**
+
+<Formula title="Định nghĩa 1.1: Khoảng cách (metric)">
+
+Cho $X$ là một tập tùy ý. Ánh xạ $d : X \times X \to \mathbb{R}$ là một **khoảng cách** trên $X$ nếu với mọi $x, y, z \in X$:
+
+- (i) $d(x, y) \ge 0$, và $d(x, y) = 0 \iff x = y$.
+- (ii) $d(x, y) = d(y, x)$.
+- (iii) $d(x, y) \le d(x, z) + d(z, y)$ (bất đẳng thức tam giác).
+
+</Formula>
+
+**Định nghĩa 1.2.** Tập $X$ cùng với một khoảng cách $d$ trên nó gọi là **không gian metric**, ký hiệu $(X, d)$.
+
+![Đi từ x đến y qua z không ngắn hơn đi thẳng](/content/MAT3409/C2/bat-dang-thuc-tam-giac.svg)
+
+**▸ VÍ DỤ 1: ĐƯỜNG THẲNG THỰC**
+
+$X = \mathbb{R}$, $d(x, y) = |x - y|$. Tiên đề (i), (ii) rõ ràng. Tiên đề (iii):
+
+$$
+|x - y| = |(x - z) + (z - y)| \le |x - z| + |z - y|
+$$
+
+**▸ VÍ DỤ 2: METRIC RỜI RẠC**
+
+$X$ là tập tùy ý, đặt
+
+$$
+d(x, y) = \begin{cases} 1 & (x \ne y) \\ 0 & (x = y) \end{cases}
+$$
+
+Tiên đề (iii): nếu $x = y$ thì vế trái bằng 0. Nếu $x \ne y$ thì $z$ phải khác ít nhất một trong hai điểm, nên vế phải ít nhất bằng 1.
+
+**▸ VÍ DỤ 3: KHÔNG GIAN EUCLID**
+
+$X = \mathbb{R}^n$, với $x = (x_1, \dots, x_n)$, $y = (y_1, \dots, y_n)$:
+
+<Formula title="Khoảng cách Euclid">
+
+$$
+d(x, y) = \sqrt{\sum_{i=1}^{n} (x_i - y_i)^2}
+$$
+
+</Formula>
+
+Chứng minh tiên đề (iii). Dùng bất đẳng thức Cauchy-Schwarz $\displaystyle\sum |x_i y_i| \le \sqrt{\sum x_i^2} \sqrt{\sum y_i^2}$, ta có
+
+$$
+\begin{aligned}
+\sum_{i=1}^n (x_i + y_i)^2 &= \sum_{i=1}^n x_i^2 + 2\sum_{i=1}^n x_i y_i + \sum_{i=1}^n y_i^2 \\
+&\le \sum_{i=1}^n x_i^2 + 2\sqrt{\sum_{i=1}^n x_i^2}\sqrt{\sum_{i=1}^n y_i^2} + \sum_{i=1}^n y_i^2
+= \left( \sqrt{\sum_{i=1}^n x_i^2} + \sqrt{\sum_{i=1}^n y_i^2} \right)^2
+\end{aligned}
+$$
+
+Lấy căn hai vế rồi thay $x_i$ bởi $x_i - z_i$, $y_i$ bởi $z_i - y_i$:
+
+$$
+\sqrt{\sum_{i=1}^n (x_i - y_i)^2} \le \sqrt{\sum_{i=1}^n (x_i - z_i)^2} + \sqrt{\sum_{i=1}^n (z_i - y_i)^2}
+$$
+
+**▸ VÍ DỤ 4: KHÔNG GIAN HÀM LIÊN TỤC**
+
+$X = C[a, b]$ là tập các hàm liên tục trên $[a, b]$. Hai khoảng cách hay gặp:
+
+$$
+d_{\max}(f, g) = \max_{[a, b]} |f(x) - g(x)|, \qquad
+d_1(f, g) = \int_a^b |f(x) - g(x)|\,dx
+$$
+
+![So sánh khoảng cách lớn nhất và khoảng cách tích phân giữa hai hàm](/content/MAT3409/C2/khoang-cach-ham.svg)
+
+Cùng một tập nhưng khác khoảng cách thì thành hai không gian metric khác nhau. Nếu không nói gì thêm, $C[a, b]$ đi với $d_{\max}$.
+
+**▸ HÌNH CẦU**
+
+<Formula title="Định nghĩa 1.3: Hình cầu và mặt cầu">
+
+$$
+\begin{aligned}
+B(x_0, r) &= \{ x \in X \mid d(x, x_0) < r \} \\
+B'(x_0, r) &= \{ x \in X \mid d(x, x_0) \le r \} \\
+S(x_0, r) &= \{ x \in X \mid d(x, x_0) = r \}
+\end{aligned}
+$$
+
+</Formula>
+
+Lần lượt là hình cầu **mở**, hình cầu **đóng** và **mặt cầu** tâm $x_0$, bán kính $r > 0$.
+
+- Trong $\mathbb{R}$: $B(x_0, r) = (x_0 - r, x_0 + r)$.
+- Trong $\mathbb{R}^3$, $x_0 = (a, b, c)$: $B(x_0, r) = \{ (x, y, z) \mid (x - a)^2 + (y - b)^2 + (z - c)^2 < r^2 \}$.
+
+Hình cầu không nhất thiết phải tròn, hình dạng phụ thuộc vào khoảng cách:
+
+![Hình cầu mở bán kính 1 trong bốn không gian metric](/content/MAT3409/C2/hinh-cau-mo.svg)
+
+**▸ ⚠️ LƯU Ý**
+
+- Khi kiểm tra một ánh xạ có phải khoảng cách không, tiên đề (iii) thường là phần khó nhất. Đừng quên chiều $d(x, y) = 0 \implies x = y$ ở tiên đề (i).
+- Trong ví dụ 1 của tài liệu gốc, bất đẳng thức tam giác bị in ngược dấu ($\ge$). Dấu đúng là $\le$.

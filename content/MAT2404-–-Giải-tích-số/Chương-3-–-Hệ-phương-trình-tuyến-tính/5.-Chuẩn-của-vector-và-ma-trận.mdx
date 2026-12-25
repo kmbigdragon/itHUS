@@ -1,0 +1,94 @@
+---
+title: "5. Chuẩn của vector và ma trận"
+author: "Trần Đăng Quang Minh"
+description: "Định nghĩa chuẩn, ba chuẩn vector 1, 2, vô cùng và ba chuẩn ma trận tương ứng, kèm hình minh họa và ví dụ tính."
+---
+
+Muốn nói một dãy vector tiến về nghiệm, cần một cách đo độ dài. Chuẩn làm việc đó.
+
+**▸ ĐỊNH NGHĨA**
+
+Cho $V$ là không gian vector. Ánh xạ $\lVert \cdot \rVert : V \to \mathbb{R}$ gọi là **chuẩn** nếu với mọi $x, y \in V$, $\lambda \in \mathbb{R}$:
+- $\lVert x \rVert \ge 0$, và $\lVert x \rVert = 0 \iff x = 0$.
+- $\lVert \lambda x \rVert = |\lambda| \cdot \lVert x \rVert$.
+- $\lVert x + y \rVert \le \lVert x \rVert + \lVert y \rVert$.
+
+**▸ CHUẨN CỦA VECTOR**
+
+Với $x \in \mathbb{R}^n$ và $p \ge 1$ có chuẩn $p$:
+
+$$
+\lVert x \rVert_p = \left( \sum_{i=1}^{n} |x_i|^p \right)^{1/p}
+$$
+
+Ba chuẩn dùng nhiều nhất:
+
+<Formula title="Ba chuẩn vector">
+
+$$
+\lVert x \rVert_1 = \sum_{i=1}^{n} |x_i|, \qquad
+\lVert x \rVert_2 = \sqrt{\sum_{i=1}^{n} x_i^2}, \qquad
+\lVert x \rVert_\infty = \max_{i} |x_i|
+$$
+
+</Formula>
+
+![Tập các vector có chuẩn bằng 1 của ba chuẩn trong mặt phẳng](/content/MAT2404/C3/ba-chuan-vector.svg)
+
+**▸ CHUẨN CỦA MA TRẬN**
+
+Với ma trận thực $A$ vuông cỡ $n$, ba chuẩn tương ứng là:
+
+<Formula title="Chuẩn theo hàng">
+
+$$
+\lVert A \rVert_\infty = \max_{i} \sum_{j=1}^{n} |a_{ij}|
+$$
+
+</Formula>
+
+<Formula title="Chuẩn theo cột">
+
+$$
+\lVert A \rVert_1 = \max_{j} \sum_{i=1}^{n} |a_{ij}|
+$$
+
+</Formula>
+
+<Formula title="Chuẩn 2 (chuẩn phổ)">
+
+$$
+\lVert A \rVert_2 = \sqrt{\max_{j} \lambda_j(A^T A)}
+$$
+
+</Formula>
+
+Trong đó $\lambda_j(A^T A)$ là các giá trị riêng của ma trận $A^T A$.
+
+**▸ VÍ DỤ**
+
+$$
+A = \begin{pmatrix} 1 & -2 & 3 \\ 4 & 0 & -1 \\ -2 & 6 & 1 \end{pmatrix}
+$$
+
+![Tính chuẩn theo hàng và chuẩn theo cột của ma trận A](/content/MAT2404/C3/chuan-ma-tran.svg)
+
+Chuẩn 2 phải tính giá trị riêng lớn nhất của $A^T A$, kết quả là $\lVert A \rVert_2 \approx 6{,}89$.
+
+**▸ TÍNH CHẤT HAY DÙNG**
+
+<Formula title="Chuẩn ma trận tương thích với chuẩn vector">
+
+$$
+\lVert Ax \rVert_p \le \lVert A \rVert_p \cdot \lVert x \rVert_p, \qquad
+\lVert AB \rVert_p \le \lVert A \rVert_p \cdot \lVert B \rVert_p
+$$
+
+</Formula>
+
+Nhờ tính chất này, $\lVert B \rVert < 1$ thì phép nhân với $B$ làm mọi vector ngắn lại. Đó là lý do phương pháp lặp ở các bài sau hội tụ.
+
+**▸ ⚠️ LƯU Ý**
+
+- Với $0 < p < 1$, công thức chuẩn $p$ không thỏa mãn bất đẳng thức tam giác nên không phải là chuẩn.
+- Mẹo nhớ: chỉ số $\infty$ nằm ngang nên cộng theo **hàng**, chỉ số 1 đứng thẳng nên cộng theo **cột**.

@@ -1,0 +1,69 @@
+---
+title: "4. Phân tích Cholesky"
+author: "Trần Đăng Quang Minh"
+description: "Phân tích Cholesky A = SᵀS cho ma trận đối xứng xác định dương: công thức tính S, giải hệ hai bước và ví dụ số."
+---
+
+**▸ ĐIỀU KIỆN**
+
+Ma trận $A$ phải **đối xứng** ($A^T = A$) và **xác định dương** ($x^T A x > 0$ với mọi $x \ne 0$). Khi đó tồn tại ma trận tam giác trên $S$ sao cho:
+
+<Formula title="Phân tích Cholesky">
+
+$$
+A = S^T S, \qquad s_{ij} = 0 \ \ (i > j)
+$$
+
+</Formula>
+
+So với LU, chỉ cần tính và lưu một ma trận $S$, số phép tính khoảng $\dfrac{1}{3}n^3$, bằng một nửa.
+
+**▸ CÔNG THỨC TÍNH S**
+
+Nhân $S^T S$ rồi so từng phần tử với $A$. Tính lần lượt từng hàng $i = 1, 2, \dots, n$:
+
+<Formula title="Các phần tử của S">
+
+$$
+s_{ii} = \sqrt{a_{ii} - \sum_{k=1}^{i-1} s_{ki}^2}, \qquad
+s_{ij} = \frac{1}{s_{ii}} \left( a_{ij} - \sum_{k=1}^{i-1} s_{ki} s_{kj} \right), \quad j > i
+$$
+
+</Formula>
+
+Hàng đầu tiên: $s_{11} = \sqrt{a_{11}}$ và $s_{1j} = \dfrac{a_{1j}}{s_{11}}$.
+
+**▸ GIẢI HỆ**
+
+$Ax = b$ trở thành $S^T S x = b$. Đặt $y = Sx$:
+
+- **Bước 1 (thế xuôi):** giải $S^T y = b$:
+  $$
+  y_1 = \frac{b_1}{s_{11}}, \qquad y_k = \frac{1}{s_{kk}} \left( b_k - \sum_{j=1}^{k-1} s_{jk} y_j \right), \quad k = 2, \dots, n
+  $$
+- **Bước 2 (thế ngược):** giải $Sx = y$:
+  $$
+  x_n = \frac{y_n}{s_{nn}}, \qquad x_k = \frac{1}{s_{kk}} \left( y_k - \sum_{j=k+1}^{n} s_{kj} x_j \right), \quad k = n - 1, \dots, 1
+  $$
+
+**▸ VÍ DỤ**
+
+Giải hệ
+
+$$
+\begin{pmatrix} 4 & 2 & 2 \\ 2 & 5 & 3 \\ 2 & 3 & 6 \end{pmatrix} x = \begin{pmatrix} 8 \\ 10 \\ 11 \end{pmatrix}
+$$
+
+**▸ MINH HỌA TỪNG BƯỚC**
+
+![Tính ma trận S của phân tích Cholesky theo từng hàng](/content/MAT2404/C3/cholesky.svg)
+
+- **Thế xuôi $S^T y = b$:** $y_1 = \dfrac{8}{2} = 4$, $y_2 = \dfrac{10 - 1 \cdot 4}{2} = 3$, $y_3 = \dfrac{11 - 1 \cdot 4 - 1 \cdot 3}{2} = 2$.
+- **Thế ngược $Sx = y$:** $x_3 = \dfrac{2}{2} = 1$, $x_2 = \dfrac{3 - 1 \cdot 1}{2} = 1$, $x_1 = \dfrac{4 - 1 \cdot 1 - 1 \cdot 1}{2} = 1$.
+
+Nghiệm của hệ là $x = (1, 1, 1)^T$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Nếu gặp số âm hoặc bằng 0 dưới dấu căn thì $A$ không xác định dương. Đây cũng là một cách kiểm tra tính xác định dương.
+- Công thức hàng đầu là $s_{1j} = \dfrac{a_{1j}}{s_{11}}$, không phải $\dfrac{a_{1j}}{a_{11}}$ như trong tài liệu gốc.

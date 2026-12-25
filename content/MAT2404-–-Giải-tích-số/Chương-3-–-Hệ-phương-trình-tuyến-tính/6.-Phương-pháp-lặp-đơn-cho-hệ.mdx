@@ -1,0 +1,95 @@
+---
+title: "6. Phương pháp lặp đơn cho hệ"
+author: "Trần Đăng Quang Minh"
+description: "Đưa hệ Ax = b về dạng x = Bx + g bằng phép tách A = M − N, điều kiện hội tụ ‖B‖ < 1 và hai công thức ước lượng sai số."
+---
+
+**▸ Ý TƯỞNG**
+
+Giống lặp đơn cho phương trình một ẩn: đưa hệ $Ax = b$ về dạng $x = Bx + g$, chọn $x^{(0)}$ rồi lặp.
+
+<Formula title="Công thức lặp">
+
+$$
+x^{(n+1)} = B x^{(n)} + g
+$$
+
+</Formula>
+
+**▸ TÁCH MA TRẬN**
+
+Viết $A = M - N$ với $M$ là ma trận dễ nghịch đảo. Khi đó:
+
+$$
+\begin{aligned}
+Ax = b &\iff (M - N)x = b \\
+&\iff Mx = Nx + b \\
+&\iff x = M^{-1}N x + M^{-1}b
+\end{aligned}
+$$
+
+<Formula title="Ma trận lặp và vector tự do">
+
+$$
+B = M^{-1}N, \qquad g = M^{-1}b
+$$
+
+</Formula>
+
+Mỗi cách chọn $M$ cho một phương pháp:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phương pháp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$M$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách tính $x^{(n+1)}$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Jacobi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phần đường chéo $D$ của $A$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chia cho các phần tử đường chéo</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Gauss-Seidel</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phần tam giác dưới của $A$ (kể cả đường chéo)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thế xuôi</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ĐỊNH LÝ HỘI TỤ**
+
+Nếu $\lVert B \rVert_p \le L < 1$ theo một chuẩn $p$ nào đó thì hệ $Ax = b$ có nghiệm duy nhất $x^*$, và dãy $x^{(n)}$ hội tụ đến $x^*$ với mọi $x^{(0)}$. Sai số được đánh giá bởi:
+
+<Formula title="Ước lượng tiên nghiệm">
+
+$$
+\lVert x^{(n)} - x^* \rVert_p \le \frac{L^n}{1 - L} \lVert x^{(1)} - x^{(0)} \rVert_p
+$$
+
+</Formula>
+
+<Formula title="Ước lượng hậu nghiệm">
+
+$$
+\lVert x^{(n)} - x^* \rVert_p \le \frac{L}{1 - L} \lVert x^{(n)} - x^{(n-1)} \rVert_p
+$$
+
+</Formula>
+
+**Vì sao hội tụ?** Trừ hai đẳng thức $x^{(n)} = Bx^{(n-1)} + g$ và $x^* = Bx^* + g$:
+
+$$
+\lVert x^{(n)} - x^* \rVert = \lVert B(x^{(n-1)} - x^*) \rVert \le L \lVert x^{(n-1)} - x^* \rVert \le \dots \le L^n \lVert x^{(0)} - x^* \rVert \to 0
+$$
+
+**▸ ⚠️ LƯU Ý**
+
+- Chỉ cần **một** chuẩn cho $\lVert B \rVert < 1$ là đủ. Thử $\lVert B \rVert_\infty$ không được thì thử $\lVert B \rVert_1$.
+- $\lVert B \rVert \ge 1$ chưa có nghĩa là phân kỳ. Điều kiện cần và đủ là mọi giá trị riêng của $B$ có trị tuyệt đối nhỏ hơn 1.
+- Khi dùng công thức sai số, chuẩn của vector và chuẩn dùng để tính $L$ phải là cùng một loại.

@@ -1,0 +1,87 @@
+---
+title: "4. Khai triển trực giao"
+author: "Trần Đăng Quang Minh"
+description: "Vuông góc trong không gian Hilbert, phần bù trực giao và định lý khai triển trực giao x = y + z có chứng minh."
+---
+
+**▸ SỰ VUÔNG GÓC**
+
+<Formula title="Định nghĩa: Vuông góc">
+
+Cho $X$ là không gian Hilbert.
+
+- $x$ **vuông góc** với $y$, ký hiệu $x \perp y$, nếu $(x, y) = 0$.
+- $M \perp N$ nếu $m \perp n$ với mọi $m \in M$, $n \in N$.
+- $x \perp M$ nếu $x \perp y$ với mọi $y \in M$.
+
+</Formula>
+
+Nếu $x \perp y$ thì có định lý Pythagoras: $\lVert x + y \rVert^2 = \lVert x \rVert^2 + \lVert y \rVert^2$.
+
+**▸ PHẦN BÙ TRỰC GIAO**
+
+<Formula title="Định nghĩa: Phần bù trực giao">
+
+Cho $M \subset X$, đặt
+$$
+M^\perp = \{ x \in X \mid x \perp M \}
+$$
+Nếu $M$ là không gian con đóng của $X$ thì $M^\perp$ gọi là **phần bù trực giao** của $M$.
+
+</Formula>
+
+**Nhận xét:** $M^\perp$ luôn là không gian con đóng. Nếu $M$ là không gian con thì $M \cap M^\perp = \{\theta\}$, vì $x$ thuộc cả hai thì $(x, x) = 0$.
+
+**▸ ĐỊNH LÝ KHAI TRIỂN TRỰC GIAO**
+
+<Formula title="Định lý">
+
+Cho $X$ là không gian Hilbert, $M$ là không gian con **đóng** của $X$. Khi đó mỗi $x \in X$ viết được **duy nhất** dưới dạng
+$$
+x = y + z, \qquad y \in M,\ z \in M^\perp
+$$
+tức là $X = M \oplus M^\perp$.
+
+</Formula>
+
+$y$ gọi là hình chiếu của $x$ lên $M$, cũng là điểm của $M$ gần $x$ nhất.
+
+![Tách x thành phần nằm trong M và phần vuông góc với M](/content/MAT3409/C3/khai-trien-truc-giao.svg)
+
+**▸ CHỨNG MINH**
+
+Đề cương chỉ yêu cầu phát biểu định lý. Chứng minh dưới đây viết thêm để tham khảo.
+
+**Bước 1: có điểm gần nhất.** Đặt $\rho = \inf_{m \in M} \lVert x - m \rVert$. Lấy $y_n \in M$ với $\lVert x - y_n \rVert \to \rho$. Áp dụng đẳng thức hình bình hành $\lVert u + v \rVert^2 + \lVert u - v \rVert^2 = 2\lVert u \rVert^2 + 2\lVert v \rVert^2$ cho $u = x - y_n$, $v = x - y_m$:
+
+$$
+\lVert y_n - y_m \rVert^2 = 2\lVert x - y_n \rVert^2 + 2\lVert x - y_m \rVert^2 - 4\left\lVert x - \frac{y_n + y_m}{2} \right\rVert^2
+$$
+
+Vì $\dfrac{y_n + y_m}{2} \in M$ nên số hạng cuối ít nhất bằng $4\rho^2$. Vậy $\lVert y_n - y_m \rVert^2 \le 2\lVert x - y_n \rVert^2 + 2\lVert x - y_m \rVert^2 - 4\rho^2 \to 0$, tức là $\{y_n\}$ là dãy cơ bản. $X$ đầy đủ và $M$ đóng nên $y_n \to y \in M$, và $\lVert x - y \rVert = \rho$.
+
+**Bước 2: $z = x - y$ vuông góc với $M$.** Lấy $m \in M$, $m \ne \theta$, đặt $\lambda = \dfrac{(z, m)}{(m, m)}$. Vì $y + \lambda m \in M$ nên
+
+$$
+\rho^2 \le \lVert x - (y + \lambda m) \rVert^2 = \lVert z - \lambda m \rVert^2 = \lVert z \rVert^2 - \frac{|(z, m)|^2}{(m, m)} = \rho^2 - \frac{|(z, m)|^2}{(m, m)}
+$$
+
+Suy ra $(z, m) = 0$. Vậy $z \in M^\perp$.
+
+**Bước 3: duy nhất.** Nếu $x = y + z = y' + z'$ thì $y - y' = z' - z$ thuộc cả $M$ và $M^\perp$, nên bằng $\theta$. (đpcm)
+
+**▸ VÍ DỤ**
+
+Trong $\mathbb{R}^3$, $M$ là mặt phẳng $x_1 + x_2 + x_3 = 0$. Tách $x = (3, 1, 2)$.
+
+- $M^\perp$ là đường thẳng sinh bởi $n = (1, 1, 1)$.
+- $z = \dfrac{(x, n)}{(n, n)}\,n = \dfrac{6}{3}(1, 1, 1) = (2, 2, 2)$.
+- $y = x - z = (1, -1, 0)$.
+
+Kiểm tra: $1 - 1 + 0 = 0$ nên $y \in M$, và $(y, z) = 2 - 2 + 0 = 0$.
+
+Cũng cách làm này, bài toán [bình phương tối thiểu](/subjects/mat2404-giai-tich-so/chuong-5-xap-xi-binh-phuong-toi-thieu/1-bai-toan-binh-phuong-toi-thieu) chiếu vector dữ liệu lên không gian cột của ma trận.
+
+**▸ ⚠️ LƯU Ý**
+
+Phải có $M$ đóng. Nếu $M$ không đóng, chẳng hạn $M$ trù mật trong $X$ và $M \ne X$, thì $M^\perp = \{\theta\}$ và $M \oplus M^\perp = M \ne X$. Trong không gian hữu hạn chiều mọi không gian con đều đóng nên không phải lo điều này.

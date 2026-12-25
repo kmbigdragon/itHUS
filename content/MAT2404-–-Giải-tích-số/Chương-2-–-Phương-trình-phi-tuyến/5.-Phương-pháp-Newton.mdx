@@ -1,0 +1,158 @@
+---
+title: "5. Phương pháp Newton"
+author: "Trần Đăng Quang Minh"
+description: "Phương pháp Newton (tiếp tuyến): chọn điểm Fourier, công thức lặp, sai số, ví dụ eˣ + x² = 10 và so sánh bốn phương pháp."
+---
+
+**▸ Ý TƯỞNG**
+
+Tại $x_n$, thay đồ thị bằng tiếp tuyến của nó. Giao điểm của tiếp tuyến với trục $Ox$ là $x_{n+1}$. Phương pháp này còn gọi là phương pháp tiếp tuyến.
+
+Tiếp tuyến tại $x_n$ có phương trình $y = f(x_n) + f'(x_n)(x - x_n)$. Cho $y = 0$ ta được:
+
+<Formula title="Công thức lặp Newton">
+
+$$
+x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}
+$$
+
+</Formula>
+
+**▸ THUẬT TOÁN**
+
+Giả sử $(a, b)$ là khoảng phân ly nghiệm, $f'(x)$ và $f''(x)$ không đổi dấu trên $[a, b]$.
+
+- **Bước 1:** Chọn $x_0$ là điểm Fourier, tức là $f(x_0) \cdot f''(x_0) > 0$.
+- **Bước 2:** Tính $x_{n+1} = x_n - \dfrac{f(x_n)}{f'(x_n)}$.
+- **Bước 3:** Dừng khi cận sai số không quá $\varepsilon$.
+
+**▸ SỰ HỘI TỤ VÀ SAI SỐ**
+
+Nếu $f(a) \cdot f(b) < 0$, $f'$ và $f''$ không đổi dấu trên $[a, b]$, $x_0 \in [a, b]$ là điểm Fourier thì dãy $\{x_n\}$ hội tụ đến nghiệm $x^*$, và:
+
+<Formula title="Sai số của phương pháp Newton">
+
+$$
+|x_n - x^*| \le \frac{M}{2m} (x_n - x_{n-1})^2, \qquad m = \min_{[a, b]} |f'(x)| > 0, \quad M = \max_{[a, b]} |f''(x)|
+$$
+
+</Formula>
+
+Sai số tỉ lệ với **bình phương** bước nhảy, nên khi đã gần nghiệm thì số chữ số đúng tăng gần gấp đôi sau mỗi bước.
+
+**▸ MINH HỌA TỪNG BƯỚC**
+
+![Ba tiếp tuyến liên tiếp và bảng sai số của phương pháp Newton](/content/MAT2404/C2/newton.svg)
+
+**▸ VÍ DỤ**
+
+Chứng minh $(1, 2)$ là khoảng phân ly nghiệm của phương trình $e^x + x^2 - 10 = 0$, rồi tìm nghiệm gần đúng với sai số không quá $0{,}00001$.
+
+- **Bước 1 (khoảng phân ly):** $f(1) \cdot f(2) = (e - 9)(e^2 - 6) < 0$ và $f'(x) = e^x + 2x > 0$ trên $(1, 2)$.
+- **Bước 2 (điểm Fourier):** $f''(x) = e^x + 2 > 0$ và $f(2) = e^2 - 6 > 0$ nên chọn $x_0 = 2$.
+- **Bước 3 (sai số):** $m = f'(1) = e + 2$, $M = f''(2) = e^2 + 2$ nên
+  $$
+  \Delta_{x_n} \le \frac{e^2 + 2}{2(e + 2)} (x_n - x_{n-1})^2
+  $$
+- **Bước 4 (lặp):**
+  $$
+  x_{n+1} = x_n - \frac{e^{x_n} + x_n^2 - 10}{e^{x_n} + 2x_n}
+  $$
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cận sai số</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1{,}87804$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}0148$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1{,}87146$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}00004$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1{,}87145$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3{,}2 \cdot 10^{-10} \le 0{,}00001$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Vậy nghiệm gần đúng là $x \approx 1{,}87145$.
+
+**▸ BẤM MÁY**
+
+$$
+X = X + 1 : B = A : A = A - \frac{f(A)}{f'(A)} : C = \frac{M}{2m}(A - B)^2
+$$
+
+Bấm CALC với $X = 0$, $A = x_0$. Ở bước $X = n$ thì $A$ là $x_n$ và $C$ là cận sai số.
+
+**▸ CHỌN ĐIỂM ĐẦU**
+
+Chọn $x_0$ tùy tiện có thể làm dãy văng ra rất xa hoặc không hội tụ. Với $f(x) = x^3 - x - 1$ mà lấy $x_0 = 0{,}6$ thì $x_1 \approx 17{,}9$.
+
+![Tiếp tuyến gần nằm ngang tại 0,6 đẩy x1 ra tới 17,9](/content/MAT2404/C2/newton-diem-dau-xau.svg)
+
+**▸ SO SÁNH BỐN PHƯƠNG PHÁP**
+
+![Sai số theo số bước lặp của chia đôi, dây cung, lặp đơn và Newton](/content/MAT2404/C2/so-sanh-toc-do.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phương pháp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cần đạo hàm?</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Điểm bắt đầu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tốc độ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chia đôi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cả đoạn $[a, b]$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cận sai số giảm $1/2$ mỗi bước</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Dây cung</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chỉ để xét dấu và sai số</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đầu không phải điểm Fourier</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bậc 1</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Lặp đơn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Để tìm $L$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bất kỳ trong $[a, b]$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bậc 1, $L$ càng nhỏ càng nhanh</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Newton</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Có, ở mỗi bước</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Điểm Fourier</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bậc 2</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Trong tài liệu gốc, cận sai số ở bước 3 ghi là $9{,}9497 \cdot 10^{-9}$. Số đó có được khi làm tròn $x_2$, $x_3$ đến 4 chữ số thập phân rồi mới trừ. Tính bằng giá trị đầy đủ thì được $3{,}2 \cdot 10^{-10}$. Kết luận không đổi.
+- Bấm máy phải là $f(A)$ chia $f'(A)$, viết ngược là sai.

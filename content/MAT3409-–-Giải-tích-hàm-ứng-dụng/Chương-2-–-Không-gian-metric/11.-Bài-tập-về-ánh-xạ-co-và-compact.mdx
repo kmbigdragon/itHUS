@@ -1,0 +1,143 @@
+---
+title: "11. Bài tập về ánh xạ co và compact"
+author: "Trần Đăng Quang Minh"
+description: "Năm bài tập có lời giải: lũy thừa của ánh xạ là ánh xạ co, phép đẳng cự, khoảng cách compact và đóng, điểm bất động."
+---
+
+**▸ BÀI 6**
+
+Cho $X$ là không gian đầy đủ, $f : X \to X$ thỏa mãn: có $n_0 \in \mathbb{N}^*$ và $0 \le \alpha < 1$ sao cho
+
+$$
+d(f^{(n_0)}(x), f^{(n_0)}(y)) \le \alpha\, d(x, y), \quad \forall x, y \in X
+$$
+
+trong đó $f^{(k)}$ là $f$ lặp $k$ lần. Chứng minh tồn tại duy nhất $x^* = f(x^*)$, và $x^* = \displaystyle\lim_{k \to \infty} f^{(k)}(x_0)$ với mọi $x_0 \in X$.
+
+**Lời giải.** Đặt $\varphi = f^{(n_0)}$. Theo giả thiết $\varphi$ là ánh xạ co trên không gian đầy đủ, nên có duy nhất $x^*$ với $\varphi(x^*) = x^*$.
+
+**Tồn tại.** $\varphi(f(x^*)) = f^{(n_0 + 1)}(x^*) = f(\varphi(x^*)) = f(x^*)$. Vậy $f(x^*)$ cũng là điểm bất động của $\varphi$. Do tính duy nhất, $f(x^*) = x^*$.
+
+**Duy nhất.** Nếu $f(y^*) = y^*$ thì $\varphi(y^*) = f^{(n_0)}(y^*) = y^*$, nên $y^* = x^*$.
+
+**Giới hạn.** Chia $k = q n_0 + r$ với $0 \le r < n_0$. Khi đó $f^{(k)}(x_0) = \varphi^{(q)}(f^{(r)}(x_0))$, nên
+
+$$
+d(f^{(k)}(x_0), x^*) = d(\varphi^{(q)}(f^{(r)}(x_0)), \varphi^{(q)}(x^*)) \le \alpha^q \max_{0 \le r < n_0} d(f^{(r)}(x_0), x^*)
+$$
+
+Khi $k \to \infty$ thì $q \to \infty$, vế phải tiến về 0. (đpcm)
+
+**Ví dụ:** $f(x) = \cos x$ trên $\mathbb{R}$ không phải ánh xạ co, vì $|f'(x)| = |\sin x|$ đạt giá trị 1. Nhưng $f^{(2)}(x) = \cos(\cos x)$ có $|(f^{(2)})'(x)| = |\sin(\cos x)| \cdot |\sin x| \le \sin 1 < 1$, nên là ánh xạ co. Vậy lặp $\cos$ từ số thực nào cũng ra $0{,}739085\dots$
+
+**▸ BÀI 7**
+
+Cho $X$ là không gian metric compact, $f : X \to X$ là phép đẳng cự: $d(f(x), f(y)) = d(x, y)$ với mọi $x, y$. Chứng minh $f$ là song ánh.
+
+**Lời giải.**
+
+**Đơn ánh.** Nếu $f(x) = f(y)$ thì $d(x, y) = d(f(x), f(y)) = 0$ nên $x = y$.
+
+**Toàn ánh.** Phản chứng, giả sử có $x_0 \in X \setminus f(X)$. Phép đẳng cự liên tục nên $f(X)$ compact, do đó đóng. Vậy $X \setminus f(X)$ mở, có $B(x_0, r) \subset X \setminus f(X)$.
+
+Lập dãy $x_n = f(x_{n-1})$, $n \ge 1$. Mọi $x_n$ với $n \ge 1$ đều thuộc $f(X)$. Vì $X$ compact nên dãy có dãy con hội tụ, dãy con đó là dãy cơ bản. Vậy có hai chỉ số $n_k < n_{k+1}$ với $d(x_{n_k}, x_{n_{k+1}}) < r$. Đặt $s = n_{k+1} - n_k \ge 1$. Áp dụng tính đẳng cự $n_k$ lần:
+
+$$
+d(x_0, x_s) = d(x_1, x_{s+1}) = \dots = d(x_{n_k}, x_{n_k + s}) = d(x_{n_k}, x_{n_{k+1}}) < r
+$$
+
+Vậy $x_s \in B(x_0, r) \subset X \setminus f(X)$, nhưng $x_s \in f(X)$ vì $s \ge 1$. Vô lý. Do đó $f(X) = X$. (đpcm)
+
+![Quỹ đạo của phép quay luôn trở lại gần điểm xuất phát](/content/MAT3409/C2/dang-cu.svg)
+
+**▸ BÀI 8**
+
+Cho $X$ là không gian metric, $K$ compact, $F$ đóng, cả hai khác rỗng và $K \cap F = \varnothing$. Chứng minh $d(K, F) > 0$.
+
+**Lời giải.** Phản chứng, giả sử $d(K, F) = \inf_{x \in K,\, y \in F} d(x, y) = 0$. Khi đó có $\{x_n\} \subset K$, $\{y_n\} \subset F$ với $d(x_n, y_n) \to 0$.
+
+Vì $K$ compact nên có dãy con $x_{n_k} \to y_0 \in K$. Ta có
+
+$$
+0 \le d(y_{n_k}, y_0) \le d(y_{n_k}, x_{n_k}) + d(x_{n_k}, y_0) \to 0
+$$
+
+nên $y_{n_k} \to y_0$. Vì $F$ đóng nên $y_0 \in F$. Vậy $y_0 \in K \cap F$, trái với giả thiết. (đpcm)
+
+![Hai tập đóng rời nhau vẫn có thể có khoảng cách bằng 0](/content/MAT3409/C2/khoang-cach-k-f.svg)
+
+**▸ BÀI 9**
+
+Cho $X$ là không gian metric compact khác rỗng, $f : X \to X$ thỏa mãn $d(f(x), f(y)) < d(x, y)$ với mọi $x \ne y$. Chứng minh tồn tại duy nhất $x^* = f(x^*)$.
+
+**Lời giải.** Xét hàm $\varphi : X \to \mathbb{R}$, $\varphi(x) = d(f(x), x)$.
+
+**$\varphi$ liên tục.** Cho $x_n \to x_0$. Ta có $d(f(x_n), f(x_0)) \le d(x_n, x_0) \to 0$, nên
+
+$$
+|\varphi(x_n) - \varphi(x_0)| = |d(f(x_n), x_n) - d(f(x_0), x_0)| \le d(f(x_n), f(x_0)) + d(x_n, x_0) \to 0
+$$
+
+**Tồn tại.** Vì $X$ compact và $\varphi$ liên tục nên có $x^* \in X$ để $\varphi(x^*) = \min_{x \in X} \varphi(x)$. Nếu $f(x^*) \ne x^*$ thì
+
+$$
+\varphi(f(x^*)) = d(f(f(x^*)), f(x^*)) < d(f(x^*), x^*) = \varphi(x^*)
+$$
+
+trái với việc $\varphi(x^*)$ nhỏ nhất. Vậy $f(x^*) = x^*$.
+
+**Duy nhất.** Nếu $y^* = f(y^*)$ và $y^* \ne x^*$ thì $d(x^*, y^*) = d(f(x^*), f(y^*)) < d(x^*, y^*)$, vô lý. (đpcm)
+
+**▸ BÀI 10**
+
+Cho $X$ là không gian metric đầy đủ, $f : X \to X$ thỏa mãn $d(f(x), f(y)) < d(x, y)$ với mọi $x \ne y$. Có chắc tồn tại $x^* = f(x^*)$ không?
+
+**Lời giải.** Không. Lấy $X = [1, +\infty)$ với khoảng cách thông thường, là tập đóng trong $\mathbb{R}$ nên đầy đủ, và $f(x) = x + \dfrac{1}{x}$.
+
+- $f(x) \ge 1$ khi $x \ge 1$, nên $f$ biến $X$ vào $X$.
+- Với $x \ne y$ trong $X$ thì $xy > 1$, nên
+  $$
+  |f(x) - f(y)| = \left| x + \frac{1}{x} - y - \frac{1}{y} \right| = |x - y| \cdot \frac{xy - 1}{xy} < |x - y|
+  $$
+- Nếu $x^* = f(x^*)$ thì $\dfrac{1}{x^*} = 0$, vô lý.
+
+Vậy $f$ không có điểm bất động. (đpcm)
+
+![Đồ thị x + 1/x luôn nằm trên đường y = x](/content/MAT3409/C2/khong-co-diem-bat-dong.svg)
+
+**▸ SO SÁNH BA ĐỊNH LÝ ĐIỂM BẤT ĐỘNG**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Không gian $X$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Điều kiện của $f$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Có điểm bất động duy nhất?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đầy đủ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$d(f(x), f(y)) \le \alpha\, d(x, y)$, $\alpha < 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Có (Banach)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Compact</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$d(f(x), f(y)) < d(x, y)$ với $x \ne y$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Có (Bài 9)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đầy đủ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$d(f(x), f(y)) < d(x, y)$ với $x \ne y$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chưa chắc (Bài 10)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- **Bài 6:** tài liệu gốc chưa chứng minh phần giới hạn $x^* = \lim f^{(k)}(x_0)$, ở trên đã bổ sung.
+- **Bài 7:** hiệu chỉ số chỉ cần $s \ge 1$. Nếu bỏ giả thiết compact thì sai: $f(x) = x + 1$ trên $[0, +\infty)$ là đẳng cự nhưng không toàn ánh.
+- **Bài 10:** không gian phải là $[1, +\infty)$, không phải $[1, +\infty]$ như tài liệu gốc.

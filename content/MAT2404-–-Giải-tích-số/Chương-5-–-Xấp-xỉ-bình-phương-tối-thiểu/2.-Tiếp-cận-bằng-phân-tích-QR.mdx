@@ -1,0 +1,92 @@
+---
+title: "2. Tiếp cận bằng phân tích QR"
+author: "Trần Đăng Quang Minh"
+description: "Phân tích QR đầy đủ và rút gọn, vì sao bài toán bình phương tối thiểu đưa về hệ tam giác R̂x = Q̂ᵀb dễ giải."
+---
+
+**▸ PHÂN TÍCH QR**
+
+Cho $A$ cỡ $N \times p$ với $N \ge p$, các cột độc lập tuyến tính. Khi đó $A = QR$, trong đó:
+- $Q$ là ma trận **trực giao** cỡ $N \times N$, tức là $Q^T Q = I$.
+- $R$ là ma trận **tam giác trên** cỡ $N \times p$, các hàng từ $p + 1$ trở đi bằng 0.
+
+**▸ PHÂN TÍCH QR RÚT GỌN**
+
+Các hàng 0 của $R$ làm cho $N - p$ cột cuối của $Q$ không có tác dụng gì. Bỏ chúng đi:
+
+<Formula title="Phân tích QR rút gọn">
+
+$$
+A = \hat{Q} \hat{R}
+$$
+
+</Formula>
+
+- $\hat{Q}$ gồm $p$ cột đầu của $Q$, cùng cỡ với $A$, các cột trực chuẩn: $\hat{Q}^T \hat{Q} = I$.
+- $\hat{R}$ gồm $p$ hàng đầu của $R$, là ma trận vuông tam giác trên cỡ $p$.
+
+![Kích thước các ma trận trong phân tích QR đầy đủ và rút gọn](/content/MAT2404/C5/qr-rut-gon.svg)
+
+**▸ GIẢI BÀI TOÁN BÌNH PHƯƠNG TỐI THIỂU**
+
+Thay $A = \hat{Q}\hat{R}$ vào hệ phương trình chuẩn:
+
+$$
+\begin{aligned}
+A^T A x = A^T b
+&\iff \hat{R}^T \hat{Q}^T \hat{Q} \hat{R} x = \hat{R}^T \hat{Q}^T b \\
+&\iff \hat{R}^T \hat{R} x = \hat{R}^T \hat{Q}^T b
+\end{aligned}
+$$
+
+$\hat{R}$ khả nghịch nên bỏ được $\hat{R}^T$ ở hai vế:
+
+<Formula title="Nghiệm bình phương tối thiểu qua QR">
+
+$$
+\hat{R} x = \hat{Q}^T b
+$$
+
+</Formula>
+
+**▸ THUẬT TOÁN**
+
+- **Bước 1:** Lập ma trận $A$ và vector $b$ từ dữ liệu.
+- **Bước 2:** Tìm phân tích $A = \hat{Q}\hat{R}$ bằng Gram-Schmidt (bài sau).
+- **Bước 3:** Tính $\hat{Q}^T b$.
+- **Bước 4:** Giải hệ tam giác trên $\hat{R}x = \hat{Q}^T b$ bằng thế ngược.
+
+**▸ SO SÁNH HAI CÁCH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hệ phương trình chuẩn</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phân tích QR</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phải giải</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$A^T A x = A^T b$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\hat{R}x = \hat{Q}^T b$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Khối lượng tính</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ít hơn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Khoảng gấp đôi</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ổn định khi làm tròn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Kém hơn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tốt hơn</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+$\hat{Q}$ không phải ma trận vuông (khi $N > p$) nên $\hat{Q}\hat{Q}^T \ne I$. Chỉ có $\hat{Q}^T\hat{Q} = I$.

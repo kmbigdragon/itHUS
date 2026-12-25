@@ -1,0 +1,101 @@
+---
+title: "3. Sự hội tụ và tập đóng"
+author: "Trần Đăng Quang Minh"
+description: "Lân cận, khoảng cách giữa hai tập, đường kính, giới hạn của dãy trong không gian metric và đặc trưng tập đóng bằng dãy."
+---
+
+**▸ LÂN CẬN**
+
+**Định nghĩa 2.1.** Tập $V \subset X$ là **lân cận** của $x_0$ nếu tồn tại hình cầu mở $B(x_0, r) \subset V$. Ví dụ $B(x_0, r)$ là một lân cận của $x_0$.
+
+**▸ KHOẢNG CÁCH GIỮA HAI TẬP VÀ ĐƯỜNG KÍNH**
+
+<Formula title="Định nghĩa 2.2 và 2.3">
+
+$$
+d(A, B) = \inf_{x \in A,\, y \in B} d(x, y), \qquad
+d(x_0, A) = \inf_{y \in A} d(x_0, y), \qquad
+\delta(A) = \sup_{x, y \in A} d(x, y)
+$$
+
+</Formula>
+
+$\delta(A)$ là **đường kính** của $A$. Nếu $\delta(A) < +\infty$ thì $A$ **bị chặn** (giới nội), nếu $\delta(A) = +\infty$ thì $A$ không bị chặn.
+
+![Khoảng cách từ điểm tới tập, giữa hai tập và đường kính](/content/MAT3409/C2/khoang-cach-tap.svg)
+
+**Nhận xét:** $d(A, B) > 0 \implies A \cap B = \varnothing$. Chiều ngược lại sai: $A = (0, 1)$ và $B = (1, 2)$ rời nhau nhưng $d(A, B) = 0$.
+
+**Định nghĩa 2.4.** Cho $(X, d)$ là không gian metric và $Y \subset X$. Khi đó $(Y, d)$ cũng là không gian metric, gọi là **không gian con** của $X$.
+
+**▸ SỰ HỘI TỤ**
+
+<Formula title="Định nghĩa 2.5: Dãy hội tụ">
+
+Dãy $\{x_n\}_{n=1}^{\infty} \subset X$ **hội tụ** đến $x_0 \in X$ nếu $d(x_n, x_0) \to 0$ khi $n \to \infty$, tức là
+$$
+\forall \varepsilon > 0,\ \exists n_0 \in \mathbb{N}^*,\ \forall n > n_0 : \ d(x_n, x_0) < \varepsilon
+$$
+
+</Formula>
+
+Ký hiệu $\displaystyle\lim_{n \to \infty} x_n = x_0$ hoặc $x_n \to x_0$. Dãy không hội tụ gọi là **phân kỳ**.
+
+Điều kiện $d(x_n, x_0) < \varepsilon$ chính là $x_n \in B(x_0, \varepsilon)$: hình cầu nhỏ tới đâu, từ một lúc nào đó dãy cũng nằm trọn bên trong.
+
+![Dãy điểm đi vào các hình cầu nhỏ dần quanh giới hạn](/content/MAT3409/C2/hoi-tu.svg)
+
+**Nhận xét:** nếu dãy hội tụ thì giới hạn là duy nhất. Thật vậy, nếu $x_n \to x_0$ và $x_n \to y_0$ thì $0 \le d(x_0, y_0) \le d(x_0, x_n) + d(x_n, y_0) \to 0$, nên $x_0 = y_0$.
+
+**▸ TẬP ĐÓNG**
+
+<Formula title="Định nghĩa 2.6: Tập đóng">
+
+$F \subset X$ là **tập đóng** nếu phần bù $X \setminus F$ là tập mở.
+
+</Formula>
+
+**Ví dụ** trong $\mathbb{R}$:
+- $[0, 1]$ đóng vì phần bù $(-\infty, 0) \cup (1, +\infty)$ mở.
+- $[0, +\infty)$ đóng vì phần bù $(-\infty, 0)$ mở.
+
+**▸ ĐỊNH LÝ 2.1**
+
+Trong không gian metric $X$:
+- (1) $\varnothing$ và $X$ là tập đóng.
+- (2) Giao của **tùy ý** các tập đóng là tập đóng.
+- (3) Hợp của **hữu hạn** các tập đóng là tập đóng.
+
+**Chứng minh.** Lấy phần bù để đưa về tính chất của tập mở.
+
+**(1)** $X \setminus \varnothing = X$ và $X \setminus X = \varnothing$ đều mở.
+
+**(2)** Với $G_\alpha$ đóng, $X \setminus \bigcap_{\alpha \in I} G_\alpha = \bigcup_{\alpha \in I} (X \setminus G_\alpha)$ là hợp các tập mở nên mở.
+
+**(3)** Với $G_i$ đóng, $X \setminus \bigcup_{i=1}^{n} G_i = \bigcap_{i=1}^{n} (X \setminus G_i)$ là giao hữu hạn các tập mở nên mở. (đpcm)
+
+**▸ ĐỊNH LÝ 2.2**
+
+<Formula title="Đặc trưng tập đóng bằng dãy">
+
+$F$ đóng khi và chỉ khi mọi dãy $\{x_n\} \subset F$ hội tụ đến $x_0 \in X$ đều có $x_0 \in F$.
+
+</Formula>
+
+![Dãy 1/n trong tập đóng và trong tập không đóng](/content/MAT3409/C2/tap-dong.svg)
+
+**Chứng minh.**
+
+$(\Rightarrow)$ Giả sử $F$ đóng, $\{x_n\} \subset F$ và $x_n \to x_0$. Nếu $x_0 \notin F$ thì $x_0$ thuộc tập mở $X \setminus F$, nên có $B(x_0, r) \subset X \setminus F$. Vì $x_n \to x_0$ nên với $n$ đủ lớn $x_n \in B(x_0, r)$, tức là $x_n \notin F$. Vô lý. Vậy $x_0 \in F$.
+
+$(\Leftarrow)$ Phản chứng, giả sử $F$ không đóng, tức là $X \setminus F$ không mở. Khi đó có $x_0 \in X \setminus F$ không phải điểm trong của $X \setminus F$. Với mỗi $n \in \mathbb{N}^*$, $B\left(x_0, \frac{1}{n}\right) \not\subset X \setminus F$ nên chọn được $x_n \in B\left(x_0, \frac{1}{n}\right) \cap F$. Ta có $0 \le d(x_n, x_0) < \frac{1}{n} \to 0$ nên $x_n \to x_0$. Dãy nằm trong $F$ mà giới hạn $x_0 \notin F$, trái giả thiết. (đpcm)
+
+**▸ METRIC RỜI RẠC**
+
+Trong không gian metric rời rạc, mọi tập $A \subset X$ **vừa đóng vừa mở**. Lý do: $B(x, 1) = \{x\}$ nên mỗi tập một điểm là tập mở. Mọi tập là hợp các tập một điểm nên mở, phần bù của nó cũng mở nên nó cũng đóng.
+
+**▸ ⚠️ LƯU Ý**
+
+- "Không mở" không có nghĩa là "đóng". Trong $\mathbb{R}$, $[0, 1)$ không mở cũng không đóng.
+- Để chứng minh một tập **đóng**, dùng Định lý 2.2 thường nhanh hơn dùng phần bù. Để chứng minh **không đóng**, chỉ cần tìm một dãy có giới hạn nằm ngoài tập.
+- Trong tài liệu gốc, công thức đường kính bị thiếu ký hiệu $\sup$.

@@ -1,0 +1,61 @@
+---
+title: "4. Lực lượng của tập hợp"
+author: "Trần Đăng Quang Minh"
+description: "Định nghĩa lực lượng, cách so sánh hai lực lượng và chứng minh không tồn tại tập có lực lượng lớn nhất (Cantor)."
+---
+
+**▸ LỰC LƯỢNG CỦA TẬP HỢP**
+
+Chia các tập hợp thành các lớp, hai tập cùng lớp khi chúng tương đương. Gán cho mỗi lớp một ký hiệu, gọi là **lực lượng** của các tập trong lớp đó. Lực lượng của $A$ ký hiệu là $\overline{\overline{A}}$.
+
+Với tập hữu hạn, lực lượng là số phần tử. Với tập vô hạn, gọi $\mathfrak{a}$ là lực lượng của tập đếm được, $\mathfrak{c}$ là lực lượng continuum:
+
+$$
+\overline{\overline{\mathbb{N}^*}} = \overline{\overline{\mathbb{Q}}} = \mathfrak{a}, \qquad \overline{\overline{[0, 1]}} = \overline{\overline{\mathbb{R}}} = \mathfrak{c}
+$$
+
+**▸ SO SÁNH LỰC LƯỢNG**
+
+<Formula title="Định nghĩa 4.1">
+
+Cho $\alpha = \overline{\overline{A}}$, $\beta = \overline{\overline{B}}$. Ta nói $\alpha < \beta$ nếu
+$$
+\begin{cases} A \not\sim B \\ \exists B_1 \subset B : A \sim B_1 \end{cases}
+$$
+
+</Formula>
+
+**Ví dụ 1:** $A = \{a_1, \dots, a_{10}\}$, $B = \{b_1, \dots, b_{12}\}$. Ta có $A \not\sim B$ và $A \sim \{b_1, \dots, b_{10}\} \subset B$ nên $10 < 12$.
+
+**Ví dụ 2:** $\mathfrak{a} < \mathfrak{c}$, vì $\mathbb{N}^* \not\sim [0, 1]$ (Định lý 3.1) và $\mathbb{N}^* \sim \left\{ 1, \frac{1}{2}, \frac{1}{3}, \dots \right\} \subset [0, 1]$.
+
+**▸ ĐỊNH LÝ 4.1**
+
+Không tồn tại tập có lực lượng lớn nhất.
+
+**Chứng minh.** Cho $M$ là một tập tùy ý, $T = \{ A \mid A \subset M \}$ là tập tất cả các tập con của $M$. Ta chứng minh $\overline{\overline{T}} > \overline{\overline{M}}$.
+
+**(i) $M \not\sim T$.** Phản chứng, giả sử có song ánh $\varphi : M \to T$. Với mỗi $m \in M$, $\varphi(m)$ là một tập con của $M$. Quy ước:
+- $m$ là phần tử **tốt** nếu $m \in \varphi(m)$.
+- $m$ là phần tử **xấu** nếu $m \notin \varphi(m)$.
+
+Gọi $X$ là tập tất cả các phần tử xấu. Vì $X \subset M$ nên $X \in T$, do đó có $x_0 \in M$ để $\varphi(x_0) = X$. Phần tử $x_0$ tốt hay xấu?
+- Nếu $x_0$ tốt thì $x_0 \in \varphi(x_0) = X$, mà $X$ chỉ gồm phần tử xấu. Vô lý.
+- Nếu $x_0$ xấu thì $x_0 \notin \varphi(x_0) = X$, mà $X$ chứa mọi phần tử xấu. Vô lý.
+
+Vậy không có song ánh nào từ $M$ vào $T$.
+
+**(ii) $M \sim T_1 \subset T$.** Lấy $T_1$ là tập các tập con có đúng một phần tử của $M$. Ánh xạ $a \mapsto \{a\}$ là song ánh từ $M$ vào $T_1$.
+
+Từ (i) và (ii) suy ra $\overline{\overline{T}} > \overline{\overline{M}}$. (đpcm)
+
+**▸ MINH HỌA**
+
+Lấy $M = \{1, 2, 3, 4\}$ và một cách gán $\varphi$ bất kỳ. Tập $X$ gồm các phần tử xấu khác $\varphi(m)$ ở chính phần tử $m$, nên không trùng với tập nào đã gán.
+
+![Bảng tốt xấu và tập X không được gán cho phần tử nào](/content/MAT3409/C1/phan-tu-xau.svg)
+
+**▸ ⚠️ LƯU Ý**
+
+- Tập con dùng để so sánh ở (ii) là $T_1 \subset T$, không phải $T_1 \in T$ như trong tài liệu gốc.
+- Với $M$ có $n$ phần tử thì $T$ có $2^n$ phần tử, và $2^n > n$ với mọi $n$. Định lý mở rộng điều này cho tập vô hạn.

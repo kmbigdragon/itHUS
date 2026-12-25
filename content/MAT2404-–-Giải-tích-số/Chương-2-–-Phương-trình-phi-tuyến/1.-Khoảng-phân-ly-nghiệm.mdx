@@ -1,0 +1,54 @@
+---
+title: "1. Khoảng phân ly nghiệm"
+author: "Trần Đăng Quang Minh"
+description: "Nghiệm và khoảng phân ly nghiệm của phương trình f(x) = 0, định lý giá trị trung gian và cách tách nghiệm bằng bảng dấu."
+---
+
+**▸ BÀI TOÁN**
+
+Cho phương trình $f(x) = 0$ không giải được bằng công thức. Tìm nghiệm gần đúng với sai số $\varepsilon$ cho trước.
+
+Cách làm chung gồm hai việc:
+- **Tách nghiệm:** tìm các khoảng nhỏ, mỗi khoảng chứa đúng một nghiệm.
+- **Chính xác hóa nghiệm:** dùng một phương pháp lặp (chia đôi, dây cung, lặp đơn, Newton) để thu hẹp dần sai số.
+
+**▸ ĐỊNH NGHĨA**
+
+- Nếu $f(x_0) = 0$ thì $x_0$ được gọi là một **nghiệm** của phương trình $f(x) = 0$.
+- Nếu phương trình $f(x) = 0$ có duy nhất một nghiệm trong khoảng $(a, b)$ thì $(a, b)$ được gọi là **khoảng phân ly nghiệm** của phương trình.
+
+**▸ ĐỊNH LÝ GIÁ TRỊ TRUNG GIAN**
+
+Nếu $f$ liên tục trên $[a, b]$ và $f(a) \cdot f(b) < 0$ thì phương trình $f(x) = 0$ có ít nhất một nghiệm trong $(a, b)$.
+
+Nếu thêm điều kiện $f$ đơn điệu trên $(a, b)$ thì nghiệm đó là duy nhất, và $(a, b)$ là khoảng phân ly nghiệm.
+
+<Formula title="Cách chứng minh (a, b) là khoảng phân ly nghiệm">
+
+$$
+\begin{cases}
+f(a) \cdot f(b) < 0 \\
+f'(x) > 0, \ \forall x \in (a, b)
+\end{cases}
+$$
+
+</Formula>
+
+Trường hợp $f'(x) < 0$ với mọi $x \in (a, b)$ cũng tương tự.
+
+**▸ VÍ DỤ**
+
+Tách nghiệm của $f(x) = x^3 - 3x + 1$.
+
+- **Bước 1:** $f'(x) = 3x^2 - 3 = 0$ khi $x = \pm 1$. Hàm tăng trên $(-\infty, -1)$, giảm trên $(-1, 1)$, tăng trên $(1, +\infty)$.
+- **Bước 2:** Tính dấu của $f$ tại các điểm nguyên $-2, -1, 0, 1, 2$.
+- **Bước 3:** Chỗ nào $f$ đổi dấu thì có nghiệm. Trên mỗi khoảng dưới đây $f$ lại đơn điệu nên nghiệm là duy nhất.
+
+![Đồ thị và bảng dấu dùng để tách ba nghiệm của x^3 - 3x + 1](/content/MAT2404/C2/khoang-phan-ly.svg)
+
+Phương trình có ba khoảng phân ly nghiệm là $(-2, -1)$, $(0, 1)$ và $(1, 2)$.
+
+**▸ ⚠️ LƯU Ý**
+
+- $f(a) \cdot f(b) > 0$ không có nghĩa là không có nghiệm. Trong khoảng đó có thể có hai nghiệm.
+- Phải kiểm tra $f$ liên tục. Hàm $\dfrac{1}{x}$ đổi dấu trên $[-1, 1]$ nhưng không có nghiệm vì gián đoạn tại 0.

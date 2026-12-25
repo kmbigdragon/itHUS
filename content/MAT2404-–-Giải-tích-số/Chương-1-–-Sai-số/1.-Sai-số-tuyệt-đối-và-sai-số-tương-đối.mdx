@@ -1,6 +1,7 @@
 ---
 title: "1. Sai số tuyệt đối và sai số tương đối"
 author: "Trần Đăng Quang Minh"
+description: "Định nghĩa sai số tuyệt đối, sai số tương đối và ví dụ so sánh hai phép đo có cùng sai số tuyệt đối."
 ---
 
 Giả sử $x^*$ là giá trị chính xác của một đại lượng nào đó. Để đơn giản, ta xét $x^* \in \mathbb{R}$.
@@ -10,24 +11,38 @@ Gọi $x$ là một giá trị gần đúng của $x^*$.
 **▸ ĐỊNH NGHĨA 1 (SAI SỐ TUYỆT ĐỐI)**
 
 Đại lượng
+
+<Formula title="Sai số tuyệt đối">
+
 $$
 \Delta_x = |x - x^*|
 $$
+
+</Formula>
+
 được gọi là **sai số tuyệt đối** của $x$ so với $x^*$.
 
 Nếu $x^*$ đã biết thì ta có thể tính toán chính xác $\Delta_x$. Thông thường, giá trị $x^*$ có thể không bao giờ xác định được,
 và ta thường ước lượng một cận trên cho $\Delta_x$. Nếu cận trên này đủ nhỏ thì ta có thể coi là $x$ đủ gần $x^*$.
 
----
-$$\\$$
-
 **▸ ĐỊNH NGHĨA 2 (SAI SỐ TƯƠNG ĐỐI)**
 
 Giả sử $x^* \ne 0$. Đại lượng
+
+<Formula title="Sai số tương đối">
+
 $$
 \delta_x = \dfrac{|x - x^*|}{|x^*|}
 $$
+
+</Formula>
+
 được gọi là **sai số tương đối** của $x$ so với $x^*$.
 
-Sai số tương đối phản ánh chất lượng của xấp xỉ.
+Sai số tương đối phản ánh chất lượng của xấp xỉ. Nó không có đơn vị và thường viết dưới dạng phần trăm.
 
+**▸ VÍ DỤ**
+
+Đo sợi dây dài 100 cm được 101 cm, đo cây bút dài 10 cm được 11 cm. Hai phép đo có cùng sai số tuyệt đối nhưng chất lượng khác hẳn nhau.
+
+![So sánh sai số tuyệt đối và sai số tương đối của hai phép đo cùng lệch 1 cm](/content/MAT2404/C1/sai-so-tuyet-doi-tuong-doi.svg)

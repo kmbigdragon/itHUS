@@ -1,0 +1,88 @@
+---
+title: "2. Ánh xạ tuyến tính liên tục"
+author: "Trần Đăng Quang Minh"
+description: "Bốn mệnh đề tương đương về tính liên tục của ánh xạ tuyến tính, chứng minh chi tiết và ví dụ ánh xạ không liên tục."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Định nghĩa: Ánh xạ tuyến tính liên tục">
+
+Cho $X$, $Y$ là hai không gian định chuẩn trên trường $K$. Ánh xạ $A : X \to Y$ là **tuyến tính** nếu
+$$
+A(\alpha x + \beta y) = \alpha Ax + \beta Ay, \quad \forall x, y \in X,\ \forall \alpha, \beta \in K
+$$
+$A$ **liên tục tại** $x_0$ nếu với mọi dãy $x_n \to x_0$ thì $Ax_n \to Ax_0$. $A$ liên tục trên $X$ nếu liên tục tại mọi điểm của $X$.
+
+</Formula>
+
+**▸ ĐỊNH LÝ**
+
+<Formula title="Tính liên tục của ánh xạ tuyến tính">
+
+Cho $A : X \to Y$ tuyến tính. Các mệnh đề sau tương đương:
+
+- (1) $A$ liên tục trên $X$.
+- (2) $A$ liên tục tại một điểm $x_0 \in X$.
+- (3) $A$ liên tục tại $\theta$.
+- (4) Tồn tại $M > 0$ sao cho $\lVert Ax \rVert \le M \lVert x \rVert$ với mọi $x \in X$.
+
+</Formula>
+
+Điều kiện (4) gọi là **bị chặn**. Với ánh xạ tuyến tính, liên tục và bị chặn là một.
+
+![Ảnh của hình cầu đơn vị qua ánh xạ tuyến tính nằm trong hình cầu bán kính M](/content/MAT3409/C3/anh-xa-tuyen-tinh.svg)
+
+**Chứng minh** theo vòng $(1) \Rightarrow (2) \Rightarrow (3) \Rightarrow (4) \Rightarrow (1)$.
+
+**(1) ⇒ (2).** Hiển nhiên.
+
+**(2) ⇒ (3).** Cho $x_n \to \theta$. Khi đó $x_n + x_0 \to x_0$, nên $A(x_n + x_0) \to Ax_0$. Mà $A(x_n + x_0) = Ax_n + Ax_0$, suy ra $Ax_n \to \theta = A\theta$.
+
+**(3) ⇒ (4).** Phản chứng, giả sử không có $M$ nào thỏa mãn. Khi đó với mỗi $n \in \mathbb{N}^*$ có $x_n \in X$ để
+
+$$
+\lVert Ax_n \rVert > n \lVert x_n \rVert
+$$
+
+Suy ra $x_n \ne \theta$ (nếu $x_n = \theta$ thì hai vế cùng bằng 0). Đặt $y_n = \dfrac{x_n}{n \lVert x_n \rVert}$. Ta có
+
+$$
+\lVert y_n \rVert = \frac{1}{n} \to 0, \qquad
+\lVert Ay_n \rVert = \frac{\lVert Ax_n \rVert}{n \lVert x_n \rVert} > 1
+$$
+
+Vậy $y_n \to \theta$ nhưng $Ay_n \not\to \theta$, trái với tính liên tục tại $\theta$.
+
+**(4) ⇒ (1).** Lấy $x_0 \in X$ tùy ý và $x_n \to x_0$. Khi đó
+
+$$
+0 \le \lVert Ax_n - Ax_0 \rVert = \lVert A(x_n - x_0) \rVert \le M \lVert x_n - x_0 \rVert \to 0
+$$
+
+nên $Ax_n \to Ax_0$. Vậy $A$ liên tục tại mọi $x_0$. (đpcm)
+
+**▸ CHUẨN CỦA ÁNH XẠ TUYẾN TÍNH**
+
+Số $M$ nhỏ nhất trong (4) gọi là chuẩn của $A$:
+
+<Formula title="Chuẩn của ánh xạ tuyến tính liên tục">
+
+$$
+\lVert A \rVert = \sup_{x \ne \theta} \frac{\lVert Ax \rVert}{\lVert x \rVert} = \sup_{\lVert x \rVert \le 1} \lVert Ax \rVert
+$$
+
+</Formula>
+
+Với $A$ là ma trận, đây chính là [chuẩn ma trận](/subjects/mat2404-giai-tich-so/chuong-3-he-phuong-trinh-tuyen-tinh/5-chuan-cua-vector-va-ma-tran) trong Giải tích số.
+
+**▸ VÍ DỤ**
+
+**Liên tục.** $A : C[0, 1] \to \mathbb{R}$, $Af = \displaystyle\int_0^1 f(x)\,dx$. Ta có $|Af| \le \max |f(x)| = \lVert f \rVert$, nên $A$ liên tục với $M = 1$.
+
+**Không liên tục.** $X = C^1[0, 1]$ là các hàm có đạo hàm liên tục, dùng chuẩn $\lVert f \rVert = \max |f(x)|$. Ánh xạ $D : X \to C[0, 1]$, $Df = f'$ là tuyến tính. Lấy $f_n(x) = x^n$: $\lVert f_n \rVert = 1$ nhưng $\lVert Df_n \rVert = \max |n x^{n-1}| = n$. Không có $M$ nào thỏa mãn (4), nên $D$ không liên tục.
+
+**▸ ⚠️ LƯU Ý**
+
+- Nếu $X$ hữu hạn chiều thì mọi ánh xạ tuyến tính từ $X$ đều liên tục. Ánh xạ tuyến tính không liên tục chỉ có khi $X$ vô hạn chiều.
+- Trong (4) phải dùng dấu $\le$. Tài liệu gốc ghi dấu $<$ ở phần phát biểu, khi đó $x = \theta$ không thỏa mãn vì hai vế cùng bằng 0.

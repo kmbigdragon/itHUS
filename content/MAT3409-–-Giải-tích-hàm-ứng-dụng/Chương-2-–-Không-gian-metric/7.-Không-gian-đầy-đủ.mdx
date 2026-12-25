@@ -1,0 +1,88 @@
+---
+title: "7. Không gian đầy đủ"
+author: "Trần Đăng Quang Minh"
+description: "Dãy cơ bản (dãy Cauchy), không gian metric đầy đủ, không gian con đóng và định lý dãy hình cầu đóng lồng nhau."
+---
+
+**▸ DÃY CƠ BẢN**
+
+<Formula title="Định nghĩa 6.1: Dãy cơ bản (dãy Cauchy)">
+
+Dãy $\{x_n\}$ là **dãy cơ bản** nếu
+$$
+\forall \varepsilon > 0,\ \exists n_0,\ \forall m, n > n_0 : \ d(x_n, x_m) < \varepsilon
+$$
+
+</Formula>
+
+Dãy hội tụ thì là dãy cơ bản, vì $d(x_n, x_m) \le d(x_n, x_0) + d(x_0, x_m)$. Chiều ngược lại đúng trong $\mathbb{R}$ nhưng **không** đúng trong không gian metric tùy ý.
+
+**▸ VÍ DỤ**
+
+$X = (0, 2)$ với khoảng cách thông thường, $x_n = \dfrac{1}{n}$. Với $n < m$:
+
+$$
+d(x_n, x_m) = \frac{1}{n} - \frac{1}{m} < \frac{1}{n} < \varepsilon \quad \text{khi} \quad n > \frac{1}{\varepsilon}
+$$
+
+nên $\{x_n\}$ là dãy cơ bản. Nhưng trong $\mathbb{R}$ dãy này tiến tới $0 \notin X$, nên nó không hội tụ trong $X$.
+
+![Dãy 1/n là dãy cơ bản nhưng không có giới hạn trong khoảng mở từ 0 đến 2](/content/MAT3409/C2/day-co-ban.svg)
+
+**▸ KHÔNG GIAN ĐẦY ĐỦ**
+
+<Formula title="Định nghĩa 6.2: Không gian đầy đủ">
+
+Không gian metric $X$ là **đầy đủ** nếu mọi dãy cơ bản trong $X$ đều hội tụ đến một điểm của $X$.
+
+</Formula>
+
+**Ví dụ:**
+- $\mathbb{R}$, $\mathbb{R}^n$ đầy đủ. $(0, 2)$ và $\mathbb{Q}$ không đầy đủ.
+- $C[a, b]$ với $d(f, g) = \max_{[a, b]} |f(x) - g(x)|$ đầy đủ.
+
+**Chứng minh C[a, b] đầy đủ** (phần viết thêm). Cho $\{f_n\}$ là dãy cơ bản. Với mỗi $x$, $|f_n(x) - f_m(x)| \le d(f_n, f_m)$ nên $\{f_n(x)\}$ là dãy cơ bản trong $\mathbb{R}$, hội tụ đến một số $f(x)$. Với $\varepsilon > 0$, có $n_0$ để $|f_n(x) - f_m(x)| < \varepsilon$ với mọi $m, n > n_0$ và mọi $x$. Cho $m \to \infty$ được $|f_n(x) - f(x)| \le \varepsilon$ với mọi $x$. Vậy $f_n$ hội tụ đều đến $f$, nên $f$ liên tục và $d(f_n, f) \to 0$. (đpcm)
+
+**▸ KHÔNG GIAN CON ĐÓNG**
+
+Nếu $X$ đầy đủ và $Y$ là không gian con **đóng** của $X$ thì $Y$ đầy đủ.
+
+**Chứng minh.** Cho $\{y_n\}$ là dãy cơ bản trong $Y$, khi đó nó cũng là dãy cơ bản trong $X$. Vì $X$ đầy đủ nên $y_n \to y_0 \in X$. Vì $Y$ đóng nên $y_0 \in Y$. (đpcm)
+
+Ngược lại, không gian con đầy đủ thì luôn đóng: nếu $\{y_n\} \subset Y$ và $y_n \to y_0 \in X$ thì $\{y_n\}$ là dãy cơ bản, nên hội tụ trong $Y$, và do giới hạn duy nhất ta có $y_0 \in Y$.
+
+**▸ DÃY HÌNH CẦU ĐÓNG LỒNG NHAU**
+
+**Định lý 6.1 (Cantor).** Cho $[a_n, b_n] \subset \mathbb{R}$ là dãy đoạn lồng nhau và thắt lại:
+- (1) $[a_{n+1}, b_{n+1}] \subset [a_n, b_n]$ với mọi $n$.
+- (2) $\displaystyle\lim_{n \to \infty} (b_n - a_n) = 0$.
+
+Khi đó tồn tại duy nhất $x_0 \in \bigcap_{n=1}^{\infty} [a_n, b_n]$.
+
+Đây là trường hợp riêng của định lý sau với $X = \mathbb{R}$, vì đoạn $[a_n, b_n]$ là hình cầu đóng tâm $\frac{a_n + b_n}{2}$, bán kính $\frac{b_n - a_n}{2}$.
+
+<Formula title="Định lý 6.2: Dãy hình cầu đóng lồng nhau">
+
+Cho $X$ là không gian metric **đầy đủ**, $B_n' = B'(x_n, r_n)$ là các hình cầu đóng thỏa mãn
+
+- (1) $B_1' \supset B_2' \supset \dots \supset B_n' \supset B_{n+1}' \supset \dots$
+- (2) $\displaystyle\lim_{n \to \infty} r_n = 0$.
+
+Khi đó tồn tại duy nhất $x^* \in \displaystyle\bigcap_{n=1}^{\infty} B_n'$.
+
+</Formula>
+
+![Dãy hình cầu đóng lồng nhau thắt lại một điểm](/content/MAT3409/C2/hinh-cau-long-nhau.svg)
+
+**Chứng minh.**
+
+**Bước 1: dãy tâm là dãy cơ bản.** Cho $\varepsilon > 0$, vì $r_n \to 0$ nên có $n_0$ để $r_n < \varepsilon$ với mọi $n > n_0$. Với $m > n > n_0$, $x_m \in B_m' \subset B_n'$ nên $d(x_n, x_m) \le r_n < \varepsilon$.
+
+**Bước 2: tồn tại.** Vì $X$ đầy đủ nên $x_n \to x^* \in X$. Cố định $n$. Với mọi $m > n$, $x_m \in B_n'$. Do đó $d(x_n, x^*) \le d(x_n, x_m) + d(x_m, x^*) \le r_n + d(x_m, x^*)$. Cho $m \to \infty$ được $d(x_n, x^*) \le r_n$, tức là $x^* \in B_n'$. Điều này đúng với mọi $n$.
+
+**Bước 3: duy nhất.** Giả sử $y^*$ cũng thuộc mọi $B_n'$. Khi đó $0 \le d(x^*, y^*) \le d(x^*, x_n) + d(x_n, y^*) \le 2r_n \to 0$, nên $x^* = y^*$. (đpcm)
+
+**▸ ⚠️ LƯU Ý**
+
+- Phải có $X$ đầy đủ. Trong $X = (0, 1]$, các hình cầu đóng $B'\left(\frac{1}{n}, \frac{1}{n}\right)$ lồng nhau, bán kính tiến về 0, nhưng giao bằng rỗng.
+- Trong tài liệu gốc, điều kiện (1) của Định lý 6.1 bị in ngược chiều bao hàm.

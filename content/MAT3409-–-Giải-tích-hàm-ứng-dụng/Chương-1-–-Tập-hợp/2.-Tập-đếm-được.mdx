@@ -1,0 +1,96 @@
+---
+title: "2. Tập đếm được"
+author: "Trần Đăng Quang Minh"
+description: "Hai tập tương đương, tập đếm được, cách đánh số hợp của các tập đếm được và chứng minh tập số hữu tỉ đếm được."
+---
+
+**▸ HAI TẬP TƯƠNG ĐƯƠNG**
+
+<Formula title="Định nghĩa 2.1: Tập tương đương">
+
+Hai tập $A$ và $B$ **tương đương** với nhau nếu tồn tại song ánh $\varphi : A \to B$. Ký hiệu $A \sim B$.
+
+</Formula>
+
+**Ví dụ:** $[0, 1] \sim [a, b]$ (với $a < b$) qua song ánh $\varphi(t) = a + (b - a)t$.
+
+**Tính chất:**
+- **(1) Phản xạ:** $A \sim A$.
+- **(2) Đối xứng:** $A \sim B \implies B \sim A$.
+- **(3) Bắc cầu:** $A \sim B,\ B \sim C \implies A \sim C$.
+- **(4) Ghép:** nếu các $A_i$ đôi một rời nhau, các $B_i$ đôi một rời nhau và $A_i \sim B_i$ với mọi $i$ thì $\displaystyle\bigcup_{i=1}^{\infty} A_i \sim \bigcup_{i=1}^{\infty} B_i$.
+
+**▸ TẬP ĐẾM ĐƯỢC**
+
+<Formula title="Định nghĩa 2.2: Tập đếm được">
+
+Tập $A$ là **đếm được** nếu $A \sim \mathbb{N}^*$. Tập **không quá đếm được** là tập hữu hạn hoặc đếm được.
+
+</Formula>
+
+**Ví dụ:** $A = \left\{ 1, \frac{1}{2}, \frac{1}{3}, \dots, \frac{1}{n}, \dots \right\}$ đếm được, vì $n \mapsto \frac{1}{n}$ là song ánh từ $\mathbb{N}^*$ vào $A$.
+
+**▸ ĐỊNH LÝ 2.1**
+
+Tập $A$ đếm được khi và chỉ khi đánh số được các phần tử của $A$ thành một dãy các phần tử khác nhau:
+
+$$
+A = \{ a_1, a_2, \dots, a_n, \dots \}, \qquad a_i \ne a_j \ \ \forall i \ne j
+$$
+
+**Chứng minh.**
+- $(\Rightarrow)$ Nếu $A$ đếm được thì có song ánh $\varphi : \mathbb{N}^* \to A$. Đặt $a_n = \varphi(n)$. Vì $\varphi$ là toàn ánh nên dãy vét hết $A$, vì $\varphi$ là đơn ánh nên các $a_n$ khác nhau.
+- $(\Leftarrow)$ Nếu $A = \{a_1, a_2, \dots\}$ với các phần tử khác nhau thì $\varphi(n) = a_n$ là song ánh từ $\mathbb{N}^*$ vào $A$. Do đó $A \sim \mathbb{N}^*$. (đpcm)
+
+**Hệ quả:** mọi tập con vô hạn của một tập đếm được cũng đếm được. Đi dọc theo dãy $a_1, a_2, \dots$, bỏ qua phần tử không thuộc tập con và đánh số lại. Vì vậy, nếu có **đơn ánh** từ $A$ vào một tập đếm được thì $A$ hữu hạn hoặc đếm được.
+
+**▸ HỢP CÁC TẬP ĐẾM ĐƯỢC**
+
+![Ba cách đánh số: theo cột, theo hàng và theo đường chéo](/content/MAT3409/C1/danh-so.svg)
+
+**Mệnh đề 2.1.** Hợp của **hữu hạn** các tập **đếm được**, đôi một rời nhau, là tập đếm được.
+
+**Chứng minh.** Viết $A_i = \{ a_1^{(i)}, a_2^{(i)}, \dots \}$ thành hàng thứ $i$. Ta được bảng $n$ hàng, vô hạn cột. Đánh số lần lượt theo từng **cột**, mỗi cột chỉ có $n$ phần tử nên phần tử nào cũng tới lượt. (đpcm)
+
+**Mệnh đề 2.2.** Hợp của **đếm được** các tập **hữu hạn** khác rỗng, đôi một rời nhau, là tập đếm được.
+
+**Chứng minh.** Viết $A_i = \{ a_1^{(i)}, \dots, a_{n_i}^{(i)} \}$. Đánh số hết $A_1$ rồi tới $A_2$, $A_3$, … Mỗi tập hữu hạn nên phần tử nào cũng tới lượt. (đpcm)
+
+**Mệnh đề 2.3.** Hợp của **đếm được** các tập **đếm được**, đôi một rời nhau, là tập đếm được.
+
+**Chứng minh.** Viết $A_i$ thành hàng thứ $i$. Bảng có vô hạn hàng và vô hạn cột nên không đi hết hàng hay hết cột được. Đánh số theo từng **đường chéo** bắt đầu từ $a_1^{(1)}$: đường chéo thứ $k$ gồm các $a_n^{(i)}$ có $i + n = k + 1$, chỉ có $k$ phần tử. Vì vậy phần tử nào cũng tới lượt. (đpcm)
+
+Nếu các tập không rời nhau thì khi đánh số ta bỏ qua phần tử đã gặp, kết luận không đổi.
+
+**▸ MỆNH ĐỀ 2.4**
+
+Cho $D_1, \dots, D_n$ là các tập đếm được. Nếu mỗi phần tử của $A$ xác định bởi một bộ $n$ chỉ số độc lập, mỗi chỉ số chạy trên một tập đếm được, thì $A$ đếm được:
+
+$$
+A = \{ a_{x_1 x_2 \dots x_n} \mid x_i \in D_i,\ i = 1, \dots, n \}
+$$
+
+**Chứng minh.** Quy nạp theo $n$.
+- $n = 1$: $A \sim D_1$ nên $A$ đếm được.
+- Giả sử đúng với $n = k$. Xét $n = k + 1$, viết $D_{k+1} = \{ x_{k+1}^{(1)}, x_{k+1}^{(2)}, \dots \}$ và đặt
+  $$
+  A_i = \{ a_{x_1 \dots x_k x_{k+1}^{(i)}} \mid x_j \in D_j,\ j = 1, \dots, k \}
+  $$
+  Mỗi $A_i$ chỉ phụ thuộc $k$ chỉ số nên đếm được theo giả thiết quy nạp. Mà $A = \bigcup_{i=1}^{\infty} A_i$ nên $A$ đếm được theo Mệnh đề 2.3. (đpcm)
+
+**▸ TẬP SỐ HỮU TỈ**
+
+<Formula title="Hệ quả">
+
+$\mathbb{Q}$ là tập đếm được. Tổng quát, $\mathbb{Q}^n$ là tập đếm được.
+
+</Formula>
+
+Mỗi số hữu tỉ viết được dưới dạng phân số tối giản $\dfrac{m}{n}$ với $m \in \mathbb{Z}$, $n \in \mathbb{N}^*$. Ánh xạ $\dfrac{m}{n} \mapsto (m, n)$ là đơn ánh vào $\mathbb{Z} \times \mathbb{N}^*$, tập này đếm được theo Mệnh đề 2.4. Vì $\mathbb{Q}$ vô hạn nên $\mathbb{Q}$ đếm được. Với $\mathbb{Q}^n$, áp dụng Mệnh đề 2.4 cho $D_1 = \dots = D_n = \mathbb{Q}$.
+
+![Đánh số các số hữu tỉ dương theo đường chéo và bỏ qua số trùng](/content/MAT3409/C1/huu-ti-dem-duoc.svg)
+
+**▸ ⚠️ LƯU Ý**
+
+- Cách viết $q = \frac{m}{n}$ không duy nhất ($\frac{1}{2} = \frac{2}{4}$), nên phải lấy phân số tối giản hoặc bỏ qua số đã gặp. Tài liệu gốc không nói điều này.
+- Tập con thật sự vẫn có thể tương đương với cả tập, ví dụ tập các số chẵn dương tương đương với $\mathbb{N}^*$. Điều này chỉ xảy ra với tập vô hạn.

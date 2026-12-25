@@ -1,0 +1,155 @@
+---
+title: "4. Công thức Runge-Kutta 4"
+author: "Trần Đăng Quang Minh"
+description: "Công thức Runge-Kutta bậc 4 (RK4): bốn hệ số góc với trọng số 1-2-2-1, ví dụ tính tay và so sánh sai số các công thức."
+---
+
+**▸ Ý TƯỞNG**
+
+Trong một bước, đo hệ số góc bốn lần: một lần ở đầu, hai lần ở giữa, một lần ở cuối. Lấy trung bình có trọng số 1, 2, 2, 1 rồi đi cả bước.
+
+**▸ CÔNG THỨC**
+
+<Formula title="Runge-Kutta 4">
+
+$$
+\begin{cases}
+Y_1 = y_n \\[4pt]
+Y_2 = y_n + \dfrac{h}{2} f(x_n, Y_1) \\[6pt]
+Y_3 = y_n + \dfrac{h}{2} f(x_{n+\frac{1}{2}}, Y_2) \\[6pt]
+Y_4 = y_n + h f(x_{n+\frac{1}{2}}, Y_3) \\[6pt]
+y_{n+1} = y_n + \dfrac{h}{6} \left[ f(x_n, Y_1) + 2f(x_{n+\frac{1}{2}}, Y_2) + 2f(x_{n+\frac{1}{2}}, Y_3) + f(x_{n+1}, Y_4) \right]
+\end{cases}
+$$
+
+</Formula>
+
+Trọng số 1, 4, 1 (gộp hai lần đo ở giữa) chính là trọng số của công thức Simpson.
+
+**▸ THUẬT TOÁN TÍNH TAY**
+
+Đặt $k_1, k_2, k_3, k_4$ là bốn hệ số góc cho gọn:
+
+- **Bước 1:** $k_1 = f(x_n, y_n)$.
+- **Bước 2:** $k_2 = f\left( x_n + \frac{h}{2}, y_n + \frac{h}{2} k_1 \right)$.
+- **Bước 3:** $k_3 = f\left( x_n + \frac{h}{2}, y_n + \frac{h}{2} k_2 \right)$.
+- **Bước 4:** $k_4 = f(x_n + h, y_n + h k_3)$.
+- **Bước 5:** $y_{n+1} = y_n + \dfrac{h}{6}(k_1 + 2k_2 + 2k_3 + k_4)$.
+
+**▸ VÍ DỤ 1**
+
+Dùng Runge-Kutta 4 tính $y_1$ với $h = 0{,}1$ của bài toán:
+
+$$
+\begin{cases} y' = \dfrac{y}{x + 1} \\ y(0) = 1 \end{cases}
+$$
+
+- $Y_1 = 1$, $\ f(x_0, Y_1) = \dfrac{1}{0 + 1} = 1$.
+- $Y_2 = 1 + 0{,}05 \cdot 1 = 1{,}05$, $\ f(x_{\frac{1}{2}}, Y_2) = \dfrac{1{,}05}{1 + 0{,}05} = 1$.
+- $Y_3 = 1 + 0{,}05 \cdot 1 = 1{,}05$, $\ f(x_{\frac{1}{2}}, Y_3) = 1$.
+- $Y_4 = 1 + 0{,}1 \cdot 1 = 1{,}1$, $\ f(x_1, Y_4) = \dfrac{1{,}1}{1 + 0{,}1} = 1$.
+
+$$
+y_1 = 1 + \frac{0{,}1}{6}(1 + 2 \cdot 1 + 2 \cdot 1 + 1) = 1{,}1
+$$
+
+Nghiệm chính xác là $y = x + 1$, đường thẳng, nên kết quả đúng tuyệt đối.
+
+**▸ VÍ DỤ 2**
+
+Bài toán $y' = x + y^2$, $y(1) = 2$, $h = 0{,}1$ (đã làm ở hai bài trước).
+
+![Bốn hệ số góc của Runge-Kutta 4 trong một bước](/content/MAT2404/C7/runge-kutta-4.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Công thức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$y_1$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sai số so với $2{,}63354$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Euler hiện</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2{,}5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}13354$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Trung điểm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2{,}61125$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}02229$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hình thang hiện</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2{,}6175$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}01604$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hình thang ẩn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2{,}65834$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}02480$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Runge-Kutta 4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2{,}63347$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}00007$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ SO SÁNH CÁC CÔNG THỨC**
+
+![Sai số của các công thức khi giảm bước lưới h](/content/MAT2404/C7/so-sanh.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Công thức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bậc</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số lần tính $f$ mỗi bước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chia đôi $h$ thì sai số giảm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Euler hiện</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2 lần</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Trung điểm, hình thang hiện</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4 lần</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Runge-Kutta 4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">16 lần</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Euler ẩn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Giải phương trình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2 lần</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hình thang ẩn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Giải phương trình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4 lần</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- $Y_4$ đi **cả bước** $h$, còn $Y_2$ và $Y_3$ chỉ đi nửa bước.
+- $Y_3$ tính từ hệ số góc tại $Y_2$, $Y_4$ tính từ hệ số góc tại $Y_3$. Dùng nhầm thứ tự là lỗi hay gặp nhất khi tính tay.

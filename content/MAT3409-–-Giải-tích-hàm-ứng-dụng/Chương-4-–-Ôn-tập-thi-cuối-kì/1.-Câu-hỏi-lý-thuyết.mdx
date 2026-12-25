@@ -1,0 +1,86 @@
+---
+title: "1. Câu hỏi lý thuyết"
+author: "Trần Đăng Quang Minh"
+description: "Chín câu lý thuyết ôn thi cuối kì Giải tích hàm ứng dụng (MAT3409): phát biểu, dàn ý chứng minh và link bài đầy đủ."
+---
+
+![Sơ đồ các phần của môn học và vị trí các câu ôn tập](/content/MAT3409/C4/so-do-on-tap.svg)
+
+Mỗi câu gồm phần phải phát biểu và dàn ý chứng minh. Chứng minh đầy đủ nằm ở bài được dẫn link.
+
+**▸ CÂU 1**
+
+Định nghĩa tập mở trong không gian metric. Chứng minh rằng họ các tập mở là một topo.
+
+- **Phát biểu:** $B(x_0, r) = \{x \mid d(x, x_0) < r\}$. $x_0$ là điểm trong của $A$ nếu có $B(x_0, r) \subset A$. $A$ mở nếu mọi điểm của $A$ là điểm trong.
+- **Phải chứng minh:** (1) $\varnothing, X$ mở. (2) Hợp tùy ý các tập mở là mở. (3) Giao hữu hạn các tập mở là mở.
+- **Dàn ý:** (2) $x_0$ thuộc một $G_{\alpha_0}$, dùng luôn hình cầu của tập đó. (3) Lấy $r_0 = \min\{r_1, \dots, r_n\}$.
+- **Đầy đủ:** [Tập mở, Định lý 1.1](/subjects/mat3409-giai-tich-ham-ung-dung/chuong-2-khong-gian-metric/2-tap-mo).
+
+**▸ CÂU 2**
+
+Định nghĩa bao đóng của một tập. Chứng minh bao đóng là tập đóng nhỏ nhất chứa tập đó.
+
+- **Phát biểu:** $x_0$ là điểm dính của $A$ nếu có dãy $\{x_n\} \subset A$ hội tụ đến $x_0$. $\overline{A}$ là tập các điểm dính.
+- **Dàn ý:** Chứng minh $\overline{\overline{A}} \subset \overline{A}$: lấy $\overline{x}_n \to x_0$ với $\overline{x}_n \in \overline{A}$, chọn $x_n \in A$ cách $\overline{x}_n$ dưới $\frac{1}{n}$, dùng nguyên lý kẹp. Sau đó với $F$ đóng chứa $A$: $\overline{A} \subset \overline{F} = F$.
+- **Đầy đủ:** [Điểm dính và bao đóng, Định lý 3.2](/subjects/mat3409-giai-tich-ham-ung-dung/chuong-2-khong-gian-metric/4-diem-dinh-va-bao-dong).
+
+**▸ CÂU 3**
+
+Định nghĩa không gian metric khả ly. Chứng minh $C[a, b]$ khả ly.
+
+- **Phát biểu:** $X$ khả ly nếu có $D \subset X$ không quá đếm được với $\overline{D} = X$. Khoảng cách trên $C[a, b]$ là $d(f, g) = \max |f(x) - g(x)|$.
+- **Dàn ý:** $D$ là tập đa thức hệ số hữu tỉ, đếm được. Weierstrass cho đa thức $P_n$ cách $f$ dưới $\frac{\varepsilon}{2}$, chỉnh hệ số thành hữu tỉ để lệch thêm dưới $\frac{\varepsilon}{2}$.
+- **Đầy đủ:** [Tập trù mật và không gian khả ly, Ví dụ 3](/subjects/mat3409-giai-tich-ham-ung-dung/chuong-2-khong-gian-metric/5-tap-tru-mat-va-khong-gian-kha-ly).
+
+**▸ CÂU 4**
+
+Phát biểu và chứng minh nguyên lý điểm bất động Banach.
+
+- **Phát biểu:** $X$ đầy đủ, $f : X \to X$ là ánh xạ co ($d(f(x), f(y)) \le \alpha\, d(x, y)$, $0 \le \alpha < 1$) thì có duy nhất $x^* = f(x^*)$.
+- **Dàn ý:** Lập $x_{n+1} = f(x_n)$. Chứng minh $d(x_{n+1}, x_n) \le \alpha^n d(x_1, x_0)$, rồi $d(x_n, x_m) \le \frac{\alpha^n}{1 - \alpha} d(x_0, x_1)$. Dãy cơ bản nên hội tụ, qua giới hạn được $x^* = f(x^*)$. Duy nhất vì $\alpha < 1$.
+- **Đầy đủ:** [Nguyên lý ánh xạ co Banach](/subjects/mat3409-giai-tich-ham-ung-dung/chuong-2-khong-gian-metric/8-nguyen-ly-anh-xa-co-banach).
+
+**▸ CÂU 5**
+
+Định nghĩa chuẩn, không gian tuyến tính định chuẩn và không gian Banach. Cho ví dụ.
+
+- **Phát biểu:** ba tiên đề của chuẩn. Không gian định chuẩn là $(X, \lVert \cdot \rVert)$. Banach là định chuẩn và đầy đủ.
+- **Ví dụ:** $\mathbb{R}^n$ với $\lVert x \rVert = \sqrt{\sum x_i^2}$, và $C[a, b]$ với $\lVert f \rVert = \max |f(x)|$.
+- **Đầy đủ:** [Chuẩn và không gian Banach](/subjects/mat3409-giai-tich-ham-ung-dung/chuong-3-khong-gian-dinh-chuan-va-hilbert/1-chuan-va-khong-gian-banach).
+
+**▸ CÂU 6**
+
+Định nghĩa ánh xạ tuyến tính liên tục. Chứng minh định lý về tính liên tục của ánh xạ tuyến tính.
+
+- **Phát biểu:** bốn mệnh đề tương đương: liên tục trên $X$, liên tục tại một điểm, liên tục tại $\theta$, có $M > 0$ để $\lVert Ax \rVert \le M \lVert x \rVert$.
+- **Dàn ý:** (2) ⇒ (3) dùng $x_n + x_0 \to x_0$. (3) ⇒ (4) phản chứng với $y_n = \frac{x_n}{n \lVert x_n \rVert}$. (4) ⇒ (1) dùng $\lVert Ax_n - Ax_0 \rVert \le M \lVert x_n - x_0 \rVert$.
+- **Đầy đủ:** [Ánh xạ tuyến tính liên tục](/subjects/mat3409-giai-tich-ham-ung-dung/chuong-3-khong-gian-dinh-chuan-va-hilbert/2-anh-xa-tuyen-tinh-lien-tuc).
+
+**▸ CÂU 7**
+
+Phát biểu và chứng minh bất đẳng thức Schwarz.
+
+- **Phát biểu:** $|(x, y)|^2 \le (x, x)(y, y)$ với dạng song tuyến tính, đối xứng, xác định dương.
+- **Dàn ý:** Từ $(x + \lambda y, x + \lambda y) \ge 0$ chọn $\lambda = t(x, y)$, được tam thức bậc hai theo $t$ không âm với mọi $t$, nên $B^2 - AC \le 0$. Nhớ xét riêng $(x, y) = 0$ và giải thích vì sao $(y, y) > 0$.
+- **Đầy đủ:** [Bất đẳng thức Cauchy-Schwarz](/subjects/mat3409-giai-tich-ham-ung-dung/chuong-3-khong-gian-dinh-chuan-va-hilbert/3-bat-dang-thuc-cauchy-schwarz).
+
+**▸ CÂU 8**
+
+Định nghĩa phần bù trực giao và phát biểu định lý về khai triển trực giao.
+
+- **Phát biểu:** $M^\perp = \{x \in X \mid x \perp M\}$. Nếu $X$ Hilbert và $M$ là không gian con đóng thì mỗi $x \in X$ viết được duy nhất $x = y + z$, $y \in M$, $z \in M^\perp$, tức là $X = M \oplus M^\perp$.
+- **Đầy đủ:** [Khai triển trực giao](/subjects/mat3409-giai-tich-ham-ung-dung/chuong-3-khong-gian-dinh-chuan-va-hilbert/4-khai-trien-truc-giao). Câu này không yêu cầu chứng minh.
+
+**▸ CÂU 9**
+
+Phát biểu và chứng minh định lý Riesz về dạng tổng quát của phiếm hàm tuyến tính liên tục trong không gian Hilbert.
+
+- **Phát biểu:** $f \in X^*$ thì có duy nhất $x_0 \in X$ để $f(x) = (x, x_0)$ với mọi $x$.
+- **Dàn ý:** Duy nhất: thay $x = x_0 - x_1$. Tồn tại: $X_0 = \operatorname{Ker} f$ là không gian con đóng, $\dim X_0^\perp = 1$, lấy $e \in X_0^\perp$ với $\lVert e \rVert = 1$, viết $x = y + (x, e)e$, suy ra $x_0 = \overline{f(e)}\,e$.
+- **Đầy đủ:** [Định lý Riesz](/subjects/mat3409-giai-tich-ham-ung-dung/chuong-3-khong-gian-dinh-chuan-va-hilbert/5-dinh-ly-riesz).
+
+**▸ ⚠️ LƯU Ý**
+
+- Khi phát biểu định lý phải ghi đủ giả thiết. Hay quên nhất: $X$ **đầy đủ** ở câu 4, $M$ **đóng** ở câu 8, $f$ **liên tục** ở câu 9.
+- Câu nào có chữ "định nghĩa" thì viết định nghĩa trước, kể cả các khái niệm phụ (hình cầu mở, điểm trong, điểm dính).

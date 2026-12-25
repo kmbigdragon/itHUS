@@ -1,0 +1,79 @@
+---
+title: "5. Tập trù mật và không gian khả ly"
+author: "Trần Đăng Quang Minh"
+description: "Tập trù mật, không gian khả ly, chứng minh C[a, b] khả ly bằng định lý Weierstrass và ví dụ không khả ly."
+---
+
+**▸ TẬP TRÙ MẬT**
+
+<Formula title="Định nghĩa 4.1: Trù mật">
+
+Cho $A \subset B \subset X$. Ta nói $A$ **trù mật** trong $B$ nếu $B \subset \overline{A}$.
+
+</Formula>
+
+Nghĩa là mọi điểm của $B$ đều xấp xỉ được tùy ý bằng các điểm của $A$.
+
+**Ví dụ:**
+- $A = \mathbb{Q} \cap (0, 1)$ trù mật trong $B = (0, 1)$, vì $\overline{A} = [0, 1] \supset B$.
+- $\mathbb{Q}^n$ trù mật trong $\mathbb{R}^n$, vì $\overline{\mathbb{Q}^n} = \mathbb{R}^n$.
+
+![Các phân số có mẫu ngày càng lớn dày dần trên đoạn từ 0 đến 1](/content/MAT3409/C2/tru-mat.svg)
+
+**Nhận xét (bắc cầu):** nếu $A \subset B \subset C$, $A$ trù mật trong $B$ và $B$ trù mật trong $C$ thì $A$ trù mật trong $C$. Vì $B \subset \overline{A}$ nên $\overline{B} \subset \overline{A}$, do đó $C \subset \overline{B} \subset \overline{A}$.
+
+**▸ KHÔNG GIAN KHẢ LY**
+
+<Formula title="Định nghĩa 4.2: Không gian khả ly">
+
+Không gian metric $X$ là **khả ly** nếu tồn tại tập $D \subset X$ không quá đếm được sao cho $\overline{D} = X$.
+
+</Formula>
+
+**▸ VÍ DỤ 1**
+
+$\mathbb{R}^n$ khả ly, vì $\mathbb{Q}^n$ đếm được và $\overline{\mathbb{Q}^n} = \mathbb{R}^n$.
+
+**▸ VÍ DỤ 2: KHÔNG KHẢ LY**
+
+$\mathbb{R}$ với metric rời rạc **không** khả ly.
+
+**Chứng minh.** Phản chứng, giả sử có $D$ không quá đếm được và $\overline{D} = \mathbb{R}$. Với metric rời rạc mọi tập đều đóng, nên $D = \overline{D} = \mathbb{R}$. Nhưng $\mathbb{R}$ không đếm được, vô lý. (đpcm)
+
+**▸ VÍ DỤ 3: KHÔNG GIAN C[a, b]**
+
+$X = C[a, b]$ với $d(f, g) = \max_{[a, b]} |f(x) - g(x)|$ là không gian khả ly.
+
+<Formula title="Định lý Weierstrass">
+
+Nếu $f$ liên tục trên $[a, b]$ thì với mọi $\varepsilon > 0$, tồn tại đa thức $P$ sao cho
+$$
+|P(x) - f(x)| < \varepsilon, \quad \forall x \in [a, b]
+$$
+
+</Formula>
+
+![Đa thức Bernstein bậc 4, 12 và 60 xấp xỉ một hàm có góc nhọn](/content/MAT3409/C2/weierstrass.svg)
+
+**Chứng minh C[a, b] khả ly.** Gọi $\mathcal{P}$ là tập các đa thức hệ số **hữu tỉ**. Tập này đếm được (xem [Bài 4 Chương 1](/subjects/mat3409-giai-tich-ham-ung-dung/chuong-1-tap-hop/5-bai-tap-ve-tap-hop)). Ta chứng minh $\overline{\mathcal{P}} = X$.
+
+- **Bước 1:** Lấy $f \in X$ và $\varepsilon > 0$. Theo Weierstrass, có đa thức $P_n(x) = a_0 x^n + \dots + a_n$ với
+  $$
+  |P_n(x) - f(x)| < \frac{\varepsilon}{2}, \quad \forall x \in [a, b]
+  $$
+- **Bước 2:** Đặt $c = \max\{1, |a|, |b|\}$. Chọn các số hữu tỉ $a_i'$ với $|a_i' - a_i| < \dfrac{\varepsilon}{2(n + 1)c^n}$, gọi $P_n'$ là đa thức với hệ số $a_i'$. Với mọi $x \in [a, b]$, $|x|^{n-i} \le c^n$ nên
+  $$
+  |P_n'(x) - P_n(x)| \le \sum_{i=0}^{n} |a_i' - a_i|\,|x|^{n-i} < (n + 1) \cdot \frac{\varepsilon}{2(n + 1)c^n} \cdot c^n = \frac{\varepsilon}{2}
+  $$
+- **Bước 3:** Cộng lại:
+  $$
+  |P_n'(x) - f(x)| \le |P_n'(x) - P_n(x)| + |P_n(x) - f(x)| < \varepsilon, \quad \forall x \in [a, b]
+  $$
+  nên $d(P_n', f) < \varepsilon$.
+
+Hình cầu nào quanh $f$ cũng chứa một phần tử của $\mathcal{P}$, tức là $f \in \overline{\mathcal{P}}$. Vì $f$ tùy ý nên $\overline{\mathcal{P}} = X$. Vậy $C[a, b]$ khả ly. (đpcm)
+
+**▸ ⚠️ LƯU Ý**
+
+- Tập các đa thức hệ số **thực** cũng trù mật trong $C[a, b]$ nhưng không đếm được. Vì vậy phải thay bằng hệ số hữu tỉ.
+- Tập trù mật có thể rất "nhỏ": $\mathbb{Q}$ đếm được mà trù mật trong $\mathbb{R}$ không đếm được.

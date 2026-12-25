@@ -1,0 +1,133 @@
+---
+title: "9. Tập compact"
+author: "Trần Đăng Quang Minh"
+description: "Tập hoàn toàn bị chặn, tập compact theo dãy và theo phủ mở, ảnh liên tục của tập compact và giá trị lớn nhất, nhỏ nhất."
+---
+
+**▸ PHỦ CỦA MỘT TẬP**
+
+**Định nghĩa 8.1.** Họ $\{G_\alpha\}_{\alpha \in I}$ các tập con của $X$ **phủ** tập $A$ nếu $A \subset \bigcup_{\alpha \in I} G_\alpha$.
+- Nếu mọi $G_\alpha$ mở thì gọi là **phủ mở**.
+- Nếu $I$ hữu hạn thì gọi là **phủ hữu hạn**.
+
+**▸ TẬP HOÀN TOÀN BỊ CHẶN**
+
+<Formula title="Định nghĩa 8.2 và 8.3">
+
+- $A$ **bị chặn** nếu $\delta(A) = \sup_{x, y \in A} d(x, y) < +\infty$.
+- $A$ **hoàn toàn bị chặn** (triệt để giới nội) nếu với mọi $r > 0$, $A$ được phủ bởi **hữu hạn** hình cầu mở bán kính $r$.
+
+</Formula>
+
+![Phủ một tập bằng hữu hạn hình cầu và phản ví dụ với metric rời rạc](/content/MAT3409/C2/phu-huu-han.svg)
+
+**Nhận xét:** hoàn toàn bị chặn thì bị chặn, vì hợp của hữu hạn hình cầu bị chặn. Chiều ngược lại sai.
+
+**Ví dụ:** $X = \mathbb{R}$ với metric rời rạc. $X$ bị chặn vì $\delta(X) = 1$. Nhưng với $r = \dfrac{1}{2}$, mỗi hình cầu $B(x, r) = \{x\}$ chỉ có một điểm, nên hữu hạn hình cầu không phủ được $\mathbb{R}$.
+
+**▸ TẬP COMPACT**
+
+<Formula title="Định nghĩa 8.4: Tập compact">
+
+$K \subset X$ là **tập compact** nếu mọi dãy $\{x_n\} \subset K$ đều có dãy con $\{x_{n_k}\}$ hội tụ đến một điểm $x_0 \in K$.
+
+</Formula>
+
+**▸ ĐỊNH LÝ 8.1**
+
+<Formula title="Điều kiện cần và đủ">
+
+$K$ compact khi và chỉ khi:
+
+- (1) $K$ hoàn toàn bị chặn, và
+- (2) $K$ là không gian con đầy đủ.
+
+</Formula>
+
+**Chứng minh $(\Rightarrow)$.** Giả sử $K$ compact.
+
+**(1) Hoàn toàn bị chặn.** Phản chứng, giả sử có $r_0 > 0$ để $K$ không phủ được bởi hữu hạn hình cầu mở bán kính $r_0$.
+- Lấy $x_1 \in K$. Vì $K \not\subset B(x_1, r_0)$ nên có $x_2 \in K \setminus B(x_1, r_0)$.
+- Vì $K \not\subset B(x_1, r_0) \cup B(x_2, r_0)$ nên có $x_3 \in K$ nằm ngoài cả hai hình cầu.
+- Tiếp tục mãi được dãy $\{x_n\} \subset K$ với $d(x_n, x_m) \ge r_0$ với mọi $m \ne n$.
+
+Dãy này không có dãy con nào là dãy cơ bản nên không có dãy con hội tụ. Mâu thuẫn với $K$ compact.
+
+**(2) Đầy đủ.** Lấy $\{x_n\}$ là dãy cơ bản trong $K$. Vì $K$ compact nên có dãy con $x_{n_k} \to x_0 \in K$. Khi $n$ và $n_k$ cùng đủ lớn:
+
+$$
+0 \le d(x_n, x_0) \le d(x_n, x_{n_k}) + d(x_{n_k}, x_0) \to 0
+$$
+
+nên $x_n \to x_0 \in K$.
+
+**Chứng minh $(\Leftarrow)$.** Giả sử có (1) và (2). Lấy dãy $\{x_n\} \subset K$ tùy ý.
+
+- **Bước 1:** Phủ $K$ bằng hữu hạn hình cầu bán kính $1$. Có một hình cầu $B_1$ chứa vô số số hạng của dãy. Gọi dãy con gồm các số hạng này là $\{x_n^{(1)}\}$.
+- **Bước 2:** Phủ $K$ bằng hữu hạn hình cầu bán kính $\dfrac{1}{2}$. Có một hình cầu $B_{1/2}$ chứa vô số số hạng của $\{x_n^{(1)}\}$, ta được dãy con $\{x_n^{(2)}\}$.
+- **Bước $k$:** Làm tương tự với bán kính $\dfrac{1}{k}$, được dãy con $\{x_n^{(k)}\}$ của $\{x_n^{(k-1)}\}$ nằm trong một hình cầu bán kính $\dfrac{1}{k}$.
+- **Chọn dãy con:** lấy $x_{n_1}$ trong $\{x_n^{(1)}\}$, $x_{n_2}$ trong $\{x_n^{(2)}\}$ với $n_2 > n_1$, … , $x_{n_k}$ trong $\{x_n^{(k)}\}$ với $n_k > n_{k-1}$.
+
+Với $l > k$, cả $x_{n_k}$ và $x_{n_l}$ nằm trong hình cầu bán kính $\dfrac{1}{k}$ của bước $k$, nên $d(x_{n_k}, x_{n_l}) < \dfrac{2}{k} \to 0$. Vậy $\{x_{n_k}\}$ là dãy cơ bản trong $K$. Vì $K$ đầy đủ nên $x_{n_k} \to x_0 \in K$. Do đó $K$ compact. (đpcm)
+
+![Chọn dãy con bằng cách phủ với bán kính nhỏ dần](/content/MAT3409/C2/day-con.svg)
+
+**Hệ quả:** nếu $X$ đầy đủ thì $K \subset X$ compact khi và chỉ khi $K$ hoàn toàn bị chặn và đóng. Riêng trong $\mathbb{R}^n$: $K$ compact khi và chỉ khi $K$ đóng và bị chặn.
+
+**▸ ĐỊNH LÝ 8.2**
+
+<Formula title="Compact theo phủ mở">
+
+$K$ compact khi và chỉ khi mọi phủ mở của $K$ đều có phủ con hữu hạn: nếu $\{G_\alpha\}_{\alpha \in I}$ là phủ mở của $K$ thì tồn tại $\alpha_1, \dots, \alpha_n$ sao cho
+$$
+K \subset \bigcup_{i=1}^{n} G_{\alpha_i}
+$$
+
+</Formula>
+
+**Chứng minh** (tài liệu gốc chỉ phát biểu, phần này viết thêm).
+
+$(\Rightarrow)$ Cho $K$ compact và $\{G_\alpha\}$ là phủ mở của $K$.
+- **Có $\varepsilon > 0$ để mỗi hình cầu $B(x, \varepsilon)$, $x \in K$, nằm gọn trong một $G_\alpha$ nào đó.** Nếu không, với mỗi $n$ có $x_n \in K$ mà $B\left(x_n, \frac{1}{n}\right)$ không nằm trong $G_\alpha$ nào. Lấy dãy con $x_{n_k} \to x_0 \in K$. Có $\alpha_0$ và $r > 0$ để $B(x_0, r) \subset G_{\alpha_0}$. Với $k$ đủ lớn, $d(x_{n_k}, x_0) < \frac{r}{2}$ và $\frac{1}{n_k} < \frac{r}{2}$, nên $B\left(x_{n_k}, \frac{1}{n_k}\right) \subset B(x_0, r) \subset G_{\alpha_0}$. Vô lý.
+- **Chọn phủ con.** $K$ hoàn toàn bị chặn nên phủ được bằng hữu hạn hình cầu $B(y_i, \varepsilon)$, có thể lấy tâm $y_i \in K$ như trong chứng minh Định lý 8.1. Mỗi hình cầu nằm trong một $G_{\alpha_i}$, hữu hạn tập $G_{\alpha_i}$ này phủ $K$.
+
+$(\Leftarrow)$ Giả sử có dãy $\{x_n\} \subset K$ không có dãy con nào hội tụ đến điểm của $K$. Khi đó mỗi $y \in K$ có một hình cầu $B(y, r_y)$ chứa $x_n$ với chỉ hữu hạn chỉ số $n$. Họ các hình cầu này là phủ mở của $K$, nên có phủ con hữu hạn. Suy ra chỉ có hữu hạn chỉ số $n$, vô lý. (đpcm)
+
+**▸ ẢNH LIÊN TỤC CỦA TẬP COMPACT**
+
+<Formula title="Hệ quả">
+
+Nếu $f : X \to Y$ liên tục và $K \subset X$ compact thì $f(K)$ compact trong $Y$.
+
+</Formula>
+
+**Chứng minh.** Cho $\{G_\alpha\}_{\alpha \in I}$ là phủ mở của $f(K)$. Vì $f$ liên tục nên các tập $f^{-1}(G_\alpha)$ mở trong $X$, và
+
+$$
+K \subset f^{-1}(f(K)) \subset f^{-1}\Big( \bigcup_{\alpha \in I} G_\alpha \Big) = \bigcup_{\alpha \in I} f^{-1}(G_\alpha)
+$$
+
+Vậy $\{f^{-1}(G_\alpha)\}$ là phủ mở của $K$. Vì $K$ compact nên có phủ con hữu hạn $K \subset \bigcup_{i=1}^{n} f^{-1}(G_{\alpha_i})$. Khi đó
+
+$$
+f(K) \subset \bigcup_{i=1}^{n} f(f^{-1}(G_{\alpha_i})) \subset \bigcup_{i=1}^{n} G_{\alpha_i}
+$$
+
+nên $f(K)$ compact. (đpcm)
+
+<Formula title="Giá trị lớn nhất và nhỏ nhất">
+
+Nếu $f : X \to \mathbb{R}$ liên tục và $K \subset X$ compact, khác rỗng, thì tồn tại $x_*, x^* \in K$ sao cho
+$$
+f(x_*) = \min_{x \in K} f(x), \qquad f(x^*) = \max_{x \in K} f(x)
+$$
+
+</Formula>
+
+Lý do: $f(K)$ compact trong $\mathbb{R}$ nên đóng và bị chặn. Bị chặn thì có $\inf$ và $\sup$ hữu hạn, đóng thì $\inf$ và $\sup$ thuộc $f(K)$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Trong không gian vô hạn chiều, **đóng và bị chặn chưa đủ** để compact. Ví dụ metric rời rạc trên $\mathbb{R}$ ở trên: cả không gian đóng, bị chặn nhưng không compact.
+- Trong tài liệu gốc, giá trị lớn nhất và nhỏ nhất ghi là lấy trên $X$. Đúng ra phải lấy trên tập compact $K$.
+- Khi làm bài tập, thấy chữ "compact" thì nghĩ tới hai việc: lấy dãy con hội tụ, hoặc lấy điểm mà hàm liên tục đạt min, max.

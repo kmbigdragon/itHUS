@@ -1,0 +1,83 @@
+---
+title: "5. Bài tập về tập hợp"
+author: "Trần Đăng Quang Minh"
+description: "Bài tập có lời giải: song ánh từ [0, 1] vào (0, 1), điểm gián đoạn của hàm đơn điệu, các số 8 rời nhau, đa thức hữu tỉ."
+---
+
+**▸ CÁCH LÀM CHUNG**
+
+Để chứng minh $A$ hữu hạn hoặc đếm được, tìm một **đơn ánh** từ $A$ vào một tập đếm được đã biết như $\mathbb{Q}$, $\mathbb{Q}^n$, $\mathbb{Z}$.
+
+**▸ BÀI 1**
+
+Lập song ánh $\varphi : [0, 1] \to (0, 1)$.
+
+**Lời giải.** Đặt
+
+$$
+A_1 = \{a_1, a_2, a_3, \dots\} = \left\{ 0, 1, \frac{1}{2}, \frac{1}{3}, \dots \right\} \subset [0, 1], \qquad
+B_1 = \{b_1, b_2, b_3, \dots\} = \left\{ \frac{1}{2}, \frac{1}{3}, \frac{1}{4}, \dots \right\} \subset (0, 1)
+$$
+
+Lập ánh xạ
+
+$$
+\varphi(a) = \begin{cases} b_i & (a = a_i \in A_1) \\ a & (a \notin A_1) \end{cases}
+$$
+
+Trên $A_1$, $\varphi$ là song ánh từ $A_1$ vào $B_1$. Ngoài $A_1$, $\varphi$ là ánh xạ đồng nhất từ $[0, 1] \setminus A_1$ vào $(0, 1) \setminus B_1$, và hai tập này bằng nhau. Ghép lại, $\varphi$ là song ánh.
+
+![Dãy 0, 1, 1/2, 1/3 được đẩy lùi hai chỗ, các điểm còn lại giữ nguyên](/content/MAT3409/C1/song-anh-0-1.svg)
+
+**▸ BÀI 2**
+
+Cho $f$ là hàm đơn điệu tăng trên $\mathbb{R}$, $G(f)$ là tập các điểm gián đoạn của $f$. Chứng minh $G(f)$ hữu hạn hoặc đếm được.
+
+**Lời giải.** Lấy $x_0 \in G(f)$, đặt $L = \lim_{x \to x_0^-} f(x)$ và $R = \lim_{x \to x_0^+} f(x)$. Hai giới hạn này tồn tại vì $f$ đơn điệu. Vì $f$ tăng và gián đoạn tại $x_0$ nên $L < R$. Chọn một số hữu tỉ $r \in (L, R)$ và đặt $\varphi(x_0) = r$. Ta được ánh xạ $\varphi : G(f) \to \mathbb{Q}$.
+
+Chứng minh $\varphi$ là đơn ánh: lấy $x_1 < x_2$ trong $G(f)$, với các giới hạn tương ứng $L_1, R_1$ và $L_2, R_2$. Lấy $t$ với $x_1 < t < x_2$, do $f$ tăng nên $R_1 \le f(t) \le L_2$. Vậy $(L_1, R_1) \cap (L_2, R_2) = \varnothing$. Mà $r_1 \in (L_1, R_1)$ và $r_2 \in (L_2, R_2)$ nên $r_1 \ne r_2$.
+
+Có đơn ánh từ $G(f)$ vào tập đếm được $\mathbb{Q}$ nên $G(f)$ hữu hạn hoặc đếm được. (đpcm)
+
+![Các bước nhảy của hàm đơn điệu ứng với các khoảng rời nhau](/content/MAT3409/C1/diem-gian-doan.svg)
+
+**▸ BÀI 3**
+
+Chứng minh tập các số 8 rời nhau trong mặt phẳng là tập hữu hạn hoặc đếm được.
+
+**Lời giải.** Gọi $E$ là tập các số 8 đó. Mỗi số 8 gồm hai vòng kín chạm nhau tại đúng một điểm, phần bên trong của hai vòng rời nhau. Trong mỗi vòng của số 8 $x$, chọn một điểm có **tọa độ hữu tỉ**: $p = (p_1, p_2)$ và $q = (q_1, q_2)$. Đặt
+
+$$
+\varphi : E \to \mathbb{Q}^4, \qquad \varphi(x) = (p_1, p_2, q_1, q_2)
+$$
+
+Chứng minh $\varphi$ là đơn ánh. Giả sử hai số 8 rời nhau $x \ne x'$ có cùng $p$ và $q$. Vòng chứa $p$ của $x$ và vòng chứa $p$ của $x'$ là hai đường kín rời nhau cùng bao điểm $p$, nên một vòng nằm bên trong vòng kia. Giả sử vòng của $x'$ nằm trong vòng của $x$. Vì $x'$ liền một khối và không cắt $x$ nên **cả** số 8 $x'$ nằm trong vòng chứa $p$ của $x$. Khi đó $q$ cũng nằm trong vòng này. Nhưng $q$ nằm trong vòng còn lại của $x$, mà bên trong hai vòng của $x$ rời nhau. Vô lý.
+
+Vậy $\varphi$ là đơn ánh vào tập đếm được $\mathbb{Q}^4$, suy ra $E$ hữu hạn hoặc đếm được. (đpcm)
+
+![Mỗi số 8 gắn với hai điểm hữu tỉ, mỗi vòng một điểm](/content/MAT3409/C1/so-tam.svg)
+
+**▸ BÀI 4**
+
+Chứng minh tập các đa thức bậc $n$ với hệ số hữu tỉ là tập đếm được:
+
+$$
+P_n = \{ P(x) = a_0 x^n + a_1 x^{n-1} + \dots + a_{n-1} x + a_n \mid a_i \in \mathbb{Q},\ a_0 \ne 0 \}
+$$
+
+**Lời giải.** Lập ánh xạ lấy tất cả $n + 1$ hệ số:
+
+$$
+\varphi : P_n \to \mathbb{Q}^{n+1}, \qquad \varphi(P) = (a_0, a_1, \dots, a_n)
+$$
+
+Hai đa thức khác nhau thì có ít nhất một hệ số khác nhau, nên $\varphi(P) \ne \varphi(Q)$ khi $P \ne Q$. Vậy $\varphi$ là đơn ánh vào tập đếm được $\mathbb{Q}^{n+1}$. Mà $P_n$ vô hạn nên $P_n$ đếm được. (đpcm)
+
+**Mở rộng:** tập tất cả các đa thức hệ số hữu tỉ là $\{0\} \cup \bigcup_{n=0}^{\infty} P_n$, hợp của đếm được các tập đếm được, nên cũng đếm được. Kết quả này dùng để chứng minh $C[a, b]$ khả ly ở [Chương 2](/subjects/mat3409-giai-tich-ham-ung-dung/chuong-2-khong-gian-metric/5-tap-tru-mat-va-khong-gian-kha-ly).
+
+**▸ ⚠️ LƯU Ý**
+
+Những chỗ đã sửa so với tài liệu gốc:
+- **Bài 3:** tài liệu gốc chọn điểm bất kỳ và ánh xạ vào $\mathbb{R}^4$. Nhưng $\mathbb{R}^4$ **không** đếm được, nên bắt buộc phải chọn điểm có tọa độ hữu tỉ.
+- **Bài 4:** tài liệu gốc ánh xạ vào $\mathbb{Q}^n$ và bỏ mất $a_n$. Khi đó $x + 1$ và $x + 2$ có cùng ảnh, ánh xạ không còn là đơn ánh.
+- **Bài 2:** kết luận đúng là "hữu hạn hoặc đếm được", vì $f$ có thể chỉ có hữu hạn điểm gián đoạn.

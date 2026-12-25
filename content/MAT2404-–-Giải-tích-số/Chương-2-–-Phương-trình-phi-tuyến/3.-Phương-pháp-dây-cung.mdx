@@ -1,0 +1,158 @@
+---
+title: "3. Phương pháp dây cung"
+author: "Trần Đăng Quang Minh"
+description: "Điểm Fourier, công thức lặp dây cung, đánh giá sai số và ví dụ giải x³ − x − 1 = 0 với sai số 0,0001 kèm cách bấm máy."
+---
+
+**▸ Ý TƯỞNG**
+
+Nối hai điểm $(a, f(a))$ và $(b, f(b))$ bằng một đoạn thẳng (dây cung). Lấy giao điểm của dây cung với trục $Ox$ làm nghiệm gần đúng mới. Một đầu dây cung được giữ cố định, đầu đó là **điểm Fourier**.
+
+**▸ ĐỊNH NGHĨA (ĐIỂM FOURIER)**
+
+Điểm $x_0$ được gọi là điểm Fourier của hàm số $f$ nếu:
+
+<Formula title="Điểm Fourier">
+
+$$
+f(x_0) \cdot f''(x_0) > 0
+$$
+
+</Formula>
+
+**▸ CHỌN ĐẦU CỐ ĐỊNH**
+
+Giả sử $(a, b)$ là khoảng phân ly nghiệm, $f'(x)$ và $f''(x)$ không đổi dấu trong $(a, b)$. Khi đó đúng một trong hai đầu mút là điểm Fourier:
+- $f'$ và $f''$ cùng dấu: $b$ là điểm Fourier.
+- $f'$ và $f''$ trái dấu: $a$ là điểm Fourier.
+
+![Bốn trường hợp dấu của f' và f'' và vị trí điểm Fourier](/content/MAT2404/C2/diem-fourier.svg)
+
+**▸ THUẬT TOÁN**
+
+**Trường hợp 1:** $b$ là điểm Fourier. Giữ $b$ cố định, chọn $x_0 = a$ và lặp:
+
+<Formula title="Dây cung với b cố định">
+
+$$
+x_{n+1} = x_n - \frac{f(x_n)(x_n - b)}{f(x_n) - f(b)}
+$$
+
+</Formula>
+
+**Trường hợp 2:** $a$ là điểm Fourier. Giữ $a$ cố định, chọn $x_0 = b$ và lặp:
+
+<Formula title="Dây cung với a cố định">
+
+$$
+x_{n+1} = x_n - \frac{f(x_n)(x_n - a)}{f(x_n) - f(a)}
+$$
+
+</Formula>
+
+**▸ SỰ HỘI TỤ VÀ SAI SỐ**
+
+Nếu $f'(x)$, $f''(x)$ không đổi dấu trên $(a, b)$ thì dãy $\{x_n\}$ hội tụ đến nghiệm chính xác $x^*$. Sai số ở bước $n$ được đánh giá bằng một trong hai công thức.
+
+<Formula title="Theo giá trị của f, khi |f'(x)| ≥ m > 0">
+
+$$
+|x_n - x^*| \le \frac{|f(x_n)|}{m}
+$$
+
+</Formula>
+
+<Formula title="Theo hai bước liên tiếp, khi 0 < m ≤ |f'(x)| ≤ M">
+
+$$
+|x_n - x^*| \le \frac{M - m}{m} \, |x_n - x_{n-1}|
+$$
+
+</Formula>
+
+Công thức thứ nhất có được từ định lý giá trị trung bình: $|f(x_n)| = |f(x_n) - f(x^*)| = |f'(c)| \cdot |x_n - x^*| \ge m |x_n - x^*|$.
+
+**▸ VÍ DỤ**
+
+Chứng minh $(1, 2)$ là khoảng phân ly nghiệm của phương trình $x^3 - x - 1 = 0$ và tìm nghiệm gần đúng bằng phương pháp dây cung với sai số $\varepsilon = 0{,}0001$.
+
+- **Bước 1 (khoảng phân ly):** $f(1) \cdot f(2) = -1 \cdot 5 = -5 < 0$ và $f'(x) = 3x^2 - 1 > 0$ với mọi $x \in (1, 2)$. Vậy $(1, 2)$ là khoảng phân ly nghiệm.
+- **Bước 2 (điểm Fourier):** $f''(x) = 6x > 0$ trên $(1, 2)$, cùng dấu với $f'$, nên $b = 2$ là điểm Fourier. Chọn $x_0 = 1$:
+  $$
+  x_{n+1} = x_n - \frac{f(x_n)(x_n - 2)}{f(x_n) - f(2)}
+  $$
+- **Bước 3 (công thức sai số):** $f'(x) \ge f'(1) = 2$ nên lấy $m = 2$:
+  $$
+  \Delta_{x_n} = |x_n - x^*| \le \frac{|x_n^3 - x_n - 1|}{2}
+  $$
+- **Bước 4 (lặp):** dừng khi $\Delta_{x_n} \le 0{,}0001$.
+
+**▸ MINH HỌA TỪNG BƯỚC**
+
+![Ba dây cung đầu tiên, phần phóng to quanh nghiệm và bảng sai số](/content/MAT2404/C2/day-cung.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cận sai số</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}5$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$7/6 \approx 1{,}16667$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}28935$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1{,}25311$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}14268$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1{,}29344$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}06477$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">…</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">…</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">…</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1{,}32464$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}00017$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">11</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1{,}32468$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}00007 \le 0{,}0001$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Vậy nghiệm gần đúng là $x \approx x_{11} = 1{,}32468$.
+
+**▸ BẤM MÁY**
+
+Nhập biểu thức:
+
+$$
+X = X + 1 : A = A - \frac{f(A)(A - b)}{f(A) - f(b)} : B = \frac{|f(A)|}{m}
+$$
+
+Bấm CALC với $X = 0$, $A = 1$. Bấm dấu bằng liên tiếp: ở bước $X = n$ thì $A$ là $x_n$ và $B$ là cận sai số.
+
+**▸ ⚠️ LƯU Ý**
+
+- Đầu cố định là điểm Fourier, còn điểm xuất phát $x_0$ là đầu **còn lại**. Phương pháp Newton thì ngược lại: $x_0$ là điểm Fourier.
+- Khi dùng công thức sai số phải có $m > 0$ và lấy trị tuyệt đối của $f(x_n)$.

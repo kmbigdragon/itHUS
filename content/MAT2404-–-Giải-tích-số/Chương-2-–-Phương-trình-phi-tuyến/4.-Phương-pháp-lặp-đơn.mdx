@@ -1,0 +1,145 @@
+---
+title: "4. Phương pháp lặp đơn"
+author: "Trần Đăng Quang Minh"
+description: "Điểm bất động, tự ánh, ánh xạ co, công thức lặp x = φ(x), ước lượng tiên nghiệm và hậu nghiệm, ví dụ giải chi tiết."
+---
+
+**▸ Ý TƯỞNG**
+
+Đưa phương trình $f(x) = 0$ về dạng $x = \varphi(x)$. Nghiệm của phương trình là điểm mà $\varphi$ giữ nguyên. Bắt đầu từ $x_0$, cứ thay kết quả vào $\varphi$ nhiều lần thì dãy tiến dần về nghiệm, nếu $\varphi$ là ánh xạ co.
+
+**▸ ĐỊNH NGHĨA**
+
+- **Điểm bất động:** $x_0$ là điểm bất động của $\varphi$ nếu $\varphi(x_0) = x_0$.
+- **Tự ánh:** hàm liên tục $\varphi$ là tự ánh trên $[a, b]$ nếu $\varphi(x) \in [a, b]$ với mọi $x \in [a, b]$.
+- **Ánh xạ co:** $\varphi$ là ánh xạ co trên $[a, b]$ nếu tồn tại $L \in [0, 1)$ sao cho
+  $$
+  |\varphi(x) - \varphi(y)| \le L|x - y|, \quad \forall x, y \in [a, b]
+  $$
+
+<Formula title="Đạo hàm bị chặn như sau thì φ là ánh xạ co với hệ số L">
+
+$$
+|\varphi'(x)| \le L < 1, \quad \forall x \in [a, b]
+$$
+
+</Formula>
+
+**▸ THUẬT TOÁN**
+
+- **Bước 1:** Đưa $f(x) = 0$ về dạng $x = \varphi(x)$ với $\varphi$ liên tục trên $[a, b]$.
+- **Bước 2:** Kiểm tra $\varphi$ là tự ánh và là ánh xạ co trên $[a, b]$, tìm hệ số $L$.
+- **Bước 3:** Chọn $x_0 \in [a, b]$ bất kỳ và lặp $x_n = \varphi(x_{n-1})$ đến khi sai số đủ nhỏ.
+
+**▸ ĐỊNH LÝ HỘI TỤ**
+
+Giả sử:
+- $(a, b)$ là khoảng phân ly nghiệm của phương trình $f(x) = 0$.
+- $\varphi$ là tự ánh trên $[a, b]$.
+- $\varphi$ là ánh xạ co trên $[a, b]$ với hệ số $L < 1$.
+
+Khi đó dãy $x_n = \varphi(x_{n-1})$ hội tụ đến nghiệm chính xác $x^*$ với mọi $x_0 \in [a, b]$, và:
+
+<Formula title="Ước lượng tiên nghiệm (biết trước số bước)">
+
+$$
+|x_n - x^*| \le \frac{L^n}{1 - L} \, |x_1 - x_0|
+$$
+
+</Formula>
+
+<Formula title="Ước lượng hậu nghiệm (dùng khi đang lặp, sát hơn)">
+
+$$
+|x_n - x^*| \le \frac{L}{1 - L} \, |x_n - x_{n-1}|
+$$
+
+</Formula>
+
+Đây là trường hợp riêng trên $\mathbb{R}$ của nguyên lý ánh xạ co Banach, xem chứng minh ở môn [Giải tích hàm ứng dụng](/subjects/mat3409-giai-tich-ham-ung-dung/chuong-2-khong-gian-metric/8-nguyen-ly-anh-xa-co-banach).
+
+**▸ KHI NÀO DÃY HỘI TỤ?**
+
+Vẽ $y = \varphi(x)$ và $y = x$. Từ $x_0$ đi dọc đến đồ thị $\varphi$, đi ngang đến đường $y = x$, rồi lặp lại. Độ dốc của $\varphi$ gần nghiệm quyết định dãy đi vào hay đi ra.
+
+![Bốn kiểu dãy lặp ứng với độ dốc của hàm phi tại điểm bất động](/content/MAT2404/C2/lap-don-hoi-tu-phan-ky.svg)
+
+**▸ VÍ DỤ**
+
+Cho phương trình $2x - \sin x - \cos x = 0$.
+- (a) Chứng minh $(0, 1)$ là khoảng phân ly nghiệm.
+- (b) Chứng minh dãy $x_n = \varphi(x_{n-1})$ với $x_0 \in [0, 1]$, $\varphi(x) = \dfrac{\sin x + \cos x}{2}$ hội tụ đến nghiệm $x^*$ trong $[0, 1]$.
+- (c) Với $x_0 = 0$, tính $x_1$ và ước lượng số bước lặp để sai số không quá $0{,}001$.
+- (d) Tính đến $x_3$ và ước lượng sai số.
+
+**Lời giải**
+
+**(a)** Đặt $f(x) = 2x - \sin x - \cos x$. Ta có $f(0) \cdot f(1) = -1 \cdot (2 - \sin 1 - \cos 1) < 0$ và $f'(x) = 2 - \cos x + \sin x > 0$ trên $(0, 1)$. Vậy $(0, 1)$ là khoảng phân ly nghiệm.
+
+**(b)** Với $x \in [0, 1]$ thì $0 < \dfrac{\sin x + \cos x}{2} \le \dfrac{\sqrt{2}}{2} < 1$ nên $\varphi$ là tự ánh trên $[0, 1]$.
+
+Ta có $\varphi'(x) = \dfrac{\cos x - \sin x}{2}$ và $\varphi''(x) = \dfrac{-\sin x - \cos x}{2} < 0$ nên $\varphi'$ nghịch biến trên $[0, 1]$. Do đó
+
+$$
+|\varphi'(x)| \le \max \{ |\varphi'(0)|, |\varphi'(1)| \} = \frac{1}{2} < 1
+$$
+
+Vậy $\varphi$ là ánh xạ co với $L = \dfrac{1}{2}$, dãy lặp hội tụ đến $x^*$.
+
+**(c)** $x_1 = \varphi(0) = \dfrac{1}{2}$. Theo ước lượng tiên nghiệm:
+
+$$
+|x_n - x^*| \le \frac{L^n}{1 - L} |x_1 - x_0| = \frac{1}{2^n} \le 0{,}001 \iff n \ge 3\log_2 10 \approx 9{,}97
+$$
+
+Vậy cần $n_0 = 10$ bước.
+
+**(d)** Tính lần lượt với $\dfrac{L}{1 - L} = 1$:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cận sai số hậu nghiệm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}5$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}67850$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}17850$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}70307$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}02457$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Vậy $x_3 = 0{,}70307$ và $|x_3 - x^*| \le 0{,}02457$.
+
+**▸ MINH HỌA TỪNG BƯỚC**
+
+![Đường gấp khúc của dãy lặp đơn và bảng các bước](/content/MAT2404/C2/lap-don.svg)
+
+**▸ BẤM MÁY**
+
+$$
+X = X + 1 : B = A : A = \varphi(A) : C = \frac{L}{1 - L} |A - B|
+$$
+
+Bấm CALC với $X = 0$, $A = x_0$. Ở bước $X = n$ thì $A$ là $x_n$ và $C$ là cận sai số.
+
+**▸ ⚠️ LƯU Ý**
+
+- Ước lượng tiên nghiệm thường lớn hơn thực tế nhiều. Ở ví dụ trên nó đòi 10 bước, nhưng ước lượng hậu nghiệm cho thấy sau 5 bước cận sai số đã là $0{,}00009$.
+- Một phương trình có nhiều cách viết $x = \varphi(x)$. Ví dụ $x^3 - x - 1 = 0$ trên $[1, 2]$: viết $x = x^3 - 1$ thì $|\varphi'| = 3x^2 \ge 3$ nên không dùng được, viết $x = \sqrt[3]{x + 1}$ thì $|\varphi'| \le \dfrac{1}{3\sqrt[3]{4}} \approx 0{,}21$ nên hội tụ nhanh.

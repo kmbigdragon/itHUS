@@ -176,13 +176,16 @@ export const getContentBySlug = cache(function (slug: string[]) {
   }
 
   const raw = fs.readFileSync(filePath, "utf-8");
-  const { content } = matter(raw);
+  const { content, data } = matter(raw);
   fileName = path.basename(filePath).replace(/\.(mdx)$/i, "");
 
   return {
     type: "mdx" as const,
     content,
     title: getDisplayName(fileName),
+    // mô tả cho thẻ meta description, khai báo trong frontmatter (không bắt buộc)
+    description:
+      typeof data.description === "string" ? data.description : undefined,
   };
 });
 

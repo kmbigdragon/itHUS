@@ -1,0 +1,86 @@
+---
+title: "5. Định lý Riesz"
+author: "Trần Đăng Quang Minh"
+description: "Dạng tổng quát của phiếm hàm tuyến tính liên tục trong không gian Hilbert: phát biểu, chứng minh từng bước và ví dụ."
+---
+
+**▸ PHIẾM HÀM TUYẾN TÍNH**
+
+Ánh xạ tuyến tính $f : X \to K$ gọi là **phiếm hàm tuyến tính**. Tập tất cả các phiếm hàm tuyến tính liên tục trên $X$ ký hiệu là $X^*$.
+
+**▸ ĐỊNH LÝ RIESZ**
+
+<Formula title="Định lý Riesz">
+
+Cho $X$ là không gian Hilbert và $f \in X^*$. Khi đó tồn tại **duy nhất** $x_0 \in X$ sao cho
+$$
+f(x) = (x, x_0), \quad \forall x \in X
+$$
+
+</Formula>
+
+Nghĩa là mọi phiếm hàm tuyến tính liên tục đều là "nhân vô hướng với một vector cố định".
+
+**▸ CHỨNG MINH TÍNH DUY NHẤT**
+
+Giả sử $f(x) = (x, x_0) = (x, x_1)$ với mọi $x \in X$. Khi đó $(x, x_0 - x_1) = 0$ với mọi $x$. Lấy $x = x_0 - x_1$ được $\lVert x_0 - x_1 \rVert^2 = 0$, nên $x_0 = x_1$.
+
+**▸ CHỨNG MINH SỰ TỒN TẠI**
+
+Nếu $f \equiv 0$ thì lấy $x_0 = \theta$. Xét $f \not\equiv 0$.
+
+**Bước 1: $X_0 = \operatorname{Ker} f$ là không gian con đóng.** $X_0 = \{ x \in X \mid f(x) = 0 \}$.
+- Nếu $x, y \in X_0$ và $\alpha, \beta \in K$ thì $f(\alpha x + \beta y) = \alpha f(x) + \beta f(y) = 0$, nên $X_0$ là không gian con.
+- Nếu $\{x_n\} \subset X_0$ và $x_n \to x$ thì do $f$ liên tục, $f(x) = \lim f(x_n) = 0$, nên $x \in X_0$. Vậy $X_0$ đóng.
+
+**Bước 2: $X_0^\perp \ne \{\theta\}$.** Vì $f \not\equiv 0$ nên có $x \in X \setminus X_0$. Theo định lý khai triển trực giao, $x = y + z$ với $y \in X_0$, $z \in X_0^\perp$. Vì $x \notin X_0$ nên $z \ne \theta$.
+
+**Bước 3: $\dim X_0^\perp = 1$.** Lấy $u_0 \in X_0^\perp$, $u_0 \ne \theta$. Ta có $f(u_0) \ne 0$, vì nếu $f(u_0) = 0$ thì $u_0 \in X_0 \cap X_0^\perp = \{\theta\}$. Với $u \in X_0^\perp$ bất kỳ, đặt
+
+$$
+v = f(u_0)u - f(u)u_0
+$$
+
+Khi đó $v \in X_0^\perp$ và $f(v) = f(u_0)f(u) - f(u)f(u_0) = 0$ nên $v \in X_0$. Vậy $v = \theta$, suy ra $u = \dfrac{f(u)}{f(u_0)}\,u_0$. Mọi phần tử của $X_0^\perp$ đều là bội của $u_0$.
+
+**Bước 4: tìm $x_0$.** Đặt $e = \dfrac{u_0}{\lVert u_0 \rVert}$. Mỗi $x \in X$ viết được $x = y + \lambda e$ với $y \in X_0$. Nhân vô hướng với $e$:
+
+$$
+(x, e) = (y, e) + \lambda(e, e) = \lambda
+$$
+
+nên $x = y + (x, e)e$. Do đó
+
+$$
+f(x) = f(y) + (x, e)f(e) = (x, e)f(e) = \left( x, \overline{f(e)}\,e \right)
+$$
+
+<Formula title="Công thức của x₀">
+
+$$
+x_0 = \overline{f(e)}\,e, \qquad e \perp \operatorname{Ker} f,\ \lVert e \rVert = 1
+$$
+
+</Formula>
+
+(đpcm)
+
+**▸ VÍ DỤ**
+
+$X = \mathbb{R}^2$, $f(x) = 2x_1 + x_2$.
+
+- $\operatorname{Ker} f$ là đường thẳng $2x_1 + x_2 = 0$.
+- Vector đơn vị vuông góc với đường này: $e = \dfrac{1}{\sqrt{5}}(2, 1)$.
+- $f(e) = \dfrac{2 \cdot 2 + 1}{\sqrt{5}} = \sqrt{5}$.
+- $x_0 = f(e)e = (2, 1)$. Đúng là $f(x) = (x, x_0) = 2x_1 + x_2$.
+
+![Các đường mức của f song song với Ker f và vuông góc với x0](/content/MAT3409/C3/riesz.svg)
+
+**▸ CHUẨN CỦA PHIẾM HÀM**
+
+Theo Cauchy-Schwarz, $|f(x)| = |(x, x_0)| \le \lVert x_0 \rVert \cdot \lVert x \rVert$, dấu bằng xảy ra tại $x = x_0$. Vậy $\lVert f \rVert = \lVert x_0 \rVert$. Ở ví dụ trên $\lVert f \rVert = \sqrt{5}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Trên trường phức, $x_0 = \overline{f(e)}\,e$ phải có **liên hợp**, vì đưa một số vào vị trí thứ hai của tích vô hướng thì số đó bị lấy liên hợp. Tài liệu gốc ghi $x_0 = f(e)e$, chỉ đúng khi $K = \mathbb{R}$.
+- Định lý cần cả ba giả thiết: $X$ đầy đủ, $f$ tuyến tính, $f$ liên tục. Tính liên tục dùng ở Bước 1 để $\operatorname{Ker} f$ đóng, tính đầy đủ dùng ở Bước 2 để khai triển trực giao.

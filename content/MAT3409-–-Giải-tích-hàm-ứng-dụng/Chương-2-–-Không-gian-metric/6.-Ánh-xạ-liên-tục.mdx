@@ -1,0 +1,76 @@
+---
+title: "6. Ánh xạ liên tục"
+author: "Trần Đăng Quang Minh"
+description: "Ánh xạ liên tục giữa hai không gian metric: định nghĩa bằng dãy, bằng lân cận và bốn mệnh đề tương đương có chứng minh."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Định nghĩa 5.1: Ánh xạ liên tục">
+
+Cho $X$, $Y$ là hai không gian metric, $f : X \to Y$.
+
+- $f$ **liên tục tại** $x_0$ nếu với mọi dãy $\{x_n\} \subset X$ mà $x_n \to x_0$ thì $f(x_n) \to f(x_0)$.
+- $f$ **liên tục trên** $X$ nếu $f$ liên tục tại mọi điểm $x_0 \in X$.
+
+</Formula>
+
+**▸ ĐỊNH LÝ 5.1**
+
+<Formula title="Liên tục theo ngôn ngữ lân cận">
+
+$f$ liên tục tại $x_0$ khi và chỉ khi với mọi lân cận $W$ của $y_0 = f(x_0)$, tồn tại lân cận $V$ của $x_0$ sao cho $f(V) \subset W$.
+
+</Formula>
+
+![Lân cận V của x0 được ánh xạ vào trong lân cận W của f(x0)](/content/MAT3409/C2/lien-tuc.svg)
+
+**Chứng minh.**
+
+$(\Rightarrow)$ Giả sử $f$ liên tục tại $x_0$ và $W$ là lân cận của $y_0$. Ta chứng minh có $n_0$ để $f\left( B\left(x_0, \frac{1}{n_0}\right) \right) \subset W$.
+
+Phản chứng: giả sử với mọi $n$, $f\left( B\left(x_0, \frac{1}{n}\right) \right) \not\subset W$. Khi đó với mỗi $n$ có $x_n \in B\left(x_0, \frac{1}{n}\right)$ mà $f(x_n) \notin W$. Ta có $x_n \to x_0$ nhưng $f(x_n) \not\to f(x_0)$, trái với tính liên tục. Vậy lấy $V = B\left(x_0, \frac{1}{n_0}\right)$.
+
+$(\Leftarrow)$ Lấy dãy $x_n \to x_0$ và $\varepsilon > 0$. $B(y_0, \varepsilon)$ là lân cận của $y_0$ nên có lân cận $V$ của $x_0$ với $f(V) \subset B(y_0, \varepsilon)$. Vì $x_n \to x_0$ nên có $n_0$ để $x_n \in V$ với mọi $n > n_0$, khi đó $f(x_n) \in B(y_0, \varepsilon)$. Vậy $f(x_n) \to f(x_0)$. (đpcm)
+
+**▸ HỆ QUẢ**
+
+$f$ liên tục tại $x_0$ khi và chỉ khi với mọi lân cận $W$ của $f(x_0)$, $f^{-1}(W)$ là lân cận của $x_0$.
+
+**Chứng minh.**
+- $(\Rightarrow)$ Theo Định lý 5.1 có lân cận $V$ của $x_0$ với $f(V) \subset W$. Khi đó $V \subset f^{-1}(f(V)) \subset f^{-1}(W)$, nên $f^{-1}(W)$ là lân cận của $x_0$.
+- $(\Leftarrow)$ Lấy $V = f^{-1}(W)$. Ta có $f(V) = f(f^{-1}(W)) \subset W$. Theo Định lý 5.1, $f$ liên tục tại $x_0$. (đpcm)
+
+**▸ ĐỊNH LÝ 5.2**
+
+<Formula title="Bốn mệnh đề tương đương">
+
+Cho $f : X \to Y$. Các mệnh đề sau tương đương:
+
+- (1) $f$ liên tục trên $X$.
+- (2) Với mọi $A \subset X$: $f(\overline{A}) \subset \overline{f(A)}$.
+- (3) Với mọi $F$ đóng trong $Y$, $f^{-1}(F)$ đóng trong $X$.
+- (4) Với mọi $G$ mở trong $Y$, $f^{-1}(G)$ mở trong $X$.
+
+</Formula>
+
+**Chứng minh** theo vòng $(1) \Rightarrow (2) \Rightarrow (3) \Rightarrow (4) \Rightarrow (1)$.
+
+**(1) ⇒ (2).** Lấy $y_0 \in f(\overline{A})$, khi đó $y_0 = f(x_0)$ với $x_0 \in \overline{A}$. Có dãy $\{x_n\} \subset A$ hội tụ đến $x_0$. Vì $f$ liên tục nên $f(x_n) \to f(x_0) = y_0$. Mà $f(x_n) \in f(A)$ nên $y_0 \in \overline{f(A)}$.
+
+**(2) ⇒ (3).** Cho $F$ đóng trong $Y$, đặt $A = f^{-1}(F)$. Ta có $f(A) \subset F$ nên theo (2)
+
+$$
+f(\overline{A}) \subset \overline{f(A)} \subset \overline{F} = F
+$$
+
+Suy ra $\overline{A} \subset f^{-1}(F) = A$. Vậy $A = \overline{A}$, tức là $A$ đóng.
+
+**(3) ⇒ (4).** Cho $G$ mở trong $Y$. Khi đó $Y \setminus G$ đóng, nên $f^{-1}(Y \setminus G) = X \setminus f^{-1}(G)$ đóng trong $X$. Vậy $f^{-1}(G)$ mở.
+
+**(4) ⇒ (1).** Lấy $x_0 \in X$ và $W$ là lân cận của $y_0 = f(x_0)$. Có hình cầu mở $B(y_0, r) \subset W$. Đặt $V = f^{-1}(B(y_0, r))$, theo (4) $V$ mở và chứa $x_0$, nên $V$ là lân cận của $x_0$. Ta có $f(V) \subset B(y_0, r) \subset W$. Theo Định lý 5.1, $f$ liên tục tại $x_0$. (đpcm)
+
+**▸ ⚠️ LƯU Ý**
+
+- Tính chất (3), (4) nói về **nghịch ảnh**. Ảnh của tập mở qua ánh xạ liên tục có thể không mở: $f(x) = x^2$ biến $(-1, 1)$ thành $[0, 1)$.
+- Cách dùng nhanh: tập nghiệm của $f(x) = 0$ là $f^{-1}(\{0\})$ nên đóng khi $f$ liên tục, tập nghiệm của $f(x) > 0$ là $f^{-1}((0, +\infty))$ nên mở.

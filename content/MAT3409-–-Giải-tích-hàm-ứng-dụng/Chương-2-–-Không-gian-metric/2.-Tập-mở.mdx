@@ -1,0 +1,111 @@
+---
+title: "2. Tập mở"
+author: "Trần Đăng Quang Minh"
+description: "Điểm trong, điểm ngoài, điểm biên, tập mở và chứng minh hợp tùy ý, giao hữu hạn các tập mở là tập mở."
+---
+
+**▸ ĐIỂM TRONG, ĐIỂM NGOÀI, ĐIỂM BIÊN**
+
+<Formula title="Định nghĩa 1.4">
+
+Cho $X$ là không gian metric, $A \subset X$, $x_0 \in X$.
+
+- $x_0$ là **điểm trong** của $A$ nếu tồn tại hình cầu mở $B(x_0, r) \subset A$.
+- $x_0$ là **điểm ngoài** của $A$ nếu tồn tại hình cầu mở $B(x_0, r) \subset X \setminus A$.
+- $x_0$ là **điểm biên** của $A$ nếu mọi hình cầu mở $B(x_0, r)$ đều chứa cả điểm thuộc $A$ và điểm thuộc $X \setminus A$.
+
+</Formula>
+
+Tập các điểm trong gọi là **phần trong**, ký hiệu $\operatorname{int} A$ (hoặc $A^0$). Tập các điểm ngoài gọi là **phần ngoài**, ký hiệu $\operatorname{ext} A$. Tập các điểm biên gọi là **biên**, ký hiệu $\partial A$.
+
+![Điểm trong, điểm ngoài và điểm biên của một tập](/content/MAT3409/C2/trong-ngoai-bien.svg)
+
+**Nhận xét:** ba phần này rời nhau và $\operatorname{int} A \cup \operatorname{ext} A \cup \partial A = X$.
+
+**▸ VÍ DỤ**
+
+Trong $X = \mathbb{R}$:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$A$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\operatorname{int} A$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\operatorname{ext} A$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\partial A$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$[0, 1]$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(0, 1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(-\infty, 0) \cup (1, +\infty)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{0, 1\}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\varnothing$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\varnothing$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{R}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Với $A = \mathbb{Q}$: khoảng mở nào cũng chứa cả số hữu tỉ và số vô tỉ, nên mọi điểm của $\mathbb{R}$ đều là điểm biên.
+
+**▸ TẬP MỞ**
+
+<Formula title="Định nghĩa 1.5: Tập mở">
+
+$A \subset X$ là **tập mở** nếu mọi điểm của $A$ đều là điểm trong của $A$:
+$$
+\forall x_0 \in A,\ \exists r > 0 : B(x_0, r) \subset A
+$$
+
+</Formula>
+
+**Ví dụ:** trong $\mathbb{R}$, $(a, b)$ và $\varnothing$ là tập mở, $[a, b)$ không mở vì $a$ không phải điểm trong.
+
+**▸ HÌNH CẦU MỞ LÀ TẬP MỞ**
+
+**Chứng minh.** Lấy $x_1 \in B(x_0, r)$ tùy ý. Vì $d(x_1, x_0) < r$ nên $\delta = r - d(x_1, x_0) > 0$. Ta chứng minh $B(x_1, \delta) \subset B(x_0, r)$. Lấy $x_2 \in B(x_1, \delta)$:
+
+$$
+d(x_2, x_0) \le d(x_2, x_1) + d(x_1, x_0) < \delta + d(x_1, x_0) = r
+$$
+
+nên $x_2 \in B(x_0, r)$. Vậy $x_1$ là điểm trong. (đpcm)
+
+**▸ ĐỊNH LÝ 1.1**
+
+<Formula title="Các tính chất của họ tập mở">
+
+Cho $X$ là không gian metric, $\tau$ là họ tất cả các tập mở của $X$. Khi đó:
+
+- (1) $\varnothing, X \in \tau$.
+- (2) Hợp của **tùy ý** các tập mở là tập mở: $G_\alpha \in \tau\ (\alpha \in I) \implies \bigcup_{\alpha \in I} G_\alpha \in \tau$.
+- (3) Giao của **hữu hạn** các tập mở là tập mở: $G_1, \dots, G_n \in \tau \implies \bigcap_{i=1}^{n} G_i \in \tau$.
+
+</Formula>
+
+Họ $\tau$ có ba tính chất này gọi là một **topo** trên $X$.
+
+**Chứng minh.**
+
+**(1)** Suy ra ngay từ định nghĩa: $\varnothing$ không có điểm nào để kiểm tra, còn trong $X$ thì mọi hình cầu đều nằm trong $X$.
+
+**(2)** Đặt $G = \bigcup_{\alpha \in I} G_\alpha$. Lấy $x_0 \in G$ tùy ý, khi đó có $\alpha_0 \in I$ để $x_0 \in G_{\alpha_0}$. Vì $G_{\alpha_0}$ mở nên tồn tại $B(x_0, r) \subset G_{\alpha_0} \subset G$. Vậy mọi điểm của $G$ là điểm trong, $G$ mở.
+
+**(3)** Đặt $G = \bigcap_{i=1}^{n} G_i$. Lấy $x_0 \in G$ tùy ý, khi đó $x_0 \in G_i$ với mọi $i$. Vì $G_i$ mở nên tồn tại $B(x_0, r_i) \subset G_i$. Đặt $r_0 = \min\{r_1, \dots, r_n\} > 0$. Khi đó $B(x_0, r_0) \subset G_i$ với mọi $i$, nên $B(x_0, r_0) \subset G$. Vậy $G$ mở. (đpcm)
+
+**▸ MINH HỌA TỪNG PHẦN**
+
+![Ba lập luận về hợp, giao và hình cầu mở](/content/MAT3409/C2/tap-mo.svg)
+
+**▸ ⚠️ LƯU Ý**
+
+- Giao **vô hạn** tập mở có thể không mở: $\displaystyle\bigcap_{n=1}^{\infty} \left( -\frac{1}{n}, \frac{1}{n} \right) = \{0\}$. Chứng minh (3) hỏng ở chỗ $\min$ của vô hạn số dương có thể không tồn tại hoặc cận dưới đúng bằng 0.
+- Tài liệu gốc định nghĩa điểm biên là "mọi hình cầu chứa cả điểm trong và điểm ngoài". Cách nói này sai với $A = \mathbb{Q}$, vì $\mathbb{Q}$ không có điểm trong lẫn điểm ngoài. Phải nói là chứa điểm **thuộc** $A$ và điểm **không thuộc** $A$.
+- $\operatorname{int} A$ luôn là tập mở, xem [Bài 3](/subjects/mat3409-giai-tich-ham-ung-dung/chuong-2-khong-gian-metric/10-bai-tap-ve-metric-va-tap-mo).

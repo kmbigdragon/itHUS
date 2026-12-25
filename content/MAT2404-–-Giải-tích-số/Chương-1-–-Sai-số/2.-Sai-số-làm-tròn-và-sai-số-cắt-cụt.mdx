@@ -1,29 +1,66 @@
 ---
-title: "1. Sai số làm tròn và sai số cắt cụt"
+title: "2. Sai số làm tròn và sai số cắt cụt"
 author: "Trần Đăng Quang Minh"
+description: "Quy tắc làm tròn, cắt cụt, cận sai số của hai cách, chữ số có nghĩa và hiện tượng mất chữ số khi trừ hai số gần nhau."
 ---
 
-Giả sử ta có một chữ số thập phân $a$ có $n$ chữ số như sau:
+Giả sử ta có một số thập phân $a$ được viết như sau:
+
 $$
-a = \pm \ d_n \times 10^n + d_{n-1} \times 10^{n-1} + \cdots + d_{n-k} \times 10^{n-k} + d_{n-k-1} \times 10^{n-k-1} + \cdots
+a = \pm \left( d_n \times 10^n + d_{n-1} \times 10^{n-1} + \cdots + d_{k} \times 10^{k} + d_{k-1} \times 10^{k-1} + \cdots \right)
 $$
+
+Trong đó $d_i \in \{0, 1, \dots, 9\}$, chỉ số $k$ có thể âm (các chữ số sau dấu phẩy).
 
 **▸ ĐỊNH NGHĨA 1 (LÀM TRÒN)**
 
-Ta gọi việc thay $a$ bằng một số $\bar{a}$ có ít chữ số thập phân hơn sao cho sai số tuyệt đối 
+Ta gọi việc thay $a$ bằng một số $\bar{a}$ có ít chữ số thập phân hơn sao cho sai số tuyệt đối $|a - \bar{a}|$ nhỏ nhất là **làm tròn** số $a$. Sai số $|a - \bar{a}|$ gọi là **sai số làm tròn**.
 
-**▸ ĐỊNH NGHĨA 2 (CHỮ SỐ CÓ NGHĨA)**
+Khi giữ lại đến hàng $10^k$, nhìn vào chữ số bị bỏ đầu tiên $d_{k-1}$:
+- Nếu $d_{k-1} < 5$ thì giữ nguyên $d_k$.
+- Nếu $d_{k-1} \ge 5$ thì tăng $d_k$ thêm 1.
+
+<Formula title="Cận của sai số làm tròn">
+
+$$
+|a - \bar{a}| \le \frac{1}{2} \times 10^k
+$$
+
+</Formula>
+
+**▸ ĐỊNH NGHĨA 2 (CẮT CỤT)**
+
+**Cắt cụt** là bỏ hết các chữ số sau hàng $10^k$, không quan tâm chữ số bị bỏ lớn hay nhỏ. Sai số sinh ra gọi là **sai số cắt cụt**.
+
+<Formula title="Cận của sai số cắt cụt">
+
+$$
+|a - \bar{a}| < 10^k
+$$
+
+</Formula>
+
+Cận của cắt cụt lớn gấp đôi cận của làm tròn.
+
+**▸ VÍ DỤ 1**
+
+Lấy $\pi = 3{,}14159265\dots$ đến 4 chữ số thập phân, tức là $k = -4$.
+- Làm tròn: chữ số bị bỏ đầu tiên là 9 nên $\bar{\pi} = 3{,}1416$, sai số khoảng $0{,}0000073$.
+- Cắt cụt: $\bar{\pi} = 3{,}1415$, sai số khoảng $0{,}0000927$.
+
+![Làm tròn và cắt cụt số pi trên trục số](/content/MAT2404/C1/lam-tron-cat-cut.svg)
+
+**▸ ĐỊNH NGHĨA 3 (CHỮ SỐ CÓ NGHĨA)**
 
 Trong biểu diễn thập phân của một số, các chữ số có nghĩa bao gồm:
 - Tất cả các chữ số khác 0.
-- Các chữ số khác 0 nằm giữa hai chữ số có nghĩa.
+- Các chữ số 0 nằm giữa hai chữ số có nghĩa.
 - Chữ số 0 ở tận cùng nhưng đại diện cho hàng cần giữ lại.
 - Chữ số 0 ở cuối phần thập phân.
 
+**▸ VÍ DỤ 2**
 
-**▸ VÍ DỤ**
-
-Số $a = 12001123.34500$ có 13 chữ số có nghĩa.
+Số $a = 12001123{,}34500$ có 13 chữ số có nghĩa.
 
 Số $b = 1234500$ có thể có 5, 6 hoặc 7 chữ số có nghĩa. Có thể hiểu như sau:
 - **Nếu có 5 chữ số có nghĩa:** Số đó được biểu diễn chính xác (làm tròn) đến hàng trăm. Tức là
@@ -39,3 +76,20 @@ Số $b = 1234500$ có thể có 5, 6 hoặc 7 chữ số có nghĩa. Có thể 
   b = 1234500
   $$
 
+**▸ TRỪ HAI SỐ GẦN NHAU**
+
+Trừ hai số gần bằng nhau làm mất nhiều chữ số có nghĩa. Ví dụ tính $\sqrt{1001} - \sqrt{1000}$ khi chỉ giữ 4 chữ số có nghĩa:
+- Tính thẳng: $31{,}64 - 31{,}62 = 0{,}02$, chỉ còn 1 chữ số có nghĩa.
+- Nhân liên hợp: $\dfrac{1}{\sqrt{1001} + \sqrt{1000}} = \dfrac{1}{63{,}26} \approx 0{,}01581$.
+
+Giá trị đúng là $0{,}015807\dots$ nên cách thứ hai tốt hơn hẳn. Vì vậy nên biến đổi công thức để tránh phép trừ này.
+
+**▸ ⚠️ LƯU Ý**
+
+Trong giải tích số, "sai số cắt cụt" còn chỉ sai số do dừng một quá trình vô hạn giữa chừng. Ví dụ dừng chuỗi của $e$ sau 4 số hạng:
+
+$$
+e \approx 1 + 1 + \frac{1}{2!} + \frac{1}{3!} \approx 2{,}66667
+$$
+
+Sai số khoảng $0{,}05162$ là do bỏ các số hạng sau, không phải do làm tròn chữ số. Khi đọc tài liệu cần xem từ này đang dùng theo nghĩa nào.

@@ -1,0 +1,140 @@
+---
+title: "1. Tính gần đúng đạo hàm"
+author: "Trần Đăng Quang Minh"
+description: "Công thức sai phân tiến, lùi, trung tâm cho đạo hàm cấp 1 và cấp 2, sai số theo bước h và cách chọn h hợp lý."
+---
+
+**▸ BÀI TOÁN**
+
+Tính $f'(x_0)$ khi chỉ biết giá trị của $f$ tại một số điểm, hoặc khi công thức đạo hàm quá phức tạp.
+
+**▸ Ý TƯỞNG**
+
+Đạo hàm là giới hạn của tỉ số $\dfrac{f(x_0 + h) - f(x_0)}{h}$ khi $h \to 0$. Ta lấy $h$ nhỏ nhưng khác 0. Về hình học, thay tiếp tuyến bằng cát tuyến.
+
+![Ba cát tuyến ứng với sai phân tiến, lùi và trung tâm](/content/MAT2404/C6/sai-phan.svg)
+
+**▸ CÔNG THỨC**
+
+<Formula title="Sai phân tiến">
+
+$$
+f'(x_0) \approx \frac{f(x_0 + h) - f(x_0)}{h}
+$$
+
+</Formula>
+
+<Formula title="Sai phân lùi">
+
+$$
+f'(x_0) \approx \frac{f(x_0) - f(x_0 - h)}{h}
+$$
+
+</Formula>
+
+<Formula title="Sai phân trung tâm">
+
+$$
+f'(x_0) \approx \frac{f(x_0 + h) - f(x_0 - h)}{2h}
+$$
+
+</Formula>
+
+<Formula title="Đạo hàm cấp hai">
+
+$$
+f''(x_0) \approx \frac{f(x_0 + h) - 2f(x_0) + f(x_0 - h)}{h^2}
+$$
+
+</Formula>
+
+**▸ SAI SỐ**
+
+Khai triển Taylor:
+
+$$
+f(x_0 \pm h) = f(x_0) \pm h f'(x_0) + \frac{h^2}{2} f''(x_0) \pm \frac{h^3}{6} f'''(x_0) + \dots
+$$
+
+Thay vào từng công thức:
+- Sai phân tiến và lùi: số hạng $\dfrac{h^2}{2} f''$ còn lại, chia cho $h$ được sai số cỡ $\dfrac{h}{2}|f''|$.
+- Sai phân trung tâm: hai số hạng $\dfrac{h^2}{2} f''$ triệt tiêu nhau, sai số chỉ còn cỡ $\dfrac{h^2}{6}|f'''|$.
+- Đạo hàm cấp hai: sai số cỡ $\dfrac{h^2}{12}|f^{(4)}|$.
+
+**▸ VÍ DỤ**
+
+Tính gần đúng đạo hàm của $f(x) = e^x$ tại $x_0 = 1$. Giá trị đúng là $e \approx 2{,}718282$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$h$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tiến</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sai số</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trung tâm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sai số</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2{,}858842$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}140560$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2{,}722815$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}004533$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}05$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2{,}787386$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}069104$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2{,}719415$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}001133$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}025$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2{,}752545$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}034263$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2{,}718565$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}000283$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Chia đôi $h$: sai số của sai phân tiến giảm khoảng 2 lần, của sai phân trung tâm giảm khoảng 4 lần.
+
+**▸ CÓ NÊN LẤY h THẬT NHỎ?**
+
+Không. Khi $h$ quá nhỏ, tử số là hiệu của hai số gần bằng nhau nên mất chữ số có nghĩa, rồi lại chia cho $h$ rất nhỏ. Sai số làm tròn cỡ $\dfrac{\varepsilon}{h}$, với $\varepsilon \approx 10^{-16}$ là độ chính xác của máy, nên tăng lên khi $h$ giảm.
+
+![Sai số giảm rồi lại tăng khi h quá nhỏ](/content/MAT2404/C6/buoc-h.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Công thức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$h$ nên chọn (số thực 64 bit)</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sai số nhỏ nhất đạt được</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sai phân tiến, lùi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Khoảng $10^{-8}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Khoảng $10^{-8}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Sai phân trung tâm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Khoảng $10^{-5}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Khoảng $10^{-11}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Bài này viết theo giáo trình vì tài liệu gốc chỉ có tên chương.
+- Ở đầu mút của bảng dữ liệu không có điểm hai phía, khi đó phải dùng sai phân tiến hoặc lùi.

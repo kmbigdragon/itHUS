@@ -1,0 +1,108 @@
+---
+title: "2. Khử Gauss với phần tử trụ"
+author: "Trần Đăng Quang Minh"
+description: "Khử Gauss chọn phần tử trụ lớn nhất trong cột: vì sao cần đổi hàng, thuật toán, ví dụ từng bước và ảnh hưởng của làm tròn."
+---
+
+**▸ VÌ SAO CẦN CHỌN PHẦN TỬ TRỤ?**
+
+Khử Gauss chia cho phần tử trụ $a_{kk}^{(k-1)}$. Có hai trường hợp xấu:
+- Phần tử trụ bằng 0: không chia được, thuật toán dừng.
+- Phần tử trụ rất nhỏ: phép chia cho số rất lớn, sai số làm tròn bị phóng đại.
+
+Cách sửa: ở mỗi bước, tìm trong cột $k$ (từ hàng $k$ trở xuống) phần tử có trị tuyệt đối lớn nhất rồi đổi hàng đó lên làm hàng trụ.
+
+**▸ THUẬT TOÁN**
+
+- **Bước 0:** Đặt $A^{(0)} = [A \mid b]$.
+- **Bước k** ($k = 1, 2, \dots, n$):
+  - Tìm $r$ là chỉ số hàng có $|a_{ik}^{(k-1)}|$ lớn nhất với $i = k, \dots, n$.
+  - Nếu $a_{rk}^{(k-1)} = 0$ thì $A$ suy biến, dừng.
+  - Nếu $r \ne k$ thì đổi chỗ hàng $r$ và hàng $k$.
+  - **Chuẩn hóa hàng $k$:** chia cả hàng cho phần tử trụ.
+  - **Khử các hàng $i > k$:** trừ đi $a_{ik}$ lần hàng $k$ vừa chuẩn hóa.
+
+<Formula title="Chuẩn hóa hàng trụ rồi khử">
+
+$$
+a_{kj}^{(k)} = \frac{a_{kj}^{(k-1)}}{a_{kk}^{(k-1)}}, \qquad
+a_{ij}^{(k)} = a_{ij}^{(k-1)} - a_{ik}^{(k-1)} \, a_{kj}^{(k)} \quad (i > k), \qquad j = k, \dots, n + 1
+$$
+
+</Formula>
+
+Kết thúc, đường chéo chính toàn số 1 nên bước thế ngược không cần chia:
+
+<Formula title="Thế ngược">
+
+$$
+x_n = b_n, \qquad x_k = b_k - \sum_{j=k+1}^{n} a_{kj} x_j, \quad k = n - 1, \dots, 1
+$$
+
+</Formula>
+
+**▸ VÍ DỤ**
+
+Giải hệ sau. Khử Gauss thường dừng ngay ở bước 1 vì $a_{11} = 0$.
+
+$$
+\begin{cases}
+2x_2 + x_3 = 5 \\
+x_1 + x_2 + 2x_3 = 5 \\
+2x_1 + 4x_2 + 2x_3 = 12
+\end{cases}
+$$
+
+**▸ MINH HỌA TỪNG BƯỚC**
+
+![Năm bước đổi hàng, chuẩn hóa và khử cho hệ 3 ẩn](/content/MAT2404/C3/khu-gauss-phan-tu-tru.svg)
+
+Nghiệm của hệ là $x = (1, 2, 1)^T$.
+
+**▸ PHẦN TỬ TRỤ QUÁ NHỎ**
+
+Xét hệ sau, mọi phép tính chỉ giữ 4 chữ số có nghĩa:
+
+$$
+\begin{cases}
+0{,}00001 x_1 + x_2 = 1 \\
+x_1 + x_2 = 2
+\end{cases}
+$$
+
+Nghiệm đúng là $x_1 \approx 1{,}00001$ và $x_2 \approx 0{,}99999$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách làm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hệ số khử</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hàng 2 sau khi khử</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_2$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_1$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Không đổi hàng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$100000$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-100000 \, x_2 = -100000$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(1 - 1)/0{,}00001 = 0$ (sai)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đổi hàng trước</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}00001$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1{,}000 \, x_2 = 1{,}000$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2 - 1 = 1$ (đúng)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Tài liệu gốc gọi cách này là "Gauss-Jordan". Trong hầu hết giáo trình, tên đúng là **khử Gauss chọn trụ từng phần** (partial pivoting). Còn Gauss-Jordan là khử cả phần trên đường chéo để ma trận thành ma trận đơn vị, không cần thế ngược.
+- Khi khử hàng $i$ phải dùng hàng $k$ **đã chuẩn hóa**. Hàng cuối cùng cũng phải chuẩn hóa thì mới dùng được công thức $x_n = b_n$.

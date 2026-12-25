@@ -1,0 +1,98 @@
+---
+title: "3. Trực giao hóa Gram-Schmidt"
+author: "Trần Đăng Quang Minh"
+description: "Thuật toán Gram-Schmidt và Gram-Schmidt cải biên để tìm phân tích QR: từng bước, hình minh họa và khác biệt khi làm tròn."
+---
+
+**▸ Ý TƯỞNG**
+
+Có các cột $A_1, A_2, \dots, A_m$ độc lập tuyến tính. Ta tạo ra các vector $q_1, q_2, \dots, q_m$ đôi một vuông góc và có độ dài 1. Với mỗi cột mới, trừ đi phần nằm theo các hướng đã có, phần còn lại chắc chắn vuông góc với chúng, rồi chia cho độ dài.
+
+![Ba bước Gram-Schmidt cho hai vector trong mặt phẳng](/content/MAT2404/C5/gram-schmidt.svg)
+
+**▸ THUẬT TOÁN GRAM-SCHMIDT**
+
+- **Bước 1:** $r_{11} = \sqrt{A_1^T A_1}$, $\ q_1 = \dfrac{1}{r_{11}} A_1$.
+- **Bước k** ($k = 2, \dots, m$):
+  - Đặt $v = A_k$.
+  - Với $i = 1, \dots, k - 1$: tính $r_{ik} = q_i^T A_k$ rồi gán $v = v - r_{ik} q_i$.
+  - Tính $r_{kk} = \sqrt{v^T v}$ và $q_k = \dfrac{v}{r_{kk}}$.
+
+<Formula title="Công thức gộp của bước k">
+
+$$
+v = A_k - \sum_{i=1}^{k-1} (q_i^T A_k) \, q_i, \qquad r_{kk} = \lVert v \rVert_2, \qquad q_k = \frac{v}{r_{kk}}
+$$
+
+</Formula>
+
+Các vector $q_k$ là cột của $\hat{Q}$, các số $r_{ik}$ là phần tử của $\hat{R}$, và $A = \hat{Q}\hat{R}$.
+
+**▸ THUẬT TOÁN GRAM-SCHMIDT CẢI BIÊN**
+
+Chỉ khác một chỗ: tính $r_{ik}$ từ $v$ hiện tại thay vì từ cột $A_k$ ban đầu.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Gram-Schmidt</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Gram-Schmidt cải biên</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hệ số</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$r_{ik} = q_i^T A_k$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$r_{ik} = q_i^T v$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Cập nhật</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$v = v - r_{ik} q_i$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$v = v - r_{ik} q_i$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Nếu tính chính xác thì hai cách cho cùng kết quả, vì $v$ chỉ khác $A_k$ ở các phần theo $q_1, \dots, q_{i-1}$, mà các phần này vuông góc với $q_i$.
+
+**▸ VÌ SAO CẦN BẢN CẢI BIÊN?**
+
+Khi làm tròn, các $q_i$ không còn vuông góc tuyệt đối. Bản cải biên trừ được cả sai số phát sinh ở các bước trước nên ít bị lệch hơn. Thử trên ma trận có ba cột gần trùng nhau, $\varepsilon = 10^{-8}$:
+
+$$
+A = \begin{pmatrix} 1 & 1 & 1 \\ \varepsilon & 0 & 0 \\ 0 & \varepsilon & 0 \\ 0 & 0 & \varepsilon \end{pmatrix}
+$$
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$q_2^T q_3$ tính được</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Giá trị đúng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Gram-Schmidt</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Gần 0</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Gram-Schmidt cải biên</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1{,}1 \cdot 10^{-16}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Gần 0</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Bản thường cho hai vector lệch nhau 60 độ thay vì vuông góc.
+
+**▸ ⚠️ LƯU Ý**
+
+- Trong tài liệu gốc, các ví dụ dùng bản cải biên: ở bước $k = 3$, $r_{23}$ được tính bằng $q_2^T v$.
+- Gặp $r_{kk} = 0$ nghĩa là cột $A_k$ phụ thuộc tuyến tính vào các cột trước.

@@ -1,0 +1,71 @@
+---
+title: "1. Tập hợp và ánh xạ"
+author: "Trần Đăng Quang Minh"
+description: "Tập hợp, ánh xạ, ảnh và nghịch ảnh, các tính chất với hợp và giao, phân biệt đơn ánh, toàn ánh và song ánh."
+---
+
+**▸ KHÁI NIỆM TẬP HỢP**
+
+Tập hợp là khái niệm nguyên thủy, không định nghĩa. Ta hiểu tập hợp là một nhóm các đối tượng có chung một thuộc tính nào đó, mỗi đối tượng là một phần tử.
+
+Tập hợp $X$ gồm các phần tử $x$ có tính chất $P(x)$ được viết là $X = \{x \mid P(x)\}$.
+
+**▸ ÁNH XẠ**
+
+<Formula title="Định nghĩa 1.1: Ánh xạ">
+
+Cho $X$, $Y$ là các tập hợp. Một **ánh xạ** $\varphi$ từ $X$ vào $Y$ là quy tắc đặt mỗi phần tử $x \in X$ với một phần tử xác định $y = \varphi(x) \in Y$:
+$$
+\varphi : X \to Y, \qquad x \mapsto \varphi(x) = y
+$$
+
+</Formula>
+
+- **Ảnh** của $A \subset X$: $\ \varphi(A) = \{ y \mid y = \varphi(x),\ x \in A \}$.
+- **Nghịch ảnh** của $B \subset Y$: $\ \varphi^{-1}(B) = \{ x \in X \mid \varphi(x) \in B \}$.
+
+![Ảnh của tập A và nghịch ảnh của tập B qua một ánh xạ](/content/MAT3409/C1/anh-nghich-anh.svg)
+
+**▸ TÍNH CHẤT**
+
+Với $A_i \subset X$ và $B_i \subset Y$, $i = 1, \dots, m$:
+
+<Formula title="Ảnh, nghịch ảnh với hợp và giao">
+
+$$
+\begin{aligned}
+&(1)\ \varphi\Big( \bigcup_{i=1}^m A_i \Big) = \bigcup_{i=1}^m \varphi(A_i) &\qquad
+&(2)\ \varphi\Big( \bigcap_{i=1}^m A_i \Big) \subset \bigcap_{i=1}^m \varphi(A_i) \\
+&(3)\ \varphi^{-1}\Big( \bigcup_{i=1}^m B_i \Big) = \bigcup_{i=1}^m \varphi^{-1}(B_i) &\qquad
+&(4)\ \varphi^{-1}\Big( \bigcap_{i=1}^m B_i \Big) = \bigcap_{i=1}^m \varphi^{-1}(B_i)
+\end{aligned}
+$$
+
+</Formula>
+
+(5) Với mọi $A \subset X$: $A \subset \varphi^{-1}(\varphi(A))$. Với mọi $B \subset Y$: $\varphi(\varphi^{-1}(B)) \subset B$.
+
+**▸ VÍ DỤ**
+
+Vì sao (2) chỉ là dấu $\subset$? Lấy $\varphi(x) = x^2$ trên $\mathbb{R}$, $A_1 = \{-1\}$, $A_2 = \{1\}$. Khi đó $A_1 \cap A_2 = \varnothing$ nên $\varphi(A_1 \cap A_2) = \varnothing$, nhưng $\varphi(A_1) \cap \varphi(A_2) = \{1\}$.
+
+Cũng với hàm này, $\varphi^{-1}(\varphi(\{1\})) = \{-1, 1\}$ lớn hơn $\{1\}$, nên (5) cũng không phải dấu bằng.
+
+**▸ PHÂN LOẠI ÁNH XẠ**
+
+<Formula title="Định nghĩa 1.2: Đơn ánh, toàn ánh, song ánh">
+
+- $\varphi$ là **đơn ánh** nếu với mọi $x \ne x'$ trong $X$ thì $\varphi(x) \ne \varphi(x')$.
+- $\varphi$ là **toàn ánh** nếu với mọi $y \in Y$, tồn tại $x \in X$ sao cho $\varphi(x) = y$.
+- $\varphi$ là **song ánh** nếu vừa là đơn ánh vừa là toàn ánh.
+
+</Formula>
+
+![Đơn ánh, toàn ánh và song ánh](/content/MAT3409/C1/don-toan-song-anh.svg)
+
+**Nhận xét:** nếu $\varphi$ là song ánh thì với mọi $y \in Y$ có **đúng một** $x \in X$ để $\varphi(x) = y$. Khi đó có ánh xạ ngược $\varphi^{-1} : Y \to X$, cũng là song ánh.
+
+**▸ ⚠️ LƯU Ý**
+
+- Nghịch ảnh $\varphi^{-1}(B)$ luôn có nghĩa, kể cả khi $\varphi$ không có ánh xạ ngược.
+- Trong tài liệu gốc, tính chất (3) và (4) bị in thiếu dấu $^{-1}$. Nghịch ảnh giữ được cả hợp lẫn giao, còn ảnh chỉ giữ được hợp.

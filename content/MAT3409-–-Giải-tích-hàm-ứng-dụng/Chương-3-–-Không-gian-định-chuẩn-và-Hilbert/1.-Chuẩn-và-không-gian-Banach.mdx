@@ -1,0 +1,100 @@
+---
+title: "1. Chuẩn và không gian Banach"
+author: "Trần Đăng Quang Minh"
+description: "Định nghĩa chuẩn, không gian tuyến tính định chuẩn, không gian Banach và các ví dụ trên Rⁿ, C[a, b]."
+---
+
+**▸ CHUẨN**
+
+<Formula title="Định nghĩa: Chuẩn">
+
+Cho $X$ là không gian tuyến tính trên trường $K$ ($K = \mathbb{R}$ hoặc $\mathbb{C}$). Ánh xạ $\lVert \cdot \rVert : X \to \mathbb{R}$ là một **chuẩn** trên $X$ nếu:
+
+- (1) $\lVert x \rVert \ge 0$ với mọi $x \in X$, và $\lVert x \rVert = 0 \iff x = \theta$.
+- (2) $\lVert \lambda x \rVert = \lvert \lambda \rvert \cdot \lVert x \rVert$ với mọi $\lambda \in K$, $x \in X$.
+- (3) $\lVert x + y \rVert \le \lVert x \rVert + \lVert y \rVert$ với mọi $x, y \in X$.
+
+</Formula>
+
+Chuẩn là khái niệm "độ dài" của vector. $\theta$ là phần tử không của $X$.
+
+![Ba tính chất của chuẩn minh họa bằng vector trong mặt phẳng](/content/MAT3409/C3/chuan.svg)
+
+**▸ KHÔNG GIAN ĐỊNH CHUẨN**
+
+**Định nghĩa.** Không gian tuyến tính $X$ cùng với một chuẩn trên nó gọi là **không gian tuyến tính định chuẩn**, ký hiệu $(X, \lVert \cdot \rVert)$.
+
+Mọi không gian định chuẩn đều là không gian metric với
+
+<Formula title="Khoảng cách sinh bởi chuẩn">
+
+$$
+d(x, y) = \lVert x - y \rVert
+$$
+
+</Formula>
+
+Vì vậy các khái niệm hội tụ, tập mở, tập đóng, đầy đủ, compact ở Chương 2 đều dùng được. Ví dụ $x_n \to x_0$ nghĩa là $\lVert x_n - x_0 \rVert \to 0$.
+
+**▸ KHÔNG GIAN BANACH**
+
+<Formula title="Định nghĩa: Không gian Banach">
+
+Không gian tuyến tính định chuẩn $X$ là **không gian Banach** nếu nó đầy đủ với khoảng cách $d(x, y) = \lVert x - y \rVert$.
+
+</Formula>
+
+**▸ VÍ DỤ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Không gian</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chuẩn</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Có là Banach?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{R}^n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\lVert x \rVert = \sqrt{x_1^2 + \dots + x_n^2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Có</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{R}^n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\lVert x \rVert_1 = \sum \lvert x_i \rvert$, $\ \lVert x \rVert_\infty = \max \lvert x_i \rvert$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Có</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$C[a, b]$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\lVert f \rVert = \max_{[a, b]} \lvert f(x) \rvert$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Có</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$C[a, b]$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\lVert f \rVert_1 = \int_a^b \lvert f(x) \rvert\,dx$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Không</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Vì sao $\mathbb{R}^n$ đầy đủ?** Nếu $\{x^{(k)}\}$ là dãy cơ bản trong $\mathbb{R}^n$ thì mỗi tọa độ $\{x_i^{(k)}\}$ là dãy cơ bản trong $\mathbb{R}$, nên hội tụ. Ghép các giới hạn lại được giới hạn của dãy.
+
+**Vì sao $C[a, b]$ với chuẩn tích phân không đầy đủ?** Lấy $[a, b] = [0, 1]$ và
+
+$$
+f_n(x) = \begin{cases}
+0 & \left( 0 \le x \le \frac{1}{2} \right) \\[2pt]
+n\left(x - \frac{1}{2}\right) & \left( \frac{1}{2} < x < \frac{1}{2} + \frac{1}{n} \right) \\[2pt]
+1 & \left( \frac{1}{2} + \frac{1}{n} \le x \le 1 \right)
+\end{cases} \qquad (n \ge 2)
+$$
+
+Với $m > n$, $f_n$ và $f_m$ chỉ khác nhau trên đoạn dài $\dfrac{1}{n}$ và lệch không quá 1, nên $\lVert f_n - f_m \rVert_1 \le \dfrac{1}{n} \to 0$. Dãy là dãy cơ bản, nhưng giới hạn của nó là hàm bậc thang nhảy từ 0 lên 1 tại $x = \frac{1}{2}$, không liên tục nên không thuộc $C[0, 1]$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Chuẩn nào cũng sinh ra khoảng cách, nhưng không phải khoảng cách nào cũng do chuẩn sinh ra. Metric rời rạc trên $\mathbb{R}$ không do chuẩn nào sinh ra, vì tính chất (2) đòi hỏi $d(2x, \theta) = 2d(x, \theta)$.
+- Cùng một không gian tuyến tính, đổi chuẩn có thể làm mất tính đầy đủ.

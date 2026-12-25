@@ -1,7 +1,14 @@
 // Không dùng fs ở file này để client component cũng import được.
 
 // Mã các môn đã hoàn thành: thêm hoặc bớt mã ở đây để bật/tắt tích xanh.
-export const COMPLETED_SUBJECTS = ["MAT2407", "MAT3323", "MAT3562", "MAT3565"];
+export const COMPLETED_SUBJECTS = [
+  "MAT2404",
+  "MAT2407",
+  "MAT3323",
+  "MAT3409",
+  "MAT3562",
+  "MAT3565",
+];
 
 const CODE_RE = /^([a-z]{2,4}\d{3,4})/i;
 

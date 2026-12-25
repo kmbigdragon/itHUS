@@ -1,0 +1,67 @@
+---
+title: "4. Điểm dính và bao đóng"
+author: "Trần Đăng Quang Minh"
+description: "Điểm dính, bao đóng của một tập và chứng minh bao đóng là tập đóng nhỏ nhất chứa tập đó."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Định nghĩa 3.1: Điểm dính, bao đóng">
+
+Cho $A \subset X$. Điểm $x_0 \in X$ là **điểm dính** của $A$ nếu tồn tại dãy $\{x_n\} \subset A$ hội tụ đến $x_0$.
+
+Tập tất cả các điểm dính của $A$ gọi là **bao đóng** của $A$, ký hiệu $\overline{A}$.
+
+</Formula>
+
+**Nhận xét:**
+- $A \subset \overline{A}$: với $x_0 \in A$, lấy dãy hằng $x_n = x_0$.
+- $x_0 \in \overline{A}$ khi và chỉ khi mọi hình cầu mở $B(x_0, r)$ đều có điểm chung với $A$.
+- Nếu $A \subset B$ thì $\overline{A} \subset \overline{B}$.
+
+![Thêm các điểm dính vào tập A để được bao đóng](/content/MAT3409/C2/bao-dong.svg)
+
+**Ví dụ** trong $\mathbb{R}$: $\overline{(0, 1)} = [0, 1]$, $\ \overline{\mathbb{Q}} = \mathbb{R}$, $\ \overline{\left\{ 1, \frac{1}{2}, \frac{1}{3}, \dots \right\}} = \left\{ 0, 1, \frac{1}{2}, \frac{1}{3}, \dots \right\}$.
+
+**▸ ĐỊNH LÝ 3.1**
+
+$F$ là tập đóng khi và chỉ khi $F = \overline{F}$.
+
+**Chứng minh.**
+
+$(\Rightarrow)$ Giả sử $F$ đóng. Ta luôn có $F \subset \overline{F}$. Lấy $x_0 \in \overline{F}$, khi đó có dãy $\{x_n\} \subset F$ hội tụ đến $x_0$. Vì $F$ đóng nên $x_0 \in F$ (Định lý 2.2). Vậy $\overline{F} \subset F$, suy ra $F = \overline{F}$.
+
+$(\Leftarrow)$ Giả sử $F = \overline{F}$. Mọi dãy $\{x_n\} \subset F$ hội tụ đến $x_0$ thì $x_0$ là điểm dính của $F$, nên $x_0 \in \overline{F} = F$. Theo Định lý 2.2, $F$ đóng. (đpcm)
+
+**▸ ĐỊNH LÝ 3.2**
+
+<Formula title="Bao đóng là tập đóng nhỏ nhất">
+
+Với mọi $A \subset X$, $\overline{A}$ là tập đóng nhỏ nhất chứa $A$.
+
+</Formula>
+
+**Chứng minh.**
+
+**Bước 1: $\overline{A}$ là tập đóng.** Theo Định lý 3.1, chỉ cần chứng minh $\overline{\overline{A}} = \overline{A}$. Đã có $\overline{A} \subset \overline{\overline{A}}$, còn phải chứng minh $\overline{\overline{A}} \subset \overline{A}$.
+
+Lấy $x_0 \in \overline{\overline{A}}$. Có dãy $\{\overline{x}_n\} \subset \overline{A}$ hội tụ đến $x_0$. Mỗi $\overline{x}_n$ là điểm dính của $A$ nên chọn được $x_n \in A$ với $d(x_n, \overline{x}_n) < \dfrac{1}{n}$. Khi đó
+
+$$
+0 \le d(x_n, x_0) \le d(x_n, \overline{x}_n) + d(\overline{x}_n, x_0) < \frac{1}{n} + d(\overline{x}_n, x_0) \to 0
+$$
+
+Vậy dãy $\{x_n\} \subset A$ hội tụ đến $x_0$, tức là $x_0 \in \overline{A}$.
+
+**Bước 2: $\overline{A}$ nhỏ nhất.** Lấy $F$ là một tập đóng bất kỳ chứa $A$. Vì $A \subset F$ nên $\overline{A} \subset \overline{F} = F$. Vậy $\overline{A}$ nằm trong mọi tập đóng chứa $A$, hay
+
+$$
+\overline{A} = \bigcap_{F \supset A,\ F = \overline{F}} F
+$$
+
+trong đó giao lấy trên tất cả các tập đóng $F$ chứa $A$. (đpcm)
+
+**▸ ⚠️ LƯU Ý**
+
+- $\overline{A} = A \cup \partial A$. Lấy bao đóng chỉ thêm các điểm biên còn thiếu.
+- Hình cầu đóng $B'(x_0, r)$ là tập đóng nhưng có thể lớn hơn bao đóng của $B(x_0, r)$. Ví dụ với metric rời rạc: $\overline{B(x_0, 1)} = \{x_0\}$ còn $B'(x_0, 1) = X$.

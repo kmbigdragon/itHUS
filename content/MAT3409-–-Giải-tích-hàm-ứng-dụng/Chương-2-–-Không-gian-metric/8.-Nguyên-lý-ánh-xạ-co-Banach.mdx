@@ -1,0 +1,138 @@
+---
+title: "8. Nguyên lý ánh xạ co Banach"
+author: "Trần Đăng Quang Minh"
+description: "Ánh xạ co, điểm bất động, chứng minh nguyên lý điểm bất động Banach, công thức đánh giá sai số và ví dụ x = cos x."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Định nghĩa 7.1: Ánh xạ co, điểm bất động">
+
+Cho $X$ là không gian metric, $f : X \to X$.
+
+- $f$ là **ánh xạ co** nếu tồn tại $\alpha \in [0, 1)$ sao cho
+$$
+d(f(x), f(y)) \le \alpha\, d(x, y), \quad \forall x, y \in X
+$$
+- $x^*$ là **điểm bất động** của $f$ nếu $f(x^*) = x^*$.
+
+</Formula>
+
+Ánh xạ co luôn liên tục: nếu $x_n \to x_0$ thì $d(f(x_n), f(x_0)) \le \alpha\, d(x_n, x_0) \to 0$.
+
+**▸ NGUYÊN LÝ ĐIỂM BẤT ĐỘNG BANACH**
+
+<Formula title="Định lý 7.1 (Banach)">
+
+Cho $X$ là không gian metric **đầy đủ** và $f : X \to X$ là **ánh xạ co**. Khi đó tồn tại duy nhất $x^* \in X$ sao cho $f(x^*) = x^*$.
+
+</Formula>
+
+**Chứng minh.** Lấy $x_0 \in X$ tùy ý và lập dãy $x_{n+1} = f(x_n)$, $n = 0, 1, 2, \dots$
+
+**Bước 1: bước nhảy giảm theo cấp số nhân.** Với $n \in \mathbb{N}^*$:
+
+$$
+d(x_{n+1}, x_n) = d(f(x_n), f(x_{n-1})) \le \alpha\, d(x_n, x_{n-1}) \le \alpha^2 d(x_{n-1}, x_{n-2}) \le \dots \le \alpha^n d(x_1, x_0)
+$$
+
+**Bước 2: $\{x_n\}$ là dãy cơ bản.** Với $m > n$:
+
+$$
+\begin{aligned}
+d(x_n, x_m) &\le d(x_n, x_{n+1}) + d(x_{n+1}, x_{n+2}) + \dots + d(x_{m-1}, x_m) \\
+&\le (\alpha^n + \alpha^{n+1} + \dots + \alpha^{m-1})\, d(x_0, x_1) \\
+&\le \frac{\alpha^n}{1 - \alpha}\, d(x_0, x_1) \to 0 \quad (n \to \infty)
+\end{aligned}
+$$
+
+**Bước 3: tồn tại.** Vì $X$ đầy đủ nên $x_n \to x^* \in X$. Cho $n \to \infty$ trong $x_{n+1} = f(x_n)$, do $f$ liên tục ta được $x^* = f(x^*)$.
+
+**Bước 4: duy nhất.** Giả sử $y^* = f(y^*)$ và $y^* \ne x^*$. Khi đó
+
+$$
+0 < d(x^*, y^*) = d(f(x^*), f(y^*)) \le \alpha\, d(x^*, y^*) < d(x^*, y^*)
+$$
+
+Vô lý. Vậy $x^*$ duy nhất. (đpcm)
+
+**▸ MINH HỌA TỪNG BƯỚC**
+
+![Hai dãy lặp từ hai điểm xuất phát khác nhau cùng về một điểm bất động](/content/MAT3409/C2/anh-xa-co.svg)
+
+**▸ ĐÁNH GIÁ SAI SỐ**
+
+Cho $m \to \infty$ trong bước 2:
+
+<Formula title="Sai số sau n bước lặp">
+
+$$
+d(x_n, x^*) \le \frac{\alpha^n}{1 - \alpha}\, d(x_0, x_1)
+$$
+
+</Formula>
+
+Chứng minh này cho luôn cách tính $x^*$: xuất phát từ điểm bất kỳ rồi lặp. Đây chính là [phương pháp lặp đơn](/subjects/mat2404-giai-tich-so/chuong-2-phuong-trinh-phi-tuyen/4-phuong-phap-lap-don) trong Giải tích số.
+
+**▸ VÍ DỤ**
+
+Chứng minh phương trình $x = \cos x$ có đúng một nghiệm trên $[0, 1]$ và tính gần đúng nghiệm.
+
+- $X = [0, 1]$ đóng trong $\mathbb{R}$ nên đầy đủ.
+- $f(x) = \cos x$ biến $[0, 1]$ thành $[\cos 1, 1] \subset [0, 1]$.
+- Theo định lý giá trị trung bình, $|\cos x - \cos y| \le \max_{[0, 1]} |\sin t| \cdot |x - y| = \sin 1 \cdot |x - y|$, với $\alpha = \sin 1 \approx 0{,}8415 < 1$.
+
+Vậy $f$ là ánh xạ co, nghiệm tồn tại và duy nhất. Lặp từ $x_0 = 0$:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$|x_n - x^*|$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}260915$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}540302$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}198783$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}857553$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}118468$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}793480$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}054395$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}731404$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}007681$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">20</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}738938$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}000147$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Nghiệm $x^* \approx 0{,}739085$.
+
+**▸ ⚠️ LƯU Ý**
+
+Thiếu một trong ba điều kiện là định lý có thể sai:
+- **$X$ đầy đủ:** $f(x) = \dfrac{x}{2}$ trên $(0, 1)$ là ánh xạ co nhưng không có điểm bất động, vì $0 \notin (0, 1)$.
+- **$f$ biến $X$ vào chính $X$:** phải kiểm tra điều này trước khi tính $\alpha$.
+- **Một số $\alpha < 1$ chung cho mọi cặp điểm:** chỉ có $d(f(x), f(y)) < d(x, y)$ thì chưa đủ, xem [Bài 10](/subjects/mat3409-giai-tich-ham-ung-dung/chuong-2-khong-gian-metric/11-bai-tap-ve-anh-xa-co-va-compact).
