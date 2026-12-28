@@ -25,6 +25,8 @@ import { remarkCodeFile } from "@/utils/remarkCodeFile";
 import { CompletedBadge } from "@/components/CompletedBadge";
 import { LessonStats } from "@/components/LessonStats";
 import { STATS_URL } from "@/utils/stats";
+import { AdSlot } from "@/components/AdSlot";
+import { ADSENSE_CLIENT } from "@/utils/ads";
 import {
   buildTree,
   findNode,
@@ -276,182 +278,213 @@ export default async function Page({ params }: PageProps) {
 
   const isSubjectRoot = slug.length === 1 && node && !node.isFile;
 
+  // Chỉ bài viết mới có quảng cáo: Google cấm đặt ở trang chỉ để điều hướng
+  const showAds = data?.type === "mdx" && ADSENSE_CLIENT !== "";
+
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
-      {!isSubjectRoot && <Breadcrumb items={breadcrumb.slice(0, -1)} />}
-
-      {/* ================= FILE ================= */}
-      {data && data.type === "mdx" && (
+    <div className="flex justify-center gap-6">
+      {showAds && (
         <>
-          <h1
-            className={`text-3xl font-bold text-primary wrap-break-word ${STATS_URL ? "mb-2" : "mb-6"}`}
-          >
-            {data.title}
-          </h1>
-          {STATS_URL && <LessonStats path={currentHref} className="mb-6" />}
-
-          <article className="leading-7 [&_h1]:text-3xl [&_h1]:font-bold [&_h1]:mb-4 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mt-8 [&_h2]:mb-3 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:mt-6 [&_h3]:mb-2 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-4 [&_li]:mb-1 [&_p]:mb-4 [&_a]:text-secondary [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-primary [&_hr]:my-8 [&_hr]:border-primary/10 [&_.katex-display]:overflow-x-auto [&_.katex-display]:overflow-y-hidden [&_.katex-display]:py-1 [&_.katex]:max-w-full max-w-none wrap-break-word">
-            <MDXRemote
-              source={data.content}
-              components={{
-                pre: CodeBlock,
-                code: InlineCode,
-                SimplexTable,
-                SimplexSolver,
-                TwoPhaseSimplexSolver,
-                Formula,
-              }}
-              options={{
-                mdxOptions: {
-                  remarkPlugins: [remarkGfm, remarkMath, remarkCodeFile],
-                  rehypePlugins: [rehypeKatex],
-                },
-              }}
-            />
-          </article>
+          <script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
+            crossOrigin="anonymous"
+          />
+          {/* Bên trái: đứng yên, trôi đi khi cuộn */}
+          <aside className="hidden w-40 shrink-0 py-12 min-[1680px]:block">
+            <AdSlot position="left" minWidth={1680} />
+          </aside>
         </>
       )}
 
-      {data && data.type === "pdf" && (
-        <>
-          <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h1 className="text-3xl font-bold text-primary wrap-break-word">
-                {data.title}
-              </h1>
-              {STATS_URL && (
-                <LessonStats path={currentHref} pdf className="mt-2" />
-              )}
-            </div>
-            <div className="flex shrink-0 gap-2">
-              <a
-                href={data.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-stat="open"
-                className="inline-flex items-center gap-2 rounded-lg border border-primary/15 px-3 py-2 text-sm font-medium text-primary transition-colors hover:border-accent hover:bg-accent/10"
-              >
-                <LuExternalLink aria-hidden /> Mở tab mới
-              </a>
-              <a
-                href={data.url}
-                download={`${data.title}.pdf`}
-                data-stat="download"
-                className="inline-flex items-center gap-2 rounded-lg border border-primary/15 px-3 py-2 text-sm font-medium text-primary transition-colors hover:border-accent hover:bg-accent/10"
-              >
-                <LuDownload aria-hidden /> Tải xuống
-              </a>
-            </div>
-          </div>
-          <div className="w-full overflow-hidden rounded-xl border border-primary/10">
-            <iframe
-              src={data.url}
-              className="h-[80vh] w-full"
-              title={data.title}
-            />
-          </div>
-          <p className="mt-3 text-sm text-primary/50 sm:hidden">
-            Nếu file không hiện trên điện thoại, hãy bấm “Mở tab mới”.
-          </p>
-        </>
-      )}
+      <div className="w-full min-w-0 max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+        {!isSubjectRoot && <Breadcrumb items={breadcrumb.slice(0, -1)} />}
 
-      {/* ================= FOLDER ================= */}
-      {!data && node && !node.isFile && (
-        <>
-          {isSubjectRoot ? (
-            <header className="mb-8">
-              <div className="mb-2 flex flex-wrap items-center gap-3">
-                <span className="font-mono text-sm font-semibold text-secondary">
-                  {getSubjectCode(node.name)}
-                </span>
-                {isCompletedSubject(node.name) && (
-                  <CompletedBadge variant="label" />
+        {/* ================= FILE ================= */}
+        {data && data.type === "mdx" && (
+          <>
+            <h1
+              className={`text-3xl font-bold text-primary wrap-break-word ${STATS_URL ? "mb-2" : "mb-6"}`}
+            >
+              {data.title}
+            </h1>
+            {STATS_URL && <LessonStats path={currentHref} className="mb-6" />}
+
+            <article className="leading-7 [&_h1]:text-3xl [&_h1]:font-bold [&_h1]:mb-4 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mt-8 [&_h2]:mb-3 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:mt-6 [&_h3]:mb-2 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-4 [&_li]:mb-1 [&_p]:mb-4 [&_a]:text-secondary [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-primary [&_hr]:my-8 [&_hr]:border-primary/10 [&_.katex-display]:overflow-x-auto [&_.katex-display]:overflow-y-hidden [&_.katex-display]:py-1 [&_.katex]:max-w-full max-w-none wrap-break-word">
+              <MDXRemote
+                source={data.content}
+                components={{
+                  pre: CodeBlock,
+                  code: InlineCode,
+                  SimplexTable,
+                  SimplexSolver,
+                  TwoPhaseSimplexSolver,
+                  Formula,
+                }}
+                options={{
+                  mdxOptions: {
+                    remarkPlugins: [remarkGfm, remarkMath, remarkCodeFile],
+                    rehypePlugins: [rehypeKatex],
+                  },
+                }}
+              />
+            </article>
+            <AdSlot position="bottom" className="mt-12" />
+          </>
+        )}
+
+        {data && data.type === "pdf" && (
+          <>
+            <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h1 className="text-3xl font-bold text-primary wrap-break-word">
+                  {data.title}
+                </h1>
+                {STATS_URL && (
+                  <LessonStats path={currentHref} pdf className="mt-2" />
                 )}
               </div>
-              <h1 className="text-3xl font-bold text-primary wrap-break-word">
-                {getSubjectTitle(node.name)}
-              </h1>
-              <p className="mt-2 text-sm text-primary/60">
-                {describeCount(node.lessons, node.pdfs)}
-              </p>
-              {(() => {
-                const first = findFirstFile(node);
-                return (
-                  first && (
-                    <Link
-                      href={`/subjects/${first.path}`}
-                      className="mt-5 inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-accent/80"
-                    >
-                      Bắt đầu đọc <LuArrowRight aria-hidden />
-                    </Link>
-                  )
-                );
-              })()}
-            </header>
-          ) : (
-            <header className="mb-6">
-              <h1 className="text-2xl font-bold text-primary wrap-break-word">
-                {node.name}
-              </h1>
-              <p className="mt-1 text-sm text-primary/60">
-                {describeCount(node.lessons, node.pdfs)}
-              </p>
-            </header>
-          )}
-
-          {node.children && node.children.length > 0 ? (
-            <FolderContents nodes={node.children} />
-          ) : (
-            <EmptyState />
-          )}
-        </>
-      )}
-
-      {/* ================= BÀI TRƯỚC / BÀI SAU ================= */}
-      {(prev || next) && (
-        <nav
-          aria-label="Chuyển bài"
-          className="mt-12 grid gap-3 border-t border-primary/10 pt-6 sm:grid-cols-2"
-        >
-          {prev && (
-            <Link
-              href={prev.href}
-              className="group flex items-center gap-3 rounded-lg border border-primary/10 px-4 py-3 transition-colors hover:border-accent hover:bg-accent/10"
-            >
-              <LuArrowLeft
-                aria-hidden
-                className="shrink-0 text-primary/40 transition-colors group-hover:text-secondary"
-              />
-              <div className="min-w-0">
-                <div className="mb-0.5 text-xs text-primary/50">Bài trước</div>
-                <div className="truncate text-sm font-medium text-primary/80 group-hover:text-primary">
-                  {prev.title}
-                </div>
+              <div className="flex shrink-0 gap-2">
+                <a
+                  href={data.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-stat="open"
+                  className="inline-flex items-center gap-2 rounded-lg border border-primary/15 px-3 py-2 text-sm font-medium text-primary transition-colors hover:border-accent hover:bg-accent/10"
+                >
+                  <LuExternalLink aria-hidden /> Mở tab mới
+                </a>
+                <a
+                  href={data.url}
+                  download={`${data.title}.pdf`}
+                  data-stat="download"
+                  className="inline-flex items-center gap-2 rounded-lg border border-primary/15 px-3 py-2 text-sm font-medium text-primary transition-colors hover:border-accent hover:bg-accent/10"
+                >
+                  <LuDownload aria-hidden /> Tải xuống
+                </a>
               </div>
-            </Link>
-          )}
-
-          {next && (
-            <Link
-              href={next.href}
-              className="group flex items-center justify-end gap-3 rounded-lg border border-primary/10 px-4 py-3 text-right transition-colors hover:border-accent hover:bg-accent/10 sm:col-start-2"
-            >
-              <div className="min-w-0">
-                <div className="mb-0.5 text-xs text-primary/50">
-                  Bài tiếp theo
-                </div>
-                <div className="truncate text-sm font-medium text-primary/80 group-hover:text-primary">
-                  {next.title}
-                </div>
-              </div>
-              <LuArrowRight
-                aria-hidden
-                className="shrink-0 text-primary/40 transition-colors group-hover:text-secondary"
+            </div>
+            <div className="w-full overflow-hidden rounded-xl border border-primary/10">
+              <iframe
+                src={data.url}
+                className="h-[80vh] w-full"
+                title={data.title}
               />
-            </Link>
-          )}
-        </nav>
+            </div>
+            <p className="mt-3 text-sm text-primary/50 sm:hidden">
+              Nếu file không hiện trên điện thoại, hãy bấm “Mở tab mới”.
+            </p>
+          </>
+        )}
+
+        {/* ================= FOLDER ================= */}
+        {!data && node && !node.isFile && (
+          <>
+            {isSubjectRoot ? (
+              <header className="mb-8">
+                <div className="mb-2 flex flex-wrap items-center gap-3">
+                  <span className="font-mono text-sm font-semibold text-secondary">
+                    {getSubjectCode(node.name)}
+                  </span>
+                  {isCompletedSubject(node.name) && (
+                    <CompletedBadge variant="label" />
+                  )}
+                </div>
+                <h1 className="text-3xl font-bold text-primary wrap-break-word">
+                  {getSubjectTitle(node.name)}
+                </h1>
+                <p className="mt-2 text-sm text-primary/60">
+                  {describeCount(node.lessons, node.pdfs)}
+                </p>
+                {(() => {
+                  const first = findFirstFile(node);
+                  return (
+                    first && (
+                      <Link
+                        href={`/subjects/${first.path}`}
+                        className="mt-5 inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-accent/80"
+                      >
+                        Bắt đầu đọc <LuArrowRight aria-hidden />
+                      </Link>
+                    )
+                  );
+                })()}
+              </header>
+            ) : (
+              <header className="mb-6">
+                <h1 className="text-2xl font-bold text-primary wrap-break-word">
+                  {node.name}
+                </h1>
+                <p className="mt-1 text-sm text-primary/60">
+                  {describeCount(node.lessons, node.pdfs)}
+                </p>
+              </header>
+            )}
+
+            {node.children && node.children.length > 0 ? (
+              <FolderContents nodes={node.children} />
+            ) : (
+              <EmptyState />
+            )}
+          </>
+        )}
+
+        {/* ================= BÀI TRƯỚC / BÀI SAU ================= */}
+        {(prev || next) && (
+          <nav
+            aria-label="Chuyển bài"
+            className="mt-12 grid gap-3 border-t border-primary/10 pt-6 sm:grid-cols-2"
+          >
+            {prev && (
+              <Link
+                href={prev.href}
+                className="group flex items-center gap-3 rounded-lg border border-primary/10 px-4 py-3 transition-colors hover:border-accent hover:bg-accent/10"
+              >
+                <LuArrowLeft
+                  aria-hidden
+                  className="shrink-0 text-primary/40 transition-colors group-hover:text-secondary"
+                />
+                <div className="min-w-0">
+                  <div className="mb-0.5 text-xs text-primary/50">Bài trước</div>
+                  <div className="truncate text-sm font-medium text-primary/80 group-hover:text-primary">
+                    {prev.title}
+                  </div>
+                </div>
+              </Link>
+            )}
+
+            {next && (
+              <Link
+                href={next.href}
+                className="group flex items-center justify-end gap-3 rounded-lg border border-primary/10 px-4 py-3 text-right transition-colors hover:border-accent hover:bg-accent/10 sm:col-start-2"
+              >
+                <div className="min-w-0">
+                  <div className="mb-0.5 text-xs text-primary/50">
+                    Bài tiếp theo
+                  </div>
+                  <div className="truncate text-sm font-medium text-primary/80 group-hover:text-primary">
+                    {next.title}
+                  </div>
+                </div>
+                <LuArrowRight
+                  aria-hidden
+                  className="shrink-0 text-primary/40 transition-colors group-hover:text-secondary"
+                />
+              </Link>
+            )}
+          </nav>
+        )}
+      </div>
+
+      {/* Bên phải: dính theo khi cuộn, chỉ khi màn hình đủ cao để thấy trọn quảng cáo */}
+      {showAds && (
+        <aside className="hidden w-40 shrink-0 py-12 min-[1440px]:block">
+          <AdSlot
+            position="right"
+            minWidth={1440}
+            className="[@media(min-height:780px)]:sticky [@media(min-height:780px)]:top-20"
+          />
+        </aside>
       )}
     </div>
   );
