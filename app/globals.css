@@ -28,3 +28,24 @@ pre {
   overflow-x: auto;
   white-space: pre-wrap;
 }
+
+/* Không nối ký tự: giữ nguyên ==, >=, != để người đọc gõ lại cho đúng */
+code {
+  font-variant-ligatures: none;
+}
+
+/* Số dòng của khung code (components/mdx/CodeBlock.tsx).
+   Số nằm trong ::before nên không bị chép theo code */
+[data-code-block]:not([data-lang="output"]):not([data-lang="text"]) code {
+  counter-reset: line;
+}
+[data-code-block]:not([data-lang="output"]):not([data-lang="text"]) .line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 1.75rem;
+  margin-right: 1.25rem;
+  text-align: right;
+  color: #6e7681;
+  user-select: none;
+}

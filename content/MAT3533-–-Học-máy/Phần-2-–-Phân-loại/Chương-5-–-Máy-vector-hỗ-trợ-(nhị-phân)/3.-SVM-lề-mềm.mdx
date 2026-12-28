@@ -1,0 +1,90 @@
+---
+title: "3. SVM lề mềm"
+author: "Trần Đăng Quang Minh"
+description: "SVM lề mềm với biến bù, ý nghĩa hệ số phạt C, bài toán đối ngẫu có chặn trên và cách đọc giá trị lambda của từng điểm."
+---
+
+Dữ liệu thật thường có nhiễu, không tách được hoàn toàn. Có khi tách được nhưng một điểm lạ làm lề hẹp hẳn lại. SVM lề mềm cho phép vài điểm vi phạm, đổi lấy lề rộng hơn.
+
+**▸ BIẾN BÙ**
+
+Gắn mỗi điểm với $\xi_n \ge 0$ đo mức vi phạm:
+
+![Giá trị của biến bù theo vị trí của điểm so với mép lề](/content/MAT3533/C5/bien-bu.svg)
+
+- $\xi_n = 0$: nằm ngoài lề hoặc trên mép, đúng phía. Không vi phạm.
+- $0 \lt \xi_n \lt 1$: lọt vào trong lề nhưng vẫn phân loại đúng.
+- $\xi_n \gt 1$: phân loại sai.
+
+**▸ BÀI TOÁN**
+
+<Formula title="SVM lề mềm">
+
+$$
+\min_{w, w_0, \xi}\ \frac{1}{2}\lVert w\rVert^2 + C\sum_{n=1}^{N}\xi_n \quad \text{s.t.}\quad y_n(w^T x_n + w_0) \ge 1 - \xi_n,\ \ \xi_n \ge 0
+$$
+
+</Formula>
+
+$C \gt 0$ là hệ số phạt, tự chọn.
+
+**▸ ẢNH HƯỞNG CỦA C**
+
+![Lề và số vector hỗ trợ khi C bằng 0.02, 1 và 1000](/content/MAT3533/C5/anh-huong-c.svg)
+
+- **$C$ nhỏ:** vi phạm rẻ, lề rộng, nhiều vector hỗ trợ. Quá nhỏ thì chưa khớp.
+- **$C$ lớn:** vi phạm đắt, lề hẹp, cố đúng từng điểm. Quá lớn thì quá khớp.
+- $C \to \infty$: trở về lề cứng.
+
+Chọn $C$ bằng kiểm định chéo, thử theo lũy thừa: $0.01;\ 0.1;\ 1;\ 10;\ 100$.
+
+**▸ BÀI TOÁN ĐỐI NGẪU**
+
+Làm giống lề cứng, thêm nhân tử $\mu_n \ge 0$ cho ràng buộc $\xi_n \ge 0$. Đạo hàm theo $\xi_n$ cho $C - \lambda_n - \mu_n = 0$, suy ra $\lambda_n \le C$.
+
+<Formula title="Đối ngẫu của SVM lề mềm">
+
+$$
+\max_{\lambda}\ \sum_{n}\lambda_n - \frac{1}{2}\sum_{n}\sum_{m}\lambda_n\lambda_m y_n y_m x_n^T x_m \quad \text{s.t.}\quad 0 \le \lambda_n \le C,\ \ \sum_{n}\lambda_n y_n = 0
+$$
+
+</Formula>
+
+So với lề cứng chỉ khác đúng chặn trên $\lambda_n \le C$.
+
+**▸ ĐỌC GIÁ TRỊ λ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Giá trị</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Vị trí của điểm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Là vector hỗ trợ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\lambda_n = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đúng phía, ngoài lề hoặc trên mép</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Không</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$0 \lt \lambda_n \lt C$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đúng trên mép lề, $\xi_n = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Có</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\lambda_n = C$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\xi_n \ge 0$: trong lề, bị sai, hoặc đôi khi ngay trên mép</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Có</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+$w$ tính từ **mọi** vector hỗ trợ ($0 \lt \lambda_n \le C$). Còn $w_0$ chỉ lấy trung bình trên các điểm có $0 \lt \lambda_n \lt C$, vì chỉ những điểm này chắc chắn có $y_n(w^T x_n + w_0) = 1$.
+
+**▸ ⚠️ LƯU Ý**
+
+$\sum_n\xi_n$ không phải là số điểm bị sai, nhưng là một chặn trên của số đó, vì mỗi điểm sai có $\xi_n \ge 1$.

@@ -1,0 +1,111 @@
+---
+title: "2. Thuật toán EM"
+author: "Trần Đăng Quang Minh"
+description: "Thuật toán EM cho mô hình trộn Gauss: bước E, bước M, dẫn công thức cập nhật, minh họa từng vòng lặp và cách khởi tạo."
+---
+
+**▸ Ý TƯỞNG**
+
+Hai việc phụ thuộc lẫn nhau:
+- Biết mỗi điểm thuộc cụm nào thì tính $\mu$, $\Sigma$, $\pi$ rất dễ.
+- Biết $\mu$, $\Sigma$, $\pi$ thì tính xác suất thuộc cụm rất dễ.
+
+EM làm luân phiên hai việc đó.
+
+**▸ THUẬT TOÁN**
+
+- **Khởi tạo** $\pi$, $\mu$, $\Sigma$ (thường lấy từ K-means).
+- **Bước E (expectation):** giữ tham số, tính $\gamma_{nc}$ cho mọi điểm và mọi cụm.
+
+$$
+\gamma_{nc} = \frac{\pi_c\,\mathcal{N}(x_n \mid \mu_c, \Sigma_c)}{\sum_j\pi_j\,\mathcal{N}(x_n \mid \mu_j, \Sigma_j)}
+$$
+
+- **Bước M (maximization):** giữ $\gamma$, tính lại tham số.
+
+<Formula title="Cập nhật ở bước M">
+
+$$
+\begin{aligned}
+N_c &= \sum_{n=1}^{N}\gamma_{nc}, \qquad \pi_c = \frac{N_c}{N}, \qquad \mu_c = \frac{1}{N_c}\sum_{n=1}^{N}\gamma_{nc}\,x_n \\
+\Sigma_c &= \frac{1}{N_c}\sum_{n=1}^{N}\gamma_{nc}(x_n - \mu_c)(x_n - \mu_c)^T
+\end{aligned}
+$$
+
+</Formula>
+
+- **Dừng** khi log-likelihood tăng không đáng kể.
+
+Các công thức giống hệt trung bình và hiệp phương sai thông thường, chỉ khác mỗi điểm được tính với trọng số $\gamma_{nc}$. $N_c$ là "số điểm" của cụm, có thể lẻ.
+
+**▸ MINH HỌA TỪNG BƯỚC**
+
+![Hai cụm Gauss khớp dần vào dữ liệu qua 30 vòng lặp EM](/content/MAT3533/C13/em.svg)
+
+- Khởi tạo: hai tâm đặt lệch, log-likelihood là $-608.5$.
+- Sau 1 vòng: hai elip đã kéo vào dữ liệu, $-296.6$.
+- Sau 6 vòng: gần như không đổi nữa, $-259.6$.
+- Các điểm giữa hai cụm có màu pha trộn, tức là $\gamma$ ở khoảng giữa 0 và 1.
+
+**▸ VÌ SAO RA CÔNG THỨC ĐÓ**
+
+Lấy đạo hàm $\ell$ theo $\mu_c$ rồi cho bằng 0:
+
+$$
+\frac{\partial\ell}{\partial\mu_c} = \sum_n\underbrace{\frac{\pi_c\,\mathcal{N}(x_n \mid \mu_c, \Sigma_c)}{\sum_j\pi_j\,\mathcal{N}(x_n \mid \mu_j, \Sigma_j)}}_{\gamma_{nc}}\Sigma_c^{-1}(x_n - \mu_c) = 0 \;\Rightarrow\; \mu_c = \frac{\sum_n\gamma_{nc}x_n}{\sum_n\gamma_{nc}}
+$$
+
+$\Sigma_c$ làm tương tự. Với $\pi_c$ thì thêm nhân tử Lagrange cho ràng buộc $\sum_c\pi_c = 1$.
+
+Đây chưa phải lời giải, vì $\gamma_{nc}$ lại phụ thuộc vào $\mu_c$. Do đó phải lặp.
+
+**▸ TÍNH CHẤT**
+
+<Formula title="Log-likelihood không giảm">
+
+$$
+\ell\big(\theta^{(t+1)}\big) \ge \ell\big(\theta^{(t)}\big)
+$$
+
+</Formula>
+
+Khi viết code, nếu log-likelihood giảm thì chắc chắn có lỗi.
+
+**▸ LIÊN HỆ VỚI K-MEANS**
+
+K-means là trường hợp đặc biệt của EM: mọi cụm có $\Sigma_c = \varepsilon I$ với $\varepsilon \to 0$. Khi đó $\gamma_{nc}$ chỉ còn 0 hoặc 1.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">K-means</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">GMM</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Kết quả</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cứng: mỗi điểm một cụm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mềm: xác suất thuộc từng cụm</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hình dạng cụm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tròn, cỡ gần bằng nhau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Elip, to nhỏ và nghiêng tùy ý</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tốc độ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Nhanh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chậm hơn</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- EM chỉ tới được cực đại **địa phương**. Nên chạy vài lần với khởi tạo khác nhau, lấy lần có log-likelihood lớn nhất.
+- Một cụm co lại quanh đúng một điểm thì $\Sigma_c \to 0$, likelihood tăng vô hạn. Tránh bằng cách cộng thêm $\varepsilon I$ vào $\Sigma_c$.
+- Mật độ nhiều chiều rất nhỏ. Phải tính bằng log rồi trừ đi số lớn nhất, giống mẹo ở softmax.

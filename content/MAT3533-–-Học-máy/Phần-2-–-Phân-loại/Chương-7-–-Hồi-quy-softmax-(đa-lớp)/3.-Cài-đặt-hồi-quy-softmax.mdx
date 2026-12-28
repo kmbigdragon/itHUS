@@ -1,0 +1,130 @@
+---
+title: "3. Cài đặt hồi quy softmax"
+author: "Trần Đăng Quang Minh"
+description: "Code Python hồi quy softmax bằng numpy với mini-batch SGD, thử trên dữ liệu ba lớp và ảnh chữ số viết tay, so với scikit-learn."
+---
+
+**▸ TỰ VIẾT BẰNG NUMPY**
+
+Dữ liệu thử là ba đám mây Gauss tâm $(2, 2)$, $(8, 3)$, $(3, 6)$, mỗi lớp 500 điểm.
+
+```python title="softmax_regression.py"
+import numpy as np
+
+
+def softmax(Z):
+    """Softmax theo từng hàng, trừ max trước để không tràn số."""
+    E = np.exp(Z - Z.max(axis=1, keepdims=True))
+    return E / E.sum(axis=1, keepdims=True)
+
+
+def one_hot(y, n_classes):
+    return np.eye(n_classes)[y]
+
+
+class SoftmaxRegression:
+    def __init__(self, lr=0.1, epochs=100, batch_size=32, lam=0.0, seed=0):
+        self.lr, self.epochs, self.batch_size = lr, epochs, batch_size
+        self.lam, self.seed = lam, seed
+
+    def fit(self, X, y):
+        X = self._add_bias(X)
+        N, d = X.shape
+        C = y.max() + 1
+        Y = one_hot(y, C)
+        rng = np.random.default_rng(self.seed)
+        self.W = np.zeros((d, C))              # mỗi cột là trọng số của một lớp
+        self.loss_history = [self._loss(X, Y)]
+        for _ in range(self.epochs):
+            order = rng.permutation(N)
+            for start in range(0, N, self.batch_size):
+                batch = order[start:start + self.batch_size]
+                Xb, Yb = X[batch], Y[batch]
+                A = softmax(Xb @ self.W)
+                grad = Xb.T @ (A - Yb) / len(batch) + self.lam * self.W
+                self.W -= self.lr * grad
+            self.loss_history.append(self._loss(X, Y))
+        return self
+
+    def predict_proba(self, X):
+        return softmax(self._add_bias(X) @ self.W)
+
+    def predict(self, X):
+        return self.predict_proba(X).argmax(axis=1)
+
+    def _loss(self, X, Y):
+        A = softmax(X @ self.W)
+        return -np.mean(np.sum(Y * np.log(A + 1e-12), axis=1))
+
+    @staticmethod
+    def _add_bias(X):
+        return np.column_stack([np.ones(len(X)), X])
+
+
+if __name__ == "__main__":
+    # Ba đám mây Gauss, mỗi lớp 500 điểm
+    rng = np.random.default_rng(22)
+    means = np.array([[2, 2], [8, 3], [3, 6]])
+    X = np.vstack([rng.multivariate_normal(m, np.eye(2), 500) for m in means])
+    y = np.repeat([0, 1, 2], 500)
+
+    model = SoftmaxRegression(lr=0.05, epochs=50).fit(X, y)
+    print("W =\n", model.W.round(3))
+    print("loss     =", round(model.loss_history[-1], 4))
+    print("accuracy =", round((model.predict(X) == y).mean(), 4))
+    print("P(y | x = (5, 4)) =", model.predict_proba(np.array([[5, 4]])).round(3))
+```
+
+```output
+W =
+ [[ 4.634 -2.212 -2.421]
+ [-0.495  1.167 -0.672]
+ [-0.494 -0.924  1.418]]
+loss     = 0.0874
+accuracy = 0.9873
+P(y | x = (5, 4)) = [[0.396 0.307 0.297]]
+```
+
+- `Z.max(axis=1, keepdims=True)` lấy số lớn nhất của từng hàng, `keepdims` giữ nguyên số chiều để trừ được.
+- `np.eye(C)[y]` là cách viết nhanh của one-hot: lấy hàng thứ $y$ của ma trận đơn vị.
+- Điểm $(5, 4)$ nằm giữa ba đám mây nên ba xác suất gần bằng nhau.
+
+**▸ ẢNH CHỮ SỐ VIẾT TAY**
+
+Mỗi ảnh $8 \times 8$ được duỗi thành vector 64 chiều, có 10 lớp.
+
+```python title="softmax_digits.py"
+from sklearn.datasets import load_digits
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+
+from softmax_regression import SoftmaxRegression
+
+# 1797 ảnh chữ số viết tay 8x8, mỗi điểm ảnh từ 0 đến 16
+X, y = load_digits(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(
+    X / 16, y, test_size=0.3, random_state=42, stratify=y)
+
+model = SoftmaxRegression(lr=0.5, epochs=100, lam=1e-4).fit(X_train, y_train)
+print("tự viết :", round((model.predict(X_test) == y_test).mean(), 4))
+
+sk = LogisticRegression(max_iter=1000).fit(X_train, y_train)
+print("sklearn :", round(sk.score(X_test, y_test), 4))
+```
+
+```output
+tự viết : 0.9667
+sklearn : 0.9667
+```
+
+![Hai ảnh đoán đúng và một ảnh đoán sai cùng xác suất của mười lớp](/content/MAT3533/C7/chu-so.svg)
+
+Mô hình tuyến tính đã đúng khoảng 97%. Ở ảnh thứ ba, mô hình đoán sai mà vẫn rất tự tin (0.90). Xác suất cao không có nghĩa là chắc chắn đúng.
+
+**▸ DỮ LIỆU LỚN HƠN**
+
+Bộ MNIST có 70000 ảnh $28 \times 28$, tức 784 chiều. Lớp `SoftmaxRegression` dùng được ngay, chỉ cần chia giá trị điểm ảnh cho 255 trước.
+
+**▸ ⚠️ LƯU Ý**
+
+`LogisticRegression` của scikit-learn tự dùng softmax khi có từ 3 lớp trở lên. Muốn một chọi tất cả thì bọc bằng `OneVsRestClassifier`.

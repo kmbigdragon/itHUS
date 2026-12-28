@@ -1,0 +1,109 @@
+---
+title: "4. Cài đặt các độ đo"
+author: "Trần Đăng Quang Minh"
+description: "Code Python ma trận nhầm lẫn, precision, recall, F1, đường cong ROC và AUC viết bằng numpy, đối chiếu với scikit-learn."
+---
+
+**▸ TỰ VIẾT BẰNG NUMPY**
+
+```python title="metrics.py"
+import numpy as np
+
+
+def confusion_matrix(y_true, y_pred, n_classes):
+    """Hàng là nhãn thật, cột là nhãn dự đoán."""
+    cm = np.zeros((n_classes, n_classes), dtype=int)
+    np.add.at(cm, (y_true, y_pred), 1)
+    return cm
+
+
+def precision_recall_f1(cm):
+    tp = np.diag(cm)
+    precision = tp / np.maximum(cm.sum(axis=0), 1)   # chia cho tổng cột
+    recall = tp / np.maximum(cm.sum(axis=1), 1)      # chia cho tổng hàng
+    f1 = 2 * precision * recall / np.maximum(precision + recall, 1e-12)
+    return precision, recall, f1
+
+
+def roc_curve(y_true, score):
+    """Hạ dần ngưỡng qua từng giá trị score khác nhau."""
+    order = np.argsort(-score)
+    y, s = np.asarray(y_true)[order], np.asarray(score)[order]
+    last = np.append(np.diff(s) != 0, True)          # gộp các điểm cùng score
+    tpr = np.append(0, np.cumsum(y)[last] / y.sum())
+    fpr = np.append(0, np.cumsum(1 - y)[last] / (1 - y).sum())
+    return fpr, tpr
+
+
+def auc(fpr, tpr):
+    """Diện tích dưới đường cong, tính bằng công thức hình thang."""
+    return np.sum(np.diff(fpr) * (tpr[1:] + tpr[:-1]) / 2)
+
+
+if __name__ == "__main__":
+    cm = np.array([[50, 3, 0, 0], [26, 8, 0, 1], [20, 2, 4, 0], [12, 0, 0, 1]])
+    p, r, f1 = precision_recall_f1(cm)
+    print("accuracy  =", round(np.trace(cm) / cm.sum(), 4))
+    print("precision =", p.round(4), " trung bình =", p.mean().round(4))
+    print("recall    =", r.round(4), " trung bình =", r.mean().round(4))
+    print("F1        =", f1.round(4), " trung bình =", f1.mean().round(4))
+
+    y = np.array([1, 1, 0, 1, 0, 1, 0, 0, 1, 0])
+    s = np.array([0.95, 0.90, 0.80, 0.70, 0.60, 0.55, 0.40, 0.30, 0.20, 0.10])
+    fpr, tpr = roc_curve(y, s)
+    print("FPR =", fpr)
+    print("TPR =", tpr)
+    print("AUC =", round(auc(fpr, tpr), 4))
+```
+
+```output
+accuracy  = 0.4961
+precision = [0.463  0.6154 1.     0.5   ]  trung bình = 0.6446
+recall    = [0.9434 0.2286 0.1538 0.0769]  trung bình = 0.3507
+F1        = [0.6211 0.3333 0.2667 0.1333]  trung bình = 0.3386
+FPR = [0.  0.  0.  0.2 0.2 0.4 0.4 0.6 0.8 0.8 1. ]
+TPR = [0.  0.2 0.4 0.4 0.6 0.6 0.8 0.8 0.8 1.  1. ]
+AUC = 0.72
+```
+
+- `np.add.at(cm, (y_true, y_pred), 1)` cộng 1 vào từng ô, kể cả khi một ô xuất hiện nhiều lần. Viết `cm[y_true, y_pred] += 1` thì mỗi ô chỉ được cộng một lần, ra kết quả sai.
+- `roc_curve` gộp các mẫu có cùng điểm số rồi mới lấy một điểm trên đường cong. Không gộp thì AUC phụ thuộc vào thứ tự các mẫu bằng điểm.
+
+**▸ DÙNG SCIKIT-LEARN**
+
+```python title="metrics_sklearn.py"
+import numpy as np
+from sklearn.metrics import classification_report, roc_auc_score
+
+# dựng lại nhãn thật và nhãn dự đoán từ ma trận nhầm lẫn
+cm = np.array([[50, 3, 0, 0], [26, 8, 0, 1], [20, 2, 4, 0], [12, 0, 0, 1]])
+true, pred = np.indices(cm.shape)
+y_true = np.repeat(true.ravel(), cm.ravel())
+y_pred = np.repeat(pred.ravel(), cm.ravel())
+print(classification_report(y_true, y_pred, target_names=["a", "b", "c", "d"], digits=4))
+
+y = [1, 1, 0, 1, 0, 1, 0, 0, 1, 0]
+s = [0.95, 0.90, 0.80, 0.70, 0.60, 0.55, 0.40, 0.30, 0.20, 0.10]
+print("AUC =", round(roc_auc_score(y, s), 4))
+```
+
+```output
+              precision    recall  f1-score   support
+
+           a     0.4630    0.9434    0.6211        53
+           b     0.6154    0.2286    0.3333        35
+           c     1.0000    0.1538    0.2667        26
+           d     0.5000    0.0769    0.1333        13
+
+    accuracy                         0.4961       127
+   macro avg     0.6446    0.3507    0.3386       127
+weighted avg     0.6187    0.4961    0.4193       127
+
+AUC = 0.72
+```
+
+Mọi con số trùng với bản tự viết. `classification_report` in luôn cả trung bình macro và weighted.
+
+**▸ ⚠️ LƯU Ý**
+
+Mỗi độ đo chỉ cho thấy một mặt. Nên báo cáo cùng lúc ma trận nhầm lẫn, precision, recall và một số tổng hợp như macro $F_1$ hoặc AUC.

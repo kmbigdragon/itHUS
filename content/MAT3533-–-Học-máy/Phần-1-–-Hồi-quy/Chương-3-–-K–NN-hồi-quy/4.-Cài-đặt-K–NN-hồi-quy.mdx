@@ -1,0 +1,116 @@
+---
+title: "4. Cài đặt K-NN hồi quy"
+author: "Trần Đăng Quang Minh"
+description: "Code Python K-NN hồi quy bằng numpy, chọn K bằng kiểm định chéo, so với hồi quy tuyến tính và scikit-learn trên dữ liệu hàm sin và tiểu đường."
+---
+
+**▸ LỚP KNNREGRESSOR**
+
+```python title="knn_regressor.py"
+import numpy as np
+
+
+class KNNRegressor:
+    """K láng giềng gần nhất cho hồi quy."""
+
+    def __init__(self, k=5, weights="uniform"):
+        self.k, self.weights = k, weights
+
+    def fit(self, X, y):
+        self.X, self.y = np.asarray(X, float), np.asarray(y, float)  # chỉ lưu dữ liệu
+        return self
+
+    def predict(self, X):
+        X = np.asarray(X, float)
+        # ||a - b||^2 = ||a||^2 - 2 a.b + ||b||^2, tính một lần cho mọi cặp
+        d2 = (X ** 2).sum(1)[:, None] - 2 * X @ self.X.T + (self.X ** 2).sum(1)
+        dist = np.sqrt(np.maximum(d2, 0))
+        nearest = np.argsort(dist, axis=1)[:, :self.k]
+        values = self.y[nearest]                                     # (số điểm mới, K)
+        if self.weights == "uniform":
+            return values.mean(axis=1)
+        w = 1 / (np.take_along_axis(dist, nearest, axis=1) + 1e-8)
+        return (w * values).sum(axis=1) / w.sum(axis=1)
+```
+
+- Dùng $\lVert a - b\rVert^2 = \lVert a\rVert^2 - 2a^T b + \lVert b\rVert^2$ để tính mọi khoảng cách bằng một phép nhân ma trận, không cần vòng lặp.
+- `np.maximum(d2, 0)` vì sai số làm tròn có thể cho ra số âm rất nhỏ.
+- `self.y[nearest]` trả về ma trận: mỗi hàng là K giá trị $y$ của các láng giềng. Lấy trung bình theo hàng là xong.
+
+**▸ SO SÁNH TRÊN HAI BỘ DỮ LIỆU**
+
+Bộ thứ nhất có quan hệ cong, $y = \sin x$ cộng nhiễu. Bộ thứ hai là dữ liệu thật: đoán mức tiến triển bệnh của 442 bệnh nhân tiểu đường từ 10 chỉ số như tuổi, BMI, huyết áp.
+
+```python title="train_knn_regressor.py"
+import numpy as np
+from sklearn.datasets import load_diabetes
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import KFold, train_test_split
+from sklearn.neighbors import KNeighborsRegressor
+from sklearn.preprocessing import StandardScaler
+
+from knn_regressor import KNNRegressor
+
+
+def rmse(y, pred):
+    return np.sqrt(np.mean((y - pred) ** 2))
+
+
+def cv_rmse(X, y, k, scale=True):
+    """RMSE trung bình trên 5 fold."""
+    scores = []
+    for tr, va in KFold(5, shuffle=True, random_state=0).split(X):
+        A, B = X[tr], X[va]
+        if scale:                              # fit bộ chuẩn hóa trong từng fold
+            scaler = StandardScaler().fit(A)
+            A, B = scaler.transform(A), scaler.transform(B)
+        scores.append(rmse(y[va], KNNRegressor(k).fit(A, y[tr]).predict(B)))
+    return np.mean(scores)
+
+
+def compare(name, X, y):
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+    score = {k: cv_rmse(X_train, y_train, k) for k in range(1, 42, 2)}
+    best = min(score, key=score.get)
+    print(f"{name}: K tốt nhất = {best}, CV RMSE = {score[best]:.3f}, "
+          f"không chuẩn hóa = {cv_rmse(X_train, y_train, best, scale=False):.3f}")
+
+    scaler = StandardScaler().fit(X_train)
+    A, B = scaler.transform(X_train), scaler.transform(X_test)
+    for label, model in {"K-NN tự viết": KNNRegressor(best),
+                         "K-NN sklearn": KNeighborsRegressor(best),
+                         "hồi quy tuyến tính": LinearRegression()}.items():
+        pred = model.fit(A, y_train).predict(B)
+        r2 = 1 - np.sum((y_test - pred) ** 2) / np.sum((y_test - y_test.mean()) ** 2)
+        print(f"  {label:18s} test RMSE = {rmse(y_test, pred):.3f}   R2 = {r2:.3f}")
+
+
+# 1) quan hệ cong: y phụ thuộc x qua hàm sin
+rng = np.random.default_rng(0)
+x = rng.uniform(0, 6, (200, 1))
+compare("Hàm sin", x, np.sin(x[:, 0]) + rng.normal(0, 0.2, 200))
+
+# 2) dữ liệu thật: 442 bệnh nhân tiểu đường, 10 đặc trưng
+X, y = load_diabetes(return_X_y=True, scaled=False)
+compare("Tiểu đường", X, y)
+```
+
+```output
+Hàm sin: K tốt nhất = 9, CV RMSE = 0.227, không chuẩn hóa = 0.227
+  K-NN tự viết       test RMSE = 0.202   R2 = 0.929
+  K-NN sklearn       test RMSE = 0.202   R2 = 0.929
+  hồi quy tuyến tính test RMSE = 0.447   R2 = 0.651
+Tiểu đường: K tốt nhất = 17, CV RMSE = 60.486, không chuẩn hóa = 68.787
+  K-NN tự viết       test RMSE = 54.573   R2 = 0.448
+  K-NN sklearn       test RMSE = 54.573   R2 = 0.448
+  hồi quy tuyến tính test RMSE = 53.120   R2 = 0.477
+```
+
+- **Hàm sin:** K-NN có RMSE $0.202$, gần bằng độ lệch chuẩn $0.2$ của nhiễu, tức là khó tốt hơn được nữa. Đường thẳng không uốn theo hàm sin được nên RMSE tới $0.447$.
+- **Tiểu đường:** hồi quy tuyến tính nhỉnh hơn một chút ($R^2 = 0.477$ so với $0.448$). Dữ liệu chỉ có vài trăm điểm mà tới 10 đặc trưng, quan hệ lại gần tuyến tính.
+- Bản tự viết và scikit-learn cho cùng kết quả.
+- Hàm sin chỉ có một đặc trưng nên chuẩn hóa không làm đổi thứ tự gần xa, RMSE giữ nguyên.
+
+**▸ ⚠️ LƯU Ý**
+
+$R^2$ khoảng $0.45$ nghe thấp, nhưng tiến triển bệnh còn phụ thuộc nhiều yếu tố không có trong dữ liệu. Hãy so với mô hình khác trên cùng dữ liệu, đừng so với một ngưỡng cố định.

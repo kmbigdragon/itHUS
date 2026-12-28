@@ -6,6 +6,7 @@ export const COMPLETED_SUBJECTS = [
   "MAT2407",
   "MAT3323",
   "MAT3409",
+  "MAT3533",
   "MAT3562",
   "MAT3565",
 ];

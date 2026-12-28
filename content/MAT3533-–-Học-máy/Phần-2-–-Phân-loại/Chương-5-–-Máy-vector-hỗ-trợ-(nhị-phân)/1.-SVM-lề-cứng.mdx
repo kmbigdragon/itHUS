@@ -1,0 +1,75 @@
+---
+title: "1. SVM lề cứng"
+author: "Trần Đăng Quang Minh"
+description: "Ý tưởng lề lớn nhất của SVM, khoảng cách từ điểm tới siêu phẳng, dẫn bài toán tối ưu lề cứng và ví dụ giải tay với hai điểm."
+---
+
+**▸ Ý TƯỞNG**
+
+Dữ liệu tách được tuyến tính thì có vô số đường tách đúng. Đường nào cũng đúng hết trên tập train, vậy nên chọn đường nào? SVM (support vector machine) chọn đường **cách xa cả hai lớp nhất**.
+
+![Nhiều đường cùng tách đúng và đường có lề rộng nhất mà SVM chọn](/content/MAT3533/C5/le-lon-nhat.svg)
+
+Lề rộng thì điểm mới lệch đi một chút vẫn được phân loại đúng.
+
+**▸ KHOẢNG CÁCH TỚI SIÊU PHẲNG**
+
+<Formula title="Khoảng cách từ một điểm tới siêu phẳng">
+
+$$
+d(x, H) = \frac{\lvert w^T x + w_0\rvert}{\lVert w\rVert}
+$$
+
+</Formula>
+
+Với điểm phân loại đúng, $y_n \in \{-1, 1\}$ cùng dấu với $w^T x_n + w_0$, nên khoảng cách là $\dfrac{y_n(w^T x_n + w_0)}{\lVert w\rVert}$.
+
+**Lề** là khoảng cách từ siêu phẳng tới điểm gần nhất. SVM cực đại lề:
+
+$$
+\max_{w, w_0}\left\{\min_n \frac{y_n(w^T x_n + w_0)}{\lVert w\rVert}\right\}
+$$
+
+**▸ ĐƯA VỀ BÀI TOÁN ĐƠN GIẢN**
+
+Nhân $w$ và $w_0$ với cùng một số dương thì siêu phẳng không đổi. Nhờ vậy ta được chọn tỉ lệ sao cho điểm gần nhất có $y_n(w^T x_n + w_0) = 1$. Khi đó:
+- Mọi điểm thỏa $y_n(w^T x_n + w_0) \ge 1$.
+- Lề bằng $\dfrac{1}{\lVert w\rVert}$, bề rộng cả dải bằng $\dfrac{2}{\lVert w\rVert}$.
+
+![Siêu phẳng, hai mép lề và các khoảng cách theo độ dài của w](/content/MAT3533/C5/hinh-hoc-le.svg)
+
+Cực đại $\frac{1}{\lVert w\rVert}$ tương đương cực tiểu $\frac{1}{2}\lVert w\rVert^2$:
+
+<Formula title="SVM lề cứng">
+
+$$
+\min_{w, w_0}\ \frac{1}{2}\lVert w\rVert^2 \quad \text{s.t.}\quad y_n(w^T x_n + w_0) \ge 1,\ \ n = 1, \dots, N
+$$
+
+</Formula>
+
+Hàm mục tiêu lồi, ràng buộc tuyến tính, nên đây là bài toán **quy hoạch toàn phương** (QP), có nghiệm $w$ duy nhất khi dữ liệu tách được.
+
+**▸ DỰ ĐOÁN**
+
+<Formula title="Hàm quyết định">
+
+$$
+f(x) = w^T x + w_0, \qquad \hat{y} = \operatorname{sgn}(f(x))
+$$
+
+</Formula>
+
+**▸ VÍ DỤ**
+
+Hai điểm: $x_1 = (1, 1)$ nhãn $-1$ và $x_2 = (3, 3)$ nhãn $1$.
+
+- **Bước 1:** Đường xa cả hai điểm nhất là đường trung trực, vuông góc với $x_2 - x_1 = (2, 2)$. Vậy $w = k(1, 1)$.
+- **Bước 2:** Cả hai điểm nằm trên mép lề: $2k + w_0 = -1$ và $6k + w_0 = 1$.
+- **Bước 3:** Giải ra $k = 0.5$, $w_0 = -2$. Siêu phẳng: $0.5x_1 + 0.5x_2 - 2 = 0$, tức $x_1 + x_2 = 4$.
+- **Kiểm tra:** lề $= 1/\lVert w\rVert = 1/\sqrt{0.5} \approx 1.414$, đúng bằng nửa khoảng cách giữa hai điểm $\sqrt{8}/2$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Dữ liệu không tách được tuyến tính thì bài toán này **vô nghiệm**. Xem SVM lề mềm.
+- SVM dựa trên khoảng cách, nên phải chuẩn hóa đặc trưng trước.

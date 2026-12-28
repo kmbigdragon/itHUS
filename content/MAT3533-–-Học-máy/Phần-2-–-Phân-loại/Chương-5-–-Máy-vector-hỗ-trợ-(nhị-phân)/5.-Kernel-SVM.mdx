@@ -1,0 +1,119 @@
+---
+title: "5. Kernel SVM"
+author: "Trần Đăng Quang Minh"
+description: "Kernel trick trong SVM: nâng chiều dữ liệu, kernel đa thức, RBF, sigmoid, điều kiện Mercer và cách chọn C, gamma, kèm ví dụ số."
+---
+
+**▸ NÂNG CHIỀU**
+
+Dữ liệu không tách được bằng đường thẳng có thể tách được khi thêm chiều mới.
+
+![Các điểm trên một trục không tách được, thêm chiều x bình phương thì tách được](/content/MAT3533/C5/nang-chieu.svg)
+
+Gọi $\Phi$ là phép biến đổi sang không gian nhiều chiều. Huấn luyện SVM tuyến tính trên $\Phi(x)$ sẽ cho biên cong trong không gian ban đầu. Vấn đề là $\Phi(x)$ có thể có rất nhiều, thậm chí vô hạn chiều.
+
+**▸ KERNEL TRICK**
+
+Trong bài toán đối ngẫu, dữ liệu chỉ xuất hiện qua tích vô hướng. Vậy chỉ cần hàm tính thẳng tích vô hướng đó mà không phải tính $\Phi$:
+
+<Formula title="Kernel">
+
+$$
+K(x, z) = \Phi(x)^T\Phi(z)
+$$
+
+</Formula>
+
+**Ví dụ:** $K(x, z) = (x^T z)^2$ với $x, z$ hai chiều ứng với $\Phi(x) = (x_1^2,\ \sqrt{2}x_1x_2,\ x_2^2)$. Lấy $x = (1, 2)$, $z = (3, 1)$:
+- Tính qua $\Phi$: $(1,\ 2\sqrt{2},\ 4)\cdot(9,\ 3\sqrt{2},\ 1) = 9 + 12 + 4 = 25$.
+- Tính bằng kernel: $(1\cdot3 + 2\cdot1)^2 = 5^2 = 25$.
+
+Cùng kết quả mà không phải tạo ra vector ba chiều.
+
+<Formula title="Kernel SVM">
+
+$$
+\begin{aligned}
+& \max_{\lambda}\ \sum_{n}\lambda_n - \frac{1}{2}\sum_{n}\sum_{m}\lambda_n\lambda_m y_n y_m K(x_n, x_m) \quad \text{s.t.}\quad 0 \le \lambda_n \le C,\ \ \sum_{n}\lambda_n y_n = 0 \\
+& f(x) = \sum_{n \in S}\lambda_n y_n K(x_n, x) + w_0
+\end{aligned}
+$$
+
+</Formula>
+
+Không cần tính $w$. Dự đoán chỉ cần kernel giữa điểm mới và các vector hỗ trợ.
+
+**▸ CÁC KERNEL THƯỜNG DÙNG**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tên</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Công thức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tham số</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tuyến tính</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^T z$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Không có</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đa thức</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(\gamma x^T z + r)^p$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p$, $\gamma$, $r$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">RBF (Gauss)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\exp(-\gamma\lVert x - z\rVert^2)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\gamma \gt 0$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Sigmoid</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\tanh(\gamma x^T z + r)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\gamma$, $r$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+![Biên quyết định của bốn kernel trên cùng dữ liệu hai trăng khuyết](/content/MAT3533/C5/cac-kernel.svg)
+
+Accuracy trong hình đo trên chính các điểm đang vẽ. Kernel tuyến tính không uốn theo dữ liệu được, đa thức bậc 3 và RBF thì được. Sigmoid ở đây cho kết quả kém.
+
+**▸ KERNEL RBF VÀ γ**
+
+RBF đo độ giống nhau: bằng 1 khi hai điểm trùng nhau, giảm về 0 khi xa nhau. Nó ứng với $\Phi$ có vô hạn chiều.
+
+![Biên quyết định của kernel RBF với gamma nhỏ, vừa và lớn](/content/MAT3533/C5/anh-huong-gamma.svg)
+
+- $\gamma$ nhỏ: mỗi điểm ảnh hưởng rộng, biên gần thẳng.
+- $\gamma$ lớn: mỗi điểm chỉ ảnh hưởng quanh nó, biên bao quanh từng điểm. Trong hình, $\gamma = 100$ đúng 100% trên train nhưng test kém hơn $\gamma = 2$.
+
+Có nơi viết $\exp\left(-\dfrac{\lVert x - z\rVert^2}{2\sigma^2}\right)$, khi đó $\gamma = \dfrac{1}{2\sigma^2}$.
+
+**▸ KHI NÀO MỘT HÀM LÀ KERNEL**
+
+<Formula title="Điều kiện Mercer">
+
+$$
+\sum_{n}\sum_{m} c_n c_m K(x_n, x_m) \ge 0 \qquad \forall\, c_n \in \mathbb{R}
+$$
+
+</Formula>
+
+Tức là $K$ đối xứng và ma trận $[K(x_n, x_m)]$ nửa xác định dương với mọi tập điểm. Nhờ vậy bài toán đối ngẫu vẫn lồi. Kernel sigmoid không thỏa điều kiện này với mọi $\gamma$, $r$.
+
+**▸ CHỌN KERNEL VÀ THAM SỐ**
+
+- **Bước 1:** Chuẩn hóa dữ liệu.
+- **Bước 2:** Thử kernel tuyến tính trước. Nếu số đặc trưng rất lớn (văn bản) thì thường đã đủ.
+- **Bước 3:** Nếu chưa tốt thì dùng RBF.
+- **Bước 4:** Tìm $C$ và $\gamma$ **cùng lúc** bằng kiểm định chéo trên lưới, mỗi tham số thử theo lũy thừa của 10.
+
+**▸ ⚠️ LƯU Ý**
+
+- Phải lưu ma trận $N \times N$ các giá trị kernel, nên kernel SVM khó dùng khi $N$ lên tới hàng trăm nghìn.
+- Quên chuẩn hóa thì $\lVert x - z\rVert^2$ bị một đặc trưng lấn át, và mọi giá trị $\gamma$ đều cho kết quả kém.

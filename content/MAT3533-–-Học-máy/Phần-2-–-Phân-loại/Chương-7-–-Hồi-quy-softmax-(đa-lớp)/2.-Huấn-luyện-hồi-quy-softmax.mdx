@@ -1,0 +1,83 @@
+---
+title: "2. Huấn luyện hồi quy softmax"
+author: "Trần Đăng Quang Minh"
+description: "Hàm mất mát cross-entropy nhiều lớp, chứng minh gradient của softmax, công thức cập nhật SGD và ví dụ tính tay một bước."
+---
+
+**▸ HÀM MẤT MÁT**
+
+Gọi $y_n$ là nhãn one-hot và $a_n$ là vector xác suất của điểm $n$.
+
+<Formula title="Cross-entropy nhiều lớp">
+
+$$
+J(W) = -\frac{1}{N}\sum_{n=1}^{N}\sum_{k=1}^{C} y_{nk}\ln a_{nk}
+$$
+
+</Formula>
+
+Vì $y_n$ chỉ có một số 1, tổng theo $k$ chỉ còn một số hạng: $-\ln$ của xác suất gán cho lớp đúng.
+
+**▸ GRADIENT**
+
+Xét một điểm, bỏ chỉ số $n$. Đạo hàm của softmax:
+
+<Formula title="Đạo hàm của softmax">
+
+$$
+\frac{\partial a_i}{\partial z_k} = \begin{cases} a_k(1 - a_k) & \text{khi } i = k \\ -a_i a_k & \text{khi } i \ne k \end{cases}
+$$
+
+</Formula>
+
+Áp dụng quy tắc chuỗi với $J = -\sum_i y_i\ln a_i$:
+
+$$
+\frac{\partial J}{\partial z_k} = -\frac{y_k}{a_k}a_k(1 - a_k) + \sum_{i \ne k}\frac{y_i}{a_i}a_i a_k = -y_k + a_k\sum_{i} y_i = a_k - y_k
+$$
+
+Dòng cuối dùng $\sum_i y_i = 1$. Vì $z_k = w_k^T x$ nên $\nabla_{w_k}J = (a_k - y_k)x$.
+
+<Formula title="Gradient của hồi quy softmax">
+
+$$
+\nabla_W J_n = x_n(a_n - y_n)^T, \qquad \nabla_W J = \frac{1}{N}X^T(A - Y) + \lambda W
+$$
+
+</Formula>
+
+Trong đó mỗi hàng của $X$, $A$, $Y$ là một điểm, mỗi cột của $W$ là một lớp. Lại là **sai số nhân đầu vào**.
+
+**▸ THUẬT TOÁN**
+
+- **Bước 1:** Thêm cột 1 vào $X$, đổi nhãn thành one-hot, khởi tạo $W = 0$.
+- **Bước 2:** Xáo trộn dữ liệu, chia thành các mini-batch.
+- **Bước 3:** Với mỗi batch: tính $A = \operatorname{softmax}(XW)$, rồi $W \leftarrow W - \alpha\nabla_W J$.
+- **Bước 4:** Lặp lại nhiều epoch đến khi mất mát trên validation không giảm nữa.
+
+**▸ VÍ DỤ: MỘT BƯỚC TÍNH TAY**
+
+Ba lớp, một điểm $x = (1;\ 2)$ (số 1 là hệ số tự do), thuộc lớp 2. Khởi tạo $W = 0$, $\alpha = 0.3$.
+
+- **Bước 1:** $z = (0, 0, 0)$, $a = (\frac{1}{3}, \frac{1}{3}, \frac{1}{3})$, mất mát $\ln 3 \approx 1.0986$.
+- **Bước 2:** $a - y = (\frac{1}{3}, -\frac{2}{3}, \frac{1}{3})$.
+- **Bước 3:** Gradient và trọng số mới:
+
+$$
+x(a - y)^T = \begin{bmatrix} 1/3 & -2/3 & 1/3 \\ 2/3 & -4/3 & 2/3 \end{bmatrix}, \qquad W = \begin{bmatrix} -0.1 & 0.2 & -0.1 \\ -0.2 & 0.4 & -0.2 \end{bmatrix}
+$$
+
+- **Bước 4:** Tính lại: $z = (-0.5;\ 1;\ -0.5)$, $a = (0.154;\ 0.691;\ 0.154)$, mất mát $0.369$.
+
+Cột của lớp đúng tăng, hai cột còn lại giảm.
+
+**▸ MINH HỌA QUÁ TRÌNH HỌC**
+
+![Vùng quyết định của ba lớp sau 1, 5 và 50 epoch](/content/MAT3533/C7/qua-trinh-hoc.svg)
+
+Ban đầu lớp ở giữa bị hai lớp kia lấn. Học càng lâu, ba vùng càng tách đúng.
+
+**▸ ⚠️ LƯU Ý**
+
+- Khởi tạo $W = 0$ ở đây không sao vì $J$ lồi. Với mạng nơ-ron có tầng ẩn thì không được làm vậy.
+- Khi tính $\ln a$ nên cộng thêm một số rất nhỏ như $10^{-12}$ để tránh $\ln 0$.

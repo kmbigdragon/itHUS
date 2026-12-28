@@ -1,0 +1,112 @@
+---
+title: "3. Huấn luyện bằng gradient descent"
+author: "Trần Đăng Quang Minh"
+description: "Batch gradient descent, SGD và mini-batch cho hồi quy logistic: công thức cập nhật, chọn bước học, ví dụ tính tay một bước."
+---
+
+Phương trình $\nabla J(\theta) = 0$ không giải được bằng công thức, nên ta đi dần xuống theo hướng ngược gradient.
+
+**▸ BATCH GRADIENT DESCENT**
+
+<Formula title="Cập nhật gradient descent">
+
+$$
+\theta \leftarrow \theta - \alpha \nabla J(\theta) = \theta - \frac{\alpha}{N} X^T(h - y)
+$$
+
+</Formula>
+
+- **Bước 1:** Khởi tạo $\theta = 0$.
+- **Bước 2:** Tính $h = \sigma(X\theta)$ cho cả tập dữ liệu.
+- **Bước 3:** Cập nhật $\theta$ theo công thức trên.
+- **Bước 4:** Lặp lại đến khi $\lVert\nabla J\rVert$ đủ nhỏ hoặc hết số vòng.
+
+Có điều chuẩn L2 thì gradient thêm $\lambda\theta_j$ (với $j \ge 1$):
+
+<Formula title="Cập nhật khi có L2">
+
+$$
+\theta_j \leftarrow \theta_j - \alpha\left(\frac{1}{N}\sum_{n}(h_n - y_n)x_{nj} + \lambda\theta_j\right)
+$$
+
+</Formula>
+
+**▸ CHỌN BƯỚC HỌC**
+
+![Đường đi của gradient descent với bước học nhỏ, vừa và lớn](/content/MAT3533/C4/buoc-hoc.svg)
+
+- $\alpha$ quá nhỏ: đi đúng hướng nhưng rất lâu.
+- $\alpha$ quá lớn: nhảy qua lại, mất mát tăng dần.
+- Cách chọn: thử $0.001;\ 0.01;\ 0.1;\ 1$, vẽ $J$ theo số vòng, lấy giá trị lớn nhất mà $J$ vẫn giảm đều.
+
+Chuẩn hóa đặc trưng (trừ trung bình, chia độ lệch chuẩn) làm đường mức tròn hơn, nhờ đó dùng được $\alpha$ lớn hơn và hội tụ nhanh hơn.
+
+**▸ VÍ DỤ: MỘT BƯỚC TÍNH TAY**
+
+Dữ liệu: $x = 1, 2, 3, 4$ với nhãn $y = 0, 0, 1, 1$. Khởi tạo $\theta = (0, 0)$, $\alpha = 1$.
+
+- **Bước 1:** $z_n = 0$ nên mọi $h_n = 0.5$. Mất mát $J = \ln 2 \approx 0.6931$.
+- **Bước 2:** $h - y = (0.5;\ 0.5;\ -0.5;\ -0.5)$.
+- **Bước 3:** Gradient:
+
+$$
+\frac{\partial J}{\partial\theta_0} = \frac{0.5 + 0.5 - 0.5 - 0.5}{4} = 0, \qquad \frac{\partial J}{\partial\theta_1} = \frac{0.5 \cdot 1 + 0.5 \cdot 2 - 0.5 \cdot 3 - 0.5 \cdot 4}{4} = -0.5
+$$
+
+- **Bước 4:** $\theta = (0, 0) - 1 \cdot (0, -0.5) = (0;\ 0.5)$. Mất mát mới $J \approx 0.6539$, đã giảm.
+
+**▸ SGD VÀ MINI-BATCH**
+
+Mỗi bước batch GD phải duyệt cả $N$ điểm, tốn $O(Nd)$. **Stochastic gradient descent (SGD)** chỉ dùng một điểm mỗi bước, tốn $O(d)$:
+
+<Formula title="Cập nhật SGD">
+
+$$
+\theta \leftarrow \theta - \alpha\,(h_n - y_n)\,x_n
+$$
+
+</Formula>
+
+- **Bước 1:** Xáo trộn thứ tự các điểm.
+- **Bước 2:** Duyệt từng điểm, cập nhật ngay sau mỗi điểm. Duyệt hết một lượt gọi là một **epoch**.
+- **Bước 3:** Lặp lại nhiều epoch, mỗi epoch xáo trộn lại.
+
+![Batch GD đi mượt còn SGD đi lắc nhưng tốn ít phép tính hơn](/content/MAT3533/C4/gd-va-sgd.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số điểm mỗi bước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đường đi</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khi nào dùng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Batch GD</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$N$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mượt</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dữ liệu nhỏ</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">SGD</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Lắc mạnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dữ liệu rất lớn, dữ liệu đến liên tục</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mini-batch</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">16 đến 512</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hơi lắc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thường dùng nhất, tận dụng phép nhân ma trận</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Với $\alpha$ cố định, SGD không dừng hẳn ở đáy mà dao động quanh đó. Muốn hội tụ thì giảm dần $\alpha$, ví dụ $\alpha_t = \dfrac{\alpha_0}{1 + kt}$.
+- Quên xáo trộn khi dữ liệu xếp theo lớp thì SGD học lệch hẳn về lớp ở cuối.

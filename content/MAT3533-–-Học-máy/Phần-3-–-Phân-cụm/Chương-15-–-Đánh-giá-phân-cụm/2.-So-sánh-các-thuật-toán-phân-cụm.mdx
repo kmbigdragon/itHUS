@@ -1,0 +1,134 @@
+---
+title: "2. So sánh các thuật toán phân cụm"
+author: "Trần Đăng Quang Minh"
+description: "Code Python silhouette, Rand index, ARI và so sánh K-means, GMM, DBSCAN trên cụm elip và hai trăng khuyết, bảng chọn thuật toán phù hợp."
+---
+
+**▸ CÁC CHỈ SỐ ĐÁNH GIÁ**
+
+```python title="clustering_metrics.py"
+import numpy as np
+
+
+def silhouette(X, labels):
+    dist = np.sqrt(((X[:, None, :] - X) ** 2).sum(axis=2))
+    clusters = np.unique(labels)
+    s = np.zeros(len(X))
+    for i in range(len(X)):
+        same = labels == labels[i]
+        if same.sum() == 1:
+            continue                                   # cụm một điểm: quy ước s = 0
+        a = dist[i, same].sum() / (same.sum() - 1)
+        b = min(dist[i, labels == c].mean() for c in clusters if c != labels[i])
+        s[i] = (b - a) / max(a, b)
+    return s.mean()
+
+
+def pairs(n):
+    return n * (n - 1) / 2
+
+
+def rand_scores(true, pred):
+    """Rand index và Rand index hiệu chỉnh từ bảng chéo n_ij."""
+    table = np.array([[np.sum((true == t) & (pred == p)) for p in np.unique(pred)]
+                      for t in np.unique(true)])
+    both = pairs(table).sum()                          # cặp cùng nhóm ở cả hai cách chia
+    A, B = pairs(table.sum(axis=1)).sum(), pairs(table.sum(axis=0)).sum()
+    total = pairs(len(true))
+    ri = (total + 2 * both - A - B) / total
+    expected = A * B / total
+    return ri, (both - expected) / ((A + B) / 2 - expected)
+```
+
+**▸ CHẠY THỬ VÀ SO SÁNH**
+
+Hai bộ dữ liệu, mỗi bộ 300 điểm: ba cụm elip dài và hai trăng khuyết. Cần thêm ba file `kmeans.py`, `gmm.py`, `dbscan.py` ở các chương trước.
+
+```python title="train_clustering.py"
+import numpy as np
+from sklearn import cluster, metrics, mixture
+from sklearn.datasets import make_blobs, make_moons
+
+from clustering_metrics import rand_scores, silhouette
+from dbscan import dbscan
+from gmm import GMM
+from kmeans import kmeans
+
+blobs, t1 = make_blobs(300, random_state=170)
+blobs = blobs @ np.array([[0.6, -0.6], [-0.4, 0.8]])     # kéo cụm thành hình elip dài
+moons, t2 = make_moons(300, noise=0.07, random_state=0)
+
+for name, X, true, eps in [("3 cụm elip", blobs, t1, 0.3), ("2 trăng khuyết", moons, t2, 0.2)]:
+    k = len(np.unique(true))
+    print(name)
+    for method, labels in {"k-means": kmeans(X, k)[0], "GMM": GMM(k).fit(X).predict(X),
+                           "DBSCAN": dbscan(X, eps, 5)}.items():
+        ri, ari = rand_scores(true, labels)
+        print(f"  {method:8s} silhouette = {silhouette(X, labels):.3f}   "
+              f"RI = {ri:.3f}   ARI = {ari:.3f}   nhiễu = {np.sum(labels == -1)}")
+
+print("sklearn trên 3 cụm elip")
+for method, model in {"k-means": cluster.KMeans(3, random_state=0),
+                      "GMM": mixture.GaussianMixture(3, random_state=0),
+                      "DBSCAN": cluster.DBSCAN(eps=0.3, min_samples=5)}.items():
+    labels = model.fit_predict(blobs)
+    print(f"  {method:8s} silhouette = {metrics.silhouette_score(blobs, labels):.3f}   "
+          f"RI = {metrics.rand_score(t1, labels):.3f}   "
+          f"ARI = {metrics.adjusted_rand_score(t1, labels):.3f}")
+```
+
+```output
+3 cụm elip
+  k-means  silhouette = 0.514   RI = 0.803   ARI = 0.557   nhiễu = 0
+  GMM      silhouette = 0.454   RI = 1.000   ARI = 1.000   nhiễu = 0
+  DBSCAN   silhouette = 0.322   RI = 0.880   ARI = 0.710   nhiễu = 51
+2 trăng khuyết
+  k-means  silhouette = 0.487   RI = 0.617   ARI = 0.234   nhiễu = 0
+  GMM      silhouette = 0.420   RI = 0.614   ARI = 0.229   nhiễu = 0
+  DBSCAN   silhouette = 0.326   RI = 1.000   ARI = 1.000   nhiễu = 0
+sklearn trên 3 cụm elip
+  k-means  silhouette = 0.514   RI = 0.803   ARI = 0.557
+  GMM      silhouette = 0.454   RI = 1.000   ARI = 1.000
+  DBSCAN   silhouette = 0.322   RI = 0.880   ARI = 0.710
+```
+
+![K-means, GMM và DBSCAN trên cụm elip và hai trăng khuyết](/content/MAT3533/C15/so-sanh.svg)
+
+- **Cụm elip:** GMM chia đúng hết. K-means cắt ngang các cụm dài. DBSCAN coi 51 điểm ở rìa là nhiễu.
+- **Trăng khuyết:** chỉ DBSCAN chia đúng.
+- Trên ba cụm elip, bản tự viết và scikit-learn cho cùng kết quả.
+
+**▸ SILHOUETTE CAO CHƯA CHẮC ĐÚNG**
+
+Trên cả hai bộ dữ liệu, K-means có silhouette cao nhất nhưng ARI thấp hơn thuật toán chia đúng. Silhouette ưu ái cụm **tròn**, nên với cụm dài hoặc cong nó cho điểm sai.
+
+**▸ CHỌN THUẬT TOÁN NÀO**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dữ liệu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nên thử</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cụm tròn, cỡ gần bằng nhau, nhiều điểm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">K-means</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Cụm elip, cần xác suất thuộc cụm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">GMM</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cụm cong hoặc có nhiễu, không biết số cụm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">DBSCAN</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+Trong `train_clustering.py`, chỉ số silhouette của DBSCAN tính luôn các điểm nhiễu như một cụm riêng có nhãn $-1$. Muốn đánh giá riêng các cụm thì bỏ các điểm đó ra trước, và nhớ ghi lại đã bỏ bao nhiêu điểm.

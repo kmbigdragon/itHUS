@@ -1,0 +1,95 @@
+---
+title: "4. Ước lượng hợp lý cực đại"
+author: "Trần Đăng Quang Minh"
+description: "Phương pháp MLE: hàm likelihood, log-likelihood, các bước tìm ước lượng, ví dụ với phân phối chuẩn và Bernoulli có lời giải."
+---
+
+Nhiều hàm mất mát trong môn này không phải tự nghĩ ra, mà suy ra từ **ước lượng hợp lý cực đại** (maximum likelihood estimation, MLE).
+
+**Ý tưởng:** chọn tham số $\theta$ sao cho dữ liệu đang có là dễ xảy ra nhất.
+
+**▸ ĐỊNH NGHĨA**
+
+Có mẫu $x_1, \dots, x_N$ độc lập, cùng phân phối $p(x \mid \theta)$.
+
+<Formula title="Likelihood và ước lượng hợp lý cực đại">
+
+$$
+L(\theta) = \prod_{n=1}^{N} p(x_n \mid \theta), \qquad \hat{\theta} = \arg\max_\theta L(\theta)
+$$
+
+</Formula>
+
+Tích của nhiều số nhỏ rất dễ về 0 trên máy tính, nên ta lấy log. Hàm log tăng nên điểm cực đại không đổi.
+
+<Formula title="Log-likelihood">
+
+$$
+\ell(\theta) = \ln L(\theta) = \sum_{n=1}^{N} \ln p(x_n \mid \theta)
+$$
+
+</Formula>
+
+**▸ CÁC BƯỚC**
+
+- **Bước 1:** Viết $p(x \mid \theta)$.
+- **Bước 2:** Viết $\ell(\theta)$, tích thành tổng.
+- **Bước 3:** Giải $\nabla_\theta \ell(\theta) = 0$.
+- **Bước 4:** Kiểm tra đó là cực đại.
+
+Trong học máy, bước 3 thường không giải được bằng công thức. Khi đó ta cực tiểu hóa $-\ell(\theta)$ bằng gradient descent.
+
+**▸ VÍ DỤ 1: PHÂN PHỐI CHUẨN**
+
+Cho mẫu $1.2;\ 1.9;\ 2.3;\ 2.8;\ 3.8$ lấy từ $\mathcal{N}(\theta, 1)$. Tìm $\hat{\theta}$.
+
+- **Bước 1:** $p(x \mid \theta) = \dfrac{1}{\sqrt{2\pi}} \exp\left(-\dfrac{(x - \theta)^2}{2}\right)$.
+- **Bước 2:** $\ell(\theta) = -\dfrac{N}{2}\ln(2\pi) - \dfrac{1}{2}\sum_{n}(x_n - \theta)^2$.
+- **Bước 3:** $\ell'(\theta) = \sum_n (x_n - \theta) = 0$, suy ra $\hat{\theta} = \dfrac{1}{N}\sum_n x_n = \dfrac{12}{5} = 2.4$.
+- **Bước 4:** $\ell''(\theta) = -N \lt 0$ nên đây là cực đại.
+
+![Ba phân phối ứng viên và đường log-likelihood đạt đỉnh tại trung bình mẫu](/content/MAT3533/C1/mle.svg)
+
+Nhìn bước 2: cực đại $\ell$ chính là cực tiểu tổng bình phương $\sum (x_n - \theta)^2$. Đây là lý do hồi quy tuyến tính dùng bình phương sai số.
+
+Nếu cả $\mu$ và $\sigma^2$ đều chưa biết:
+
+<Formula title="MLE của phân phối chuẩn">
+
+$$
+\hat{\mu} = \frac{1}{N}\sum_{n=1}^{N} x_n, \qquad \hat{\sigma}^2 = \frac{1}{N}\sum_{n=1}^{N} (x_n - \hat{\mu})^2
+$$
+
+</Formula>
+
+Với mẫu trên: $\hat{\sigma}^2 = \dfrac{1.44 + 0.25 + 0.01 + 0.16 + 1.96}{5} = 0.764$.
+
+**▸ VÍ DỤ 2: TUNG ĐỒNG XU**
+
+Tung 10 lần được 7 mặt ngửa. Gọi $\theta$ là xác suất ra ngửa.
+
+$$
+\ell(\theta) = 7\ln\theta + 3\ln(1 - \theta), \qquad \ell'(\theta) = \frac{7}{\theta} - \frac{3}{1 - \theta} = 0 \;\Rightarrow\; \hat{\theta} = 0.7
+$$
+
+Biểu thức $y\ln\theta + (1 - y)\ln(1 - \theta)$ ở đây sẽ gặp lại thành hàm cross-entropy của hồi quy logistic.
+
+**▸ MLE VÀ MAP**
+
+Nếu đã có hiểu biết trước về $\theta$, thể hiện bằng $p(\theta)$, ta cực đại xác suất hậu nghiệm (**MAP**):
+
+<Formula title="Ước lượng MAP">
+
+$$
+\hat{\theta}_{MAP} = \arg\max_\theta \Big( \ln p(x \mid \theta) + \ln p(\theta) \Big)
+$$
+
+</Formula>
+
+- Nếu $p(\theta)$ là phân phối đều thì MAP trùng với MLE.
+- Nếu $p(\theta)$ là phân phối chuẩn quanh 0 thì $\ln p(\theta)$ sinh ra số hạng $-\frac{\lambda}{2}\lVert\theta\rVert^2$, đúng là điều chuẩn L2.
+
+**▸ ⚠️ LƯU Ý**
+
+- $L(\theta)$ là hàm của $\theta$ với dữ liệu cố định, không phải xác suất của $\theta$. Tích phân của nó theo $\theta$ không nhất thiết bằng 1.
+- $\hat{\sigma}^2$ chia cho $N$ bị chệch: trung bình nó nhỏ hơn $\sigma^2$ thật. Muốn không chệch thì chia cho $N - 1$.

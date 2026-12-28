@@ -1,0 +1,109 @@
+---
+title: "1. Thuật toán K-means"
+author: "Trần Đăng Quang Minh"
+description: "Thuật toán K-means: hàm mất mát, hai bước gán cụm và dời tâm, ví dụ tính tay, chọn K bằng khuỷu tay và silhouette, khởi tạo k-means++."
+---
+
+**Phân cụm** là chia dữ liệu không nhãn thành các nhóm sao cho các điểm trong nhóm giống nhau, khác nhóm thì khác nhau. K-means là thuật toán phân cụm đơn giản và hay dùng nhất: mỗi cụm được đại diện bằng một **tâm**.
+
+**▸ BÀI TOÁN**
+
+Tìm $K$ tâm sao cho tổng bình phương khoảng cách từ mỗi điểm đến tâm gần nhất là nhỏ nhất:
+
+<Formula title="Hàm mất mát của K-means">
+
+$$
+J = \sum_{n=1}^{N}\min_{c}\lVert x_n - \mu_c\rVert^2
+$$
+
+</Formula>
+
+**▸ THUẬT TOÁN**
+
+- **Bước 1:** Chọn $K$ tâm ban đầu.
+- **Bước 2 (gán cụm):** Mỗi điểm về cụm có tâm gần nhất.
+- **Bước 3 (dời tâm):** Tâm mới là trung bình các điểm trong cụm.
+
+$$
+\mu_c = \frac{1}{\lvert S_c\rvert}\sum_{x_n \in S_c}x_n
+$$
+
+- **Bước 4:** Lặp bước 2 và 3 đến khi các tâm không đổi.
+
+Cả hai bước đều không làm $J$ tăng, và chỉ có hữu hạn cách chia cụm, nên thuật toán luôn dừng.
+
+**▸ MINH HỌA TỪNG BƯỚC**
+
+![Các vòng gán cụm và dời tâm của K-means cho tới khi tâm không đổi](/content/MAT3533/C12/k-means.svg)
+
+$J$ sau mỗi lần gán cụm: $390.8 \to 213.7 \to 120.8 \to 105.1$.
+
+**▸ VÍ DỤ TÍNH TAY**
+
+Sáu số: $1, 2, 3, 8, 9, 10$. Lấy $K = 2$, tâm ban đầu $\mu_1 = 1$, $\mu_2 = 2$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Vòng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tâm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cụm 1</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cụm 2</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$J$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tâm mới</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1;\ 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2, 3, 8, 9, 10$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">150</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1;\ 6.4$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1;\ 6.4$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1, 2, 3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$8, 9, 10$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">27.28</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2;\ 9$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2;\ 9$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1, 2, 3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$8, 9, 10$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2;\ 9$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Tâm không đổi nên dừng.
+
+**▸ CHỌN SỐ CỤM K**
+
+- **Khuỷu tay (elbow):** vẽ $J$ theo $K$. $J$ luôn giảm khi $K$ tăng, chọn chỗ đường gãy, sau đó giảm chậm hẳn.
+- **Silhouette:** chọn $K$ có giá trị lớn nhất. Công thức ở Chương 15.
+
+![Đường khuỷu tay gãy tại K bằng 3 và silhouette lớn nhất tại K bằng 3](/content/MAT3533/C12/chon-k.svg)
+
+**▸ KHỞI TẠO K-MEANS++**
+
+Tâm ban đầu xấu dễ dẫn đến kết quả xấu. K-means++ chọn các tâm xa nhau:
+
+- **Bước 1:** Tâm đầu tiên lấy ngẫu nhiên trong dữ liệu.
+- **Bước 2:** Với mỗi điểm, tính $D(x)$ là khoảng cách tới tâm gần nhất đã chọn.
+- **Bước 3:** Chọn tâm tiếp theo với xác suất tỉ lệ với $D(x)^2$.
+- **Bước 4:** Lặp đến khi đủ $K$ tâm.
+
+**▸ ⚠️ LƯU Ý**
+
+- Kết quả phụ thuộc khởi tạo. Nên chạy nhiều lần, lấy lần có $J$ nhỏ nhất.
+- Điểm ngoại lai kéo tâm lệch đi nhiều vì dùng bình phương khoảng cách.
+- Cụm dài, cụm cong hoặc cỡ chênh lệch nhiều thì K-means chia sai.
+- Cần chuẩn hóa đặc trưng trước.

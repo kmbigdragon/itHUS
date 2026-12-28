@@ -1,0 +1,95 @@
+---
+title: "2. Cài đặt K-means"
+author: "Trần Đăng Quang Minh"
+description: "Code Python K-means với khởi tạo k-means++ viết bằng numpy, chọn K bằng khuỷu tay và silhouette trên dữ liệu hoa iris, so với scikit-learn."
+---
+
+**▸ HÀM KMEANS**
+
+```python title="kmeans.py"
+import numpy as np
+
+
+def kmeans(X, k, n_iter=100, seed=0):
+    """Trả về nhãn cụm, các tâm và giá trị hàm mất mát qua từng vòng."""
+    rng = np.random.default_rng(seed)
+    centers = init_plus_plus(X, k, rng)
+    losses = []
+    for _ in range(n_iter):
+        d2 = ((X[:, None, :] - centers) ** 2).sum(axis=2)
+        labels = d2.argmin(axis=1)                       # bước 1: gán vào tâm gần nhất
+        losses.append(d2.min(axis=1).sum())
+        new = np.array([X[labels == j].mean(axis=0) if np.any(labels == j) else centers[j]
+                        for j in range(k)])              # bước 2: tính lại tâm
+        if np.allclose(new, centers):
+            break
+        centers = new
+    return labels, centers, losses
+
+
+def init_plus_plus(X, k, rng):
+    """k-means++: tâm sau được chọn với xác suất tỉ lệ với bình phương khoảng cách."""
+    centers = [X[rng.integers(len(X))]]
+    while len(centers) < k:
+        d2 = np.min([((X - c) ** 2).sum(axis=1) for c in centers], axis=0)
+        centers.append(X[rng.choice(len(X), p=d2 / d2.sum())])
+    return np.array(centers)
+```
+
+- `X[:, None, :] - centers` tạo mảng $(N, K, d)$ để tính khoảng cách từ mọi điểm tới mọi tâm trong một lần.
+- Cụm nào rỗng thì giữ nguyên tâm cũ, nếu không sẽ chia cho 0.
+- `init_plus_plus` là khởi tạo k-means++.
+
+**▸ CHỌN K TRÊN DỮ LIỆU HOA IRIS**
+
+Dữ liệu có 150 bông hoa, mỗi bông 4 số đo. Hàm `silhouette` lấy từ file `clustering_metrics.py` ở Chương 15.
+
+```python title="train_kmeans.py"
+import numpy as np
+from sklearn.cluster import KMeans
+from sklearn.datasets import load_iris
+from sklearn.preprocessing import StandardScaler
+
+from clustering_metrics import silhouette
+from kmeans import kmeans
+
+X = StandardScaler().fit_transform(load_iris().data)      # 150 bông hoa, 4 đặc trưng, không dùng nhãn
+
+
+def best_of(X, k, n_init=10):
+    """Chạy nhiều lần với khởi tạo khác nhau, giữ lần có J nhỏ nhất."""
+    return min((kmeans(X, k, seed=s) for s in range(n_init)), key=lambda run: run[2][-1])
+
+
+print(" K        J   silhouette")
+for k in range(2, 7):
+    labels, centers, losses = best_of(X, k)
+    print(f"{k:2d} {losses[-1]:8.2f}   {silhouette(X, labels):.3f}")
+
+labels, centers, losses = best_of(X, 3)
+print("K = 3, J qua từng vòng:", np.round(losses, 2))
+print("số điểm mỗi cụm:", np.sort(np.bincount(labels)))
+print("sklearn: J =", round(KMeans(3, n_init=10, random_state=0).fit(X).inertia_, 2))
+```
+
+```output
+ K        J   silhouette
+ 2   222.36   0.582
+ 3   139.82   0.460
+ 4   114.30   0.385
+ 5    90.81   0.346
+ 6    80.00   0.327
+K = 3, J qua từng vòng: [232.42 140.64 139.9  139.82]
+số điểm mỗi cụm: [47 50 53]
+sklearn: J = 139.82
+```
+
+- $J$ giảm nhanh tới $K = 3$ rồi chậm lại, nên khuỷu tay gợi ý $K = 3$.
+- Silhouette lại lớn nhất ở $K = 2$. Dữ liệu thật có 3 loài, nhưng hai loài versicolor và virginica nằm dính vào nhau, nhìn theo hình dạng thì giống một cụm.
+- Hai cách chọn K cho hai đáp án là chuyện bình thường. Khi đó phải dựa thêm vào hiểu biết về dữ liệu.
+- $J$ giảm qua từng vòng và khớp với scikit-learn.
+
+**▸ ⚠️ LƯU Ý**
+
+- `best_of` chạy 10 lần với khởi tạo khác nhau rồi giữ lần tốt nhất. Tham số `n_init` của `KMeans` làm đúng việc này.
+- Phân cụm không dùng nhãn, nên cụm tìm được không nhất thiết trùng với loài hoa.

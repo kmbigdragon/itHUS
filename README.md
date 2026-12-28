@@ -61,6 +61,7 @@ Với thay đổi lớn hơn (bài mới, hình minh hoạ, code), hãy chạy d
 | [next-mdx-remote](https://github.com/hashicorp/next-mdx-remote) | Đọc và hiển thị file `.mdx` |
 | [remark-gfm](https://github.com/remarkjs/remark-gfm) | Bảng, gạch ngang chữ, danh sách việc kiểu GitHub |
 | [remark-math](https://github.com/remarkjs/remark-math) + [rehype-katex](https://github.com/remarkjs/remark-math/tree/main/packages/rehype-katex) + [KaTeX](https://katex.org) | Hiển thị công thức toán |
+| [Shiki](https://shiki.style) | Tô màu code lúc build |
 | [gray-matter](https://github.com/jonschlinkert/gray-matter) | Đọc phần thông tin đầu bài (frontmatter) |
 | [react-icons](https://react-icons.github.io/react-icons) | Biểu tượng |
 | [pnpm](https://pnpm.io) | Quản lý thư viện |
@@ -148,7 +149,8 @@ public/
 ```
 
 - Cấp 1 là **môn**, cấp 2 thường là **chương**, bên trong là **bài**. Có thể lồng thêm thư mục nếu cần, ví dụ `Đề-thi-các-năm/`.
-- Mỗi môn nên có `Chương-0-–-Lời-nói-đầu.mdx` ở ngay thư mục môn: giới thiệu môn, tài liệu tham khảo, nguồn.
+- Môn dài thì gom các chương vào **phần**: `Phần-1-–-Hồi-quy/Chương-2-–-Hồi-quy-tuyến-tính/`. Số chương đánh liên tục qua các phần, xem mẫu ở MAT3533.
+- Mỗi môn nên có `Chương-0-–-Lời-nói-đầu.mdx` ở ngay thư mục môn: giới thiệu môn, nội dung từng chương, cách đọc.
 - Trong `content/` chỉ file `.mdx` được hiển thị, các file khác bị bỏ qua.
 - File PDF để ở `public/pdf/`, xem [File PDF](#file-pdf).
 - Hình minh hoạ để ở `public/content/<MÃ-MÔN>/C<số chương>/`, không để trong `content/`.
@@ -201,6 +203,7 @@ MDX là Markdown cho phép chèn thêm thẻ HTML và component React. Nếu b�
 ---
 title: "3. Thuật toán Prim"
 author: "Tên của bạn"
+description: "Thuật toán Prim tìm cây bao trùm nhỏ nhất: ý tưởng, các bước, ví dụ trên đồ thị 6 đỉnh và lỗi hay gặp."
 ---
 
 **Ý tưởng:** Nuôi một cây từ một đỉnh. Mỗi lần thêm cạnh rẻ nhất nối cây với phần còn lại.
@@ -216,13 +219,14 @@ author: "Tên của bạn"
 
 **▸ ⚠️ LƯU Ý**
 
-Kết quả bước 3 khác slide vì ...
+Không làm tròn ở bước 2, vì ...
 ```
 
 - **Tiêu đề trang lấy từ tên file.** `title` trong frontmatter được dùng cho nút "Bài trước / Bài sau", nên ghi giống tên file.
 - **Không viết `# Tiêu đề`** vì trang đã tự hiện tiêu đề. Chia mục bằng `**▸ TÊN MỤC**` như các bài hiện có, ví dụ `ĐỊNH NGHĨA`, `THUẬT TOÁN`, `VÍ DỤ`, `MINH HỌA TỪNG BƯỚC`, `⚠️ LƯU Ý`.
 - **Văn phong:** viết như ghi chép của sinh viên, câu ngắn: định nghĩa, các bước, ví dụ có lời giải. Tránh giải thích dài dòng.
-- Bài tham khảo từ sách hay slide thì ghi nguồn trong Lời nói đầu hoặc cuối bài.
+- **Chỉ viết kiến thức, không nhắc tới tài liệu nguồn.** Tránh những câu như "trong slide ghi…", "theo giáo trình…", "khác với tài liệu gốc", và không cần mục tài liệu tham khảo. Nếu muốn cảnh báo một lỗi hay gặp, hãy nói thẳng lỗi đó là gì và cách làm đúng.
+- Nên có dòng `description` trong frontmatter (khoảng 100 đến 160 ký tự). Dòng này là phần mô tả hiện trên Google. Không có thì trang tự tạo một câu chung.
 
 ### Công thức toán
 
@@ -286,10 +290,10 @@ Bảng cần gộp ô hay tô màu thì dùng HTML, chép mẫu từ bài có s�
 
 ### Code
 
-Ghi tên ngôn ngữ sau dấu ` ``` ` để khung code hiện nhãn và biểu tượng:
+Ghi tên ngôn ngữ sau dấu ` ``` `, và tên file trong `title="..."` nếu có. Khung code hiện logo, tên file, tên ngôn ngữ, số dòng, nút chép và tô màu giống VS Code:
 
 ````mdx
-```python
+```python title="gcd.py"
 def gcd(a, b):
     while b:
         a, b = b, a % b
@@ -297,7 +301,10 @@ def gcd(a, b):
 ```
 ````
 
-Các tên hiện được nhãn: `c`, `cpp`, `js`, `ts`, `python`, `go`, `java`, `html`, `css`, `rust`, `bash`, `sh`, `sql`.
+- Các ngôn ngữ dùng được: `c`, `cpp`, `js`, `ts`, `python`, `go`, `java`, `html`, `css`, `rust`, `bash`, `sh`, `sql`, `json`, `text`.
+- Kết quả chương trình in ra thì dùng ` ```output `, khung sẽ ghi "Kết quả" và không có số dòng.
+- Code trong bài phải chạy được. Hãy chạy thử rồi dán đúng những gì chương trình in ra.
+- Màu được tô sẵn lúc build bằng [Shiki](https://shiki.style), nên trình duyệt không phải tải thêm thư viện tô màu. Muốn thêm ngôn ngữ mới thì sửa [`utils/highlight.ts`](utils/highlight.ts) và [`components/mdx/CodeBlock.tsx`](components/mdx/CodeBlock.tsx).
 
 ### Hình minh hoạ
 
@@ -366,15 +373,15 @@ Lý do: file trong `public/` được CDN phục vụ như file tĩnh, Cloudflar
 
 ## Thêm môn học mới
 
-1. Tạo thư mục `content/<MÃ-MÔN>-–-<Tên-môn>/`, ví dụ `content/MAT3533-–-Học-máy/`.
-2. Viết `Chương-0-–-Lời-nói-đầu.mdx`: giới thiệu môn, tài liệu tham khảo, nguồn. Nếu môn không có tài liệu chính thức mà bạn viết từ sách hoặc tài liệu thư viện, hãy ghi rõ ở đây.
+1. Tạo thư mục `content/<MÃ-MÔN>-–-<Tên-môn>/`, ví dụ `content/MAT3452-–-Phân-tích-thống-kê-nhiều-chiều/`.
+2. Viết `Chương-0-–-Lời-nói-đầu.mdx`: giới thiệu môn, nội dung từng chương, kiến thức cần có, cách đọc.
 3. Thêm các thư mục chương và bài.
-4. Thêm đường dẫn môn vào `public/sitemap.xml`:
+4. Thêm đường dẫn môn, từng chương và từng bài vào `public/sitemap.xml` (không có `/` ở cuối, `priority` của chương và bài là `0.6`):
 
    ```xml
    <url>
-     <loc>https://ithus.bigdragon.info.vn/subjects/mat3533-hoc-may/</loc>
-     <lastmod>2026-11-26</lastmod>
+     <loc>https://ithus.bigdragon.info.vn/subjects/mat3452-phan-tich-thong-ke-nhieu-chieu</loc>
+     <lastmod>2026-12-28</lastmod>
      <changefreq>monthly</changefreq>
      <priority>0.8</priority>
    </url>
@@ -383,7 +390,7 @@ Lý do: file trong `public/` được CDN phục vụ như file tĩnh, Cloudflar
 5. Thêm một dòng vào `public/robots.txt`:
 
    ```text
-   Allow: /subjects/mat3533-hoc-may
+   Allow: /subjects/mat3452-phan-tich-thong-ke-nhieu-chieu
    ```
 
 Git không lưu thư mục rỗng. Muốn môn hiện ở mục "Đang cập nhật" khi chưa có bài, đặt một file `.gitkeep` vào thư mục môn.

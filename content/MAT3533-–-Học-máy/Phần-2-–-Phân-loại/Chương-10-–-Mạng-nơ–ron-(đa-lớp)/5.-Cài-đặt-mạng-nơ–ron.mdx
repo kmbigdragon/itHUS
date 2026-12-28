@@ -1,0 +1,163 @@
+---
+title: "5. Cài đặt mạng nơ-ron"
+author: "Trần Đăng Quang Minh"
+description: "Code Python mạng nơ-ron nhiều tầng bằng numpy với tanh và softmax, thử trên hai đường xoắn ốc, kiểm tra đạo hàm và so với sklearn."
+---
+
+**▸ TỰ VIẾT BẰNG NUMPY**
+
+Mạng có số tầng tùy ý: `sizes = [2, 20, 2]` là 2 đầu vào, 20 nút ẩn, 2 lớp.
+
+```python title="neural_network.py"
+import numpy as np
+
+
+class NeuralNetwork:
+    """Mạng nhiều tầng: tầng ẩn dùng tanh, tầng ra dùng softmax."""
+
+    def __init__(self, sizes, lr=0.5, epochs=5000, lam=0.0, seed=0):
+        self.lr, self.epochs, self.lam = lr, epochs, lam
+        rng = np.random.default_rng(seed)
+        # khởi tạo Xavier: phương sai 1 / số nút tầng trước
+        self.W = [rng.normal(0, np.sqrt(1 / m), (m, n)) for m, n in zip(sizes, sizes[1:])]
+        self.b = [np.zeros(n) for n in sizes[1:]]
+
+    def forward(self, X):
+        """Trả về đầu ra a của mọi tầng, tầng 0 là dữ liệu vào."""
+        a = [X]
+        for l, (W, b) in enumerate(zip(self.W, self.b)):
+            z = a[-1] @ W + b
+            if l < len(self.W) - 1:
+                a.append(np.tanh(z))
+            else:
+                e = np.exp(z - z.max(axis=1, keepdims=True))
+                a.append(e / e.sum(axis=1, keepdims=True))
+        return a
+
+    def backward(self, a, Y):
+        """Lan truyền ngược, trả về gradient theo W và b của từng tầng."""
+        N = len(Y)
+        error = a[-1] - Y                                 # softmax + cross-entropy
+        grads = []
+        for l in range(len(self.W) - 1, -1, -1):
+            grads.append((a[l].T @ error / N + self.lam * self.W[l], error.mean(axis=0)))
+            if l > 0:
+                error = (error @ self.W[l].T) * (1 - a[l] ** 2)   # tanh' = 1 - tanh^2
+        return grads[::-1]
+
+    def fit(self, X, y):
+        Y = np.eye(y.max() + 1)[y]
+        self.loss_history = []
+        for _ in range(self.epochs):
+            a = self.forward(X)
+            self.loss_history.append(-np.mean(np.sum(Y * np.log(a[-1] + 1e-12), axis=1)))
+            for l, (dW, db) in enumerate(self.backward(a, Y)):
+                self.W[l] -= self.lr * dW
+                self.b[l] -= self.lr * db
+        return self
+
+    def predict(self, X):
+        return self.forward(X)[-1].argmax(axis=1)
+
+
+def make_spirals(n=100, seed=0):
+    """Hai đường xoắn ốc lồng nhau, mỗi lớp n điểm."""
+    rng = np.random.default_rng(seed)
+    X, y = [], []
+    for j in range(2):
+        r = np.linspace(0, 1, n)
+        t = np.linspace(j * 4, (j + 1) * 4, n) + rng.normal(0, 0.2, n)
+        X.append(np.column_stack([r * np.sin(t), r * np.cos(t)]))
+        y.append(np.full(n, j))
+    return np.vstack(X), np.concatenate(y)
+
+
+if __name__ == "__main__":
+    X, y = make_spirals()
+    for sizes in ([2, 2], [2, 3, 2], [2, 20, 2]):
+        net = NeuralNetwork(sizes).fit(X, y)
+        print(f"mạng {str(sizes):11s} loss = {net.loss_history[-1]:.4f}   "
+              f"accuracy = {np.mean(net.predict(X) == y):.3f}")
+```
+
+```output
+mạng [2, 2]      loss = 0.3893   accuracy = 0.715
+mạng [2, 3, 2]   loss = 0.0175   accuracy = 0.995
+mạng [2, 20, 2]  loss = 0.0145   accuracy = 0.995
+```
+
+- `forward` lưu mọi $a^{(l)}$ để `backward` dùng lại.
+- Với tanh, đạo hàm tính thẳng từ đầu ra: $1 - a^2$, nên không cần lưu $z$.
+- `error @ self.W[l].T` là $W^{(l+1)}e^{(l+1)}$ viết cho dữ liệu xếp theo hàng.
+
+**▸ KẾT QUẢ**
+
+![Vùng quyết định của mạng không có tầng ẩn, 3 nút ẩn và 20 nút ẩn](/content/MAT3533/C10/xoan-oc.svg)
+
+- Không có tầng ẩn thì mạng chính là hồi quy softmax, chỉ vẽ được đường thẳng.
+- 3 nút ẩn đã đủ để uốn theo xoắn ốc. 20 nút cho biên mềm hơn và mất mát thấp hơn một chút.
+
+**▸ KIỂM TRA ĐẠO HÀM**
+
+```python title="gradient_check.py"
+import numpy as np
+
+from neural_network import NeuralNetwork, make_spirals
+
+X, y = make_spirals(n=20)
+Y = np.eye(2)[y]
+net = NeuralNetwork([2, 4, 2], seed=1)
+
+
+def loss():
+    return -np.mean(np.sum(Y * np.log(net.forward(X)[-1]), axis=1))
+
+
+# so đạo hàm của lan truyền ngược với sai phân trung tâm
+eps = 1e-5
+for l, (dW, _) in enumerate(net.backward(net.forward(X), Y)):
+    numeric = np.zeros_like(dW)
+    for idx in np.ndindex(*dW.shape):
+        old = net.W[l][idx]
+        net.W[l][idx] = old + eps
+        up = loss()
+        net.W[l][idx] = old - eps
+        down = loss()
+        net.W[l][idx] = old
+        numeric[idx] = (up - down) / (2 * eps)
+    print(f"tầng {l + 1}: sai khác lớn nhất = {np.abs(numeric - dW).max():.1e}")
+```
+
+```output
+tầng 1: sai khác lớn nhất = 5.4e-12
+tầng 2: sai khác lớn nhất = 3.3e-12
+```
+
+Sai khác cỡ $10^{-12}$, nghĩa là lan truyền ngược viết đúng. Nếu sai khác lớn hơn khoảng $10^{-6}$ thì nên tìm lỗi.
+
+**▸ DÙNG SCIKIT-LEARN**
+
+```python title="neural_network_sklearn.py"
+from sklearn.neural_network import MLPClassifier
+
+from neural_network import make_spirals
+
+X, y = make_spirals()
+net = MLPClassifier(hidden_layer_sizes=(20,), activation="tanh", solver="lbfgs",
+                    alpha=1e-4, max_iter=2000, random_state=0)
+net.fit(X, y)
+print("accuracy =", round(net.score(X, y), 3))
+print("kích thước các ma trận trọng số:", [W.shape for W in net.coefs_])
+```
+
+```output
+accuracy = 0.995
+kích thước các ma trận trọng số: [(2, 20), (20, 1)]
+```
+
+Với hai lớp, scikit-learn dùng một nút ra với sigmoid, nên ma trận cuối có cỡ $20 \times 1$ thay vì $20 \times 2$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Accuracy ở đây đo trên tập train, chỉ để thấy mạng học được hình xoắn ốc. Bài toán thật phải đo trên test.
+- Mạng lớn thì nên dùng PyTorch hoặc TensorFlow: chúng tự tính đạo hàm và chạy được trên GPU.

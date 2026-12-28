@@ -1,0 +1,84 @@
+---
+title: "1. Học máy là gì"
+author: "Trần Đăng Quang Minh"
+description: "Định nghĩa học máy qua nhiệm vụ, kinh nghiệm, thước đo; quan hệ với AI, học sâu, khoa học dữ liệu và quy trình huấn luyện một mô hình."
+---
+
+**Học máy** (machine learning) là làm cho chương trình tự rút ra quy luật từ dữ liệu, thay vì người lập trình viết sẵn từng quy tắc.
+
+**Ví dụ:** muốn lọc thư rác.
+- Lập trình thông thường: tự nghĩ ra quy tắc, kiểu "có chữ trúng thưởng thì là thư rác". Kẻ gửi đổi cách viết là quy tắc hỏng.
+- Học máy: đưa cho chương trình vài nghìn email đã gắn nhãn, để nó tự tìm xem từ nào hay xuất hiện trong thư rác.
+
+**▸ ĐỊNH NGHĨA**
+
+Một chương trình được gọi là **học** từ kinh nghiệm $E$ với nhiệm vụ $T$ và thước đo $P$, nếu kết quả của nó ở nhiệm vụ $T$, đo bằng $P$, tốt lên nhờ kinh nghiệm $E$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bài toán</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhiệm vụ $T$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kinh nghiệm $E$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thước đo $P$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Lọc thư rác</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phân loại email</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Email đã gắn nhãn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tỉ lệ phân loại đúng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Nhận dạng chữ số</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đọc chữ số trong ảnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ảnh kèm chữ số đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tỉ lệ đọc đúng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dự đoán giá nhà</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ước lượng giá</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Các căn đã bán</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sai số trung bình</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chơi cờ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chọn nước đi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Các ván đã chơi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tỉ lệ thắng</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ QUAN HỆ VỚI CÁC LĨNH VỰC KHÁC**
+
+![Học sâu nằm trong học máy, học máy nằm trong trí tuệ nhân tạo và giao với khoa học dữ liệu](/content/MAT3533/C1/quan-he-linh-vuc.svg)
+
+- **Trí tuệ nhân tạo (AI):** mục tiêu là làm máy hành xử thông minh. Học máy là một cách để đạt mục tiêu đó.
+- **Học sâu (deep learning):** học máy dùng mạng nơ-ron nhiều tầng.
+- **Khoa học dữ liệu:** lấy tri thức từ dữ liệu, dùng cả thống kê, lập trình, trực quan hóa và học máy.
+- **Khai phá dữ liệu:** tìm ra quy luật chưa biết trong dữ liệu lớn. Học máy thì thiên về dự đoán.
+
+**▸ QUY TRÌNH**
+
+![Quy trình từ dữ liệu huấn luyện, thuật toán học, mô hình đến dự đoán và đánh giá](/content/MAT3533/C1/quy-trinh.svg)
+
+- **Bước 1:** Thu thập và làm sạch dữ liệu. Chọn đặc trưng để mô tả mỗi mẫu bằng một vector số.
+- **Bước 2:** Chia dữ liệu thành tập train (để học), validation (để chọn siêu tham số) và test (để đánh giá lần cuối).
+- **Bước 3:** Chọn mô hình và hàm mất mát, rồi tìm tham số làm mất mát nhỏ nhất trên tập train.
+- **Bước 4:** Đo kết quả trên validation, chỉnh rồi học lại nếu chưa đạt.
+- **Bước 5:** Đo một lần duy nhất trên test rồi đưa vào dùng.
+
+**▸ HỌC QUÁ KHỚP VÀ CHƯA KHỚP**
+
+- **Chưa khớp (underfitting):** mô hình quá đơn giản, sai nhiều ngay trên tập train.
+- **Quá khớp (overfitting):** mô hình thuộc lòng tập train, kể cả nhiễu. Train rất tốt nhưng test kém.
+
+Dấu hiệu nhận ra quá khớp là kết quả trên train và trên test chênh nhau nhiều. Cách giảm: thêm dữ liệu, dùng mô hình đơn giản hơn, thêm điều chuẩn.
+
+**▸ ⚠️ LƯU Ý**
+
+Không dùng tập test để chọn mô hình hay chỉnh tham số. Làm vậy thì con số đo được trên test sẽ đẹp hơn thực tế.

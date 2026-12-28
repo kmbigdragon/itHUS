@@ -1,0 +1,223 @@
+---
+title: "5. Cài đặt Naive Bayes"
+author: "Trần Đăng Quang Minh"
+description: "Code Python Categorical, Gaussian và Multinomial Naive Bayes viết bằng numpy, cùng pipeline phân loại văn bản tiếng Việt bằng sklearn."
+---
+
+**▸ DỮ LIỆU RỜI RẠC**
+
+Ví dụ tennis ở bài 2.
+
+```python title="categorical_nb.py"
+import numpy as np
+
+
+class CategoricalNB:
+    """Naive Bayes cho đặc trưng rời rạc, có làm trơn Laplace."""
+
+    def __init__(self, alpha=1.0):
+        self.alpha = alpha
+
+    def fit(self, X, y):
+        self.X, self.y = np.asarray(X), np.asarray(y)
+        self.classes = sorted(set(y))
+        self.n_values = [len(set(col)) for col in self.X.T]   # số giá trị mỗi cột
+        return self
+
+    def predict_proba(self, x):
+        score = {}
+        for c in self.classes:
+            Xc = self.X[self.y == c]
+            p = len(Xc) / len(self.X)                         # xác suất tiên nghiệm
+            for i, value in enumerate(x):
+                count = np.sum(Xc[:, i] == value)
+                p *= (count + self.alpha) / (len(Xc) + self.alpha * self.n_values[i])
+            score[c] = p
+        total = sum(score.values())
+        return {c: round(float(s / total), 4) for c, s in score.items()}
+
+
+# trời, nhiệt độ, độ ẩm, gió -> có đi chơi tennis không
+data = """nắng nóng cao nhẹ không
+nắng nóng cao mạnh không
+mây nóng cao nhẹ có
+mưa ấm cao nhẹ có
+mưa mát thường nhẹ có
+mưa mát thường mạnh không
+mây mát thường mạnh có
+nắng ấm cao nhẹ không
+nắng mát thường nhẹ có
+mưa ấm thường nhẹ có
+nắng ấm thường mạnh có
+mây ấm cao mạnh có
+mây nóng thường nhẹ có
+mưa ấm cao mạnh không"""
+rows = [line.split() for line in data.splitlines()]
+X = [r[:4] for r in rows]
+y = [r[4] for r in rows]
+
+if __name__ == "__main__":
+    x = ["nắng", "mát", "cao", "mạnh"]
+    print("không làm trơn:", CategoricalNB(alpha=0).fit(X, y).predict_proba(x))
+    print("alpha = 1     :", CategoricalNB(alpha=1).fit(X, y).predict_proba(x))
+```
+
+```output
+không làm trơn: {'có': 0.2046, 'không': 0.7954}
+alpha = 1     : {'có': 0.2799, 'không': 0.7201}
+```
+
+Không làm trơn thì trùng kết quả tính tay ($0.205$ và $0.795$). Làm trơn kéo hai xác suất lại gần nhau hơn.
+
+**▸ DỮ LIỆU LIÊN TỤC**
+
+```python title="gaussian_nb.py"
+import numpy as np
+
+
+class GaussianNB:
+    """Mỗi đặc trưng trong mỗi lớp có một phân phối chuẩn riêng."""
+
+    def fit(self, X, y):
+        self.classes = np.unique(y)
+        self.log_prior = np.log([np.mean(y == c) for c in self.classes])
+        self.mean = np.array([X[y == c].mean(axis=0) for c in self.classes])
+        self.var = np.array([X[y == c].var(axis=0) for c in self.classes]) + 1e-9
+        return self
+
+    def log_joint(self, X):
+        """log P(c) + tổng log P(x_i | c), mỗi cột một lớp."""
+        diff = X[:, None, :] - self.mean                  # (N, C, d)
+        log_pdf = -0.5 * (np.log(2 * np.pi * self.var) + diff ** 2 / self.var)
+        return self.log_prior + log_pdf.sum(axis=2)
+
+    def predict(self, X):
+        return self.classes[self.log_joint(X).argmax(axis=1)]
+
+
+if __name__ == "__main__":
+    from sklearn.datasets import load_iris
+    from sklearn.model_selection import train_test_split
+    from sklearn.naive_bayes import GaussianNB as SkGaussianNB
+
+    X, y = load_iris(return_X_y=True)
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.3, random_state=42, stratify=y)
+
+    model = GaussianNB().fit(X_train, y_train)
+    print("trung bình từng lớp:\n", model.mean.round(3))
+    print("tự viết :", round(np.mean(model.predict(X_test) == y_test), 4))
+    print("sklearn :", round(SkGaussianNB().fit(X_train, y_train).score(X_test, y_test), 4))
+```
+
+```output
+trung bình từng lớp:
+ [[4.989 3.426 1.486 0.24 ]
+ [5.949 2.731 4.237 1.309]
+ [6.683 3.009 5.631 2.069]]
+tự viết : 0.9111
+sklearn : 0.9111
+```
+
+`X[:, None, :] - self.mean` tạo mảng ba chiều $(N, C, d)$: mỗi điểm trừ trung bình của mỗi lớp, không cần vòng lặp.
+
+**▸ VĂN BẢN**
+
+```python title="multinomial_nb.py"
+from collections import Counter
+
+import numpy as np
+
+
+class MultinomialNB:
+    """Naive Bayes đa thức cho văn bản biểu diễn bằng bag of words."""
+
+    def __init__(self, alpha=1.0):
+        self.alpha = alpha
+
+    def fit(self, docs, labels):
+        self.classes = sorted(set(labels))
+        self.vocab = sorted({w for d in docs for w in d.split()})
+        labels = np.array(labels)
+        self.log_prior = {c: np.log(np.mean(labels == c)) for c in self.classes}
+        self.log_lambda = {}
+        for c in self.classes:
+            count = Counter(w for d, l in zip(docs, labels) if l == c for w in d.split())
+            total = sum(count.values()) + self.alpha * len(self.vocab)
+            self.log_lambda[c] = {w: np.log((count[w] + self.alpha) / total)
+                                  for w in self.vocab}
+        return self
+
+    def scores(self, doc):
+        """log P(c) + tổng log lambda của các từ. Từ không có trong từ điển bị bỏ qua."""
+        return {c: self.log_prior[c] + sum(self.log_lambda[c].get(w, 0) for w in doc.split())
+                for c in self.classes}
+
+    def predict_proba(self, doc):
+        s = np.array(list(self.scores(doc).values()))
+        p = np.exp(s - s.max())
+        return dict(zip(self.classes, (p / p.sum()).round(4).tolist()))
+
+
+if __name__ == "__main__":
+    docs = ["team win game", "team score score", "software code bug", "code bug release"]
+    labels = ["Sports", "Sports", "Tech", "Tech"]
+
+    model = MultinomialNB(alpha=1).fit(docs, labels)
+    print("từ điển:", model.vocab)
+    print("điểm   :", {c: round(float(s), 4) for c, s in model.scores("team code win").items()})
+    print("xác suất:", model.predict_proba("team code win"))
+```
+
+```output
+từ điển: ['bug', 'code', 'game', 'release', 'score', 'software', 'team', 'win']
+điểm   : {'Sports': -6.8186, 'Tech': -7.5117}
+xác suất: {'Sports': 0.6667, 'Tech': 0.3333}
+```
+
+Trong `predict_proba`, trừ đi số lớn nhất trước khi lấy `exp` để không bị về 0, giống mẹo ở hàm softmax.
+
+**▸ PIPELINE VỚI SCIKIT-LEARN**
+
+```python title="text_pipeline.py"
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.pipeline import make_pipeline
+
+train = [
+    ("đội tuyển thắng trận chung kết", "thể thao"),
+    ("tiền đạo ghi bàn ở phút cuối", "thể thao"),
+    ("huấn luyện viên thay đổi đội hình", "thể thao"),
+    ("trận đấu kết thúc với tỉ số hòa", "thể thao"),
+    ("hãng ra mắt điện thoại mới", "công nghệ"),
+    ("phần mềm cập nhật bản vá lỗi", "công nghệ"),
+    ("máy tính dùng chip thế hệ mới", "công nghệ"),
+    ("ứng dụng điện thoại bị lỗi bảo mật", "công nghệ"),
+]
+texts, labels = zip(*train)
+
+model = make_pipeline(
+    CountVectorizer(ngram_range=(1, 2)),       # từ đơn và cặp hai từ liền nhau
+    MultinomialNB(alpha=0.5),
+)
+model.fit(texts, labels)
+print("số đặc trưng:", len(model[0].vocabulary_))
+
+for text in ["đội tuyển ghi bàn", "điện thoại lỗi phần mềm"]:
+    prob = dict(zip(model.classes_.tolist(), model.predict_proba([text])[0].round(4).tolist()))
+    print(text, "->", model.predict([text])[0], prob)
+```
+
+```output
+số đặc trưng: 94
+đội tuyển ghi bàn -> thể thao {'công nghệ': 0.0007, 'thể thao': 0.9993}
+điện thoại lỗi phần mềm -> công nghệ {'công nghệ': 0.9999, 'thể thao': 0.0001}
+```
+
+- `CountVectorizer` làm luôn các bước tách từ, lập từ điển, đếm. Ở đây tách theo dấu cách. Muốn dùng bộ tách từ tiếng Việt thì truyền hàm của bạn vào tham số `tokenizer`.
+- `make_pipeline` gộp hai bước lại, nhờ vậy từ điển luôn chỉ lấy từ dữ liệu truyền vào `fit`.
+- Tập train chỉ có 8 câu, nên con số xác suất chỉ để minh họa.
+
+**▸ ⚠️ LƯU Ý**
+
+Mặc định `CountVectorizer` bỏ các từ chỉ có một ký tự. Tiếng Việt có những từ như "ở", "ý" sẽ bị mất. Muốn giữ thì đặt `token_pattern=r"(?u)\b\w+\b"`.

@@ -1,0 +1,95 @@
+---
+title: "3. Gaussian Naive Bayes"
+author: "Trần Đăng Quang Minh"
+description: "Gaussian Naive Bayes cho đặc trưng liên tục: ước lượng trung bình và phương sai, ví dụ hoa iris tính tay và hình dạng biên quyết định."
+---
+
+Với đặc trưng là số thực thì không đếm được. Ta giả sử trong mỗi lớp, mỗi đặc trưng có phân phối chuẩn riêng.
+
+**▸ MÔ HÌNH**
+
+<Formula title="Likelihood của Gaussian Naive Bayes">
+
+$$
+P(x_i \mid c) = \frac{1}{\sqrt{2\pi\sigma_{c,i}^2}}\exp\left(-\frac{(x_i - \mu_{c,i})^2}{2\sigma_{c,i}^2}\right)
+$$
+
+</Formula>
+
+Tham số lấy theo hợp lý cực đại:
+
+<Formula title="Ước lượng trung bình và phương sai">
+
+$$
+\mu_{c,i} = \frac{1}{N_c}\sum_{n:\,y_n = c} x_{n,i}, \qquad \sigma_{c,i}^2 = \frac{1}{N_c}\sum_{n:\,y_n = c}(x_{n,i} - \mu_{c,i})^2
+$$
+
+</Formula>
+
+**▸ THUẬT TOÁN**
+
+- **Bước 1:** Với mỗi lớp, tính $P(c)$, trung bình và phương sai của từng đặc trưng.
+- **Bước 2:** Với điểm mới, tính $\ln P(c) + \sum_i \ln P(x_i \mid c)$ cho từng lớp.
+- **Bước 3:** Chọn lớp có tổng lớn nhất.
+
+**▸ VÍ DỤ**
+
+Ba loại hoa iris, mỗi loại 50 bông. Một bông có chiều dài cánh hoa 4.8 cm. Đó là loại nào?
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Loại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\mu$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\sigma^2$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$P(x = 4.8 \mid c)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$P(c \mid x)$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Setosa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.462</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.0296</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\approx 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Versicolor</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4.260</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.2164</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.4372</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**0.607**</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Virginica</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5.552</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.2985</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.2832</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.393</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Tính tay cho versicolor:
+
+$$
+\frac{1}{\sqrt{2\pi \cdot 0.2164}}\exp\left(-\frac{(4.8 - 4.26)^2}{2 \cdot 0.2164}\right) \approx 0.8576 \cdot 0.5098 \approx 0.4372
+$$
+
+Ba lớp có tiên nghiệm bằng nhau nên chỉ cần chuẩn hóa: $0.4372/(0.4372 + 0.2832) \approx 0.607$. Đoán là versicolor.
+
+![Mật độ của ba loại hoa theo chiều dài cánh và vùng quyết định hai chiều](/content/MAT3533/C9/gaussian-nb.svg)
+
+**▸ HÌNH DẠNG BIÊN**
+
+- Các elip luôn có trục song song với trục tọa độ, vì giả thiết độc lập làm ma trận hiệp phương sai thành ma trận đường chéo.
+- Phương sai các lớp khác nhau thì biên là đường bậc hai. Nếu mọi lớp có chung phương sai thì biên là đường thẳng.
+
+**▸ ⚠️ LƯU Ý**
+
+- Giá trị $P(x_i \mid c)$ là **mật độ**, có thể lớn hơn 1. Đỉnh của setosa trong hình là khoảng 2.3.
+- Một đặc trưng không đổi trong một lớp có $\sigma^2 = 0$, gây chia cho 0. Cần cộng một số rất nhỏ vào phương sai.
+- Đặc trưng lệch mạnh (thu nhập, giá nhà) nên lấy log trước để gần phân phối chuẩn hơn.

@@ -1,0 +1,97 @@
+---
+title: "3. Số chiều lớn và tăng tốc tìm kiếm"
+author: "Trần Đăng Quang Minh"
+description: "Lời nguyền số chiều của K-NN, chi phí tìm kiếm vét cạn, cấu trúc KD-tree, Ball tree và tìm kiếm gần đúng với ví dụ cụ thể."
+---
+
+**▸ LỜI NGUYỀN SỐ CHIỀU**
+
+![Khi số chiều tăng, điểm gần nhất và xa nhất cách gần như nhau](/content/MAT3533/C8/loi-nguyen-so-chieu.svg)
+
+**Khoảng cách mất ý nghĩa.** Lấy các điểm ngẫu nhiên trong hình lập phương đơn vị, xét tỉ số giữa khoảng cách tới điểm gần nhất và điểm xa nhất. Ở 2 chiều tỉ số là khoảng 0.03, ở 1000 chiều là khoảng 0.90. Khi đó "gần nhất" gần như không nói lên gì.
+
+**Vùng lân cận không còn nhỏ.** Muốn một hình lập phương con chứa 1% số điểm phân bố đều, cạnh của nó phải là:
+
+<Formula title="Cạnh của vùng chứa tỉ lệ r số điểm">
+
+$$
+\ell = r^{1/d}
+$$
+
+</Formula>
+
+Với $r = 0.01$: $d = 2$ thì $\ell = 0.1$; $d = 10$ thì $\ell \approx 0.63$; $d = 100$ thì $\ell \approx 0.95$. Ở 100 chiều, "lân cận" chiếm gần hết mỗi trục.
+
+Cách xử lý: bỏ đặc trưng thừa, giảm chiều bằng PCA (Chương 16), hoặc chuyển sang mô hình khác.
+
+**▸ CHI PHÍ TÌM KIẾM VÉT CẠN**
+
+<Formula title="Chi phí của K-NN vét cạn">
+
+$$
+\text{Train: } O(1), \qquad \text{predict: } O(Nd), \qquad \text{memory: } O(Nd)
+$$
+
+</Formula>
+
+Với 1 triệu điểm, 100 chiều, mỗi dự đoán cần khoảng 100 triệu phép tính. Vì vậy cần cấu trúc dữ liệu để bỏ qua bớt điểm.
+
+**▸ KD-TREE**
+
+**Dựng cây:**
+- **Bước 1:** Chọn một trục, lấy điểm trung vị theo trục đó làm nút.
+- **Bước 2:** Điểm nhỏ hơn sang trái, lớn hơn sang phải.
+- **Bước 3:** Lặp lại ở mỗi nhánh với trục tiếp theo.
+
+![Các nhát cắt của KD-tree trên sáu điểm và cây tương ứng](/content/MAT3533/C8/kd-tree.svg)
+
+**Tìm điểm gần nhất của** $q = (9;\ 2.6)$**:**
+- **Bước 1:** Ở gốc $(7, 2)$: $9 \gt 7$ nên xuống nhánh phải. Ở $(9, 6)$: $2.6 \lt 6$ nên xuống $(8, 1)$.
+- **Bước 2:** Khoảng cách tới $(8, 1)$ là $\sqrt{1 + 1.6^2} \approx 1.89$. Đây là kết quả tốt nhất tạm thời.
+- **Bước 3:** Lùi về $(9, 6)$: cách $3.4$, không tốt hơn. Nhát cắt $x_2 = 6$ cách $q$ là $3.4 \gt 1.89$ nên bỏ qua phía bên kia.
+- **Bước 4:** Lùi về $(7, 2)$: cách $\sqrt{4 + 0.36} \approx 2.09$, không tốt hơn. Nhát cắt $x_1 = 7$ cách $q$ là $2 \gt 1.89$ nên bỏ qua cả nhánh trái.
+- **Kết quả:** $(8, 1)$, chỉ phải tính khoảng cách tới 3 trong 6 điểm.
+
+Tìm kiếm trung bình khoảng $O(\log N)$ khi $d$ nhỏ. Khi $d$ lớn hơn khoảng 20, gần như nhánh nào cũng phải xét, tốc độ quay về như vét cạn.
+
+**▸ CÁC CÁCH KHÁC**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ý tưởng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khi nào dùng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Vét cạn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tính hết</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$N$ nhỏ, hoặc $d$ rất lớn</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">KD-tree</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cắt theo từng trục</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$d$ nhỏ, dưới khoảng 20</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ball tree</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chia thành các hình cầu lồng nhau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$d$ trung bình</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Tìm gần đúng (LSH, HNSW)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chấp nhận đôi khi bỏ sót</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hàng triệu điểm, nhiều chiều</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ƯU VÀ NHƯỢC ĐIỂM CỦA K-NN**
+
+**Ưu:** dễ hiểu, không cần huấn luyện, biên quyết định cong tùy ý, thêm dữ liệu mới rất dễ, dùng được ngay cho nhiều lớp.
+
+**Nhược:** dự đoán chậm, tốn bộ nhớ, kém khi nhiều chiều, nhạy với đặc trưng thừa và thang đo.

@@ -1,0 +1,94 @@
+---
+title: "2. Các loại bài toán học máy"
+author: "Trần Đăng Quang Minh"
+description: "Phân biệt học có giám sát, không giám sát, bán giám sát và tăng cường; bài toán phân loại, hồi quy, phân cụm, giảm chiều kèm ví dụ."
+---
+
+Cách chia thường gặp nhất là theo việc dữ liệu có nhãn hay không.
+
+![Bốn kiểu học máy: có giám sát, không giám sát, bán giám sát và tăng cường](/content/MAT3533/C1/cac-loai-hoc.svg)
+
+**▸ HỌC CÓ GIÁM SÁT**
+
+Có các cặp $(x_n, y_n)$, trong đó $x_n$ là dữ liệu và $y_n$ là nhãn đã biết. Cần tìm hàm $f$ sao cho $f(x_n) \approx y_n$ và dùng được cho $x$ mới.
+
+![Phân loại dự đoán tên lớp còn hồi quy dự đoán một số](/content/MAT3533/C1/phan-loai-hoi-quy.svg)
+
+- **Phân loại (classification):** $y$ thuộc một tập hữu hạn lớp. Ví dụ: thư rác hay không, ảnh là chữ số nào.
+- **Hồi quy (regression):** $y$ là số thực. Ví dụ: giá nhà, tuổi của người trong ảnh.
+
+Cùng một dữ liệu có thể ra hai loại bài toán. Từ ảnh khuôn mặt, hỏi "đây là ai" thì là phân loại, hỏi "bao nhiêu tuổi" thì là hồi quy.
+
+**▸ PHÂN LOẠI NHỊ PHÂN VÀ ĐA LỚP**
+
+- **Nhị phân (binary):** chỉ có 2 lớp. Ví dụ: thư rác hay không, khối u lành hay ác.
+- **Đa lớp (multiclass):** từ 3 lớp trở lên, mỗi điểm thuộc đúng một lớp. Ví dụ: chữ số từ 0 đến 9.
+
+Hồi quy logistic, SVM và perceptron vốn chỉ làm được 2 lớp. Muốn dùng cho nhiều lớp thì phải ghép nhiều bộ lại (Chương 6). Softmax, K-NN, Naive Bayes và mạng nơ-ron làm được nhiều lớp ngay, và dĩ nhiên cũng làm được 2 lớp.
+
+**▸ HỌC KHÔNG GIÁM SÁT**
+
+Chỉ có $x_n$, không có nhãn. Cần tìm cấu trúc bên trong dữ liệu.
+
+- **Phân cụm (clustering):** gom các điểm giống nhau vào một nhóm. Ví dụ: chia khách hàng thành nhóm theo thói quen mua.
+- **Giảm chiều (dimension reduction):** biểu diễn dữ liệu bằng ít số hơn mà vẫn giữ phần lớn thông tin.
+- **Luật kết hợp (association):** tìm những thứ hay đi cùng nhau. Ví dụ: ai mua bánh mì thường mua thêm sữa.
+
+**▸ HỌC BÁN GIÁM SÁT**
+
+Có nhiều dữ liệu nhưng chỉ một phần nhỏ có nhãn. Gặp khi thu thập dữ liệu thì rẻ còn gắn nhãn thì đắt, ví dụ ảnh y tế phải nhờ bác sĩ gắn nhãn.
+
+**▸ HỌC TĂNG CƯỜNG**
+
+Một **tác tử** thử các hành động trong **môi trường**, nhận phần thưởng và học cách chọn hành động để tổng phần thưởng lớn nhất. Ví dụ: chơi cờ, điều khiển robot.
+
+**▸ BẢNG TÓM TẮT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phần</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dữ liệu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mục tiêu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mô hình trong môn này</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1. Hồi quy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(x, y)$, $y$ là số</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dự đoán số</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hồi quy tuyến tính, K-NN hồi quy</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2. Phân loại nhị phân</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(x, y)$, $y$ thuộc 2 lớp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dự đoán lớp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hồi quy logistic, SVM, perceptron</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2. Phân loại đa lớp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(x, y)$, $y$ thuộc từ 3 lớp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dự đoán lớp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Softmax, K-NN phân loại, Naive Bayes, mạng nơ-ron</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3. Phân cụm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chỉ có $x$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chia nhóm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">K-means, trộn Gauss, DBSCAN</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bổ sung: giảm chiều</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x$, hoặc $(x, y)$ với LDA</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ít chiều hơn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">PCA, LDA</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+**Hồi quy logistic** có chữ "hồi quy" nhưng là mô hình **phân loại**. Nó dự đoán một xác suất, rồi so với ngưỡng để ra lớp.

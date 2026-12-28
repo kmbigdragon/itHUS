@@ -1,0 +1,90 @@
+---
+title: "3. Các kiểu mô hình"
+author: "Trần Đăng Quang Minh"
+description: "So sánh mô hình phân biệt và mô hình sinh, học dựa trên mẫu và dựa trên mô hình, bộ phân loại tuyến tính và phi tuyến, kèm hình minh họa."
+---
+
+Ba cách nhìn dưới đây giúp hiểu mỗi mô hình trong môn đang làm gì.
+
+**▸ MÔ HÌNH PHÂN BIỆT VÀ MÔ HÌNH SINH**
+
+![Mô hình phân biệt học ranh giới, mô hình sinh học phân phối của từng lớp](/content/MAT3533/C1/phan-biet-va-sinh.svg)
+
+- **Mô hình phân biệt (discriminative):** học thẳng $P(y \mid x)$ hoặc học hàm $y = f(x)$. Chỉ quan tâm ranh giới giữa các lớp.
+- **Mô hình sinh (generative):** học xem mỗi lớp sinh ra dữ liệu thế nào, tức $P(x \mid y)$ và $P(y)$. Sau đó dùng định lý Bayes để suy ra lớp.
+
+<Formula title="Mô hình sinh suy ra lớp bằng định lý Bayes">
+
+$$
+P(y \mid x) = \frac{P(x \mid y)\, P(y)}{P(x)} \;\propto\; P(x \mid y)\, P(y)
+$$
+
+</Formula>
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phân biệt</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sinh</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Học cái gì</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$P(y \mid x)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$P(x, y) = P(x \mid y) P(y)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Ví dụ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Logistic, softmax, SVM, mạng nơ-ron</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Naive Bayes, trộn Gauss</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tạo được dữ liệu mới</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Có, bằng cách lấy mẫu từ $P(x \mid y)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Khi ít dữ liệu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dễ quá khớp hơn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thường ổn, nếu giả thiết về phân phối gần đúng</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ DỰA TRÊN MẪU VÀ DỰA TRÊN MÔ HÌNH**
+
+![Học dựa trên mẫu so với các điểm đã lưu, học dựa trên mô hình chỉ cần ranh giới](/content/MAT3533/C1/mau-va-mo-hinh.svg)
+
+- **Dựa trên mẫu (instance-based):** lưu lại dữ liệu huấn luyện. Khi có điểm mới thì so với các điểm đã lưu. Ví dụ: K-NN. Huấn luyện nhanh, dự đoán chậm.
+- **Dựa trên mô hình (model-based):** rút dữ liệu thành một bộ tham số. Dự đoán chỉ cần tham số, có thể bỏ dữ liệu đi. Ví dụ: hồi quy tuyến tính, logistic. Huấn luyện chậm hơn, dự đoán nhanh.
+
+**▸ TUYẾN TÍNH VÀ PHI TUYẾN**
+
+![Dữ liệu tách được bằng đường thẳng và dữ liệu cần ranh giới cong](/content/MAT3533/C1/tuyen-tinh-phi-tuyen.svg)
+
+Bộ phân loại **tuyến tính** chia không gian bằng một siêu phẳng:
+
+<Formula title="Bộ phân loại tuyến tính">
+
+$$
+\hat{y} = \operatorname{sgn}(w^T x + w_0)
+$$
+
+</Formula>
+
+- Ví dụ tuyến tính: perceptron, hồi quy logistic, SVM kernel tuyến tính.
+- Ví dụ phi tuyến: K-NN, mạng nơ-ron có tầng ẩn, SVM với kernel RBF, cây quyết định.
+
+Nếu ranh giới thật gần thẳng thì nên dùng mô hình tuyến tính: ít tham số, khó quá khớp, dễ giải thích. Chỉ chuyển sang phi tuyến khi mô hình tuyến tính sai nhiều ngay trên tập train.
+
+**▸ CHỌN MÔ HÌNH THEO TIÊU CHÍ NÀO**
+
+- **Độ chính xác** trên dữ liệu chưa thấy.
+- **Chi phí** thời gian và bộ nhớ, khi huấn luyện và khi dự đoán.
+- **Chịu nhiễu:** dữ liệu có lỗi hoặc thiếu giá trị thì kết quả giảm nhiều hay ít.
+- **Mở rộng:** dữ liệu tăng gấp 10 lần thì còn chạy được không.
+- **Giải thích được:** có nói được vì sao mô hình đưa ra dự đoán đó không.

@@ -1,0 +1,130 @@
+---
+title: "2. SVM nhiều lớp"
+author: "Trần Đăng Quang Minh"
+description: "Ba cách làm SVM nhiều lớp: một chọi một, một chọi tất cả và Crammer-Singer, hàm mất mát nhiều lớp, ví dụ sáu điểm và code Python."
+---
+
+**▸ GHÉP CÁC SVM HAI LỚP**
+
+- **Một chọi một:** huấn luyện $C(C-1)/2$ bộ cho từng cặp lớp, rồi bỏ phiếu. `SVC` của scikit-learn dùng cách này.
+- **Một chọi tất cả:** huấn luyện $C$ bộ, chọn lớp có $f_k(x)$ lớn nhất. `LinearSVC` dùng cách này.
+
+(Trong bài này $C$ ở các công thức đếm là số lớp. Hệ số phạt vẫn viết là $C$ trong bài toán tối ưu.)
+
+**▸ MỘT BÀI TOÁN CHO MỌI LỚP (CRAMMER–SINGER)**
+
+Mỗi lớp $k$ có một vector $w_k$. Dự đoán:
+
+<Formula title="Dự đoán nhiều lớp">
+
+$$
+\hat{y} = \arg\max_{k}\ w_k^T x
+$$
+
+</Formula>
+
+Yêu cầu: điểm số của lớp đúng phải hơn mọi lớp khác ít nhất 1, có cho phép vi phạm $\xi_n$.
+
+<Formula title="SVM nhiều lớp Crammer–Singer">
+
+$$
+\min_{W, \xi}\ \frac{1}{2}\sum_{k}\lVert w_k\rVert^2 + C\sum_{n}\xi_n \quad \text{s.t.}\quad w_{y_n}^T x_n - w_k^T x_n \ge 1 - \xi_n\ \ \forall k \ne y_n,\ \ \xi_n \ge 0
+$$
+
+</Formula>
+
+Bỏ ràng buộc giống như với SVM hai lớp ở Chương 5, ta được hinge loss nhiều lớp:
+
+<Formula title="Hinge loss nhiều lớp">
+
+$$
+\xi_n = \max\Big(0,\ \max_{k \ne y_n}\big(1 + w_k^T x_n - w_{y_n}^T x_n\big)\Big)
+$$
+
+</Formula>
+
+Với 2 lớp, đặt $w = w_1 - w_2$ thì đây lại là hinge loss thường.
+
+**▸ VÍ DỤ**
+
+Sáu điểm, ba lớp, mỗi vector $x$ có thêm số 1 ở cuối làm hệ số tự do.
+
+![Vùng của ba lớp và bảng điểm số từng lớp cho sáu điểm](/content/MAT3533/C6/nhieu-lop.svg)
+
+Nghiệm tìm được:
+
+$$
+w_1 = (-0.368;\ -0.526;\ 1.93), \quad w_2 = (-0.263;\ 0.526;\ -0.333), \quad w_3 = (0.632;\ 0;\ -1.596)
+$$
+
+Kiểm tra điểm $(1, 1)$ thuộc lớp 1: điểm số là $1.04;\ -0.07;\ -0.96$. Lớp 1 hơn lớp thứ nhì $1.11 \ge 1$, đạt yêu cầu. Những điểm có cột "hơn" bằng đúng 1 nằm trên mép lề và quyết định nghiệm.
+
+**▸ HUẤN LUYỆN BẰNG SGD**
+
+- **Bước 1:** Lấy một điểm $(x, y)$, tính điểm số của mọi lớp.
+- **Bước 2:** Tìm lớp sai $k$ có $1 + w_k^T x - w_y^T x$ lớn nhất.
+- **Bước 3:** Co mọi $w$ lại một chút (phần điều chuẩn).
+- **Bước 4:** Nếu giá trị ở bước 2 dương thì $w_y \leftarrow w_y + \alpha x$ và $w_k \leftarrow w_k - \alpha x$.
+
+```python title="multiclass_svm.py"
+import numpy as np
+
+
+class MulticlassSVM:
+    """SVM nhiều lớp Crammer-Singer, huấn luyện bằng SGD."""
+
+    def __init__(self, lam=0.01, epochs=200, seed=0):
+        self.lam, self.epochs, self.seed = lam, epochs, seed
+
+    def fit(self, X, y):
+        X = np.column_stack([X, np.ones(len(X))])
+        rng = np.random.default_rng(self.seed)
+        self.W = np.zeros((y.max() + 1, X.shape[1]))     # mỗi hàng là w_k của một lớp
+        t = 0
+        for _ in range(self.epochs):
+            for i in rng.permutation(len(X)):
+                t += 1
+                lr = 1 / (self.lam * (t + 100))
+                score = self.W @ X[i]
+                margin = 1 + score - score[y[i]]
+                margin[y[i]] = 0
+                k = margin.argmax()                      # lớp sai vi phạm nặng nhất
+                self.W *= 1 - lr * self.lam
+                if margin[k] > 0:
+                    self.W[y[i]] += lr * X[i]            # kéo lớp đúng lên
+                    self.W[k] -= lr * X[i]               # đẩy lớp sai xuống
+        return self
+
+    def predict(self, X):
+        return (np.column_stack([X, np.ones(len(X))]) @ self.W.T).argmax(axis=1)
+
+
+if __name__ == "__main__":
+    from sklearn.datasets import load_wine
+    from sklearn.model_selection import train_test_split
+    from sklearn.preprocessing import StandardScaler
+    from sklearn.svm import SVC, LinearSVC
+
+    X, y = load_wine(return_X_y=True)
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.3, random_state=42, stratify=y)
+    scaler = StandardScaler().fit(X_train)
+    X_train, X_test = scaler.transform(X_train), scaler.transform(X_test)
+
+    print("Crammer-Singer, tự viết:",
+          round(np.mean(MulticlassSVM().fit(X_train, y_train).predict(X_test) == y_test), 4))
+    print("one-vs-rest, LinearSVC :", round(LinearSVC().fit(X_train, y_train).score(X_test, y_test), 4))
+    print("one-vs-one, SVC RBF    :", round(SVC().fit(X_train, y_train).score(X_test, y_test), 4))
+```
+
+```output
+Crammer-Singer, tự viết: 0.9815
+one-vs-rest, LinearSVC : 0.9815
+one-vs-one, SVC RBF    : 0.9815
+```
+
+Trên dữ liệu này ba cách cho kết quả như nhau.
+
+**▸ ⚠️ LƯU Ý**
+
+Một chọi tất cả có thể gặp hai vấn đề: mỗi bộ bị lệch lớp (1 lớp so với $C - 1$ lớp), và điểm số của các bộ không cùng thang đo. Crammer–Singer tránh được cả hai vì mọi $w_k$ được học cùng lúc, đổi lại huấn luyện chậm hơn.

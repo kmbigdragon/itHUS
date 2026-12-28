@@ -1,0 +1,66 @@
+---
+title: "1. Thuật toán DBSCAN"
+author: "Trần Đăng Quang Minh"
+description: "Thuật toán DBSCAN phân cụm theo mật độ: điểm lõi, điểm biên, điểm nhiễu, các bước lan cụm, cách chọn eps và MinPts, ưu nhược điểm."
+---
+
+**▸ Ý TƯỞNG**
+
+Cụm là vùng **dày đặc** điểm, ngăn cách nhau bởi vùng thưa. DBSCAN lan dần trong vùng dày, nên tìm được cụm có hình dạng bất kỳ và không cần biết trước số cụm.
+
+**▸ ĐỊNH NGHĨA**
+
+Hai tham số: bán kính $\varepsilon$ và số điểm tối thiểu MinPts.
+
+<Formula title="Lân cận của một điểm">
+
+$$
+N_\varepsilon(x) = \{\, z : d(x, z) \le \varepsilon \,\}
+$$
+
+</Formula>
+
+Tính cả chính $x$.
+
+- **Điểm lõi (core):** $\lvert N_\varepsilon(x)\rvert \ge$ MinPts.
+- **Điểm biên (border):** không phải điểm lõi, nhưng nằm trong lân cận của một điểm lõi.
+- **Điểm nhiễu (noise):** không phải hai loại trên.
+
+![Điểm lõi, điểm biên và điểm nhiễu với MinPts bằng 4](/content/MAT3533/C14/dbscan-loai-diem.svg)
+
+Số cạnh mỗi điểm là số điểm trong vòng tròn của nó. Có điểm đếm được 3 mà vẫn là nhiễu, vì trong vòng tròn của nó không có điểm lõi nào.
+
+**▸ THUẬT TOÁN**
+
+- **Bước 1:** Tìm lân cận của mọi điểm, đánh dấu các điểm lõi.
+- **Bước 2:** Lấy một điểm lõi chưa thuộc cụm nào, mở cụm mới.
+- **Bước 3:** Thêm mọi điểm trong lân cận của nó vào cụm. Điểm nào trong số đó cũng là lõi thì tiếp tục lan từ điểm đó. Điểm biên được thêm vào nhưng không lan tiếp.
+- **Bước 4:** Khi không lan được nữa, quay lại bước 2.
+- **Bước 5:** Hết điểm lõi thì dừng. Điểm chưa thuộc cụm nào là nhiễu.
+
+![DBSCAN mở cụm từ một điểm lõi rồi lan hết từng trăng khuyết](/content/MAT3533/C14/dbscan-cac-buoc.svg)
+
+**▸ CHỌN THAM SỐ**
+
+- **MinPts:** thường lấy từ $d + 1$ đến $2d$, ít nhất là 3. Dữ liệu nhiều nhiễu thì lấy lớn hơn.
+- **$\varepsilon$:** với mỗi điểm, tính khoảng cách tới điểm gần thứ $k$, với $k =$ MinPts $- 1$. Sắp xếp tăng dần rồi vẽ. Chọn $\varepsilon$ ở chỗ đường cong bắt đầu dốc lên.
+
+- $\varepsilon$ quá nhỏ: phần lớn điểm thành nhiễu, cụm bị vỡ vụn.
+- $\varepsilon$ quá lớn: các cụm dính vào nhau.
+
+**▸ ƯU VÀ NHƯỢC ĐIỂM**
+
+**Ưu:**
+- Không cần biết trước số cụm.
+- Tìm được cụm cong, dài, lồng nhau.
+- Tự tách ra điểm nhiễu.
+
+**Nhược:**
+- Các cụm có mật độ khác nhau thì không có $\varepsilon$ nào hợp cho tất cả.
+- Kém khi nhiều chiều, vì khoảng cách mất ý nghĩa.
+- Tính mọi cặp khoảng cách tốn $O(N^2)$. Có cây không gian thì nhanh hơn nếu số chiều nhỏ.
+
+**▸ ⚠️ LƯU Ý**
+
+- Điểm biên nằm gần hai cụm sẽ thuộc cụm nào lan tới trước. Vì vậy kết quả có thể đổi chút ít theo thứ tự duyệt. Điểm lõi và điểm nhiễu thì không đổi.
+- Trong code, nhãn $-1$ là nhiễu, không phải một cụm.

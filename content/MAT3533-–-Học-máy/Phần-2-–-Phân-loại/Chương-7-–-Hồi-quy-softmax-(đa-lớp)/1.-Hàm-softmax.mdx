@@ -1,0 +1,66 @@
+---
+title: "1. Hàm softmax"
+author: "Trần Đăng Quang Minh"
+description: "Công thức hàm softmax, tính chất, bốn ví dụ số, cách tránh tràn số khi lập trình và quan hệ với hàm sigmoid."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+Mỗi lớp $k$ có một vector trọng số $w_k$ và một điểm số $z_k = w_k^T x$. Hàm softmax đổi các điểm số thành xác suất:
+
+<Formula title="Hàm softmax">
+
+$$
+a_k = P(y = k \mid x) = \frac{e^{z_k}}{\sum_{j=1}^{C} e^{z_j}}, \qquad k = 1, \dots, C
+$$
+
+</Formula>
+
+![Sơ đồ hồi quy softmax: đầu vào, điểm số từng lớp, softmax và xác suất](/content/MAT3533/C7/so-do.svg)
+
+**▸ TÍNH CHẤT**
+
+- $0 \lt a_k \lt 1$ và $\sum_k a_k = 1$.
+- Giữ thứ tự: $z_i \gt z_j$ thì $a_i \gt a_j$. Vì vậy lớp dự đoán chính là lớp có $z_k$ lớn nhất.
+- Cộng cùng một số vào mọi $z_k$ thì kết quả không đổi.
+
+**▸ VÍ DỤ**
+
+![Kết quả softmax với bốn bộ điểm số khác nhau](/content/MAT3533/C7/softmax.svg)
+
+Tính tay với $z = (2;\ 1.8;\ 0)$:
+- **Bước 1:** $e^2 = 7.389$; $e^{1.8} = 6.050$; $e^0 = 1$.
+- **Bước 2:** Tổng là $14.439$.
+- **Bước 3:** $a = (0.512;\ 0.419;\ 0.069)$.
+
+**▸ TRÁNH TRÀN SỐ**
+
+$e^{1000}$ vượt quá số lớn nhất máy tính lưu được. Dùng tính chất "cộng cùng một số không đổi kết quả", trừ đi số lớn nhất trước:
+
+<Formula title="Softmax ổn định số">
+
+$$
+a_k = \frac{e^{z_k - m}}{\sum_{j} e^{z_j - m}}, \qquad m = \max_j z_j
+$$
+
+</Formula>
+
+Sau khi trừ, mọi số mũ đều $\le 0$ nên không tràn. Ví dụ $z = (1000;\ 999)$ thành $(0;\ -1)$, ra $a = (0.731;\ 0.269)$.
+
+**▸ QUAN HỆ VỚI SIGMOID**
+
+Khi $C = 2$:
+
+$$
+a_1 = \frac{e^{z_1}}{e^{z_1} + e^{z_2}} = \frac{1}{1 + e^{-(z_1 - z_2)}} = \sigma\big((w_1 - w_2)^T x\big)
+$$
+
+Vậy softmax với hai lớp chính là hồi quy logistic với $\theta = w_1 - w_2$.
+
+**▸ BIÊN GIỮA HAI LỚP**
+
+Hai lớp $i, j$ có xác suất bằng nhau khi $z_i = z_j$, tức $(w_i - w_j)^T x = 0$. Đây là siêu phẳng, nên hồi quy softmax vẫn là mô hình **tuyến tính**.
+
+**▸ ⚠️ LƯU Ý**
+
+Softmax cho nghiệm $W$ không duy nhất: cộng cùng một vector vào mọi $w_k$ thì xác suất không đổi. Thêm điều chuẩn L2 thì nghiệm thành duy nhất.

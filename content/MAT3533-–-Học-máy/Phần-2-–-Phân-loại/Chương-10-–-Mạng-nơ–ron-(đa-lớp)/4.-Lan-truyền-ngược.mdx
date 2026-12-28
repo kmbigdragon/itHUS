@@ -1,0 +1,130 @@
+---
+title: "4. Lan truyền ngược"
+author: "Trần Đăng Quang Minh"
+description: "Thuật toán lan truyền ngược: chứng minh bốn công thức, ví dụ số trên mạng 2-2-1, khởi tạo trọng số và gradient biến mất."
+---
+
+Muốn dùng gradient descent phải có đạo hàm của $J$ theo **từng** trọng số. Lan truyền ngược tính tất cả bằng một lượt đi từ tầng ra về tầng vào.
+
+**▸ Ý TƯỞNG**
+
+Đặt **sai số** của tầng $l$ là đạo hàm của $J$ theo $z^{(l)}$:
+
+$$
+e^{(l)} = \frac{\partial J}{\partial z^{(l)}}
+$$
+
+Biết $e^{(l)}$ thì có ngay đạo hàm theo trọng số, vì $z_j^{(l)} = \sum_i w_{ij}^{(l)}a_i^{(l-1)} + b_j^{(l)}$:
+
+$$
+\frac{\partial J}{\partial w_{ij}^{(l)}} = \frac{\partial J}{\partial z_j^{(l)}}\cdot\frac{\partial z_j^{(l)}}{\partial w_{ij}^{(l)}} = e_j^{(l)}\,a_i^{(l-1)}
+$$
+
+Còn $e^{(l)}$ tính được từ $e^{(l+1)}$, vì $z^{(l)}$ ảnh hưởng tới $J$ thông qua mọi nút của tầng sau:
+
+$$
+e_j^{(l)} = \sum_k \frac{\partial J}{\partial z_k^{(l+1)}}\cdot\frac{\partial z_k^{(l+1)}}{\partial a_j^{(l)}}\cdot\frac{\partial a_j^{(l)}}{\partial z_j^{(l)}} = \left(\sum_k w_{jk}^{(l+1)}e_k^{(l+1)}\right)f'(z_j^{(l)})
+$$
+
+**▸ CÔNG THỨC**
+
+<Formula title="Lan truyền ngược">
+
+$$
+\begin{aligned}
+e^{(L)} &= \nabla_{a^{(L)}}J \odot f'(z^{(L)}) \\
+e^{(l)} &= \left(W^{(l+1)}e^{(l+1)}\right)\odot f'(z^{(l)}) \\
+\frac{\partial J}{\partial W^{(l)}} &= a^{(l-1)}\,e^{(l)T}, \qquad \frac{\partial J}{\partial b^{(l)}} = e^{(l)}
+\end{aligned}
+$$
+
+</Formula>
+
+$\odot$ là nhân từng phần tử.
+
+Với tầng ra softmax và cross-entropy (hoặc sigmoid và cross-entropy), dòng đầu rút gọn thành:
+
+<Formula title="Sai số tầng ra khi dùng cross-entropy">
+
+$$
+e^{(L)} = a^{(L)} - y
+$$
+
+</Formula>
+
+**▸ THUẬT TOÁN**
+
+- **Bước 1:** Lan truyền xuôi, lưu lại mọi $z^{(l)}$ và $a^{(l)}$.
+- **Bước 2:** Tính $e^{(L)}$ ở tầng ra.
+- **Bước 3:** Với $l = L-1, \dots, 1$: tính $e^{(l)}$ từ $e^{(l+1)}$.
+- **Bước 4:** Tính đạo hàm theo $W^{(l)}$ và $b^{(l)}$.
+- **Bước 5:** Cập nhật $W^{(l)} \leftarrow W^{(l)} - \alpha\,\dfrac{\partial J}{\partial W^{(l)}}$, tương tự với $b^{(l)}$.
+
+Một lượt ngược tốn khoảng bằng một lượt xuôi.
+
+**▸ VÍ DỤ**
+
+Tiếp tục mạng 2–2–1 ở bài trước: $a^{(1)} = (0.6225;\ 0.5622)$, $\hat{y} = 0.6117$, $y = 1$. Sigmoid có $f'(z) = a(1 - a)$.
+
+![Sai số của từng nút và đạo hàm theo từng trọng số](/content/MAT3533/C10/lan-truyen-nguoc.svg)
+
+- **Tầng ra:**
+
+$$
+e^{(2)} = (\hat{y} - y)\,\hat{y}(1 - \hat{y}) = -0.3883\cdot0.6117\cdot0.3883 \approx -0.0922
+$$
+
+- **Tầng ẩn:**
+
+$$
+\begin{aligned}
+e_1^{(1)} &= 0.7\cdot(-0.0922)\cdot0.6225\cdot0.3775 \approx -0.0152 \\
+e_2^{(1)} &= -0.5\cdot(-0.0922)\cdot0.5622\cdot0.4378 \approx 0.0113
+\end{aligned}
+$$
+
+- **Đạo hàm:**
+
+$$
+\frac{\partial J}{\partial W^{(2)}} = \begin{bmatrix} 0.6225 \\ 0.5622 \end{bmatrix}(-0.0922) \approx \begin{bmatrix} -0.0574 \\ -0.0518 \end{bmatrix}, \qquad \frac{\partial J}{\partial W^{(1)}} = \begin{bmatrix} 0.5 \\ 1 \end{bmatrix}\begin{bmatrix} -0.0152 & 0.0113 \end{bmatrix} \approx \begin{bmatrix} -0.0076 & 0.0057 \\ -0.0152 & 0.0113 \end{bmatrix}
+$$
+
+- **Cập nhật với** $\alpha = 1$: $W^{(2)} \approx (0.757;\ -0.448)$, $b^{(2)} \approx 0.392$, và tương tự cho tầng 1.
+- **Kiểm tra:** chạy xuôi lại được $\hat{y} \approx 0.650$, $J \approx 0.0611$. Mất mát đã giảm từ $0.0754$.
+
+**▸ KHỞI TẠO TRỌNG SỐ**
+
+Không được khởi tạo mọi $W = 0$. Khi đó các nút trong cùng tầng ẩn luôn tính ra như nhau, nhận đạo hàm như nhau, và mãi mãi giống nhau.
+
+<Formula title="Khởi tạo ngẫu nhiên">
+
+$$
+\text{Xavier (tanh, sigmoid): } w \sim \mathcal{N}\left(0, \frac{1}{d^{(l-1)}}\right), \qquad \text{He (ReLU): } w \sim \mathcal{N}\left(0, \frac{2}{d^{(l-1)}}\right)
+$$
+
+</Formula>
+
+$b$ khởi tạo bằng 0 được.
+
+**▸ GRADIENT BIẾN MẤT**
+
+Mỗi lần lùi một tầng, sai số bị nhân với $f'(z)$. Đạo hàm của sigmoid không quá $0.25$, nên qua 10 tầng thừa số này không quá $0.25^{10} \approx 10^{-6}$. Các tầng đầu gần như không học.
+
+Cách giảm: dùng ReLU ở tầng ẩn, khởi tạo đúng cách, chuẩn hóa dữ liệu vào.
+
+**▸ KIỂM TRA ĐẠO HÀM**
+
+Công thức dễ viết sai. Hãy so với đạo hàm tính bằng số:
+
+<Formula title="Sai phân trung tâm">
+
+$$
+\frac{\partial J}{\partial w} \approx \frac{J(w + \varepsilon) - J(w - \varepsilon)}{2\varepsilon}, \qquad \varepsilon \approx 10^{-5}
+$$
+
+</Formula>
+
+**▸ ⚠️ LƯU Ý**
+
+- Tính hết mọi sai số rồi mới cập nhật. Nếu sửa $W^{(2)}$ trước rồi mới dùng nó để tính $e^{(1)}$ thì kết quả sai.
+- Có điều chuẩn L2 thì cộng thêm $\lambda W^{(l)}$ vào đạo hàm.
