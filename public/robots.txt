@@ -5,6 +5,7 @@ Allow: /subjects/mat2404-giai-tich-so
 Allow: /subjects/mat2407-toi-uu-hoa
 Allow: /subjects/mat3323-toi-uu-roi-rac
 Allow: /subjects/mat3409-giai-tich-ham-ung-dung
+Allow: /subjects/mat3533-hoc-may
 Allow: /subjects/mat3562-thi-giac-may-tinh
 Allow: /subjects/mat3565-nhap-mon-khai-pha-cac-tap-du-lieu-lon
 

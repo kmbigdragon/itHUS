@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { buildTree } from "@/utils/tree";
 import { isCompletedSubject } from "@/utils/subjects";
 import { CompletedBadge } from "@/components/CompletedBadge";
@@ -5,6 +6,24 @@ import {
   SubjectCard,
   EmptySubjectItem,
 } from "@/components/subjects/SubjectCard";
+
+const title = "Danh sách môn học | itHUS";
+const description =
+  "Danh sách các môn Toán - Tin tại HUS đã có bài trên itHUS: lý thuyết, công thức, ví dụ giải từng bước, hình minh họa và code cho từng môn.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: "/subjects" },
+  openGraph: {
+    title,
+    description,
+    url: "/subjects",
+    siteName: "itHUS",
+    locale: "vi_VN",
+    type: "website",
+  },
+};
 
 export default function SubjectsPage() {
   const subjects = buildTree().filter((n) => !n.isFile);
