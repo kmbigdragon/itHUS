@@ -33,6 +33,12 @@ export function Footer() {
         </p>
 
         <div className="flex items-center gap-4">
+          <Link
+            href="/privacy"
+            className="text-sm text-primary/60 transition hover:text-secondary"
+          >
+            Quyền riêng tư
+          </Link>
           {socials.map((s) => (
             <a
               key={s.label}
