@@ -1,0 +1,84 @@
+---
+title: "3. PCA và SVD"
+author: "Trần Đăng Quang Minh"
+description: "Tính PCA bằng phân tích SVD, mẹo khi số chiều lớn hơn số điểm, phương pháp lặp lũy thừa tìm trị riêng lớn nhất với ví dụ từng bước."
+---
+
+**▸ TÍNH PCA BẰNG SVD**
+
+Xếp dữ liệu đã trừ trung bình thành ma trận $\hat{X}$ cỡ $N \times d$, mỗi hàng một điểm. Khi đó $S = \frac{1}{N}\hat{X}^T\hat{X}$. Phân tích SVD:
+
+$$
+\hat{X} = V\Sigma U^T
+$$
+
+với $V$, $U$ có các cột trực chuẩn, $\Sigma$ là ma trận đường chéo chứa các **giá trị kỳ dị** $\sigma_1 \ge \sigma_2 \ge \dots \ge 0$. Thay vào:
+
+$$
+S = \frac{1}{N}U\Sigma^T V^T V\Sigma U^T = U\left(\frac{1}{N}\Sigma^T\Sigma\right)U^T
+$$
+
+<Formula title="Liên hệ giữa SVD và PCA">
+
+Các cột của $U$ là các hướng chính, và trị riêng tương ứng là
+
+$$
+\lambda_i = \frac{\sigma_i^2}{N}
+$$
+
+</Formula>
+
+Cách này không phải tính $S$, nên chính xác hơn về mặt số và là cách các thư viện dùng.
+
+Với ví dụ sáu điểm ở bài trước: $\sigma_1^2 = 6\cdot5.5 = 33$, $\sigma_2^2 = 6\cdot\frac{1}{3} = 2$. Tổng là $35$, đúng bằng tổng bình phương mọi phần tử của $\hat{X}$.
+
+**▸ KHI SỐ CHIỀU LỚN HƠN SỐ ĐIỂM**
+
+Ảnh $100 \times 100$ có $d = 10000$, $S$ sẽ có $10^8$ phần tử. Nếu chỉ có $N = 200$ ảnh, ta tính ma trận nhỏ hơn:
+
+$$
+T = \frac{1}{N}\hat{X}\hat{X}^T \quad (N \times N)
+$$
+
+Nếu $Tv = \lambda v$ thì nhân hai vế với $\hat{X}^T$ được $S(\hat{X}^T v) = \lambda(\hat{X}^T v)$.
+
+<Formula title="Suy vector riêng của S từ ma trận nhỏ T">
+
+$$
+u = \frac{\hat{X}^T v}{\lVert\hat{X}^T v\rVert} = \frac{\hat{X}^T v}{\sqrt{N\lambda}}
+$$
+
+</Formula>
+
+$S$ và $T$ có cùng các trị riêng khác 0. Sau khi trừ trung bình, có nhiều nhất $N - 1$ trị riêng khác 0.
+
+**▸ LẶP LŨY THỪA**
+
+Khi chỉ cần vài hướng đầu, không phải tính hết các trị riêng.
+
+- **Bước 1:** Chọn ngẫu nhiên $q_0$ có độ dài 1.
+- **Bước 2:** Tính $q_{t+1} = \dfrac{Sq_t}{\lVert Sq_t\rVert}$.
+- **Bước 3:** Lặp đến khi $q$ không đổi. Khi đó $u_1 \approx q$, $\lambda_1 \approx q^T S q$.
+
+**Vì sao đúng:** viết $q_0 = \sum_i c_i u_i$ thì $S^t q_0 = \sum_i c_i\lambda_i^t u_i$. Số hạng có $\lambda_1$ lớn nhất sẽ lấn át các số hạng khác. Sai số giảm theo $(\lambda_2/\lambda_1)^t$.
+
+![Vector q xoay dần về hướng chính qua từng bước lặp](/content/MAT3533/C16/lap-luy-thua.svg)
+
+Ở ví dụ này $\lambda_2/\lambda_1 = 0.33/5.5 \approx 0.06$ nên chỉ vài bước là xong.
+
+**Tìm hướng tiếp theo:** bỏ phần đã tìm được khỏi $S$ rồi lặp lại.
+
+<Formula title="Loại bỏ thành phần đã tìm (deflation)">
+
+$$
+S' = S - \lambda_1 u_1 u_1^T
+$$
+
+</Formula>
+
+$S'$ có cùng vector riêng với $S$, nhưng trị riêng ứng với $u_1$ thành 0, nên $\lambda_2$ trở thành lớn nhất.
+
+**▸ ⚠️ LƯU Ý**
+
+- Lặp lũy thừa chậm khi $\lambda_1$ và $\lambda_2$ gần bằng nhau.
+- $q_0$ không được vuông góc với $u_1$. Chọn ngẫu nhiên thì gần như không gặp.

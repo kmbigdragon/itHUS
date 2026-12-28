@@ -1,0 +1,106 @@
+---
+title: "1. Mô hình trộn Gauss"
+author: "Trần Đăng Quang Minh"
+description: "Mô hình trộn Gauss GMM: trọng số trộn, biến ẩn, trách nhiệm gamma của mỗi cụm, log-likelihood và ví dụ tính xác suất thuộc cụm."
+---
+
+Mô hình trộn Gauss (Gaussian mixture model, **GMM**) giả sử mỗi cụm là một phân phối chuẩn, và dữ liệu là hỗn hợp của chúng.
+
+**▸ MÔ HÌNH**
+
+<Formula title="Mô hình trộn Gauss">
+
+$$
+p(x) = \sum_{c=1}^{K}\pi_c\,\mathcal{N}(x \mid \mu_c, \Sigma_c), \qquad \pi_c \ge 0,\ \ \sum_{c=1}^{K}\pi_c = 1
+$$
+
+</Formula>
+
+- $\pi_c$: tỉ lệ dữ liệu thuộc cụm $c$, là xác suất **tiên nghiệm** của cụm.
+- $\mu_c$: tâm cụm.
+- $\Sigma_c$: ma trận hiệp phương sai, quy định cụm to nhỏ, dẹt và nghiêng ra sao.
+
+<Formula title="Phân phối chuẩn nhiều chiều">
+
+$$
+\mathcal{N}(x \mid \mu, \Sigma) = \frac{1}{(2\pi)^{d/2}\lvert\Sigma\rvert^{1/2}}\exp\left(-\frac{1}{2}(x - \mu)^T\Sigma^{-1}(x - \mu)\right)
+$$
+
+</Formula>
+
+![Ba phân phối chuẩn có trọng số và tổng của chúng](/content/MAT3533/C13/tron-gauss.svg)
+
+Cách dữ liệu được sinh ra: chọn cụm $c$ với xác suất $\pi_c$, rồi lấy một điểm từ $\mathcal{N}(\mu_c, \Sigma_c)$. Ta chỉ thấy điểm, không thấy cụm nào sinh ra nó. Tên cụm là **biến ẩn**.
+
+**▸ XÁC SUẤT THUỘC CỤM**
+
+Có điểm $x_n$, dùng định lý Bayes để tính xác suất nó do cụm $c$ sinh ra:
+
+<Formula title="Xác suất hậu nghiệm của cụm">
+
+$$
+\gamma_{nc} = P(c \mid x_n) = \frac{\pi_c\,\mathcal{N}(x_n \mid \mu_c, \Sigma_c)}{\sum_{j=1}^{K}\pi_j\,\mathcal{N}(x_n \mid \mu_j, \Sigma_j)}
+$$
+
+</Formula>
+
+Với mỗi điểm, $\sum_c\gamma_{nc} = 1$. Đây là **phân cụm mềm**: một điểm có thể 57% thuộc cụm này, 43% thuộc cụm kia.
+
+**▸ VÍ DỤ**
+
+Ba cụm một chiều trong hình có $\pi = (0.3;\ 0.5;\ 0.2)$, $\mu = (1.5;\ 4;\ 6.8)$, $\sigma = (0.5;\ 0.8;\ 0.45)$. Điểm $x = 2.5$ thuộc cụm nào?
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cụm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\pi_c$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\mathcal{N}(2.5 \mid \mu_c, \sigma_c^2)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tích</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\gamma_c$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.1080</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.0324</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.430</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.0860</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.0430</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**0.570**</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\approx 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\approx 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Điểm này nghiêng về cụm 2, dù theo khoảng cách thì nó gần tâm cụm 1 hơn (1 so với 1.5). Lý do: cụm 2 rộng hơn và đông hơn.
+
+**▸ CẦN TỐI ƯU GÌ**
+
+<Formula title="Log-likelihood của GMM">
+
+$$
+\ell(\pi, \mu, \Sigma) = \sum_{n=1}^{N}\ln\left(\sum_{c=1}^{K}\pi_c\,\mathcal{N}(x_n \mid \mu_c, \Sigma_c)\right)
+$$
+
+</Formula>
+
+Log của một tổng không tách ra được, nên không giải thẳng bằng công thức. Bài sau dùng thuật toán EM.
+
+**▸ ⚠️ LƯU Ý**
+
+Số cụm $K$ phải chọn trước. Có thể so các $K$ bằng BIC: $BIC = p\ln N - 2\ell$, với $p$ là số tham số. Chọn $K$ có BIC nhỏ nhất.

@@ -1,0 +1,50 @@
+---
+title: "2. Chọn K và độ đo cho phân loại"
+author: "Trần Đăng Quang Minh"
+description: "Ảnh hưởng của K lên biên quyết định, chọn K bằng accuracy kiểm định chéo, chuẩn hóa dữ liệu, khoảng cách cosine và Hamming cho văn bản, dữ liệu rời rạc."
+---
+
+**▸ ẢNH HƯỞNG CỦA K**
+
+![Biên quyết định với K bằng 1, 15 và 90 trên cùng dữ liệu](/content/MAT3533/C8/anh-huong-k.svg)
+
+- **K nhỏ:** biên ngoằn ngoèo, chạy theo từng điểm nhiễu. $K = 1$ luôn đúng 100% trên tập train nhưng dễ quá khớp.
+- **K lớn:** biên trơn. K quá lớn thì điểm nào cũng bị đoán về lớp đông nhất, tức là chưa khớp.
+
+**▸ CHỌN K BẰNG KIỂM ĐỊNH CHÉO**
+
+Làm giống Chương 3, chỉ thay RMSE bằng accuracy và chọn K có accuracy **lớn nhất**. Khi chia fold nên giữ nguyên tỉ lệ các lớp trong mỗi phần (stratified), nếu không thì có fold thiếu hẳn một lớp.
+
+![Accuracy kiểm định chéo theo K, khi đã và chưa chuẩn hóa dữ liệu](/content/MAT3533/C8/chon-k.svg)
+
+Trên dữ liệu rượu vang, $K = 13$ cho kết quả tốt nhất. Việc chuẩn hóa ảnh hưởng nhiều hơn hẳn việc chọn K.
+
+Mẹo để bắt đầu: thử quanh $K \approx \sqrt{N}$.
+
+**▸ CHUẨN HÓA DỮ LIỆU**
+
+![Láng giềng gần nhất đổi hẳn sau khi chuẩn hóa tuổi và thu nhập](/content/MAT3533/C8/chuan-hoa.svg)
+
+Thu nhập có giá trị hàng chục nghìn còn tuổi chỉ vài chục. Nếu để nguyên, khoảng cách gần như chỉ phụ thuộc thu nhập, và điểm mới bị xếp sang lớp khác. Công thức z-score và min-max xem ở Chương 3.
+
+**▸ ĐỘ ĐO CHO VĂN BẢN VÀ DỮ LIỆU RỜI RẠC**
+
+Với dữ liệu số thường dùng khoảng cách Euclid. Hai loại dữ liệu sau thì khác:
+
+<Formula title="Độ tương đồng cosine và khoảng cách Hamming">
+
+$$
+\cos(x, z) = \frac{x^T z}{\lVert x\rVert\,\lVert z\rVert}, \qquad d_H(x, z) = \sum_{i=1}^{d}\mathbf{1}(x_i \ne z_i)
+$$
+
+</Formula>
+
+- **Cosine** chỉ quan tâm hướng, không quan tâm độ dài. Hợp với văn bản: một bài dài gấp đôi nhưng cùng chủ đề vẫn được coi là gần. Khoảng cách tương ứng là $1 - \cos(x, z)$.
+- **Hamming** đếm số vị trí khác nhau. Hợp với đặc trưng rời rạc.
+
+**Ví dụ:** $x = (1, 2, 0)$, $z = (2, 4, 0)$. Khoảng cách Euclid là $\sqrt{5} \approx 2.24$, nhưng $\cos(x, z) = \dfrac{10}{\sqrt{5}\cdot\sqrt{20}} = 1$, tức là cùng hướng hoàn toàn.
+
+**▸ ⚠️ LƯU Ý**
+
+- Bộ chuẩn hóa chỉ được tính trên phần train của từng fold.
+- Dữ liệu lệch lớp thì không nên chọn K theo accuracy. Dùng F1, xem Chương 11.

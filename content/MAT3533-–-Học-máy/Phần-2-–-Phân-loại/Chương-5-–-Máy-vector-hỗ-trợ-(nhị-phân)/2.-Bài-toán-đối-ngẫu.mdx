@@ -1,0 +1,120 @@
+---
+title: "2. Bài toán đối ngẫu"
+author: "Trần Đăng Quang Minh"
+description: "Dẫn bài toán đối ngẫu Lagrange của SVM, điều kiện KKT, ý nghĩa vector hỗ trợ, cách tính w và w0, ví dụ giải tay đầy đủ."
+---
+
+Bài toán đối ngẫu có hai lợi ích: cho thấy chỉ vài điểm quyết định nghiệm, và mở đường cho kernel.
+
+**▸ HÀM LAGRANGE**
+
+Viết ràng buộc thành $1 - y_n(w^T x_n + w_0) \le 0$ và gắn mỗi ràng buộc với một nhân tử $\lambda_n \ge 0$:
+
+$$
+\mathcal{L}(w, w_0, \lambda) = \frac{1}{2}\lVert w\rVert^2 + \sum_{n=1}^{N}\lambda_n\big(1 - y_n(w^T x_n + w_0)\big)
+$$
+
+Cho đạo hàm theo $w$ và $w_0$ bằng 0:
+
+$$
+\frac{\partial\mathcal{L}}{\partial w} = 0 \Rightarrow w = \sum_{n}\lambda_n y_n x_n, \qquad \frac{\partial\mathcal{L}}{\partial w_0} = 0 \Rightarrow \sum_{n}\lambda_n y_n = 0
+$$
+
+Thay ngược lại vào $\mathcal{L}$:
+
+<Formula title="Bài toán đối ngẫu của SVM">
+
+$$
+\max_{\lambda}\ \sum_{n=1}^{N}\lambda_n - \frac{1}{2}\sum_{n=1}^{N}\sum_{m=1}^{N}\lambda_n\lambda_m y_n y_m x_n^T x_m \quad \text{s.t.}\quad \lambda_n \ge 0,\ \ \sum_{n}\lambda_n y_n = 0
+$$
+
+</Formula>
+
+Dữ liệu chỉ xuất hiện qua tích vô hướng $x_n^T x_m$. Điều này sẽ dùng ở bài kernel.
+
+**▸ ĐIỀU KIỆN KKT**
+
+Bài toán lồi và dữ liệu tách được, nên nghiệm gốc và nghiệm đối ngẫu liên hệ với nhau qua các điều kiện:
+
+<Formula title="Điều kiện KKT">
+
+$$
+\begin{aligned}
+& 1 - y_n(w^T x_n + w_0) \le 0, \qquad \lambda_n \ge 0 \\
+& \lambda_n\big(1 - y_n(w^T x_n + w_0)\big) = 0 \\
+& w = \sum_n\lambda_n y_n x_n, \qquad \sum_n\lambda_n y_n = 0
+\end{aligned}
+$$
+
+</Formula>
+
+Từ dòng thứ hai, với mỗi điểm chỉ có hai khả năng:
+- $\lambda_n = 0$: điểm không góp gì vào $w$.
+- $y_n(w^T x_n + w_0) = 1$: điểm nằm đúng trên mép lề.
+
+**▸ VECTOR HỖ TRỢ**
+
+Các điểm có $\lambda_n \gt 0$ gọi là **vector hỗ trợ** (support vector).
+
+![Ba điểm trên mép lề có lambda dương quyết định toàn bộ đường phân chia](/content/MAT3533/C5/vector-ho-tro.svg)
+
+Trong hình có 20 điểm nhưng chỉ 3 vector hỗ trợ. Từ chúng tính ra:
+
+<Formula title="Tính w và w0 từ vector hỗ trợ">
+
+$$
+w = \sum_{n \in S}\lambda_n y_n x_n, \qquad w_0 = \frac{1}{\lvert S\rvert}\sum_{n \in S}\left(y_n - w^T x_n\right)
+$$
+
+</Formula>
+
+$S$ là tập vector hỗ trợ. Chỉ cần một điểm trong $S$ là ra $w_0$, lấy trung bình để giảm sai số làm tròn.
+
+**Với số liệu trong hình:** $\lambda = (0.854;\ 1.371;\ 2.225)$, hai điểm đầu nhãn $1$, điểm cuối nhãn $-1$. Kiểm tra: $0.854 + 1.371 - 2.225 = 0$. Tính ra $w \approx (-2.01;\ 0.64)$, $w_0 \approx 4.67$, lề $\approx 0.474$.
+
+**▸ VÍ DỤ GIẢI TAY**
+
+Lại lấy $x_1 = (1, 1)$ nhãn $-1$, $x_2 = (3, 3)$ nhãn $1$.
+
+- **Bước 1:** Ràng buộc $-\lambda_1 + \lambda_2 = 0$ nên $\lambda_1 = \lambda_2 = \lambda$.
+- **Bước 2:** Các tích vô hướng: $x_1^T x_1 = 2$, $x_1^T x_2 = 6$, $x_2^T x_2 = 18$.
+- **Bước 3:** Hàm mục tiêu: $2\lambda - \frac{1}{2}\lambda^2(2 - 2\cdot6 + 18) = 2\lambda - 4\lambda^2$.
+- **Bước 4:** Đạo hàm $2 - 8\lambda = 0$ nên $\lambda = 0.25$.
+- **Bước 5:** $w = 0.25\cdot(3, 3) - 0.25\cdot(1, 1) = (0.5;\ 0.5)$, $w_0 = 1 - 0.5\cdot3 - 0.5\cdot3 = -2$.
+
+Trùng với kết quả của bài trước.
+
+**▸ GỐC HAY ĐỐI NGẪU**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bài toán gốc</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bài toán đối ngẫu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Số ẩn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$d + 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$N$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Nên dùng khi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$N$ lớn, $d$ nhỏ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$d$ lớn, $N$ vừa phải</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dùng kernel</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Không trực tiếp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Có</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+Trên máy tính, $\lambda_n$ của điểm không phải vector hỗ trợ ra số rất nhỏ như $10^{-9}$ chứ không đúng bằng 0. Cần so với một ngưỡng.

@@ -1,0 +1,140 @@
+---
+title: "5. Cài đặt PCA và LDA"
+author: "Trần Đăng Quang Minh"
+description: "Code Python PCA bằng SVD, lặp lũy thừa và LDA nhiều lớp viết bằng numpy, thử trên ảnh chữ số và dữ liệu rượu vang."
+---
+
+**▸ PCA**
+
+```python title="pca.py"
+import numpy as np
+
+
+class PCA:
+    """PCA qua SVD của ma trận dữ liệu đã trừ trung bình (mỗi hàng một điểm)."""
+
+    def __init__(self, k):
+        self.k = k
+
+    def fit(self, X):
+        self.mean = X.mean(axis=0)
+        _, s, Vt = np.linalg.svd(X - self.mean, full_matrices=False)
+        eigenvalues = s ** 2 / len(X)          # trị riêng của ma trận hiệp phương sai
+        self.components = Vt[:self.k]          # k hướng chính, mỗi hàng một hướng
+        self.ratio = eigenvalues / eigenvalues.sum()
+        return self
+
+    def transform(self, X):
+        return (X - self.mean) @ self.components.T
+
+    def inverse_transform(self, Z):
+        return Z @ self.components + self.mean
+
+
+def power_method(S, n_iter=1000, tol=1e-10, seed=0):
+    """Trị riêng lớn nhất và vector riêng tương ứng của ma trận đối xứng S."""
+    q = np.random.default_rng(seed).normal(size=len(S))
+    q /= np.linalg.norm(q)
+    for _ in range(n_iter):
+        z = S @ q
+        z /= np.linalg.norm(z)
+        if np.linalg.norm(z - q) < tol:
+            break
+        q = z
+    return q @ S @ q, q
+
+
+if __name__ == "__main__":
+    from sklearn.datasets import load_digits
+
+    X, _ = load_digits(return_X_y=True)        # 1797 ảnh 8x8, tức 64 chiều
+    pca = PCA(k=64).fit(X)
+    total = np.cumsum(pca.ratio)
+    for r in (0.80, 0.90, 0.95, 0.99):
+        print(f"giữ {r:.0%} phương sai cần k = {np.argmax(total >= r) + 1} chiều")
+
+    pca = PCA(k=10).fit(X)
+    error = np.mean(np.sum((X - pca.inverse_transform(pca.transform(X))) ** 2, axis=1))
+    S = np.cov(X.T, bias=True)
+    dropped = np.sort(np.linalg.eigvalsh(S))[::-1][10:].sum()
+    print("k = 10: sai số khôi phục =", round(error, 4), "| tổng trị riêng bị bỏ =", round(dropped, 4))
+    print("trị riêng lớn nhất:", round(power_method(S)[0], 4), "(lặp lũy thừa)")
+```
+
+```output
+giữ 80% phương sai cần k = 13 chiều
+giữ 90% phương sai cần k = 21 chiều
+giữ 95% phương sai cần k = 29 chiều
+giữ 99% phương sai cần k = 41 chiều
+k = 10: sai số khôi phục = 314.515 | tổng trị riêng bị bỏ = 314.515
+trị riêng lớn nhất: 178.9073 (lặp lũy thừa)
+```
+
+- `np.linalg.svd` trả về `Vt` có mỗi **hàng** là một hướng chính.
+- Sai số khôi phục đúng bằng tổng trị riêng bị bỏ, khớp với công thức ở bài 1.
+- Lặp lũy thừa tìm được trị riêng lớn nhất mà không phải phân tích cả ma trận.
+
+**▸ LDA**
+
+```python title="lda.py"
+import numpy as np
+
+
+class LDA:
+    """Phân tích phân biệt tuyến tính Fisher cho C lớp."""
+
+    def __init__(self, k):
+        self.k = k                                    # tối đa C - 1
+
+    def fit(self, X, y):
+        d, mean = X.shape[1], X.mean(axis=0)
+        S_W, S_B = np.zeros((d, d)), np.zeros((d, d))
+        for c in np.unique(y):
+            Xc = X[y == c]
+            diff = Xc - Xc.mean(axis=0)
+            S_W += diff.T @ diff                      # phân tán trong lớp
+            m = (Xc.mean(axis=0) - mean)[:, None]
+            S_B += len(Xc) * m @ m.T                  # phân tán giữa các lớp
+        eigenvalues, W = np.linalg.eig(np.linalg.solve(S_W, S_B))
+        order = np.argsort(-eigenvalues.real)
+        self.eigenvalues = eigenvalues.real[order]
+        self.W = W.real[:, order[:self.k]]
+        return self
+
+    def transform(self, X):
+        return X @ self.W
+
+
+if __name__ == "__main__":
+    from sklearn.datasets import load_wine
+    from sklearn.model_selection import cross_val_score
+    from sklearn.neighbors import KNeighborsClassifier
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+    from sklearn.decomposition import PCA
+    from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
+
+    X, y = load_wine(return_X_y=True)
+    lda = LDA(k=2).fit(StandardScaler().fit_transform(X), y)
+    print("4 trị riêng đầu:", lda.eigenvalues[:4].round(4))
+
+    # giảm 13 chiều còn 1 chiều rồi phân loại bằng 5-NN
+    for name, reducer in [("PCA", PCA(1)), ("LDA", LinearDiscriminantAnalysis(n_components=1))]:
+        model = make_pipeline(StandardScaler(), reducer, KNeighborsClassifier(5))
+        print(f"{name} còn 1 chiều: accuracy = {cross_val_score(model, X, y, cv=5).mean():.4f}")
+```
+
+```output
+4 trị riêng đầu: [9.0817 4.1285 0.     0.    ]
+PCA còn 1 chiều: accuracy = 0.8437
+LDA còn 1 chiều: accuracy = 0.8821
+```
+
+- Dùng `np.linalg.solve(S_W, S_B)` thay cho việc nghịch đảo $S_W$.
+- Có 3 lớp nên chỉ 2 trị riêng khác 0.
+- Giảm về một chiều rồi phân loại bằng 5-NN: LDA ($0.88$) tốt hơn PCA ($0.84$) vì có dùng nhãn.
+
+**▸ ⚠️ LƯU Ý**
+
+- Phải để PCA, LDA và bộ chuẩn hóa trong cùng `make_pipeline` khi kiểm định chéo. Nếu chạy LDA trên toàn bộ dữ liệu trước rồi mới chia fold thì nhãn của phần kiểm tra đã bị dùng, accuracy sẽ cao giả tạo.
+- `PCA` của scikit-learn chia cho $N - 1$, nên `explained_variance_` lệch với trị riêng ở đây theo tỉ lệ $\frac{N}{N-1}$. Tỉ lệ phương sai `explained_variance_ratio_` thì giống hệt.

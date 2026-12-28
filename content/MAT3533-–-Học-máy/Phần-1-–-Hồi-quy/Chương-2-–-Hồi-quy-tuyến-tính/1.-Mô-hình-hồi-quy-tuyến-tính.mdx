@@ -1,0 +1,71 @@
+---
+title: "1. Mô hình hồi quy tuyến tính"
+author: "Trần Đăng Quang Minh"
+description: "Mô hình hồi quy tuyến tính, phần dư, hàm mất mát bình phương và lý do dùng bình phương sai số khi nhiễu có phân phối chuẩn."
+---
+
+Cho các cặp $(x_n, y_n)$ với $y_n$ là số thực. Tìm hàm tuyến tính dự đoán $y$ từ $x$.
+
+**▸ MÔ HÌNH**
+
+<Formula title="Hàm hồi quy tuyến tính">
+
+$$
+h_\theta(x) = \theta_0 + \theta_1 x_1 + \dots + \theta_d x_d = \theta^T x
+$$
+
+</Formula>
+
+Để viết gọn thành $\theta^T x$, ta thêm $x_0 = 1$ vào đầu mỗi vector $x$. $\theta_0$ gọi là **hệ số tự do** (bias).
+
+- $\theta_j \gt 0$: đặc trưng $j$ tăng thì dự đoán tăng.
+- $\theta_j$ cho biết dự đoán đổi bao nhiêu khi $x_j$ tăng 1 đơn vị, các đặc trưng khác giữ nguyên.
+
+**▸ PHẦN DƯ VÀ HÀM MẤT MÁT**
+
+**Phần dư** của điểm $n$ là $e_n = y_n - h_\theta(x_n)$, tức khoảng cách theo chiều dọc từ điểm đến đường thẳng.
+
+![Đường hồi quy qua tám điểm và các phần dư theo chiều dọc](/content/MAT3533/C2/duong-hoi-quy.svg)
+
+<Formula title="Hàm mất mát bình phương">
+
+$$
+J(\theta) = \frac{1}{2}\sum_{n=1}^{N} \big(h_\theta(x_n) - y_n\big)^2 = \frac{1}{2}\lVert X\theta - y \rVert^2
+$$
+
+</Formula>
+
+Hệ số $\frac{1}{2}$ chỉ để đạo hàm gọn, không làm đổi nghiệm. $X$ là ma trận $N \times (d + 1)$, hàng thứ $n$ là $x_n^T$.
+
+Mỗi bộ $(\theta_0, \theta_1)$ ứng với một đường thẳng. $J$ là hàm lồi theo $\theta$, đường mức là các elip, nên chỉ có một đáy.
+
+![Ba đường thẳng và ba điểm tương ứng trên đường mức của hàm mất mát](/content/MAT3533/C2/mat-j.svg)
+
+**▸ VÌ SAO DÙNG BÌNH PHƯƠNG**
+
+Giả sử dữ liệu sinh ra theo:
+
+$$
+y_n = \theta^T x_n + \varepsilon_n, \qquad \varepsilon_n \sim \mathcal{N}(0, \sigma^2)
+$$
+
+với các $\varepsilon_n$ độc lập nhau.
+
+![Tại mỗi x, giá trị y phân bố chuẩn quanh đường thẳng](/content/MAT3533/C2/nhieu-gauss.svg)
+
+Khi đó $y_n \mid x_n \sim \mathcal{N}(\theta^T x_n, \sigma^2)$. Log-likelihood:
+
+<Formula title="Log-likelihood của hồi quy tuyến tính">
+
+$$
+\ell(\theta) = -\frac{N}{2}\ln(2\pi\sigma^2) - \frac{1}{\sigma^2} \cdot \underbrace{\frac{1}{2}\sum_{n=1}^{N}(y_n - \theta^T x_n)^2}_{J(\theta)}
+$$
+
+</Formula>
+
+Số hạng đầu không chứa $\theta$. Vậy cực đại $\ell(\theta)$ tương đương cực tiểu $J(\theta)$, với mọi $\sigma^2$.
+
+**▸ ⚠️ LƯU Ý**
+
+- "Tuyến tính" là tuyến tính theo $\theta$, không phải theo $x$. Mô hình $\theta_0 + \theta_1 x + \theta_2 x^2$ vẫn là hồi quy tuyến tính, chỉ cần coi $x^2$ là một đặc trưng mới.
+- Bình phương làm các điểm ngoại lai có ảnh hưởng rất lớn. Lệch 10 thì bị phạt gấp 100 lần lệch 1.

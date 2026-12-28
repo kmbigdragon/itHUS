@@ -1,0 +1,201 @@
+---
+title: "1. Perceptron"
+author: "Trần Đăng Quang Minh"
+description: "Mô hình perceptron, thuật toán học PLA, ví dụ cổng AND tính từng bước, điều kiện hội tụ, vì sao không giải được XOR và code Python."
+---
+
+**▸ MÔ HÌNH**
+
+Perceptron là nơ-ron nhân tạo đơn giản nhất: cộng có trọng số rồi lấy dấu.
+
+<Formula title="Perceptron">
+
+$$
+\hat{y} = \operatorname{sgn}(w^T x) = \begin{cases} 1 & \text{khi } w^T x \gt 0 \\ -1 & \text{khi } w^T x \lt 0 \end{cases}
+$$
+
+</Formula>
+
+Với $x = (1, x_1, \dots, x_d)$ và $w = (w_0, w_1, \dots, w_d)$. Nhãn $y \in \{-1, 1\}$.
+
+![Sơ đồ perceptron gồm đầu vào, trọng số, bộ cộng và hàm kích hoạt](/content/MAT3533/C10/perceptron.svg)
+
+Điểm được phân loại đúng khi $y$ và $w^T x$ cùng dấu, tức $y\,w^T x \gt 0$.
+
+**▸ THUẬT TOÁN HỌC (PLA)**
+
+- **Bước 1:** Khởi tạo $w = 0$.
+- **Bước 2:** Duyệt từng điểm. Nếu $y_n w^T x_n \le 0$ (bị sai) thì cập nhật:
+
+<Formula title="Cập nhật perceptron">
+
+$$
+w \leftarrow w + \alpha\,y_n x_n
+$$
+
+</Formula>
+
+- **Bước 3:** Lặp lại đến khi duyệt hết một lượt mà không điểm nào sai.
+
+**Vì sao cập nhật như vậy:** sau khi sửa,
+
+$$
+y_n(w + \alpha y_n x_n)^T x_n = y_n w^T x_n + \alpha\lVert x_n\rVert^2
+$$
+
+nên giá trị $y_n w^T x_n$ tăng lên, tiến về phía đúng. Đây cũng là SGD trên hàm mất mát $J(w) = \sum_{n \text{ sai}} -y_n w^T x_n$.
+
+![Đường phân chia qua các lần cập nhật cho tới khi không còn điểm sai](/content/MAT3533/C10/pla.svg)
+
+**▸ VÍ DỤ: CỔNG AND**
+
+Bốn điểm $(0,0), (0,1), (1,0)$ có nhãn $-1$, điểm $(1,1)$ có nhãn $1$. Lấy $\alpha = 1$, $w = (w_0, w_1, w_2)$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lượt</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Điểm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$y$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$w^T x$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết quả</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$w$ sau đó</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(0,0)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(-1, 0, 0)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(0,1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(-1, 0, 0)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(1,0)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(-1, 0, 0)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(1,1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(0, 1, 1)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(0,0)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(-1, 1, 1)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(0,1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(-2, 1, 0)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(1,0)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(-2, 1, 0)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(1,1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(-1, 2, 1)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Tiếp tục như vậy, sau 18 lần cập nhật được $w = (-4, 3, 2)$, đúng cả bốn điểm.
+
+**▸ HỘI TỤ**
+
+Nếu dữ liệu **tách được tuyến tính** thì PLA dừng sau hữu hạn bước:
+
+<Formula title="Số lần cập nhật tối đa">
+
+$$
+\text{updates} \le \left(\frac{R}{\gamma}\right)^2
+$$
+
+</Formula>
+
+$R$ là độ dài lớn nhất của các $x_n$, $\gamma$ là khoảng cách từ điểm gần nhất tới một siêu phẳng tách đúng (đi qua gốc trong không gian đã thêm $x_0 = 1$). Hai lớp càng sát nhau thì càng lâu.
+
+**▸ BÀI TOÁN XOR**
+
+![Perceptron vẽ được đường cho AND và OR nhưng không có đường nào cho XOR](/content/MAT3533/C10/cong-logic.svg)
+
+XOR bằng 1 khi hai đầu vào khác nhau. Không đường thẳng nào tách được hai lớp này. Cần ghép nhiều perceptron, là nội dung bài sau.
+
+**▸ CODE**
+
+```python title="perceptron.py"
+import numpy as np
+
+
+def perceptron(X, y, lr=1.0, max_epochs=100):
+    """Nhãn y thuộc {-1, 1}. Trả về w (w[0] là hệ số tự do) và lịch sử w."""
+    X = np.column_stack([np.ones(len(X)), X])
+    w = np.zeros(X.shape[1])
+    history = [w.copy()]
+    for _ in range(max_epochs):
+        mistakes = 0
+        for xi, yi in zip(X, y):
+            if yi * (w @ xi) <= 0:         # điểm bị phân loại sai
+                w = w + lr * yi * xi       # kéo đường thẳng về phía đúng
+                history.append(w.copy())
+                mistakes += 1
+        if mistakes == 0:                  # đúng hết thì dừng
+            break
+    return w, history
+
+
+if __name__ == "__main__":
+    X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])
+    for name, y in {"AND": [-1, -1, -1, 1], "OR": [-1, 1, 1, 1],
+                    "XOR": [-1, 1, 1, -1]}.items():
+        w, history = perceptron(X, np.array(y))
+        pred = np.sign(np.column_stack([np.ones(4), X]) @ w).astype(int)
+        print(f"{name:3s} w = {w}, số lần cập nhật = {len(history) - 1}, "
+              f"dự đoán = {pred.tolist()}, đúng hết = {pred.tolist() == y}")
+```
+
+```output
+AND w = [-4.  3.  2.], số lần cập nhật = 18, dự đoán = [-1, -1, -1, 1], đúng hết = True
+OR  w = [-1.  2.  2.], số lần cập nhật = 9, dự đoán = [-1, 1, 1, 1], đúng hết = True
+XOR w = [0. 0. 0.], số lần cập nhật = 400, dự đoán = [0, 0, 0, 0], đúng hết = False
+```
+
+Với XOR, thuật toán cập nhật mãi không dừng, chỉ kết thúc vì chạm giới hạn 100 lượt.
+
+**▸ ⚠️ LƯU Ý**
+
+- Nghiệm phụ thuộc vào điểm khởi đầu và thứ tự duyệt. PLA dừng ngay khi tìm được **một** đường đúng, không quan tâm đường đó có sát một lớp hay không. SVM (Chương 5) giải quyết việc này.
+- Dữ liệu không tách được thì dùng **pocket algorithm**: lưu lại $w$ có ít lỗi nhất từng gặp.

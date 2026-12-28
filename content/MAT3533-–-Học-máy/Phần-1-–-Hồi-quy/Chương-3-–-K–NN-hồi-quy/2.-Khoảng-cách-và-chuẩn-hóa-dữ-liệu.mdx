@@ -1,0 +1,118 @@
+---
+title: "2. Khoảng cách và chuẩn hóa dữ liệu"
+author: "Trần Đăng Quang Minh"
+description: "Khoảng cách Euclid, Manhattan, Chebyshev, Minkowski dùng trong K-NN, chuẩn hóa z-score và min-max, ví dụ chuẩn hóa làm đổi giá nhà dự đoán."
+---
+
+K-NN chỉ dựa vào khoảng cách, nên đo khoảng cách thế nào quyết định gần như toàn bộ kết quả.
+
+**▸ ĐỘ ĐO KHOẢNG CÁCH**
+
+<Formula title="Khoảng cách Minkowski">
+
+$$
+d_p(x, z) = \left(\sum_{i=1}^{d}\lvert x_i - z_i\rvert^p\right)^{1/p}
+$$
+
+</Formula>
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tên</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$p$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Công thức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Từ $(2, 3)$ tới $(5, 7)$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Manhattan</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sum_i \lvert x_i - z_i\rvert$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3 + 4 = 7$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Euclid</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sqrt{\sum_i (x_i - z_i)^2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sqrt{9 + 16} = 5$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chebyshev</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\infty$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\max_i \lvert x_i - z_i\rvert$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\max(3, 4) = 4$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+![Tập các điểm cách gốc 1 đơn vị theo ba độ đo khác nhau](/content/MAT3533/C3/do-do.svg)
+
+Không biết chọn gì thì dùng Euclid. Manhattan ít bị ảnh hưởng hơn khi một đặc trưng có giá trị lạ.
+
+**▸ VÌ SAO PHẢI CHUẨN HÓA**
+
+Căn nhà cần đoán giá: 5 năm tuổi, cách trung tâm 3130 m. Xét hai căn đã bán:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Căn</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tuổi (năm)</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách trung tâm (m)</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Giá (tỷ)</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khoảng cách khi để nguyên</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sau khi chuẩn hóa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Nhà mới</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5.0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">130.0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**0.48**</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Nhà cũ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">28</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3150</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**30.5**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.72</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+![Láng giềng gần nhất và giá dự đoán đổi hẳn sau khi chuẩn hóa](/content/MAT3533/C3/chuan-hoa.svg)
+
+Để nguyên thì chênh 100 m bị coi là lớn hơn chênh 23 năm, nên căn nhà cũ thành "gần nhất". Dự đoán là 2.6 tỷ cho một căn mới 5 năm. Chuẩn hóa xong thì dự đoán là 5.0 tỷ.
+
+<Formula title="Hai cách chuẩn hóa">
+
+$$
+\text{z-score: } x' = \frac{x - \mu}{\sigma}, \qquad \text{min-max: } x' = \frac{x - x_{\min}}{x_{\max} - x_{\min}}
+$$
+
+</Formula>
+
+- **z-score** cho trung bình 0, độ lệch chuẩn 1. Nên dùng mặc định.
+- **min-max** đưa về $[0, 1]$, nhưng một điểm ngoại lai có thể ép mọi điểm khác vào một góc.
+
+**Tính thử:** sáu căn trong hình có tuổi trung bình $16.33$, độ lệch chuẩn $13.37$. Khoảng cách tới trung tâm có trung bình $3091.67$, độ lệch chuẩn $303.34$. Chênh lệch giữa căn cần đoán và nhà mới sau khi chuẩn hóa là:
+
+$$
+\sqrt{\left(\frac{5 - 2}{13.37}\right)^2 + \left(\frac{3130 - 3000}{303.34}\right)^2} \approx \sqrt{0.050 + 0.184} \approx 0.48
+$$
+
+**▸ ⚠️ LƯU Ý**
+
+- $\mu$, $\sigma$, $x_{\min}$, $x_{\max}$ chỉ được tính trên tập train, rồi áp dụng cho validation và test.
+- Khi kiểm định chéo, phải tính lại bộ chuẩn hóa trong từng fold.
+- Đặc trưng rời rạc như màu sắc, quận huyện nên đổi sang one-hot trước khi tính khoảng cách.

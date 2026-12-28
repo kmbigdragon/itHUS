@@ -1,0 +1,156 @@
+---
+title: "2. Precision, recall và F1"
+author: "Trần Đăng Quang Minh"
+description: "Công thức precision, recall, F1, F-beta, cách đổi ngưỡng và cách tính trung bình macro, micro, weighted cho bài toán nhiều lớp."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Precision và recall">
+
+$$
+\text{Precision} = \frac{TP}{TP + FP}, \qquad \text{Recall} = \frac{TP}{TP + FN}
+$$
+
+</Formula>
+
+- **Precision:** trong những mẫu bị đoán là dương, bao nhiêu phần đúng? Thấp nghĩa là báo nhầm nhiều.
+- **Recall:** trong những mẫu thật sự dương, tìm ra được bao nhiêu phần? Thấp nghĩa là bỏ sót nhiều.
+
+![Precision nhìn trong vòng tròn dự đoán, recall nhìn trong nửa thật sự dương](/content/MAT3533/C11/precision-recall.svg)
+
+**▸ F1**
+
+Trung bình điều hòa của precision và recall:
+
+<Formula title="F1 và F-beta">
+
+$$
+F_1 = \frac{2PR}{P + R} = \frac{2TP}{2TP + FP + FN}, \qquad F_\beta = \frac{(1 + \beta^2)PR}{\beta^2 P + R}
+$$
+
+</Formula>
+
+Trung bình điều hòa nghiêng về số nhỏ hơn. Ví dụ $P = 1$, $R = 0.01$: trung bình cộng là $0.505$, còn $F_1 \approx 0.02$. Muốn $F_1$ cao thì cả hai phải cao.
+
+- $\beta \gt 1$: coi trọng recall hơn. Hay dùng $F_2$.
+- $\beta \lt 1$: coi trọng precision hơn. Hay dùng $F_{0.5}$.
+
+**▸ VÍ DỤ**
+
+Xét nghiệm ở bài trước: $TP = 13$, $FP = 17$, $FN = 20$.
+
+- Precision $= 13/30 \approx 0.433$.
+- Recall $= 13/33 \approx 0.394$.
+- $F_1 = 26/63 \approx 0.413$.
+
+Ba số này cho thấy mô hình kém, điều mà accuracy $0.963$ đã che mất.
+
+**▸ ĐỔI NGƯỠNG**
+
+![Ngưỡng thấp bắt được nhiều nhưng báo nhầm nhiều, ngưỡng cao thì ngược lại](/content/MAT3533/C11/nguong.svg)
+
+- Hạ ngưỡng: đoán dương nhiều hơn. Recall tăng, precision thường giảm.
+- Nâng ngưỡng: đoán dương dè dặt hơn. Precision thường tăng, recall giảm.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tình huống</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sợ nhất</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ưu tiên</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sàng lọc bệnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bỏ sót người bệnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Recall</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Lọc thư rác</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Xóa nhầm thư quan trọng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Precision</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phát hiện gian lận</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bỏ sót, nhưng cũng không chặn nhầm quá nhiều</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$F_1$ hoặc $F_2$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ NHIỀU LỚP**
+
+Với mỗi lớp, coi lớp đó là dương, các lớp còn lại là âm.
+
+<Formula title="Precision và recall của lớp k">
+
+$$
+P_k = \frac{M_{kk}}{\sum_i M_{ik}}, \qquad R_k = \frac{M_{kk}}{\sum_j M_{kj}}
+$$
+
+</Formula>
+
+![Precision của lớp b chia theo cột, recall của lớp b chia theo hàng](/content/MAT3533/C11/nhieu-lop.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lớp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số mẫu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Precision</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Recall</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$F_1$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">a</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">53</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$50/108 = 0.463$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$50/53 = 0.943$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.621</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">b</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">35</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$8/13 = 0.615$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$8/35 = 0.229$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.333</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">c</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">26</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4/4 = 1.000$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4/26 = 0.154$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.267</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">d</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">13</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1/2 = 0.500$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1/13 = 0.077$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.133</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Mô hình này đoán lớp a gần như mọi lúc: recall của a rất cao, các lớp khác rất thấp.
+
+**▸ GỘP CÁC LỚP THÀNH MỘT SỐ**
+
+- **Macro:** trung bình cộng của các lớp. Lớp nhỏ và lớp lớn có vai trò như nhau. Ở đây macro $F_1 = 0.339$.
+- **Weighted:** trung bình có trọng số là số mẫu của lớp. Ở đây là $0.419$.
+- **Micro:** cộng dồn TP, FP, FN của mọi lớp rồi mới tính. Khi mỗi mẫu có đúng một nhãn, micro precision, micro recall và micro $F_1$ đều bằng accuracy, ở đây là $0.496$.
+
+Dữ liệu lệch lớp mà lớp hiếm cũng quan trọng thì nhìn macro.
+
+**▸ ⚠️ LƯU Ý**
+
+- Đảo vai trò dương và âm thì precision, recall đổi theo. Luôn nói rõ lớp nào là dương.
+- Mô hình không đoán mẫu nào là dương thì precision có dạng $0/0$. scikit-learn quy ước là 0 và báo cảnh báo.

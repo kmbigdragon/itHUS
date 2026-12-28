@@ -1,0 +1,133 @@
+---
+title: "1. Mô hình hồi quy logistic"
+author: "Trần Đăng Quang Minh"
+description: "Hàm sigmoid, mô hình xác suất, ngưỡng 0.5 và biên quyết định tuyến tính của hồi quy logistic, kèm ví dụ tính xác suất."
+---
+
+Bài toán phân loại hai lớp: $y \in \{0, 1\}$. Ví dụ: email là thư rác (1) hay không (0).
+
+**Vì sao không dùng hồi quy tuyến tính:** $\theta^T x$ nhận mọi giá trị thực, còn ta cần một xác suất nằm trong $[0, 1]$. Cách làm là đưa $\theta^T x$ qua một hàm ép về khoảng $(0, 1)$.
+
+**▸ HÀM SIGMOID**
+
+<Formula title="Hàm sigmoid và đạo hàm">
+
+$$
+\sigma(z) = \frac{1}{1 + e^{-z}}, \qquad \sigma'(z) = \sigma(z)\big(1 - \sigma(z)\big)
+$$
+
+</Formula>
+
+![Đồ thị hàm sigmoid và đạo hàm của nó](/content/MAT3533/C4/sigmoid.svg)
+
+- $\sigma(0) = 0.5$, $\sigma(z) \to 1$ khi $z \to +\infty$, $\sigma(z) \to 0$ khi $z \to -\infty$.
+- $\sigma(-z) = 1 - \sigma(z)$.
+- Đạo hàm lớn nhất là $0.25$ tại $z = 0$. Ở hai đầu, đạo hàm gần bằng 0.
+
+**Chứng minh công thức đạo hàm:**
+
+$$
+\sigma'(z) = \frac{e^{-z}}{(1 + e^{-z})^2} = \frac{1}{1 + e^{-z}} \cdot \frac{e^{-z}}{1 + e^{-z}} = \sigma(z)\big(1 - \sigma(z)\big)
+$$
+
+**▸ MÔ HÌNH**
+
+<Formula title="Hồi quy logistic">
+
+$$
+h_\theta(x) = P(y = 1 \mid x) = \sigma(\theta^T x), \qquad P(y = 0 \mid x) = 1 - h_\theta(x)
+$$
+
+</Formula>
+
+Viết gộp hai trường hợp:
+
+$$
+P(y \mid x) = h_\theta(x)^{\,y}\,\big(1 - h_\theta(x)\big)^{1 - y}
+$$
+
+**▸ BIÊN QUYẾT ĐỊNH**
+
+Đoán $\hat{y} = 1$ khi $h_\theta(x) \ge 0.5$. Vì sigmoid tăng và $\sigma(0) = 0.5$ nên:
+
+<Formula title="Quy tắc phân loại">
+
+$$
+\hat{y} = 1 \iff \theta^T x \ge 0
+$$
+
+</Formula>
+
+Biên quyết định là siêu phẳng $\theta^T x = 0$, nên hồi quy logistic là bộ phân loại **tuyến tính**.
+
+![Biên quyết định và các đường đồng xác suất 0.1, 0.5, 0.9](/content/MAT3533/C4/bien-quyet-dinh.svg)
+
+Các đường cùng xác suất đều song song với biên. Càng xa biên, mô hình càng chắc chắn.
+
+**▸ VÍ DỤ**
+
+Mô hình đoán khả năng đỗ theo số giờ học: $\theta = (-4, 1.6)$, tức $z = -4 + 1.6x$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số giờ $x$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$z$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$P(y = 1 \mid x)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dự đoán</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−2.4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.083</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Trượt</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−0.8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.310</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Trượt</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.500</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đúng trên biên</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.690</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đỗ</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.917</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đỗ</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ Ý NGHĨA HỆ SỐ**
+
+Từ $h = \sigma(\theta^T x)$ suy ra:
+
+<Formula title="Log của tỉ số cược (log-odds)">
+
+$$
+\ln\frac{P(y = 1 \mid x)}{P(y = 0 \mid x)} = \theta^T x
+$$
+
+</Formula>
+
+Khi $x_j$ tăng 1 đơn vị, tỉ số cược nhân thêm $e^{\theta_j}$. Ở ví dụ trên, học thêm 1 giờ thì tỉ số đỗ trên trượt tăng $e^{1.6} \approx 4.95$ lần.
+
+**▸ ⚠️ LƯU Ý**
+
+- Ngưỡng 0.5 không bắt buộc. Nếu bỏ sót lớp 1 nguy hiểm hơn (chẩn đoán bệnh) thì hạ ngưỡng xuống. Xem Chương 11.
+- Nếu ranh giới thật bị cong, có thể thêm đặc trưng như $x_1^2$, $x_1 x_2$ rồi vẫn dùng hồi quy logistic.

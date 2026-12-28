@@ -1,0 +1,109 @@
+---
+title: "1. Định lý Bayes và giả thiết độc lập"
+author: "Trần Đăng Quang Minh"
+description: "Định lý Bayes, xác suất tiên nghiệm, hậu nghiệm, giả thiết độc lập có điều kiện của Naive Bayes và mẹo dùng log để tránh số quá nhỏ."
+---
+
+**▸ ĐỊNH LÝ BAYES**
+
+<Formula title="Định lý Bayes">
+
+$$
+P(c \mid x) = \frac{P(x \mid c)\,P(c)}{P(x)}, \qquad P(x) = \sum_{c'} P(x \mid c')\,P(c')
+$$
+
+</Formula>
+
+- $P(c)$: **tiên nghiệm** (prior), xác suất của lớp khi chưa nhìn dữ liệu.
+- $P(x \mid c)$: **likelihood**, xác suất thấy $x$ nếu biết lớp là $c$.
+- $P(c \mid x)$: **hậu nghiệm** (posterior), xác suất của lớp sau khi thấy $x$.
+- $P(x)$: hằng số chuẩn hóa, như nhau với mọi lớp.
+
+**▸ VÍ DỤ**
+
+Trong 1000 email có 300 thư rác. 120 thư rác có từ "giảm giá", 35 thư thường cũng có từ này. Một email mới có từ "giảm giá", xác suất nó là thư rác là bao nhiêu?
+
+![Cây tần số của 1000 email theo loại thư và từ giảm giá](/content/MAT3533/C9/dinh-ly-bayes.svg)
+
+- **Bước 1:** $P(\text{spam}) = 0.3$, $P(\text{ham}) = 0.7$.
+- **Bước 2:** $P(w \mid \text{spam}) = 120/300 = 0.4$, $P(w \mid \text{ham}) = 35/700 = 0.05$.
+- **Bước 3:** Áp dụng công thức:
+
+$$
+P(\text{spam} \mid w) = \frac{0.4 \cdot 0.3}{0.4 \cdot 0.3 + 0.05 \cdot 0.7} = \frac{0.12}{0.155} \approx 0.774
+$$
+
+**▸ PHÂN LOẠI BẰNG BAYES**
+
+Chọn lớp có hậu nghiệm lớn nhất. Vì $P(x)$ không phụ thuộc $c$ nên bỏ được:
+
+$$
+\hat{c} = \arg\max_c P(c \mid x) = \arg\max_c P(x \mid c)\,P(c)
+$$
+
+Khó ở chỗ $P(x \mid c)$ với $x$ nhiều chiều. Nếu có 20 đặc trưng nhị phân thì mỗi lớp cần ước lượng $2^{20} - 1$, hơn 1 triệu xác suất.
+
+**▸ GIẢ THIẾT NAIVE**
+
+Giả sử khi đã biết lớp, các đặc trưng **độc lập** với nhau:
+
+<Formula title="Mô hình Naive Bayes">
+
+$$
+P(x \mid c) = \prod_{i=1}^{d} P(x_i \mid c) \quad\Longrightarrow\quad \hat{c} = \arg\max_c P(c)\prod_{i=1}^{d} P(x_i \mid c)
+$$
+
+</Formula>
+
+Giờ mỗi lớp chỉ cần 20 xác suất thay vì hơn 1 triệu.
+
+Giả thiết này hiếm khi đúng. Trong thư rác, "trúng" và "thưởng" hay đi cùng nhau. Vậy mà mô hình vẫn phân loại tốt, vì chỉ cần lớp đúng có điểm **lớn nhất**, không cần xác suất chính xác.
+
+**▸ DÙNG LOG**
+
+Tích của hàng trăm số nhỏ hơn 1 sẽ bị máy tính làm tròn về 0. Lấy log để đổi tích thành tổng:
+
+<Formula title="Dạng log">
+
+$$
+\hat{c} = \arg\max_c \left[\ln P(c) + \sum_{i=1}^{d}\ln P(x_i \mid c)\right]
+$$
+
+</Formula>
+
+**▸ BA BIẾN THỂ**
+
+Khác nhau ở cách chọn $P(x_i \mid c)$:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Biến thể</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đặc trưng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Categorical, Bernoulli</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Rời rạc hoặc có/không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thời tiết, có chứa từ hay không</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Multinomial</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Số lần đếm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Số lần mỗi từ xuất hiện trong văn bản</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Gaussian</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Số thực</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chiều dài cánh hoa, chiều cao</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+Xác suất mà Naive Bayes trả về thường quá gần 0 hoặc 1, vì nó đếm lặp các đặc trưng liên quan với nhau. Hãy tin thứ tự các lớp, đừng tin con số.

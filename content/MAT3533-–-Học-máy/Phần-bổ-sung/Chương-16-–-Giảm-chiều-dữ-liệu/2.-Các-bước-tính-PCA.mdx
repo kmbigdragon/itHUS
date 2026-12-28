@@ -1,0 +1,97 @@
+---
+title: "2. Các bước tính PCA"
+author: "Trần Đăng Quang Minh"
+description: "Sáu bước tính PCA, ví dụ sáu điểm hai chiều giải tay từ trung bình, hiệp phương sai, trị riêng đến kết quả chiếu và cách chọn số chiều k."
+---
+
+**▸ THUẬT TOÁN**
+
+- **Bước 1:** Tính trung bình $\bar{x}$.
+- **Bước 2:** Trừ trung bình: $\hat{x}_n = x_n - \bar{x}$.
+- **Bước 3:** Tính ma trận hiệp phương sai $S$.
+- **Bước 4:** Tính trị riêng, vector riêng (độ dài 1) của $S$, xếp theo trị riêng giảm dần.
+- **Bước 5:** Chọn $k$, lấy $k$ vector riêng đầu làm $U_k$.
+- **Bước 6:** Chiếu: $z_n = U_k^T\hat{x}_n$.
+
+**▸ MINH HỌA TỪNG BƯỚC**
+
+Sáu điểm: $(1,1), (2,3), (3,2), (4,5), (5,4), (6,6)$. Giảm từ 2 chiều xuống 1 chiều.
+
+![Bốn bước PCA: dữ liệu, trừ trung bình, hai vector riêng, hình chiếu](/content/MAT3533/C16/pca-cac-buoc.svg)
+
+- **Bước 1:** $\bar{x} = (3.5;\ 3.5)$.
+- **Bước 2:** Sau khi trừ: $(-2.5, -2.5), (-1.5, -0.5), (-0.5, -1.5), (0.5, 1.5), (1.5, 0.5), (2.5, 2.5)$.
+- **Bước 3:** Tổng bình phương mỗi cột là $17.5$, tổng tích hai cột là $15.5$. Chia cho 6:
+
+$$
+S = \begin{bmatrix} 2.9167 & 2.5833 \\ 2.5833 & 2.9167 \end{bmatrix}
+$$
+
+- **Bước 4:** Giải $\det(S - \lambda I) = (2.9167 - \lambda)^2 - 2.5833^2 = 0$:
+
+$$
+\lambda_1 = 2.9167 + 2.5833 = 5.5, \qquad \lambda_2 = 2.9167 - 2.5833 = 0.3333
+$$
+
+$$
+u_1 = \frac{1}{\sqrt{2}}(1, 1) \approx (0.7071;\ 0.7071), \qquad u_2 = \frac{1}{\sqrt{2}}(1, -1)
+$$
+
+- **Bước 5:** Giữ $u_1$, tức $k = 1$.
+- **Bước 6:** $z_n = 0.7071\,(\hat{x}_{n1} + \hat{x}_{n2})$:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Điểm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$(1,1)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$(2,3)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$(3,2)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$(4,5)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$(5,4)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$(6,6)$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$z$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−3.536</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−1.414</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−1.414</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.414</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.414</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3.536</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Phương sai giữ lại:** $5.5/(5.5 + 0.3333) \approx 94.3\%$.
+
+**Khôi phục điểm** $(2, 3)$**:** $\tilde{x} = -1.414\,u_1 + \bar{x} = (2.5;\ 2.5)$. Sai số bình phương $0.25 + 0.25 = 0.5$.
+
+**Kiểm tra:** bốn điểm giữa mỗi điểm sai $0.5$, hai điểm đầu cuối không sai. Trung bình $4\cdot0.5/6 = 0.3333 = \lambda_2$.
+
+**▸ CHỌN SỐ CHIỀU**
+
+<Formula title="Tỉ lệ phương sai giữ lại">
+
+$$
+r_k = \frac{\sum_{i=1}^{k}\lambda_i}{\sum_{i=1}^{d}\lambda_i}
+$$
+
+</Formula>
+
+Chọn $k$ nhỏ nhất sao cho $r_k$ đạt mức mong muốn, thường là 90% đến 99%.
+
+![Tỉ lệ phương sai giữ lại theo số chiều trên ảnh chữ số](/content/MAT3533/C16/chon-k.svg)
+
+Ảnh chữ số 64 chiều chỉ cần 21 chiều là giữ được 90% phương sai.
+
+![Ảnh chữ số 3 và 8 khôi phục từ 2, 5, 10, 20 và 40 chiều](/content/MAT3533/C16/khoi-phuc-anh.svg)
+
+**▸ ⚠️ LƯU Ý**
+
+- Nếu $u$ là vector riêng thì $-u$ cũng vậy. Hai chương trình có thể cho $z$ ngược dấu nhau mà vẫn đều đúng.
+- Khi có tập test, dùng $\bar{x}$ và $U_k$ tính từ tập train để chiếu tập test.

@@ -1,0 +1,122 @@
+---
+title: "2. Mạng nơ-ron nhiều tầng"
+author: "Trần Đăng Quang Minh"
+description: "Cấu trúc mạng nơ-ron nhiều tầng, cách giải XOR bằng hai tầng, ký hiệu trọng số, đếm tham số và các hàm kích hoạt sigmoid, tanh, ReLU."
+---
+
+**▸ GIẢI XOR BẰNG HAI TẦNG**
+
+XOR đúng khi **có ít nhất một** đầu vào bằng 1 (OR) **và không phải cả hai** cùng bằng 1 (NAND).
+
+![Mạng hai tầng ghép NAND và OR để ra XOR, kèm bảng giá trị](/content/MAT3533/C10/xor.svg)
+
+- Nút $h_1 = \operatorname{sgn}(3 - 2x_1 - 2x_2)$ là NAND.
+- Nút $h_2 = \operatorname{sgn}(2x_1 + 2x_2 - 1)$ là OR.
+- Đầu ra $\hat{y} = \operatorname{sgn}(h_1 + h_2 - 1)$ là AND của hai nút trên.
+
+Mỗi nút ẩn vẽ một đường thẳng. Tầng ra ghép các đường lại thành vùng phức tạp hơn.
+
+**▸ CẤU TRÚC VÀ KÝ HIỆU**
+
+- **Tầng vào** (tầng 0): dữ liệu $x$.
+- **Tầng ẩn:** các tầng ở giữa.
+- **Tầng ra** (tầng $L$): dự đoán $\hat{y}$.
+
+Khi nói mạng có $L$ tầng, ta không đếm tầng vào.
+
+![Mạng 3-4-4-2 với tên các tầng, một trọng số được đánh dấu và cỡ các ma trận](/content/MAT3533/C10/ky-hieu.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ký hiệu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ý nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$d^{(l)}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Số nút của tầng $l$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$w_{ij}^{(l)}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Trọng số từ nút $i$ của tầng $l-1$ đến nút $j$ của tầng $l$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$W^{(l)}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ma trận cỡ $d^{(l-1)} \times d^{(l)}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$b^{(l)}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Vector hệ số tự do, $d^{(l)}$ phần tử</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$z^{(l)}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tổng có trọng số, trước khi kích hoạt</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$a^{(l)}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đầu ra của tầng $l$, sau khi kích hoạt. $a^{(0)} = x$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Đếm tham số** của mạng 3–4–4–2: $(3\cdot4 + 4) + (4\cdot4 + 4) + (4\cdot2 + 2) = 16 + 20 + 10 = 46$.
+
+**▸ HÀM KÍCH HOẠT**
+
+<Formula title="Tính toán ở một tầng">
+
+$$
+z^{(l)} = W^{(l)T}a^{(l-1)} + b^{(l)}, \qquad a^{(l)} = f(z^{(l)})
+$$
+
+</Formula>
+
+$f$ phải **phi tuyến**. Nếu $f(z) = z$ thì hai tầng liên tiếp $W_2^T(W_1^T x) = (W_1 W_2)^T x$ chỉ tương đương một tầng, thêm bao nhiêu tầng cũng vẫn là mô hình tuyến tính.
+
+![Đồ thị sigmoid, tanh, ReLU cùng đạo hàm](/content/MAT3533/C10/kich-hoat.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hàm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Công thức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đạo hàm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhận xét</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sigmoid</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{1}{1 + e^{-z}}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a(1 - a)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ra $(0, 1)$. Đạo hàm tối đa 0.25</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Tanh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{e^z - e^{-z}}{e^z + e^{-z}}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1 - a^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ra $(-1, 1)$, trung bình quanh 0</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">ReLU</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\max(0, z)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1 nếu $z \gt 0$, 0 nếu $z \lt 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tính nhanh, hay dùng nhất cho tầng ẩn</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ MẠNG BIỂU DIỄN ĐƯỢC NHỮNG GÌ**
+
+Mạng có một tầng ẩn với đủ nhiều nút và hàm kích hoạt phi tuyến phù hợp có thể xấp xỉ mọi hàm liên tục trên miền đóng, bị chặn với sai số nhỏ tùy ý. Kết quả này chỉ nói mạng đó **tồn tại**, không nói cách tìm trọng số hay cần bao nhiêu nút.
+
+**▸ ⚠️ LƯU Ý**
+
+- Có nơi viết $W^{(l)}$ theo chiều chuyển vị, tức cỡ $d^{(l)} \times d^{(l-1)}$. Khi đó công thức là $z = Wa + b$. Luôn kiểm tra cỡ ma trận trước khi nhân.
+- ReLU có thể bị "chết": nếu $z \lt 0$ với mọi dữ liệu thì đạo hàm luôn bằng 0, nút đó không học nữa. **Leaky ReLU** $\max(0.01z, z)$ tránh được việc này.

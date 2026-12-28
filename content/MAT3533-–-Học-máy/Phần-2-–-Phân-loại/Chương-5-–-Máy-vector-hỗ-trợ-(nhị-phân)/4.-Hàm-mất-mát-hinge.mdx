@@ -1,0 +1,118 @@
+---
+title: "4. Hàm mất mát hinge"
+author: "Trần Đăng Quang Minh"
+description: "Viết SVM lề mềm thành bài toán không ràng buộc với hinge loss, so với hồi quy logistic, thuật toán SGD Pegasos và code Python."
+---
+
+**▸ BỎ RÀNG BUỘC**
+
+Với $w, w_0$ cố định, $\xi_n$ nhỏ nhất thỏa hai ràng buộc $\xi_n \ge 0$ và $\xi_n \ge 1 - y_n f(x_n)$ là:
+
+<Formula title="Hinge loss">
+
+$$
+\xi_n = \max\big(0,\ 1 - y_n f(x_n)\big), \qquad f(x) = w^T x + w_0
+$$
+
+</Formula>
+
+Thay vào thì SVM lề mềm thành bài toán không ràng buộc:
+
+<Formula title="SVM dạng hinge loss">
+
+$$
+\min_{w, w_0}\ \frac{1}{N}\sum_{n=1}^{N}\max\big(0,\ 1 - y_n f(x_n)\big) + \frac{\beta}{2}\lVert w\rVert^2
+$$
+
+</Formula>
+
+Hai dạng tương đương khi $C = \dfrac{1}{N\beta}$. $C$ lớn ứng với điều chuẩn $\beta$ nhỏ.
+
+**▸ SO VỚI HỒI QUY LOGISTIC**
+
+![Hinge loss, logistic loss và mất mát 0-1 theo giá trị y nhân f(x)](/content/MAT3533/C5/hinge.svg)
+
+Đặt $m = y f(x)$, $m \gt 0$ là phân loại đúng.
+
+- **0–1 loss:** đếm số điểm sai. Không tối ưu được bằng gradient.
+- **Hinge:** bằng 0 khi $m \ge 1$. Điểm đã đúng và ở xa thì không ảnh hưởng nữa, nhờ vậy chỉ vài vector hỗ trợ quyết định nghiệm.
+- **Logistic:** luôn dương, mọi điểm đều có ảnh hưởng. Đổi lại, cho được xác suất.
+
+**▸ THUẬT TOÁN SGD (PEGASOS)**
+
+Hinge không có đạo hàm tại $m = 1$, nhưng có **dưới gradient**. Với một điểm:
+
+$$
+\nabla_w = \begin{cases} \beta w - y_n x_n & \text{khi } y_n f(x_n) \lt 1 \\ \beta w & \text{khi } y_n f(x_n) \ge 1 \end{cases}
+$$
+
+- **Bước 1:** Khởi tạo $w = 0$, $w_0 = 0$.
+- **Bước 2:** Lấy ngẫu nhiên điểm $n$, bước học $\alpha_t$ giảm dần, cỡ $\dfrac{1}{\beta t}$.
+- **Bước 3:** Co lại: $w \leftarrow (1 - \alpha_t\beta)w$.
+- **Bước 4:** Nếu $y_n f(x_n) \lt 1$ (tính bằng $w$ cũ) thì cộng thêm: $w \leftarrow w + \alpha_t y_n x_n$, $w_0 \leftarrow w_0 + \alpha_t y_n$.
+- **Bước 5:** Lặp nhiều epoch.
+
+**Ví dụ một bước:** $w = (0, 0)$, $w_0 = 0$, $\alpha = 0.1$, điểm $x = (2, 1)$ nhãn $1$. Ta có $y f(x) = 0 \lt 1$ nên $w = (0.2;\ 0.1)$, $w_0 = 0.1$. Giá trị mới $y f(x) = 0.4 + 0.1 + 0.1 = 0.6$, đã tiến gần tới 1.
+
+**▸ CODE**
+
+Trong code, $\beta$ là `lam`. Bước học lấy $\dfrac{1}{\beta(t + 100)}$ để những bước đầu không quá lớn.
+
+```python title="svm_sgd.py"
+import numpy as np
+
+
+def svm_sgd(X, y, lam=0.01, epochs=100, seed=0):
+    """Cực tiểu hóa trung bình hinge loss + lam/2 ||w||^2 bằng SGD (Pegasos)."""
+    rng = np.random.default_rng(seed)
+    w, w0, t = np.zeros(X.shape[1]), 0.0, 0
+    for _ in range(epochs):
+        for i in rng.permutation(len(X)):
+            t += 1
+            lr = 1 / (lam * (t + 100))         # bước học giảm dần
+            violated = y[i] * (w @ X[i] + w0) < 1
+            w *= 1 - lr * lam                  # phần điều chuẩn, luôn có
+            if violated:                       # điểm nằm trong lề hoặc bị sai
+                w += lr * y[i] * X[i]
+                w0 += lr * y[i]
+    return w, w0
+
+
+if __name__ == "__main__":
+    from sklearn.datasets import load_breast_cancer
+    from sklearn.model_selection import train_test_split
+    from sklearn.preprocessing import StandardScaler
+    from sklearn.svm import SVC
+
+    X, y = load_breast_cancer(return_X_y=True)
+    y = 2 * y - 1
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.3, random_state=42, stratify=y)
+    scaler = StandardScaler().fit(X_train)
+    X_train, X_test = scaler.transform(X_train), scaler.transform(X_test)
+
+    lam = 0.01
+    w, w0 = svm_sgd(X_train, y_train, lam)
+    hinge = np.maximum(0, 1 - y_train * (X_train @ w + w0)).mean()
+    print("hàm mục tiêu  =", round(hinge + lam / 2 * w @ w, 4))
+    print("accuracy test =", round(np.mean(np.sign(X_test @ w + w0) == y_test), 4))
+
+    # SVC cực tiểu hóa C * tổng hinge + 1/2 ||w||^2, nên C = 1 / (N * lam)
+    sk = SVC(kernel="linear", C=1 / (len(X_train) * lam)).fit(X_train, y_train)
+    hinge = np.maximum(0, 1 - y_train * sk.decision_function(X_train)).mean()
+    print("sklearn       =", round(hinge + lam / 2 * np.sum(sk.coef_ ** 2), 4),
+          round(sk.score(X_test, y_test), 4))
+```
+
+```output
+hàm mục tiêu  = 0.0592
+accuracy test = 0.9766
+sklearn       = 0.0589 0.9766
+```
+
+Hàm mục tiêu của SGD ($0.0592$) sát với nghiệm chính xác ($0.0589$), accuracy như nhau.
+
+**▸ ⚠️ LƯU Ý**
+
+- Cách này hợp với dữ liệu rất nhiều điểm: mỗi bước chỉ tốn $O(d)$, trong khi giải QP tốn khoảng $O(N^2)$ đến $O(N^3)$.
+- Đổi giữa $C$ và $\beta$ phải để ý hàm mục tiêu dùng **tổng** hay **trung bình** hinge. Dùng tổng thì $C = 1/\beta$, dùng trung bình thì $C = 1/(N\beta)$.

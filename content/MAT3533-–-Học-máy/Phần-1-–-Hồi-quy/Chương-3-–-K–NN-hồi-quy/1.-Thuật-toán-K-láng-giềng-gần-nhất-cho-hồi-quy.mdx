@@ -1,0 +1,107 @@
+---
+title: "1. Thuật toán K láng giềng gần nhất cho hồi quy"
+author: "Trần Đăng Quang Minh"
+description: "Thuật toán K-NN hồi quy: tính khoảng cách, chọn K điểm gần nhất, lấy trung bình thường và trung bình có trọng số, ví dụ đoán giá nhà từng bước."
+---
+
+**Ý tưởng:** các điểm gần nhau thường có giá trị $y$ gần nhau. Muốn đoán giá một căn nhà, hãy xem các căn giống nó nhất đã bán bao nhiêu rồi lấy trung bình.
+
+Hồi quy tuyến tính phải giả sử quan hệ là đường thẳng. K-NN không giả sử gì về hình dạng. Nó cũng không có bước huấn luyện, chỉ lưu dữ liệu lại, mọi tính toán dồn vào lúc dự đoán. Vì vậy nó còn được gọi là **học lười** (lazy learning).
+
+**▸ THUẬT TOÁN**
+
+- **Bước 1:** Tính khoảng cách từ điểm mới $q$ tới mọi điểm trong tập train.
+- **Bước 2:** Lấy K điểm có khoảng cách nhỏ nhất, gọi tập này là $\mathcal{N}_K(q)$.
+- **Bước 3:** Dự đoán bằng trung bình các giá trị $y$ của K điểm đó.
+
+<Formula title="Dự đoán của K-NN hồi quy">
+
+$$
+\hat{y}(q) = \frac{1}{K}\sum_{n \in \mathcal{N}_K(q)} y_n
+$$
+
+</Formula>
+
+**▸ MINH HỌA TỪNG BƯỚC**
+
+Đoán giá căn nhà $52$ m² từ 8 căn đã bán, với $K = 3$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Diện tích (m²)</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">30</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">40</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">45</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">55</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">60</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">70</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">80</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">100</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Giá (tỷ)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3.0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3.4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4.2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5.0</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Khoảng cách tới 52</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">22</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">12</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**7**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**3**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**8**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">18</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">28</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">48</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+![Tính khoảng cách, chọn 3 căn gần nhất rồi lấy trung bình giá](/content/MAT3533/C3/cac-buoc.svg)
+
+- **Bước 1:** Khoảng cách ở đây là $\lvert x_n - 52\rvert$, ghi ở hàng cuối của bảng.
+- **Bước 2:** Ba căn gần nhất là $55$, $45$ và $60$ m².
+- **Bước 3:** $\hat{y} = \dfrac{2.9 + 2.1 + 3.0}{3} \approx 2.67$ tỷ.
+
+**▸ ĐÁNH TRỌNG SỐ THEO KHOẢNG CÁCH**
+
+Căn cách 3 m² nên có tiếng nói lớn hơn căn cách 8 m². Cách hay dùng là lấy trọng số bằng nghịch đảo khoảng cách:
+
+<Formula title="K-NN hồi quy có trọng số">
+
+$$
+w_n = \frac{1}{d(q, x_n)}, \qquad \hat{y}(q) = \frac{\sum_{n \in \mathcal{N}_K(q)} w_n y_n}{\sum_{n \in \mathcal{N}_K(q)} w_n}
+$$
+
+</Formula>
+
+Với ví dụ trên:
+
+$$
+\hat{y} = \frac{2.9/3 + 2.1/7 + 3.0/8}{1/3 + 1/7 + 1/8} \approx \frac{1.642}{0.601} \approx 2.73
+$$
+
+Kết quả nhích về phía $2.9$, là giá của căn gần nhất.
+
+**▸ HÌNH DẠNG ĐƯỜNG DỰ ĐOÁN**
+
+![Hồi quy K-NN với trung bình thường và trung bình có trọng số](/content/MAT3533/C3/hoi-quy.svg)
+
+- Trung bình thường cho đường bậc thang, vì tập K điểm gần nhất chỉ đổi ở một số vị trí.
+- Trọng số $1/d$ làm đường đi qua mọi điểm dữ liệu, nên nhạy với nhiễu hơn.
+
+**▸ ⚠️ LƯU Ý**
+
+- Khi $q$ trùng một điểm dữ liệu thì $1/d$ chia cho 0. Trong code phải cộng thêm một số rất nhỏ vào mẫu.
+- Trung bình bị một giá trị $y$ quá lớn kéo lệch. Dữ liệu có ngoại lai thì có thể thay bằng **trung vị** của K giá trị.

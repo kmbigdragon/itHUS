@@ -1,0 +1,87 @@
+---
+title: "3. Chọn K và so sánh với hồi quy tuyến tính"
+author: "Trần Đăng Quang Minh"
+description: "Ảnh hưởng của K lên đường hồi quy K-NN, chọn K bằng RMSE kiểm định chéo 5 fold, khi nào nên dùng K-NN thay cho hồi quy tuyến tính."
+---
+
+**▸ ẢNH HƯỞNG CỦA K**
+
+![Đường dự đoán với K bằng 1, 9 và 45 trên cùng dữ liệu](/content/MAT3533/C3/anh-huong-k.svg)
+
+- **K nhỏ:** đường gãy khúc, chạy theo từng điểm nhiễu. $K = 1$ có RMSE trên tập train bằng 0 nhưng vẫn lệch xa hàm thật. Đây là quá khớp.
+- **K lớn:** đường phẳng dần. Khi $K = N$ thì điểm nào cũng được đoán bằng trung bình của cả tập train. Đây là chưa khớp.
+
+**▸ CHỌN K BẰNG KIỂM ĐỊNH CHÉO**
+
+- **Bước 1:** Chia tập train thành 5 phần (fold) bằng nhau.
+- **Bước 2:** Với mỗi giá trị K, lần lượt lấy 1 phần làm validation, 4 phần còn lại làm train. Tính RMSE, được 5 kết quả, lấy trung bình.
+- **Bước 3:** Chọn K có RMSE trung bình **nhỏ nhất**.
+- **Bước 4:** Dùng K đó với toàn bộ tập train, rồi đánh giá trên test.
+
+<Formula title="RMSE kiểm định chéo">
+
+$$
+CV(K) = \frac{1}{5}\sum_{f=1}^{5}\sqrt{\frac{1}{\lvert F_f\rvert}\sum_{n \in F_f}\big(y_n - \hat{y}_n^{(K)}\big)^2}
+$$
+
+</Formula>
+
+Trong đó $F_f$ là fold thứ $f$, còn $\hat{y}_n^{(K)}$ là dự đoán khi không dùng fold đó để train.
+
+![RMSE kiểm định chéo theo K, khi đã và chưa chuẩn hóa dữ liệu](/content/MAT3533/C3/chon-k.svg)
+
+Trên dữ liệu tiểu đường, $K = 17$ có RMSE nhỏ nhất. Từ $K = 9$ trở đi đường gần như đi ngang, nên chọn lệch vài đơn vị cũng không sao. Bỏ qua chuẩn hóa thì thiệt hơn nhiều: RMSE tăng từ 6 đến 9 đơn vị ở mọi K.
+
+**▸ SO VỚI HỒI QUY TUYẾN TÍNH**
+
+![K-NN bám được quan hệ cong nhưng đi ngang khi ra ngoài vùng dữ liệu](/content/MAT3533/C3/so-voi-tuyen-tinh.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hồi quy tuyến tính</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">K-NN hồi quy</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Giả thiết</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$y$ là hàm tuyến tính của $x$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Điểm gần nhau thì $y$ gần nhau</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Huấn luyện</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Giải một hệ phương trình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chỉ lưu dữ liệu</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dự đoán</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Nhanh, $O(d)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chậm, $O(Nd)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Ngoài vùng dữ liệu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Kéo dài đường thẳng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đi ngang</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Giải thích</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mỗi hệ số cho biết ảnh hưởng của một đặc trưng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chỉ ra được các điểm giống nhất</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Nên dùng khi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Quan hệ gần thẳng, ít dữ liệu, nhiều đặc trưng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Quan hệ cong, nhiều dữ liệu, ít đặc trưng</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Nên chạy hồi quy tuyến tính trước để có mốc so sánh. K-NN không hơn được mốc đó thì không cần dùng.
+- Đừng dùng K-NN để dự báo cho những $x$ lớn hơn mọi $x$ đã thấy, ví dụ đoán doanh thu năm sau theo thời gian. Kết quả sẽ đứng yên ở mức cũ.
+- Nhiều đặc trưng thì khoảng cách mất ý nghĩa. Chương 8 nói kỹ về **lời nguyền số chiều** và cách tìm láng giềng nhanh hơn.

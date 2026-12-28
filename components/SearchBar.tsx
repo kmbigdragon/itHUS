@@ -27,17 +27,18 @@ export const OPEN_SEARCH_EVENT = "ithus:open-search";
 
 const MAX_RESULTS = 40;
 
-/** Bỏ dấu để gõ "thuat toan" vẫn ra "Thuật toán" */
+/** Bỏ dấu để gõ "thuat toan" vẫn ra "Thuật toán", bỏ gạch nối để gõ "k-means" vẫn ra "K–means" */
 function normalize(s: string) {
   return s
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
     .replace(/[đĐ]/g, "d")
+    .replace(/[-–—]/g, " ")
     .toLowerCase();
 }
 
 function search(index: SearchItem[], query: string) {
-  const q = normalize(query.trim());
+  const q = normalize(query).trim();
   if (!q) return [];
   const tokens = q.split(/\s+/);
 

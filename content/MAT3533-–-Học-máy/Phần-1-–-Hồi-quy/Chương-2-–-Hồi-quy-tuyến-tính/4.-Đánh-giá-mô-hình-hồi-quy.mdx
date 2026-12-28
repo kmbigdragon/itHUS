@@ -1,0 +1,126 @@
+---
+title: "4. Đánh giá mô hình hồi quy"
+author: "Trần Đăng Quang Minh"
+description: "Các độ đo SSE, MSE, RMSE, MAE, hệ số xác định R² và tương quan Pearson, kèm ví dụ tính tay và cách đọc kết quả."
+---
+
+Gọi $\hat{y}_n = h(x_n)$ là dự đoán, $\bar{y}$ là trung bình của $y$.
+
+**▸ CÁC ĐỘ ĐO SAI SỐ**
+
+<Formula title="SSE, MSE, RMSE, MAE">
+
+$$
+\begin{aligned}
+SSE &= \sum_{n}(y_n - \hat{y}_n)^2, & MSE &= \frac{SSE}{N}, \\
+RMSE &= \sqrt{MSE}, & MAE &= \frac{1}{N}\sum_{n}\lvert y_n - \hat{y}_n \rvert
+\end{aligned}
+$$
+
+</Formula>
+
+- **MSE** phạt nặng sai số lớn, đơn vị là bình phương của $y$.
+- **RMSE** cùng đơn vị với $y$ nên dễ đọc hơn.
+- **MAE** là độ lệch trung bình, ít bị ảnh hưởng bởi điểm ngoại lai.
+
+**▸ HỆ SỐ XÁC ĐỊNH**
+
+Để biết sai số lớn hay nhỏ, ta so với cách đoán đơn giản nhất: luôn trả lời $\bar{y}$.
+
+<Formula title="Hệ số xác định">
+
+$$
+R^2 = 1 - \frac{SSE}{TSS}, \qquad TSS = \sum_{n}(y_n - \bar{y})^2
+$$
+
+</Formula>
+
+![Tổng diện tích các ô vuông khi đoán trung bình và khi dùng đường hồi quy](/content/MAT3533/C2/r-binh-phuong.svg)
+
+- $R^2 = 1$: dự đoán đúng hoàn toàn.
+- $R^2 = 0$: không hơn gì đoán trung bình.
+- $R^2 \lt 0$: tệ hơn đoán trung bình. Có thể gặp trên tập test.
+
+**▸ HỆ SỐ TƯƠNG QUAN**
+
+<Formula title="Hệ số tương quan Pearson">
+
+$$
+r = \frac{\sum (x_n - \bar{x})(y_n - \bar{y})}{\sqrt{\sum (x_n - \bar{x})^2}\sqrt{\sum (y_n - \bar{y})^2}} = \frac{S_{xy}}{\sqrt{S_{xx} S_{yy}}}
+$$
+
+</Formula>
+
+$r$ nằm trong $[-1, 1]$. Dấu cho biết quan hệ cùng chiều hay ngược chiều, $\lvert r \rvert$ gần 1 là quan hệ gần tuyến tính. Với hồi quy **một biến** trên tập train, $R^2 = r^2$.
+
+**▸ VÍ DỤ**
+
+Mô hình $h(x) = 0.7 + 2.2x$ trên bốn điểm của bài trước:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$y_n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\hat{y}_n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$e_n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$e_n^2$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$(y_n - \bar{y})^2$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.09</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.01</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5.1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−1.1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.21</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7.3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.49</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">16</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Tổng**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">26</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+- $MSE = 1.8/4 = 0.45$, $RMSE \approx 0.671$.
+- $MAE = (0.3 + 0.1 + 1.1 + 0.7)/4 = 0.55$.
+- $R^2 = 1 - 1.8/26 \approx 0.931$.
+- $r = 11/\sqrt{5 \cdot 26} \approx 0.965$, và $r^2 \approx 0.931$, khớp với $R^2$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Thêm đặc trưng thì $R^2$ trên tập train không bao giờ giảm, kể cả khi đặc trưng đó vô nghĩa. Muốn so các mô hình thì đo trên validation.
+- $R^2$ cao không có nghĩa là quan hệ tuyến tính. Luôn vẽ phần dư: nếu phần dư có hình cong thì mô hình tuyến tính chưa hợp.
+- $r = 0$ chỉ nói rằng không có quan hệ **tuyến tính**. Hai biến vẫn có thể phụ thuộc theo đường cong.

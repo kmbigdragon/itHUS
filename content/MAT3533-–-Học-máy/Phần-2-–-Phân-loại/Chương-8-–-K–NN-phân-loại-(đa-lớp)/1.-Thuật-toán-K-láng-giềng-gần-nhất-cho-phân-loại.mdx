@@ -1,0 +1,99 @@
+---
+title: "1. Thuật toán K láng giềng gần nhất cho phân loại"
+author: "Trần Đăng Quang Minh"
+description: "Thuật toán K-NN phân loại: tính khoảng cách, chọn K điểm gần nhất, bỏ phiếu thường và bỏ phiếu có trọng số, ví dụ tính tay từng bước."
+---
+
+**Ý tưởng:** các điểm gần nhau thường cùng lớp. Muốn biết điểm mới thuộc lớp nào, hãy nhìn K điểm gần nó nhất rồi theo số đông.
+
+Hai bước đầu giống hệt K-NN hồi quy ở Chương 3. Chỉ khác bước cuối: hồi quy lấy trung bình, phân loại thì **bỏ phiếu**. Có bao nhiêu lớp cũng bỏ phiếu như vậy, nên K-NN phân loại nhiều lớp được ngay, không phải ghép nhiều bộ hai lớp.
+
+**▸ THUẬT TOÁN**
+
+- **Bước 1:** Tính khoảng cách từ điểm mới $q$ tới mọi điểm trong tập train.
+- **Bước 2:** Lấy K điểm có khoảng cách nhỏ nhất.
+- **Bước 3:** Lấy lớp xuất hiện nhiều nhất trong K điểm đó.
+
+<Formula title="Dự đoán của K-NN phân loại">
+
+$$
+\hat{y}(q) = \arg\max_{c}\sum_{n \in \mathcal{N}_K(q)} \mathbf{1}(y_n = c)
+$$
+
+</Formula>
+
+Trong đó $\mathcal{N}_K(q)$ là tập K điểm gần $q$ nhất. $\mathbf{1}(y_n = c)$ bằng 1 nếu điểm $n$ thuộc lớp $c$, ngược lại bằng 0.
+
+**▸ MINH HỌA TỪNG BƯỚC**
+
+Phân loại điểm $q = (3.8;\ 3.2)$ với $K = 5$.
+
+![Tính khoảng cách, chọn 5 điểm gần nhất rồi bỏ phiếu](/content/MAT3533/C8/cac-buoc.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hạng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Điểm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khoảng cách tới $q$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lớp</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(4.6;\ 2.9)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sqrt{0.8^2 + 0.3^2} \approx 0.85$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(3.1;\ 2.5)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sqrt{0.7^2 + 0.7^2} \approx 0.99$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(4.2;\ 4.3)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sqrt{0.4^2 + 1.1^2} \approx 1.17$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(5.2;\ 3.9)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sqrt{1.4^2 + 0.7^2} \approx 1.57$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(2.2;\ 3.6)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sqrt{1.6^2 + 0.4^2} \approx 1.65$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Lớp 2 có 3 phiếu, lớp 1 có 2 phiếu. Kết luận: $q$ thuộc lớp 2.
+
+**▸ BỎ PHIẾU CÓ TRỌNG SỐ**
+
+<Formula title="K-NN phân loại có trọng số">
+
+$$
+w_n = \frac{1}{d(q, x_n)}, \qquad \hat{y}(q) = \arg\max_{c}\sum_{n \in \mathcal{N}_K(q)} w_n\,\mathbf{1}(y_n = c)
+$$
+
+</Formula>
+
+Với ví dụ trên: lớp 1 được $\frac{1}{0.99} + \frac{1}{1.65} \approx 1.62$, lớp 2 được $\frac{1}{0.85} + \frac{1}{1.17} + \frac{1}{1.57} \approx 2.66$. Kết quả vẫn là lớp 2.
+
+**▸ XÁC SUẤT CỦA TỪNG LỚP**
+
+Tỉ lệ phiếu có thể coi là ước lượng xác suất: $P(y = c \mid q) \approx \dfrac{\text{votes}_c}{K}$. Ở ví dụ trên, lớp 2 có xác suất $3/5 = 0.6$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Hai lớp thì nên chọn K lẻ để tránh hòa phiếu. Từ ba lớp trở lên thì K lẻ vẫn có thể hòa, khi đó dùng trọng số.
+- Dữ liệu lệch lớp thì lớp đông dễ thắng phiếu dù ở xa hơn. Dùng trọng số $1/d$ hoặc lấy mẫu lại cho cân.

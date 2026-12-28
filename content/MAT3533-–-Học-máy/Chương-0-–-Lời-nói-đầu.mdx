@@ -1,0 +1,149 @@
+---
+title: "Lời nói đầu"
+author: "Trần Đăng Quang Minh"
+description: "Giới thiệu môn Học máy (MAT3533) tại HUS: ba phần hồi quy, phân loại, phân cụm, kiến thức cần có, cách đọc bài và cách chạy code Python."
+---
+
+**Mã học phần:** MAT3533
+
+**Tên học phần:** Học máy *(Machine Learning)*
+
+Đây là ghi chép môn Học máy (MAT3533) tại Trường Đại học Khoa học Tự nhiên, ĐHQGHN. Mỗi mô hình đi theo cùng một thứ tự: ý tưởng, công thức, các bước, ví dụ tính tay, rồi đến code. Có gì sai sót hoặc cần đính chính, vui lòng liên hệ thông qua thông tin liên lạc ở trang chủ. Xin cảm ơn các quý độc giả.
+
+**▸ NỘI DUNG MÔN HỌC**
+
+![Môn học chia ba phần: hồi quy, phân loại nhị phân và đa lớp, phân cụm](/content/MAT3533/C0/so-do-mon-hoc.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phần</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bài toán</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chương</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mở đầu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Khái niệm chung, ước lượng hợp lý cực đại</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">**1. Hồi quy**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dự đoán một con số</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2. Hồi quy tuyến tính; 3. K-NN hồi quy</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**2. Phân loại**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dự đoán lớp, **hai lớp**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4. Hồi quy logistic; 5. SVM</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chuyển từ hai lớp sang nhiều lớp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6. Từ nhị phân sang đa lớp</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dự đoán lớp, **nhiều lớp**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7. Softmax; 8. K-NN phân loại; 9. Naive Bayes; 10. Mạng nơ-ron</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đo chất lượng phân loại</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">11. Đánh giá mô hình</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**3. Phân cụm**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chia nhóm khi không có nhãn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">12. K-means; 13. Trộn Gauss; 14. DBSCAN; 15. Đánh giá</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Bổ sung</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Giảm số chiều của dữ liệu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">16. PCA và LDA</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Kiến thức cần có:**
+- Đại số tuyến tính: nhân ma trận, trị riêng, vector riêng.
+- Giải tích nhiều biến: đạo hàm riêng, gradient.
+- Xác suất: phân phối chuẩn, xác suất có điều kiện.
+- Python và numpy ở mức cơ bản.
+
+**Cách đọc:**
+- Nên đọc Chương 1 trước. Sau đó ba phần khá độc lập, cần phần nào đọc phần đó.
+- Khung có viền trái là công thức cần nhớ.
+- Mục **Minh họa từng bước** chạy thuật toán trên ví dụ nhỏ. Số trong hình có được từ việc chạy thuật toán thật.
+- Mục **Lưu ý** ghi những lỗi hay gặp.
+- Bài cuối mỗi chương thường là phần code: tự viết bằng numpy trước, sau đó đối chiếu với scikit-learn.
+
+**▸ KÝ HIỆU**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ký hiệu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ý nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$N$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Số điểm dữ liệu</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$d$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Số đặc trưng của mỗi điểm</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$C$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Số lớp. Riêng ở SVM, $C$ là hệ số phạt</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$K$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Số láng giềng trong K-NN, số cụm trong phân cụm</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x_n$, $y_n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đặc trưng và nhãn của điểm thứ $n$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$X$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ma trận dữ liệu, mỗi hàng là một điểm (trừ khi bài ghi khác)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\theta$, $w$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tham số của mô hình</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\hat{y}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Giá trị dự đoán</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$J$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hàm mất mát cần cực tiểu hóa</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\alpha$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bước học (learning rate)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CHẠY CODE**
+
+Cài thư viện:
+
+```bash
+pip install numpy scikit-learn cvxopt
+```
+
+- `cvxopt` chỉ cần cho phần SVM ở Chương 5.
+- Có file import từ file khác, ví dụ `train_knn_classifier.py` cần `knn_classifier.py`. Hãy để các file cùng một thư mục, đặt đúng tên ghi trên khung code.
+- Khung **Kết quả** ngay dưới mỗi đoạn code là đúng những gì chương trình in ra. Khác phiên bản thư viện thì vài chữ số cuối có thể lệch.

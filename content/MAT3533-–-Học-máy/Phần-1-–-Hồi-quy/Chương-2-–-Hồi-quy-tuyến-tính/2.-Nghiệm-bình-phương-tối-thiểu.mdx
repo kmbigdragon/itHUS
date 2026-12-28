@@ -1,0 +1,164 @@
+---
+title: "2. Nghiệm bình phương tối thiểu"
+author: "Trần Đăng Quang Minh"
+description: "Dẫn phương trình chuẩn, công thức nghiệm của hồi quy tuyến tính, trường hợp một biến, tính không chệch và ví dụ tính tay."
+---
+
+**▸ PHƯƠNG TRÌNH CHUẨN**
+
+Lấy gradient của $J(\theta) = \frac{1}{2}\lVert X\theta - y \rVert^2$ rồi cho bằng 0:
+
+$$
+\nabla J(\theta) = X^T(X\theta - y) = 0
+$$
+
+<Formula title="Phương trình chuẩn và nghiệm">
+
+$$
+X^T X \theta = X^T y \quad\Longrightarrow\quad \hat{\theta} = (X^T X)^{-1} X^T y
+$$
+
+</Formula>
+
+Điều kiện để có nghiệm duy nhất: các cột của $X$ độc lập tuyến tính. Khi đó $X^T X$ khả nghịch và xác định dương, nên $\hat{\theta}$ là cực tiểu.
+
+**▸ Ý NGHĨA HÌNH HỌC**
+
+$X\theta$ luôn nằm trong không gian sinh bởi các cột của $X$. Điểm trong không gian đó gần $y$ nhất là **hình chiếu vuông góc** của $y$.
+
+![Dự đoán là hình chiếu vuông góc của y lên không gian cột của X](/content/MAT3533/C2/phep-chieu.svg)
+
+Phần dư vuông góc với mọi cột của $X$: $X^T(y - X\hat{\theta}) = 0$. Đây chính là phương trình chuẩn.
+
+Vì $X$ có một cột toàn số 1, tổng các phần dư luôn bằng 0. Dùng điều này để kiểm tra khi tính tay.
+
+**▸ TRƯỜNG HỢP MỘT BIẾN**
+
+Với $h(x) = \theta_0 + \theta_1 x$, phương trình chuẩn là:
+
+$$
+\begin{bmatrix} N & \sum x_n \\ \sum x_n & \sum x_n^2 \end{bmatrix}
+\begin{bmatrix} \theta_0 \\ \theta_1 \end{bmatrix}
+=
+\begin{bmatrix} \sum y_n \\ \sum x_n y_n \end{bmatrix}
+$$
+
+<Formula title="Công thức cho một biến">
+
+$$
+\hat{\theta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{\sum (x_n - \bar{x})(y_n - \bar{y})}{\sum (x_n - \bar{x})^2}, \qquad \hat{\theta}_0 = \bar{y} - \hat{\theta}_1 \bar{x}
+$$
+
+</Formula>
+
+**▸ VÍ DỤ**
+
+Tìm đường hồi quy qua bốn điểm $(0, 1), (1, 3), (2, 4), (3, 8)$.
+
+- **Bước 1:** $\bar{x} = 1.5$, $\bar{y} = 4$.
+- **Bước 2:** Lập bảng.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$y_n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_n - \bar{x}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$y_n - \bar{y}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tích</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$(x_n - \bar{x})^2$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−1.5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4.5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.25</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−0.5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.25</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.25</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.25</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Tổng**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$S_{xy} = 11$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$S_{xx} = 5$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+- **Bước 3:** $\hat{\theta}_1 = 11/5 = 2.2$ và $\hat{\theta}_0 = 4 - 2.2 \cdot 1.5 = 0.7$.
+- **Kết quả:** $h(x) = 0.7 + 2.2x$.
+- **Kiểm tra:** phần dư là $0.3;\ 0.1;\ -1.1;\ 0.7$, tổng bằng 0.
+
+**▸ TÍNH CHẤT THỐNG KÊ**
+
+Coi $X$ cố định, $y = X\theta + \varepsilon$ với $\mathbb{E}[\varepsilon] = 0$ và $\operatorname{Var}(\varepsilon) = \sigma^2 I$.
+
+**Không chệch.** Thay $y$ vào công thức nghiệm:
+
+$$
+\hat{\theta} = (X^T X)^{-1} X^T (X\theta + \varepsilon) = \theta + (X^T X)^{-1} X^T \varepsilon \;\Rightarrow\; \mathbb{E}[\hat{\theta}] = \theta
+$$
+
+**Phương sai.** Từ biểu thức trên:
+
+<Formula title="Kỳ vọng và phương sai của nghiệm">
+
+$$
+\mathbb{E}[\hat{\theta}] = \theta, \qquad \operatorname{Var}(\hat{\theta}) = \sigma^2 (X^T X)^{-1}
+$$
+
+</Formula>
+
+Với một biến thì $\operatorname{Var}(\hat{\theta}_1) = \sigma^2 / S_{xx}$. Các $x_n$ càng trải rộng thì $S_{xx}$ càng lớn, hệ số góc ước lượng càng chắc.
+
+**▸ KHI KHÔNG NGHỊCH ĐẢO ĐƯỢC**
+
+$X^T X$ suy biến khi:
+- Có đặc trưng thừa, ví dụ vừa có diện tích tính bằng $m^2$ vừa có diện tích tính bằng $cm^2$.
+- Số đặc trưng nhiều hơn số điểm dữ liệu.
+
+Cách xử lý: bỏ đặc trưng thừa, hoặc thêm điều chuẩn L2 (**hồi quy Ridge**):
+
+<Formula title="Hồi quy Ridge">
+
+$$
+\hat{\theta} = (X^T X + \lambda I)^{-1} X^T y, \qquad \lambda \gt 0
+$$
+
+</Formula>
+
+$X^T X + \lambda I$ luôn khả nghịch. Trong thực tế thường không phạt $\theta_0$, tức là thay phần tử đầu của $I$ bằng 0.
+
+**▸ ⚠️ LƯU Ý**
+
+Không nên tính $(X^T X)^{-1}$ trực tiếp trên máy. Số điều kiện của $X^T X$ bằng bình phương số điều kiện của $X$, nên sai số làm tròn bị phóng to. Bài sau dùng phân tích QR để tránh việc này.

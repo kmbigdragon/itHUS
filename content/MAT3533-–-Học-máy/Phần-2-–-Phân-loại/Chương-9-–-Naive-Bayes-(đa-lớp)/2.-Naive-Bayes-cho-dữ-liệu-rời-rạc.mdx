@@ -1,0 +1,103 @@
+---
+title: "2. Naive Bayes cho dữ liệu rời rạc"
+author: "Trần Đăng Quang Minh"
+description: "Naive Bayes với đặc trưng rời rạc: lập bảng tần số, làm trơn Laplace, mô hình Multinomial và Bernoulli, hai ví dụ giải từng bước."
+---
+
+**▸ ƯỚC LƯỢNG BẰNG CÁCH ĐẾM**
+
+Gọi $N_c$ là số mẫu của lớp $c$, $N_{c,i,v}$ là số mẫu lớp $c$ có đặc trưng $i$ bằng $v$.
+
+<Formula title="Ước lượng xác suất">
+
+$$
+P(c) = \frac{N_c}{N}, \qquad P(x_i = v \mid c) = \frac{N_{c,i,v}}{N_c}
+$$
+
+</Formula>
+
+Đây chính là ước lượng hợp lý cực đại.
+
+**▸ VÍ DỤ 1: CÓ ĐI CHƠI TENNIS KHÔNG**
+
+Có 14 ngày đã ghi lại (9 ngày có chơi, 5 ngày không). Hôm nay trời **nắng**, nhiệt độ **mát**, độ ẩm **cao**, gió **mạnh**. Có chơi không?
+
+![Bốn bảng tần số từ 14 ngày và phép tính cho ngày cần đoán](/content/MAT3533/C9/bang-tan-so.svg)
+
+- **Bước 1:** Lập bảng tần số của từng đặc trưng theo lớp.
+- **Bước 2:** Tính điểm cho từng lớp:
+
+$$
+\begin{aligned}
+\text{yes: } & \tfrac{9}{14}\cdot\tfrac{2}{9}\cdot\tfrac{3}{9}\cdot\tfrac{3}{9}\cdot\tfrac{3}{9} \approx 0.0053 \\
+\text{no: } & \tfrac{5}{14}\cdot\tfrac{3}{5}\cdot\tfrac{1}{5}\cdot\tfrac{4}{5}\cdot\tfrac{3}{5} \approx 0.0206
+\end{aligned}
+$$
+
+- **Bước 3:** Chuẩn hóa: $P(\text{no} \mid x) = 0.0206/0.0259 \approx 0.795$. Đoán là không chơi.
+
+**▸ LÀM TRƠN LAPLACE**
+
+Trong bảng trên, trời **mây** có 0/5 ở lớp "không". Hễ gặp trời mây thì điểm của lớp "không" bằng 0, bất kể các đặc trưng khác. Để tránh, cộng thêm $\alpha$ vào mỗi lần đếm:
+
+<Formula title="Làm trơn Laplace">
+
+$$
+P(x_i = v \mid c) = \frac{N_{c,i,v} + \alpha}{N_c + \alpha K_i}
+$$
+
+</Formula>
+
+$K_i$ là số giá trị khác nhau của đặc trưng $i$. Thường lấy $\alpha = 1$.
+
+Với $\alpha = 1$: $P(\text{cloudy} \mid \text{no}) = (0 + 1)/(5 + 3) = 1/8$, không còn bằng 0.
+
+**▸ MULTINOMIAL NAIVE BAYES**
+
+Dùng khi $x_i$ là **số lần** từ $i$ xuất hiện. Gọi $N_{c,i}$ là tổng số lần từ $i$ xuất hiện trong lớp $c$, $N_c$ là tổng số từ của lớp $c$, $d$ là số từ trong từ điển.
+
+<Formula title="Multinomial Naive Bayes">
+
+$$
+\lambda_{c,i} = \frac{N_{c,i} + \alpha}{N_c + \alpha d}, \qquad P(x \mid c) \propto \prod_{i=1}^{d}\lambda_{c,i}^{\,x_i}
+$$
+
+</Formula>
+
+Ở đây $N_c$ là tổng số **từ**, không phải số văn bản.
+
+**▸ VÍ DỤ 2: LỌC THƯ RÁC**
+
+Từ điển có 7 từ. $E_1, E_2$ là thư thường, $E_3$ là thư rác. $E_4$ chứa từ 1 và từ 7, mỗi từ một lần. $E_4$ là loại nào?
+
+![Bảng đếm từ của ba email và bảng lambda sau khi làm trơn](/content/MAT3533/C9/loc-spam.svg)
+
+- **Bước 1:** $P(\text{ham}) = 2/3$, $P(\text{spam}) = 1/3$.
+- **Bước 2:** Đếm từ theo lớp. Thư thường có 10 từ, thư rác có 5 từ.
+- **Bước 3:** Cộng 1 vào mỗi ô. Mẫu số là $10 + 7 = 17$ và $5 + 7 = 12$.
+- **Bước 4:** Tính điểm:
+
+$$
+\text{ham: } \tfrac{2}{3}\cdot\tfrac{2}{17}\cdot\tfrac{2}{17} \approx 0.0092, \qquad \text{spam: } \tfrac{1}{3}\cdot\tfrac{2}{12}\cdot\tfrac{1}{12} \approx 0.0046
+$$
+
+- **Bước 5:** $P(\text{spam} \mid E_4) \approx 0.334$. Đoán là thư thường.
+
+**▸ BERNOULLI NAIVE BAYES**
+
+Dùng khi chỉ quan tâm từ có xuất hiện hay không ($x_i \in \{0, 1\}$):
+
+<Formula title="Bernoulli Naive Bayes">
+
+$$
+P(x \mid c) = \prod_{i=1}^{d} p_{c,i}^{\,x_i}(1 - p_{c,i})^{1 - x_i}, \qquad p_{c,i} = \frac{\text{docs of } c \text{ with word } i + \alpha}{\text{docs of } c + 2\alpha}
+$$
+
+</Formula>
+
+Khác với Multinomial: từ **không** xuất hiện cũng góp vào điểm qua nhân tử $1 - p_{c,i}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Cộng $\alpha$ vào tử thì phải cộng $\alpha K_i$ (hoặc $\alpha d$, $2\alpha$) vào mẫu để tổng xác suất vẫn bằng 1.
+- $\alpha$ quá lớn thì mọi xác suất gần bằng nhau, mô hình chỉ còn dựa vào tiên nghiệm. Chọn $\alpha$ bằng validation.

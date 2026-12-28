@@ -1,0 +1,114 @@
+---
+title: "4. Phương pháp Newton"
+author: "Trần Đăng Quang Minh"
+description: "Phương pháp Newton cho hồi quy logistic: xấp xỉ parabol, ma trận Hesse, ví dụ tính tay một bước và so sánh với gradient descent."
+---
+
+**▸ Ý TƯỞNG**
+
+Gradient descent chỉ biết độ dốc. Newton dùng thêm độ cong: tại điểm đang đứng, thay hàm bằng một parabol khít nhất rồi nhảy thẳng tới đáy parabol.
+
+![Ba bước Newton trên hàm một biến, mỗi bước nhảy tới đáy parabol xấp xỉ](/content/MAT3533/C4/newton.svg)
+
+Khai triển Taylor bậc hai quanh $\theta_t$:
+
+$$
+J(\theta) \approx J(\theta_t) + \nabla J(\theta_t)^T(\theta - \theta_t) + \frac{1}{2}(\theta - \theta_t)^T H (\theta - \theta_t)
+$$
+
+Cho đạo hàm của vế phải bằng 0:
+
+<Formula title="Cập nhật Newton">
+
+$$
+\theta \leftarrow \theta - H^{-1}\nabla J(\theta)
+$$
+
+</Formula>
+
+Không có bước học $\alpha$ phải chọn.
+
+**▸ ÁP DỤNG CHO HỒI QUY LOGISTIC**
+
+<Formula title="Gradient và Hesse khi có điều chuẩn L2">
+
+$$
+\nabla J = \frac{1}{N}X^T(h - y) + \lambda D\theta, \qquad H = \frac{1}{N}X^T S X + \lambda D
+$$
+
+</Formula>
+
+- $S$ là ma trận đường chéo, $S_{nn} = h_n(1 - h_n)$.
+- $D = \operatorname{diag}(0, 1, \dots, 1)$, số 0 đầu tiên để không phạt $\theta_0$.
+
+Các bước:
+- **Bước 1:** Khởi tạo $\theta = 0$.
+- **Bước 2:** Tính $h$, $\nabla J$ và $H$.
+- **Bước 3:** Giải hệ $H\delta = \nabla J$, rồi $\theta \leftarrow \theta - \delta$. Giải hệ chứ không tính $H^{-1}$.
+- **Bước 4:** Lặp đến khi $\lVert\delta\rVert$ đủ nhỏ.
+
+**▸ VÍ DỤ: MỘT BƯỚC TÍNH TAY**
+
+Cùng dữ liệu bài trước: $x = 1, 2, 3, 4$, $y = 0, 0, 1, 1$, $\theta = (0, 0)$, $\lambda = 0$.
+
+- **Bước 1:** $h_n = 0.5$, gradient là $(0;\ -0.5)$.
+- **Bước 2:** $h_n(1 - h_n) = 0.25$ nên
+
+$$
+H = \frac{0.25}{4}\begin{bmatrix} 4 & 10 \\ 10 & 30 \end{bmatrix} = \begin{bmatrix} 0.25 & 0.625 \\ 0.625 & 1.875 \end{bmatrix}
+$$
+
+- **Bước 3:** Giải $H\delta = (0;\ -0.5)$ được $\delta = (4;\ -1.6)$.
+- **Bước 4:** $\theta = (0, 0) - \delta = (-4;\ 1.6)$. Mất mát giảm từ $0.6931$ xuống $0.2290$.
+
+Một bước Newton giảm nhiều hơn hẳn một bước gradient descent ($0.6539$).
+
+**▸ SO SÁNH VỚI GRADIENT DESCENT**
+
+![Khoảng cách tới giá trị tối ưu theo epoch của batch GD, SGD và Newton](/content/MAT3533/C4/toc-do-hoi-tu.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Gradient descent</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Newton</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thông tin dùng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Gradient</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Gradient và Hesse</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chi phí một bước</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(Nd)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(Nd^2 + d^3)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Số bước</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hàng trăm đến hàng nghìn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thường dưới 10</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Phải chọn $\alpha$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Không</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hợp với</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$d$ lớn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$d$ nhỏ, khoảng dưới vài nghìn</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Gần nghiệm, Newton hội tụ bậc hai: số chữ số đúng tăng khoảng gấp đôi sau mỗi bước.
+
+**▸ ⚠️ LƯU Ý**
+
+- Khi dữ liệu tách được hoàn toàn (như ví dụ trên) và $\lambda = 0$, bài toán không có nghiệm hữu hạn, lặp tiếp thì $\theta$ lớn mãi và $H$ gần suy biến. Thêm $\lambda \gt 0$ là hết.
+- Bắt đầu quá xa nghiệm, Newton có thể nhảy quá đà. Khi đó nhân thêm hệ số $0 \lt t \le 1$ vào bước nhảy và giảm $t$ đến khi $J$ giảm.

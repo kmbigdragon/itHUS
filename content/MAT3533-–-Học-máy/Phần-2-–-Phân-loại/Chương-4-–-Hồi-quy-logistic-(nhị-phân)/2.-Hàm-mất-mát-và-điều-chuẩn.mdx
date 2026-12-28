@@ -1,0 +1,90 @@
+---
+title: "2. Hàm mất mát và điều chuẩn"
+author: "Trần Đăng Quang Minh"
+description: "Hàm cross-entropy của hồi quy logistic suy từ hợp lý cực đại, gradient, tính lồi và điều chuẩn L1, L2 chống quá khớp."
+---
+
+**▸ CROSS-ENTROPY TỪ HỢP LÝ CỰC ĐẠI**
+
+Đặt $h_n = \sigma(\theta^T x_n)$. Likelihood của cả tập dữ liệu:
+
+$$
+L(\theta) = \prod_{n=1}^{N} h_n^{\,y_n}(1 - h_n)^{1 - y_n}
+$$
+
+Lấy log, đổi dấu rồi chia cho $N$ thì được hàm cần cực tiểu:
+
+<Formula title="Hàm cross-entropy">
+
+$$
+J(\theta) = -\frac{1}{N}\sum_{n=1}^{N}\Big[\, y_n \ln h_n + (1 - y_n)\ln(1 - h_n) \Big]
+$$
+
+</Formula>
+
+Với mỗi điểm chỉ một trong hai số hạng khác 0:
+- $y_n = 1$: mất mát là $-\ln h_n$, càng nhỏ khi $h_n$ gần 1.
+- $y_n = 0$: mất mát là $-\ln(1 - h_n)$, càng nhỏ khi $h_n$ gần 0.
+
+![Mất mát của một điểm theo xác suất dự đoán](/content/MAT3533/C4/cross-entropy.svg)
+
+Với nhãn thật là 1: đoán 0.9 thì mất 0.11, đoán 0.1 thì mất 2.30. Tự tin mà sai bị phạt rất nặng.
+
+**▸ GRADIENT**
+
+Với một điểm, $J_n = -[y_n\ln h_n + (1 - y_n)\ln(1 - h_n)]$ và $z_n = \theta^T x_n$:
+
+$$
+\frac{\partial J_n}{\partial h_n} = \frac{h_n - y_n}{h_n(1 - h_n)}, \qquad \frac{\partial h_n}{\partial z_n} = h_n(1 - h_n)
+$$
+
+Nhân lại, mẫu số triệt tiêu:
+
+<Formula title="Gradient của cross-entropy">
+
+$$
+\nabla J_n(\theta) = (h_n - y_n)\,x_n, \qquad \nabla J(\theta) = \frac{1}{N} X^T (h - y)
+$$
+
+</Formula>
+
+Gradient là **sai số nhân đầu vào**, giống hệt dạng của hồi quy tuyến tính. Đây là lý do cặp sigmoid và cross-entropy hay đi với nhau.
+
+Nếu dùng sai số bình phương thay cho cross-entropy, gradient có thêm nhân tử $h_n(1 - h_n)$. Khi mô hình sai mà rất tự tin, nhân tử này gần 0, việc học gần như đứng yên. Hàm khi đó cũng không còn lồi.
+
+**▸ TÍNH LỒI**
+
+<Formula title="Ma trận Hesse">
+
+$$
+H = \frac{1}{N}\sum_{n=1}^{N} h_n(1 - h_n)\,x_n x_n^T
+$$
+
+</Formula>
+
+Với mọi $v$: $v^T H v = \frac{1}{N}\sum_n h_n(1 - h_n)(x_n^T v)^2 \ge 0$. Vậy $J$ lồi, mọi cực tiểu địa phương đều là cực tiểu toàn cục.
+
+**▸ ĐIỀU CHUẨN**
+
+Khi dữ liệu tách được hoàn toàn bằng một siêu phẳng, nhân $\theta$ với số càng lớn thì mất mát càng nhỏ, nên $\lVert\theta\rVert$ chạy ra vô cùng. Để tránh, thêm số hạng phạt:
+
+<Formula title="Điều chuẩn L2 và L1">
+
+$$
+J_{L2}(\theta) = J(\theta) + \frac{\lambda}{2}\sum_{j=1}^{d}\theta_j^2, \qquad J_{L1}(\theta) = J(\theta) + \lambda\sum_{j=1}^{d}\lvert\theta_j\rvert
+$$
+
+</Formula>
+
+![Vùng ràng buộc hình tròn của L2 và hình thoi của L1 cùng nghiệm tương ứng](/content/MAT3533/C4/dieu-chuan.svg)
+
+- **L2** thu nhỏ mọi hệ số nhưng ít khi về đúng 0.
+- **L1** có vùng ràng buộc nhọn ở các trục, nghiệm hay rơi vào đỉnh nhọn. Khi đó nhiều hệ số bằng đúng 0, tức là tự động chọn đặc trưng.
+- $\lambda$ lớn thì phạt mạnh, mô hình đơn giản hơn. Chọn $\lambda$ bằng validation.
+
+L1 không có đạo hàm tại 0. Một cách làm trơn là **L1 hyperbolic**: thay $\lvert\theta_j\rvert$ bằng $\sqrt{\theta_j^2 + \beta^2}$ với $\beta$ nhỏ. Đạo hàm khi đó là $\dfrac{\theta_j}{\sqrt{\theta_j^2 + \beta^2}}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Không phạt $\theta_0$. Phạt nó là kéo biên quyết định về phía gốc tọa độ một cách vô lý.
+- Phải thống nhất một cách viết: nếu $J$ có chia cho $N$ thì gradient và ma trận Hesse cũng phải chia cho $N$. Trộn hai cách viết tương đương với việc đổi $\alpha$ và $\lambda$ đi $N$ lần.

@@ -1,0 +1,120 @@
+---
+title: "3. Đường cong ROC và AUC"
+author: "Trần Đăng Quang Minh"
+description: "Cách vẽ đường cong ROC từ điểm số, tính và hiểu AUC, hệ số Gini, đường precision recall, biểu đồ Gain và Lift qua ví dụ 10 mẫu."
+---
+
+Precision và recall tính tại **một** ngưỡng. ROC cho biết mô hình làm việc thế nào ở **mọi** ngưỡng.
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="TPR và FPR">
+
+$$
+TPR = \frac{TP}{TP + FN}, \qquad FPR = \frac{FP}{FP + TN}
+$$
+
+</Formula>
+
+- **TPR** chính là recall, còn gọi là **độ nhạy** (sensitivity).
+- **FPR** là tỉ lệ mẫu âm bị báo nhầm. $1 - FPR$ gọi là **độ đặc hiệu** (specificity).
+
+**Đường cong ROC** gồm các điểm $(FPR, TPR)$ khi cho ngưỡng chạy từ cao xuống thấp.
+
+**▸ CÁCH VẼ**
+
+- **Bước 1:** Sắp xếp các mẫu theo điểm số giảm dần. Bắt đầu từ $(0, 0)$.
+- **Bước 2:** Đi qua từng mẫu. Gặp mẫu dương thì đi **lên** $1/P$, gặp mẫu âm thì đi **ngang** $1/N$, với $P$, $N$ là số mẫu dương và âm.
+- **Bước 3:** Đến hết thì tới điểm $(1, 1)$.
+
+![Bảng điểm số của 10 mẫu và đường cong ROC tương ứng](/content/MAT3533/C11/roc.svg)
+
+**▸ AUC**
+
+**AUC** là diện tích dưới đường cong ROC.
+
+- $AUC = 1$: xếp mọi mẫu dương trên mọi mẫu âm.
+- $AUC = 0.5$: như đoán bừa.
+- $AUC \lt 0.5$: đang đoán ngược.
+
+<Formula title="Ý nghĩa của AUC">
+
+$$
+AUC = P\big(s(x^+) \gt s(x^-)\big)
+$$
+
+</Formula>
+
+Đó là xác suất một mẫu dương lấy ngẫu nhiên có điểm cao hơn một mẫu âm lấy ngẫu nhiên. Nếu bằng điểm thì tính một nửa.
+
+**Tính cho ví dụ trên:** có $5 \times 5 = 25$ cặp. Với mỗi mẫu dương, đếm số mẫu âm có điểm thấp hơn:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mẫu dương</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">0.95</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">0.90</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">0.70</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">0.55</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">0.20</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Số mẫu âm thấp hơn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+$AUC = 18/25 = 0.72$.
+
+**Hệ số Gini** là cách viết khác của AUC:
+
+<Formula title="Hệ số Gini">
+
+$$
+Gini = 2\cdot AUC - 1
+$$
+
+</Formula>
+
+Ở đây $Gini = 0.44$. Đoán bừa thì $Gini = 0$.
+
+**▸ ĐƯỜNG PRECISION–RECALL**
+
+Vẽ precision theo recall khi đổi ngưỡng. Khi lớp dương rất hiếm, nên xem đường này thay cho ROC: có hàng nghìn mẫu âm thì vài chục mẫu báo nhầm gần như không làm FPR thay đổi, nhưng precision tụt rất rõ.
+
+Đường cơ sở của đoán bừa là đường ngang ở mức bằng tỉ lệ mẫu dương.
+
+**▸ GAIN VÀ LIFT**
+
+Dùng khi chỉ xử lý được một phần danh sách, ví dụ chỉ gọi điện được cho 20% khách hàng.
+
+- **Support:** tỉ lệ mẫu được chọn, lấy từ điểm cao xuống.
+- **Gain:** trong số mẫu dương, tỉ lệ nằm trong phần được chọn. Đây chính là recall.
+
+<Formula title="Lift">
+
+$$
+\text{Lift} = \frac{\text{Gain}}{\text{Support}}
+$$
+
+</Formula>
+
+![Biểu đồ Gain và Lift của 10 mẫu](/content/MAT3533/C11/gain-lift.svg)
+
+Chọn 20% điểm cao nhất thì gom được 40% mẫu dương, lift bằng 2: hiệu quả gấp đôi chọn ngẫu nhiên. Chọn hết 100% thì lift luôn bằng 1.
+
+**▸ ⚠️ LƯU Ý**
+
+- AUC chỉ phụ thuộc **thứ tự** điểm số. Hai mô hình cùng AUC có thể có xác suất rất khác nhau.
+- Tính ROC phải dùng điểm số hoặc xác suất, không dùng nhãn 0/1 đã cắt ngưỡng.
+- AUC cao không cho biết nên chọn ngưỡng nào. Ngưỡng phải chọn theo cái giá của báo nhầm và bỏ sót.

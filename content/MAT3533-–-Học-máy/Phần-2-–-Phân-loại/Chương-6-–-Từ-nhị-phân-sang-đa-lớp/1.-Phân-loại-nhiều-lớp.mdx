@@ -1,0 +1,118 @@
+---
+title: "1. Phân loại nhiều lớp"
+author: "Trần Đăng Quang Minh"
+description: "Các cách ghép bộ phân loại hai lớp thành nhiều lớp: một chọi một, một chọi tất cả, mã hóa nhị phân, phân tầng và mã one-hot."
+---
+
+Bài toán có $C \gt 2$ lớp, ví dụ nhận dạng chữ số 0 đến 9. Hồi quy logistic và SVM chỉ phân được hai lớp, nên cần ghép nhiều bộ lại.
+
+**▸ MỘT CHỌI MỘT (ONE-VS-ONE)**
+
+- **Bước 1:** Với mỗi cặp lớp, huấn luyện một bộ phân loại chỉ dùng dữ liệu của hai lớp đó.
+- **Bước 2:** Với điểm mới, cho mọi bộ bỏ phiếu. Lớp nhiều phiếu nhất thắng.
+
+<Formula title="Số bộ phân loại của một chọi một">
+
+$$
+\binom{C}{2} = \frac{C(C - 1)}{2}
+$$
+
+</Formula>
+
+Với 10 lớp cần 45 bộ.
+
+**▸ MỘT CHỌI TẤT CẢ (ONE-VS-REST)**
+
+- **Bước 1:** Với mỗi lớp $k$, huấn luyện một bộ phân biệt "lớp $k$" với "không phải lớp $k$".
+- **Bước 2:** Với điểm mới, tính xác suất theo từng bộ, chọn lớp có xác suất lớn nhất.
+
+Chỉ cần $C$ bộ.
+
+![Ba bộ một chọi tất cả và ba bộ một chọi một trên cùng dữ liệu ba lớp](/content/MAT3533/C6/mot-choi-tat-ca.svg)
+
+**▸ HAI CÁCH KHÁC**
+
+- **Phân tầng (hierarchical):** chia đôi tập lớp dần dần như cây. Ví dụ: tách \{4, 7, 5, 6\} khỏi \{0, 1, 2, 3, 8, 9\} trước, rồi chia tiếp trong mỗi nhóm. Cần $C - 1$ bộ, nhưng sai ở tầng trên thì tầng dưới không sửa được.
+- **Mã hóa nhị phân (binary coding):** gán mỗi lớp một mã nhị phân, mỗi bộ đoán một bit. Cần $\lceil\log_2 C\rceil$ bộ, 10 lớp chỉ cần 4 bộ. Nhược điểm: mỗi bit gom các lớp chẳng liên quan với nhau, khó học, và sai một bit là sai lớp.
+
+**▸ SO SÁNH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số bộ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">10 lớp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dữ liệu mỗi bộ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Một chọi một</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$C(C-1)/2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">45</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chỉ hai lớp, nhỏ</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Một chọi tất cả</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$C$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Toàn bộ, bị lệch lớp</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phân tầng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$C - 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Giảm dần theo tầng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Mã hóa nhị phân</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\lceil\log_2 C\rceil$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Toàn bộ</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ VẤN ĐỀ CỦA MỘT CHỌI TẤT CẢ**
+
+Các bộ được huấn luyện riêng rẽ nên tổng xác suất $\sum_k P_k(x)$ thường **không bằng 1**. Ví dụ ba bộ có thể trả về $0.7;\ 0.6;\ 0.2$. Hồi quy softmax ở Chương 7 huấn luyện mọi lớp cùng lúc và cho tổng xác suất đúng bằng 1.
+
+**▸ MÃ ONE-HOT**
+
+Nhãn lớp $k$ được viết thành vector có số 1 ở vị trí $k$, còn lại là 0. Với $C = 4$:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lớp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">One-hot</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(1, 0, 0, 0)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(0, 1, 0, 0)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(0, 0, 1, 0)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(0, 0, 0, 1)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+Không nên đánh số lớp 1, 2, 3 rồi dùng hồi quy tuyến tính để đoán. Làm vậy là ngầm coi lớp 3 cách lớp 1 xa hơn lớp 2, trong khi các lớp không có thứ tự.

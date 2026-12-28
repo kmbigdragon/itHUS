@@ -1,0 +1,148 @@
+---
+title: "5. Cài đặt hồi quy logistic"
+author: "Trần Đăng Quang Minh"
+description: "Code Python hồi quy logistic bằng numpy với batch GD, SGD, Newton và điều chuẩn L2, thử trên dữ liệu ung thư vú và so với sklearn."
+---
+
+**▸ LỚP LOGISTICREGRESSION**
+
+Một lớp, ba cách huấn luyện. Phần hàm mất mát và gradient dùng chung.
+
+```python title="logistic_regression.py"
+import numpy as np
+
+
+def sigmoid(z):
+    return 1 / (1 + np.exp(-np.clip(z, -500, 500)))
+
+
+class LogisticRegression:
+    """Hồi quy logistic có điều chuẩn L2 (không phạt hệ số tự do)."""
+
+    def __init__(self, method="gd", lr=0.1, epochs=1000, lam=0.0, seed=0):
+        self.method, self.lr, self.epochs = method, lr, epochs
+        self.lam, self.seed = lam, seed
+
+    def fit(self, X, y):
+        X = self._add_bias(X)
+        self.theta = np.zeros(X.shape[1])
+        self.loss_history = [self._loss(X, y)]
+        step = {"gd": self._gd, "sgd": self._sgd, "newton": self._newton}[self.method]
+        rng = np.random.default_rng(self.seed)
+        for _ in range(self.epochs):
+            step(X, y, rng)
+            self.loss_history.append(self._loss(X, y))
+        return self
+
+    def predict_proba(self, X):
+        return sigmoid(self._add_bias(X) @ self.theta)
+
+    def predict(self, X):
+        return (self.predict_proba(X) >= 0.5).astype(int)
+
+    # ---------- ba cách cập nhật theta trong một epoch ----------
+    def _gd(self, X, y, rng):
+        self.theta -= self.lr * self._grad(X, y)
+
+    def _sgd(self, X, y, rng):
+        for i in rng.permutation(len(X)):          # xáo trộn thứ tự mỗi epoch
+            self.theta -= self.lr * self._grad(X[i:i + 1], y[i:i + 1])
+
+    def _newton(self, X, y, rng):
+        h = sigmoid(X @ self.theta)
+        H = (X.T * (h * (1 - h))) @ X / len(X) + self.lam * np.diag(self._mask())
+        self.theta -= np.linalg.solve(H, self._grad(X, y))
+
+    # ---------- hàm mất mát và gradient ----------
+    def _loss(self, X, y):
+        h = np.clip(sigmoid(X @ self.theta), 1e-12, 1 - 1e-12)
+        ce = -np.mean(y * np.log(h) + (1 - y) * np.log(1 - h))
+        return ce + self.lam / 2 * np.sum(self._mask() * self.theta ** 2)
+
+    def _grad(self, X, y):
+        h = sigmoid(X @ self.theta)
+        return X.T @ (h - y) / len(X) + self.lam * self._mask() * self.theta
+
+    def _mask(self):
+        mask = np.ones(len(self.theta))
+        mask[0] = 0                                # theta_0 không bị phạt
+        return mask
+
+    @staticmethod
+    def _add_bias(X):
+        return np.column_stack([np.ones(len(X)), X])
+```
+
+Mấy điểm cần để ý:
+- `np.clip` trong `sigmoid` để `np.exp` không tràn số khi $z$ rất âm.
+- `_mask` đặt số 0 ở vị trí $\theta_0$ để không phạt hệ số tự do.
+- `_newton` giải hệ bằng `np.linalg.solve`, không nghịch đảo ma trận.
+
+**▸ CHẠY THỬ**
+
+Dữ liệu ung thư vú có sẵn trong scikit-learn: 569 khối u, 30 đặc trưng.
+
+```python title="train_logistic.py"
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+
+from logistic_regression import LogisticRegression
+
+# 569 khối u, 30 đặc trưng, nhãn 1 = lành tính, 0 = ác tính
+X, y = load_breast_cancer(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42, stratify=y)
+
+scaler = StandardScaler().fit(X_train)        # chỉ tính trung bình, độ lệch trên tập train
+X_train, X_test = scaler.transform(X_train), scaler.transform(X_test)
+
+settings = {
+    "gd": dict(lr=0.5, epochs=200),
+    "sgd": dict(lr=0.01, epochs=20),
+    "newton": dict(epochs=8),
+}
+for method, params in settings.items():
+    model = LogisticRegression(method, lam=0.01, **params).fit(X_train, y_train)
+    acc = (model.predict(X_test) == y_test).mean()
+    print(f"{method:7s} {params['epochs']:3d} epoch   "
+          f"loss = {model.loss_history[-1]:.5f}   accuracy test = {acc:.4f}")
+```
+
+```output
+gd      200 epoch   loss = 0.09629   accuracy test = 0.9825
+sgd      20 epoch   loss = 0.09642   accuracy test = 0.9825
+newton    8 epoch   loss = 0.09614   accuracy test = 0.9825
+```
+
+Ba cách ra cùng một nghiệm. Batch GD cần 200 epoch, SGD cần 20, Newton chỉ cần 8.
+
+**▸ DÙNG SCIKIT-LEARN**
+
+```python title="logistic_sklearn.py"
+from sklearn.datasets import load_breast_cancer
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+X, y = load_breast_cancer(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42, stratify=y)
+
+# sklearn cực tiểu hóa C * tổng cross-entropy + 1/2 ||w||^2, nên C = 1 / (N * lam)
+C = 1 / (len(X_train) * 0.01)
+model = make_pipeline(StandardScaler(), LogisticRegression(C=C))
+model.fit(X_train, y_train)
+print("accuracy test =", round(model.score(X_test, y_test), 4))
+```
+
+```output
+accuracy test = 0.9825
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Tham số `C` của scikit-learn là **nghịch đảo** của độ mạnh điều chuẩn: `C` càng nhỏ thì phạt càng mạnh. Từ bản 1.10, `C` được thay dần bằng `alpha` với `alpha = 1/C`, dùng `C` sẽ có cảnh báo.
+- `fit` bộ chuẩn hóa trên tập train rồi mới `transform` tập test. Nếu `fit` trên toàn bộ dữ liệu thì thông tin của tập test đã lọt vào lúc huấn luyện.
+- Dữ liệu chưa chuẩn hóa thì phải dùng $\alpha$ rất nhỏ. Bộ Spambase (lọc thư rác, 57 đặc trưng) có hai cột đếm chữ in hoa lớn hơn các cột khác hàng trăm lần. Để cả hai cột đó thì cần $\alpha$ khoảng $10^{-6}$, bỏ chúng đi thì dùng được khoảng $10^{-3}$.

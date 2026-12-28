@@ -1,0 +1,109 @@
+---
+title: "3. Cài đặt mô hình trộn Gauss"
+author: "Trần Đăng Quang Minh"
+description: "Code Python mô hình trộn Gauss với thuật toán EM viết bằng numpy, chọn số cụm bằng BIC và so sánh với GaussianMixture của scikit-learn."
+---
+
+**▸ LỚP GMM**
+
+```python title="gmm.py"
+import numpy as np
+
+from kmeans import kmeans
+
+
+def log_gauss(X, mu, Sigma):
+    """log N(x | mu, Sigma) cho từng hàng của X."""
+    d = X.shape[1]
+    L = np.linalg.cholesky(Sigma)
+    z = np.linalg.solve(L, (X - mu).T)
+    return -0.5 * (d * np.log(2 * np.pi) + (z ** 2).sum(axis=0)) - np.log(np.diag(L)).sum()
+
+
+class GMM:
+    """Mô hình trộn Gauss, học bằng thuật toán EM."""
+
+    def __init__(self, k, n_iter=200, tol=1e-6, seed=0):
+        self.k, self.n_iter, self.tol, self.seed = k, n_iter, tol, seed
+
+    def fit(self, X):
+        N, d = X.shape
+        labels, self.mu, _ = kmeans(X, self.k, seed=self.seed)     # khởi tạo từ k-means
+        gamma = np.eye(self.k)[labels]
+        self.history = []
+        for _ in range(self.n_iter):
+            # bước M: ước lượng lại tham số theo gamma
+            Nk = gamma.sum(axis=0)
+            self.pi = Nk / N
+            self.mu = gamma.T @ X / Nk[:, None]
+            self.Sigma = [(gamma[:, j, None] * (X - self.mu[j])).T @ (X - self.mu[j]) / Nk[j]
+                          + 1e-6 * np.eye(d) for j in range(self.k)]
+            # bước E: tính lại gamma
+            gamma, log_lik = self._e_step(X)
+            self.history.append(log_lik)
+            if len(self.history) > 1 and log_lik - self.history[-2] < self.tol:
+                break
+        return self
+
+    def _e_step(self, X):
+        log_p = np.column_stack([np.log(self.pi[j]) + log_gauss(X, self.mu[j], self.Sigma[j])
+                                 for j in range(self.k)])
+        top = log_p.max(axis=1, keepdims=True)
+        log_sum = top + np.log(np.exp(log_p - top).sum(axis=1, keepdims=True))
+        return np.exp(log_p - log_sum), log_sum.sum()
+
+    def predict(self, X):
+        return self._e_step(X)[0].argmax(axis=1)
+```
+
+- File này dùng lại `kmeans.py` ở Chương 12 để khởi tạo.
+- `log_gauss` dùng phân tích Cholesky $\Sigma = LL^T$, nhờ vậy không phải nghịch đảo $\Sigma$, và $\ln\lvert\Sigma\rvert = 2\sum_i\ln L_{ii}$.
+- `_e_step` làm việc với log và trừ đi số lớn nhất trước khi lấy `exp`.
+- Cộng `1e-6` vào đường chéo để $\Sigma$ không suy biến.
+
+**▸ CHỌN SỐ CỤM BẰNG BIC**
+
+Dữ liệu là 300 điểm thuộc ba cụm elip dài.
+
+```python title="train_gmm.py"
+import numpy as np
+from sklearn.datasets import make_blobs
+from sklearn.mixture import GaussianMixture
+
+from gmm import GMM
+
+X, _ = make_blobs(300, random_state=170)
+X = X @ np.array([[0.6, -0.6], [-0.4, 0.8]])              # kéo cụm thành hình elip dài
+
+print(" K   log-likelihood      BIC   BIC sklearn")
+for k in range(1, 6):
+    model = GMM(k).fit(X)
+    d = X.shape[1]
+    p = (k - 1) + k * d + k * d * (d + 1) // 2            # số tham số: pi, mu, Sigma
+    bic = p * np.log(len(X)) - 2 * model.history[-1]
+    ref = GaussianMixture(k, random_state=0, n_init=5).fit(X).bic(X)
+    print(f"{k:2d} {model.history[-1]:16.2f} {bic:8.1f} {ref:13.1f}")
+
+model = GMM(3).fit(X)
+print("K = 3: hội tụ sau", len(model.history), "vòng, pi =", np.round(np.sort(model.pi), 3))
+print("log-likelihood luôn tăng:", bool(np.all(np.diff(model.history) >= -1e-8)))
+```
+
+```output
+ K   log-likelihood      BIC   BIC sklearn
+ 1         -1064.67   2157.9        2157.9
+ 2          -885.80   1834.3        1834.3
+ 3          -754.10   1605.2        1605.2
+ 4          -748.64   1628.5        1629.0
+ 5          -746.12   1657.7        1660.2
+K = 3: hội tụ sau 18 vòng, pi = [0.333 0.333 0.333]
+log-likelihood luôn tăng: True
+```
+
+- Log-likelihood luôn tăng theo $K$, nên không dùng nó để chọn $K$ được.
+- BIC trừ điểm mô hình nhiều tham số. BIC nhỏ nhất ở $K = 3$, đúng với số cụm thật.
+- Với $K = 4, 5$, bản tự viết và scikit-learn lệch nhau chút ít vì khởi tạo và điều kiện dừng khác nhau.
+
+**▸ ⚠️ LƯU Ý**
+
+Số tham số của GMM trong $d$ chiều là $p = (K - 1) + Kd + K\dfrac{d(d + 1)}{2}$. Với $d$ lớn, số hạng cuối tăng rất nhanh. Khi ít dữ liệu có thể ép $\Sigma_c$ là ma trận đường chéo: `covariance_type="diag"` trong scikit-learn.

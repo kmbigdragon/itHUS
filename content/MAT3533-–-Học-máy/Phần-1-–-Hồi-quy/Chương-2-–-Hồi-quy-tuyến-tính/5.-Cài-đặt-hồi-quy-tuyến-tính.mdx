@@ -1,0 +1,120 @@
+---
+title: "5. Cài đặt hồi quy tuyến tính"
+author: "Trần Đăng Quang Minh"
+description: "Code Python hồi quy tuyến tính bằng numpy và scikit-learn trên dữ liệu nhiệt độ sôi và áp suất, giải thích kết quả và phần dư."
+---
+
+**▸ DỮ LIỆU**
+
+17 lần đo nhiệt độ sôi của nước (độ F) và áp suất khí quyển (inHg) ở các độ cao khác nhau. Càng lên cao áp suất càng thấp, nước sôi ở nhiệt độ càng thấp. Ta dự đoán áp suất từ nhiệt độ sôi.
+
+**▸ TỰ VIẾT BẰNG NUMPY**
+
+- `fit` thêm cột 1, phân tích QR rồi giải $R\theta = Q^T y$.
+- `score` tính $R^2$.
+
+```python title="linear_regression.py"
+import numpy as np
+
+
+class LinearRegression:
+    """Hồi quy tuyến tính, tìm theta bằng phân tích QR."""
+
+    def fit(self, X, y):
+        X = self._add_bias(X)
+        Q, R = np.linalg.qr(X)
+        self.theta = np.linalg.solve(R, Q.T @ y)
+        return self
+
+    def predict(self, X):
+        return self._add_bias(X) @ self.theta
+
+    def score(self, X, y):
+        """Hệ số xác định R^2."""
+        sse = np.sum((y - self.predict(X)) ** 2)
+        tss = np.sum((y - y.mean()) ** 2)
+        return 1 - sse / tss
+
+    @staticmethod
+    def _add_bias(X):
+        return np.column_stack([np.ones(len(X)), X])
+
+
+# Nhiệt độ sôi của nước (độ F) và áp suất khí quyển (inHg)
+temp = np.array([194.5, 194.3, 197.9, 198.4, 199.4, 199.9, 200.9, 201.1, 201.4,
+                 201.3, 203.6, 204.6, 209.5, 208.6, 210.7, 211.9, 212.2])
+pressure = np.array([20.79, 20.79, 22.40, 22.67, 23.15, 23.35, 23.89, 23.99, 24.02,
+                     24.01, 25.14, 26.57, 28.49, 27.76, 29.04, 29.88, 30.06])
+
+if __name__ == "__main__":
+    X = temp.reshape(-1, 1)
+    model = LinearRegression().fit(X, pressure)
+    residual = pressure - model.predict(X)
+
+    print("theta =", model.theta.round(5))
+    print("MSE   =", np.mean(residual ** 2).round(5))
+    print("MAE   =", np.mean(np.abs(residual)).round(5))
+    print("R^2   =", model.score(X, pressure).round(5))
+    print("Áp suất khi nước sôi ở 205 độ F:", model.predict([[205]]).round(3))
+```
+
+```output
+theta = [-81.06373   0.52289]
+MSE   = 0.04783
+MAE   = 0.16157
+R^2   = 0.99443
+Áp suất khi nước sôi ở 205 độ F: [26.129]
+```
+
+**▸ KẾT QUẢ**
+
+![Đường hồi quy áp suất theo nhiệt độ sôi và biểu đồ phần dư](/content/MAT3533/C2/ap-suat.svg)
+
+- Mô hình: áp suất $\approx -81.06 + 0.5229 \cdot$ nhiệt độ. Nhiệt độ sôi tăng 1 độ F thì áp suất tăng khoảng 0.52 inHg.
+- $R^2 \approx 0.994$, đường thẳng khớp rất tốt.
+- Biểu đồ phần dư cho thấy hai điều mà $R^2$ không nói: có một điểm lệch hẳn (0.65), và phần dư hơi cong: dương ở hai đầu, âm ở giữa. Thực tế $\ln$ của áp suất mới tuyến tính theo nhiệt độ sôi.
+- $\theta_0 = -81.06$ không có nghĩa vật lý, vì dữ liệu chỉ nằm trong khoảng 194 đến 212 độ F.
+
+**▸ DÙNG SCIKIT-LEARN**
+
+```python title="linear_regression_sklearn.py"
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+from linear_regression import pressure, temp
+
+X = temp.reshape(-1, 1)
+model = LinearRegression().fit(X, pressure)
+pred = model.predict(X)
+
+print("theta_0 =", round(model.intercept_, 5))
+print("theta_1 =", model.coef_.round(5))
+print("MSE     =", round(mean_squared_error(pressure, pred), 5))
+print("MAE     =", round(mean_absolute_error(pressure, pred), 5))
+print("R^2     =", round(r2_score(pressure, pred), 5))
+```
+
+```output
+theta_0 = -81.06373
+theta_1 = [0.52289]
+MSE     = 0.04783
+MAE     = 0.16157
+R^2     = 0.99443
+```
+
+Kết quả trùng với bản tự viết.
+
+**▸ NHIỀU BIẾN**
+
+Code trên dùng được ngay cho nhiều đặc trưng, chỉ cần `X` có nhiều cột. Ví dụ dự đoán lượng xăng tiêu thụ của mỗi bang ở Mỹ (51 dòng dữ liệu) cho ra:
+
+$$
+\text{Fuel} = 154.19 - 4.228\,\text{Tax} + 0.4719\,\text{Dlic} - 0.006135\,\text{Income} + 18.545\,\text{logMiles}
+$$
+
+Đọc dấu của hệ số: thuế xăng tăng thì tiêu thụ giảm, tỉ lệ người có bằng lái tăng thì tiêu thụ tăng.
+
+**▸ ⚠️ LƯU Ý**
+
+- Không so độ lớn của các hệ số để kết luận đặc trưng nào quan trọng hơn, vì chúng khác đơn vị. Muốn so thì chuẩn hóa các đặc trưng trước.
+- Không dùng mô hình ở quá xa vùng dữ liệu. Ở 100 độ F, công thức trên cho áp suất âm.

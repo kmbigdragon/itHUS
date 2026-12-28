@@ -1,0 +1,80 @@
+---
+title: "1. Phân tích thành phần chính"
+author: "Trần Đăng Quang Minh"
+description: "Ý tưởng PCA, ma trận hiệp phương sai, chứng minh hướng chính là vector riêng, liên hệ giữa phương sai giữ lại và sai số khôi phục."
+---
+
+**Giảm chiều** là biểu diễn mỗi điểm bằng ít số hơn mà vẫn giữ phần lớn thông tin. Mục đích:
+- Vẽ được dữ liệu nhiều chiều lên mặt phẳng.
+- Huấn luyện và dự đoán nhanh hơn, tốn ít bộ nhớ hơn.
+- Bỏ bớt nhiễu và các đặc trưng trùng lặp.
+
+**▸ Ý TƯỞNG CỦA PCA**
+
+PCA tìm hướng mà khi chiếu dữ liệu lên đó, các điểm **phân tán nhiều nhất**. Phân tán nhiều nghĩa là vẫn phân biệt được các điểm với nhau.
+
+![Chiếu cùng dữ liệu lên hai hướng, phương sai giữ lại khác nhau nhiều](/content/MAT3533/C16/huong-chieu.svg)
+
+**▸ CHUẨN BỊ**
+
+Dữ liệu $x_1, \dots, x_N \in \mathbb{R}^d$. Trừ trung bình rồi tính ma trận hiệp phương sai:
+
+<Formula title="Trung bình và ma trận hiệp phương sai">
+
+$$
+\bar{x} = \frac{1}{N}\sum_{n=1}^{N}x_n, \qquad S = \frac{1}{N}\sum_{n=1}^{N}(x_n - \bar{x})(x_n - \bar{x})^T
+$$
+
+</Formula>
+
+$S$ cỡ $d \times d$, đối xứng, nửa xác định dương. Phần tử $S_{ii}$ là phương sai của đặc trưng $i$, $S_{ij}$ là hiệp phương sai giữa đặc trưng $i$ và $j$.
+
+**▸ TÌM HƯỚNG CHÍNH**
+
+Chiếu lên vector đơn vị $u$ được các số $u^T(x_n - \bar{x})$. Phương sai của chúng là $u^T S u$. Cần giải:
+
+$$
+\max_{u}\ u^T S u \quad \text{s.t.}\quad u^T u = 1
+$$
+
+Dùng nhân tử Lagrange: $\mathcal{L} = u^T S u - \lambda(u^T u - 1)$. Cho đạo hàm bằng 0:
+
+<Formula title="Hướng chính là vector riêng">
+
+$$
+S u = \lambda u, \qquad u^T S u = \lambda
+$$
+
+</Formula>
+
+Vậy phương sai sau khi chiếu bằng đúng trị riêng. Muốn lớn nhất thì chọn vector riêng $u_1$ ứng với trị riêng lớn nhất $\lambda_1$.
+
+Hướng thứ hai phải vuông góc với $u_1$ và có phương sai lớn nhất trong số còn lại: đó là $u_2$ ứng với $\lambda_2$. Cứ thế tiếp tục, vì các vector riêng của ma trận đối xứng chọn được đôi một vuông góc.
+
+**▸ SAI SỐ KHÔI PHỤC**
+
+Giữ $k$ hướng đầu, xếp thành ma trận $U_k = [u_1, \dots, u_k]$:
+
+<Formula title="Chiếu và khôi phục">
+
+$$
+z_n = U_k^T(x_n - \bar{x}), \qquad \tilde{x}_n = U_k z_n + \bar{x}
+$$
+
+</Formula>
+
+<Formula title="Sai số khôi phục bằng tổng trị riêng bị bỏ">
+
+$$
+\frac{1}{N}\sum_{n=1}^{N}\lVert x_n - \tilde{x}_n\rVert^2 = \sum_{i=k+1}^{d}\lambda_i
+$$
+
+</Formula>
+
+Tổng $\sum_{i=1}^d \lambda_i$ không đổi, nên giữ phương sai lớn nhất cũng chính là làm sai số khôi phục nhỏ nhất.
+
+**▸ ⚠️ LƯU Ý**
+
+- PCA nhạy với đơn vị đo. Đặc trưng có giá trị lớn sẽ có phương sai lớn và chiếm hướng đầu. Các đặc trưng khác đơn vị thì chuẩn hóa z-score trước.
+- PCA chỉ tìm hướng **thẳng**. Dữ liệu nằm trên mặt cong thì PCA không gỡ ra được.
+- Có nơi chia cho $N - 1$ thay vì $N$. Các hướng không đổi, chỉ trị riêng nhân thêm $\frac{N}{N-1}$.

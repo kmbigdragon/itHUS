@@ -7,21 +7,6 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import remarkGfm from "remark-gfm";
 import {
-  FaJs,
-  FaPython,
-  FaJava,
-  FaHtml5,
-  FaCss3,
-  FaGolang,
-} from "react-icons/fa6";
-import {
-  SiTypescript,
-  SiRust,
-  SiGnometerminal,
-  SiCplusplus,
-} from "react-icons/si";
-import { TbSql } from "react-icons/tb";
-import {
   LuArrowLeft,
   LuArrowRight,
   LuChevronRight,
@@ -35,7 +20,11 @@ import { SimplexTable } from "@/components/mdx/SimplexTable";
 import { SimplexSolver } from "@/components/mdx/SimplexSolver";
 import { TwoPhaseSimplexSolver } from "@/components/mdx/TwoPhaseSimplexSolver";
 import { Formula } from "@/components/mdx/Formula";
+import { CodeBlock, InlineCode } from "@/components/mdx/CodeBlock";
+import { remarkCodeFile } from "@/utils/remarkCodeFile";
 import { CompletedBadge } from "@/components/CompletedBadge";
+import { LessonStats } from "@/components/LessonStats";
+import { STATS_URL } from "@/utils/stats";
 import {
   buildTree,
   findNode,
@@ -64,9 +53,9 @@ type PageProps = {
 /* =========================
    SEO
 ========================= */
-/** "1. Công thức Euler" → "Công thức Euler", "Chương 2 – Tập mở" → "Tập mở" */
+/** "1. Công thức Euler" → "Công thức Euler", "Chương 2 – Tập mở" → "Tập mở", "Phần 1 – Hồi quy" → "Hồi quy" */
 function stripNumber(name: string) {
-  return name.replace(/^(chương\s+\d+\s*[–—-]|\d+(\.\d+)*\.)\s*/i, "").trim();
+  return name.replace(/^(chương\s+\d+\s*[–—-]|phần\s+(\d+|bổ sung)\s*[–—-]|\d+(\.\d+)*\.)\s*/i, "").trim();
 }
 
 function describePage(
@@ -81,7 +70,7 @@ function describePage(
   if (data?.type === "pdf") return `${name}, tài liệu PDF môn ${subject} tại HUS.`;
 
   // Liệt kê mục con, dừng ở khoảng 160 ký tự vì Google cắt phần dài hơn
-  const intro = name === subject ? "Tài liệu môn" : `${name}, môn`;
+  const intro = name === subject ? "Bài học môn" : `${name}, môn`;
   let text = `${intro} ${subject} tại HUS`;
   let separator = ": ";
   for (const child of node?.children ?? []) {
@@ -128,76 +117,6 @@ export async function generateMetadata({
       type: data ? "article" : "website",
     },
   };
-}
-
-const langIcons: Record<string, React.ReactNode> = {
-  c: <SiCplusplus className="text-blue-500" />,
-  cpp: <SiCplusplus className="text-blue-500" />,
-  js: <FaJs className="text-yellow-400" />,
-  javascript: <FaJs className="text-yellow-400" />,
-  ts: <SiTypescript className="text-blue-400" />,
-  typescript: <SiTypescript className="text-blue-400" />,
-  python: <FaPython className="text-blue-300" />,
-  go: <FaGolang className="text-blue-400" />,
-  java: <FaJava className="text-red-400" />,
-  html: <FaHtml5 className="text-orange-400" />,
-  css: <FaCss3 className="text-blue-500" />,
-  rust: <SiRust className="text-orange-600" />,
-  bash: <SiGnometerminal className="text-gray-400" />,
-  sh: <SiGnometerminal className="text-gray-400" />,
-  sql: <TbSql className="text-blue-400" />,
-};
-
-const langNames: Record<string, string> = {
-  c: "C",
-  cpp: "C++",
-  js: "JavaScript",
-  javascript: "JavaScript",
-  ts: "TypeScript",
-  typescript: "TypeScript",
-  python: "Python",
-  go: "Golang",
-  java: "Java",
-  html: "HTML",
-  css: "CSS",
-  rust: "Rust",
-  bash: "Bash",
-  sh: "Shell",
-  sql: "SQL",
-};
-
-export function CodeBlock({
-  children,
-  className,
-  ...props
-}: React.ComponentPropsWithoutRef<"code">) {
-  const lang = className?.replace("language-", "");
-
-  if (!lang) {
-    return (
-      <code className="font-mono bg-secondary/30 px-1 rounded" {...props}>
-        {children}
-      </code>
-    );
-  }
-
-  const icon = langIcons[lang];
-  const name = langNames[lang];
-
-  return (
-    <div className="relative rounded-lg bg-secondary/20 mb-4">
-      {/* Header bar */}
-      <div className="flex items-center gap-2 px-4 py-2 border-b border-base/30 text-sm text-base/70 bg-primary rounded-t-lg">
-        {icon && <span className="text-base">{icon}</span>}
-        <span>{name}</span>
-      </div>
-      <pre className="overflow-x-auto p-4">
-        <code className={className} {...props}>
-          {children}
-        </code>
-      </pre>
-    </div>
-  );
 }
 
 /* =========================
@@ -364,15 +283,19 @@ export default async function Page({ params }: PageProps) {
       {/* ================= FILE ================= */}
       {data && data.type === "mdx" && (
         <>
-          <h1 className="text-3xl font-bold text-primary mb-6 wrap-break-word">
+          <h1
+            className={`text-3xl font-bold text-primary wrap-break-word ${STATS_URL ? "mb-2" : "mb-6"}`}
+          >
             {data.title}
           </h1>
+          {STATS_URL && <LessonStats path={currentHref} className="mb-6" />}
 
-          <article className="leading-7 [&_h1]:text-3xl [&_h1]:font-bold [&_h1]:mb-4 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mt-8 [&_h2]:mb-3 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:mt-6 [&_h3]:mb-2 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-4 [&_li]:mb-1 [&_p]:mb-4 [&_a]:text-secondary [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-primary [&_hr]:my-8 [&_hr]:border-primary/10 [&_.katex-display]:overflow-x-auto [&_.katex-display]:overflow-y-hidden [&_.katex]:max-w-full max-w-none wrap-break-word">
+          <article className="leading-7 [&_h1]:text-3xl [&_h1]:font-bold [&_h1]:mb-4 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mt-8 [&_h2]:mb-3 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:mt-6 [&_h3]:mb-2 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-4 [&_li]:mb-1 [&_p]:mb-4 [&_a]:text-secondary [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-primary [&_hr]:my-8 [&_hr]:border-primary/10 [&_.katex-display]:overflow-x-auto [&_.katex-display]:overflow-y-hidden [&_.katex-display]:py-1 [&_.katex]:max-w-full max-w-none wrap-break-word">
             <MDXRemote
               source={data.content}
               components={{
-                code: CodeBlock,
+                pre: CodeBlock,
+                code: InlineCode,
                 SimplexTable,
                 SimplexSolver,
                 TwoPhaseSimplexSolver,
@@ -380,7 +303,7 @@ export default async function Page({ params }: PageProps) {
               }}
               options={{
                 mdxOptions: {
-                  remarkPlugins: [remarkGfm, remarkMath],
+                  remarkPlugins: [remarkGfm, remarkMath, remarkCodeFile],
                   rehypePlugins: [rehypeKatex],
                 },
               }}
@@ -392,14 +315,20 @@ export default async function Page({ params }: PageProps) {
       {data && data.type === "pdf" && (
         <>
           <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <h1 className="text-3xl font-bold text-primary wrap-break-word">
-              {data.title}
-            </h1>
+            <div>
+              <h1 className="text-3xl font-bold text-primary wrap-break-word">
+                {data.title}
+              </h1>
+              {STATS_URL && (
+                <LessonStats path={currentHref} pdf className="mt-2" />
+              )}
+            </div>
             <div className="flex shrink-0 gap-2">
               <a
                 href={data.url}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-stat="open"
                 className="inline-flex items-center gap-2 rounded-lg border border-primary/15 px-3 py-2 text-sm font-medium text-primary transition-colors hover:border-accent hover:bg-accent/10"
               >
                 <LuExternalLink aria-hidden /> Mở tab mới
@@ -407,6 +336,7 @@ export default async function Page({ params }: PageProps) {
               <a
                 href={data.url}
                 download={`${data.title}.pdf`}
+                data-stat="download"
                 className="inline-flex items-center gap-2 rounded-lg border border-primary/15 px-3 py-2 text-sm font-medium text-primary transition-colors hover:border-accent hover:bg-accent/10"
               >
                 <LuDownload aria-hidden /> Tải xuống

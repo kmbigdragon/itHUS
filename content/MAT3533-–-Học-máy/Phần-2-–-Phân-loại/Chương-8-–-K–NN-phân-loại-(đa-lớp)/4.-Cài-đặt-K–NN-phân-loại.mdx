@@ -1,0 +1,99 @@
+---
+title: "4. Cài đặt K-NN phân loại"
+author: "Trần Đăng Quang Minh"
+description: "Code Python K-NN bằng numpy cho phân loại, bỏ phiếu bằng ma trận, chọn K bằng kiểm định chéo 5 fold trên dữ liệu rượu vang, so với sklearn."
+---
+
+**▸ LỚP KNNCLASSIFIER**
+
+```python title="knn_classifier.py"
+import numpy as np
+
+
+class KNNClassifier:
+    """K láng giềng gần nhất cho phân loại, hai lớp hay nhiều lớp đều được."""
+
+    def __init__(self, k=5, weights="uniform"):
+        self.k, self.weights = k, weights
+
+    def fit(self, X, y):
+        self.X = np.asarray(X, float)                  # chỉ lưu dữ liệu
+        self.classes, self.y = np.unique(y, return_inverse=True)
+        return self
+
+    def predict(self, X):
+        X = np.asarray(X, float)
+        # ||a - b||^2 = ||a||^2 - 2 a.b + ||b||^2, tính một lần cho mọi cặp
+        d2 = (X ** 2).sum(1)[:, None] - 2 * X @ self.X.T + (self.X ** 2).sum(1)
+        dist = np.sqrt(np.maximum(d2, 0))
+        nearest = np.argsort(dist, axis=1)[:, :self.k]
+        if self.weights == "uniform":
+            w = np.ones(nearest.shape)
+        else:
+            w = 1 / (np.take_along_axis(dist, nearest, axis=1) + 1e-8)
+        # số phiếu của từng lớp, mỗi hàng là một điểm mới
+        votes = np.column_stack([(w * (self.y[nearest] == c)).sum(axis=1)
+                                 for c in range(len(self.classes))])
+        return self.classes[votes.argmax(axis=1)]
+```
+
+- Phần tính khoảng cách giống hệt `knn_regressor.py` ở Chương 3, chỉ khác phần bỏ phiếu.
+- `np.unique(..., return_inverse=True)` đổi nhãn thành số $0, 1, 2, \dots$, nên nhãn là chữ cũng dùng được.
+- `votes` có mỗi cột là một lớp. Đếm số láng giềng thuộc lớp đó (hoặc cộng trọng số), rồi lấy cột lớn nhất.
+- `argsort` sắp xếp hết cả hàng. Dữ liệu lớn thì dùng `np.argpartition` nhanh hơn.
+
+**▸ CHỌN K TRÊN DỮ LIỆU RƯỢU VANG**
+
+```python title="train_knn_classifier.py"
+import numpy as np
+from sklearn.datasets import load_wine
+from sklearn.model_selection import StratifiedKFold, train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.preprocessing import StandardScaler
+
+from knn_classifier import KNNClassifier
+
+X, y = load_wine(return_X_y=True)             # 178 mẫu rượu, 13 đặc trưng, 3 lớp
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42, stratify=y)
+
+
+def cv_accuracy(k, scale=True):
+    """Accuracy trung bình trên 5 fold của tập train."""
+    scores = []
+    folds = StratifiedKFold(5, shuffle=True, random_state=0)
+    for tr, va in folds.split(X_train, y_train):
+        A, B = X_train[tr], X_train[va]
+        if scale:                              # fit bộ chuẩn hóa trong từng fold
+            scaler = StandardScaler().fit(A)
+            A, B = scaler.transform(A), scaler.transform(B)
+        pred = KNNClassifier(k).fit(A, y_train[tr]).predict(B)
+        scores.append(np.mean(pred == y_train[va]))
+    return np.mean(scores)
+
+
+ks = range(1, 32, 2)
+acc = {k: cv_accuracy(k) for k in ks}
+best = max(acc, key=acc.get)
+print("K tốt nhất =", best, "| CV accuracy =", round(acc[best], 4))
+print("Cùng K, không chuẩn hóa:", round(cv_accuracy(best, scale=False), 4))
+
+scaler = StandardScaler().fit(X_train)
+A, B = scaler.transform(X_train), scaler.transform(X_test)
+print("test, tự viết :", round(np.mean(KNNClassifier(best).fit(A, y_train).predict(B) == y_test), 4))
+print("test, sklearn :", round(KNeighborsClassifier(best).fit(A, y_train).score(B, y_test), 4))
+```
+
+```output
+K tốt nhất = 13 | CV accuracy = 0.968
+Cùng K, không chuẩn hóa: 0.6773
+test, tự viết : 0.9815
+test, sklearn : 0.9815
+```
+
+- Chuẩn hóa đưa accuracy từ $0.677$ lên $0.968$, vì cột `proline` có giá trị hàng trăm đến hơn nghìn, lấn át 12 cột còn lại.
+- Bản tự viết và scikit-learn cho cùng kết quả trên test.
+
+**▸ ⚠️ LƯU Ý**
+
+Trong scikit-learn, tham số `algorithm` của `KNeighborsClassifier` chọn giữa `brute`, `kd_tree`, `ball_tree`. Để `auto` thì thư viện tự chọn theo dữ liệu. Kết quả như nhau, chỉ khác tốc độ.

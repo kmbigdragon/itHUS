@@ -1,0 +1,99 @@
+---
+title: "3. Lan truyền xuôi và hàm mất mát"
+author: "Trần Đăng Quang Minh"
+description: "Tính đầu ra của mạng nơ-ron từ trái sang phải với ví dụ mạng 2-2-1 bằng số, cách chọn tầng ra và hàm mất mát theo từng bài toán."
+---
+
+**▸ LAN TRUYỀN XUÔI**
+
+- **Bước 1:** Đặt $a^{(0)} = x$.
+- **Bước 2:** Với $l = 1, 2, \dots, L$: tính $z^{(l)} = W^{(l)T}a^{(l-1)} + b^{(l)}$ rồi $a^{(l)} = f(z^{(l)})$.
+- **Bước 3:** Dự đoán là $\hat{y} = a^{(L)}$.
+
+**▸ VÍ DỤ**
+
+Mạng 2–2–1, kích hoạt sigmoid. Đầu vào $x = (0.5;\ 1)$, nhãn $y = 1$.
+
+$$
+W^{(1)} = \begin{bmatrix} 0.4 & -0.3 \\ 0.2 & 0.6 \end{bmatrix}, \quad b^{(1)} = \begin{bmatrix} 0.1 \\ -0.2 \end{bmatrix}, \quad W^{(2)} = \begin{bmatrix} 0.7 \\ -0.5 \end{bmatrix}, \quad b^{(2)} = 0.3
+$$
+
+![Các giá trị z và a của từng nút khi tính từ trái sang phải](/content/MAT3533/C10/lan-truyen-xuoi.svg)
+
+- **Tầng 1:**
+
+$$
+\begin{aligned}
+z_1^{(1)} &= 0.4\cdot0.5 + 0.2\cdot1 + 0.1 = 0.5, & a_1^{(1)} &= \sigma(0.5) \approx 0.6225 \\
+z_2^{(1)} &= -0.3\cdot0.5 + 0.6\cdot1 - 0.2 = 0.25, & a_2^{(1)} &= \sigma(0.25) \approx 0.5622
+\end{aligned}
+$$
+
+- **Tầng 2:** $z^{(2)} = 0.7\cdot0.6225 - 0.5\cdot0.5622 + 0.3 \approx 0.4546$, $\hat{y} = \sigma(0.4546) \approx 0.6117$.
+- **Mất mát:** $J = \frac{1}{2}(\hat{y} - y)^2 = \frac{1}{2}(0.6117 - 1)^2 \approx 0.0754$.
+
+**▸ CHỌN TẦNG RA VÀ HÀM MẤT MÁT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bài toán</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số nút ra</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kích hoạt tầng ra</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hàm mất mát</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hồi quy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Không có (giữ nguyên $z$)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{1}{2}(\hat{y} - y)^2$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hai lớp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sigmoid</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-y\ln\hat{y} - (1 - y)\ln(1 - \hat{y})$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$C$ lớp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$C$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Softmax</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-\sum_k y_k\ln\hat{y}_k$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Mất mát của cả tập là trung bình của từng điểm, thường cộng thêm điều chuẩn:
+
+<Formula title="Hàm mất mát có điều chuẩn">
+
+$$
+J = \frac{1}{N}\sum_{n=1}^{N} J_n + \frac{\lambda}{2}\sum_{l=1}^{L}\lVert W^{(l)}\rVert_F^2
+$$
+
+</Formula>
+
+$\lVert W\rVert_F^2$ là tổng bình phương mọi phần tử của $W$. Thường không phạt $b$.
+
+**▸ TÍNH CHO NHIỀU ĐIỂM CÙNG LÚC**
+
+Xếp mỗi điểm thành một hàng của ma trận $A^{(l-1)}$ thì:
+
+<Formula title="Dạng ma trận theo batch">
+
+$$
+Z^{(l)} = A^{(l-1)}W^{(l)} + \mathbf{1}\,b^{(l)T}, \qquad A^{(l)} = f(Z^{(l)})
+$$
+
+</Formula>
+
+Đây là dạng dùng trong code: `z = a @ W + b`.
+
+**▸ ⚠️ LƯU Ý**
+
+- Ví dụ trên dùng sai số bình phương với sigmoid để dễ tính tay. Bài toán phân loại thật nên dùng cross-entropy.
+- $J$ của mạng có tầng ẩn **không lồi**. Khởi tạo khác nhau có thể ra nghiệm khác nhau.

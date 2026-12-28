@@ -1,0 +1,177 @@
+---
+title: "6. Cài đặt SVM"
+author: "Trần Đăng Quang Minh"
+description: "Code Python giải bài toán đối ngẫu SVM bằng cvxopt với kernel tuyến tính và RBF, so với SVC của sklearn, chọn C và gamma bằng lưới."
+---
+
+**▸ ĐƯA VỀ DẠNG CHUẨN CỦA CVXOPT**
+
+`solvers.qp` giải bài toán:
+
+<Formula title="Dạng chuẩn của QP">
+
+$$
+\min_{\lambda}\ \frac{1}{2}\lambda^T P\lambda + q^T\lambda \quad \text{s.t.}\quad G\lambda \le h,\ \ A\lambda = b
+$$
+
+</Formula>
+
+Bài toán đối ngẫu là cực đại nên đổi dấu thành cực tiểu:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ký hiệu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Giá trị</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$P$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$P_{nm} = y_n y_m K(x_n, x_m)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$q$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Vector toàn $-1$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$G$, $h$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\begin{bmatrix} -I \\ I \end{bmatrix}$, $\begin{bmatrix} 0 \\ C \end{bmatrix}$, tức $-\lambda \le 0$ và $\lambda \le C$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$A$, $b$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$y^T$ và $0$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ LỚP SVM**
+
+```python title="svm_dual.py"
+import numpy as np
+from cvxopt import matrix, solvers
+
+solvers.options["show_progress"] = False
+
+
+def linear_kernel(A, B):
+    return A @ B.T
+
+
+def rbf_kernel(A, B, gamma=1.0):
+    d2 = (A ** 2).sum(1)[:, None] - 2 * A @ B.T + (B ** 2).sum(1)
+    return np.exp(-gamma * d2)
+
+
+class SVM:
+    """Giải bài toán đối ngẫu của SVM lề mềm. C rất lớn thì gần như lề cứng."""
+
+    def __init__(self, C=1.0, kernel=linear_kernel):
+        self.C, self.kernel = C, kernel
+
+    def fit(self, X, y):
+        N = len(y)
+        y = y.astype(float)
+        K = self.kernel(X, X)
+        P = matrix(np.outer(y, y) * K)
+        q = matrix(-np.ones(N))
+        G = matrix(np.vstack([-np.eye(N), np.eye(N)]))          # 0 <= lam <= C
+        h = matrix(np.hstack([np.zeros(N), np.full(N, self.C)]))
+        A, b = matrix(y.reshape(1, -1)), matrix(np.zeros(1))    # tổng lam_n y_n = 0
+        lam = np.ravel(solvers.qp(P, q, G, h, A, b)["x"])
+
+        self.support = np.where(lam > 1e-5 * lam.max())[0]      # vector hỗ trợ
+        self.lam = lam[self.support]
+        self.X, self.y = X[self.support], y[self.support]
+        on_margin = self.lam < self.C * (1 - 1e-5)              # 0 < lam < C
+        f = self.kernel(self.X, self.X) @ (self.lam * self.y)
+        self.w0 = np.mean((self.y - f)[on_margin])
+        return self
+
+    def decision_function(self, X):
+        return self.kernel(X, self.X) @ (self.lam * self.y) + self.w0
+
+    def predict(self, X):
+        return np.sign(self.decision_function(X)).astype(int)
+```
+
+- Hàm `fit` không tính $w$, nhờ vậy dùng được cho mọi kernel.
+- `self.w0` lấy trung bình trên các điểm có $0 \lt \lambda_n \lt C$.
+
+**▸ KERNEL TUYẾN TÍNH**
+
+```python title="train_svm.py"
+import numpy as np
+from sklearn.svm import SVC
+
+from svm_dual import SVM
+
+# hai lớp tách được tuyến tính, mỗi lớp 10 điểm
+np.random.seed(22)
+cov = [[0.3, 0.2], [0.2, 0.3]]
+X = np.vstack([np.random.multivariate_normal([2, 2], cov, 10),
+               np.random.multivariate_normal([4, 2], cov, 10)])
+y = np.repeat([1, -1], 10)
+
+svm = SVM(C=1e6).fit(X, y)
+w = (svm.lam * svm.y) @ svm.X
+print("vector hỗ trợ:", svm.support, "| lambda =", svm.lam.round(3))
+print("w =", w.round(4), "| w0 =", svm.w0.round(4), "| lề =", (1 / np.linalg.norm(w)).round(4))
+
+sk = SVC(kernel="linear", C=1e6).fit(X, y)
+print("sklearn: w =", sk.coef_[0].round(4), "| w0 =", sk.intercept_.round(4))
+```
+
+```output
+vector hỗ trợ: [ 0  2 12] | lambda = [0.854 1.371 2.225]
+w = [-2.0098  0.6407] | w0 = 4.6686 | lề = 0.474
+sklearn: w = [-2.0097  0.6419] | w0 = [4.666]
+```
+
+$C = 10^6$ rất lớn nên gần như lề cứng. $w$ và $w_0$ khớp với scikit-learn, chỉ lệch nhau ở chữ số thứ ba do sai số dừng của hai bộ giải.
+
+**▸ KERNEL RBF VÀ CHỌN THAM SỐ**
+
+Dữ liệu là hai vòng tròn lồng nhau, không đường thẳng nào tách được.
+
+```python title="kernel_svm.py"
+import numpy as np
+from sklearn.datasets import make_circles
+from sklearn.model_selection import GridSearchCV, train_test_split
+from sklearn.svm import SVC
+
+from svm_dual import SVM, rbf_kernel
+
+X, y = make_circles(n_samples=300, factor=0.4, noise=0.12, random_state=0)
+y = 2 * y - 1                                  # đổi nhãn 0/1 thành -1/1
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)
+
+for name, kernel in {"tuyến tính": SVM().kernel, "RBF": rbf_kernel}.items():
+    svm = SVM(C=1, kernel=kernel).fit(X_train, y_train)
+    acc = np.mean(svm.predict(X_test) == y_test)
+    print(f"tự viết, kernel {name:10s}: accuracy = {acc:.4f}, "
+          f"{len(svm.support)} vector hỗ trợ")
+
+# chọn C và gamma bằng kiểm định chéo
+grid = GridSearchCV(SVC(kernel="rbf"),
+                    {"C": [0.1, 1, 10, 100], "gamma": [0.01, 0.1, 1, 10]}, cv=5)
+grid.fit(X_train, y_train)
+print("sklearn:", grid.best_params_, "| accuracy =", round(grid.score(X_test, y_test), 4))
+```
+
+```output
+tự viết, kernel tuyến tính: accuracy = 0.4111, 210 vector hỗ trợ
+tự viết, kernel RBF       : accuracy = 1.0000, 50 vector hỗ trợ
+sklearn: {'C': 1, 'gamma': 1} | accuracy = 1.0
+```
+
+- Kernel tuyến tính chỉ đạt $0.41$, và mọi điểm train đều thành vector hỗ trợ. Đây là dấu hiệu mô hình không hợp với dữ liệu.
+- Kernel RBF đúng hết tập test với 50 vector hỗ trợ.
+- `GridSearchCV` thử $4 \times 4 = 16$ bộ tham số, mỗi bộ kiểm định chéo 5 lần.
+
+**▸ ⚠️ LƯU Ý**
+
+- `cvxopt` dùng để hiểu cách giải. Dữ liệu trên vài nghìn điểm thì dùng `SVC`, vốn chạy thuật toán SMO: mỗi lần chỉ tối ưu hai biến $\lambda$ nên không phải giải cả QP lớn.
+- `gamma` mặc định của `SVC` là `"scale"`, bằng $\dfrac{1}{d\cdot\operatorname{Var}(X)}$, không phải 1.

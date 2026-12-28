@@ -1,0 +1,60 @@
+---
+title: "1. Ma trận nhầm lẫn"
+author: "Trần Đăng Quang Minh"
+description: "Ma trận nhầm lẫn, bốn đại lượng TP, FP, FN, TN, độ chính xác accuracy và lý do accuracy đánh lừa khi dữ liệu lệch lớp."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+Gọi một lớp là **dương** (positive), thường là lớp cần phát hiện: có bệnh, gian lận, thư rác. Lớp còn lại là **âm** (negative).
+
+- **TP** (true positive): dương, đoán dương. Đúng.
+- **TN** (true negative): âm, đoán âm. Đúng.
+- **FP** (false positive): âm, đoán dương. Báo nhầm, còn gọi là **sai lầm loại I**.
+- **FN** (false negative): dương, đoán âm. Bỏ sót, còn gọi là **sai lầm loại II**.
+
+Cách nhớ: chữ sau là điều mô hình **đoán**, chữ trước cho biết đoán đó đúng hay sai.
+
+**▸ VÍ DỤ**
+
+Xét nghiệm 1000 người, trong đó 33 người thật sự có bệnh.
+
+![Ma trận nhầm lẫn của 1000 người xét nghiệm](/content/MAT3533/C11/ma-tran-nham-lan.svg)
+
+**▸ ACCURACY**
+
+<Formula title="Accuracy">
+
+$$
+\text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}
+$$
+
+</Formula>
+
+Với ví dụ trên: $(13 + 950)/1000 = 0.963$. Nghe rất tốt, nhưng mô hình đã bỏ sót 20 trên 33 người bệnh.
+
+**▸ KHI ACCURACY ĐÁNH LỪA**
+
+Một "mô hình" luôn trả lời **khỏe** cho mọi người đúng $967/1000 = 0.967$, cao hơn cả mô hình trên, dù không phát hiện được ai.
+
+Tương tự, 10000 giao dịch có 10 giao dịch gian lận: luôn đoán "bình thường" đạt accuracy 99.9%.
+
+Vì vậy với dữ liệu **lệch lớp**, không dùng accuracy một mình. Bài sau có precision và recall.
+
+**▸ NHIỀU LỚP**
+
+Ma trận có cỡ $C \times C$, ô $(i, j)$ là số mẫu thật thuộc lớp $i$ nhưng bị đoán là lớp $j$. Đường chéo là số đoán đúng.
+
+<Formula title="Accuracy từ ma trận nhầm lẫn">
+
+$$
+\text{Accuracy} = \frac{\sum_i M_{ii}}{\sum_{i,j} M_{ij}}
+$$
+
+</Formula>
+
+Nhìn các ô ngoài đường chéo có số lớn là biết mô hình hay nhầm lớp nào với lớp nào.
+
+**▸ ⚠️ LƯU Ý**
+
+Có nơi viết hàng là nhãn thật, có nơi viết hàng là nhãn đoán. Phải xem kỹ trước khi đọc. Ở đây, cũng như trong scikit-learn, **hàng là nhãn thật**.

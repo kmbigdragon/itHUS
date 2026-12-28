@@ -1,0 +1,128 @@
+---
+title: "4. Phân tích phân biệt tuyến tính"
+author: "Trần Đăng Quang Minh"
+description: "LDA tìm hướng chiếu tách các lớp: phân tán trong lớp, giữa lớp, tiêu chuẩn Fisher, ví dụ giải tay hai lớp và so sánh với PCA."
+---
+
+PCA không biết nhãn. Hướng có phương sai lớn nhất chưa chắc là hướng tách được các lớp. **LDA** (linear discriminant analysis) dùng nhãn để tìm hướng tách tốt nhất.
+
+![PCA chọn hướng làm hai lớp chồng lên nhau, LDA chọn hướng tách rời hai lớp](/content/MAT3533/C16/pca-va-lda.svg)
+
+**▸ Ý TƯỞNG**
+
+Sau khi chiếu lên $w$, ta muốn:
+- Trung bình các lớp **cách xa nhau**.
+- Các điểm trong cùng lớp **nằm sát nhau**.
+
+**▸ HAI LỚP**
+
+Gọi $m_1$, $m_2$ là trung bình của hai lớp.
+
+<Formula title="Ma trận phân tán">
+
+$$
+S_W = \sum_{c=1}^{2}\ \sum_{n:\,y_n = c}(x_n - m_c)(x_n - m_c)^T, \qquad S_B = (m_1 - m_2)(m_1 - m_2)^T
+$$
+
+</Formula>
+
+- $S_W$: phân tán **trong** lớp (within).
+- $S_B$: phân tán **giữa** các lớp (between).
+
+<Formula title="Tiêu chuẩn Fisher">
+
+$$
+\max_{w}\ J(w) = \frac{w^T S_B w}{w^T S_W w}
+$$
+
+</Formula>
+
+Cho đạo hàm bằng 0 được $S_B w = J(w)\,S_W w$, hay $S_W^{-1}S_B w = J(w)\,w$. Vì $S_B w$ luôn cùng hướng với $m_1 - m_2$ nên:
+
+<Formula title="Nghiệm LDA hai lớp">
+
+$$
+w \propto S_W^{-1}(m_1 - m_2)
+$$
+
+</Formula>
+
+**▸ VÍ DỤ**
+
+Lớp 1: $(1,2), (2,1), (3,3)$. Lớp 2: $(4,2), (5,1), (6,3)$.
+
+- **Bước 1:** $m_1 = (2, 2)$, $m_2 = (5, 2)$.
+- **Bước 2:** Các điểm lớp 1 trừ trung bình: $(-1, 0), (0, -1), (1, 1)$. Lớp 2 cũng vậy. Mỗi lớp góp $\begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$:
+
+$$
+S_W = \begin{bmatrix} 4 & 2 \\ 2 & 4 \end{bmatrix}, \qquad S_W^{-1} = \frac{1}{12}\begin{bmatrix} 4 & -2 \\ -2 & 4 \end{bmatrix}
+$$
+
+- **Bước 3:** $m_1 - m_2 = (-3, 0)$, nên $w \propto (-1;\ 0.5)$, viết gọn là $w = (2, -1)$.
+- **Bước 4:** Chiếu: lớp 1 thành $0, 3, 3$; lớp 2 thành $6, 9, 9$. Hai lớp cách nhau 3 đơn vị.
+- **Tính** $J$**:** hiệu trung bình là $6$, tổng phân tán trong lớp là $6 + 6 = 12$, nên $J = 36/12 = 3$.
+
+So với chiếu thẳng lên trục $x_1$: hiệu trung bình $3$, phân tán $2 + 2 = 4$, $J = 9/4 = 2.25 \lt 3$.
+
+**▸ NHIỀU LỚP**
+
+<Formula title="Phân tán giữa các lớp khi có C lớp">
+
+$$
+S_B = \sum_{c=1}^{C} N_c(m_c - m)(m_c - m)^T
+$$
+
+</Formula>
+
+$m$ là trung bình toàn bộ, $N_c$ là số điểm của lớp $c$. Lấy $k$ vector riêng của $S_W^{-1}S_B$ có trị riêng lớn nhất.
+
+$S_B$ có hạng nhiều nhất $C - 1$, nên LDA giảm được về **nhiều nhất** $C - 1$ chiều. Có 3 lớp thì tối đa 2 chiều.
+
+![Dữ liệu rượu vang 13 chiều giảm còn 2 chiều bằng PCA và bằng LDA](/content/MAT3533/C16/ruou-vang.svg)
+
+**▸ SO SÁNH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">PCA</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">LDA</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dùng nhãn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Có</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Mục tiêu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Giữ phương sai lớn nhất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tách các lớp tốt nhất</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Số chiều tối đa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\min(d, N - 1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\min(d, C - 1)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Các hướng vuông góc nhau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Không nhất thiết</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dùng để</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Nén, vẽ, bỏ nhiễu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bước trước khi phân loại</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- $S_W^{-1}S_B$ nói chung không đối xứng, nên không dùng `np.linalg.eigh` được. Trị riêng của nó vẫn là số thực không âm.
+- Số điểm ít hơn số chiều thì $S_W$ suy biến. Cách xử lý: dùng PCA giảm bớt chiều trước, hoặc thay $S_W$ bằng $S_W + \lambda I$.
+- LDA ngầm giả sử các lớp có hình dạng phân tán giống nhau. Lớp nào có hai cụm tách rời thì kết quả kém.

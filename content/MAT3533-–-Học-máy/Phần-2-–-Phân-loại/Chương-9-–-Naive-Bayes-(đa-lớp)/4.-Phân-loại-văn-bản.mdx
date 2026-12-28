@@ -1,0 +1,85 @@
+---
+title: "4. Phân loại văn bản"
+author: "Trần Đăng Quang Minh"
+description: "Các bước phân loại văn bản: tách từ tiếng Việt, bag of words, n-gram, TF-IDF, xử lý từ lạ và Multinomial Naive Bayes với ví dụ tính tay."
+---
+
+Văn bản là chuỗi ký tự, mô hình cần vector số. Phần lớn công việc nằm ở bước đổi từ chữ sang số.
+
+**▸ CÁC BƯỚC**
+
+- **Bước 1: Làm sạch.** Chuyển chữ thường, bỏ dấu câu, thẻ HTML. Tiếng Việt cần thống nhất một kiểu mã Unicode (thường là NFC), vì chữ "ế" có thể lưu bằng một ký tự hoặc ghép từ nhiều ký tự.
+- **Bước 2: Tách từ.** Tiếng Anh tách theo dấu cách. Tiếng Việt có từ ghép: "học sinh" là một từ, không phải hai. Các thư viện hay dùng là underthesea, VnCoreNLP, pyvi.
+- **Bước 3: Bỏ từ dừng.** Những từ gần như văn bản nào cũng có: "và", "là", "của".
+- **Bước 4: Lập từ điển** từ tập train.
+- **Bước 5: Đổi mỗi văn bản thành vector.**
+- **Bước 6: Huấn luyện mô hình.**
+
+**▸ BAG OF WORDS**
+
+Mỗi văn bản thành vector đếm số lần từng từ trong từ điển xuất hiện. Thứ tự từ bị bỏ.
+
+**▸ N-GRAM**
+
+Để giữ lại một phần thứ tự, thêm các cụm $n$ từ liền nhau. Câu "phim không hay" có:
+- 1-gram: phim, không, hay
+- 2-gram: phim không, không hay
+
+Nhờ có "không hay", mô hình phân biệt được với "hay". Đổi lại, số đặc trưng tăng rất nhanh.
+
+**▸ TF-IDF**
+
+Từ xuất hiện ở mọi văn bản không giúp phân biệt. TF-IDF giảm trọng số của chúng:
+
+<Formula title="TF-IDF">
+
+$$
+\text{tfidf}(t, D) = \text{tf}(t, D)\cdot\ln\frac{N}{\text{df}(t)}
+$$
+
+</Formula>
+
+- $\text{tf}(t, D)$: số lần từ $t$ xuất hiện trong văn bản $D$.
+- $\text{df}(t)$: số văn bản có chứa từ $t$. $N$ là tổng số văn bản.
+
+Ví dụ có 4 văn bản. "score" xuất hiện 2 lần trong một văn bản và không có ở đâu khác: $2\ln(4/1) \approx 2.77$. "team" xuất hiện 1 lần, có ở 2 văn bản: $1\cdot\ln(4/2) \approx 0.69$.
+
+**▸ MINH HỌA TỪNG BƯỚC**
+
+Bốn câu, hai lớp. Phân loại câu "team code win".
+
+![Đếm từ, tính lambda và tính điểm cho câu mới](/content/MAT3533/C9/phan-loai-van-ban.svg)
+
+- **Bước 1:** Từ điển có $d = 8$ từ. Lập bảng đếm.
+- **Bước 2:** Mỗi lớp có 6 từ. Với $\alpha = 1$, mẫu số là $6 + 8 = 14$.
+- **Bước 3:** Tính điểm:
+
+$$
+\text{Sports: } \tfrac{1}{2}\cdot\tfrac{3}{14}\cdot\tfrac{1}{14}\cdot\tfrac{2}{14} = \tfrac{6}{5488}, \qquad \text{Tech: } \tfrac{1}{2}\cdot\tfrac{1}{14}\cdot\tfrac{3}{14}\cdot\tfrac{1}{14} = \tfrac{3}{5488}
+$$
+
+- **Kết quả:** tỉ số 2 : 1, đoán Sports với xác suất $0.667$.
+
+**▸ NHÌN DƯỚI DẠNG TUYẾN TÍNH**
+
+Lấy log của tỉ số hai lớp:
+
+<Formula title="Multinomial Naive Bayes là mô hình tuyến tính">
+
+$$
+\ln\frac{P(c_1 \mid x)}{P(c_2 \mid x)} = \underbrace{\ln\frac{P(c_1)}{P(c_2)}}_{w_0} + \sum_{i=1}^{d} x_i\underbrace{\ln\frac{\lambda_{1,i}}{\lambda_{2,i}}}_{w_i}
+$$
+
+</Formula>
+
+Mỗi từ có một trọng số. Trong ví dụ: "team" là $\ln 3 \approx 1.10$, "code" là $-\ln 3 \approx -1.10$, "win" là $\ln 2 \approx 0.69$. Tổng là $0.69$, dương nên đoán Sports. Sắp xếp các từ theo $w_i$ là thấy ngay từ nào đặc trưng cho lớp nào.
+
+**▸ TỪ LẠ VÀ TỪ ĐIỂN LỚN**
+
+- **Từ không có trong từ điển (OOV):** bỏ qua, hoặc gom tất cả vào một từ chung `<UNK>`.
+- **Từ điển quá lớn:** bỏ từ xuất hiện dưới vài lần, hoặc dùng **hashing**: đưa mỗi từ qua hàm băm vào một trong $m$ ô cố định. Không phải lưu từ điển, đổi lại hai từ có thể rơi vào cùng ô.
+
+**▸ ⚠️ LƯU Ý**
+
+- Từ điển và $\text{df}$ chỉ lấy từ tập train. Dùng cả tập test là để lộ thông tin.
+- Vector văn bản hầu hết là số 0 nên phải lưu dạng ma trận thưa.
