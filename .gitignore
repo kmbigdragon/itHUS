@@ -36,6 +36,13 @@ yarn-error.log*
 # vercel
 .vercel
 
+# máy chủ thống kê: file build, dữ liệu, log và cấu hình riêng của từng máy
+/server/dist/
+/server/data/
+/server/logs/
+/server/config.env
+/server/*.exe
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
