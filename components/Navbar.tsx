@@ -6,11 +6,14 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FaXmark } from "react-icons/fa6";
 import { LuMenu, LuX } from "react-icons/lu";
+import { STATS_URL } from "@/utils/stats";
 import { SearchBar } from "./SearchBar";
 
 const links = [
   { href: "/", label: "Trang chủ" },
   { href: "/subjects", label: "Môn học" },
+  // Chỉ có khi đã cấu hình máy chủ thống kê
+  ...(STATS_URL ? [{ href: "/stats", label: "Thống kê" }] : []),
 ];
 
 function isActive(pathname: string, href: string) {

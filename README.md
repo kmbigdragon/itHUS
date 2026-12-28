@@ -27,6 +27,7 @@ itHUS là dự án mã nguồn mở. Tài liệu này hướng dẫn cách chạ
 - [Đặt tên file và thư mục](#đặt-tên-file-và-thư-mục)
 - [Viết bài bằng MDX](#viết-bài-bằng-mdx)
 - [Thêm môn học mới](#thêm-môn-học-mới)
+- [Lượt xem và trang thống kê](#lượt-xem-và-trang-thống-kê)
 - [Gửi Pull Request](#gửi-pull-request)
 
 ## Bạn có thể đóng góp gì
@@ -101,9 +102,11 @@ itHUS/
 ├── app/
 │   ├── page.tsx              # Trang chủ
 │   ├── subjects/             # Danh sách môn, trang chương, trang bài học
+│   ├── stats/                # Trang thống kê lượt xem
 │   └── api/                  # Chỉ mục tìm kiếm, chuyển hướng link PDF cũ
 ├── components/
 │   ├── mdx/                  # Component dùng được trong file .mdx (Formula, SimplexTable...)
+│   ├── stats/                # Biểu đồ và bảng xếp hạng của trang thống kê
 │   └── ...                   # Navbar, Sidebar, SearchBar...
 ├── content/                  # TOÀN BỘ BÀI VIẾT (.mdx) nằm ở đây
 ├── public/
@@ -111,6 +114,7 @@ itHUS/
 │   ├── pdf/                  # File PDF, cùng cấu trúc thư mục với content/
 │   ├── sitemap.xml
 │   └── robots.txt
+├── server/                   # Máy chủ đếm lượt xem viết bằng Go (không bắt buộc)
 └── utils/
     ├── slug.ts               # Tạo đường dẫn từ tên file, đọc nội dung
     ├── tree.ts               # Dựng cây mục lục từ thư mục content/
@@ -396,6 +400,18 @@ Lý do: file trong `public/` được CDN phục vụ như file tĩnh, Cloudflar
 Git không lưu thư mục rỗng. Muốn môn hiện ở mục "Đang cập nhật" khi chưa có bài, đặt một file `.gitkeep` vào thư mục môn.
 
 Dấu tích "Đã hoàn thành" do người quản lý dự án gắn, qua danh sách `COMPLETED_SUBJECTS` trong [`utils/subjects.ts`](utils/subjects.ts).
+
+## Lượt xem và trang thống kê
+
+Số lượt xem dưới tiêu đề mỗi bài và trang [`/stats`](https://ithus.bigdragon.info.vn/stats) lấy dữ liệu từ một máy chủ nhỏ viết bằng Go, nằm trong thư mục [`server/`](server). Viết bài hay sửa giao diện thì không cần tới nó: khi chưa khai báo địa chỉ máy chủ, các phần này tự ẩn đi.
+
+Muốn thử ở máy, chạy máy chủ theo [`server/README.md`](server/README.md), rồi tạo file `.env.local` ở thư mục gốc và chạy lại `pnpm dev`:
+
+```bash
+NEXT_PUBLIC_STATS_URL=http://127.0.0.1:8787
+```
+
+Bản chính thức khai báo cùng biến này trên Netlify. Giá trị được ghi thẳng vào trang lúc build, nên đổi xong phải deploy lại.
 
 ## Gửi Pull Request
 

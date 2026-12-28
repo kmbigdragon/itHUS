@@ -23,6 +23,8 @@ import { Formula } from "@/components/mdx/Formula";
 import { CodeBlock, InlineCode } from "@/components/mdx/CodeBlock";
 import { remarkCodeFile } from "@/utils/remarkCodeFile";
 import { CompletedBadge } from "@/components/CompletedBadge";
+import { LessonStats } from "@/components/LessonStats";
+import { STATS_URL } from "@/utils/stats";
 import {
   buildTree,
   findNode,
@@ -281,9 +283,12 @@ export default async function Page({ params }: PageProps) {
       {/* ================= FILE ================= */}
       {data && data.type === "mdx" && (
         <>
-          <h1 className="text-3xl font-bold text-primary mb-6 wrap-break-word">
+          <h1
+            className={`text-3xl font-bold text-primary wrap-break-word ${STATS_URL ? "mb-2" : "mb-6"}`}
+          >
             {data.title}
           </h1>
+          {STATS_URL && <LessonStats path={currentHref} className="mb-6" />}
 
           <article className="leading-7 [&_h1]:text-3xl [&_h1]:font-bold [&_h1]:mb-4 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mt-8 [&_h2]:mb-3 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:mt-6 [&_h3]:mb-2 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-4 [&_li]:mb-1 [&_p]:mb-4 [&_a]:text-secondary [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-primary [&_hr]:my-8 [&_hr]:border-primary/10 [&_.katex-display]:overflow-x-auto [&_.katex-display]:overflow-y-hidden [&_.katex-display]:py-1 [&_.katex]:max-w-full max-w-none wrap-break-word">
             <MDXRemote
@@ -310,14 +315,20 @@ export default async function Page({ params }: PageProps) {
       {data && data.type === "pdf" && (
         <>
           <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <h1 className="text-3xl font-bold text-primary wrap-break-word">
-              {data.title}
-            </h1>
+            <div>
+              <h1 className="text-3xl font-bold text-primary wrap-break-word">
+                {data.title}
+              </h1>
+              {STATS_URL && (
+                <LessonStats path={currentHref} pdf className="mt-2" />
+              )}
+            </div>
             <div className="flex shrink-0 gap-2">
               <a
                 href={data.url}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-stat="open"
                 className="inline-flex items-center gap-2 rounded-lg border border-primary/15 px-3 py-2 text-sm font-medium text-primary transition-colors hover:border-accent hover:bg-accent/10"
               >
                 <LuExternalLink aria-hidden /> Mở tab mới
@@ -325,6 +336,7 @@ export default async function Page({ params }: PageProps) {
               <a
                 href={data.url}
                 download={`${data.title}.pdf`}
+                data-stat="download"
                 className="inline-flex items-center gap-2 rounded-lg border border-primary/15 px-3 py-2 text-sm font-medium text-primary transition-colors hover:border-accent hover:bg-accent/10"
               >
                 <LuDownload aria-hidden /> Tải xuống

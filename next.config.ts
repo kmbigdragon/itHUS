@@ -26,6 +26,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/", headers: cloudflarePageCache },
       { source: "/subjects", headers: cloudflarePageCache },
+      { source: "/stats", headers: cloudflarePageCache },
       { source: "/subjects/:path*", headers: cloudflarePageCache },
       { source: "/api/search", headers: cloudflarePageCache },
       { source: "/api/content/:path*", headers: cloudflarePageCache },
