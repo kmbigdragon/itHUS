@@ -30,12 +30,12 @@ Kết quả phụ thuộc thứ tự xét đỉnh, nhưng theo nghiên cứu th�
 <Formula title="Độ tăng khi đưa đỉnh i vào cộng đồng C">
 
 $$
-\Delta Q(i \to C) = \left[ \frac{\Sigma_{in} + k_{i, in}}{2m} - \left( \frac{\Sigma_{tot} + k_i}{2m} \right)^2 \right] - \left[ \frac{\Sigma_{in}}{2m} - \left( \frac{\Sigma_{tot}}{2m} \right)^2 - \left( \frac{k_i}{2m} \right)^2 \right]
+\Delta Q(i \to C) = \left[ \frac{\Sigma_{in} + 2 k_{i, in}}{2m} - \left( \frac{\Sigma_{tot} + k_i}{2m} \right)^2 \right] - \left[ \frac{\Sigma_{in}}{2m} - \left( \frac{\Sigma_{tot}}{2m} \right)^2 - \left( \frac{k_i}{2m} \right)^2 \right]
 $$
 
 </Formula>
 
-- $\Sigma_{in}$: tổng trọng số cạnh giữa các đỉnh trong $C$.
+- $\Sigma_{in}$: tổng trọng số cạnh giữa các đỉnh trong $C$, mỗi cạnh đếm hai lần.
 - $\Sigma_{tot}$: tổng trọng số mọi cạnh của các đỉnh trong $C$.
 - $k_{i, in}$: tổng trọng số cạnh giữa $i$ và $C$.
 - $k_i$: tổng trọng số mọi cạnh của $i$, tức bậc của $i$.
@@ -52,7 +52,7 @@ $$
 
 **▸ ⚠️ LƯU Ý**
 
-Slide viết $\Sigma_{in} + k_{i, in}$. Trong bài báo gốc của Blondel và cộng sự là $\Sigma_{in} + 2 k_{i, in}$, vì $k_{i, in}$ chỉ đếm mỗi cạnh một lần. Kiểm tra bằng số cho thấy dạng có hệ số 2 khớp đúng với $Q$ tính trực tiếp từ định nghĩa, nên hình dưới dùng dạng này.
+$k_{i, in}$ có hệ số 2 vì $\Sigma_{in}$ đếm mỗi cạnh hai lần (từ hai đầu), còn $k_{i, in}$ chỉ đếm một lần. Hay gặp công thức viết thiếu hệ số này. Khi đó kết quả không khớp với $Q$ tính trực tiếp từ định nghĩa.
 
 **▸ MINH HỌA TỪNG BƯỚC**
 

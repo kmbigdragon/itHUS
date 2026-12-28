@@ -15,7 +15,7 @@ Có thể dùng nới lỏng LP, nới lỏng Lagrange, nới lỏng tổ hợp,
 $$
 \arg\max_{j \in C} \min \{ f_j, 1 - f_j \}
 $$
-Biến có $f_j = 1/2$ là tốt nhất. Có tài liệu dùng cách đơn giản hơn là chọn biến có phần lẻ lớn nhất.
+Biến có $f_j = 1/2$ là tốt nhất. Có cách đơn giản hơn là chọn biến có phần lẻ lớn nhất.
 - **Độ ưu tiên (priorities).** Người dùng cho biết biến nào quan trọng hơn thì chia trước.
 - **Strong branching.** Với mỗi biến trong tập ứng viên $C$, thử chia lên và xuống, giải lại LP (có thể giới hạn số bước xoay), được cận trên $\bar{z}_j^D$ và $\bar{z}_j^U$. Chọn biến làm cận giảm nhiều nhất:
 $$

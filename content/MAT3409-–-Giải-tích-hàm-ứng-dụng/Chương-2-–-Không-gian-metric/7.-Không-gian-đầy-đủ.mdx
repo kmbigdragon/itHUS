@@ -41,7 +41,7 @@ Không gian metric $X$ là **đầy đủ** nếu mọi dãy cơ bản trong $X$
 - $\mathbb{R}$, $\mathbb{R}^n$ đầy đủ. $(0, 2)$ và $\mathbb{Q}$ không đầy đủ.
 - $C[a, b]$ với $d(f, g) = \max_{[a, b]} |f(x) - g(x)|$ đầy đủ.
 
-**Chứng minh C[a, b] đầy đủ** (phần viết thêm). Cho $\{f_n\}$ là dãy cơ bản. Với mỗi $x$, $|f_n(x) - f_m(x)| \le d(f_n, f_m)$ nên $\{f_n(x)\}$ là dãy cơ bản trong $\mathbb{R}$, hội tụ đến một số $f(x)$. Với $\varepsilon > 0$, có $n_0$ để $|f_n(x) - f_m(x)| < \varepsilon$ với mọi $m, n > n_0$ và mọi $x$. Cho $m \to \infty$ được $|f_n(x) - f(x)| \le \varepsilon$ với mọi $x$. Vậy $f_n$ hội tụ đều đến $f$, nên $f$ liên tục và $d(f_n, f) \to 0$. (đpcm)
+**Chứng minh C[a, b] đầy đủ.** Cho $\{f_n\}$ là dãy cơ bản. Với mỗi $x$, $|f_n(x) - f_m(x)| \le d(f_n, f_m)$ nên $\{f_n(x)\}$ là dãy cơ bản trong $\mathbb{R}$, hội tụ đến một số $f(x)$. Với $\varepsilon > 0$, có $n_0$ để $|f_n(x) - f_m(x)| < \varepsilon$ với mọi $m, n > n_0$ và mọi $x$. Cho $m \to \infty$ được $|f_n(x) - f(x)| \le \varepsilon$ với mọi $x$. Vậy $f_n$ hội tụ đều đến $f$, nên $f$ liên tục và $d(f_n, f) \to 0$. (đpcm)
 
 **▸ KHÔNG GIAN CON ĐÓNG**
 
@@ -85,4 +85,4 @@ Khi đó tồn tại duy nhất $x^* \in \displaystyle\bigcap_{n=1}^{\infty} B_n
 **▸ ⚠️ LƯU Ý**
 
 - Phải có $X$ đầy đủ. Trong $X = (0, 1]$, các hình cầu đóng $B'\left(\frac{1}{n}, \frac{1}{n}\right)$ lồng nhau, bán kính tiến về 0, nhưng giao bằng rỗng.
-- Trong tài liệu gốc, điều kiện (1) của Định lý 6.1 bị in ngược chiều bao hàm.
+- Chú ý chiều bao hàm ở điều kiện (1): đoạn sau nằm **trong** đoạn trước, không phải ngược lại.

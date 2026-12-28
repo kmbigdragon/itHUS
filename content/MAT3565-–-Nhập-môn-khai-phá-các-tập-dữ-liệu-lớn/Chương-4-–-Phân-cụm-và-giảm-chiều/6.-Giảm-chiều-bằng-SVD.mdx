@@ -21,7 +21,7 @@ $$
 
 **▸ ⚠️ LƯU Ý**
 
-Ma trận $B$ trong slide (hàng 5, 6, 7) không khớp với chính $U, \Sigma, V^T$ của slide. Hình trên dùng kết quả tính lại. Có thể kiểm tra: sai số $\|A - B\|_F$ phải đúng bằng $\sigma_3$.
+Có thể kiểm tra ma trận $B$ vừa tính: ở ví dụ trên chỉ bỏ $\sigma_3$, nên sai số $\|A - B\|_F$ phải đúng bằng $\sigma_3$.
 
 **▸ ĐỊNH LÝ: SVD LÀ XẤP XỈ TỐT NHẤT**
 
@@ -85,7 +85,7 @@ $$
 
 ![Phương pháp lũy thừa trên một ma trận 2 nhân 2](/content/MAT3565/C4/power-iter.svg)
 
-Slide dùng số đã làm tròn ($\lambda = 4.25$, $x = (0.53, 0.85)$) nên ra các số $-0.19, 0.09$. Ô cuối của $M^*$ trong slide ghi $0.07$ là thiếu dấu trừ, đúng phải là số âm.
+Đừng làm tròn quá sớm. Nếu dùng $\lambda = 4.25$, $x = (0.53, 0.85)$ thì các ô của $M^*$ ra $-0.19, 0.09$, lệch so với kết quả trong hình.
 
 **Liên hệ với SVD:** từ $A = U \Sigma V^T$ ta có
 
