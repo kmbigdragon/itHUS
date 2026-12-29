@@ -1,0 +1,146 @@
+---
+title: "3. Tìm kiếm theo chiều sâu DFS"
+author: "Trần Đăng Quang Minh"
+description: "Thuật toán DFS đệ quy, ví dụ từng bước với thời điểm vào ra, tính chất cạnh ngoài cây nối tổ tiên với con cháu, so sánh DFS và BFS."
+---
+
+**▸ Ý TƯỞNG**
+
+Đi sâu hết mức có thể. Khi hết đường thì **quay lui** về đỉnh trước và thử nhánh khác. Đây là cách đi trong mê cung.
+
+**▸ THUẬT TOÁN**
+
+<Formula title="DFS(u)">
+
+- Đánh dấu $u$ đã thăm.
+- Với mỗi hàng xóm $v$ của $u$: nếu $v$ chưa thăm thì thêm cạnh $uv$ vào cây, rồi gọi DFS($v$).
+
+</Formula>
+
+Gọi DFS($r$) để bắt đầu. Có thể thay đệ quy bằng ngăn xếp (stack). Thời gian $O(n + m)$.
+
+**▸ VÍ DỤ**
+
+Cùng đồ thị với bài [Tìm kiếm theo chiều rộng BFS](/subjects/mat3500-toan-roi-rac/chuong-10-cay/2-tim-kiem-theo-chieu-rong-bfs), chạy từ $a$, hàng xóm xét theo bảng chữ cái.
+
+![Cây DFS gốc a, ghi thời điểm vào và ra của từng đỉnh, ba cạnh ngoài cây vẽ nét đứt](/content/MAT3500/C10/dfs.svg)
+
+- Đi sâu: $a \to b \to d \to g \to e \to c \to f \to h$.
+- Ở $h$: các hàng xóm $f, g$ đều đã thăm. Quay lui $h \to f \to c \to e \to g \to d$.
+- Ở $d$ còn $i$ chưa thăm: thăm $i$, rồi quay lui về $a$.
+
+Thứ tự thăm: $a, b, d, g, e, c, f, h, i$.
+
+**Thời điểm vào/ra.** Mỗi lần vào hoặc rời một đỉnh, đồng hồ tăng 1:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đỉnh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$a$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$b$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$c$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$d$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$e$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$f$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$g$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$h$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$i$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Vào</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">14</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Ra</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">18</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">17</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">11</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">16</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">12</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">13</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">15</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+$v$ là con cháu của $u$ trong cây DFS khi và chỉ khi khoảng $[$vào, ra$]$ của $v$ nằm trong khoảng của $u$. Ví dụ $c$: $[6, 11] \subset [4, 13]$ của $g$.
+
+**▸ TÍNH CHẤT**
+
+<Formula title="Định lý">
+
+Trong đồ thị vô hướng, mọi cạnh **không** thuộc cây DFS đều nối một đỉnh với một **tổ tiên** của nó.
+
+</Formula>
+
+**Chứng minh.** Xét cạnh $uv$, giả sử $u$ được thăm trước. Khi DFS($u$) chưa kết thúc, $v$ là hàng xóm của $u$ nên chắc chắn được thăm trước khi rời $u$. Vậy $v$ được thăm trong lời gọi DFS($u$), tức $v$ là con cháu của $u$. (đpcm)
+
+Trong ví dụ, ba cạnh ngoài cây là $ac$, $be$, $gh$: $a$ là tổ tiên của $c$, $b$ là tổ tiên của $e$, $g$ là tổ tiên của $h$.
+
+**▸ ỨNG DỤNG**
+
+- **Tìm chu trình:** $G$ có chu trình khi và chỉ khi DFS gặp cạnh nối tới một đỉnh đã thăm không phải cha. Cạnh $gh$ cho chu trình $g\,e\,c\,f\,h\,g$.
+- **Tìm thành phần liên thông:** mỗi lần gọi DFS từ một đỉnh chưa thăm là một thành phần mới.
+- **Tìm cầu và đỉnh khớp:** dựa vào tổ tiên xa nhất mà mỗi nhánh nối tới được.
+- **Giải bài toán quay lui:** xếp hậu, sudoku, mê cung.
+
+**▸ SO SÁNH DFS VÀ BFS**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">BFS</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">DFS</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cấu trúc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hàng đợi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ngăn xếp hoặc đệ quy</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Dạng cây</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thấp và rộng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cao và hẹp</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đường đi ngắn nhất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Cạnh ngoài cây</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cùng lớp hoặc hai lớp liền nhau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tổ tiên với con cháu</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thời gian</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n + m)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n + m)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Độ sâu trong cây DFS **không** phải khoảng cách. Ở ví dụ, $c$ có độ sâu 5 nhưng $d(a, c) = 1$.
+- Khi trình bày bài thi phải ghi rõ quy ước thứ tự xét hàng xóm.

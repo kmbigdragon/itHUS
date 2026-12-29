@@ -1,0 +1,135 @@
+---
+title: "1. Đường đi ngắn nhất và Dijkstra"
+author: "Trần Đăng Quang Minh"
+description: "Bài toán đường đi ngắn nhất trên đồ thị có trọng số, thuật toán Dijkstra từng bước với bảng nhãn, chứng minh tính đúng và trường hợp trọng số âm."
+---
+
+**▸ BÀI TOÁN**
+
+Đồ thị có trọng số $w(e) \ge 0$. Độ dài đường đi là **tổng trọng số** các cạnh. Tìm đường đi ngắn nhất từ $s$ đến mọi đỉnh khác.
+
+Khi mọi trọng số bằng 1 thì dùng [BFS](/subjects/mat3500-toan-roi-rac/chuong-10-cay/2-tim-kiem-theo-chieu-rong-bfs). Trọng số khác nhau thì dùng Dijkstra.
+
+**▸ THUẬT TOÁN DIJKSTRA**
+
+<Formula title="Dijkstra(G, s)">
+
+- **Khởi tạo:** nhãn $L(s) = 0$, $L(v) = \infty$ với $v \ne s$. Tập đỉnh đã chốt $S = \emptyset$.
+- **Lặp:** chọn đỉnh $u \notin S$ có $L(u)$ **nhỏ nhất**, thêm $u$ vào $S$. Với mỗi hàng xóm $v \notin S$ của $u$, nếu $L(u) + w(uv) < L(v)$ thì đặt $L(v) = L(u) + w(uv)$ và ghi "$v$ đến từ $u$".
+- **Dừng** khi mọi đỉnh đã chốt. $L(v)$ là khoảng cách từ $s$ đến $v$.
+
+</Formula>
+
+**▸ VÍ DỤ**
+
+![Đồ thị có trọng số 6 đỉnh và cây đường đi ngắn nhất từ a](/content/MAT3500/C13/dijkstra.svg)
+
+Tìm đường đi ngắn nhất từ $a$. Ô **đậm** là đỉnh được chốt ở bước đó, chữ trong ngoặc là đỉnh trước.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$a$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$b$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$c$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$d$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$e$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$f$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**0**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\infty$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\infty$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\infty$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\infty$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\infty$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4 (a)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**2 (a)**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\infty$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\infty$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\infty$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**3 (c)**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10 (c)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">12 (c)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\infty$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**8 (b)**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">12 (c)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\infty$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**10 (d)**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">14 (d)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**13 (e)**</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Lần ngược từ $f$: $f \leftarrow e \leftarrow d \leftarrow b \leftarrow c \leftarrow a$. Đường đi ngắn nhất là $a\,c\,b\,d\,e\,f$, độ dài $2 + 1 + 5 + 2 + 3 = 13$.
+
+**▸ TÍNH ĐÚNG ĐẮN**
+
+<Formula title="Định lý">
+
+Nếu mọi trọng số không âm thì khi $u$ được chốt, $L(u) = d(s, u)$.
+
+</Formula>
+
+**Chứng minh.** Quy nạp theo số đỉnh đã chốt. Đỉnh đầu tiên là $s$, đúng. Giả sử mọi đỉnh trong $S$ đều đúng và $u$ sắp được chốt. Lấy một đường đi bất kỳ $P$ từ $s$ đến $u$. Gọi $y$ là đỉnh **đầu tiên** trên $P$ nằm ngoài $S$, $x \in S$ là đỉnh ngay trước $y$. Khi đó
+$$
+w(P) \ge d(s, x) + w(xy) \ge L(y) \ge L(u)
+$$
+- Bước đầu vì phần còn lại của $P$ có trọng số không âm.
+- Bước hai vì khi chốt $x$ đã cập nhật nhãn của $y$.
+- Bước ba vì $u$ có nhãn nhỏ nhất.
+
+Vậy không đường nào ngắn hơn $L(u)$. $L(u)$ là độ dài của một đường đi có thật, nên $L(u) = d(s, u)$. (đpcm)
+
+**▸ ĐỘ PHỨC TẠP**
+
+- Tìm nhãn nhỏ nhất bằng cách duyệt: $O(n^2)$.
+- Dùng hàng đợi ưu tiên: $O((n + m) \log n)$.
+
+**▸ TRỌNG SỐ ÂM**
+
+Dijkstra **sai** khi có trọng số âm. Ví dụ đồ thị có hướng $s \to a$ (2), $s \to b$ (3), $b \to a$ ($-2$): Dijkstra chốt $a$ với nhãn 2, nhưng đường $s\,b\,a$ có độ dài 1. Khi đó dùng [Bellman - Ford](/subjects/mat3323-toi-uu-roi-rac/chuong-4-duong-di-ngan-nhat/4-thuat-toan-bellman-ford).
+
+Bài [thuật toán Dijkstra](/subjects/mat3323-toi-uu-roi-rac/chuong-4-duong-di-ngan-nhat/2-thuat-toan-dijkstra) của môn Tối ưu rời rạc có thêm phần cài đặt.
+
+**▸ ⚠️ LƯU Ý**
+
+- Nhãn của đỉnh đã chốt không đổi nữa.
+- Cập nhật nhãn chỉ xét hàng xóm của đỉnh **vừa chốt**.

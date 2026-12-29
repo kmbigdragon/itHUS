@@ -1,0 +1,135 @@
+---
+title: "4. Cây bao trùm nhỏ nhất và thuật toán Prim"
+author: "Trần Đăng Quang Minh"
+description: "Bài toán cây bao trùm nhỏ nhất, thuật toán Prim từng bước với ví dụ 7 đỉnh, chứng minh Prim trả về cây bao trùm và cây đó có trọng số nhỏ nhất."
+---
+
+**▸ BÀI TOÁN**
+
+<Formula title="Cây bao trùm nhỏ nhất (MST)">
+
+Cho $G$ liên thông, mỗi cạnh $e$ có trọng số $w(e)$. Tìm cây bao trùm $T$ có
+$$
+w(T) = \sum_{e \in E(T)} w(e)
+$$
+**nhỏ nhất**.
+
+</Formula>
+
+**Ứng dụng:** nối các địa điểm bằng đường, dây điện, dây mạng với tổng chi phí ít nhất.
+
+**▸ THUẬT TOÁN PRIM**
+
+<Formula title="Prim(G, r)">
+
+- **Khởi tạo:** $T$ gồm một đỉnh $r$.
+- **Lặp** đến khi $T$ có đủ $n$ đỉnh: trong các cạnh nối một đỉnh **trong** $T$ với một đỉnh **ngoài** $T$, chọn cạnh **nhẹ nhất**, thêm cạnh đó và đỉnh mới vào $T$.
+
+</Formula>
+
+**▸ VÍ DỤ**
+
+![Sáu bước của thuật toán Prim bắt đầu từ a, tổng trọng số 42](/content/MAT3500/C10/prim.svg)
+
+Bắt đầu từ $a$:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$V(T)$ trước đó</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Các cạnh ra ngoài</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chọn</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$ab\,7$, $ad\,5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$ad$ (5)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a, d$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$ab\,7$, $bd\,9$, $de\,15$, $df\,6$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$df$ (6)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a, d, f$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$ab\,7$, $bd\,9$, $de\,15$, $ef\,11$, $fg\,13$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$ab$ (7)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a, b, d, f$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$bc\,8$, $be\,10$, $de\,15$, $ef\,11$, $fg\,13$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$bc$ (8)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a, b, c, d, f$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$ce\,4$, $be\,10$, $de\,15$, $ef\,11$, $fg\,13$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$ce$ (4)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a, b, c, d, e, f$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$eg\,12$, $fg\,13$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$eg$ (12)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+$$
+w(T) = 5 + 6 + 7 + 8 + 4 + 12 = 42
+$$
+
+**▸ PRIM TRẢ VỀ MỘT CÂY BAO TRÙM**
+
+<Formula title="Mệnh đề">
+
+Nếu $G$ liên thông thì Prim trả về một cây bao trùm của $G$.
+
+</Formula>
+
+**Chứng minh.** Gọi $T_i$ là $T$ sau $i$ bước.
+- **$T_i$ là cây:** quy nạp. $T_0$ là một đỉnh. $T_{i+1}$ là $T_i$ thêm một đỉnh mới và **một** cạnh nối vào: vẫn liên thông, đỉnh mới có bậc 1 nên không tạo chu trình.
+- **Bước nào cũng chọn được cạnh:** nếu $V(T_i) \ne V(G)$, lấy $x \in V(T_i)$, $y \notin V(T_i)$. $G$ liên thông nên có đường đi từ $x$ đến $y$. Trên đường này có cạnh đầu tiên đi từ trong ra ngoài $V(T_i)$.
+- **Kết thúc:** mỗi bước thêm đúng 1 đỉnh, nên sau $n - 1$ bước $T$ có đủ $n$ đỉnh. $T$ là cây chứa mọi đỉnh của $G$, tức là cây bao trùm. (đpcm)
+
+**▸ PRIM CHO TRỌNG SỐ NHỎ NHẤT**
+
+<Formula title="Định lý">
+
+Cây do Prim trả về là cây bao trùm nhỏ nhất.
+
+</Formula>
+
+**Chứng minh.** Chứng minh quy nạp: **với mọi $i$ có một MST chứa $T_i$**. $T_0$ là một đỉnh nên đúng. Giả sử MST $T^*$ chứa $T_i$, và Prim chọn $e = xy$ với $x \in V(T_i)$, $y \notin V(T_i)$.
+- Nếu $e \in T^*$ thì $T^*$ chứa $T_{i+1}$.
+- Nếu $e \notin T^*$: trong $T^*$ có đường đi từ $x$ đến $y$. Đường này đi từ trong $V(T_i)$ ra ngoài, nên chứa cạnh $f$ có đúng một đầu trong $V(T_i)$. Prim chọn cạnh nhẹ nhất nên $w(e) \le w(f)$. Đặt
+$$
+T' = T^* - f + e
+$$
+Thêm $e$ vào $T^*$ tạo đúng một chu trình, bỏ $f$ trên chu trình đó thì được cây bao trùm. Ta có $w(T') = w(T^*) - w(f) + w(e) \le w(T^*)$, nên $T'$ cũng là MST. $f \notin T_i$ (vì $f$ có một đầu ngoài $V(T_i)$), nên $T'$ chứa $T_{i+1}$.
+
+Với $i = n - 1$: có MST chứa $T_{n-1}$. Cả hai có $n - 1$ cạnh nên bằng nhau. (đpcm)
+
+![Lập luận trao đổi: thay cạnh f của MST bằng cạnh e nhẹ hơn qua cùng một lát cắt](/content/MAT3500/C10/trao-doi.svg)
+
+**▸ ĐỘ PHỨC TẠP**
+
+- Ma trận kề: $O(n^2)$.
+- Danh sách kề và hàng đợi ưu tiên (binary heap): $O(m \log n)$.
+
+Cách cài đặt chi tiết có ở bài [thuật toán Prim](/subjects/mat3323-toi-uu-roi-rac/chuong-3-cay-bao-trum-nho-nhat/3-thuat-toan-prim) của môn Tối ưu rời rạc.
+
+**▸ ⚠️ LƯU Ý**
+
+- Mỗi bước phải xét **tất cả** cạnh nối $T$ với bên ngoài, không chỉ các cạnh từ đỉnh vừa thêm.
+- Cạnh có cả hai đầu trong $T$ thì bỏ (như $bd$ sau bước 3).
+- Trọng số âm vẫn chạy đúng.

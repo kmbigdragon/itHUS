@@ -1,0 +1,94 @@
+---
+title: "5. Giải đấu"
+author: "Trần Đăng Quang Minh"
+description: "Giải đấu là đồ thị đầy đủ có hướng, chứng minh mọi giải đấu có đường đi Hamilton có hướng bằng cách chèn dần, thuật toán, ví dụ và đỉnh vua."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Giải đấu">
+
+**Giải đấu** (tournament) là đồ thị có hướng thu được từ $K_n$ bằng cách chọn **một chiều** cho mỗi cạnh. Cung $u \to v$ hiểu là $u$ thắng $v$ trong giải đấu vòng tròn một lượt không có hòa.
+
+</Formula>
+
+- Có $\binom n2$ cung, $2^{\binom n2}$ giải đấu trên $n$ đỉnh cho trước.
+- $d^+(v)$ là số trận thắng của $v$, $d^+(v) + d^-(v) = n - 1$.
+- $\sum_v d^+(v) = \binom n2$.
+
+**▸ ĐƯỜNG ĐI HAMILTON CÓ HƯỚNG**
+
+<Formula title="Định lý (Rédei)">
+
+Mọi giải đấu đều có **đường đi Hamilton có hướng**: xếp được các đội thành hàng $v_1 \to v_2 \to \dots \to v_n$ sao cho đội trước thắng đội ngay sau.
+
+</Formula>
+
+**Chứng minh.** Quy nạp theo $n$. $n = 1$ hiển nhiên. Với $n \ge 2$, bỏ một đỉnh $v$. Phần còn lại là giải đấu $n - 1$ đỉnh, có đường đi $v_1 \to v_2 \to \dots \to v_{n-1}$. Chèn $v$ vào:
+- **Trường hợp 1:** $v \to v_1$. Đặt $v$ ở đầu.
+- **Trường hợp 2:** $v_1 \to v$ và có đỉnh bị $v$ thắng. Lấy $i$ **nhỏ nhất** với $v \to v_i$. Khi đó $i \ge 2$ và $v_{i-1} \to v$. Chèn $v$ giữa $v_{i-1}$ và $v_i$.
+- **Trường hợp 3:** mọi $v_i \to v$. Khi đó $v_{n-1} \to v$, đặt $v$ ở cuối. (đpcm)
+
+Chứng minh này là một thuật toán chèn, mất $O(n^2)$ lần xem kết quả trận đấu. Chèn bằng tìm kiếm nhị phân thì còn $O(n \log n)$.
+
+**Ví dụ.** 5 đội với các kết quả: $1 \to 2$, $3 \to 1$, $1 \to 4$, $5 \to 1$, $2 \to 3$, $2 \to 4$, $5 \to 2$, $4 \to 3$, $3 \to 5$, $4 \to 5$.
+
+![Giải đấu 5 đội và đường đi Hamilton có hướng tìm được bằng cách chèn dần](/content/MAT3500/C11/giai-dau.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chèn</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">So với hàng hiện tại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hàng mới</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1 thắng 2, xuống cuối</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1 \to 2$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3 thắng 1, lên đầu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3 \to 1 \to 2$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4 thắng 3, lên đầu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4 \to 3 \to 1 \to 2$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4 và 3 thắng 5, 5 thắng 1: chèn trước 1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4 \to 3 \to 5 \to 1 \to 2$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ VÀI KẾT QUẢ KHÁC**
+
+- **Đường đi không duy nhất:** số đường đi Hamilton có hướng luôn là số lẻ. Ở ví dụ trên có 15 đường.
+- **Giải đấu bắc cầu** ($u \to v$, $v \to w$ kéo theo $u \to w$): chỉ có đúng một đường đi Hamilton, và số trận thắng lần lượt là $n - 1, n - 2, \dots, 0$.
+- **Chu trình Hamilton có hướng** tồn tại khi và chỉ khi giải đấu [liên thông mạnh](/subjects/mat3500-toan-roi-rac/chuong-9-khai-niem-do-thi/6-tinh-lien-thong) ($n \ge 3$).
+
+<Formula title="Mệnh đề (đỉnh vua)">
+
+Trong mọi giải đấu, đội $v$ có **nhiều trận thắng nhất** đến được mọi đội khác qua nhiều nhất 2 cung: thắng trực tiếp $w$, hoặc thắng một đội đã thắng $w$.
+
+</Formula>
+
+**Chứng minh.** Giả sử có $w$ thắng $v$ và thắng mọi đội mà $v$ thắng. Khi đó $d^+(w) \ge d^+(v) + 1$, mâu thuẫn với cách chọn $v$. (đpcm)
+
+**▸ ⚠️ LƯU Ý**
+
+- Ở Trường hợp 2 phải lấy $i$ nhỏ nhất, nhờ vậy mới có $v_{i-1} \to v$.
+- Đường đi Hamilton **không** xếp hạng công bằng: đội đứng đầu hàng có thể thua đội đứng cuối.

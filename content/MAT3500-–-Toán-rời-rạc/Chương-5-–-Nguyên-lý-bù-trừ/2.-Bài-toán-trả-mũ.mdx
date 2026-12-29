@@ -1,0 +1,118 @@
+---
+title: "2. Bài toán trả mũ"
+author: "Trần Đăng Quang Minh"
+description: "Bài toán trả mũ: phép thế không có điểm cố định, công thức D_n bằng bù trừ, xấp xỉ n!/e và số phép thế có đúng k điểm cố định."
+---
+
+**▸ BÀI TOÁN**
+
+$n$ người gửi mũ. Người giữ mũ trả lại ngẫu nhiên, mỗi người một chiếc. Có bao nhiêu cách trả để **không ai** nhận đúng mũ của mình?
+
+<Formula title="Điểm cố định">
+
+Cho phép thế $\varphi : X \to X$ trên $X = \{1, \dots, n\}$. Phần tử $i$ là **điểm cố định** của $\varphi$ nếu $\varphi(i) = i$.
+
+Phép thế không có điểm cố định gọi là **hoán vị xáo trộn** (derangement). Số phép thế này ký hiệu $D_n$.
+
+</Formula>
+
+![Sáu phép thế trên ba phần tử, hai phép thế không có điểm cố định](/content/MAT3500/C5/phep-the-3.svg)
+
+**▸ CÔNG THỨC**
+
+<Formula title="Định lý (bài toán trả mũ)">
+
+$$
+D_n = n! \sum_{k=0}^{n} \frac{(-1)^k}{k!} \;\sim\; \frac{n!}{e}
+$$
+
+</Formula>
+
+**Chứng minh.** Gọi $X_i$ là tập các phép thế giữ cố định $i$. Tập các phép thế có ít nhất một điểm cố định là $X_1 \cup \dots \cup X_n$.
+- $|X_i| = (n-1)!$: giữ $i$, hoán vị $n - 1$ phần tử còn lại.
+- $|X_i \cap X_j| = (n-2)!$ với $i \ne j$.
+- Tổng quát, giao của $k$ tập có $(n-k)!$ phép thế. Có $\binom nk$ cách chọn $k$ tập.
+
+Theo [nguyên lý bù trừ](/subjects/mat3500-toan-roi-rac/chuong-5-nguyen-ly-bu-tru/1-nguyen-ly-bu-tru):
+$$
+D_n = \sum_{k=0}^{n} (-1)^k \binom{n}{k} (n-k)! = \sum_{k=0}^{n} (-1)^k \frac{n!}{k!}
+$$
+
+Khi $n \to \infty$: $\displaystyle\sum_{k=0}^{n} \frac{(-1)^k}{k!} \to e^{-1}$, nên $\frac{D_n}{n!} \to \frac1e$. (đpcm)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">1</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">2</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">3</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">4</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">5</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">6</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">7</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">8</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$D_n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">44</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">265</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.854</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">14.833</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$D_n / n!$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0,0000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0,5000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0,3333</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0,3750</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0,3667</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0,3681</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0,3679</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0,3679</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+![Tỉ lệ D_n trên n giai thừa tiến rất nhanh tới 1/e](/content/MAT3500/C5/ti-le-xao-tron.svg)
+
+Sai số $\left| D_n - \frac{n!}{e} \right| < \frac{1}{n+1}$, nên với $n \ge 1$, $D_n$ là **số nguyên gần nhất** với $\frac{n!}{e}$.
+
+**Ý nghĩa:** xác suất không ai nhận đúng mũ gần như không phụ thuộc số người, xấp xỉ $0{,}368$.
+
+**▸ ĐÚNG $k$ ĐIỂM CỐ ĐỊNH**
+
+<Formula title="Số phép thế có đúng k điểm cố định">
+
+$$
+\binom{n}{k} D_{n-k} = \frac{n!}{k!} \sum_{i=0}^{n-k} \frac{(-1)^i}{i!}
+$$
+
+</Formula>
+
+**Chứng minh.** Chọn $k$ điểm cố định: $\binom nk$ cách. $n - k$ phần tử còn lại phải xáo trộn, không phần tử nào cố định: $D_{n-k}$ cách. (đpcm)
+
+**Ví dụ.** $n = 4$: số phép thế có $0, 1, 2, 3, 4$ điểm cố định lần lượt là $9, 8, 6, 0, 1$, tổng $24 = 4!$.
+
+**▸ CÔNG THỨC TRUY HỒI**
+
+$$
+D_n = (n-1)(D_{n-1} + D_{n-2}), \qquad D_1 = 0,\ D_2 = 1
+$$
+
+**Lý do:** người 1 nhận mũ của người $i$, có $n - 1$ cách chọn $i$.
+- Người $i$ nhận mũ của người 1: còn $n - 2$ người xáo trộn, $D_{n-2}$ cách.
+- Người $i$ không nhận mũ của người 1: coi mũ của người 1 là "mũ cấm" của người $i$, còn $n - 1$ người xáo trộn, $D_{n-1}$ cách.
+
+**▸ ⚠️ LƯU Ý**
+
+- **Lập luận sai hay gặp:** "mỗi người không nhận đúng mũ với xác suất $1 - \frac1n$, nên xác suất không ai đúng là $(1 - \frac1n)^n$". Các biến cố này **không độc lập**, nên phép nhân sai, dù giới hạn tình cờ cũng là $\frac1e$. Kiểm tra với $n = 3$: $(1 - \frac13)^3 = \frac{8}{27}$, còn đáp án đúng là $\frac{D_3}{3!} = \frac26 = \frac{9}{27}$.
+- Không thể có đúng $n - 1$ điểm cố định, vì $D_1 = 0$.

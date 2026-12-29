@@ -1,0 +1,129 @@
+---
+title: "2. Tìm kiếm theo chiều rộng BFS"
+author: "Trần Đăng Quang Minh"
+description: "Thuật toán BFS tạo cây bao trùm theo từng lớp, ví dụ chạy từng bước, chứng minh BFS trả về cây bao trùm và cho khoảng cách ngắn nhất từ đỉnh gốc."
+---
+
+**▸ Ý TƯỞNG**
+
+Từ gốc $r$, thăm hết các đỉnh cách $r$ 1 cạnh, rồi 2 cạnh, 3 cạnh... giống như vết dầu loang.
+
+Gọi $\partial(T)$ là tập các cạnh của $G$ có **đúng một đầu** trong cây $T$.
+
+**▸ THUẬT TOÁN**
+
+<Formula title="BFS(G, r)">
+
+- **Khởi tạo:** $T$ chỉ có đỉnh $r$, $L_0 = \{r\}$, $k = 0$.
+- **Vòng $k + 1$:** lần lượt với mỗi đỉnh $u \in L_k$, xét mỗi cạnh $uv \in \partial(T)$ có $v$ chưa thuộc $T$: thêm $v$ và cạnh $uv$ vào $T$, cho $v$ vào $L_{k+1}$. $u$ là **cha** của $v$.
+- **Dừng** khi $\partial(T) = \emptyset$. Trả về $T$.
+
+</Formula>
+
+**Cài đặt bằng hàng đợi (queue):**
+- Cho $r$ vào hàng đợi, đánh dấu $r$ đã thăm.
+- Lấy $u$ ở đầu hàng đợi. Mỗi hàng xóm $v$ chưa thăm thì đánh dấu, ghi cha là $u$, cho vào cuối hàng đợi.
+- Lặp đến khi hàng đợi rỗng.
+
+Mỗi đỉnh vào hàng đợi một lần, mỗi cạnh được xét hai lần: thời gian $O(n + m)$ với danh sách kề.
+
+**▸ VÍ DỤ**
+
+Đồ thị 9 đỉnh, 11 cạnh. Chạy BFS từ $a$, hàng xóm xét theo thứ tự bảng chữ cái.
+
+![Cây BFS gốc a với bốn lớp khoảng cách 0, 1, 2, 3](/content/MAT3500/C10/bfs.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lấy ra</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hàng xóm mới</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hàng đợi sau đó</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$b, c$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$b, c$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$b$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$d, e$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$c, d, e$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$c$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$f$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$d, e, f$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$d$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$g, i$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$e, f, g, i$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$e$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$f, g, i$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$f$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$h$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$g, i, h$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$g, i, h$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">rỗng</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+- Thứ tự thăm: $a, b, c, d, e, f, g, i, h$.
+- Các lớp: $L_0 = \{a\}$, $L_1 = \{b, c\}$, $L_2 = \{d, e, f\}$, $L_3 = \{g, i, h\}$.
+- Đường đi ngắn nhất từ $a$ đến $h$: lần ngược cha $h \to f \to c \to a$, được $a\,c\,f\,h$, độ dài 3.
+
+**▸ TÍNH ĐÚNG ĐẮN**
+
+<Formula title="Mệnh đề 1">
+
+Nếu $G$ liên thông thì BFS($G, r$) trả về một **cây bao trùm** của $G$.
+
+</Formula>
+
+**Chứng minh.**
+- **Là cây:** ban đầu $T$ là 1 đỉnh. Mỗi lần thêm **một đỉnh mới** và **một cạnh** nối nó với $T$: vẫn liên thông, đỉnh mới có bậc 1 nên không tạo chu trình.
+- **Bao trùm:** giả sử khi dừng còn $v \notin T$. Lấy đường đi từ $r$ đến $v$. Đi dọc đường đó, có cạnh đầu tiên $xy$ với $x \in T$, $y \notin T$. Vậy $xy \in \partial(T) \ne \emptyset$, mâu thuẫn với điều kiện dừng. (đpcm)
+
+<Formula title="Mệnh đề 2">
+
+$d(r, v) = k$ khi và chỉ khi $v$ được thêm vào ở vòng $k$, tức là $v \in L_k$.
+
+</Formula>
+
+**Chứng minh.** Quy nạp theo $k$. $k = 0$ rõ ràng. Giả sử đúng cho mọi số không vượt quá $k$.
+- Nếu $v \in L_{k+1}$: cha $u \in L_k$ có $d(r, u) = k$, nên $d(r, v) \le k + 1$. Mặt khác $v \notin L_0 \cup \dots \cup L_k$ nên theo giả thiết quy nạp $d(r, v) \ge k + 1$. Vậy $d(r, v) = k + 1$.
+- Nếu $d(r, v) = k + 1$: gọi $u$ là đỉnh ngay trước $v$ trên một đường đi ngắn nhất, $d(r, u) = k$ nên $u \in L_k$. Đỉnh $v$ chưa được thêm ở các vòng $\le k$. Đến vòng $k + 1$, khi xét $u$ thì $v$ hoặc đã được thêm trong vòng này, hoặc được thêm ngay. Vậy $v \in L_{k+1}$. (đpcm)
+
+<Formula title="Hệ quả">
+
+Mọi cạnh $uv$ của $G$ nối hai đỉnh **cùng lớp** hoặc ở **hai lớp liên tiếp**.
+
+</Formula>
+
+Vì $|d(r, u) - d(r, v)| \le 1$ khi $uv$ là cạnh.
+
+**▸ ỨNG DỤNG**
+
+- Tìm đường đi ngắn nhất trong đồ thị **không trọng số**.
+- Kiểm tra liên thông và tìm các thành phần: chạy lại BFS từ một đỉnh chưa thăm.
+- Kiểm tra [đồ thị hai phần](/subjects/mat3500-toan-roi-rac/chuong-9-khai-niem-do-thi/7-do-thi-hai-phan): có cạnh nối hai đỉnh cùng lớp thì không hai phần.
+
+**▸ ⚠️ LƯU Ý**
+
+- Đánh dấu đã thăm **ngay khi cho vào hàng đợi**, không phải khi lấy ra, để một đỉnh không vào hai lần.
+- Cây BFS phụ thuộc thứ tự xét hàng xóm, nhưng các lớp $L_k$ thì không.
+- Đồ thị có trọng số phải dùng [Dijkstra](/subjects/mat3500-toan-roi-rac/chuong-13-bai-toan-toi-uu-tren-do-thi/1-duong-di-ngan-nhat-va-dijkstra).

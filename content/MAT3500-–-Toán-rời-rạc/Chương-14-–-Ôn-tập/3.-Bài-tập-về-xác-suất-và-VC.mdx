@@ -1,0 +1,69 @@
+---
+title: "3. Bài tập về xác suất và VC"
+author: "Trần Đăng Quang Minh"
+description: "Bài tập ôn tập có lời giải về phương pháp xác suất và số chiều VC: điểm cố định trung bình, tô ba màu, tam giác đồng màu, khoảng, hình chữ nhật, hình tròn."
+---
+
+**▸ KỲ VỌNG**
+
+**Bài 1.** Chọn ngẫu nhiên phép thế $\sigma$ của $\{1, \dots, n\}$. Tính kỳ vọng của số điểm cố định.
+
+**Lời giải.** Đặt $X_i = 1$ nếu $\sigma(i) = i$, ngược lại $X_i = 0$. $P(\sigma(i) = i) = \frac{(n-1)!}{n!} = \frac1n$. Số điểm cố định $X = X_1 + \dots + X_n$, nên
+$$
+\mathbb{E}[X] = \sum_{i=1}^{n} \mathbb{E}[X_i] = n \cdot \frac1n = 1
+$$
+Không phụ thuộc $n$. Các $X_i$ không độc lập, nhưng tính tuyến tính không cần độc lập.
+
+**▸ PHƯƠNG PHÁP XÁC SUẤT**
+
+**Bài 2.** Cho $v_1, \dots, v_n \in \mathbb{R}^d$ độ dài 1. Chứng minh có $\varepsilon_i \in \{\pm 1\}$ để $\left\| \sum \varepsilon_i v_i \right\| \le \sqrt n$.
+
+**Lời giải.** Chọn $\varepsilon_i$ độc lập, đều. $\mathbb{E}[\varepsilon_i \varepsilon_j] = 0$ khi $i \ne j$, bằng 1 khi $i = j$.
+$$
+\mathbb{E}\left\| \sum \varepsilon_i v_i \right\|^2 = \sum_{i,j} (v_i \cdot v_j)\, \mathbb{E}[\varepsilon_i \varepsilon_j] = \sum_i \|v_i\|^2 = n
+$$
+Có một cách chọn với bình phương chuẩn $\le n$. Xem [Cân bằng vector và tập không có tổng](/subjects/mat3500-toan-roi-rac/chuong-8-phuong-phap-xac-suat/3-can-bang-vector-va-tap-khong-co-tong).
+
+**Bài 3.** $\mathcal{F}$ là họ các tập 3 phần tử của $X$. Chứng minh tô được $X$ bằng 3 màu để có ít nhất $|\mathcal{F}| \cdot 3!/3^3$ tập có 3 phần tử khác màu nhau.
+
+**Lời giải.** Tô ngẫu nhiên, đều, độc lập. Mỗi tập có 3 màu khác nhau với xác suất $\frac{3!}{3^3} = \frac29$. Kỳ vọng số tập như vậy là $\frac29 |\mathcal{F}|$, nên có cách tô đạt ít nhất số này. Xem [Phương pháp xác suất](/subjects/mat3500-toan-roi-rac/chuong-8-phuong-phap-xac-suat/2-phuong-phap-xac-suat).
+
+**Bài 4.** Chứng minh tô được cạnh của $K_n$ bằng 3 màu để số tam giác đồng màu $\le \frac19 \binom n3$.
+
+**Lời giải.** Tô ngẫu nhiên, đều, độc lập. Một tam giác đồng màu với xác suất $3 \cdot \left(\frac13\right)^3 = \frac19$. Kỳ vọng số tam giác đồng màu là $\frac19 \binom n3$, có cách tô không vượt quá. Xem [Phương pháp xác suất](/subjects/mat3500-toan-roi-rac/chuong-8-phuong-phap-xac-suat/2-phuong-phap-xac-suat).
+
+**Bài 5.** $B$ gồm $n$ số nguyên khác 0. Chứng minh có $A \subseteq B$ với $|A| > \frac n3$ và không có $a_1, a_2, a_3 \in A$ mà $a_1 + a_2 = a_3$.
+
+**Tóm tắt lời giải.** Lấy số nguyên tố $p = 3k + 2 > \max |b_i|$ và $C = \{k+1, \dots, 2k+1\}$, $C$ không có tổng modulo $p$. Chọn $x$ ngẫu nhiên trong $\{1, \dots, p-1\}$. Mỗi $b_i$ có $x b_i \bmod p \in C$ với xác suất $\frac{k+1}{3k+1} > \frac13$. Vậy có $x$ để hơn $\frac n3$ số $b_i$ rơi vào $C$. Lấy $A$ gồm các số đó. Chi tiết từng bước ở [Cân bằng vector và tập không có tổng](/subjects/mat3500-toan-roi-rac/chuong-8-phuong-phap-xac-suat/3-can-bang-vector-va-tap-khong-co-tong).
+
+**▸ SỐ CHIỀU VC**
+
+**Cách trình bày luôn gồm hai phần:**
+- **Phần 1:** chỉ ra **một** tập $d$ điểm bị phá vỡ, nên VC $\ge d$.
+- **Phần 2:** chứng minh **mọi** tập $d + 1$ điểm không bị phá vỡ, nên VC $\le d$.
+
+**Bài 6.** $X = \mathbb{R}$, $\mathcal{F}$ là họ các khoảng $[a, b]$ với $b - a = 1$.
+
+**Lời giải.** VC $= 2$.
+- **Phần 1:** $S = \{0;\ 0{,}5\}$. Tập $\emptyset$: $[5, 6]$. $\{0\}$: $[-1, 0]$. $\{0{,}5\}$: $[0{,}5;\ 1{,}5]$. $\{0;\ 0{,}5\}$: $[0, 1]$.
+- **Phần 2:** ba điểm $x < y < z$: khoảng chứa $x$ và $z$ thì chứa $y$, không cắt ra được $\{x, z\}$.
+
+**Bài 7.** $X = \mathbb{R}^2$, $\mathcal{F}$ là họ các hình chữ nhật có cạnh song song với hai trục.
+
+**Lời giải.** VC $= 4$.
+- **Phần 1:** 4 điểm $(\pm 1, 0)$, $(0, \pm 1)$. Mỗi tập con khác rỗng được cắt ra bởi hình chữ nhật nhỏ nhất chứa nó, tập rỗng bởi một hình ở xa.
+- **Phần 2:** với 5 điểm, lấy điểm trái nhất, phải nhất, cao nhất, thấp nhất (nhiều nhất 4 điểm). Hình chữ nhật chứa các điểm này thì chứa luôn điểm thứ năm.
+
+**Bài 8.** $X = \mathbb{R}^2$, $\mathcal{F}$ là họ các hình tròn.
+
+**Lời giải.** VC $= 3$.
+- **Phần 1:** 3 đỉnh của tam giác đều.
+- **Phần 2:** xét 4 điểm bất kỳ. Nếu một điểm nằm trong bao lồi của ba điểm kia thì không cắt ra được ba điểm kia. Nếu 4 điểm là tứ giác lồi $ABCD$, giả sử có hình tròn $D_1$ cắt ra $\{A, C\}$ và $D_2$ cắt ra $\{B, D\}$. Khi đó $D_1 \setminus D_2$ chứa $A, C$ và $D_2 \setminus D_1$ chứa $B, D$. Hai phần này được tách bởi một đường thẳng (đường thẳng qua hai giao điểm của hai đường tròn, hoặc một đường tách bất kỳ nếu chúng không cắt nhau). Vậy đoạn $AC$ và đoạn $BD$ ở hai phía của một đường thẳng, trái với việc hai đường chéo cắt nhau.
+
+**Bài 9.** $X = \mathbb{R}^2$, $\mathcal{F}$ gồm các hàm $f_{w,b}(x) = \operatorname{sign}(w \cdot x + b)$.
+
+**Lời giải.** VC $= 3$.
+- **Phần 1:** 3 điểm không thẳng hàng $x_1, x_2, x_3$ với nhãn bất kỳ $y_i = \pm 1$. Hệ $w \cdot x_i + b = y_i$ có 3 phương trình, 3 ẩn $(w_1, w_2, b)$, định thức khác 0 vì 3 điểm không thẳng hàng. Hệ có nghiệm.
+- **Phần 2 (định lý Radon):** 4 điểm bất kỳ trong mặt phẳng chia được thành hai nhóm có bao lồi giao nhau tại $z$. Gán nhóm này nhãn $+1$, nhóm kia $-1$. Nếu có $f_{w,b}$ đúng nhãn thì $w \cdot z + b$ vừa dương vừa âm, vô lý.
+
+Chi tiết và hình vẽ của bốn bài ở [Số chiều VC](/subjects/mat3500-toan-roi-rac/chuong-7-ho-cac-tap-hop/3-so-chieu-vc) và [Số chiều VC của các họ hình học](/subjects/mat3500-toan-roi-rac/chuong-7-ho-cac-tap-hop/4-so-chieu-vc-cua-cac-ho-hinh-hoc).

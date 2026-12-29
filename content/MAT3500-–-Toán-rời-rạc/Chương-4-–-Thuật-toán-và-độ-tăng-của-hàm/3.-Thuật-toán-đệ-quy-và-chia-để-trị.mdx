@@ -1,0 +1,95 @@
+---
+title: "3. Thuật toán đệ quy và chia để trị"
+author: "Trần Đăng Quang Minh"
+description: "Đệ quy, chia để trị, sắp xếp trộn, cây đệ quy và định lý thợ giải hệ thức T(n) = aT(n/b) + cn^d với ba trường hợp kèm ví dụ."
+---
+
+**▸ ĐỆ QUY**
+
+**Thuật toán đệ quy** giải bài toán bằng cách gọi lại chính nó với đầu vào nhỏ hơn. Phải có:
+- **Trường hợp dừng:** đầu vào nhỏ, trả lời ngay.
+- **Bước đệ quy:** đưa về đầu vào nhỏ hơn hẳn.
+
+Tính đúng đắn của thuật toán đệ quy chứng minh bằng [quy nạp](/subjects/mat3500-toan-roi-rac/chuong-1-logic-va-chung-minh/6-quy-nap-toan-hoc).
+
+**Ví dụ 1.** $a^n$ tính nhanh:
+$$
+a^n = \begin{cases} 1 & n = 0 \\ (a^{n/2})^2 & n = 2k \\ a \cdot (a^{(n-1)/2})^2 & n = 2k+1 \end{cases}
+$$
+Chỉ cần $O(\log n)$ phép nhân thay vì $n - 1$.
+
+**Ví dụ 2 (đệ quy tệ).** Tính Fibonacci theo đúng định nghĩa $F_n = F_{n-1} + F_{n-2}$ cần số lần gọi tăng theo hàm mũ, vì cùng một giá trị bị tính lại nhiều lần. Dùng vòng lặp thì chỉ $O(n)$.
+
+![Cây lời gọi khi tính Fibonacci của 5 bằng đệ quy: 15 lời gọi, nhiều giá trị tính lại](/content/MAT3500/C4/fib-cay.svg)
+
+**▸ CHIA ĐỂ TRỊ**
+
+Chia bài toán cỡ $n$ thành $a$ bài toán con cỡ $n/b$, giải từng bài, gộp lại mất $g(n)$:
+$$
+f(n) = a\, f(n/b) + g(n)
+$$
+
+**Ví dụ 3 (sắp xếp trộn).** Chia đôi dãy, sắp xếp từng nửa, trộn hai nửa mất $n$ bước: $f(n) = 2f(n/2) + n$.
+
+![Cây đệ quy của sắp xếp trộn với n = 8: mỗi tầng tốn n, có log n tầng](/content/MAT3500/C4/cay-de-quy.svg)
+
+Mỗi tầng tốn $n$, có $\log_2 n$ tầng chia, nên $f(n) = O(n \log n)$.
+
+<Formula title="Định lý thợ">
+
+Cho $f$ tăng, $f(n) = a f(n/b) + c n^d$ với $a \ge 1$, $b > 1$, $c > 0$, $d \ge 0$. Khi đó
+$$
+f(n) = \begin{cases} O(n^d) & a < b^d \\ O(n^d \log n) & a = b^d \\ O(n^{\log_b a}) & a > b^d \end{cases}
+$$
+
+</Formula>
+
+**Lý do.** Tầng $i$ của cây đệ quy có $a^i$ bài toán con, mỗi bài cỡ $n/b^i$, tốn tổng cộng
+$$
+a^i \cdot c\left(\frac{n}{b^i}\right)^d = c\, n^d \left(\frac{a}{b^d}\right)^i
+$$
+Cộng theo $i = 0, \dots, \log_b n$ được một cấp số nhân công bội $\frac{a}{b^d}$. Nhỏ hơn 1 thì tầng đầu quyết định, bằng 1 thì các tầng bằng nhau, lớn hơn 1 thì tầng cuối quyết định với $a^{\log_b n} = n^{\log_b a}$ lá.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thuật toán</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hệ thức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$a$ so với $b^d$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết quả</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tìm kiếm nhị phân</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$f(n) = f(n/2) + c$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1 = 2^0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(\log n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Sắp xếp trộn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$f(n) = 2f(n/2) + cn$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2 = 2^1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n \log n)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Nhân số lớn Karatsuba</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$f(n) = 3f(n/2) + cn$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3 > 2^1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n^{\log_2 3}) \approx O(n^{1{,}585})$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Nhân ma trận Strassen</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$f(n) = 7f(n/2) + cn^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$7 > 2^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n^{\log_2 7}) \approx O(n^{2{,}807})$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Định lý thợ dùng cho $f(n/b)$, không dùng cho hệ thức kiểu $f(n) = 2f(n-1) + 1$. Loại đó giải theo [Hệ thức truy hồi](/subjects/mat3500-toan-roi-rac/chuong-3-cac-phuong-phap-dem/7-he-thuc-truy-hoi).
+- Đệ quy không có trường hợp dừng sẽ chạy mãi.

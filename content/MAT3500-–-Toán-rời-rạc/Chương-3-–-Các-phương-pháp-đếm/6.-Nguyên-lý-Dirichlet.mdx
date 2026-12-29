@@ -1,0 +1,59 @@
+---
+title: "6. Nguyên lý Dirichlet"
+author: "Trần Đăng Quang Minh"
+description: "Nguyên lý Dirichlet (chuồng bồ câu), dạng tổng quát và các bài toán điển hình: tập con cùng tổng, dãy con đơn điệu, hai đỉnh cùng bậc."
+---
+
+**▸ PHÁT BIỂU**
+
+<Formula title="Nguyên lý Dirichlet">
+
+- Xếp $k + 1$ vật vào $k$ hộp thì có một hộp chứa **ít nhất 2** vật.
+- **Tổng quát:** xếp $N$ vật vào $k$ hộp thì có một hộp chứa ít nhất $\left\lceil \dfrac{N}{k} \right\rceil$ vật.
+
+</Formula>
+
+**Chứng minh.** Nếu mọi hộp có nhiều nhất $\lceil N/k \rceil - 1$ vật thì tổng số vật không quá $k(\lceil N/k \rceil - 1) < k \cdot \frac Nk = N$, mâu thuẫn. (đpcm)
+
+**Dạng ánh xạ:** nếu $|A| > |B|$ thì không có đơn ánh $A \to B$.
+
+![Mười con chim vào chín chuồng: có một chuồng chứa ít nhất hai con](/content/MAT3500/C3/dirichlet.svg)
+
+**Cách dùng:** xác định đâu là **vật**, đâu là **hộp**, sao cho hai vật cùng hộp thì có điều cần chứng minh.
+
+**▸ CÁC BÀI TOÁN ĐIỂN HÌNH**
+
+**Ví dụ 1.** Trong 100 người có ít nhất $\lceil 100/12 \rceil = 9$ người sinh cùng tháng.
+
+**Ví dụ 2.** Chọn $n + 1$ số từ $\{1, 2, \dots, 2n\}$ thì có hai số mà số này chia hết cho số kia.
+
+**Chứng minh.** Viết mỗi số thành $2^a \cdot m$ với $m$ lẻ. Có $n$ giá trị $m$: $1, 3, \dots, 2n - 1$. Có $n + 1$ số nên hai số có cùng $m$. Số có số mũ $a$ nhỏ hơn là ước của số kia. (đpcm)
+
+**Ví dụ 3 (hai tập con cùng tổng).** Mọi tập $S$ gồm 10 số phân biệt lấy từ $\{1, \dots, 100\}$ đều chứa hai tập con khác rỗng, **rời nhau**, có cùng tổng.
+
+**Chứng minh.**
+- **Vật:** các tập con khác rỗng của $S$, có $2^{10} - 1 = 1023$ tập.
+- **Hộp:** các giá trị của tổng. Tổng lớn nhất không quá $91 + 92 + \dots + 100 = 955$, nên có nhiều nhất 955 giá trị.
+
+$1023 > 955$ nên có hai tập con $B_1 \ne B_2$ cùng tổng. Đặt
+$$
+B_1' = B_1 \setminus B_2, \qquad B_2' = B_2 \setminus B_1
+$$
+Hai tập này rời nhau. Tổng của chúng bằng nhau vì cùng bớt đi tổng của $B_1 \cap B_2$. Nếu $B_1' = \varnothing$ thì $B_1 \subset B_2$, tổng của $B_2$ lớn hơn hẳn, mâu thuẫn. Tương tự $B_2' \ne \varnothing$. (đpcm)
+
+![Hai tập con cùng tổng 116, bỏ phần chung thì được hai tập rời nhau vẫn cùng tổng](/content/MAT3500/C3/cung-tong.svg)
+
+**Ví dụ 4 (Erdős – Szekeres).** Mọi dãy $n^2 + 1$ số thực phân biệt đều chứa một dãy con tăng hoặc giảm có $n + 1$ số.
+
+**Chứng minh.** Với mỗi số $a_i$, gọi $t_i$ là độ dài dãy con tăng dài nhất bắt đầu tại $a_i$, $g_i$ là độ dài dãy con giảm dài nhất bắt đầu tại $a_i$. Giả sử mọi $t_i, g_i \le n$. Khi đó có nhiều nhất $n^2$ cặp $(t_i, g_i)$. Có $n^2 + 1$ số nên có $i < j$ mà $(t_i, g_i) = (t_j, g_j)$. Nhưng nếu $a_i < a_j$ thì $t_i \ge t_j + 1$, còn nếu $a_i > a_j$ thì $g_i \ge g_j + 1$, mâu thuẫn. (đpcm)
+
+**Ví dụ 5.** Trong một đồ thị đơn có $n \ge 2$ đỉnh luôn có hai đỉnh cùng bậc.
+
+**Chứng minh.** Bậc nhận giá trị trong $\{0, 1, \dots, n - 1\}$. Giá trị $0$ và $n - 1$ không cùng xuất hiện: nếu có đỉnh kề với tất cả thì không có đỉnh cô lập. Vậy chỉ có nhiều nhất $n - 1$ giá trị cho $n$ đỉnh. (đpcm)
+
+**Ví dụ 6.** Trong 6 người bất kỳ luôn có 3 người đôi một quen nhau hoặc 3 người đôi một không quen nhau. Chứng minh ở bài [Số Ramsey](/subjects/mat3500-toan-roi-rac/chuong-8-phuong-phap-xac-suat/4-so-ramsey).
+
+**▸ ⚠️ LƯU Ý**
+
+- Nguyên lý chỉ cho biết **có** một hộp như vậy, không cho biết hộp nào.
+- Phải đếm **đủ** số hộp. Ở Ví dụ 5, nếu lấy $n$ hộp thì không kết luận được gì.

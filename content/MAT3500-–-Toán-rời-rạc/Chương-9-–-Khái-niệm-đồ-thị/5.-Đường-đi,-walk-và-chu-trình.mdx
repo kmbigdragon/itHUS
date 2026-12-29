@@ -1,0 +1,110 @@
+---
+title: "5. Đường đi, walk và chu trình"
+author: "Trần Đăng Quang Minh"
+description: "Phân biệt walk, đường đi, chu trình; mọi walk chứa một đường đi; khoảng cách và đường kính; đồ thị có đường đi dài ít nhất bằng bậc nhỏ nhất."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Walk, đường đi, chu trình">
+
+- **Walk** độ dài $k$ từ $u$ đến $v$: dãy $v_0 e_1 v_1 e_2 v_2 \dots e_k v_k$ với $v_0 = u$, $v_k = v$, $e_i = v_{i-1} v_i$. Được lặp đỉnh và cạnh.
+- **Đường đi** (path): walk có các đỉnh **đôi một khác nhau**.
+- **Walk khép kín**: walk có $v_0 = v_k$.
+- **Chu trình** (cycle): walk khép kín độ dài $k \ge 3$, các đỉnh $v_1, \dots, v_k$ đôi một khác nhau.
+
+</Formula>
+
+**Độ dài** luôn tính bằng **số cạnh**. Trong đồ thị đơn, viết gọn walk bằng dãy đỉnh $v_0 v_1 \dots v_k$.
+
+![Một walk lặp đỉnh và đường đi rút ra từ walk đó](/content/MAT3500/C9/walk.svg)
+
+**Ví dụ 1.** Trong hình, $1\,2\,3\,5\,2\,3\,4$ là walk độ dài 6 từ 1 đến 4, lặp đỉnh 2 và 3. Bỏ đoạn lặp $2\,3\,5\,2$ (thu lại thành 2) được đường đi $1\,2\,3\,4$ độ dài 3.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khái niệm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lặp đỉnh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lặp cạnh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ trong hình</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Walk</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1\,2\,3\,5\,2\,3\,4$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">[Trail](/subjects/mat3500-toan-roi-rac/chuong-11-euler-va-hamilton/1-trail-tour-va-dinh-ly-euler)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1\,2\,3\,5\,2$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đường đi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1\,2\,3\,4$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chu trình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chỉ đỉnh đầu trùng đỉnh cuối</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2\,3\,5\,2$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ MỌI WALK CHỨA MỘT ĐƯỜNG ĐI**
+
+<Formula title="Mệnh đề">
+
+Nếu có walk từ $u$ đến $v$ thì có **đường đi** từ $u$ đến $v$, chỉ dùng các đỉnh và cạnh của walk đó.
+
+</Formula>
+
+**Chứng minh.** Trong các walk từ $u$ đến $v$ chỉ dùng đỉnh và cạnh của walk đã cho, lấy walk **ngắn nhất** $v_0 v_1 \dots v_k$. Giả sử có $v_i = v_j$ với $i < j$. Bỏ đoạn giữa, $v_0 \dots v_i v_{j+1} \dots v_k$ vẫn là walk từ $u$ đến $v$ và ngắn hơn, mâu thuẫn. Vậy các đỉnh đôi một khác nhau. (đpcm)
+
+**▸ KHOẢNG CÁCH**
+
+<Formula title="Khoảng cách">
+
+$d(u, v)$ là độ dài đường đi **ngắn nhất** từ $u$ đến $v$. Không có đường đi thì $d(u,v) = \infty$.
+
+</Formula>
+
+- $d(u, v) \ge 0$, bằng 0 khi và chỉ khi $u = v$.
+- $d(u, v) = d(v, u)$.
+- $d(u, w) \le d(u, v) + d(v, w)$: nối hai đường đi ngắn nhất được một walk từ $u$ đến $w$, walk này chứa một đường đi.
+
+**Đường kính** của đồ thị liên thông là $\max_{u,v} d(u,v)$. Ví dụ $K_n$ có đường kính 1 ($n \ge 2$), $C_n$ có đường kính $\lfloor n/2 \rfloor$, $Q_n$ có đường kính $n$.
+
+**▸ KỸ THUẬT ĐƯỜNG ĐI DÀI NHẤT**
+
+<Formula title="Mệnh đề">
+
+Mọi đồ thị $G$ có đường đi độ dài ít nhất $\delta(G)$. Nếu $\delta(G) \ge 2$ thì $G$ có chu trình độ dài ít nhất $\delta(G) + 1$.
+
+</Formula>
+
+**Chứng minh.** Lấy $P = v_0 v_1 \dots v_k$ là đường đi **dài nhất** của $G$.
+
+- **Bước 1:** Mọi hàng xóm của $v_0$ đều nằm trên $P$. Nếu $u \in N(v_0)$ nằm ngoài $P$ thì $u v_0 v_1 \dots v_k$ dài hơn $P$, mâu thuẫn.
+- **Bước 2:** Vậy $N(v_0) \subseteq \{v_1, \dots, v_k\}$, suy ra $k \ge d(v_0) \ge \delta(G)$.
+- **Bước 3:** Lấy $i$ lớn nhất với $v_i \in N(v_0)$. Có ít nhất $\delta(G)$ hàng xóm trong $v_1, \dots, v_i$ nên $i \ge \delta(G) \ge 2$. Chu trình $v_0 v_1 \dots v_i v_0$ có độ dài $i + 1 \ge \delta(G) + 1$. (đpcm)
+
+![Đường đi dài nhất: mọi hàng xóm của đỉnh đầu nằm trên đường đi](/content/MAT3500/C9/duong-dai-nhat.svg)
+
+**Dấu bằng:** $K_{d+1}$ có $\delta = d$, đường đi dài nhất đúng $d$, chu trình dài nhất đúng $d + 1$.
+
+Kỹ thuật "xét đường đi dài nhất" còn dùng cho [bổ đề về lá](/subjects/mat3500-toan-roi-rac/chuong-10-cay/1-cay-va-rung) và [định lý Dirac](/subjects/mat3500-toan-roi-rac/chuong-11-euler-va-hamilton/4-dieu-kien-du-de-co-chu-trinh-hamilton).
+
+**▸ ⚠️ LƯU Ý**
+
+- Đường đi độ dài $k$ có $k + 1$ đỉnh. Chu trình độ dài $k$ có $k$ đỉnh.
+- Đường đi dài nhất khác với đường đi "không kéo dài được nữa". Trong chứng minh trên, chỉ cần không kéo dài được là đủ.

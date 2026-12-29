@@ -1,0 +1,100 @@
+---
+title: "3. Cân bằng vector và tập không có tổng"
+author: "Trần Đăng Quang Minh"
+description: "Hai ứng dụng của phương pháp xác suất: chọn dấu để tổng n vector đơn vị có chuẩn không quá căn n, tập con không có tổng cấp lớn hơn n/3."
+---
+
+**▸ CÂN BẰNG VECTOR**
+
+<Formula title="Định lý">
+
+Cho $v_1, \dots, v_n$ là các vector độ dài 1 trong $\mathbb{R}^d$. Tồn tại $\varepsilon_1, \dots, \varepsilon_n \in \{-1, +1\}$ sao cho
+$$
+\left\| \varepsilon_1 v_1 + \varepsilon_2 v_2 + \dots + \varepsilon_n v_n \right\| \le \sqrt n
+$$
+
+</Formula>
+
+**Chứng minh.** Chọn các $\varepsilon_i$ ngẫu nhiên, độc lập, $P(\varepsilon_i = 1) = P(\varepsilon_i = -1) = \frac12$. Đặt
+$$
+X = \left\| \sum_{i=1}^{n} \varepsilon_i v_i \right\|^2 = \sum_{i=1}^{n} \sum_{j=1}^{n} \varepsilon_i \varepsilon_j\, (v_i \cdot v_j)
+$$
+Theo tính tuyến tính:
+$$
+\mathbb{E}[X] = \sum_{i, j} (v_i \cdot v_j)\, \mathbb{E}[\varepsilon_i \varepsilon_j]
+$$
+- Nếu $i \ne j$: $\mathbb{E}[\varepsilon_i \varepsilon_j] = \mathbb{E}[\varepsilon_i]\,\mathbb{E}[\varepsilon_j] = 0$ do độc lập.
+- Nếu $i = j$: $\varepsilon_i^2 = 1$.
+
+Vậy $\mathbb{E}[X] = \sum_i \|v_i\|^2 = n$. Có một cách chọn dấu với $X \le n$, tức là chuẩn $\le \sqrt n$. (đpcm)
+
+Tương tự, cũng có cách chọn dấu với chuẩn $\ge \sqrt n$.
+
+![Bốn vector đơn vị: cộng thẳng cho tổng dài, chọn dấu hợp lý thì tổng ngắn hơn 2](/content/MAT3500/C8/chon-dau.svg)
+
+**Cách chọn trực tiếp (không ngẫu nhiên).** Lần lượt chọn $\varepsilon_i$ sao cho $\varepsilon_i\, v_i \cdot s_{i-1} \le 0$, với $s_{i-1}$ là tổng hiện tại. Khi đó
+$$
+\|s_i\|^2 = \|s_{i-1}\|^2 + 2\varepsilon_i\, v_i \cdot s_{i-1} + 1 \le \|s_{i-1}\|^2 + 1
+$$
+Sau $n$ bước: $\|s_n\|^2 \le n$. Đây cũng là một chứng minh hoàn chỉnh.
+
+**Dấu bằng:** $v_1, \dots, v_n$ đôi một vuông góc thì mọi cách chọn dấu đều cho chuẩn đúng bằng $\sqrt n$, nên chặn $\sqrt n$ là tốt nhất.
+
+**▸ TẬP KHÔNG CÓ TỔNG**
+
+Tập $A$ gọi là **không có tổng** (sum-free) nếu không tồn tại $a_1, a_2, a_3 \in A$ (có thể trùng nhau) với $a_1 + a_2 = a_3$.
+
+<Formula title="Định lý (Erdős)">
+
+Cho $B = \{b_1, \dots, b_n\}$ là tập các số nguyên khác 0. Tồn tại tập con $A \subseteq B$ không có tổng với
+$$
+|A| > \frac n3
+$$
+
+</Formula>
+
+**Chứng minh.**
+- **Bước 1: chọn số nguyên tố.** Lấy $p = 3k + 2$ nguyên tố với $p > \max |b_i|$. Có vô hạn số nguyên tố dạng $3k + 2$ nên chọn được.
+- **Bước 2: tập mẫu.** Đặt $C = \{k+1, k+2, \dots, 2k+1\}$. $C$ **không có tổng modulo $p$**: tổng hai phần tử của $C$ nằm trong $[2k + 2,\ 4k+2]$. Phần tới $3k + 1$ lớn hơn $2k + 1$. Phần từ $3k + 2$ trở đi, trừ $p$ thì nằm trong $[0, k]$. Cả hai đều ngoài $C$.
+- **Bước 3: chọn ngẫu nhiên.** Lấy $x$ ngẫu nhiên đều trong $\{1, \dots, p-1\}$, đặt $d_i = x b_i \bmod p$. Vì $p \nmid b_i$ nên khi $x$ chạy qua $1, \dots, p-1$ thì $d_i$ cũng chạy qua $1, \dots, p-1$, mỗi giá trị đúng một lần. Vậy
+$$
+P(d_i \in C) = \frac{|C|}{p-1} = \frac{k+1}{3k+1} > \frac13
+$$
+- **Bước 4: kỳ vọng.** Số chỉ số $i$ có $d_i \in C$ trung bình lớn hơn $\frac n3$. Vậy có $x$ để $A = \{b_i : x b_i \bmod p \in C\}$ có $|A| > \frac n3$.
+- **Bước 5: kiểm tra.** Nếu $a_1 + a_2 = a_3$ trong $A$ thì $xa_1 + xa_2 \equiv xa_3 \pmod p$, cả ba số dư đều thuộc $C$, trái với Bước 2. (đpcm)
+
+**Ví dụ:** $B = \{1, 2, 3, 4, 5, 6, 8, 9, 10\}$, $n = 9$. Lấy $p = 11 = 3 \cdot 3 + 2$, $k = 3$, $C = \{4, 5, 6, 7\}$.
+
+![Vòng tròn modulo 11 với cung giữa C, nhân với x = 2 đưa bốn phần tử của B vào C](/content/MAT3500/C8/khong-tong.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">1</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">2</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">3</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">4</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">5</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$A$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{4, 5, 6\}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{2, 3, 8, 9\}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{2, 5, 6, 9\}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{1, 4, 10\}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{1, 3, 8, 10\}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Các giá trị $x$ và $11 - x$ cho cùng một tập $A$. Trung bình $|A| = 3{,}6 > 3$, đúng bằng $9 \cdot \frac{4}{10}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Bài toán cân bằng vector: tính kỳ vọng của **bình phương** chuẩn, không tính kỳ vọng của chuẩn.
+- Ở Bước 3 cần $p \nmid b_i$, nên phải giả thiết các $b_i \ne 0$ và $p > \max|b_i|$.

@@ -1,0 +1,74 @@
+---
+title: "2. Định lý Erdős–Ko–Rado"
+author: "Trần Đăng Quang Minh"
+description: "Họ giao nhau, chặn 2 mũ n trừ 1, định lý Erdős Ko Rado cho họ tập k phần tử và chứng minh vòng tròn của Katona, có hình minh họa."
+---
+
+**▸ HỌ GIAO NHAU**
+
+<Formula title="Định nghĩa">
+
+Họ $\mathcal{F}$ các tập con của $X$ là **họ giao nhau** nếu $A \cap B \ne \varnothing$ với mọi $A, B \in \mathcal{F}$.
+
+</Formula>
+
+<Formula title="Bổ đề">
+
+Cho $\lvert X \rvert = n$ và $\mathcal{F} \subseteq 2^X$ là họ giao nhau. Khi đó $\lvert \mathcal{F} \rvert \le 2^{n-1}$.
+
+</Formula>
+
+**Chứng minh.** Chia $2^n$ tập con thành $2^{n-1}$ cặp $(A, A^c)$ với $A^c = X \setminus A$. Vì $A \cap A^c = \varnothing$ nên $\mathcal{F}$ chứa nhiều nhất một tập trong mỗi cặp. (đpcm)
+
+Dấu bằng: họ mọi tập con chứa một phần tử cố định $a$, có $2^{n-1}$ tập.
+
+**▸ ĐỊNH LÝ**
+
+Giờ chỉ xét các tập có đúng $k$ phần tử.
+
+<Formula title="Định lý Erdős – Ko – Rado">
+
+Cho $\lvert X \rvert = n$, $k \le \dfrac n2$ và $\mathcal{F}$ là họ giao nhau gồm các tập con $k$ phần tử của $X$. Khi đó
+$$
+|\mathcal{F}| \le \binom{n-1}{k-1}
+$$
+
+</Formula>
+
+**Vì sao cần $k \le \frac n2$?** Nếu $k > \frac n2$ thì hai tập cấp $k$ bất kỳ luôn giao nhau: nếu $A \cap B = \varnothing$ thì $|A \cup B| = 2k > n$, vô lý. Khi đó lấy tất cả $\binom nk$ tập.
+
+**Chặn này tốt nhất có thể.** Cố định $a \in X$, lấy mọi tập cấp $k$ chứa $a$. Họ này giao nhau (đều chứa $a$) và có $\binom{n-1}{k-1}$ tập. Gọi là **họ hình sao**.
+
+![Họ hình sao trên 5 phần tử với k = 2: bốn cặp chứa phần tử 1](/content/MAT3500/C7/hinh-sao.svg)
+
+**▸ CHỨNG MINH (KATONA)**
+
+Xếp $n$ phần tử của $X$ lên một **vòng tròn**. Có $(n-1)!$ cách xếp (xoay được coi là một). Gọi **cung** là $k$ phần tử liên tiếp trên vòng tròn. Mỗi vòng tròn có $n$ cung.
+
+<Formula title="Bổ đề Katona">
+
+Với mỗi cách xếp vòng tròn, có nhiều nhất $k$ cung thuộc $\mathcal{F}$.
+
+</Formula>
+
+**Chứng minh bổ đề.** Nếu không có cung nào thuộc $\mathcal{F}$ thì xong. Giả sử cung $A = (a_1, a_2, \dots, a_k) \in \mathcal{F}$. Mọi cung khác thuộc $\mathcal{F}$ phải giao với $A$, nên có một đầu nằm trong $A$: với $i$ nào đó, $1 \le i \le k - 1$, cung đó hoặc **kết thúc** ở $a_i$, hoặc **bắt đầu** ở $a_{i+1}$. Hai cung ứng với cùng $i$ rời nhau vì $2k \le n$, nên nhiều nhất một trong hai thuộc $\mathcal{F}$. Vậy có nhiều nhất $1 + (k - 1) = k$ cung. (đpcm)
+
+![Vòng tròn 8 phần tử, k = 3: cung A và hai cặp cung rời nhau tại hai vị trí cắt](/content/MAT3500/C7/katona.svg)
+
+**Chứng minh định lý.** Đếm hai cách số cặp $(\sigma, A)$ với $\sigma$ là một vòng tròn, $A \in \mathcal{F}$ là một cung của $\sigma$.
+- Theo vòng tròn: nhiều nhất $(n-1)! \cdot k$ cặp.
+- Theo $A$: mỗi $A$ là cung của $k!\,(n-k)!$ vòng tròn (xếp $A$ liền nhau rồi xếp phần còn lại).
+
+$$
+|\mathcal{F}| \cdot k!\,(n-k)! \le k\,(n-1)! \quad\Rightarrow\quad |\mathcal{F}| \le \frac{(n-1)!}{(k-1)!\,(n-k)!} = \binom{n-1}{k-1}
+$$
+(đpcm)
+
+**▸ VÍ DỤ**
+
+12 người, mỗi ngày một nhóm 4 người đi trực. Mọi hai nhóm bất kỳ phải có người chung và không nhóm nào lặp lại. Số ngày nhiều nhất: $\binom{11}{3} = 165$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Họ giao nhau chỉ cần **từng cặp** giao nhau, không cần có phần tử chung cho cả họ. Ví dụ $\{1,2\}, \{1,3\}, \{2,3\}$ giao nhau nhưng không có phần tử chung.
+- Khi $n = 2k$, ngoài hình sao còn nhiều họ khác cũng đạt dấu bằng.

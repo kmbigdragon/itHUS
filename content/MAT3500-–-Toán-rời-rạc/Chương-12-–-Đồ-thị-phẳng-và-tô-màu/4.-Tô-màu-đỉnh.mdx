@@ -1,0 +1,161 @@
+---
+title: "4. Tô màu đỉnh"
+author: "Trần Đăng Quang Minh"
+description: "Tô màu đỉnh và sắc số, các chặn trên và dưới, thuật toán tham lam, định lý Brooks, xếp lịch thi bằng tô màu và đa thức sắc số."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Tô màu và sắc số">
+
+- **Tô màu** (đúng) đồ thị $G$ bằng $k$ màu: gán cho mỗi đỉnh một trong $k$ màu sao cho hai đỉnh kề nhau **khác màu**.
+- **Sắc số** $\chi(G)$: số màu ít nhất để tô được $G$.
+
+</Formula>
+
+Các đỉnh cùng màu tạo thành **tập độc lập** (đôi một không kề nhau). Tô $k$ màu là chia $V$ thành $k$ tập độc lập.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đồ thị</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\chi$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">không có cạnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">[hai phần](/subjects/mat3500-toan-roi-rac/chuong-9-khai-niem-do-thi/7-do-thi-hai-phan), có ít nhất một cạnh (cây, $Q_n$, $C_{2k}$)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$C_{2k+1}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$K_n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bánh xe $W_n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3 nếu $n$ chẵn, 4 nếu $n$ lẻ</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đồ thị Petersen</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+![Tô màu C5 bằng ba màu, W5 bằng bốn màu và đồ thị Petersen bằng ba màu](/content/MAT3500/C12/to-mau.svg)
+
+**▸ CÁC CHẶN**
+
+**Chặn dưới:**
+- $\chi(G) \ge \omega(G)$, với $\omega(G)$ là cấp của đồ thị con đầy đủ lớn nhất: $k$ đỉnh đôi một kề nhau cần $k$ màu.
+- $\chi(G) \ge \dfrac{n}{\alpha(G)}$, với $\alpha(G)$ là cấp của tập độc lập lớn nhất: mỗi màu dùng cho nhiều nhất $\alpha(G)$ đỉnh.
+
+**Chặn trên:**
+
+<Formula title="Định lý">
+
+$$
+\chi(G) \le \Delta(G) + 1
+$$
+
+</Formula>
+
+**Chứng minh (thuật toán tham lam).** Xếp các đỉnh $v_1, \dots, v_n$, đánh số màu $1, 2, 3, \dots$ Lần lượt tô $v_i$ bằng màu **nhỏ nhất** chưa dùng cho các hàng xóm đã tô. $v_i$ có nhiều nhất $\Delta$ hàng xóm, nên trong $\Delta + 1$ màu luôn còn một màu. (đpcm)
+
+<Formula title="Định lý (Brooks)">
+
+$G$ liên thông, không phải $K_n$ và không phải chu trình lẻ thì $\chi(G) \le \Delta(G)$.
+
+</Formula>
+
+**▸ THỨ TỰ TÔ ẢNH HƯỞNG KẾT QUẢ**
+
+![Cùng một đồ thị hai phần, thứ tự tô tốt dùng 2 màu, thứ tự tô xấu dùng 3 màu](/content/MAT3500/C12/tham-lam.svg)
+
+Đồ thị trong hình là hai phần nên $\chi = 2$. Tô theo thứ tự $x_1, y_1, x_2, y_2, x_3, y_3$ thì tham lam dùng 3 màu. Tô theo thứ tự $x_1, x_2, x_3, y_1, y_2, y_3$ thì chỉ 2 màu.
+
+- Luôn có một thứ tự để tham lam đạt đúng $\chi(G)$, nhưng tìm thứ tự đó thì khó.
+- Mẹo hay dùng: tô các đỉnh **bậc lớn trước** (Welsh - Powell).
+
+**▸ XẾP LỊCH THI**
+
+7 môn $A, \dots, G$. Hai môn nối nhau nếu có sinh viên học cả hai. Mỗi màu là một ca thi.
+
+![Đồ thị xung đột của 7 môn thi được tô bằng 4 màu](/content/MAT3500/C12/lich-thi.svg)
+
+- **Bước 1:** Bậc: $D$ 5, $B, C, E$ 4, $A, F, G$ 3. Tô theo thứ tự $D, B, C, E, A, F, G$.
+- **Bước 2:** Tô tham lam:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đỉnh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$D$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$B$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$C$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$E$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$A$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$F$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$G$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hàng xóm đã tô</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$D$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$B, D$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$C, D$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$B, C, D$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$D, E$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$B, E, F$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Màu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+- **Bước 3:** Dùng 4 màu, nên $\chi \le 4$. $A, B, C, D$ đôi một kề nhau nên $\chi \ge 4$. Vậy $\chi = 4$.
+
+Lịch: ca 1 thi $D, G$, ca 2 thi $B, E$, ca 3 thi $C, F$, ca 4 thi $A$.
+
+Cách trình bày luôn gồm **hai phần**: chỉ ra cách tô $k$ màu, và chứng minh không tô được bằng $k - 1$ màu.
+
+**▸ ĐA THỨC SẮC SỐ**
+
+$P(G, k)$ là số cách tô $G$ bằng $k$ màu cho trước.
+- $P(K_n, k) = k(k-1)(k-2) \cdots (k - n + 1)$.
+- Cây $n$ đỉnh: $k(k-1)^{n-1}$. Tô gốc $k$ cách, mỗi đỉnh khác khác màu cha: $k - 1$ cách.
+- $P(C_n, k) = (k-1)^n + (-1)^n (k - 1)$.
+- Công thức truy hồi: $P(G, k) = P(G - e, k) - P(G / e, k)$, với $G / e$ là đồ thị sau khi chập hai đầu mút của $e$.
+
+Ví dụ $P(C_5, 3) = 2^5 - 2 = 30$, còn $P(C_5, 2) = 0$ nên $\chi(C_5) = 3$.
+
+**▸ TÔ MÀU CẠNH**
+
+**Sắc số cạnh** $\chi'(G)$: số màu ít nhất để hai cạnh chung đỉnh khác màu. Luôn có $\Delta \le \chi'(G) \le \Delta + 1$ (Vizing). Với đồ thị hai phần, $\chi'(G) = \Delta$ (Kőnig). Ứng dụng: xếp lịch đấu vòng tròn, mỗi màu là một vòng.
+
+**▸ ⚠️ LƯU Ý**
+
+- $\chi(G)$ có thể lớn hơn $\omega(G)$: $C_5$ có $\omega = 2$, $\chi = 3$.
+- Tính $\chi(G)$ là bài toán NP-khó. Kiểm tra $\chi \le 2$ thì dễ.

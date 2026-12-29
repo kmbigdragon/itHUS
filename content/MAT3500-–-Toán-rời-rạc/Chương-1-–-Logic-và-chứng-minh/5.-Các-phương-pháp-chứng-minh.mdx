@@ -1,0 +1,69 @@
+---
+title: "5. Các phương pháp chứng minh"
+author: "Trần Đăng Quang Minh"
+description: "Chứng minh trực tiếp, phản đảo, phản chứng, chia trường hợp và phản ví dụ trong Toán rời rạc, mỗi cách có mẫu trình bày và ví dụ đầy đủ."
+---
+
+![Sơ đồ năm cách chứng minh mệnh đề nếu p thì q](/content/MAT3500/C1/phuong-phap-chung-minh.svg)
+
+**▸ CHỨNG MINH TRỰC TIẾP**
+
+Giả sử $p$ đúng, suy ra từng bước tới $q$.
+
+**Ví dụ 1.** Nếu $n$ lẻ thì $n^2$ lẻ.
+
+**Chứng minh.** $n = 2k + 1$ nên $n^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1$ là số lẻ. (đpcm)
+
+**▸ CHỨNG MINH BẰNG PHẢN ĐẢO**
+
+Thay vì $p \to q$, chứng minh $\neg q \to \neg p$. Dùng khi $\neg q$ cho nhiều thông tin hơn $p$.
+
+**Ví dụ 2.** Nếu $n^2$ chẵn thì $n$ chẵn.
+
+**Chứng minh.** Phản đảo: nếu $n$ lẻ thì $n^2$ lẻ. Đây chính là Ví dụ 1. (đpcm)
+
+**▸ CHỨNG MINH PHẢN CHỨNG**
+
+Giả sử điều cần chứng minh **sai**, suy ra mâu thuẫn.
+
+**Ví dụ 3.** $\sqrt{2}$ là số vô tỉ.
+
+**Chứng minh.** Giả sử $\sqrt 2 = \frac{a}{b}$ với $\gcd(a, b) = 1$. Khi đó $a^2 = 2b^2$, nên $a^2$ chẵn, suy ra $a$ chẵn. Viết $a = 2c$ thì $4c^2 = 2b^2$, hay $b^2 = 2c^2$, nên $b$ chẵn. Vậy 2 là ước chung của $a$ và $b$, mâu thuẫn với $\gcd(a, b) = 1$. (đpcm)
+
+**Ví dụ 4 (Euclid).** Có vô hạn số nguyên tố.
+
+**Chứng minh.** Giả sử chỉ có hữu hạn số nguyên tố $p_1, \dots, p_k$. Xét $N = p_1 p_2 \cdots p_k + 1$. Vì $N > 1$ nên $N$ có ước nguyên tố $p_i$ nào đó. Khi đó $p_i$ là ước của $N - p_1 \cdots p_k = 1$, vô lý. (đpcm)
+
+**▸ CHIA TRƯỜNG HỢP**
+
+Muốn chứng minh $(p_1 \vee p_2 \vee \dots \vee p_k) \to q$, chứng minh từng $p_i \to q$.
+
+**Ví dụ 5.** $n^2 + n$ chẵn với mọi số nguyên $n$.
+
+**Chứng minh.** $n^2 + n = n(n+1)$.
+- $n$ chẵn: tích chẵn.
+- $n$ lẻ: $n + 1$ chẵn, tích chẵn. (đpcm)
+
+**▸ PHẢN VÍ DỤ**
+
+Để bác bỏ mệnh đề "với mọi", chỉ cần một trường hợp sai.
+
+**Ví dụ 6.** "$n^2 + n + 41$ là số nguyên tố với mọi $n \in \mathbb{N}$" là **sai**. Công thức này cho số nguyên tố với $n = 0, 1, \dots, 39$, nhưng $n = 40$ cho $40^2 + 40 + 41 = 41^2 = 1681$.
+
+**▸ CHỨNG MINH TỒN TẠI**
+
+- **Kiến thiết:** chỉ ra đối tượng cụ thể.
+- **Không kiến thiết:** chứng minh phải có, không chỉ rõ là đối tượng nào. Hai công cụ chính là [Nguyên lý Dirichlet](/subjects/mat3500-toan-roi-rac/chuong-3-cac-phuong-phap-dem/6-nguyen-ly-dirichlet) và [Phương pháp xác suất](/subjects/mat3500-toan-roi-rac/chuong-8-phuong-phap-xac-suat/2-phuong-phap-xac-suat).
+
+**Ví dụ 7.** Có hai số vô tỉ $a, b$ để $a^b$ hữu tỉ.
+
+**Chứng minh.** Xét $x = \sqrt2^{\sqrt2}$. Nếu $x$ hữu tỉ, lấy $a = b = \sqrt2$. Nếu $x$ vô tỉ, lấy $a = x, b = \sqrt2$ thì $a^b = \sqrt2^{2} = 2$. (đpcm)
+
+**▸ CHỨNG MINH "KHI VÀ CHỈ KHI"**
+
+Phải làm **đủ hai chiều**: $(\Rightarrow)$ và $(\Leftarrow)$. Để chứng minh nhiều mệnh đề tương đương, đi theo vòng $(1) \Rightarrow (2) \Rightarrow (3) \Rightarrow (1)$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Kiểm tra vài ví dụ không phải là chứng minh, như Ví dụ 6 đã đúng tới 40 giá trị đầu.
+- Phản đảo khác phản chứng: phản đảo kết thúc ở $\neg p$, phản chứng kết thúc ở một mâu thuẫn bất kỳ.

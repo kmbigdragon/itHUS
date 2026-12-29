@@ -1,0 +1,83 @@
+---
+title: "5. Quan hệ thứ tự và dàn"
+author: "Trần Đăng Quang Minh"
+description: "Quan hệ thứ tự bộ phận, biểu đồ Hasse, phần tử tối đại, lớn nhất, cận trên đúng, dàn và sắp xếp topo, kèm hình vẽ từng ví dụ."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Quan hệ thứ tự">
+
+Quan hệ $\preceq$ trên $X$ là **quan hệ thứ tự** (bộ phận) nếu nó **phản xạ, phản đối xứng và bắc cầu**. $(X, \preceq)$ gọi là **tập có thứ tự**.
+
+Thứ tự là **toàn phần** nếu hai phần tử bất kỳ đều so sánh được: $a \preceq b$ hoặc $b \preceq a$.
+
+</Formula>
+
+**Ví dụ:**
+- $(\mathbb{R}, \le)$: toàn phần.
+- $(2^X, \subseteq)$: bộ phận, $\{1\}$ và $\{2\}$ không so sánh được.
+- $(\mathbb{N}^*, \mid)$ với quan hệ chia hết: bộ phận, 2 và 3 không so sánh được.
+
+**▸ BIỂU ĐỒ HASSE**
+
+Vẽ đồ thị của $\preceq$ nhưng lược bớt:
+- **Bước 1:** Bỏ các khuyên $a \preceq a$.
+- **Bước 2:** Bỏ các cung suy ra được nhờ bắc cầu. Chỉ giữ $a \to b$ khi $b$ là **trội trực tiếp** của $a$ (không có phần tử nào nằm giữa).
+- **Bước 3:** Đặt phần tử lớn hơn ở phía trên, bỏ mũi tên.
+
+![Biểu đồ Hasse của các ước của 12 và của các tập con của tập a, b, c](/content/MAT3500/C2/hasse.svg)
+
+**▸ CÁC PHẦN TỬ ĐẶC BIỆT**
+
+<Formula title="Tối đại, lớn nhất, cận trên">
+
+Cho $A \subseteq X$.
+- $a \in A$ **tối đại** nếu không có $x \in A$, $x \ne a$, với $a \preceq x$.
+- $a \in A$ **lớn nhất** nếu $x \preceq a$ với **mọi** $x \in A$.
+- $c \in X$ là **cận trên** của $A$ nếu $x \preceq c$ với mọi $x \in A$. Cận trên nhỏ nhất gọi là $\sup A$.
+
+</Formula>
+
+Tối tiểu, nhỏ nhất, cận dưới, $\inf A$ định nghĩa tương tự.
+
+- Phần tử lớn nhất nếu có thì **duy nhất**, và là phần tử tối đại duy nhất.
+- Phần tử tối đại có thể có **nhiều**. Tập hữu hạn khác rỗng luôn có phần tử tối đại.
+
+**Ví dụ:** $X = \{2, 3, 4, 6, 8, 12\}$ với quan hệ chia hết. Tối tiểu: 2, 3. Tối đại: 8, 12. Không có phần tử lớn nhất, không có phần tử nhỏ nhất.
+
+**▸ DÀN**
+
+<Formula title="Định nghĩa: Dàn">
+
+$(L, \preceq)$ là **dàn** nếu với mọi $a, b \in L$, tồn tại $\sup\{a, b\}$ và $\inf\{a, b\}$. Viết
+$$
+a \vee b = \sup\{a, b\}, \qquad a \wedge b = \inf\{a, b\}
+$$
+
+</Formula>
+
+- $(2^X, \subseteq)$ là dàn: $A \vee B = A \cup B$, $A \wedge B = A \cap B$.
+- Các ước của $n$ với quan hệ chia hết là dàn: $a \vee b = \operatorname{lcm}(a, b)$, $a \wedge b = \gcd(a, b)$.
+- Mọi tập sắp thứ tự toàn phần là dàn.
+
+![Một tập có thứ tự là dàn và một tập không phải dàn vì hai phần tử có hai cận trên tối tiểu](/content/MAT3500/C2/khong-phai-dan.svg)
+
+Ở hình bên phải, $a$ và $b$ có các cận trên $c, d, e$. Trong đó $c$ và $d$ đều tối tiểu nhưng không so sánh được, nên không có cận trên **nhỏ nhất**.
+
+**▸ SẮP XẾP TOPO**
+
+Mọi thứ tự bộ phận trên tập hữu hạn đều mở rộng được thành thứ tự toàn phần.
+
+- **Bước 1:** Lấy một phần tử tối tiểu, viết ra.
+- **Bước 2:** Xóa nó khỏi tập.
+- **Bước 3:** Lặp lại tới khi hết.
+
+**Ví dụ.** Các môn học và điều kiện tiên quyết:
+
+![Sắp xếp topo bảy công việc: lần lượt lấy phần tử tối tiểu](/content/MAT3500/C2/sap-xep-topo.svg)
+
+**▸ ⚠️ LƯU Ý**
+
+- "Tối đại" khác "lớn nhất". Lớn nhất thì phải so sánh được với tất cả.
+- $\sup A$ có thể không thuộc $A$. Ví dụ $\sup\{2, 3\} = 6$ trong tập các ước của 12.

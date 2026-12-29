@@ -1,0 +1,97 @@
+---
+title: "3. Luồng cực đại và lát cắt"
+author: "Trần Đăng Quang Minh"
+description: "Mạng và luồng, thuật toán Ford Fulkerson tăng luồng, lát cắt, định lý luồng cực đại bằng lát cắt cực tiểu, ví dụ tìm luồng 15 từng bước."
+---
+
+**▸ MẠNG VÀ LUỒNG**
+
+<Formula title="Mạng và luồng">
+
+**Mạng** là đồ thị có hướng có đỉnh nguồn $s$, đỉnh đích $t$, mỗi cung $e$ có **khả năng thông qua** $c(e) \ge 0$.
+
+**Luồng** $f$ gán cho mỗi cung một số $f(e)$ sao cho:
+- **Không quá tải:** $0 \le f(e) \le c(e)$.
+- **Bảo toàn:** tại mọi đỉnh $v \ne s, t$, tổng luồng vào bằng tổng luồng ra.
+
+**Giá trị luồng** $|f|$ là tổng luồng ra khỏi $s$ trừ tổng luồng vào $s$.
+
+</Formula>
+
+Bài toán: tìm luồng có giá trị lớn nhất. Ứng dụng: lượng nước qua ống, xe qua mạng đường, dữ liệu qua mạng.
+
+**▸ LÁT CẮT**
+
+**Lát cắt** $(S, T)$: chia $V = S \cup T$ với $s \in S$, $t \in T$. Khả năng thông qua của lát cắt là tổng $c(e)$ của các cung đi **từ $S$ sang $T$**.
+$$
+c(S, T) = \sum_{u \in S,\ v \in T} c(u, v)
+$$
+
+Mọi luồng đều phải đi qua lát cắt, nên $|f| \le c(S, T)$ với mọi luồng và mọi lát cắt.
+
+<Formula title="Định lý luồng cực đại - lát cắt cực tiểu">
+
+Giá trị luồng lớn nhất **bằng** khả năng thông qua nhỏ nhất của các lát cắt.
+
+</Formula>
+
+**▸ THUẬT TOÁN FORD - FULKERSON**
+
+- **Bước 1:** Bắt đầu với $f = 0$.
+- **Bước 2:** Tìm **đường tăng luồng** từ $s$ đến $t$. Được đi xuôi cung còn dư ($f(e) < c(e)$), hoặc đi **ngược** cung đang có luồng ($f(e) > 0$).
+- **Bước 3:** Lượng tăng là số nhỏ nhất trong các lượng dư. Cung xuôi cộng thêm, cung ngược trừ bớt.
+- **Bước 4:** Lặp đến khi không còn đường tăng. Đặt $S$ là tập đỉnh còn đến được từ $s$ theo cách đi ở Bước 2. $(S, T)$ là lát cắt cực tiểu.
+
+**Vì sao đúng.** Khi dừng, $t \notin S$. Cung từ $S$ sang $T$ đều đầy, cung từ $T$ về $S$ đều có luồng 0. Vậy $|f| = c(S, T)$. Vì $|f| \le c(S', T')$ với mọi lát cắt nên $f$ lớn nhất và $(S, T)$ nhỏ nhất.
+
+**▸ VÍ DỤ**
+
+![Mạng 6 đỉnh với luồng cực đại 15 và lát cắt cực tiểu](/content/MAT3500/C13/luong.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đường tăng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lượng tăng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Giá trị luồng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$s \to a \to c \to t$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\min(10, 5, 7) = 5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$s \to a \to d \to t$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\min(5, 4, 8) = 4$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$s \to b \to d \to t$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\min(8, 10, 4) = 4$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">13</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$s \to b \to d \to c \to t$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\min(4, 6, 4, 2) = 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">15</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Hết đường tăng: cả $c \to t$ và $d \to t$ đã đầy. $S = \{s, a, b, c, d\}$, $T = \{t\}$, $c(S, T) = 7 + 8 = 15 = |f|$. Vậy luồng cực đại bằng 15.
+
+**▸ TÍNH NGUYÊN**
+
+Nếu mọi $c(e)$ là số nguyên thì mỗi lần tăng ít nhất 1, thuật toán dừng và cho luồng cực đại **nguyên**. Nhờ tính chất này, luồng dùng để giải bài toán [cặp ghép](/subjects/mat3500-toan-roi-rac/chuong-13-bai-toan-toi-uu-tren-do-thi/4-cap-ghep-va-dinh-ly-hall).
+
+Phân tích đầy đủ và các thuật toán nhanh hơn có ở chương [Luồng cực đại](/subjects/mat3323-toi-uu-roi-rac/chuong-5-luong-cuc-dai/1-luong-cuc-dai-va-lat-cat-cuc-tieu) của môn Tối ưu rời rạc.
+
+**▸ ⚠️ LƯU Ý**
+
+- Lát cắt chỉ tính cung từ $S$ sang $T$, **không** trừ cung từ $T$ về $S$.
+- Đừng quên các đường đi ngược cung: bỏ qua thì có thể dừng quá sớm.
+- Trình bày xong nên chỉ ra lát cắt để chứng minh luồng là lớn nhất.

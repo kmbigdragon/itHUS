@@ -1,0 +1,64 @@
+---
+title: "2. Ánh xạ"
+author: "Trần Đăng Quang Minh"
+description: "Ánh xạ, đơn ánh, toàn ánh, song ánh, ánh xạ ngược, hợp thành và cách dùng song ánh để đếm số phần tử của tập hợp hữu hạn."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Ánh xạ">
+
+**Ánh xạ** $f: A \to B$ cho tương ứng mỗi $x \in A$ với **đúng một** phần tử $f(x) \in B$.
+- **Đơn ánh:** $x \ne y \Rightarrow f(x) \ne f(y)$.
+- **Toàn ánh:** mọi $b \in B$ đều có $x \in A$ để $f(x) = b$.
+- **Song ánh:** vừa đơn ánh vừa toàn ánh.
+
+</Formula>
+
+![Đơn ánh, toàn ánh, song ánh và một tương ứng không phải ánh xạ](/content/MAT3500/C2/anh-xa.svg)
+
+**Cách chứng minh:**
+- Đơn ánh: giả sử $f(x) = f(y)$, suy ra $x = y$.
+- Toàn ánh: lấy $b \in B$ bất kỳ, giải $f(x) = b$ và kiểm tra $x \in A$.
+
+**Ví dụ:** $f(x) = 2x + 1$.
+- Trên $\mathbb{R} \to \mathbb{R}$: song ánh.
+- Trên $\mathbb{Z} \to \mathbb{Z}$: đơn ánh, không toàn ánh, vì không số chẵn nào là giá trị của $f$.
+
+**▸ HỢP THÀNH VÀ ÁNH XẠ NGƯỢC**
+
+- **Hợp thành:** $(g \circ f)(x) = g(f(x))$, với $f: A \to B$, $g: B \to C$.
+- $f$ là song ánh thì có **ánh xạ ngược** $f^{-1}: B \to A$, $f^{-1}(b) = x \Leftrightarrow f(x) = b$.
+- Hợp của hai đơn ánh là đơn ánh. Hợp của hai toàn ánh là toàn ánh. Hợp của hai song ánh là song ánh.
+
+**▸ ÁNH XẠ VÀ PHÉP ĐẾM**
+
+<Formula title="So sánh số phần tử">
+
+Với $A, B$ hữu hạn:
+- Có đơn ánh $A \to B$ thì $\lvert A \rvert \le \lvert B \rvert$.
+- Có toàn ánh $A \to B$ thì $\lvert A \rvert \ge \lvert B \rvert$.
+- Có song ánh $A \to B$ thì $\lvert A \rvert = \lvert B \rvert$.
+
+</Formula>
+
+Muốn đếm một tập khó, tìm song ánh sang tập dễ đếm. Đây là kỹ thuật dùng xuyên suốt [Chương 3](/subjects/mat3500-toan-roi-rac/chuong-3-cac-phuong-phap-dem/3-dinh-ly-nhi-thuc).
+
+<Formula title="Số ánh xạ giữa hai tập hữu hạn">
+
+Cho $\lvert A \rvert = k$, $\lvert B \rvert = n$.
+- Số ánh xạ $A \to B$: $\ n^k$
+- Số đơn ánh ($k \le n$): $\ n(n-1)\cdots(n-k+1) = \dfrac{n!}{(n-k)!}$
+- Số song ánh ($k = n$): $\ n!$
+- Số toàn ánh ($k \ge n$): $\ \displaystyle\sum_{i=0}^{n} (-1)^i \binom{n}{i} (n-i)^k$
+
+</Formula>
+
+Công thức cuối suy ra từ [Nguyên lý bù trừ](/subjects/mat3500-toan-roi-rac/chuong-5-nguyen-ly-bu-tru/1-nguyen-ly-bu-tru).
+
+**Phép thế** trên $X = \{1, \dots, n\}$ là một song ánh $X \to X$. Có $n!$ phép thế.
+
+**▸ ⚠️ LƯU Ý**
+
+- Nếu $\lvert A \rvert = \lvert B \rvert$ **hữu hạn** thì đơn ánh, toàn ánh, song ánh là như nhau. Với tập vô hạn thì không: $n \mapsto n + 1$ trên $\mathbb{N}$ là đơn ánh nhưng không toàn ánh.
+- $g \circ f$ làm $f$ **trước**, $g$ sau.

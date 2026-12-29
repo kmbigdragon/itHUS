@@ -1,0 +1,90 @@
+---
+title: "2. Hoán vị, chỉnh hợp và tổ hợp"
+author: "Trần Đăng Quang Minh"
+description: "Công thức hoán vị, chỉnh hợp, tổ hợp, tính chất đối xứng và công thức Pascal có chứng minh, tam giác Pascal, bài toán xếp bóng vào hộp."
+---
+
+**▸ HOÁN VỊ VÀ CHỈNH HỢP**
+
+<Formula title="Định nghĩa và công thức">
+
+- **Hoán vị** của $n$ phần tử: một cách xếp cả $n$ phần tử thành hàng. Số hoán vị: $\ n!$
+- **Chỉnh hợp** chập $k$ của $n$: một cách chọn $k$ phần tử **có thứ tự**. Số chỉnh hợp:
+$$
+A_n^k = n(n-1)\cdots(n-k+1) = \frac{n!}{(n-k)!}
+$$
+
+</Formula>
+
+Quy ước $0! = 1$.
+
+**▸ TỔ HỢP**
+
+<Formula title="Tổ hợp">
+
+**Tổ hợp** chập $k$ của $n$ là một tập con $k$ phần tử, **không kể thứ tự**.
+$$
+\binom{n}{k} = \frac{n!}{k!\,(n-k)!}, \qquad 0 \le k \le n
+$$
+
+</Formula>
+
+**Chứng minh.** Mỗi tập con $k$ phần tử xếp thứ tự được $k!$ cách, tạo thành $k!$ chỉnh hợp khác nhau. Vậy $k! \binom{n}{k} = A_n^k$. (đpcm)
+
+**▸ HAI TÍNH CHẤT CƠ BẢN**
+
+<Formula title="Đối xứng và công thức Pascal">
+
+$$
+\binom{n}{k} = \binom{n}{n-k}
+$$
+
+$$
+\binom{n}{k} = \binom{n-1}{k} + \binom{n-1}{k-1}, \qquad 1 \le k \le n-1
+$$
+
+</Formula>
+
+**Chứng minh.**
+- **Đối xứng:** chọn $k$ phần tử để lấy cũng là chọn $n - k$ phần tử để bỏ. Ánh xạ $A \mapsto X \setminus A$ là song ánh giữa các tập con cấp $k$ và cấp $n - k$.
+- **Pascal:** cố định $a \in X$. Các tập con cấp $k$ chia thành hai loại rời nhau:
+  - không chứa $a$: chọn $k$ phần tử từ $n - 1$ phần tử còn lại, có $\binom{n-1}{k}$ tập;
+  - chứa $a$: chọn thêm $k - 1$ phần tử từ $n - 1$ phần tử còn lại, có $\binom{n-1}{k-1}$ tập. (đpcm)
+
+![Mười tập con ba phần tử của tập a b c d e chia theo có chứa a hay không](/content/MAT3500/C3/tap-con-chua-a.svg)
+
+![Tam giác Pascal tới hàng 7, mỗi số bằng tổng hai số phía trên](/content/MAT3500/C3/tam-giac-pascal.svg)
+
+**▸ VÍ DỤ**
+
+**Ví dụ 1 (bóng vào hộp).** Đặt $k$ quả bóng vào $n$ hộp khác nhau, mỗi hộp nhiều nhất 1 quả, $k \le n$.
+- Bóng **giống nhau**: chỉ cần chọn hộp nào có bóng: $\binom{n}{k}$ cách.
+- Bóng **khác nhau**: quả 1 có $n$ hộp, quả 2 có $n - 1$ hộp, … : $\frac{n!}{(n-k)!}$ cách.
+
+**Ví dụ 2.** Chọn một ban gồm 3 nam, 2 nữ từ 7 nam và 5 nữ: $\binom73\binom52 = 35 \cdot 10 = 350$ cách.
+
+**Ví dụ 3.** Số dãy 10 bit có đúng 4 bit 1: chọn vị trí cho bit 1, có $\binom{10}{4} = 210$ dãy.
+
+**Ví dụ 4 (bàn tròn).** Xếp $n$ người quanh bàn tròn, hai cách xếp xoay được sang nhau coi là một: $\frac{n!}{n} = (n-1)!$ cách.
+
+**▸ ĐẲNG THỨC HAY DÙNG**
+
+$$
+k\binom{n}{k} = n \binom{n-1}{k-1}
+$$
+
+**Lý do:** đếm hai cách số cặp (ban $k$ người, trưởng ban trong ban). Chọn ban trước rồi chọn trưởng: $\binom nk \cdot k$. Chọn trưởng trước rồi chọn $k - 1$ người còn lại: $n \binom{n-1}{k-1}$.
+
+<Formula title="Giá trị lớn nhất">
+
+$$
+\binom{n}{k} \le \binom{n}{\lfloor n/2 \rfloor} \qquad \forall\, 0 \le k \le n
+$$
+
+</Formula>
+
+**Lý do:** $\binom{n}{k+1} / \binom{n}{k} = \frac{n-k}{k+1} \ge 1$ khi $k \le \frac{n-1}{2}$. Hàng $n$ của tam giác Pascal tăng tới giữa rồi giảm. Kết quả này dùng cho [định lý Sperner](/subjects/mat3500-toan-roi-rac/chuong-7-ho-cac-tap-hop/1-dinh-ly-sperner).
+
+**▸ ⚠️ LƯU Ý**
+
+Trước khi đếm, trả lời hai câu: có kể **thứ tự** không, có được **lặp** không. Trường hợp được lặp xem [Tổ hợp lặp và phương trình nghiệm nguyên](/subjects/mat3500-toan-roi-rac/chuong-3-cac-phuong-phap-dem/5-to-hop-lap-va-phuong-trinh-nghiem-nguyen).

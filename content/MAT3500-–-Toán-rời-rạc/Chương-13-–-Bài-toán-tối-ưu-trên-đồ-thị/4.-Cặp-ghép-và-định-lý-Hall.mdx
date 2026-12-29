@@ -1,0 +1,88 @@
+---
+title: "4. Cặp ghép và định lý Hall"
+author: "Trần Đăng Quang Minh"
+description: "Cặp ghép trong đồ thị hai phần, đường tăng, định lý Hall với chứng minh đầy đủ, định lý König và ứng dụng phân công việc, hình vuông Latin."
+---
+
+**▸ CẶP GHÉP**
+
+<Formula title="Cặp ghép">
+
+- **Cặp ghép** $M$: tập các cạnh đôi một **không có đầu mút chung**.
+- $M$ **phủ** tập $X$ nếu mọi đỉnh của $X$ là đầu mút của một cạnh trong $M$.
+- **Cặp ghép hoàn hảo**: phủ mọi đỉnh của $G$.
+
+</Formula>
+
+Bài toán phân công: $X$ là người, $Y$ là việc, cạnh $xy$ nghĩa là người $x$ làm được việc $y$. Cặp ghép là một cách phân công, mỗi người một việc, mỗi việc một người.
+
+**▸ ĐƯỜNG TĂNG**
+
+Cho cặp ghép $M$. **Đường tăng** là đường đi có hai đầu mút đều **chưa được ghép**, các cạnh lần lượt ngoài $M$, trong $M$, ngoài $M$, ..., ngoài $M$. Đổi vai trò các cạnh trên đường (trong thành ngoài, ngoài thành trong) thì $M$ có thêm 1 cạnh.
+
+<Formula title="Định lý (Berge)">
+
+$M$ là cặp ghép lớn nhất khi và chỉ khi không có đường tăng.
+
+</Formula>
+
+![Đường tăng làm cặp ghép từ 3 cạnh thành 4 cạnh](/content/MAT3500/C13/duong-tang.svg)
+
+**Ví dụ 1.** Trong hình, $M = \{1b, 2c, 3d\}$. Đường $4\,d\,3\,c\,2\,b\,1\,a$ là đường tăng. Đổi các cạnh trên đường được $M' = \{4d, 3c, 2b, 1a\}$.
+
+**▸ ĐỊNH LÝ HALL**
+
+Với $S \subseteq X$, đặt $N(S)$ là tập các đỉnh kề với ít nhất một đỉnh của $S$.
+
+<Formula title="Định lý (Hall)">
+
+Đồ thị hai phần $X, Y$ có cặp ghép phủ $X$ khi và chỉ khi
+$$
+|N(S)| \ge |S| \quad \forall S \subseteq X
+$$
+
+</Formula>
+
+**Chiều thuận.** Nếu có cặp ghép phủ $X$, các đỉnh của $S$ được ghép với $|S|$ đỉnh khác nhau trong $N(S)$.
+
+**Chiều đảo.** Quy nạp theo $|X|$. $|X| = 1$ rõ ràng. Với $|X| \ge 2$, xét hai trường hợp.
+- **Trường hợp 1:** $|N(S)| \ge |S| + 1$ với mọi $S$ khác rỗng, $S \ne X$. Lấy một cạnh $xy$ bất kỳ, bỏ $x$ và $y$. Với $S \subseteq X \setminus \{x\}$ khác rỗng, $N(S)$ mất nhiều nhất 1 đỉnh nên vẫn có $|N(S)| \ge |S|$. Theo quy nạp có cặp ghép phủ $X \setminus \{x\}$, thêm $xy$ là xong.
+- **Trường hợp 2:** có $A \subset X$ khác rỗng, $A \ne X$ với $|N(A)| = |A|$. Theo quy nạp, có cặp ghép giữa $A$ và $N(A)$. Bỏ $A$ và $N(A)$ đi. Với $S \subseteq X \setminus A$:
+$$
+|N(S) \setminus N(A)| = |N(S \cup A)| - |N(A)| \ge |S| + |A| - |A| = |S|
+$$
+Phần còn lại thỏa điều kiện Hall, theo quy nạp có cặp ghép phủ $X \setminus A$. Gộp hai cặp ghép lại. (đpcm)
+
+![Một đồ thị có cặp ghép phủ X và một đồ thị vi phạm điều kiện Hall](/content/MAT3500/C13/hall.svg)
+
+**Ví dụ 2.** Hình bên phải: $S = \{1, 2, 3\}$ chỉ kề $\{a, b\}$, $|N(S)| = 2 < 3$, nên không thể phân việc cho cả 4 người.
+
+**▸ HỆ QUẢ**
+
+**1. Đồ thị hai phần $k$-chính quy** ($k \ge 1$) có cặp ghép hoàn hảo.
+
+**Chứng minh.** Với $S \subseteq X$ có $k|S|$ cạnh đi ra, tất cả đến $N(S)$. Mỗi đỉnh của $N(S)$ nhận nhiều nhất $k$ cạnh, nên $k|S| \le k|N(S)|$. Điều kiện Hall đúng. Lại có $|X| = |Y|$ nên cặp ghép là hoàn hảo. (đpcm)
+
+**2. Khiêu vũ.** Có $n$ nam và $n$ nữ, mỗi người quen đúng $k$ người khác giới. Có thể ghép thành $n$ đôi quen nhau. Bỏ cặp ghép này đi còn đồ thị $(k-1)$-chính quy, nên xếp được $k$ lượt nhảy mà không đôi nào lặp lại.
+
+**3. Hình vuông Latin.** Bảng $r \times n$ ($r < n$) đã điền các số $1..n$, không số nào lặp trên hàng hay cột. Luôn điền thêm được hàng nữa: nối cột $j$ với các số chưa có ở cột $j$, được đồ thị hai phần $(n - r)$-chính quy, lấy cặp ghép hoàn hảo làm hàng mới.
+
+**▸ ĐỊNH LÝ KŐNIG**
+
+<Formula title="Định lý (Kőnig)">
+
+Trong đồ thị hai phần, số cạnh của cặp ghép lớn nhất **bằng** số đỉnh của [phủ đỉnh](/subjects/mat3500-toan-roi-rac/chuong-12-do-thi-phang-va-to-mau/6-tap-doc-lap-va-dinh-ly-turan) nhỏ nhất.
+
+</Formula>
+
+Đây là định lý luồng cực đại - lát cắt cực tiểu áp dụng cho mạng: nối $s$ với mọi $x \in X$, mọi $y \in Y$ với $t$, các cung có khả năng thông qua 1.
+
+Cách chứng minh cặp ghép là lớn nhất khi làm bài: chỉ ra một phủ đỉnh có **cùng số lượng**. Ở hình vi phạm Hall, phủ đỉnh $\{a, b, 4\}$ có 3 đỉnh nên không cặp ghép nào quá 3 cạnh.
+
+Thuật toán ghép cặp và bài toán hôn nhân bền vững có ở chương [Bài toán cặp ghép](/subjects/mat3323-toi-uu-roi-rac/chuong-6-bai-toan-cap-ghep/1-bai-toan-cap-ghep) của môn Tối ưu rời rạc.
+
+**▸ ⚠️ LƯU Ý**
+
+- Điều kiện Hall phải đúng với **mọi** tập con $S$. Muốn bác bỏ chỉ cần một $S$.
+- Cặp ghép "không thêm được cạnh nào" chưa chắc lớn nhất.
+- Định lý Kőnig sai với đồ thị không hai phần: tam giác có cặp ghép 1 cạnh nhưng phủ đỉnh cần 2.

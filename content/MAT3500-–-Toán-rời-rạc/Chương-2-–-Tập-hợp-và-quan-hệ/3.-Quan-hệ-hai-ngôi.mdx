@@ -1,0 +1,137 @@
+---
+title: "3. Quan hệ hai ngôi"
+author: "Trần Đăng Quang Minh"
+description: "Quan hệ hai ngôi, biểu diễn bằng ma trận và đồ thị có hướng, tính phản xạ, đối xứng, phản đối xứng, bắc cầu, quan hệ ngược và hợp thành."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Quan hệ hai ngôi">
+
+**Quan hệ hai ngôi** từ $A$ đến $B$ là một tập con $R \subseteq A \times B$. Viết $a\,R\,b$ khi $(a, b) \in R$. Khi $A = B$ ta nói $R$ là quan hệ **trên** $A$.
+
+</Formula>
+
+Số quan hệ trên tập $n$ phần tử là $2^{n^2}$.
+
+**▸ BIỂU DIỄN**
+
+Cho $A = \{1, 2, 3, 4\}$ và $a\,R\,b$ khi $a$ là ước của $b$:
+$$
+R = \{(1,1), (1,2), (1,3), (1,4), (2,2), (2,4), (3,3), (4,4)\}
+$$
+
+![Quan hệ chia hết trên tập 1, 2, 3, 4 vẽ bằng đồ thị có hướng và ma trận 0 1](/content/MAT3500/C2/quan-he-uoc.svg)
+
+- **Ma trận:** $M_{ij} = 1$ nếu $a_i\,R\,a_j$, ngược lại $M_{ij} = 0$.
+- **Đồ thị có hướng:** mỗi phần tử là một đỉnh, mỗi cặp $(a, b) \in R$ là một cung $a \to b$.
+
+**▸ CÁC TÍNH CHẤT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tính chất</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Định nghĩa</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trên ma trận</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Phản xạ**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a\,R\,a$ với mọi $a$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đường chéo toàn 1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">**Đối xứng**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a\,R\,b \Rightarrow b\,R\,a$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$M = M^T$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Phản đối xứng**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a\,R\,b,\ b\,R\,a \Rightarrow a = b$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$M_{ij} M_{ji} = 0$ với $i \ne j$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">**Bắc cầu**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a\,R\,b,\ b\,R\,c \Rightarrow a\,R\,c$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chỗ nào $M^2$ khác 0 thì $M$ bằng 1</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Ví dụ:**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Quan hệ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phản xạ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đối xứng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phản đối xứng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bắc cầu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\le$ trên $\mathbb{R}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Có</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$<$ trên $\mathbb{R}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Có</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a \equiv b \pmod m$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Có</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$a \ne b$ trên $\mathbb{Z}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Không</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ QUAN HỆ NGƯỢC VÀ HỢP THÀNH**
+
+<Formula title="Định nghĩa">
+
+Cho $R \subseteq A \times B$, $S \subseteq B \times C$.
+$$
+R^{-1} = \{(b, a) \mid (a, b) \in R\}
+$$
+
+$$
+S \circ R = \{(a, c) \mid \exists\, b \in B:\ (a, b) \in R,\ (b, c) \in S\}
+$$
+
+</Formula>
+
+- Ma trận của $R^{-1}$ là $M_R^T$.
+- Ma trận của $S \circ R$ là tích $M_R \cdot M_S$ theo phép toán logic: cộng là $\vee$, nhân là $\wedge$.
+- $R$ bắc cầu khi và chỉ khi $R \circ R \subseteq R$.
+
+**Lũy thừa và đường đi.** $R^n = R \circ R \circ \dots \circ R$ ($n$ lần). $(a, b) \in R^n$ khi và chỉ khi trong đồ thị của $R$ có đường đi có hướng gồm $n$ cung từ $a$ đến $b$.
+
+**Bao đóng bắc cầu** của $R$ là $R^+ = R \cup R^2 \cup R^3 \cup \cdots$, quan hệ bắc cầu nhỏ nhất chứa $R$. $(a, b) \in R^+$ khi đi được từ $a$ đến $b$.
+
+**▸ ⚠️ LƯU Ý**
+
+- "Phản đối xứng" không phải là phủ định của "đối xứng". Quan hệ $=$ có cả hai tính chất. Quan hệ $\{(1,2), (2,1), (1,3)\}$ không có tính chất nào.
+- Một quan hệ rỗng trên tập khác rỗng có tính đối xứng, phản đối xứng, bắc cầu, nhưng không phản xạ.

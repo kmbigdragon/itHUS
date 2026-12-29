@@ -1,0 +1,101 @@
+---
+title: "1. Cây và rừng"
+author: "Trần Đăng Quang Minh"
+description: "Định nghĩa cây và rừng, bổ đề về lá, cây n đỉnh có n trừ 1 cạnh, các định nghĩa tương đương của cây, cây bao trùm và công thức Cayley."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Cây">
+
+- **Cây** là đồ thị **liên thông** và **không có chu trình**.
+- **Rừng** là đồ thị không có chu trình. Mỗi thành phần liên thông của rừng là một cây.
+- **Lá** là đỉnh bậc 1 của cây.
+
+</Formula>
+
+![Một cây 8 đỉnh có 5 lá và một rừng gồm 3 cây](/content/MAT3500/C10/cay-rung.svg)
+
+**▸ BỔ ĐỀ VỀ LÁ**
+
+<Formula title="Bổ đề">
+
+Mọi cây có ít nhất 2 đỉnh đều có **ít nhất 2 lá**.
+
+</Formula>
+
+**Chứng minh.** Lấy $P = v_0 v_1 \dots v_k$ là đường đi dài nhất trong cây $T$. Cây liên thông, $n \ge 2$ nên $k \ge 1$. Theo [kỹ thuật đường đi dài nhất](/subjects/mat3500-toan-roi-rac/chuong-9-khai-niem-do-thi/5-duong-di-walk-va-chu-trinh), mọi hàng xóm của $v_0$ nằm trên $P$. Nếu $v_0$ kề $v_i$ với $i \ge 2$ thì $v_0 v_1 \dots v_i v_0$ là chu trình, mâu thuẫn. Vậy $v_0$ chỉ kề $v_1$, tức $d(v_0) = 1$. Tương tự $d(v_k) = 1$. (đpcm)
+
+**Bỏ lá:** nếu $v$ là lá của cây $T$ thì $T - v$ vẫn là cây. Đường đi giữa hai đỉnh khác $v$ không đi qua $v$ (đỉnh bậc 1 không thể ở giữa đường đi), nên $T - v$ liên thông. Bỏ đỉnh không tạo ra chu trình. Đây là bước quy nạp quen thuộc khi chứng minh về cây.
+
+**▸ SỐ CẠNH CỦA CÂY**
+
+<Formula title="Định lý">
+
+Cây $n$ đỉnh có đúng $n - 1$ cạnh.
+
+</Formula>
+
+**Chứng minh.** Quy nạp theo $n$. $n = 1$: 0 cạnh. Với $n \ge 2$, bỏ một lá $v$: $T - v$ là cây $n - 1$ đỉnh nên có $n - 2$ cạnh. Lá $v$ chỉ có 1 cạnh, vậy $T$ có $n - 1$ cạnh. (đpcm)
+
+**Hệ quả:** rừng $n$ đỉnh, $c$ thành phần có $n - c$ cạnh.
+
+**▸ CÁC ĐỊNH NGHĨA TƯƠNG ĐƯƠNG**
+
+<Formula title="Định lý">
+
+Với đồ thị $T$ có $n$ đỉnh, các điều sau tương đương:
+1. $T$ là cây (liên thông, không có chu trình).
+2. Giữa hai đỉnh bất kỳ có **đúng một** đường đi.
+3. $T$ liên thông và bỏ bất kỳ cạnh nào cũng mất liên thông.
+4. $T$ không có chu trình và thêm bất kỳ cạnh nào cũng tạo ra chu trình.
+5. $T$ liên thông và có $n - 1$ cạnh.
+6. $T$ không có chu trình và có $n - 1$ cạnh.
+
+</Formula>
+
+**Chứng minh.**
+- **(1) ⇒ (2):** $T$ liên thông nên có đường đi. Giả sử có hai đường đi khác nhau $P$ và $Q$ từ $u$ đến $v$. Có cạnh $e = xy$ nằm trên đúng một đường, giả sử trên $P$. Đi từ $x$ theo $P$ về $u$, theo $Q$ đến $v$, rồi theo $P$ về $y$: được walk từ $x$ đến $y$ không dùng $e$. Walk này chứa đường đi từ $x$ đến $y$, ghép với $e$ thành chu trình, mâu thuẫn.
+- **(2) ⇒ (3):** Cạnh $uv$ là đường đi duy nhất từ $u$ đến $v$, bỏ nó thì $u$ và $v$ bị tách.
+- **(3) ⇒ (1):** Nếu có chu trình thì bỏ một cạnh của chu trình vẫn [liên thông](/subjects/mat3500-toan-roi-rac/chuong-9-khai-niem-do-thi/6-tinh-lien-thong), mâu thuẫn.
+- **(2) ⇒ (4):** Hai đỉnh trên một chu trình có hai đường đi, nên $T$ không có chu trình. Thêm $uv$ thì cùng với đường đi từ $u$ đến $v$ tạo thành chu trình.
+- **(4) ⇒ (1):** Lấy $u, v$ không kề nhau. Thêm $uv$ sinh chu trình chứa $uv$, phần còn lại của chu trình là đường đi từ $u$ đến $v$ trong $T$.
+- **(1) ⇒ (5), (6):** theo định lý về số cạnh.
+- **(5) ⇒ (1):** Nếu có chu trình, bỏ dần cạnh trên chu trình đến khi hết chu trình. Được cây $n$ đỉnh có ít hơn $n - 1$ cạnh, vô lý.
+- **(6) ⇒ (1):** $T$ là rừng có $c$ thành phần thì có $n - c$ cạnh. Vậy $n - c = n - 1$, $c = 1$. (đpcm)
+
+**▸ CÂY BAO TRÙM**
+
+**Cây bao trùm** của $G$ là đồ thị con bao trùm và là cây.
+
+<Formula title="Mệnh đề">
+
+$G$ có cây bao trùm khi và chỉ khi $G$ liên thông.
+
+</Formula>
+
+**Chứng minh.** Có cây bao trùm thì hiển nhiên liên thông. Ngược lại, nếu $G$ liên thông mà còn chu trình thì bỏ một cạnh trên chu trình, vẫn liên thông. Lặp lại đến khi hết chu trình thì được cây bao trùm. (đpcm)
+
+![Một cây bao trùm 7 cạnh của khối lập phương 8 đỉnh 12 cạnh](/content/MAT3500/C10/cay-lap-phuong.svg)
+
+**Công thức Cayley.** Số cây trên tập đỉnh $\{1, \dots, n\}$, tức là số cây bao trùm của $K_n$, bằng $n^{n-2}$. Ví dụ $n = 4$: $4^2 = 16$ cây, gồm 4 cây hình sao và 12 đường đi.
+
+**▸ VÍ DỤ**
+
+**Ví dụ 1.** Cây có 3 đỉnh bậc 3, 1 đỉnh bậc 4, còn lại là lá. Có bao nhiêu lá? Gọi số lá là $x$, $n = 4 + x$. Tổng bậc:
+$$
+3 \cdot 3 + 4 + x = 2(n - 1) = 2(3 + x) \implies x = 7
+$$
+
+**Ví dụ 2.** Trong mọi cây $n \ge 2$ đỉnh, số lá bằng
+$$
+2 + \sum_{d(v) \ge 3} (d(v) - 2)
+$$
+vì $\sum_v (d(v) - 2) = 2(n-1) - 2n = -2$, mỗi lá đóng góp $-1$, đỉnh bậc 2 đóng góp 0. Suy ra cây có đỉnh bậc $\Delta$ thì có ít nhất $\Delta$ lá.
+
+**Ví dụ 3.** Cây có đúng 2 lá là đường đi: theo công thức trên, không có đỉnh bậc $\ge 3$.
+
+**▸ ⚠️ LƯU Ý**
+
+- $n - 1$ cạnh **chưa đủ** để kết luận là cây. Phải kèm liên thông hoặc không có chu trình.
+- Đồ thị 1 đỉnh là cây và không có lá nào.

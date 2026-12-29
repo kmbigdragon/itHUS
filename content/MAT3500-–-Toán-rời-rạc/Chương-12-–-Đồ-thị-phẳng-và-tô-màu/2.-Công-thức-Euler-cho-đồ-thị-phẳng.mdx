@@ -1,0 +1,135 @@
+---
+title: "2. Công thức Euler cho đồ thị phẳng"
+author: "Trần Đăng Quang Minh"
+description: "Mặt của đồ thị phẳng, biên và bậc của mặt, công thức Euler n - e + f = 2 với chứng minh quy nạp theo số cạnh, năm khối đa diện đều."
+---
+
+**▸ MẶT**
+
+<Formula title="Mặt">
+
+Cho một cách vẽ phẳng của $G$. Bỏ hết các đỉnh và cạnh, mặt phẳng tách thành các miền liên thông, mỗi miền là một **mặt** (face). Có đúng một mặt không bị chặn, gọi là **mặt ngoài**.
+
+</Formula>
+
+**Biên của mặt.** Đi dọc theo mép của mặt được một walk khép kín gọi là **walk biên** (với $G$ liên thông). **Bậc** của mặt $F$, ký hiệu $\deg(F)$, là độ dài walk biên. Cạnh có **cả hai bên** là cùng một mặt thì được tính **hai lần**.
+
+![Cách vẽ phẳng có ba mặt với bậc 3, 4 và 9, tổng bậc bằng 16](/content/MAT3500/C12/mat.svg)
+
+**Ví dụ 1.** Đồ thị trong hình có 8 cạnh. Mặt $F_1$ bậc 3, $F_2$ bậc 4, mặt ngoài $F_3$ bậc 9 (cầu $cd$ được tính hai lần). Tổng $3 + 4 + 9 = 16 = 2 \cdot 8$.
+
+<Formula title="Mệnh đề">
+
+$$
+\sum_{F} \deg(F) = 2|E(G)|
+$$
+
+</Formula>
+
+Vì mỗi cạnh có hai bên, mỗi bên góp 1 vào bậc của một mặt.
+
+**▸ CÔNG THỨC EULER**
+
+<Formula title="Định lý (Euler)">
+
+Mọi cách vẽ phẳng của đồ thị **liên thông** với $n$ đỉnh, $e$ cạnh, $f$ mặt đều thỏa
+$$
+n - e + f = 2
+$$
+
+</Formula>
+
+**Chứng minh.** Cố định $n$, quy nạp theo số cạnh $e$. Vì $G$ liên thông nên $e \ge n - 1$.
+- **Cơ sở $e = n - 1$:** $G$ là [cây](/subjects/mat3500-toan-roi-rac/chuong-10-cay/1-cay-va-rung). Cây không có chu trình nên chỉ có 1 mặt. $n - (n-1) + 1 = 2$.
+- **Bước quy nạp $e \ge n$:** $G$ không là cây nên có chu trình $C$. Lấy cạnh $a$ trên $C$. Theo định lý Jordan, hai bên của $a$ là **hai mặt khác nhau** (một ở trong, một ở ngoài $C$). Bỏ $a$ thì hai mặt này nhập làm một, các mặt khác giữ nguyên. $G - a$ vẫn liên thông, có $n$ đỉnh, $e - 1$ cạnh, $f - 1$ mặt. Theo giả thiết quy nạp:
+$$
+n - (e - 1) + (f - 1) = 2 \implies n - e + f = 2
+$$
+(đpcm)
+
+![Bỏ một cạnh trên chu trình làm hai mặt nhập làm một, cuối cùng còn một cây có một mặt](/content/MAT3500/C12/euler-cm.svg)
+
+**Hệ quả 1.** Số mặt không phụ thuộc cách vẽ: $f = e - n + 2$.
+
+**Hệ quả 2.** Đồ thị phẳng có $c$ thành phần liên thông: $n - e + f = 1 + c$. Thêm $c - 1$ cạnh nối các thành phần thì được đồ thị liên thông, số mặt không đổi: $n - (e + c - 1) + f = 2$.
+
+**▸ VÍ DỤ**
+
+**Ví dụ 2.** Đồ thị phẳng liên thông 20 đỉnh, mọi đỉnh bậc 3. $e = \frac{20 \cdot 3}{2} = 30$, nên $f = 30 - 20 + 2 = 12$. Đây là khối mười hai mặt.
+
+**Ví dụ 3.** Khối lập phương: $n = 8$, $e = 12$, $f = 6$: $8 - 12 + 6 = 2$.
+
+**▸ NĂM KHỐI ĐA DIỆN ĐỀU**
+
+Khối đa diện lồi vẽ được thành đồ thị phẳng (chiếu lên mặt cầu rồi trải ra mặt phẳng).
+
+<Formula title="Định lý">
+
+Chỉ có đúng 5 khối đa diện đều.
+
+</Formula>
+
+**Chứng minh.** Giả sử mỗi mặt có $p \ge 3$ cạnh, mỗi đỉnh có $q \ge 3$ cạnh. Khi đó $pf = 2e = qn$. Thay vào công thức Euler:
+$$
+\frac{2e}{q} - e + \frac{2e}{p} = 2 \implies \frac1p + \frac1q = \frac12 + \frac1e > \frac12
+$$
+Với $p, q \ge 3$ chỉ có 5 cặp thỏa mãn (dấu "lớn hơn $\frac12$" loại $p, q$ cùng $\ge 4$ và các số $\ge 6$):
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$(p, q)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khối</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$e$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$f$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(3, 3)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tứ diện</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$(4, 3)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lập phương</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">12</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(3, 4)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bát diện</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">12</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$(5, 3)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mười hai mặt</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">20</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">30</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">12</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(3, 5)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hai mươi mặt</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">12</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">30</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">20</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+![Đồ thị phẳng của tứ diện, lập phương và bát diện](/content/MAT3500/C12/da-dien.svg)
+
+**▸ ⚠️ LƯU Ý**
+
+- Đừng quên đếm **mặt ngoài**.
+- Công thức $n - e + f = 2$ chỉ đúng khi đồ thị **liên thông**.
+- Bậc của mặt phụ thuộc cách vẽ, nhưng số mặt thì không.

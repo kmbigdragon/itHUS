@@ -1,0 +1,127 @@
+---
+title: "2. Luật logic và dạng chuẩn tắc"
+author: "Trần Đăng Quang Minh"
+description: "Tương đương logic, bảng các luật De Morgan, phân phối, hấp thụ, cách biến đổi biểu thức và đưa về dạng chuẩn tắc tuyển, chuẩn tắc hội."
+---
+
+**▸ TƯƠNG ĐƯƠNG LOGIC**
+
+<Formula title="Định nghĩa">
+
+- Biểu thức logic luôn đúng với mọi chân trị của các biến là **hằng đúng**. Luôn sai là **hằng sai** (mâu thuẫn).
+- Hai biểu thức $E, F$ **tương đương logic**, viết $E \Leftrightarrow F$, nếu chúng có cùng bảng chân trị. Nói cách khác, $E \leftrightarrow F$ là hằng đúng.
+
+</Formula>
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tên luật</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dạng $\wedge$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dạng $\vee$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đồng nhất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p \wedge 1 \Leftrightarrow p$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p \vee 0 \Leftrightarrow p$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Thống trị</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p \wedge 0 \Leftrightarrow 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p \vee 1 \Leftrightarrow 1$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Lũy đẳng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p \wedge p \Leftrightarrow p$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p \vee p \Leftrightarrow p$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Phần tử bù</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p \wedge \neg p \Leftrightarrow 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p \vee \neg p \Leftrightarrow 1$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Giao hoán</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p \wedge q \Leftrightarrow q \wedge p$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p \vee q \Leftrightarrow q \vee p$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Kết hợp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(p \wedge q) \wedge r \Leftrightarrow p \wedge (q \wedge r)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(p \vee q) \vee r \Leftrightarrow p \vee (q \vee r)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phân phối</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p \wedge (q \vee r) \Leftrightarrow (p \wedge q) \vee (p \wedge r)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p \vee (q \wedge r) \Leftrightarrow (p \vee q) \wedge (p \vee r)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hấp thụ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p \wedge (p \vee q) \Leftrightarrow p$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p \vee (p \wedge q) \Leftrightarrow p$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**De Morgan**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\neg(p \wedge q) \Leftrightarrow \neg p \vee \neg q$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\neg(p \vee q) \Leftrightarrow \neg p \wedge \neg q$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<Formula title="Khử phép kéo theo">
+
+$$
+p \to q \;\Leftrightarrow\; \neg p \vee q \;\Leftrightarrow\; \neg q \to \neg p
+$$
+
+$$
+\neg (p \to q) \;\Leftrightarrow\; p \wedge \neg q
+$$
+
+</Formula>
+
+**Ví dụ 1.** Chứng minh $(p \wedge q) \to p$ là hằng đúng.
+
+$$
+(p \wedge q) \to p \Leftrightarrow \neg(p \wedge q) \vee p \Leftrightarrow (\neg p \vee \neg q) \vee p \Leftrightarrow (\neg p \vee p) \vee \neg q \Leftrightarrow 1 \vee \neg q \Leftrightarrow 1
+$$
+
+**Ví dụ 2.** Rút gọn $E = \neg(p \vee (\neg p \wedge q))$.
+
+$$
+E \Leftrightarrow \neg p \wedge (p \vee \neg q) \Leftrightarrow (\neg p \wedge p) \vee (\neg p \wedge \neg q) \Leftrightarrow \neg p \wedge \neg q
+$$
+
+**▸ DẠNG CHUẨN TẮC**
+
+<Formula title="Định nghĩa">
+
+- **Chuẩn tắc tuyển (DNF):** tuyển của các hội, ví dụ $(p \wedge \neg q) \vee (\neg p \wedge r)$.
+- **Chuẩn tắc hội (CNF):** hội của các tuyển, ví dụ $(p \vee \neg q) \wedge (\neg p \vee r)$.
+- Dạng chuẩn tắc **hoàn toàn**: mỗi nhóm có mặt đủ tất cả các biến.
+
+</Formula>
+
+**Cách viết từ bảng chân trị:**
+- **DNF:** lấy các dòng có giá trị **1**. Mỗi dòng cho một hội: biến bằng 1 giữ nguyên, biến bằng 0 thì phủ định. Nối các hội bằng $\vee$.
+- **CNF:** lấy các dòng có giá trị **0**. Mỗi dòng cho một tuyển: biến bằng 0 giữ nguyên, biến bằng 1 thì phủ định. Nối các tuyển bằng $\wedge$.
+
+**Ví dụ 3.** $E = (p \to q) \wedge (q \to r)$.
+
+![Bảng chân trị của E và cách đọc ra dạng chuẩn tắc tuyển, chuẩn tắc hội](/content/MAT3500/C1/dnf-cnf.svg)
+
+**Cách biến đổi đại số:** khử $\to, \leftrightarrow$; dùng De Morgan đưa $\neg$ vào sát biến; dùng luật phân phối.
+
+**▸ NHẬN BIẾT HẰNG ĐÚNG, HẰNG SAI**
+
+- Biểu thức hằng đúng khi trong dạng **CNF**, mỗi tuyển đều chứa một biến cùng phủ định của nó.
+- Biểu thức hằng sai khi trong dạng **DNF**, mỗi hội đều chứa một biến cùng phủ định của nó.
+
+**▸ ⚠️ LƯU Ý**
+
+- Phủ định của $p \to q$ là $p \wedge \neg q$, **không phải** $p \to \neg q$ hay $\neg p \to \neg q$.
+- Khi dùng De Morgan phải đổi cả dấu $\wedge$ thành $\vee$ và ngược lại.

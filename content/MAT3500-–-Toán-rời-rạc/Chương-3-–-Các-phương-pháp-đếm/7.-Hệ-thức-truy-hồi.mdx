@@ -1,0 +1,76 @@
+---
+title: "7. Hệ thức truy hồi"
+author: "Trần Đăng Quang Minh"
+description: "Lập hệ thức truy hồi và giải hệ thức tuyến tính thuần nhất hệ số hằng bằng phương trình đặc trưng, ví dụ Fibonacci, tháp Hà Nội, dãy bit."
+---
+
+**▸ LẬP HỆ THỨC TRUY HỒI**
+
+**Hệ thức truy hồi** của dãy $(a_n)$ biểu diễn $a_n$ qua các số hạng trước nó, kèm điều kiện đầu.
+
+**Ví dụ 1 (tháp Hà Nội).** Chuyển $n$ đĩa từ cọc A sang cọc C, mỗi lần một đĩa, không đặt đĩa lớn lên đĩa nhỏ. Gọi $H_n$ là số lần chuyển ít nhất.
+
+![Ba giai đoạn chuyển tháp Hà Nội: chuyển n trừ 1 đĩa, chuyển đĩa lớn nhất, chuyển lại n trừ 1 đĩa](/content/MAT3500/C3/thap-ha-noi.svg)
+
+$$
+H_n = 2H_{n-1} + 1, \quad H_1 = 1 \quad\Rightarrow\quad H_n = 2^n - 1
+$$
+
+**Lý do:** $H_n + 1 = 2(H_{n-1} + 1)$ nên $H_n + 1 = 2^{n-1}(H_1 + 1) = 2^n$.
+
+**Ví dụ 2.** Số dãy $n$ bit **không có hai số 0 liền nhau**. Dãy kết thúc bằng 1: phần trước là dãy hợp lệ dài $n - 1$. Dãy kết thúc bằng 0: phải kết thúc bằng 10, phần trước dài $n - 2$. Vậy
+$$
+a_n = a_{n-1} + a_{n-2}, \quad a_1 = 2,\ a_2 = 3
+$$
+được $2, 3, 5, 8, 13, \dots$
+
+**▸ TUYẾN TÍNH THUẦN NHẤT HỆ SỐ HẰNG**
+
+<Formula title="Định lý: hệ thức cấp hai">
+
+Xét $a_n = c_1 a_{n-1} + c_2 a_{n-2}$ với phương trình đặc trưng
+$$
+r^2 - c_1 r - c_2 = 0
+$$
+- **Hai nghiệm phân biệt** $r_1 \ne r_2$: $\ a_n = \alpha\, r_1^n + \beta\, r_2^n$
+- **Nghiệm kép** $r_0$: $\ a_n = (\alpha + \beta n)\, r_0^n$
+
+$\alpha, \beta$ xác định từ hai điều kiện đầu.
+
+</Formula>
+
+**Chứng minh** (hai nghiệm phân biệt). Nếu $r$ là nghiệm đặc trưng thì $r^n = c_1 r^{n-1} + c_2 r^{n-2}$, nên $r_1^n$, $r_2^n$ và mọi tổ hợp tuyến tính của chúng thỏa mãn hệ thức. Hệ $\alpha + \beta = a_0$, $\alpha r_1 + \beta r_2 = a_1$ có nghiệm duy nhất vì $r_1 \ne r_2$. Hai dãy cùng hệ thức, cùng hai số hạng đầu thì bằng nhau. (đpcm)
+
+**Tổng quát cấp $k$:** $r^k - c_1 r^{k-1} - \dots - c_k = 0$. Nghiệm $r$ bội $m$ đóng góp $(\alpha_0 + \alpha_1 n + \dots + \alpha_{m-1} n^{m-1})\, r^n$.
+
+**▸ VÍ DỤ GIẢI**
+
+**Ví dụ 3 (Fibonacci).** $F_n = F_{n-1} + F_{n-2}$, $F_0 = 0$, $F_1 = 1$.
+- Phương trình đặc trưng: $r^2 - r - 1 = 0$, nghiệm $r_{1,2} = \frac{1 \pm \sqrt5}{2}$.
+- Điều kiện đầu: $\alpha + \beta = 0$, $\alpha r_1 + \beta r_2 = 1$, suy ra $\alpha = \frac{1}{\sqrt5}$, $\beta = -\frac{1}{\sqrt5}$.
+
+$$
+F_n = \frac{1}{\sqrt5}\left[ \left(\frac{1+\sqrt5}{2}\right)^n - \left(\frac{1-\sqrt5}{2}\right)^n \right]
+$$
+
+**Ví dụ 4.** $a_n = a_{n-1} + 2a_{n-2}$, $a_0 = 2$, $a_1 = 7$.
+- $r^2 - r - 2 = 0$: $r = 2$, $r = -1$.
+- $\alpha + \beta = 2$, $2\alpha - \beta = 7$: $\alpha = 3$, $\beta = -1$.
+- $a_n = 3 \cdot 2^n - (-1)^n$. Kiểm tra: $a_2 = 7 + 4 = 11 = 12 - 1$. Đúng.
+
+**Ví dụ 5 (nghiệm kép).** $a_n = 6a_{n-1} - 9a_{n-2}$, $a_0 = 1$, $a_1 = 6$.
+- $(r - 3)^2 = 0$, $r_0 = 3$.
+- $\alpha = 1$, $3(\alpha + \beta) = 6$ nên $\beta = 1$.
+- $a_n = (1 + n)\,3^n$. Kiểm tra: $a_2 = 36 - 9 = 27 = 3 \cdot 9$. Đúng.
+
+**▸ KHÔNG THUẦN NHẤT**
+
+$a_n = c_1 a_{n-1} + c_2 a_{n-2} + f(n)$: nghiệm tổng quát = nghiệm của phần thuần nhất + **một** nghiệm riêng.
+
+**Ví dụ 6.** $a_n = 3a_{n-1} + 2n$, $a_1 = 3$. Thử nghiệm riêng $pn + q$: $pn + q = 3(p(n-1) + q) + 2n$ cho $p = -1$, $q = -\frac32$. Nghiệm tổng quát $a_n = \alpha 3^n - n - \frac32$. Từ $a_1 = 3$: $\alpha = \frac{11}{6}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Nghiệm kép phải có thêm nhân tử $n$. Viết $(\alpha + \beta) r_0^n$ là sai.
+- Sau khi giải, luôn thử lại với $a_2$.
+- Hệ thức dạng chia để trị $f(n) = a f(n/b) + g(n)$ xem ở [Thuật toán đệ quy và chia để trị](/subjects/mat3500-toan-roi-rac/chuong-4-thuat-toan-va-do-tang-cua-ham/3-thuat-toan-de-quy-va-chia-de-tri).

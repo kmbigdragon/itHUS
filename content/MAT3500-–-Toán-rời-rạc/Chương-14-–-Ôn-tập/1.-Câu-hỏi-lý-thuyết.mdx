@@ -1,0 +1,167 @@
+---
+title: "1. Câu hỏi lý thuyết"
+author: "Trần Đăng Quang Minh"
+description: "Các câu hỏi lý thuyết hay gặp trong đề thi Toán rời rạc: định nghĩa, phát biểu định lý và chứng minh cần thuộc, trả lời ngắn gọn kèm bài học chi tiết."
+---
+
+Mỗi câu gồm phần trả lời ngắn và đường dẫn đến bài có chứng minh đầy đủ.
+
+**▸ XÁC SUẤT VÀ VC**
+
+**Câu 1. Định nghĩa không gian xác suất, biến ngẫu nhiên, giá trị kỳ vọng.**
+- **Không gian xác suất** hữu hạn: tập $\Omega$ hữu hạn và hàm $P: \Omega \to [0, 1]$ với $\sum_{\omega \in \Omega} P(\omega) = 1$. Biến cố là $A \subseteq \Omega$, $P(A) = \sum_{\omega \in A} P(\omega)$.
+- **Biến ngẫu nhiên:** hàm $X: \Omega \to \mathbb{R}$.
+- **Kỳ vọng:** $\mathbb{E}[X] = \sum_{\omega} X(\omega) P(\omega) = \sum_x x\, P(X = x)$.
+
+Các tính chất của kỳ vọng và chứng minh có ở [Không gian xác suất và giá trị kỳ vọng](/subjects/mat3500-toan-roi-rac/chuong-8-phuong-phap-xac-suat/1-khong-gian-xac-suat-va-gia-tri-ky-vong). Hai tính chất phải thuộc:
+- **Tuyến tính:** $\mathbb{E}[aX + bY] = a\mathbb{E}[X] + b\mathbb{E}[Y]$, không cần độc lập:
+$$
+\sum_\omega (aX(\omega) + bY(\omega)) P(\omega) = a \sum_\omega X(\omega)P(\omega) + b \sum_\omega Y(\omega)P(\omega)
+$$
+- **Tồn tại:** có $\omega$ với $X(\omega) \ge \mathbb{E}[X]$. Nếu mọi $X(\omega) < \mathbb{E}[X]$ thì $\mathbb{E}[X] = \sum X(\omega)P(\omega) < \mathbb{E}[X]$, vô lý.
+
+**Câu 2. Định nghĩa số chiều VC.** Họ $\mathcal{F}$ các tập con của $X$ **phá vỡ** $S \subseteq X$ nếu mọi tập con của $S$ đều có dạng $S \cap A$ với $A \in \mathcal{F}$. Số chiều VC của $\mathcal{F}$ là cấp **lớn nhất** của một tập bị phá vỡ. Xem [Số chiều VC](/subjects/mat3500-toan-roi-rac/chuong-7-ho-cac-tap-hop/3-so-chieu-vc).
+
+**▸ SỐ HỌC**
+
+**Câu 3. Định nghĩa hàm Euler và công thức tính.** $\varphi(n)$ là số các số nguyên trong $\{1, \dots, n\}$ nguyên tố cùng nhau với $n$. Với $n = p_1^{\alpha_1} \cdots p_k^{\alpha_k}$:
+$$
+\varphi(n) = \prod_{i=1}^{k} \left( p_i^{\alpha_i} - p_i^{\alpha_i - 1} \right) = n \prod_{i=1}^{k} \left( 1 - \frac{1}{p_i} \right)
+$$
+Xem [Hàm Euler](/subjects/mat3500-toan-roi-rac/chuong-6-so-nguyen-to-va-ham-euler/3-ham-euler).
+
+**Câu 4. Chứng minh $\gcd(m, n) = 1$ thì $\varphi(mn) = \varphi(m)\varphi(n)$.** Ánh xạ $x \mapsto (x \bmod m,\ x \bmod n)$ là song ánh từ $\{0, \dots, mn - 1\}$ đến các cặp số dư (định lý thặng dư Trung Hoa). $x$ nguyên tố cùng nhau với $mn$ khi và chỉ khi nguyên tố cùng nhau với cả $m$ và $n$. Đếm hai vế. Xem [Hàm Euler](/subjects/mat3500-toan-roi-rac/chuong-6-so-nguyen-to-va-ham-euler/3-ham-euler).
+
+**Câu 5. Chứng minh $\sum_{d \mid n} \varphi(d) = n$.** Viết $n$ phân số $\frac1n, \frac2n, \dots, \frac nn$ rồi rút gọn. Mẫu số sau rút gọn là một ước $d$ của $n$, và mỗi mẫu $d$ xuất hiện đúng $\varphi(d)$ lần. Tổng số phân số là $n$. Xem [Hàm Euler](/subjects/mat3500-toan-roi-rac/chuong-6-so-nguyen-to-va-ham-euler/3-ham-euler).
+
+**▸ ĐỒ THỊ**
+
+**Câu 6. Các định nghĩa.**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khái niệm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Định nghĩa</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bài</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đồ thị</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$G = (V, E)$, $V$ hữu hạn khác rỗng, $E$ gồm các tập con 2 phần tử của $V$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Định nghĩa đồ thị](/subjects/mat3500-toan-roi-rac/chuong-9-khai-niem-do-thi/1-dinh-nghia-do-thi)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Walk</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dãy $v_0 e_1 v_1 \dots e_k v_k$ với $e_i = v_{i-1}v_i$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Đường đi, walk và chu trình](/subjects/mat3500-toan-roi-rac/chuong-9-khai-niem-do-thi/5-duong-di-walk-va-chu-trinh)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đường đi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">walk có các đỉnh đôi một khác nhau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Đường đi, walk và chu trình](/subjects/mat3500-toan-roi-rac/chuong-9-khai-niem-do-thi/5-duong-di-walk-va-chu-trinh)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chu trình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">walk khép kín độ dài $\ge 3$, chỉ đỉnh đầu trùng đỉnh cuối</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Đường đi, walk và chu trình](/subjects/mat3500-toan-roi-rac/chuong-9-khai-niem-do-thi/5-duong-di-walk-va-chu-trinh)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cây</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đồ thị liên thông không có chu trình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Cây và rừng](/subjects/mat3500-toan-roi-rac/chuong-10-cay/1-cay-va-rung)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Euler tour</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">walk khép kín đi qua mỗi cạnh đúng một lần</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Trail, tour và định lý Euler](/subjects/mat3500-toan-roi-rac/chuong-11-euler-va-hamilton/1-trail-tour-va-dinh-ly-euler)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chu trình Hamilton</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chu trình đi qua mọi đỉnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Đường đi và chu trình Hamilton](/subjects/mat3500-toan-roi-rac/chuong-11-euler-va-hamilton/3-duong-di-va-chu-trinh-hamilton)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Cách vẽ phẳng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đỉnh là điểm, cạnh là đường cong, hai cạnh không cắt nhau ngoài đầu mút chung</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Cách vẽ và đồ thị phẳng](/subjects/mat3500-toan-roi-rac/chuong-12-do-thi-phang-va-to-mau/1-cach-ve-va-do-thi-phang)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đồ thị phẳng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đồ thị có ít nhất một cách vẽ phẳng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Cách vẽ và đồ thị phẳng](/subjects/mat3500-toan-roi-rac/chuong-12-do-thi-phang-va-to-mau/1-cach-ve-va-do-thi-phang)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Câu 7. Trình bày thuật toán tìm cây bao trùm theo chiều rộng, Prim, Kruskal.**
+- **BFS:** từ $r$, mỗi vòng thêm mọi đỉnh mới kề với các đỉnh của vòng trước. Xem [Tìm kiếm theo chiều rộng BFS](/subjects/mat3500-toan-roi-rac/chuong-10-cay/2-tim-kiem-theo-chieu-rong-bfs).
+- **Prim:** luôn thêm cạnh **nhẹ nhất đi ra khỏi cây** hiện tại. Xem [Cây bao trùm nhỏ nhất và thuật toán Prim](/subjects/mat3500-toan-roi-rac/chuong-10-cay/4-cay-bao-trum-nho-nhat-va-thuat-toan-prim).
+- **Kruskal:** xét cạnh theo trọng số tăng dần, thêm nếu **không tạo chu trình**. Xem [Thuật toán Kruskal](/subjects/mat3500-toan-roi-rac/chuong-10-cay/5-thuat-toan-kruskal).
+
+**Câu 8. Chứng minh Prim trả về một cây bao trùm.** Mỗi bước thêm một đỉnh mới và một cạnh nên luôn là cây. $G$ liên thông nên khi chưa đủ đỉnh luôn có cạnh đi ra. Sau $n - 1$ bước có đủ $n$ đỉnh. Xem [Cây bao trùm nhỏ nhất và thuật toán Prim](/subjects/mat3500-toan-roi-rac/chuong-10-cay/4-cay-bao-trum-nho-nhat-va-thuat-toan-prim).
+
+**Câu 9. Chứng minh Kruskal đúng.** Hai phần: kết quả là cây bao trùm, và trọng số nhỏ nhất bằng cách đổi cạnh với một MST trùng nhiều cạnh đầu nhất. Xem [Thuật toán Kruskal](/subjects/mat3500-toan-roi-rac/chuong-10-cay/5-thuat-toan-kruskal).
+
+**Câu 10. Phát biểu và chứng minh công thức Euler.** $n - e + f = 2$ với cách vẽ phẳng của đồ thị liên thông. Quy nạp theo số cạnh, cơ sở là cây. Xem [Công thức Euler cho đồ thị phẳng](/subjects/mat3500-toan-roi-rac/chuong-12-do-thi-phang-va-to-mau/2-cong-thuc-euler-cho-do-thi-phang).
+
+**Câu 11. Đồ thị phẳng $n \ge 3$ đỉnh có $\le 3n - 6$ cạnh, hai phần thì $\le 2n - 4$.** Dùng $3f \le 2e$ hoặc $4f \le 2e$, thay vào công thức Euler. Xem [Số cạnh của đồ thị phẳng](/subjects/mat3500-toan-roi-rac/chuong-12-do-thi-phang-va-to-mau/3-so-canh-cua-do-thi-phang).
+
+**▸ CÁC CHỨNG MINH NÊN THUỘC**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết quả</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ý chính</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bài</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sum d(v) = 2m$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đếm cặp (đỉnh, cạnh)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Bậc của đỉnh](/subjects/mat3500-toan-roi-rac/chuong-9-khai-niem-do-thi/2-bac-cua-dinh)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hai phần ⇔ không có chu trình lẻ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chia theo tính chẵn lẻ của khoảng cách</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Đồ thị hai phần](/subjects/mat3500-toan-roi-rac/chuong-9-khai-niem-do-thi/7-do-thi-hai-phan)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đồ thị con hai phần có $\ge m/2$ cạnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chuyển đỉnh, hoặc xác suất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Đồ thị con có nhiều cạnh](/subjects/mat3500-toan-roi-rac/chuong-9-khai-niem-do-thi/8-do-thi-con-co-nhieu-canh)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Cây có $\ge 2$ lá, $n - 1$ cạnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đường đi dài nhất, bỏ lá</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Cây và rừng](/subjects/mat3500-toan-roi-rac/chuong-10-cay/1-cay-va-rung)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Định lý Euler về tour</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trail dài nhất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Trail, tour và định lý Euler](/subjects/mat3500-toan-roi-rac/chuong-11-euler-va-hamilton/1-trail-tour-va-dinh-ly-euler)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Định lý Dirac</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đường đi dài nhất và đổi chỗ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Điều kiện đủ để có chu trình Hamilton](/subjects/mat3500-toan-roi-rac/chuong-11-euler-va-hamilton/4-dieu-kien-du-de-co-chu-trinh-hamilton)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Giải đấu có đường đi Hamilton</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chèn dần</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Giải đấu](/subjects/mat3500-toan-roi-rac/chuong-11-euler-va-hamilton/5-giai-dau)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$K_5$ không phẳng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">định lý Jordan</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Cách vẽ và đồ thị phẳng](/subjects/mat3500-toan-roi-rac/chuong-12-do-thi-phang-va-to-mau/1-cach-ve-va-do-thi-phang)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

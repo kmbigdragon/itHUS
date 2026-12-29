@@ -1,0 +1,76 @@
+---
+title: "1. Định lý Sperner"
+author: "Trần Đăng Quang Minh"
+description: "Xích, đối xích, bất đẳng thức LYM và định lý Sperner về họ tập con lớn nhất không có tập nào chứa tập nào, chứng minh bằng phép thế."
+---
+
+**▸ XÍCH VÀ ĐỐI XÍCH**
+
+Cho $X = \{1, 2, \dots, n\}$.
+
+<Formula title="Định nghĩa">
+
+- **Xích** là dãy các tập con $A_1 \subsetneq A_2 \subsetneq \dots \subsetneq A_k$ của $X$.
+- Xích là **cực đại** nếu không thêm được tập nào mà vẫn là xích.
+- **Đối xích** là họ $\mathcal{F}$ các tập con sao cho không tập nào chứa tập nào: $A \not\subseteq B$ với mọi $A \ne B$ thuộc $\mathcal{F}$.
+
+</Formula>
+
+Xích cực đại có đúng $n + 1$ tập, cấp lần lượt $0, 1, \dots, n$. Có $n!$ xích cực đại, mỗi xích ứng với một thứ tự thêm phần tử.
+
+**Ví dụ đối xích:** họ tất cả các tập con cấp $k$, có $\binom nk$ tập. Câu hỏi: đối xích lớn nhất có bao nhiêu tập?
+
+<Formula title="Định lý Sperner">
+
+Nếu $\mathcal{F}$ là một đối xích các tập con của $X$, $\lvert X \rvert = n$, thì
+$$
+|\mathcal{F}| \le \binom{n}{\lfloor n/2 \rfloor}
+$$
+
+</Formula>
+
+![Tập các tập con của 1, 2, 3, 4: tầng giữa có 6 tập là đối xích lớn nhất, đường đậm là một xích cực đại](/content/MAT3500/C7/sperner-4.svg)
+
+**▸ BẤT ĐẲNG THỨC LYM**
+
+<Formula title="Bổ đề (LYM)">
+
+Nếu $\mathcal{F}$ là đối xích trên $X$, $\lvert X \rvert = n$, thì
+$$
+\sum_{A \in \mathcal{F}} \binom{n}{|A|}^{-1} \le 1
+$$
+
+</Formula>
+
+**Chứng minh.** Ý tưởng: đếm các phép thế.
+
+Ta nói phép thế $(x_1, x_2, \dots, x_n)$ của $X$ **chứa** tập $A$, $|A| = a$, nếu $\{x_1, \dots, x_a\} = A$, tức là $a$ phần tử đầu đúng bằng $A$.
+- Số phép thế chứa $A$ là $a!\,(n-a)!$: xếp $A$ vào $a$ chỗ đầu, phần còn lại vào $n - a$ chỗ sau.
+- Một phép thế không thể chứa **cả hai** tập $A \ne B$ thuộc $\mathcal{F}$. Thật vậy, nếu $a \le b$ thì $A = \{x_1, \dots, x_a\} \subseteq \{x_1, \dots, x_b\} = B$, trái với đối xích.
+
+Vậy các nhóm phép thế ứng với các $A \in \mathcal{F}$ rời nhau, tổng không quá $n!$:
+$$
+\sum_{A \in \mathcal{F}} |A|!\,(n - |A|)! \le n!
+$$
+Chia hai vế cho $n!$ được điều phải chứng minh. (đpcm)
+
+**▸ CHỨNG MINH ĐỊNH LÝ SPERNER**
+
+Với mọi $k$: $\binom{n}{k} \le \binom{n}{\lfloor n/2 \rfloor}$, xem [Hoán vị, chỉnh hợp và tổ hợp](/subjects/mat3500-toan-roi-rac/chuong-3-cac-phuong-phap-dem/2-hoan-vi-chinh-hop-va-to-hop). Do đó
+$$
+|\mathcal{F}| \cdot \binom{n}{\lfloor n/2 \rfloor}^{-1} \le \sum_{A \in \mathcal{F}} \binom{n}{|A|}^{-1} \le 1
+$$
+Suy ra $|\mathcal{F}| \le \binom{n}{\lfloor n/2 \rfloor}$. (đpcm)
+
+**Chặn này tốt nhất có thể:** họ mọi tập con cấp $\lfloor n/2 \rfloor$ đạt dấu bằng.
+
+**▸ ỨNG DỤNG**
+
+**Ví dụ (Littlewood – Offord).** Cho các số thực $a_1, \dots, a_n \ge 1$. Xét $2^n$ tổng $\sum_{i \in I} a_i$ với $I \subseteq \{1, \dots, n\}$. Mọi khoảng nửa mở $[t, t + 1)$ chứa nhiều nhất $\binom{n}{\lfloor n/2 \rfloor}$ tổng (đếm theo $I$).
+
+**Giải.** Các $I$ có tổng nằm trong $[t, t+1)$ tạo thành đối xích: nếu $I \subsetneq J$ thì tổng của $J$ lớn hơn tổng của $I$ ít nhất 1, không cùng nằm trong khoảng được. Áp dụng định lý Sperner.
+
+**▸ ⚠️ LƯU Ý**
+
+- "Đối xích" đòi hỏi **mọi** cặp không chứa nhau. Đừng nhầm với "đôi một rời nhau".
+- $\varnothing$ và $X$ chỉ nằm trong đối xích gồm đúng một tập.

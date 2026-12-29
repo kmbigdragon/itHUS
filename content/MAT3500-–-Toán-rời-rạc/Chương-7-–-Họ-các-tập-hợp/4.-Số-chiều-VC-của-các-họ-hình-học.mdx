@@ -1,0 +1,142 @@
+---
+title: "4. Số chiều VC của các họ hình học"
+author: "Trần Đăng Quang Minh"
+description: "Tính số chiều VC của khoảng độ dài 1, hình chữ nhật, hình tròn, nửa mặt phẳng và đa thức bậc D, chứng minh đầy đủ cả hai chiều."
+---
+
+![Bốn họ hình học và số chiều VC: khoảng độ dài 1 là 2, chữ nhật là 4, hình tròn là 3, nửa mặt phẳng là 3](/content/MAT3500/C7/tong-ket-vc.svg)
+
+**▸ KHOẢNG ĐỘ DÀI 1**
+
+<Formula title="Kết quả">
+
+$X = \mathbb{R}$, $\mathcal{F} = \{[a, b] : b - a = 1\}$. $\ \operatorname{VC}(\mathcal{F}) = 2$.
+
+</Formula>
+
+**$\ge 2$.** Lấy hai điểm $0$ và $\frac12$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tập con cần cắt</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khoảng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\varnothing$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$[5, 6]$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{0\}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$[-\frac{3}{4}, \frac14]$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{\frac12\}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$[\frac14, \frac54]$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{0, \frac12\}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$[0, 1]$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**$\le 2$.** Với $x < y < z$, khoảng chứa $x$ và $z$ phải chứa $y$, nên không cắt ra được $\{x, z\}$. (đpcm)
+
+**▸ HÌNH CHỮ NHẬT**
+
+<Formula title="Kết quả">
+
+$X = \mathbb{R}^2$, $\mathcal{F}$ là họ các hình chữ nhật có cạnh song song với hai trục: $S_{z_1, z_2, z_3, z_4} = [z_1, z_2] \times [z_3, z_4]$. $\ \operatorname{VC}(\mathcal{F}) = 4$.
+
+</Formula>
+
+**$\ge 4$.** Lấy bốn điểm $(0, 1), (0, -1), (1, 0), (-1, 0)$. Với tập con $T$ khác rỗng, lấy hình chữ nhật nhỏ nhất chứa $T$. Mỗi điểm trong bốn điểm là điểm duy nhất đạt giá trị cực trị theo một hướng (trên, dưới, phải, trái), nên bỏ điểm nào thì hình chữ nhật nhỏ nhất của các điểm còn lại không chứa điểm đó. Với $T = \varnothing$ lấy hình chữ nhật ở xa.
+
+**$\le 4$.** Cho 5 điểm bất kỳ. Chọn một điểm trái nhất, một điểm phải nhất, một điểm cao nhất, một điểm thấp nhất. Gọi $T$ là tập các điểm đã chọn, $|T| \le 4$. Còn ít nhất một điểm $p \notin T$. Mọi hình chữ nhật chứa $T$ đều chứa cả 5 điểm, nên chứa $p$. Vậy không cắt ra được $T$. (đpcm)
+
+![Bốn điểm hình thoi bị hình chữ nhật phá vỡ, năm điểm thì không](/content/MAT3500/C7/vc-chu-nhat.svg)
+
+**▸ NỬA MẶT PHẲNG**
+
+<Formula title="Kết quả">
+
+$X = \mathbb{R}^2$, $\mathcal{F}$ là họ các hàm $f_{w,b}(x) = \operatorname{sign}(w \cdot x + b)$. $\ \operatorname{VC}(\mathcal{F}) = 3$.
+
+</Formula>
+
+**$\ge 3$.** Ba điểm không thẳng hàng: với mỗi tập con $T$, luôn kẻ được đường thẳng tách $T$ khỏi phần còn lại, vì một đỉnh của tam giác luôn tách được khỏi cạnh đối diện. Với $T = \varnothing$ hoặc $T$ là cả ba điểm, lấy đường thẳng không cắt tam giác.
+
+![Tám cách gán nhãn ba điểm đều tách được bằng đường thẳng, bốn điểm có cách gán nhãn không tách được](/content/MAT3500/C7/vc-nua-mat-phang.svg)
+
+**$\le 3$.** Dùng định lý Radon.
+
+<Formula title="Định lý Radon (trong mặt phẳng)">
+
+Mọi tập 4 điểm trong $\mathbb{R}^2$ chia được thành hai phần $P, Q$ rời nhau sao cho $\operatorname{conv}(P) \cap \operatorname{conv}(Q) \ne \varnothing$.
+
+</Formula>
+
+**Chứng minh Radon.** Cho $x_1, \dots, x_4$. Hệ $\sum \lambda_i x_i = 0$, $\sum \lambda_i = 0$ có 3 phương trình, 4 ẩn, nên có nghiệm khác 0. Đặt $P = \{x_i : \lambda_i > 0\}$, $Q$ là phần còn lại, $s = \sum_{\lambda_i > 0} \lambda_i > 0$. Khi đó
+$$
+\sum_{\lambda_i > 0} \frac{\lambda_i}{s} x_i = \sum_{\lambda_i \le 0} \frac{-\lambda_i}{s} x_i
+$$
+là một điểm thuộc cả hai bao lồi. (đpcm)
+
+Cho 4 điểm, lấy $P, Q$ theo Radon và $z$ là điểm chung của hai bao lồi. Giả sử có nửa mặt phẳng tách $P$ khỏi $Q$: $w \cdot x + b > 0$ trên $P$ và $< 0$ trên $Q$. Khi đó biểu thức này vừa dương vừa âm tại $z$, vô lý. Vậy không cắt ra được $P$. (đpcm)
+
+**Tổng quát:** nửa không gian trong $\mathbb{R}^d$ có số chiều VC bằng $d + 1$.
+
+**▸ HÌNH TRÒN**
+
+<Formula title="Kết quả">
+
+$X = \mathbb{R}^2$, $\mathcal{F}$ là họ mọi hình tròn. $\ \operatorname{VC}(\mathcal{F}) = 3$.
+
+</Formula>
+
+**$\ge 3$.** Ba đỉnh của tam giác đều. Một điểm: hình tròn nhỏ quanh nó. Hai điểm: hình tròn có đường kính là cạnh đó, đỉnh thứ ba nằm ngoài. Ba điểm: hình tròn lớn. Tập rỗng: hình tròn ở xa.
+
+**$\le 3$.** Cho 4 điểm. Lấy $P, Q$ theo Radon, $z \in \operatorname{conv}(P) \cap \operatorname{conv}(Q)$. Giả sử hình tròn $D_1$ cắt ra $P$ và hình tròn $D_2$ cắt ra $Q$. Với tâm $O_i$, bán kính $r_i$, đặt
+$$
+g(x) = \left(|x - O_1|^2 - r_1^2\right) - \left(|x - O_2|^2 - r_2^2\right)
+$$
+- Hai số hạng $|x|^2$ triệt tiêu nên $g$ là hàm **bậc nhất** (affine).
+- Trên $P$: số hạng đầu $\le 0$, số hạng sau $> 0$, nên $g < 0$.
+- Trên $Q$: $g > 0$.
+
+Vì $g$ bậc nhất nên $g(z) < 0$ (do $z \in \operatorname{conv}(P)$) và $g(z) > 0$ (do $z \in \operatorname{conv}(Q)$), vô lý. (đpcm)
+
+![Ba điểm bị hình tròn phá vỡ, bốn điểm thì hai đường chéo không thể tách bằng hai hình tròn](/content/MAT3500/C7/vc-hinh-tron.svg)
+
+**Nếu hiểu $\mathcal{F}$ là các đường tròn** (chỉ lấy điểm nằm trên đường) thì kết quả vẫn là 3. Bốn điểm bị phá vỡ thì phải cùng nằm trên một đường tròn. Nhưng ba điểm xác định duy nhất đường tròn, nên không đường tròn nào chứa đúng 3 trong 4 điểm đó.
+
+**▸ ĐA THỨC BẬC $D$**
+
+<Formula title="Định lý">
+
+Gọi $P_{d,D}$ là họ các tập $\{x \in \mathbb{R}^d : p(x) \ge 0\}$, $p$ là đa thức $d$ biến bậc không quá $D$. Khi đó
+$$
+\operatorname{VC}(P_{d,D}) \le \binom{d + D}{d}
+$$
+
+</Formula>
+
+**Chứng minh.** Các đa thức $d$ biến bậc $\le D$ tạo thành không gian vector $V$. Cơ sở là các đơn thức $x_1^{k_1} \cdots x_d^{k_d}$ với $k_1 + \dots + k_d \le D$, có $N = \binom{d+D}{d}$ đơn thức, xem [Tổ hợp lặp và phương trình nghiệm nguyên](/subjects/mat3500-toan-roi-rac/chuong-3-cac-phuong-phap-dem/5-to-hop-lap-va-phuong-trinh-nghiem-nguyen).
+
+Giả sử có $N + 1$ điểm $x_1, \dots, x_{N+1}$ bị phá vỡ. Ánh xạ tuyến tính $V \to \mathbb{R}^{N+1}$, $p \mapsto (p(x_1), \dots, p(x_{N+1}))$ có ảnh với số chiều $\le N$. Do đó có vector $\gamma \ne 0$ vuông góc với ảnh:
+$$
+\sum_{i=1}^{N+1} \gamma_i\, p(x_i) = 0, \qquad \forall\, p \in V
+$$
+Đổi dấu $\gamma$ nếu cần, giả sử có $\gamma_i < 0$. Vì tập điểm bị phá vỡ nên có $p$ với $p(x_i) \ge 0$ khi $\gamma_i \ge 0$ và $p(x_i) < 0$ khi $\gamma_i < 0$. Khi đó mọi số hạng $\gamma_i p(x_i) \ge 0$ và có số hạng dương, nên tổng dương, mâu thuẫn. (đpcm)
+
+**Kiểm tra:** $D = 1$, $d = 2$ (nửa mặt phẳng): chặn là $\binom32 = 3$, đúng bằng số chiều VC đã tính.
+
+**▸ ⚠️ LƯU Ý**
+
+- Với hình tròn, $\operatorname{VC} \le 3$ phải xét cả trường hợp 4 điểm không tạo thành tứ giác lồi. Định lý Radon gộp hết các trường hợp.
+- Hình chữ nhật ở đây có cạnh **song song với trục**. Nếu cho phép xoay thì số chiều VC lớn hơn.

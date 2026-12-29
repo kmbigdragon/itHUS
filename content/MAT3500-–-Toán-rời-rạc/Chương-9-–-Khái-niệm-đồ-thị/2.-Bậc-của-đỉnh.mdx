@@ -1,0 +1,96 @@
+---
+title: "2. Bậc của đỉnh"
+author: "Trần Đăng Quang Minh"
+description: "Bậc của đỉnh, bậc nhỏ nhất và lớn nhất, định lý tổng bậc bằng hai lần số cạnh, số đỉnh bậc lẻ là số chẵn, dãy bậc và thuật toán Havel Hakimi."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Bậc của đỉnh">
+
+- **Lân cận** của $v$: $N(v) = \{u \in V : uv \in E\}$.
+- **Bậc** của $v$: $d(v) = |N(v)|$, là số cạnh liên thuộc với $v$.
+- **Bậc nhỏ nhất** $\delta(G) = \min\limits_{v} d(v)$, **bậc lớn nhất** $\Delta(G) = \max\limits_{v} d(v)$.
+
+</Formula>
+
+- Đỉnh bậc 0 là **đỉnh cô lập**. Đỉnh bậc 1 là **đỉnh treo** (lá).
+- Trong đồ thị đơn $n$ đỉnh: $0 \le d(v) \le n - 1$.
+- Đa đồ thị: mỗi khuyên đóng góp **2** vào bậc.
+
+![Đồ thị 6 đỉnh ghi bậc của từng đỉnh và tổng bậc bằng 14](/content/MAT3500/C9/bac.svg)
+
+**▸ ĐỊNH LÝ TỔNG BẬC**
+
+<Formula title="Định lý (bổ đề bắt tay)">
+
+$$
+\sum_{v \in V} d(v) = 2|E|
+$$
+
+</Formula>
+
+**Chứng minh.** Đếm số cặp $(v, e)$ với $e$ là cạnh liên thuộc $v$, theo hai cách ([đếm hai lần](/subjects/mat3500-toan-roi-rac/chuong-3-cac-phuong-phap-dem/3-dinh-ly-nhi-thuc)).
+- Theo đỉnh: đỉnh $v$ có $d(v)$ cặp, tổng là $\sum_v d(v)$.
+- Theo cạnh: mỗi cạnh có đúng 2 đầu mút, tổng là $2|E|$. (đpcm)
+
+<Formula title="Hệ quả">
+
+Số đỉnh bậc lẻ của mọi đồ thị là số **chẵn**.
+
+</Formula>
+
+**Chứng minh.** Gọi $A$ là tập đỉnh bậc chẵn, $B$ là tập đỉnh bậc lẻ. $2|E| = \sum\limits_{v \in A} d(v) + \sum\limits_{v \in B} d(v)$. Vế trái và tổng thứ nhất là số chẵn, nên tổng thứ hai chẵn. Tổng các số lẻ mà chẵn thì có chẵn số hạng. (đpcm)
+
+**Hệ quả nữa:** bậc trung bình là $\dfrac{2m}{n}$, nên
+$$
+\delta(G) \le \frac{2m}{n} \le \Delta(G)
+$$
+
+**▸ VÍ DỤ**
+
+**Ví dụ 1.** Có thể nối 15 máy tính sao cho mỗi máy nối với đúng 3 máy khác không? Không. Tổng bậc là $15 \cdot 3 = 45$, là số lẻ.
+
+**Ví dụ 2.** Đồ thị có 21 cạnh, 3 đỉnh bậc 4, các đỉnh còn lại bậc 3. Tính số đỉnh.
+$$
+3 \cdot 4 + 3(n - 3) = 42 \implies n = 13
+$$
+
+**Ví dụ 3.** Mọi đồ thị $n \ge 2$ đỉnh có hai đỉnh cùng bậc. Bậc thuộc $\{0, \dots, n-1\}$, nhưng 0 và $n - 1$ không cùng xuất hiện (đỉnh bậc $n - 1$ kề với mọi đỉnh khác). Vậy có nhiều nhất $n - 1$ giá trị cho $n$ đỉnh. Theo [nguyên lý Dirichlet](/subjects/mat3500-toan-roi-rac/chuong-3-cac-phuong-phap-dem/6-nguyen-ly-dirichlet), hai đỉnh trùng bậc.
+
+**▸ ĐỒ THỊ CÓ HƯỚNG**
+
+- **Bậc ra** $d^+(v)$: số cung đi ra khỏi $v$. **Bậc vào** $d^-(v)$: số cung đi vào $v$.
+- Mỗi cung có một điểm đầu và một điểm cuối, nên
+$$
+\sum_{v} d^+(v) = \sum_{v} d^-(v) = |E|
+$$
+
+**▸ DÃY BẬC**
+
+**Dãy bậc** là dãy các bậc viết theo thứ tự giảm dần. Câu hỏi: dãy số cho trước có là dãy bậc của một đồ thị đơn không?
+
+<Formula title="Định lý (Havel - Hakimi)">
+
+Dãy $d_1 \ge d_2 \ge \dots \ge d_n$ là dãy bậc của một đồ thị đơn khi và chỉ khi dãy
+$$
+d_2 - 1,\ d_3 - 1,\ \dots,\ d_{d_1 + 1} - 1,\ d_{d_1 + 2},\ \dots,\ d_n
+$$
+cũng là dãy bậc của một đồ thị đơn.
+
+</Formula>
+
+**Cách làm:** bỏ số lớn nhất $d_1$, trừ 1 ở $d_1$ số tiếp theo, sắp lại rồi lặp. Kết thúc bằng toàn số 0 thì **có**. Xuất hiện số âm hoặc không đủ số để trừ thì **không**.
+
+**Ví dụ 4.** Dãy $4, 3, 3, 2, 2, 2$:
+$$
+(4,3,3,2,2,2) \to (2,2,2,1,1) \to (1,1,1,1) \to (1,1,0) \to (0,0)
+$$
+Đây là dãy bậc.
+
+**Ví dụ 5.** Dãy $4, 4, 4, 1, 1$: bỏ 4, trừ bốn số còn lại được $(3, 3, 0, 0)$. Bỏ 3, phải trừ 1 ở ba số $3, 0, 0$, ra số âm. **Không** phải dãy bậc, dù tổng $14$ là số chẵn.
+
+**▸ ⚠️ LƯU Ý**
+
+- Tổng bậc chẵn chỉ là điều kiện **cần** để có đồ thị đơn.
+- $\delta$ và $\Delta$ là của cả đồ thị, $d(v)$ là của một đỉnh.

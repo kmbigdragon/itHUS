@@ -1,0 +1,131 @@
+---
+title: "1. Ước chung lớn nhất và định lý Bezout"
+author: "Trần Đăng Quang Minh"
+description: "Phép chia có dư, thuật toán Euclid, định lý Bezout có chứng minh, thuật toán Euclid mở rộng tính tay từng bước và code Python chạy được."
+---
+
+**▸ PHÉP CHIA**
+
+$a \mid b$ ($a$ là ước của $b$) nếu có số nguyên $c$ để $b = ac$. Tính chất hay dùng: $a \mid b$ và $a \mid c$ thì $a \mid sb + tc$ với mọi $s, t \in \mathbb{Z}$.
+
+<Formula title="Phép chia có dư">
+
+Với $a \in \mathbb{Z}$, $b \in \mathbb{Z}_{+}$, tồn tại duy nhất cặp số nguyên $q, r$ sao cho
+$$
+a = bq + r, \qquad 0 \le r < b
+$$
+Viết $r = a \bmod b$.
+
+</Formula>
+
+**Ước chung lớn nhất** $\gcd(a, b)$ là số nguyên lớn nhất chia hết cả $a$ và $b$. Nếu $\gcd(a, b) = 1$ thì $a, b$ **nguyên tố cùng nhau**.
+
+**▸ THUẬT TOÁN EUCLID**
+
+<Formula title="Bổ đề">
+
+Nếu $a = bq + r$ thì $\gcd(a, b) = \gcd(b, r)$.
+
+</Formula>
+
+**Chứng minh.** $d \mid a$ và $d \mid b$ thì $d \mid a - bq = r$. Ngược lại $d \mid b$ và $d \mid r$ thì $d \mid bq + r = a$. Hai cặp có cùng tập ước chung nên cùng ước chung lớn nhất. (đpcm)
+
+- **Bước 1:** Nếu $b = 0$: kết quả là $a$.
+- **Bước 2:** Thay $(a, b)$ bằng $(b, a \bmod b)$, quay lại Bước 1.
+
+Số dư giảm dần và không âm nên thuật toán luôn dừng.
+
+![Thuật toán Euclid cho 48 và 30: cắt dần các hình vuông, hình vuông cuối cạnh 6](/content/MAT3500/C6/euclid-hinh.svg)
+
+Số lần chia là $O(\log \min(a, b))$, vì sau mỗi hai bước số dư giảm ít nhất một nửa.
+
+**▸ ĐỊNH LÝ BEZOUT**
+
+<Formula title="Định lý Bezout">
+
+Nếu $a, b$ là hai số nguyên dương thì tồn tại hai số nguyên $s, t$ sao cho
+$$
+\gcd(a, b) = sa + tb
+$$
+
+</Formula>
+
+**Chứng minh.** Xét $S = \{xa + yb \mid x, y \in \mathbb{Z},\ xa + yb > 0\}$. $S \ne \varnothing$ vì $a \in S$. Gọi $d = sa + tb$ là phần tử nhỏ nhất của $S$.
+- **$d$ là ước của $a$:** chia $a = dq + r$, $0 \le r < d$. Khi đó $r = a - dq = (1 - sq)a + (-tq)b$. Nếu $r > 0$ thì $r \in S$ và $r < d$, mâu thuẫn. Vậy $r = 0$. Tương tự $d \mid b$.
+- **$d$ là lớn nhất:** nếu $c \mid a$, $c \mid b$ thì $c \mid sa + tb = d$ nên $c \le d$. (đpcm)
+
+**Hệ quả:** $\gcd(a, b) = 1$ khi và chỉ khi có $s, t$ để $sa + tb = 1$.
+
+**▸ TÍNH $s, t$**
+
+Chạy Euclid rồi thế ngược từ dưới lên.
+
+**Ví dụ.** $\gcd(252, 198)$:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phép chia</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số dư viết theo $a = 252$, $b = 198$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$252 = 1 \cdot 198 + 54$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$54 = a - b$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$198 = 3 \cdot 54 + 36$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$36 = b - 3(a - b) = -3a + 4b$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$54 = 1 \cdot 36 + 18$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$18 = (a - b) - (-3a + 4b) = 4a - 5b$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$36 = 2 \cdot 18 + 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dừng</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Vậy $\gcd(252, 198) = 18 = 4 \cdot 252 - 5 \cdot 198$.
+
+```python title="euclid.py"
+def gcd_mo_rong(a, b):
+    """Trả về (d, s, t) với d = gcd(a, b) = s*a + t*b."""
+    s0, t0, s1, t1 = 1, 0, 0, 1
+    while b:
+        q = a // b
+        a, b = b, a - q * b
+        s0, s1 = s1, s0 - q * s1
+        t0, t1 = t1, t0 - q * t1
+    return a, s0, t0
+
+for a, b in [(252, 198), (6, 4), (48, 30), (17, 60)]:
+    d, s, t = gcd_mo_rong(a, b)
+    print(f"gcd({a}, {b}) = {d} = {s}*{a} + ({t})*{b}")
+```
+
+```output
+gcd(252, 198) = 18 = 4*252 + (-5)*198
+gcd(6, 4) = 2 = 1*6 + (-1)*4
+gcd(48, 30) = 6 = 2*48 + (-3)*30
+gcd(17, 60) = 1 = -7*17 + (2)*60
+```
+
+**▸ NGHỊCH ĐẢO MODULO**
+
+Nếu $\gcd(a, m) = 1$ thì $sa + tm = 1$, tức là $sa \equiv 1 \pmod m$. Số $s$ là **nghịch đảo** của $a$ modulo $m$. Từ dòng cuối ở trên: $17 \cdot (-7) \equiv 1 \pmod{60}$, nên nghịch đảo của 17 là $-7 \equiv 53 \pmod{60}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Cặp $(s, t)$ không duy nhất: $(s + kb/d,\ t - ka/d)$ với $k \in \mathbb{Z}$ cũng thỏa mãn.
+- $sa + tb = c$ với $c \ne \gcd(a, b)$ **không** suy ra $\gcd = c$. Chỉ suy ra $\gcd(a, b) \mid c$.

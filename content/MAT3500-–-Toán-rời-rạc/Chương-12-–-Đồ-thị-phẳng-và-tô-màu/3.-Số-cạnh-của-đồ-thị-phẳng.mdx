@@ -1,0 +1,100 @@
+---
+title: "3. Số cạnh của đồ thị phẳng"
+author: "Trần Đăng Quang Minh"
+description: "Đồ thị phẳng có nhiều nhất 3n - 6 cạnh, hai phần phẳng nhiều nhất 2n - 4 cạnh, có đỉnh bậc không quá 5, số giao điểm và định lý Kuratowski."
+---
+
+**▸ CHẶN 3n − 6**
+
+<Formula title="Định lý">
+
+Đồ thị phẳng $n \ge 3$ đỉnh có nhiều nhất $3n - 6$ cạnh.
+
+</Formula>
+
+**Chứng minh.** Có thể coi $G$ liên thông (nếu không, thêm cạnh nối các thành phần mà vẫn phẳng, số cạnh chỉ tăng). Nếu $e \le 2$ thì $e \le 3n - 6$ vì $n \ge 3$. Xét $e \ge 3$.
+- Mỗi mặt có bậc ít nhất 3, vì đồ thị đơn không có walk biên ngắn hơn khi $e \ge 3$.
+- Tổng bậc các mặt: $3f \le 2e$, tức là $f \le \frac{2e}{3}$.
+- Thay vào công thức Euler:
+$$
+2 = n - e + f \le n - e + \frac{2e}{3} = n - \frac e3 \implies e \le 3n - 6
+$$
+(đpcm)
+
+**Dấu bằng** khi mọi mặt đều là tam giác (kể cả mặt ngoài). Ví dụ bát diện: $n = 6$, $e = 12$.
+
+**▸ CHẶN 2n − 4 CHO ĐỒ THỊ HAI PHẦN**
+
+<Formula title="Định lý">
+
+Đồ thị phẳng **hai phần** $n \ge 3$ đỉnh có nhiều nhất $2n - 4$ cạnh.
+
+</Formula>
+
+**Chứng minh.** Tương tự, coi $G$ liên thông, $e \ge 3$ (nếu $e \le 2$ thì $e \le 2n - 4$). Đồ thị hai phần không có chu trình lẻ, và walk biên là walk khép kín nên có độ dài chẵn. Vậy mỗi mặt có bậc ít nhất 4: $4f \le 2e$, $f \le \frac e2$. Khi đó
+$$
+2 = n - e + f \le n - \frac e2 \implies e \le 2n - 4
+$$
+(đpcm)
+
+**Tổng quát:** nếu mọi chu trình có độ dài ít nhất $g$ và $G$ có chu trình thì $e \le \dfrac{g(n-2)}{g-2}$.
+
+**▸ CHỨNG MINH KHÔNG PHẲNG BẰNG CÁCH ĐẾM**
+
+**Ví dụ 1.** $K_5$: $e = 10 > 3 \cdot 5 - 6 = 9$. Không phẳng.
+
+**Ví dụ 2.** $K_{3,3}$: $e = 9 > 2 \cdot 6 - 4 = 8$. Không phẳng. (Chặn $3n - 6 = 12$ không đủ để kết luận.)
+
+**Ví dụ 3.** Đồ thị Petersen: $n = 10$, $e = 15$, chu trình ngắn nhất dài 5. $\frac{5 \cdot 8}{3} \approx 13{,}3 < 15$. Không phẳng.
+
+**Ví dụ 4: $K_{r,s}$ phẳng khi và chỉ khi $\min(r, s) \le 2$.**
+- Nếu $r, s \ge 3$ thì $K_{r,s}$ chứa $K_{3,3}$ nên không phẳng.
+- Nếu $r = 2$: đặt 2 đỉnh ở $(0, \pm 1)$, $s$ đỉnh còn lại trên trục hoành. $r = 1$ là cây.
+
+**▸ ĐỈNH BẬC NHỎ**
+
+<Formula title="Hệ quả">
+
+Mọi đồ thị phẳng có đỉnh bậc **không quá 5**.
+
+</Formula>
+
+**Chứng minh.** $n \le 6$ hiển nhiên. Nếu mọi đỉnh bậc $\ge 6$ thì $2e \ge 6n$, $e \ge 3n > 3n - 6$, mâu thuẫn. (đpcm)
+
+**Ví dụ 5.** Đồ thị phẳng có ít hơn 12 đỉnh thì có đỉnh bậc $\le 4$. Nếu mọi đỉnh bậc $\ge 5$ thì $n \ge 6$ và $\frac{5n}{2} \le e \le 3n - 6$, suy ra $n \ge 12$, mâu thuẫn. Khối hai mươi mặt có 12 đỉnh bậc 5, nên số 12 là tốt nhất.
+
+**▸ SỐ GIAO ĐIỂM**
+
+<Formula title="Mệnh đề">
+
+Đồ thị $n \ge 3$ đỉnh, $3n - 6 + k$ cạnh ($k \ge 0$) thì mọi cách vẽ có ít nhất $k$ giao điểm của các cạnh.
+
+</Formula>
+
+**Chứng minh.** Lấy cách vẽ có ít giao điểm nhất, gọi số đó là $t$. Với mỗi giao điểm, bỏ một trong hai cạnh cắt nhau. Bỏ nhiều nhất $t$ cạnh thì hết giao điểm, đồ thị còn lại phẳng và có ít nhất $3n - 6 + k - t$ cạnh. Vậy $3n - 6 + k - t \le 3n - 6$, suy ra $t \ge k$. (đpcm)
+
+**Ví dụ 6.** $K_6$ có $15 = 12 + 3$ cạnh nên có ít nhất 3 giao điểm. Hình sau có đúng 3.
+
+![Cách vẽ K6 với đúng ba giao điểm](/content/MAT3500/C12/giao-k6.svg)
+
+**▸ ĐỊNH LÝ KURATOWSKI**
+
+**Phép chia cạnh:** thay cạnh $uv$ bằng đường đi $u\,w\,v$ với $w$ là đỉnh mới. Đồ thị thu được từ $H$ bằng các phép chia cạnh gọi là một **subdivision** của $H$. Chia cạnh không ảnh hưởng đến tính phẳng.
+
+<Formula title="Định lý (Kuratowski)">
+
+$G$ phẳng khi và chỉ khi $G$ **không chứa** subdivision nào của $K_5$ hoặc $K_{3,3}$.
+
+</Formula>
+
+Chiều thuận dễ: $K_5$ và $K_{3,3}$ không phẳng. Chiều đảo khó, chỉ cần biết để dùng.
+
+![Đồ thị Petersen chứa một subdivision của K3,3](/content/MAT3500/C12/kuratowski.svg)
+
+**Ví dụ 7.** Trong đồ thị Petersen, bỏ hai cạnh nét đứt. Bốn đỉnh nhỏ có bậc 2 chỉ là điểm chia cạnh. 6 đỉnh còn lại chia thành hai phần màu cam và màu xanh, nối đủ 9 cặp. Đó là subdivision của $K_{3,3}$, nên đồ thị Petersen không phẳng.
+
+**▸ ⚠️ LƯU Ý**
+
+- $e \le 3n - 6$ là điều kiện **cần**. $K_{3,3}$ có $9 \le 12$ nhưng không phẳng.
+- Cần $n \ge 3$: với $n = 2$, một cạnh nhưng $3n - 6 = 0$.
+- Đồ thị hai phần thì luôn dùng chặn $2n - 4$, mạnh hơn.

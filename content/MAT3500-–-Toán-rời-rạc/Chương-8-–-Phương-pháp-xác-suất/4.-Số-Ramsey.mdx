@@ -1,0 +1,98 @@
+---
+title: "4. Số Ramsey"
+author: "Trần Đăng Quang Minh"
+description: "Số Ramsey R(s,t), chứng minh R(3,3) = 6, chặn trên bằng quy nạp theo hệ số nhị thức và chặn dưới của Erdős bằng phương pháp xác suất."
+---
+
+**▸ BÀI TOÁN SÁU NGƯỜI**
+
+**Mệnh đề.** Trong 6 người bất kỳ luôn có 3 người đôi một quen nhau hoặc 3 người đôi một không quen nhau.
+
+Dạng đồ thị: tô mỗi cạnh của $K_6$ bằng màu đỏ hoặc xanh thì luôn có tam giác đồng màu.
+
+**Chứng minh.** Lấy đỉnh $v$, có 5 cạnh. Theo [nguyên lý Dirichlet](/subjects/mat3500-toan-roi-rac/chuong-3-cac-phuong-phap-dem/6-nguyen-ly-dirichlet), có ít nhất 3 cạnh cùng màu, giả sử $va, vb, vc$ màu đỏ.
+- Nếu một trong các cạnh $ab, bc, ca$ màu đỏ thì cạnh đó cùng $v$ tạo thành tam giác đỏ.
+- Nếu không, $abc$ là tam giác xanh. (đpcm)
+
+![Bên trái: ba cạnh cùng màu từ v ép ra tam giác đồng màu. Bên phải: tô hai màu K5 không có tam giác đồng màu](/content/MAT3500/C8/ramsey-33.svg)
+
+Với $K_5$ thì không đúng: tô 5 cạnh ngoài màu đỏ, 5 đường chéo màu xanh.
+
+**▸ SỐ RAMSEY**
+
+<Formula title="Định nghĩa">
+
+$R(s, t)$ là số $n$ nhỏ nhất sao cho mọi cách tô cạnh $K_n$ bằng hai màu đỏ, xanh đều có $K_s$ đỏ hoặc $K_t$ xanh.
+
+</Formula>
+
+Theo trên: $R(3, 3) = 6$. Hiển nhiên $R(s, 2) = s$, $R(s, t) = R(t, s)$.
+
+<Formula title="Chặn trên (Erdős – Szekeres)">
+
+$$
+R(s, t) \le R(s-1, t) + R(s, t-1), \qquad R(s, t) \le \binom{s + t - 2}{s - 1}
+$$
+
+</Formula>
+
+**Chứng minh.** Đặt $n = R(s-1, t) + R(s, t-1)$, lấy đỉnh $v$ của $K_n$. $v$ có $n - 1$ cạnh nên hoặc có ít nhất $R(s-1, t)$ cạnh đỏ, hoặc có ít nhất $R(s, t-1)$ cạnh xanh.
+- Trường hợp đầu: trong các đỉnh nối đỏ với $v$ có $K_{s-1}$ đỏ (thêm $v$ được $K_s$ đỏ) hoặc $K_t$ xanh.
+- Trường hợp sau tương tự.
+
+Bất đẳng thức thứ hai: quy nạp và dùng công thức Pascal $\binom{s+t-3}{s-2} + \binom{s+t-3}{s-1} = \binom{s+t-2}{s-1}$. (đpcm)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$R(s, t)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$t = 3$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$t = 4$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$t = 5$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$t = 6$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$s = 3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">14</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">18</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$s = 4$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">18</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">25</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chưa biết</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CHẶN DƯỚI BẰNG XÁC SUẤT**
+
+<Formula title="Định lý (Erdős, 1947)">
+
+Nếu $\displaystyle\binom{n}{k}\, 2^{1 - \binom k2} < 1$ thì $R(k, k) > n$. Từ đó $R(k, k) > 2^{k/2}$ với mọi $k \ge 3$.
+
+</Formula>
+
+**Chứng minh.** Tô mỗi cạnh $K_n$ đỏ hoặc xanh với xác suất $\frac12$, độc lập. Với tập $S$ gồm $k$ đỉnh, xác suất $S$ đồng màu là $2 \cdot 2^{-\binom k2}$. Theo chặn hợp:
+$$
+P(\exists\, S) \le \binom nk 2^{1 - \binom k2} < 1
+$$
+Vậy có một cách tô không có $K_k$ đồng màu, tức là $R(k, k) > n$.
+
+Lấy $n = \lfloor 2^{k/2} \rfloor$:
+$$
+\binom nk 2^{1 - \binom k2} < \frac{n^k}{k!} \cdot 2^{1 - \frac{k^2}{2} + \frac k2} \le \frac{2^{1 + k/2}}{k!} < 1 \qquad (k \ge 3)
+$$
+(đpcm)
+
+**▸ ⚠️ LƯU Ý**
+
+- Muốn chứng minh $R(3,3) = 6$ phải có **hai phần**: $K_6$ luôn có tam giác đồng màu, và chỉ ra một cách tô $K_5$ không có.
+- $R(k, k)$ nằm giữa $2^{k/2}$ và $\binom{2k-2}{k-1} < 4^{k-1}$, khoảng cách rất lớn. Đến nay vẫn chưa biết $R(5, 5)$.

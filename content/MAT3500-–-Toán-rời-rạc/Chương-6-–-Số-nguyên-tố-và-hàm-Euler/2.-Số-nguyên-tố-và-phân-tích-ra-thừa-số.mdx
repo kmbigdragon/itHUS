@@ -1,0 +1,87 @@
+---
+title: "2. Số nguyên tố và phân tích ra thừa số"
+author: "Trần Đăng Quang Minh"
+description: "Bổ đề Euclid, định lý cơ bản của số học về phân tích duy nhất ra thừa số nguyên tố, sàng Eratosthenes, công thức gcd và lcm theo số mũ."
+---
+
+**▸ SỐ NGUYÊN TỐ**
+
+**Số nguyên tố** là số nguyên $p > 1$ chỉ có hai ước dương là 1 và $p$. Số nguyên lớn hơn 1 không nguyên tố gọi là **hợp số**. Có vô hạn số nguyên tố, chứng minh ở bài [Các phương pháp chứng minh](/subjects/mat3500-toan-roi-rac/chuong-1-logic-va-chung-minh/5-cac-phuong-phap-chung-minh).
+
+**Kiểm tra:** nếu $n$ là hợp số thì $n$ có ước nguyên tố $\le \sqrt n$. Vì vậy chỉ cần thử các số nguyên tố tới $\sqrt n$.
+
+**Sàng Eratosthenes** tìm mọi số nguyên tố $\le N$: viết các số từ 2 đến $N$; lấy số nhỏ nhất chưa bị gạch, đó là số nguyên tố, gạch mọi bội lớn hơn nó; dừng khi số đang xét vượt quá $\sqrt N$.
+
+![Sàng Eratosthenes tới 60, mỗi màu là bội bị gạch bởi 2, 3, 5, 7](/content/MAT3500/C6/sang.svg)
+
+**▸ CÁC BỔ ĐỀ**
+
+<Formula title="Bổ đề 1">
+
+Nếu $a, b, c$ là các số nguyên dương, $\gcd(a, b) = 1$ và $a \mid bc$ thì $a \mid c$.
+
+</Formula>
+
+**Chứng minh.** Theo [định lý Bezout](/subjects/mat3500-toan-roi-rac/chuong-6-so-nguyen-to-va-ham-euler/1-uoc-chung-lon-nhat-va-dinh-ly-bezout) có $s, t$ để $sa + tb = 1$. Nhân với $c$: $sac + tbc = c$. Mà $a \mid sac$ và $a \mid tbc$ nên $a \mid c$. (đpcm)
+
+<Formula title="Bổ đề 2">
+
+Nếu $p$ nguyên tố và $p \mid a_1 a_2 \cdots a_n$ thì $p \mid a_i$ với một $i$ nào đó.
+
+</Formula>
+
+**Chứng minh.** Quy nạp theo $n$. $n = 1$ hiển nhiên. Với $n \ge 2$: nếu $p \mid a_1$ thì xong. Nếu không, $\gcd(p, a_1) = 1$ vì ước dương của $p$ chỉ có $1$ và $p$. Theo Bổ đề 1, $p \mid a_2 \cdots a_n$, áp dụng giả thiết quy nạp. (đpcm)
+
+**▸ ĐỊNH LÝ CƠ BẢN CỦA SỐ HỌC**
+
+<Formula title="Định lý">
+
+Mọi số nguyên $n > 1$ viết được **duy nhất** dưới dạng
+$$
+n = p_1 p_2 \cdots p_s, \qquad p_1 \le p_2 \le \dots \le p_s
+$$
+trong đó các $p_i$ là số nguyên tố.
+
+</Formula>
+
+**Chứng minh.**
+- **Tồn tại:** quy nạp mạnh, xem Ví dụ 2 bài [Quy nạp toán học](/subjects/mat3500-toan-roi-rac/chuong-1-logic-va-chung-minh/6-quy-nap-toan-hoc).
+- **Duy nhất:** giả sử có số viết được hai cách, lấy $n$ là số nhỏ nhất như vậy: $n = p_1 \cdots p_s = q_1 \cdots q_r$. Vì $p_1 \mid q_1 \cdots q_r$ nên theo Bổ đề 2, $p_1 \mid q_j$, suy ra $p_1 = q_j$. Chia hai vế cho $p_1$: số $n / p_1 < n$ có hai cách viết khác nhau, mâu thuẫn với cách chọn $n$. (đpcm)
+
+Gộp các thừa số giống nhau được **dạng chuẩn** $n = p_1^{\alpha_1} p_2^{\alpha_2} \cdots p_r^{\alpha_r}$. Ví dụ $360 = 2^3 \cdot 3^2 \cdot 5$.
+
+**▸ ƯỚC CỦA $p^\alpha$**
+
+<Formula title="Bổ đề 3">
+
+Cho $p$ nguyên tố, $\alpha \ge 1$.
+- Các ước dương của $p^\alpha$ là $1, p, p^2, \dots, p^\alpha$.
+- $\gcd(x, p^\alpha) \ne 1$ khi và chỉ khi $p \mid x$.
+
+</Formula>
+
+**Chứng minh.**
+- Nếu $a \mid p^\alpha$ thì $p^\alpha = ab$. Do phân tích duy nhất, $a$ chỉ có thừa số nguyên tố là $p$, nên $a = p^\beta$, $0 \le \beta \le \alpha$.
+- $\gcd(x, p^\alpha)$ là ước của $p^\alpha$ nên có dạng $p^\beta$. Nó khác 1 khi $\beta \ge 1$, tức là $p \mid x$. Chiều ngược hiển nhiên. (đpcm)
+
+**▸ GCD VÀ LCM THEO SỐ MŨ**
+
+<Formula title="Công thức">
+
+Viết $a = \prod p_i^{\alpha_i}$, $b = \prod p_i^{\beta_i}$ (cho phép số mũ bằng 0).
+$$
+\gcd(a, b) = \prod p_i^{\min(\alpha_i, \beta_i)}, \qquad \operatorname{lcm}(a, b) = \prod p_i^{\max(\alpha_i, \beta_i)}
+$$
+
+$$
+\gcd(a, b) \cdot \operatorname{lcm}(a, b) = ab
+$$
+
+</Formula>
+
+**Ví dụ.** $252 = 2^2 \cdot 3^2 \cdot 7$, $198 = 2 \cdot 3^2 \cdot 11$: $\gcd = 2 \cdot 3^2 = 18$, $\operatorname{lcm} = 2^2 \cdot 3^2 \cdot 7 \cdot 11 = 2772$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Bổ đề 1 cần $\gcd(a, b) = 1$. Chẳng hạn $6 \mid 4 \cdot 9$ nhưng $6 \nmid 4$ và $6 \nmid 9$.
+- 1 không phải số nguyên tố. Nếu coi 1 là số nguyên tố thì phân tích không còn duy nhất.

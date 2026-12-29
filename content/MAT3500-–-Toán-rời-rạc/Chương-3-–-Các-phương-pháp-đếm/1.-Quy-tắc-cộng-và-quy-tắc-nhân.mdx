@@ -1,0 +1,51 @@
+---
+title: "1. Quy tắc cộng và quy tắc nhân"
+author: "Trần Đăng Quang Minh"
+description: "Hai quy tắc đếm cơ bản của Toán rời rạc: quy tắc cộng khi chia trường hợp, quy tắc nhân khi chia bước, kèm sơ đồ cây và ví dụ tính số."
+---
+
+**▸ QUY TẮC CỘNG**
+
+<Formula title="Quy tắc cộng">
+
+Nếu $A_1, \dots, A_k$ hữu hạn và **đôi một rời nhau** thì
+$$
+|A_1 \cup A_2 \cup \dots \cup A_k| = |A_1| + |A_2| + \dots + |A_k|
+$$
+
+</Formula>
+
+Dùng khi chia bài toán thành các **trường hợp** không chồng lên nhau. Nếu có phần chung thì phải dùng [Nguyên lý bù trừ](/subjects/mat3500-toan-roi-rac/chuong-5-nguyen-ly-bu-tru/1-nguyen-ly-bu-tru).
+
+**▸ QUY TẮC NHÂN**
+
+<Formula title="Quy tắc nhân">
+
+Nếu một công việc gồm $k$ bước, bước thứ $i$ có $n_i$ cách làm **dù các bước trước chọn thế nào**, thì số cách làm cả công việc là
+$$
+n_1 \cdot n_2 \cdots n_k
+$$
+Dạng tập hợp: $\ |A_1 \times \dots \times A_k| = |A_1| \cdots |A_k|$.
+
+</Formula>
+
+![Sơ đồ cây chọn áo và quần: 3 áo, mỗi áo 2 quần, tất cả 6 cách](/content/MAT3500/C3/cay-nhan.svg)
+
+**Ví dụ 1.** Biển số gồm 3 chữ cái (26 chữ) rồi 3 chữ số. Có $26^3 \cdot 10^3 = 17\,576\,000$ biển số. Nếu các ký tự phải khác nhau: $26 \cdot 25 \cdot 24 \cdot 10 \cdot 9 \cdot 8 = 11\,232\,000$.
+
+**Ví dụ 2 (kết hợp hai quy tắc).** Mật khẩu dài 6 đến 8 ký tự, mỗi ký tự là chữ hoa hoặc chữ số, phải có ít nhất một chữ số. Với độ dài $k$: có $36^k$ chuỗi, bỏ đi $26^k$ chuỗi không có chữ số. Cộng ba trường hợp:
+$$
+\sum_{k=6}^{8} (36^k - 26^k) = 2\,684\,483\,063\,360
+$$
+
+**Ví dụ 3 (số ước).** $n = p_1^{a_1} \cdots p_r^{a_r}$ có đúng $(a_1 + 1)(a_2+1)\cdots(a_r+1)$ ước dương, vì mỗi ước là $p_1^{b_1} \cdots p_r^{b_r}$ với $0 \le b_i \le a_i$. Chẳng hạn $360 = 2^3 \cdot 3^2 \cdot 5$ có $4 \cdot 3 \cdot 2 = 24$ ước.
+
+**▸ ĐẾM BÙ VÀ ĐẾM HAI CÁCH**
+
+- **Đếm phần bù:** $|A| = |U| - |\overline A|$. Dùng khi đề có chữ "ít nhất một".
+- **Đếm hai cách:** đếm cùng một tập theo hai kiểu rồi cho bằng nhau. Nhiều đẳng thức tổ hợp và [định lý tổng bậc](/subjects/mat3500-toan-roi-rac/chuong-9-khai-niem-do-thi/2-bac-cua-dinh) chứng minh theo cách này.
+
+**▸ ⚠️ LƯU Ý**
+
+- Cộng cho "hoặc" (chia trường hợp), nhân cho "và" (chia bước).
+- Kiểm tra số cách ở mỗi bước có phụ thuộc lựa chọn trước không. Nếu có, phải chia trường hợp.

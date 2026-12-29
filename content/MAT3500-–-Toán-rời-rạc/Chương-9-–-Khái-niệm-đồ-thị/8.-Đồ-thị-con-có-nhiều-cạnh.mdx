@@ -1,0 +1,111 @@
+---
+title: "8. Đồ thị con có nhiều cạnh"
+author: "Trần Đăng Quang Minh"
+description: "Đồ thị con hai phần chứa ít nhất nửa số cạnh bằng thuật toán chuyển đỉnh, đồ thị con có bậc nhỏ nhất lớn hơn d, kèm chứng minh và ví dụ từng bước."
+---
+
+**▸ ĐỒ THỊ CON HAI PHẦN**
+
+<Formula title="Định lý">
+
+Mọi đồ thị $G$ có đồ thị con hai phần $H$ với
+$$
+|E(H)| \ge \frac{|E(G)|}{2}
+$$
+
+</Formula>
+
+Cách chứng minh bằng xác suất có ở bài [Phương pháp xác suất](/subjects/mat3500-toan-roi-rac/chuong-8-phuong-phap-xac-suat/2-phuong-phap-xac-suat). Ở đây là cách bằng **thuật toán**, cho luôn cách tìm $H$.
+
+**Thuật toán chuyển đỉnh:**
+- **Bước 1:** Chia $V = X \cup Y$ tùy ý.
+- **Bước 2:** Nếu có đỉnh $v$ có số hàng xóm **cùng phần** nhiều hơn số hàng xóm **khác phần** thì chuyển $v$ sang phần kia.
+- **Bước 3:** Lặp lại Bước 2 đến khi không còn đỉnh như vậy. $H$ gồm mọi cạnh nối $X$ với $Y$.
+
+**Chứng minh.**
+- **Thuật toán dừng:** mỗi lần chuyển, số cạnh giữa $X$ và $Y$ tăng ít nhất 1. Số này không vượt quá $|E(G)|$, nên có nhiều nhất $|E(G)|$ lần chuyển.
+- **Khi dừng:** mỗi đỉnh $v$ có $d_H(v) \ge \dfrac{d_G(v)}{2}$. Cộng theo mọi đỉnh:
+$$
+2|E(H)| = \sum_v d_H(v) \ge \frac12 \sum_v d_G(v) = |E(G)|
+$$
+Vậy $|E(H)| \ge \frac{|E(G)|}{2}$. (đpcm)
+
+**Ví dụ 1.** $V = \{1, \dots, 6\}$, 8 cạnh $12, 13, 23, 24, 35, 45, 46, 56$. Bắt đầu với $X = V$, $Y = \emptyset$.
+
+![Ba trạng thái của thuật toán chuyển đỉnh, số cạnh cắt tăng từ 0 lên 3 rồi 6](/content/MAT3500/C9/chuyen-dinh.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Xét</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cùng phần / khác phần</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chuyển</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số cạnh $X$–$Y$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đỉnh 2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3 / 0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sang $Y$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đỉnh 5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3 / 0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sang $Y$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mọi đỉnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không đỉnh nào lệch</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dừng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Kết quả $X = \{1, 3, 4, 6\}$, $Y = \{2, 5\}$, $H$ có $6 \ge 4$ cạnh.
+
+**Mạnh hơn một chút:** kết quả cho cả **từng đỉnh**: có cách chia để mỗi đỉnh có ít nhất nửa số hàng xóm ở phần kia.
+
+**▸ ĐỒ THỊ CON CÓ BẬC LỚN**
+
+Đồ thị nhiều cạnh vẫn có thể có đỉnh bậc 0. Nhưng luôn tìm được một phần của nó mà **mọi** đỉnh đều có bậc lớn.
+
+<Formula title="Định lý">
+
+Cho $d \ge 1$ nguyên. Nếu $G$ có $n$ đỉnh và ít nhất $nd$ cạnh thì $G$ có đồ thị con $H$ với $\delta(H) > d$.
+
+</Formula>
+
+**Chứng minh.**
+- **Bước 1: $n \ge 2d + 1$.** Vì $nd \le |E(G)| \le \frac{n(n-1)}{2}$ nên $n - 1 \ge 2d$.
+- **Bước 2: quy nạp theo $n$.** Cơ sở $n = 2d + 1$: $|E(G)| \ge (2d+1)d = \binom{2d+1}{2}$, nên $G = K_{2d+1}$, $\delta(G) = 2d > d$. Lấy $H = G$.
+- **Bước 3:** $n > 2d + 1$. Nếu $\delta(G) > d$ thì lấy $H = G$. Nếu không, có đỉnh $v$ với $d(v) \le d$. Đồ thị $G - v$ có $n - 1$ đỉnh và ít nhất $nd - d = (n-1)d$ cạnh. Theo giả thiết quy nạp, $G - v$ có đồ thị con $H$ với $\delta(H) > d$. (đpcm)
+
+**Thuật toán đi kèm:** liên tục bỏ đỉnh có bậc $\le d$ (theo bậc **hiện tại**) đến khi không bỏ được nữa.
+
+![Bỏ dần các đỉnh bậc không quá 2, còn lại K5](/content/MAT3500/C9/got-dinh.svg)
+
+**Ví dụ 2.** $G$ có 8 đỉnh, 16 cạnh, $d = 2$, $nd = 16$. Lần lượt bỏ $h$ (bậc 2), $g$ (bậc 2), $f$ (bậc 2). Còn lại $K_5$ trên $a, b, c, d, e$ với $\delta = 4 > 2$.
+
+**Hệ quả.** Kết hợp với [Đường đi, walk và chu trình](/subjects/mat3500-toan-roi-rac/chuong-9-khai-niem-do-thi/5-duong-di-walk-va-chu-trinh): đồ thị $n$ đỉnh, ít nhất $nd$ cạnh có đường đi độ dài ít nhất $d + 1$ và chu trình độ dài ít nhất $d + 2$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Phần đầu tìm đồ thị con hai phần **đủ lớn**, không phải lớn nhất. Tìm đồ thị con hai phần nhiều cạnh nhất (bài toán max cut) là NP-khó.
+- Khi bỏ đỉnh ở phần sau phải tính lại bậc sau mỗi lần bỏ.

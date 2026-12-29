@@ -1,0 +1,92 @@
+---
+title: "2. Bài tập về đếm và số học"
+author: "Trần Đăng Quang Minh"
+description: "Bài tập ôn tập có lời giải: đếm ước, bao hàm loại trừ, phép thế có k điểm cố định, nghiệm nguyên, tập con cùng tổng và hàm phi Euler."
+---
+
+**▸ HÀM EULER**
+
+**Bài 1.** Tìm mọi $n$ sao cho $\varphi(n)$ **không** chia hết cho 4.
+
+**Lời giải.** Viết $n = 2^a p_1^{\alpha_1} \cdots p_k^{\alpha_k}$ với $p_i$ lẻ. Mỗi thừa số $\varphi(p_i^{\alpha_i}) = p_i^{\alpha_i - 1}(p_i - 1)$ là số chẵn.
+- **$k \ge 2$:** có ít nhất hai thừa số chẵn, $4 \mid \varphi(n)$. Loại.
+- **$k = 1$:** $\varphi(n) = \varphi(2^a)\, p^{\alpha - 1}(p - 1)$. Cần $\varphi(2^a)$ lẻ, tức $a \le 1$, và $4 \nmid p - 1$, tức $p \equiv 3 \pmod 4$.
+- **$k = 0$:** $n = 2^a$. $\varphi(1) = \varphi(2) = 1$, $\varphi(4) = 2$, còn $\varphi(2^a) = 2^{a-1}$ chia hết cho 4 khi $a \ge 3$.
+
+**Đáp số:** $n = 1, 2, 4$ và $n = p^\alpha$, $n = 2p^\alpha$ với $p$ nguyên tố, $p \equiv 3 \pmod 4$, $\alpha \ge 1$.
+
+Kiểm tra vài số đầu: $n = 1, 2, 3, 4, 6, 7, 9, 11, 14, 18, 19, 22, 23, 27, \dots$
+
+**Bài 2.** Tìm mọi $n$ sao cho $\varphi(n) = 10$.
+
+**Lời giải.** Nếu $p \mid n$ thì $p - 1 \mid 10$, nên $p - 1 \in \{1, 2, 5, 10\}$, $p \in \{2, 3, 11\}$.
+- $11 \mid n$: $11^2 \nmid n$ vì khi đó $11 \mid \varphi(n)$. $n = 11m$ với $\gcd(11, m) = 1$, $\varphi(m) = 1$, $m \in \{1, 2\}$. Được $n = 11, 22$.
+- $11 \nmid n$: $n = 2^a 3^b$, $\varphi(n)$ chỉ có ước nguyên tố 2 và 3, không thể bằng 10.
+
+**Đáp số:** $n = 11$ và $n = 22$.
+
+**▸ BAO HÀM - LOẠI TRỪ**
+
+**Bài 3.** Có bao nhiêu số nguyên dương $\le 385$ không chia hết cho số nào trong $5, 7, 11$?
+
+**Lời giải.** $385 = 5 \cdot 7 \cdot 11$. Không chia hết cho $5, 7, 11$ nghĩa là nguyên tố cùng nhau với 385:
+$$
+\varphi(385) = 4 \cdot 6 \cdot 10 = 240
+$$
+Cách khác: $385 - (77 + 55 + 35) + (11 + 7 + 5) - 1 = 240$.
+
+**Bài 4.** Có bao nhiêu số nguyên dương là ước của $10^{40}$ hoặc của $20^{30}$?
+
+**Lời giải.** $10^{40} = 2^{40} 5^{40}$ có $41^2 = 1681$ ước. $20^{30} = 2^{60} 5^{30}$ có $61 \cdot 31 = 1891$ ước. Ước chung là ước của $\gcd = 2^{40} 5^{30}$, có $41 \cdot 31 = 1271$ ước.
+$$
+1681 + 1891 - 1271 = 2301
+$$
+
+**Bài 5 (bài toán trả mũ).** $n$ người gửi mũ, mũ được trả lại ngẫu nhiên. Xác suất không ai nhận đúng mũ của mình?
+
+**Lời giải.** Gọi $A_i$ là tập các phép thế có $\sigma(i) = i$. $|A_{i_1} \cap \dots \cap A_{i_k}| = (n-k)!$. Theo bao hàm - loại trừ:
+$$
+D_n = \sum_{k=0}^{n} (-1)^k \binom nk (n-k)! = n! \sum_{k=0}^{n} \frac{(-1)^k}{k!}
+$$
+Xác suất là $\dfrac{D_n}{n!} = \sum\limits_{k=0}^{n} \dfrac{(-1)^k}{k!} \to \dfrac1e \approx 0{,}368$. Xem [Tổ hợp lặp và phương trình nghiệm nguyên](/subjects/mat3500-toan-roi-rac/chuong-3-cac-phuong-phap-dem/5-to-hop-lap-va-phuong-trinh-nghiem-nguyen).
+
+**Bài 6.** Có bao nhiêu phép thế của $n$ phần tử có **đúng $k$** điểm cố định?
+
+**Lời giải.** Chọn $k$ điểm cố định: $\binom nk$ cách. $n - k$ phần tử còn lại không có điểm cố định: $D_{n-k}$ cách.
+$$
+\binom nk D_{n-k} = \frac{n!}{k!} \sum_{i=0}^{n-k} \frac{(-1)^i}{i!}
+$$
+Ví dụ $n = 4$: $k = 0, 1, 2, 3, 4$ cho $9, 8, 6, 0, 1$, tổng $24 = 4!$.
+
+**▸ ĐẾM**
+
+**Bài 7.** Có bao nhiêu cách đặt $k$ quả bóng vào $n$ hộp sao cho mỗi hộp có nhiều nhất 1 quả, $k \le n$?
+
+**Lời giải.**
+- Các quả bóng **giống nhau:** chọn $k$ hộp có bóng, $\binom nk$ cách.
+- Các quả bóng **khác nhau:** quả thứ nhất có $n$ cách, quả thứ hai $n - 1$ cách, ..., được $n(n-1)\cdots(n-k+1) = \dfrac{n!}{(n-k)!}$ cách.
+
+Hộp luôn hiểu là khác nhau. Đề không nói rõ thì nêu cả hai trường hợp.
+
+**Bài 8.** Tìm số nghiệm nguyên của $x_1 + x_2 + x_3 + x_4 = 100$ với $x_1, x_3, x_4 \ge 0$ và $x_2 > 5$.
+
+**Lời giải.** $x_2 \ge 6$. Đặt $y_2 = x_2 - 6 \ge 0$: $x_1 + y_2 + x_3 + x_4 = 94$. Theo [công thức vách ngăn](/subjects/mat3500-toan-roi-rac/chuong-3-cac-phuong-phap-dem/4-dinh-ly-da-thuc):
+$$
+\binom{94 + 3}{3} = \binom{97}{3} = \frac{97 \cdot 96 \cdot 95}{6} = 147440
+$$
+
+**Bài 9.** Tìm số tập con cấp chẵn và số tập con cấp lẻ của $\{1, \dots, n\}$, $n \ge 1$.
+
+**Lời giải.** Ánh xạ $A \mapsto A \mathbin{\triangle} \{1\}$ (có 1 thì bỏ, không có thì thêm) là song ánh giữa hai loại, vì cấp thay đổi đúng 1. Mỗi loại có $2^{n-1}$ tập. Với $n = 0$: 1 tập chẵn, 0 tập lẻ.
+
+**▸ NGUYÊN LÝ DIRICHLET**
+
+**Bài 10.** $X$ là tập số tự nhiên, $B_1 \ne B_2$ là hai tập con có cùng tổng. Chứng minh có hai tập con **rời nhau** cùng tổng.
+
+**Lời giải.** Bỏ phần chung: $B_1' = B_1 \setminus B_2$, $B_2' = B_2 \setminus B_1$. Hai tập rời nhau. Tổng của mỗi tập đều giảm đúng tổng của $B_1 \cap B_2$ nên vẫn bằng nhau.
+
+Nếu các số đều dương thì cả hai tập khác rỗng: $B_1 \ne B_2$ nên có ít nhất một tập khác rỗng, tổng của nó dương, nên tập kia cũng khác rỗng.
+
+**Bài 11.** Chứng minh mọi tập 10 số phân biệt trong $\{1, \dots, 100\}$ có hai tập con khác rỗng, rời nhau, cùng tổng.
+
+**Lời giải.** Có $2^{10} - 1 = 1023$ tập con khác rỗng. Tổng nhiều nhất $91 + 92 + \dots + 100 = 955$, nên có nhiều nhất 955 giá trị. $1023 > 955$, theo Dirichlet có hai tập con khác nhau cùng tổng. Áp dụng Bài 10.

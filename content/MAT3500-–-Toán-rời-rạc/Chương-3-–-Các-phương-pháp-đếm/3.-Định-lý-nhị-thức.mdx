@@ -1,0 +1,92 @@
+---
+title: "3. Định lý nhị thức"
+author: "Trần Đăng Quang Minh"
+description: "Định lý nhị thức chứng minh bằng quy nạp và bằng tổ hợp, số tập con cấp chẵn bằng số tập con cấp lẻ, đẳng thức Vandermonde, tổng bình phương."
+---
+
+**▸ ĐỊNH LÝ NHỊ THỨC**
+
+<Formula title="Định lý nhị thức">
+
+Với mọi số nguyên $n \ge 0$:
+$$
+(1 + x)^n = \sum_{k=0}^{n} \binom{n}{k} x^k
+$$
+Dạng hai biến:
+$$
+(x + y)^n = \sum_{k=0}^{n} \binom{n}{k} x^{k} y^{n-k}
+$$
+
+</Formula>
+
+**Chứng minh bằng quy nạp.**
+- $n = 1$: $1 + x = \binom10 + \binom11 x$, đúng.
+- Giả sử đúng với $n = t$. Khi đó
+$$
+(1+x)^{t+1} = (1 + x)\sum_{k=0}^{t} \binom{t}{k} x^k = \sum_{k=0}^{t} \binom{t}{k} x^k + \sum_{k=0}^{t} \binom{t}{k} x^{k+1}
+$$
+Tách số hạng đầu của tổng thứ nhất và số hạng cuối của tổng thứ hai, đổi chỉ số:
+$$
+= 1 + \sum_{k=1}^{t} \left[ \binom{t}{k} + \binom{t}{k-1} \right] x^k + x^{t+1} = 1 + \sum_{k=1}^{t} \binom{t+1}{k} x^k + x^{t+1}
+$$
+Bước cuối dùng công thức Pascal. Vậy đúng với $t + 1$. (đpcm)
+
+**Chứng minh bằng tổ hợp.** Khai triển $(1+x)(1+x)\cdots(1+x)$: mỗi thừa số chọn $1$ hoặc $x$. Số hạng $x^k$ xuất hiện mỗi khi chọn $x$ ở đúng $k$ thừa số, có $\binom{n}{k}$ cách. (đpcm)
+
+**▸ HAI HỆ QUẢ**
+
+<Formula title="Hệ quả">
+
+Cho $\lvert X \rvert = n \ge 1$.
+- Số tập con của $X$ là $2^n$:
+$$
+\sum_{k=0}^{n} \binom{n}{k} = 2^n
+$$
+- Số tập con cấp chẵn bằng số tập con cấp lẻ, và bằng $2^{n-1}$:
+$$
+\binom{n}{0} + \binom{n}{2} + \binom n4 + \cdots = \binom{n}{1} + \binom{n}{3} + \binom n5 + \cdots = 2^{n-1}
+$$
+
+</Formula>
+
+**Chứng minh.**
+- Thay $x = 1$ vào định lý nhị thức.
+- Thay $x = -1$: $0 = \binom{n}{0} - \binom{n}{1} + \binom{n}{2} - \cdots$, nên hai tổng bằng nhau. Tổng của chúng là $2^n$, nên mỗi tổng bằng $2^{n-1}$. (đpcm)
+
+**Cách khác (song ánh).** Cố định $a \in X$. Ánh xạ $A \mapsto A \triangle \{a\}$ (có $a$ thì bỏ, chưa có thì thêm) đổi tính chẵn lẻ của $|A|$ và là song ánh giữa hai loại.
+
+![Ghép cặp tập con cấp chẵn với tập con cấp lẻ bằng cách thêm hoặc bớt phần tử a](/content/MAT3500/C3/chan-le.svg)
+
+**▸ ĐẲNG THỨC VANDERMONDE**
+
+<Formula title="Vandermonde và tổng bình phương">
+
+$$
+\binom{m+n}{r} = \sum_{i=0}^{r} \binom{m}{i}\binom{n}{r-i}
+$$
+
+$$
+\sum_{i=0}^{n} \binom{n}{i}^2 = \binom{2n}{n}
+$$
+
+</Formula>
+
+**Chứng minh.** Chọn $r$ người từ $m$ nam và $n$ nữ. Tính theo số nam $i$: có $\binom mi$ cách chọn nam, $\binom{n}{r-i}$ cách chọn nữ. Cộng theo $i$ được đẳng thức đầu.
+
+Lấy $m = r = n$ và dùng $\binom{n}{n-i} = \binom ni$ được đẳng thức sau. (đpcm)
+
+**Hình minh họa:** số đường đi từ góc dưới trái đến góc trên phải của lưới $n \times n$ (chỉ sang phải hoặc lên) là $\binom{2n}{n}$. Mỗi đường đi cắt đường chéo phụ tại đúng một điểm. Số đường đi qua điểm thứ $i$ là $\binom ni \cdot \binom ni$.
+
+![Đường đi trên lưới 4 x 4, đếm theo điểm cắt đường chéo: 1 + 16 + 36 + 16 + 1 = 70](/content/MAT3500/C3/duong-di-luoi.svg)
+
+**▸ VÍ DỤ**
+
+**Ví dụ 1.** Hệ số của $x^5$ trong $(2x - 3)^8$: $\ \binom85 \cdot 2^5 \cdot (-3)^3 = 56 \cdot 32 \cdot (-27) = -48384$.
+
+**Ví dụ 2.** Tính $\sum_{k=0}^n k \binom nk$. Đạo hàm hai vế $(1+x)^n = \sum \binom nk x^k$ rồi thay $x = 1$: tổng bằng $n 2^{n-1}$.
+
+**Ví dụ 3.** $\sum_{k=0}^n 2^k \binom nk = 3^n$, thay $x = 2$.
+
+**▸ ⚠️ LƯU Ý**
+
+Với $n = 0$ thì hệ quả thứ hai sai: tập rỗng có 1 tập con cấp chẵn, 0 tập con cấp lẻ.

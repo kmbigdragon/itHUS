@@ -1,0 +1,63 @@
+---
+title: "5. Định lý năm màu"
+author: "Trần Đăng Quang Minh"
+description: "Tô màu bản đồ và đồ thị phẳng, định lý sáu màu, chứng minh định lý năm màu bằng chuỗi Kempe, định lý bốn màu và ví dụ."
+---
+
+**▸ TÔ MÀU BẢN ĐỒ**
+
+Hai nước có chung đường biên phải khác màu. Lấy mỗi nước là một đỉnh, nối hai nước có chung biên thì được một đồ thị phẳng. Tô bản đồ chính là tô màu đỉnh đồ thị phẳng.
+
+![Một bản đồ 6 vùng, đồ thị phẳng tương ứng và cách tô bốn màu](/content/MAT3500/C12/ban-do.svg)
+
+<Formula title="Định lý bốn màu (Appel và Haken, 1976)">
+
+Mọi đồ thị phẳng tô được bằng 4 màu.
+
+</Formula>
+
+Chứng minh phải dùng máy tính kiểm tra rất nhiều trường hợp. Dưới đây là hai kết quả yếu hơn chứng minh được bằng tay.
+
+**▸ ĐỊNH LÝ SÁU MÀU**
+
+<Formula title="Định lý">
+
+Mọi đồ thị phẳng tô được bằng 6 màu.
+
+</Formula>
+
+**Chứng minh.** Quy nạp theo $n$. $n \le 6$ hiển nhiên. Với $n > 6$, có đỉnh $v$ với $d(v) \le 5$ ([Số cạnh của đồ thị phẳng](/subjects/mat3500-toan-roi-rac/chuong-12-do-thi-phang-va-to-mau/3-so-canh-cua-do-thi-phang)). $G - v$ phẳng nên tô được bằng 6 màu. Các hàng xóm của $v$ dùng nhiều nhất 5 màu, còn ít nhất 1 màu cho $v$. (đpcm)
+
+**▸ ĐỊNH LÝ NĂM MÀU**
+
+<Formula title="Định lý (Heawood)">
+
+Mọi đồ thị phẳng tô được bằng 5 màu.
+
+</Formula>
+
+**Chứng minh.** Quy nạp theo $n$. $n \le 5$ hiển nhiên. Với $n > 5$, lấy đỉnh $v$ có $d(v) \le 5$ và tô $G - v$ bằng 5 màu.
+
+- **Trường hợp dễ:** các hàng xóm của $v$ dùng không quá 4 màu. Tô $v$ bằng màu còn lại.
+- **Trường hợp khó:** $v$ có đúng 5 hàng xóm $v_1, \dots, v_5$ (xếp theo vòng quanh $v$), $v_i$ có màu $i$, đủ 5 màu.
+
+**Chuỗi Kempe.** Gọi $G_{13}$ là đồ thị con cảm sinh trên các đỉnh màu 1 và màu 3 của $G - v$. Xét thành phần liên thông $H$ của $G_{13}$ chứa $v_1$.
+- **Nếu $v_3 \notin H$:** đổi màu 1 với màu 3 trong $H$. Vẫn là cách tô đúng, vì mọi đỉnh màu 1 hoặc 3 kề với $H$ đều đã ở trong $H$. Bây giờ $v_1$ có màu 3, không hàng xóm nào của $v$ có màu 1. Tô $v$ màu 1.
+- **Nếu $v_3 \in H$:** có đường đi từ $v_1$ đến $v_3$ chỉ gồm màu 1 và 3. Cùng với $v$, nó tạo thành chu trình $C$. Vì $v_2$ và $v_4$ nằm xen kẽ quanh $v$, một đỉnh ở **trong** $C$, một đỉnh ở **ngoài** $C$. Theo định lý Jordan, đường đi từ $v_2$ đến $v_4$ chỉ gồm màu 2 và 4 phải đi qua một đỉnh của $C$, nhưng $C$ chỉ có màu 1, 3 và đỉnh $v$. Vậy không có đường như thế: $v_4$ không thuộc thành phần của $G_{24}$ chứa $v_2$. Đổi màu 2 với 4 trong thành phần đó, rồi tô $v$ màu 2. (đpcm)
+
+![Chuỗi Kempe màu 1 và 3 nối v1 với v3, ngăn cách v2 với v4](/content/MAT3500/C12/kempe.svg)
+
+**▸ VÌ SAO KHÔNG LÀM ĐƯỢC VỚI 4 MÀU**
+
+Với 4 màu, đỉnh $v$ có thể có bậc 5 mà các hàng xóm dùng đủ 4 màu, một màu lặp lại. Phải đổi màu hai chuỗi cùng lúc, và hai chuỗi có thể cản trở nhau. Kempe (1879) đã nhầm ở đúng chỗ này, 11 năm sau Heawood mới phát hiện.
+
+**▸ VÍ DỤ**
+
+**Ví dụ 1.** $K_4$ phẳng và cần 4 màu, nên không thể có "định lý ba màu". Đồ thị phẳng **không có tam giác** thì tô được bằng 3 màu (Grötzsch).
+
+**Ví dụ 2.** Bản đồ tạo bởi các đường thẳng vẽ trên mặt phẳng tô được bằng 2 màu. Quy nạp theo số đường thẳng: thêm một đường, đổi màu mọi miền ở **một phía** của đường đó.
+
+**▸ ⚠️ LƯU Ý**
+
+- Trong chứng minh năm màu, bước dùng định lý Jordan là bước dùng đến tính **phẳng**.
+- Hai nước chỉ chạm nhau tại **một điểm** thì không tính là chung biên.

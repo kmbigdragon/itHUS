@@ -1,0 +1,79 @@
+---
+title: "3. Số chiều VC"
+author: "Trần Đăng Quang Minh"
+description: "Tập bị phá vỡ, số chiều VC của một họ tập hợp, cách chứng minh chặn trên và chặn dưới, bổ đề Sauer Shelah có chứng minh đầy đủ."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+Cho tập $X$ và họ $\mathcal{F}$ các tập con của $X$.
+
+<Formula title="Phá vỡ và số chiều VC">
+
+Tập hữu hạn $S \subseteq X$ **bị phá vỡ** (shattered) bởi $\mathcal{F}$ nếu **mọi** tập con $T \subseteq S$ đều cắt ra được:
+$$
+\forall\, T \subseteq S\ \ \exists\, F \in \mathcal{F}:\quad F \cap S = T
+$$
+**Số chiều VC** (Vapnik – Chervonenkis) của $\mathcal{F}$, ký hiệu $\operatorname{VC}(\mathcal{F})$, là cấp lớn nhất của một tập bị phá vỡ. Nếu có tập lớn tùy ý bị phá vỡ thì $\operatorname{VC}(\mathcal{F}) = \infty$.
+
+</Formula>
+
+**Dạng hàm:** nếu $\mathcal{F}$ là họ các hàm $f: X \to \{-1, +1\}$ thì $S$ bị phá vỡ khi mọi cách gán nhãn $\pm 1$ cho các điểm của $S$ đều do một $f \in \mathcal{F}$ tạo ra. Hai dạng là một, coi $F = \{x : f(x) = +1\}$.
+
+**▸ CÁCH CHỨNG MINH $\operatorname{VC}(\mathcal{F}) = d$**
+
+<Formula title="Hai việc phải làm">
+
+- **$\operatorname{VC} \ge d$:** chỉ ra **một** tập $d$ điểm bị phá vỡ (kiểm tra đủ $2^d$ tập con).
+- **$\operatorname{VC} \le d$:** chứng minh **mọi** tập $d + 1$ điểm đều không bị phá vỡ (với mỗi tập, chỉ ra một tập con không cắt ra được).
+
+</Formula>
+
+**Ví dụ 1.** $X = \mathbb{R}$, $\mathcal{F}$ là họ các khoảng đóng $[a, b]$. Khi đó $\operatorname{VC}(\mathcal{F}) = 2$.
+- $\ge 2$: tập $\{1, 3\}$ bị phá vỡ, xem hình.
+- $\le 2$: với ba điểm $x < y < z$, không khoảng nào chứa $x, z$ mà không chứa $y$.
+
+![Bốn khoảng cắt ra bốn tập con của hai điểm, và ba điểm không cắt ra được cặp ngoài cùng](/content/MAT3500/C7/vc-khoang.svg)
+
+**Ví dụ 2.** $\mathcal{F}$ là họ các tia $[a, +\infty)$ trên $\mathbb{R}$. $\operatorname{VC} = 1$: với $x < y$, không tia nào chứa $x$ mà không chứa $y$.
+
+**Ví dụ 3.** $\mathcal{F}$ hữu hạn thì $\operatorname{VC}(\mathcal{F}) \le \log_2 |\mathcal{F}|$, vì phá vỡ $d$ điểm cần ít nhất $2^d$ tập khác nhau.
+
+**Ví dụ 4.** $\mathcal{F}$ là họ mọi đa giác lồi trong mặt phẳng: $\operatorname{VC} = \infty$. Lấy $d$ điểm trên một đường tròn, đa giác lồi có đỉnh là các điểm của $T$ cắt ra đúng $T$.
+
+**▸ BỔ ĐỀ SAUER – SHELAH**
+
+Số chiều VC nhỏ thì họ không thể có nhiều tập.
+
+<Formula title="Bổ đề Sauer – Shelah">
+
+Cho $\lvert X \rvert = n$ và $\operatorname{VC}(\mathcal{F}) = d$. Khi đó
+$$
+|\mathcal{F}| \le \sum_{i=0}^{d} \binom{n}{i} = O(n^d)
+$$
+
+</Formula>
+
+Chứng minh kết quả mạnh hơn:
+
+**Mệnh đề (Pajor).** Số tập con của $X$ bị $\mathcal{F}$ phá vỡ **ít nhất** là $|\mathcal{F}|$.
+
+**Chứng minh.** Quy nạp theo $|\mathcal{F}|$. Nếu $|\mathcal{F}| = 1$ thì $\varnothing$ bị phá vỡ, đúng. Giả sử $|\mathcal{F}| \ge 2$. Có $x \in X$ thuộc một số tập của $\mathcal{F}$ nhưng không thuộc tất cả. Đặt
+$$
+\mathcal{F}_0 = \{A \in \mathcal{F} : x \notin A\}, \qquad \mathcal{F}_1 = \{A \setminus \{x\} : A \in \mathcal{F},\ x \in A\}
+$$
+Cả hai khác rỗng, nhỏ hơn $\mathcal{F}$ và $|\mathcal{F}_0| + |\mathcal{F}_1| = |\mathcal{F}|$. Theo giả thiết quy nạp, $\mathcal{F}_i$ phá vỡ ít nhất $|\mathcal{F}_i|$ tập, và các tập này không chứa $x$.
+- $S$ bị phá vỡ bởi **một** trong hai họ: $S$ bị $\mathcal{F}$ phá vỡ.
+- $S$ bị phá vỡ bởi **cả hai** họ: cả $S$ và $S \cup \{x\}$ đều bị $\mathcal{F}$ phá vỡ.
+
+Vậy $\mathcal{F}$ phá vỡ ít nhất $|\mathcal{F}_0| + |\mathcal{F}_1| = |\mathcal{F}|$ tập. (đpcm)
+
+Từ đó suy ra bổ đề Sauer – Shelah: mọi tập bị phá vỡ có cấp $\le d$, mà chỉ có $\sum_{i \le d} \binom ni$ tập như vậy.
+
+**Ý nghĩa trong học máy:** số chiều VC đo độ phức tạp của một lớp mô hình. Số chiều VC hữu hạn thì mô hình học được từ hữu hạn mẫu.
+
+**▸ ⚠️ LƯU Ý**
+
+- $\operatorname{VC} \ge d$ chỉ cần **một** tập $d$ điểm thuận lợi, không cần mọi tập $d$ điểm.
+- $\operatorname{VC} \le d$ phải xét **mọi** vị trí của $d + 1$ điểm, kể cả thẳng hàng.
+- Đừng quên tập con $T = \varnothing$.

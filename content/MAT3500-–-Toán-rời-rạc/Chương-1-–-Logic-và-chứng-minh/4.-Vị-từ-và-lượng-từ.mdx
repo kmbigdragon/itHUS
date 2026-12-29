@@ -1,0 +1,79 @@
+---
+title: "4. Vị từ và lượng từ"
+author: "Trần Đăng Quang Minh"
+description: "Vị từ, lượng từ với mọi và tồn tại, cách phủ định mệnh đề có lượng từ, đổi chỗ lượng từ và ví dụ dịch câu văn sang ký hiệu logic."
+---
+
+**▸ VỊ TỪ**
+
+<Formula title="Định nghĩa: Vị từ">
+
+**Vị từ** $P(x, y, \dots)$ là phát biểu phụ thuộc các biến $x, y, \dots$ lấy giá trị trong miền xác định cho trước. Khi thay giá trị cụ thể vào biến, ta được một mệnh đề.
+
+</Formula>
+
+**Ví dụ:** $P(n)$: "$n$ là số nguyên tố". $P(5)$ đúng, $P(6)$ sai.
+
+**▸ LƯỢNG TỪ**
+
+<Formula title="Hai lượng từ">
+
+- $\forall x\, P(x)$: "với mọi $x$, $P(x)$". Đúng khi $P(x)$ đúng tại **mọi** $x$ trong miền.
+- $\exists x\, P(x)$: "tồn tại $x$ để $P(x)$". Đúng khi $P(x)$ đúng tại **ít nhất một** $x$.
+
+</Formula>
+
+Thêm: $\exists!\, x\, P(x)$ nghĩa là có **đúng một** $x$.
+
+- Muốn bác bỏ $\forall x\, P(x)$, chỉ cần **một** phản ví dụ.
+- Muốn chứng minh $\exists x\, P(x)$, chỉ cần chỉ ra **một** $x$ thỏa mãn.
+
+<Formula title="Phủ định lượng từ">
+
+$$
+\neg \forall x\, P(x) \;\Leftrightarrow\; \exists x\, \neg P(x)
+\qquad\qquad
+\neg \exists x\, P(x) \;\Leftrightarrow\; \forall x\, \neg P(x)
+$$
+
+</Formula>
+
+![Bốn mệnh đề có lượng từ minh họa trên lưới các phần tử thỏa mãn và không thỏa mãn P](/content/MAT3500/C1/luong-tu.svg)
+
+**Cách phủ định câu có nhiều lượng từ:** đi từ trái sang phải, đổi $\forall \leftrightarrow \exists$, rồi phủ định phần vị từ cuối cùng.
+
+**Ví dụ 1.** Dãy $(a_n)$ hội tụ về $L$:
+$$
+\forall \varepsilon > 0\ \exists N\ \forall n \ge N:\ |a_n - L| < \varepsilon
+$$
+Dãy $(a_n)$ **không** hội tụ về $L$:
+$$
+\exists \varepsilon > 0\ \forall N\ \exists n \ge N:\ |a_n - L| \ge \varepsilon
+$$
+
+**▸ THỨ TỰ LƯỢNG TỪ**
+
+Đổi chỗ hai lượng từ **cùng loại** thì được. Khác loại thì **không**:
+$$
+\exists y\, \forall x\, P(x, y) \;\Rightarrow\; \forall x\, \exists y\, P(x, y)
+$$
+Chiều ngược lại sai.
+
+**Ví dụ 2.** Trên $\mathbb{Z}$, $P(x, y)$: "$x + y = 0$".
+- $\forall x\, \exists y\, P(x, y)$ đúng: lấy $y = -x$.
+- $\exists y\, \forall x\, P(x, y)$ sai: không có một $y$ dùng chung cho mọi $x$.
+
+**▸ QUY TẮC VỚI $\wedge$ VÀ $\vee$**
+
+- $\forall x\,(P(x) \wedge Q(x)) \Leftrightarrow \forall x\, P(x) \wedge \forall x\, Q(x)$
+- $\exists x\,(P(x) \vee Q(x)) \Leftrightarrow \exists x\, P(x) \vee \exists x\, Q(x)$
+- $\forall x\, P(x) \vee \forall x\, Q(x) \Rightarrow \forall x\,(P(x) \vee Q(x))$, chỉ một chiều.
+- $\exists x\,(P(x) \wedge Q(x)) \Rightarrow \exists x\, P(x) \wedge \exists x\, Q(x)$, chỉ một chiều.
+
+**Phản ví dụ cho chiều ngược lại:** trên $\mathbb{N}$, $P$: "chẵn", $Q$: "lẻ". Mọi số đều chẵn hoặc lẻ, nhưng không phải mọi số đều chẵn, cũng không phải mọi số đều lẻ.
+
+**▸ ⚠️ LƯU Ý**
+
+- "Mọi sinh viên đều chăm" viết là $\forall x\,(S(x) \to C(x))$, dùng $\to$.
+- "Có sinh viên chăm" viết là $\exists x\,(S(x) \wedge C(x))$, dùng $\wedge$.
+- Nếu miền là tập rỗng thì $\forall x\, P(x)$ đúng, $\exists x\, P(x)$ sai.

@@ -1,0 +1,154 @@
+---
+title: "3. Quy tắc suy diễn"
+author: "Trần Đăng Quang Minh"
+description: "Quy tắc suy diễn trong logic mệnh đề: modus ponens, modus tollens, tam đoạn luận, cách kiểm tra một lập luận đúng hay sai kèm ví dụ."
+---
+
+**▸ LẬP LUẬN ĐÚNG**
+
+<Formula title="Định nghĩa: Quy tắc suy diễn">
+
+Từ các **tiền đề** $p_1, p_2, \dots, p_n$ rút ra **kết luận** $q$. Lập luận là **đúng** nếu
+$$
+(p_1 \wedge p_2 \wedge \dots \wedge p_n) \to q
+$$
+là hằng đúng.
+
+</Formula>
+
+Lập luận đúng không có nghĩa kết luận đúng trong thực tế. Nó chỉ nói: **nếu** mọi tiền đề đúng thì kết luận đúng.
+
+**▸ CÁC QUY TẮC CƠ BẢN**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tên quy tắc</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tiền đề</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết luận</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Modus ponens** (khẳng định)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p \to q,\ \ p$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$q$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">**Modus tollens** (phủ định)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p \to q,\ \ \neg q$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\neg p$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tam đoạn luận (bắc cầu)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p \to q,\ \ q \to r$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p \to r$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Tam đoạn luận tuyển</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p \vee q,\ \ \neg p$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$q$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cộng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p \vee q$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Rút gọn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p \wedge q$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hội</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p,\ \ q$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p \wedge q$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Phân giải</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p \vee q,\ \ \neg p \vee r$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$q \vee r$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mâu thuẫn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\neg p \to 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chia trường hợp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p \to r,\ \ q \to r$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(p \vee q) \to r$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ VÍ DỤ**
+
+Biết rằng:
+- Nếu trời mưa ($m$) thì An ở nhà ($n$).
+- Nếu An ở nhà thì An học bài ($h$).
+- An không học bài.
+- Trời mưa hoặc trời nắng ($s$).
+
+Kết luận: trời nắng.
+
+![Chuỗi suy diễn bốn bước từ các tiền đề tới kết luận trời nắng](/content/MAT3500/C1/chuoi-suy-dien.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mệnh đề</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lý do</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$m \to n,\ n \to h$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tiền đề</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$m \to h$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bắc cầu từ bước 1</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\neg h$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tiền đề</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\neg m$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Modus tollens từ 2 và 3</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$m \vee s$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tiền đề</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$s$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tam đoạn luận tuyển từ 4 và 5</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ KIỂM TRA MỘT LẬP LUẬN**
+
+- **Muốn chứng minh đúng:** lập bảng chân trị, hoặc đi từng bước bằng các quy tắc ở trên.
+- **Muốn chỉ ra sai:** tìm một bộ chân trị làm mọi tiền đề đúng mà kết luận sai (phản ví dụ).
+
+**Ví dụ:** từ $p \to q$ và $q$ suy ra $p$. Lập luận này **sai**: lấy $p = 0, q = 1$ thì hai tiền đề đúng, kết luận sai.
+
+**▸ ⚠️ LƯU Ý**
+
+Hai lỗi suy luận hay gặp:
+- **Khẳng định hệ quả:** $p \to q,\ q \Rightarrow p$. Sai.
+- **Phủ định giả thiết:** $p \to q,\ \neg p \Rightarrow \neg q$. Sai.

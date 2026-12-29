@@ -1,0 +1,106 @@
+---
+title: "2. Thuật toán tìm kiếm và độ phức tạp"
+author: "Trần Đăng Quang Minh"
+description: "Khái niệm thuật toán, các đặc trưng, tìm kiếm tuyến tính và tìm kiếm nhị phân, cách đếm số phép toán và đánh giá độ phức tạp xấu nhất."
+---
+
+**▸ THUẬT TOÁN**
+
+<Formula title="Định nghĩa">
+
+**Thuật toán** là dãy hữu hạn các bước rõ ràng, thực hiện được, biến dữ liệu vào thành kết quả ra.
+
+</Formula>
+
+**Đặc trưng:** có đầu vào và đầu ra; mỗi bước **xác định**, không mơ hồ; **hữu hạn**, luôn dừng; **đúng** với mọi đầu vào hợp lệ; **tổng quát**, dùng cho cả lớp bài toán.
+
+**▸ ĐỘ PHỨC TẠP**
+
+**Độ phức tạp thời gian** là số phép toán cơ bản (so sánh, cộng, gán) theo kích thước đầu vào $n$. Thường xét **trường hợp xấu nhất** và viết bằng ký hiệu $O$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Độ phức tạp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tên</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hằng số</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Truy cập phần tử mảng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(\log n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Logarit</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tìm kiếm nhị phân, thuật toán Euclid</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tuyến tính</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tìm kiếm tuyến tính</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n \log n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sắp xếp trộn</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n^2)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bậc hai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sắp xếp nổi bọt</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(2^n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hàm mũ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Duyệt mọi tập con</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n!)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Giai thừa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Duyệt mọi hoán vị</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ TÌM KIẾM TUYẾN TÍNH**
+
+Tìm $x$ trong dãy $a_1, \dots, a_n$: so sánh lần lượt với từng phần tử. Xấu nhất $n$ lần so sánh: $O(n)$.
+
+**▸ TÌM KIẾM NHỊ PHÂN**
+
+Dãy phải **đã sắp tăng**.
+- **Bước 1:** $l = 1$, $r = n$.
+- **Bước 2:** Nếu $l > r$: không có $x$, dừng.
+- **Bước 3:** $m = \lfloor (l + r)/2 \rfloor$. Nếu $a_m = x$: trả về $m$.
+- **Bước 4:** Nếu $a_m < x$: $l = m + 1$. Ngược lại: $r = m - 1$. Quay lại Bước 2.
+
+**Minh họa:** tìm $x = 67$ trong dãy 12 số.
+
+![Các bước tìm kiếm nhị phân số 67 trong dãy 12 số đã sắp xếp](/content/MAT3500/C4/tim-kiem-nhi-phan.svg)
+
+<Formula title="Số lần lặp">
+
+Mỗi lần lặp, đoạn cần tìm còn lại không quá một nửa. Số lần lặp nhiều nhất là
+$$
+\lfloor \log_2 n \rfloor + 1 = O(\log n)
+$$
+
+</Formula>
+
+Với $n = 10^6$: tuyến tính cần tới $1\,000\,000$ lần so sánh, nhị phân chỉ cần 20 lần.
+
+**▸ CÁCH ĐÁNH GIÁ NHANH**
+
+- Các bước nối tiếp: lấy $\max$.
+- Vòng lặp $n$ lần, thân $O(f)$: $O(n f)$.
+- Hai vòng lặp lồng nhau $i < j$: $\binom n2 = O(n^2)$.
+- Mỗi lần giảm còn một nửa: $O(\log n)$.
+
+**▸ ⚠️ LƯU Ý**
+
+Tìm kiếm nhị phân trên dãy chưa sắp xếp cho kết quả sai. Nếu chỉ tìm một lần thì sắp xếp trước rồi tìm nhị phân, $O(n \log n)$, còn chậm hơn tìm tuyến tính.

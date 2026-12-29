@@ -1,0 +1,103 @@
+---
+title: "6. Tập độc lập và định lý Turán"
+author: "Trần Đăng Quang Minh"
+description: "Tập độc lập, số độc lập, phủ đỉnh, chặn n/(Δ+1) và Caro Wei, định lý Mantel về đồ thị không có tam giác, đồ thị Turán và định lý Turán."
+---
+
+**▸ TẬP ĐỘC LẬP**
+
+<Formula title="Tập độc lập">
+
+- $S \subseteq V$ là **tập độc lập** nếu không có hai đỉnh nào trong $S$ kề nhau.
+- $\alpha(G)$: cấp của tập độc lập lớn nhất.
+- $\omega(G)$: cấp của **clique** (tập đỉnh đôi một kề nhau) lớn nhất. $\omega(G) = \alpha(\overline G)$.
+
+</Formula>
+
+**Ví dụ 1.** $\alpha(K_n) = 1$, $\alpha(K_{r,s}) = \max(r, s)$, $\alpha(C_n) = \lfloor n/2 \rfloor$, $\alpha(P_n) = \lceil n/2 \rceil$.
+
+![Tập độc lập lớn nhất của C7, của K2,3 và của đồ thị Petersen](/content/MAT3500/C12/doc-lap.svg)
+
+**Phủ đỉnh:** tập $K$ sao cho mọi cạnh có ít nhất một đầu trong $K$. $S$ độc lập khi và chỉ khi $V \setminus S$ là phủ đỉnh. Vậy phủ đỉnh nhỏ nhất có cấp $n - \alpha(G)$.
+
+**▸ CHẶN DƯỚI CHO TẬP ĐỘC LẬP**
+
+<Formula title="Mệnh đề">
+
+$$
+\alpha(G) \ge \frac{n}{\Delta(G) + 1}
+$$
+
+</Formula>
+
+**Chứng minh.** Chọn một đỉnh vào $S$, xóa nó và các hàng xóm. Mỗi lần xóa nhiều nhất $\Delta + 1$ đỉnh, nên chọn được ít nhất $\frac{n}{\Delta + 1}$ lần. (đpcm)
+
+<Formula title="Định lý (Caro - Wei)">
+
+$$
+\alpha(G) \ge \sum_{v \in V} \frac{1}{d(v) + 1}
+$$
+
+</Formula>
+
+**Chứng minh ([phương pháp xác suất](/subjects/mat3500-toan-roi-rac/chuong-8-phuong-phap-xac-suat/2-phuong-phap-xac-suat)).** Xếp ngẫu nhiên các đỉnh thành một hàng, $n!$ thứ tự đều nhau. $S$ gồm các đỉnh $v$ đứng **trước mọi hàng xóm** của nó.
+- $S$ độc lập: nếu $uv$ là cạnh thì đỉnh đứng sau không thuộc $S$.
+- $P(v \in S) = \dfrac{1}{d(v) + 1}$: trong $d(v) + 1$ đỉnh gồm $v$ và các hàng xóm, $v$ đứng đầu.
+
+Vậy $\mathbb{E}|S| = \sum_v \frac{1}{d(v) + 1}$, có một thứ tự đạt ít nhất giá trị này. (đpcm)
+
+**▸ ĐỒ THỊ KHÔNG CÓ TAM GIÁC**
+
+<Formula title="Định lý (Mantel)">
+
+Đồ thị $n$ đỉnh không có tam giác có nhiều nhất $\left\lfloor \dfrac{n^2}{4} \right\rfloor$ cạnh.
+
+</Formula>
+
+**Chứng minh.** Với mỗi cạnh $uv$: $N(u) \cap N(v) = \emptyset$ nên $d(u) + d(v) \le n$. Cộng theo mọi cạnh:
+$$
+\sum_{uv \in E} (d(u) + d(v)) = \sum_{v} d(v)^2 \le mn
+$$
+(mỗi $d(v)$ xuất hiện $d(v)$ lần). Theo bất đẳng thức Cauchy - Schwarz:
+$$
+\sum_v d(v)^2 \ge \frac{\left( \sum_v d(v) \right)^2}{n} = \frac{4m^2}{n}
+$$
+Vậy $\frac{4m^2}{n} \le mn$, suy ra $m \le \frac{n^2}{4}$. (đpcm)
+
+**Dấu bằng:** $K_{\lfloor n/2 \rfloor, \lceil n/2 \rceil}$.
+
+**Ví dụ 2.** Nhóm 20 người có 101 cặp quen nhau. Vì $101 > \frac{20^2}{4} = 100$, chắc chắn có 3 người đôi một quen nhau.
+
+**▸ ĐỊNH LÝ TURÁN**
+
+**Đồ thị Turán $T(n, r)$:** chia $n$ đỉnh thành $r$ phần đều nhau nhất có thể (chênh nhau nhiều nhất 1), nối mọi cặp đỉnh khác phần. $T(n, r)$ không chứa $K_{r+1}$, vì $r + 1$ đỉnh có hai đỉnh cùng phần.
+
+<Formula title="Định lý (Turán)">
+
+Đồ thị $n$ đỉnh không chứa $K_{r+1}$ có nhiều nhất
+$$
+\left( 1 - \frac1r \right) \frac{n^2}{2}
+$$
+cạnh. Nhiều cạnh nhất đạt được tại $T(n, r)$.
+
+</Formula>
+
+**Chứng minh chặn trên.** Quy nạp theo $n$. $n \le r$: $\binom n2 = \left(1 - \frac1n\right)\frac{n^2}{2} \le \left(1 - \frac1r\right)\frac{n^2}{2}$. Với $n > r$, lấy $G$ nhiều cạnh nhất không chứa $K_{r+1}$. $G$ chứa $K_r$ (nếu không thì thêm cạnh được). Gọi $A$ là $r$ đỉnh của $K_r$ đó, $B$ là các đỉnh còn lại. Đếm cạnh:
+- Trong $A$: $\binom r2$.
+- Giữa $A$ và $B$: mỗi đỉnh của $B$ kề nhiều nhất $r - 1$ đỉnh của $A$, nếu không sẽ có $K_{r+1}$. Tổng $\le (r-1)(n-r)$.
+- Trong $B$: theo quy nạp $\le \frac{r-1}{2r}(n-r)^2$.
+$$
+m \le \frac{r-1}{2r} \left( r^2 + 2r(n-r) + (n-r)^2 \right) = \frac{r-1}{2r}\, n^2
+$$
+(đpcm)
+
+![Đồ thị Turán T(7, 3) với ba phần 3, 2, 2 đỉnh và 16 cạnh](/content/MAT3500/C12/turan.svg)
+
+**Ví dụ 3.** $T(7, 3)$ có các phần 3, 2, 2: số cạnh $3 \cdot 2 + 3 \cdot 2 + 2 \cdot 2 = 16$. Chặn cho $\frac23 \cdot \frac{49}{2} \approx 16{,}3$.
+
+Mantel là trường hợp $r = 2$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Tập độc lập **cực đại** (không thêm được đỉnh nào) khác tập độc lập **lớn nhất**.
+- Turán nói về **số cạnh** đủ để chắc chắn có $K_{r+1}$. Đồ thị ít cạnh hơn vẫn có thể chứa $K_{r+1}$.

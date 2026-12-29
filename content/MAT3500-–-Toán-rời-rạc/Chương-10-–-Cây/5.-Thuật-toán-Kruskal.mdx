@@ -1,0 +1,169 @@
+---
+title: "5. Thuật toán Kruskal"
+author: "Trần Đăng Quang Minh"
+description: "Thuật toán Kruskal chọn cạnh nhẹ nhất không tạo chu trình, ví dụ từng bước, chứng minh trả về cây bao trùm nhỏ nhất, so sánh với Prim."
+---
+
+**▸ THUẬT TOÁN**
+
+<Formula title="Kruskal(G)">
+
+- **Bước 1:** Sắp xếp các cạnh theo trọng số **tăng dần** $e_1, e_2, \dots, e_m$. Đặt $F = \emptyset$.
+- **Bước 2:** Lần lượt xét $e_1, e_2, \dots$ Nếu thêm $e_i$ vào $F$ **không tạo chu trình** thì thêm.
+- **Bước 3:** Dừng khi $F$ có $n - 1$ cạnh.
+
+</Formula>
+
+**Kiểm tra chu trình:** $e = uv$ tạo chu trình khi và chỉ khi $u$ và $v$ đang cùng thành phần liên thông của $(V, F)$.
+
+**▸ VÍ DỤ**
+
+Cùng đồ thị với bài [Cây bao trùm nhỏ nhất và thuật toán Prim](/subjects/mat3500-toan-roi-rac/chuong-10-cay/4-cay-bao-trum-nho-nhat-va-thuat-toan-prim).
+
+![Các cạnh được Kruskal chọn theo thứ tự trọng số tăng dần, tổng 42](/content/MAT3500/C10/kruskal.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cạnh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trọng số</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Quyết định</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Các thành phần sau đó</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$ce$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chọn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{c,e\}$, $a$, $b$, $d$, $f$, $g$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$ad$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chọn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{a,d\}$, $\{c,e\}$, $b$, $f$, $g$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$df$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chọn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{a,d,f\}$, $\{c,e\}$, $b$, $g$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$ab$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chọn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{a,b,d,f\}$, $\{c,e\}$, $g$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$bc$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chọn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{a,b,c,d,e,f\}$, $g$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$bd$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bỏ, tạo chu trình $a\,b\,d$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$be$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bỏ, tạo chu trình $b\,c\,e$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$ef$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">11</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bỏ, tạo chu trình $e\,c\,b\,a\,d\,f$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$eg$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">12</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chọn, đủ 6 cạnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một thành phần</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+$$
+w = 4 + 5 + 6 + 7 + 8 + 12 = 42
+$$
+Các trọng số khác nhau nên MST là duy nhất, trùng với kết quả của Prim.
+
+**▸ TÍNH ĐÚNG ĐẮN**
+
+<Formula title="Định lý">
+
+Nếu $G$ liên thông thì Kruskal trả về cây bao trùm nhỏ nhất.
+
+</Formula>
+
+**Bước 1: kết quả là cây bao trùm.** $F$ không có chu trình theo cách chọn. Giả sử $(V, F)$ không liên thông. $G$ liên thông nên có cạnh $e$ nối hai thành phần khác nhau của $(V, F)$. Khi xét đến $e$, tập $F$ lúc đó còn nhỏ hơn, nên $e$ cũng nối hai thành phần khác nhau và không tạo chu trình. Vậy $e$ đã được chọn, mâu thuẫn.
+
+**Bước 2: trọng số nhỏ nhất.** Gọi $T$ là cây Kruskal trả về với các cạnh theo thứ tự được chọn $f_1, f_2, \dots, f_{n-1}$. Trong các MST, lấy $T^*$ chứa **nhiều cạnh đầu tiên nhất**: $f_1, \dots, f_k \in T^*$ với $k$ lớn nhất có thể. Giả sử $k < n - 1$, nên $f_{k+1} \notin T^*$.
+- Thêm $f_{k+1}$ vào $T^*$ tạo một chu trình $C$. $T$ không có chu trình nên $C$ có một cạnh $g \in T^* \setminus T$.
+- $w(g) \ge w(f_{k+1})$: vì $f_1, \dots, f_k, g$ cùng nằm trong $T^*$ nên không tạo chu trình. Nếu $g$ nhẹ hơn $f_{k+1}$ thì Kruskal đã xét $g$ trước $f_{k+1}$. Lúc đó $F \subseteq \{f_1, \dots, f_k\}$, thêm $g$ không tạo chu trình nên $g$ được chọn, trái với $g \notin T$.
+- Đặt $T' = T^* - g + f_{k+1}$. $T'$ là cây bao trùm, $w(T') \le w(T^*)$, nên $T'$ là MST và chứa $f_1, \dots, f_{k+1}$. Mâu thuẫn với cách chọn $k$.
+
+Vậy $k = n - 1$ và $T = T^*$ là MST. (đpcm)
+
+**▸ ĐỘ PHỨC TẠP**
+
+- Sắp xếp: $O(m \log m) = O(m \log n)$.
+- Kiểm tra thành phần bằng cấu trúc **hợp - tìm** (union-find): gần như $O(m)$.
+- Tổng: $O(m \log n)$.
+
+Cài đặt union-find có ở bài [thuật toán Kruskal](/subjects/mat3323-toi-uu-roi-rac/chuong-3-cay-bao-trum-nho-nhat/4-thuat-toan-kruskal) của môn Tối ưu rời rạc.
+
+**▸ SO SÁNH VỚI PRIM**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Prim</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kruskal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Trong khi chạy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">luôn là **một cây** lớn dần</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">là một **rừng**, các cây nhập dần</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chọn cạnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhẹ nhất đi ra khỏi cây</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhẹ nhất không tạo chu trình</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hợp với</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đồ thị dày</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đồ thị thưa, cạnh đã sắp sẵn</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ TÍNH DUY NHẤT**
+
+<Formula title="Mệnh đề">
+
+Nếu các trọng số đôi một khác nhau thì MST là **duy nhất**.
+
+</Formula>
+
+**Chứng minh.** Giả sử có hai MST $T_1 \ne T_2$. Gọi $e$ là cạnh nhẹ nhất trong các cạnh thuộc đúng một cây, giả sử $e \in T_1$. $T_2 + e$ có chu trình, trên đó có $g \in T_2 \setminus T_1$. $g$ cũng thuộc đúng một cây nên $w(g) > w(e)$. Cây $T_2 - g + e$ nhẹ hơn $T_2$, mâu thuẫn. (đpcm)
+
+**▸ ⚠️ LƯU Ý**
+
+- Khi làm bài, ghi cả các cạnh **bị bỏ** và lý do.
+- Có trọng số bằng nhau thì có thể có nhiều MST, nhưng tổng trọng số luôn như nhau.
+- Muốn cây bao trùm **lớn nhất**: sắp giảm dần, hoặc đổi dấu trọng số.

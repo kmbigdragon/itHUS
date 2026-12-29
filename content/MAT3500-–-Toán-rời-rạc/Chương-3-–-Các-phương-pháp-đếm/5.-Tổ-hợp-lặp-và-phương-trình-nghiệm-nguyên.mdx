@@ -1,0 +1,109 @@
+---
+title: "5. Tổ hợp lặp và phương trình nghiệm nguyên"
+author: "Trần Đăng Quang Minh"
+description: "Tổ hợp lặp, phương pháp sao và vạch, đếm nghiệm nguyên không âm của phương trình tổng, điều kiện chặn dưới, bảng các kiểu xếp bóng vào hộp."
+---
+
+**▸ BÀI TOÁN**
+
+Có bao nhiêu bộ số nguyên không âm $(x_1, \dots, x_n)$ thỏa mãn $x_1 + x_2 + \dots + x_n = k$?
+
+<Formula title="Sao và vạch">
+
+Số nghiệm nguyên **không âm** của $x_1 + \dots + x_n = k$ là
+$$
+\binom{n + k - 1}{n - 1} = \binom{n+k-1}{k}
+$$
+Số nghiệm nguyên **dương** (mọi $x_i \ge 1$), với $k \ge n$, là
+$$
+\binom{k - 1}{n - 1}
+$$
+
+</Formula>
+
+**Chứng minh.** Viết $k$ ngôi sao thành hàng, dùng $n - 1$ vạch chia thành $n$ nhóm. Nhóm thứ $i$ có $x_i$ sao. Mỗi nghiệm ứng với đúng một dãy gồm $k$ sao và $n - 1$ vạch. Số dãy bằng số cách chọn $n - 1$ vị trí đặt vạch trong $n + k - 1$ vị trí.
+
+Với nghiệm dương, đặt $y_i = x_i - 1 \ge 0$ thì $y_1 + \dots + y_n = k - n$. Áp dụng công thức trên được $\binom{k-1}{n-1}$. (đpcm)
+
+![Nghiệm 2 + 0 + 4 + 1 = 7 biểu diễn bằng 7 sao và 3 vạch](/content/MAT3500/C3/sao-va-vach.svg)
+
+**▸ ĐIỀU KIỆN CHẶN DƯỚI**
+
+**Cách làm:** nếu $x_i \ge a_i$ thì đặt $y_i = x_i - a_i \ge 0$, vế phải giảm đi $a_i$.
+
+**Ví dụ 1.** Số nghiệm tự nhiên của $x_1 + x_2 + x_3 + x_4 = 100$ với $x_2 > 5$.
+
+**Giải.** $x_2 > 5$ nghĩa là $x_2 \ge 6$. Đặt $y_2 = x_2 - 6$. Phương trình thành $x_1 + y_2 + x_3 + x_4 = 94$ với các ẩn không âm. Số nghiệm:
+$$
+\binom{94 + 3}{3} = \binom{97}{3} = 147\,440
+$$
+
+**Ví dụ 2.** Số nghiệm tự nhiên của **bất phương trình** $x_1 + x_2 + x_3 \le 10$. Thêm ẩn bù $x_4 \ge 0$: $x_1 + x_2 + x_3 + x_4 = 10$, có $\binom{13}{3} = 286$ nghiệm.
+
+Điều kiện chặn **trên** ($x_i \le b_i$) phải dùng [nguyên lý bù trừ](/subjects/mat3500-toan-roi-rac/chuong-5-nguyen-ly-bu-tru/1-nguyen-ly-bu-tru).
+
+**▸ TỔ HỢP LẶP**
+
+**Tổ hợp lặp** chập $k$ của $n$: chọn $k$ phần tử từ $n$ loại, không kể thứ tự, được chọn lặp. Gọi $x_i$ là số lần chọn loại $i$, ta được đúng bài toán trên.
+
+**Ví dụ 3.** Mua 6 quả từ 4 loại quả: $\binom{4+6-1}{6} = \binom96 = 84$ cách.
+
+**▸ TỔNG KẾT: CHỌN $k$ TỪ $n$**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Có thứ tự</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Không thứ tự</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Không lặp**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{n!}{(n-k)!}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dbinom{n}{k}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">**Được lặp**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n^k$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dbinom{n+k-1}{k}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Xếp $k$ quả bóng vào $n$ hộp khác nhau:**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mỗi hộp tối đa 1</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Không hạn chế</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mỗi hộp ít nhất 1</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bóng khác nhau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{n!}{(n-k)!}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n^k$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\displaystyle\sum_{i=0}^{n}(-1)^i\binom ni (n-i)^k$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Bóng giống nhau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dbinom nk$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dbinom{n+k-1}{k}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dbinom{k-1}{n-1}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- $x_2 > 5$ là $x_2 \ge 6$, trừ đi **6**, không phải 5.
+- $n$ ẩn thì có $n - 1$ vạch. Hay nhầm thành $\binom{n+k}{n}$, đó là số nghiệm của **bất phương trình** $x_1 + \dots + x_n \le k$.

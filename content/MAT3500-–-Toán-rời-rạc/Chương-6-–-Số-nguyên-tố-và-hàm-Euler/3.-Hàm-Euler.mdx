@@ -1,0 +1,143 @@
+---
+title: "3. Hàm Euler"
+author: "Trần Đăng Quang Minh"
+description: "Hàm Euler phi(n): định nghĩa, công thức tính theo thừa số nguyên tố, chứng minh tính nhân, tổng phi(d) theo ước bằng n và định lý Euler."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Hàm Euler">
+
+Với $n \in \mathbb{Z}_+$:
+$$
+\phi(n) = \left| \{ m \in \{1, \dots, n\} : \gcd(m, n) = 1 \} \right|
+$$
+
+</Formula>
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">1</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">2</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">3</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">4</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">5</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">6</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">7</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">8</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">9</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">10</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">11</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">12</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\phi(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ LŨY THỪA CỦA SỐ NGUYÊN TỐ**
+
+<Formula>
+
+$$
+\phi(p) = p - 1, \qquad \phi(p^\alpha) = p^\alpha - p^{\alpha - 1}
+$$
+
+</Formula>
+
+**Chứng minh.** Theo [Bổ đề 3](/subjects/mat3500-toan-roi-rac/chuong-6-so-nguyen-to-va-ham-euler/2-so-nguyen-to-va-phan-tich-ra-thua-so), $\gcd(m, p^\alpha) \ne 1 \Leftrightarrow p \mid m$. Các bội của $p$ trong $\{1, \dots, p^\alpha\}$ là $p, 2p, 3p, \dots, p^{\alpha-1} \cdot p$, có $p^{\alpha - 1}$ số. (đpcm)
+
+**▸ CÔNG THỨC TỔNG QUÁT**
+
+<Formula title="Định lý">
+
+Nếu $n = p_1^{\alpha_1} p_2^{\alpha_2} \cdots p_r^{\alpha_r}$ thì
+$$
+\phi(n) = n\left(1 - \frac{1}{p_1}\right)\left(1 - \frac{1}{p_2}\right)\cdots\left(1 - \frac{1}{p_r}\right) = \prod_{i=1}^{r} \left(p_i^{\alpha_i} - p_i^{\alpha_i - 1}\right)
+$$
+
+</Formula>
+
+**Chứng minh bằng bù trừ.** Gọi $A_i = \{m \in \{1, \dots, n\} : p_i \mid m\}$. Số $m$ không nguyên tố cùng nhau với $n$ khi và chỉ khi $m$ thuộc một $A_i$. Ta có $|A_i| = \frac{n}{p_i}$, $|A_i \cap A_j| = \frac{n}{p_i p_j}$, … Theo [nguyên lý bù trừ](/subjects/mat3500-toan-roi-rac/chuong-5-nguyen-ly-bu-tru/1-nguyen-ly-bu-tru):
+$$
+\phi(n) = n - \sum_i \frac{n}{p_i} + \sum_{i < j} \frac{n}{p_i p_j} - \dots + (-1)^r \frac{n}{p_1 \cdots p_r} = n \prod_{i=1}^{r}\left(1 - \frac{1}{p_i}\right)
+$$
+Bước cuối là khai triển tích. (đpcm)
+
+**Ví dụ 1.** $\phi(360) = 360 \cdot \frac12 \cdot \frac23 \cdot \frac45 = 96$. $\ \phi(1000) = 1000 \cdot \frac12 \cdot \frac45 = 400$.
+
+**▸ TÍNH NHÂN**
+
+<Formula title="Định lý">
+
+Nếu $\gcd(m, n) = 1$ thì $\phi(mn) = \phi(m)\,\phi(n)$.
+
+</Formula>
+
+**Chứng minh.** Với mỗi $x \in \{0, 1, \dots, mn - 1\}$ xét cặp $f(x) = (x \bmod m,\ x \bmod n)$.
+- **$f$ là đơn ánh:** nếu $f(x) = f(y)$ thì $m \mid x - y$ và $n \mid x - y$. Vì $\gcd(m, n) = 1$ nên $mn \mid x - y$ (Bổ đề 1), mà $|x - y| < mn$ nên $x = y$.
+- Hai tập cùng có $mn$ phần tử nên $f$ là **song ánh**.
+- $\gcd(x, mn) = 1$ khi và chỉ khi $\gcd(x, m) = 1$ và $\gcd(x, n) = 1$, tức là $\gcd(x \bmod m, m) = 1$ và $\gcd(x \bmod n, n) = 1$.
+
+Vậy $f$ cho song ánh giữa các $x$ nguyên tố cùng nhau với $mn$ và các cặp $(a, b)$ với $a$ nguyên tố cùng nhau với $m$, $b$ nguyên tố cùng nhau với $n$. Số cặp là $\phi(m)\phi(n)$. (đpcm)
+
+![Bảng 3 x 5: mỗi số từ 0 đến 14 nằm đúng một ô theo số dư, 8 ô tô màu nguyên tố cùng nhau với 15](/content/MAT3500/C6/tinh-nhan.svg)
+
+Từ tính nhân và công thức $\phi(p^\alpha)$ suy ra ngay công thức tổng quát.
+
+**▸ TỔNG THEO CÁC ƯỚC**
+
+<Formula title="Định lý">
+
+Với mọi số nguyên $n \ge 1$:
+$$
+\sum_{d \mid n} \phi(d) = n
+$$
+
+</Formula>
+
+**Chứng minh.** Xét $n$ phân số $\frac1n, \frac2n, \dots, \frac nn$ và rút gọn. Mỗi phân số trở thành $\frac ad$ với $d \mid n$, $1 \le a \le d$, $\gcd(a, d) = 1$. Ngược lại mỗi phân số như vậy xuất hiện đúng một lần. Số phân số có mẫu $d$ sau khi rút gọn là $\phi(d)$. Cộng theo $d$ được $n$. (đpcm)
+
+![Mười hai phân số k/12 sau khi rút gọn, gom theo mẫu số 1, 2, 3, 4, 6, 12](/content/MAT3500/C6/tong-uoc.svg)
+
+**▸ ĐỊNH LÝ EULER**
+
+<Formula title="Định lý Euler">
+
+Nếu $\gcd(a, n) = 1$ thì
+$$
+a^{\phi(n)} \equiv 1 \pmod n
+$$
+Khi $n = p$ nguyên tố: $a^{p-1} \equiv 1 \pmod p$ (định lý Fermat nhỏ).
+
+</Formula>
+
+**Chứng minh.** Gọi $r_1, \dots, r_{\phi(n)}$ là các số trong $\{1, \dots, n\}$ nguyên tố cùng nhau với $n$. Các số $a r_1, \dots, a r_{\phi(n)}$ đôi một khác nhau modulo $n$ và đều nguyên tố cùng nhau với $n$, nên modulo $n$ chúng là một hoán vị của $r_1, \dots, r_{\phi(n)}$. Nhân lại: $a^{\phi(n)} \prod r_i \equiv \prod r_i$. Giản ước $\prod r_i$, vì nó nguyên tố cùng nhau với $n$. (đpcm)
+
+**Ví dụ 2.** Hai chữ số cuối của $3^{2026}$: $\phi(100) = 40$, $2026 = 40 \cdot 50 + 26$, nên $3^{2026} \equiv 3^{26} \equiv 29 \pmod{100}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- $\phi(mn) = \phi(m)\phi(n)$ chỉ đúng khi $\gcd(m, n) = 1$: $\phi(4) = 2$ nhưng $\phi(2)\phi(2) = 1$.
+- $\phi(1) = 1$, vì $\gcd(1, 1) = 1$.
+- Trong công thức, mỗi số nguyên tố chỉ lấy **một lần** nhân tử $1 - \frac1p$, không phụ thuộc số mũ.
+- Bài tập về $\phi$ có lời giải: [Bài tập về đếm và số học](/subjects/mat3500-toan-roi-rac/chuong-14-on-tap/2-bai-tap-ve-dem-va-so-hoc).

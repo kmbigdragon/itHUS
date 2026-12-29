@@ -1,0 +1,88 @@
+---
+title: "1. Cách vẽ và đồ thị phẳng"
+author: "Trần Đăng Quang Minh"
+description: "Cách vẽ đồ thị trên mặt phẳng, cách vẽ phẳng, đồ thị phẳng, định lý đường cong Jordan và chứng minh K5, K3,3 không phẳng bằng định lý Jordan."
+---
+
+**▸ CÁCH VẼ**
+
+<Formula title="Cách vẽ">
+
+Một **cách vẽ** (drawing) của đồ thị $G$ trên mặt phẳng gồm:
+- mỗi đỉnh là một điểm, hai đỉnh khác nhau ứng với hai điểm khác nhau
+- mỗi cạnh $uv$ là một đường cong liên tục, không tự cắt, nối điểm $u$ với điểm $v$ và không đi qua đỉnh nào khác.
+
+Hai cạnh có điểm chung **không phải đầu mút chung** thì gọi là **cắt nhau**.
+
+</Formula>
+
+<Formula title="Đồ thị phẳng">
+
+- **Cách vẽ phẳng** (planar drawing): cách vẽ không có hai cạnh nào cắt nhau.
+- $G$ là **đồ thị phẳng** (planar) nếu $G$ **có ít nhất một** cách vẽ phẳng.
+
+</Formula>
+
+![Ba cách vẽ của K4, cách thứ nhất có hai cạnh cắt nhau, hai cách sau là cách vẽ phẳng](/content/MAT3500/C12/ve-k4.svg)
+
+**Ví dụ 1.** $K_4$ vẽ bằng hình vuông và hai đường chéo thì có cạnh cắt nhau, nhưng $K_4$ **vẫn là đồ thị phẳng** vì có cách vẽ khác không cắt.
+
+**Ví dụ 2.** $K_{2,3}$ phẳng: đặt 2 đỉnh ở hai đầu, 3 đỉnh xếp hàng ở giữa. Mọi cây, mọi chu trình, khối lập phương đều phẳng.
+
+- Đồ thị con của đồ thị phẳng cũng phẳng.
+- Mọi đồ thị phẳng đều vẽ phẳng được bằng các **đoạn thẳng** (định lý Fáry).
+
+**Ứng dụng:** thiết kế mạch in một lớp (dây không được chồng nhau), vẽ sơ đồ tàu điện, tô màu bản đồ.
+
+**▸ ĐỊNH LÝ JORDAN**
+
+<Formula title="Định lý (đường cong Jordan)">
+
+Đường cong khép kín không tự cắt $C$ chia mặt phẳng thành đúng hai miền: **miền trong** và **miền ngoài**. Mọi đường cong nối một điểm miền trong với một điểm miền ngoài đều **cắt** $C$.
+
+</Formula>
+
+![Đường cong khép kín chia mặt phẳng thành miền trong và miền ngoài](/content/MAT3500/C12/jordan.svg)
+
+Trong một cách vẽ phẳng, mỗi chu trình của đồ thị là một đường cong Jordan. Đỉnh ở trong và đỉnh ở ngoài một chu trình (và không nằm trên nó) thì không thể kề nhau.
+
+**▸ K5 KHÔNG PHẲNG**
+
+<Formula title="Định lý">
+
+$K_5$ không phải đồ thị phẳng.
+
+</Formula>
+
+**Chứng minh.** Giả sử $K_5$ có cách vẽ phẳng, đỉnh $v_1, \dots, v_5$. Xét chu trình $C = v_1 v_2 v_3 v_1$.
+- **Bước 1:** $v_4$ ở trong hoặc ngoài $C$. Giả sử ở trong, trường hợp ở ngoài làm tương tự.
+- **Bước 2:** Ba cạnh $v_4 v_1$, $v_4 v_2$, $v_4 v_3$ nằm trong $C$, chia miền trong thành 3 miền, giới hạn bởi các chu trình
+$$
+C_1 = v_1 v_2 v_4 v_1, \quad C_2 = v_2 v_3 v_4 v_2, \quad C_3 = v_3 v_1 v_4 v_3
+$$
+- **Bước 3:** Xét vị trí của $v_5$.
+  - Nếu $v_5$ ở **ngoài** $C$: cạnh $v_4 v_5$ nối trong với ngoài nên cắt $C$. Mâu thuẫn.
+  - Nếu $v_5$ ở trong $C_1$: $v_3$ nằm ngoài $C_1$, nên cạnh $v_3 v_5$ cắt $C_1$. Mâu thuẫn. Với $C_2$ (dùng $v_1$) và $C_3$ (dùng $v_2$) cũng vậy.
+
+Vậy $K_5$ không phẳng. (đpcm)
+
+![Đỉnh v4 chia miền trong tam giác thành ba miền, đặt v5 ở đâu cũng có cạnh cắt](/content/MAT3500/C12/k5-jordan.svg)
+
+**▸ K3,3 KHÔNG PHẲNG**
+
+<Formula title="Định lý">
+
+$K_{3,3}$ không phải đồ thị phẳng.
+
+</Formula>
+
+**Chứng minh.** Giả sử có cách vẽ phẳng, hai phần là $\{x_1, x_2, x_3\}$ và $\{y_1, y_2, y_3\}$. Xét chu trình $C = x_1 y_1 x_2 y_2 x_3 y_3 x_1$ qua cả 6 đỉnh. Còn 3 cạnh $x_1 y_2$, $x_2 y_3$, $x_3 y_1$ nối các đỉnh **đối diện** trên $C$. Mỗi cạnh nằm hẳn ở trong hoặc hẳn ở ngoài $C$. Theo nguyên lý Dirichlet, có hai cạnh cùng phía, giả sử $x_1 y_2$ và $x_2 y_3$ cùng ở trong. Cạnh $x_1 y_2$ chia miền trong thành hai miền, $x_2$ và $y_3$ nằm ở hai miền khác nhau. Vậy hai cạnh cắt nhau, mâu thuẫn. (đpcm)
+
+![Chu trình 6 đỉnh của K3,3 và ba cạnh còn lại nối các cặp đỉnh đối diện](/content/MAT3500/C12/k33-jordan.svg)
+
+**Bài toán ba nhà ba giếng:** nối 3 nhà với 3 giếng nước, điện, gas bằng các đường không cắt nhau. Đó là vẽ phẳng $K_{3,3}$, nên không làm được.
+
+**▸ ⚠️ LƯU Ý**
+
+- Một cách vẽ có cạnh cắt nhau **không** chứng tỏ đồ thị không phẳng. Phải chứng minh **mọi** cách vẽ đều có cạnh cắt.
+- Muốn chứng minh phẳng: vẽ ra một cách vẽ phẳng.

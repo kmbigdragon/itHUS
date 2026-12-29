@@ -1,0 +1,80 @@
+---
+title: "7. Đồ thị hai phần"
+author: "Trần Đăng Quang Minh"
+description: "Đồ thị hai phần, định lý đồ thị là hai phần khi và chỉ khi không có chu trình độ dài lẻ, chứng minh đầy đủ và thuật toán tô hai màu để kiểm tra."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Đồ thị hai phần">
+
+$G$ là **hai phần** nếu $V(G) = X \cup Y$ với $X \cap Y = \emptyset$ và mọi cạnh có **một đầu trong $X$, một đầu trong $Y$**.
+
+</Formula>
+
+Nói cách khác: tô được các đỉnh bằng 2 màu sao cho hai đỉnh kề nhau khác màu.
+
+- $K_{r,s}$, mọi cây, mọi $C_{2k}$, mọi $Q_n$ là hai phần. Với $Q_n$: $X$ gồm các xâu có chẵn số 1, $Y$ gồm các xâu có lẻ số 1.
+- $C_{2k+1}$ và $K_n$ với $n \ge 3$ không phải hai phần.
+
+**Đếm cạnh:** $|E| = \sum\limits_{x \in X} d(x) = \sum\limits_{y \in Y} d(y)$. Nếu $G$ hai phần và $k$-chính quy ($k \ge 1$) thì $k|X| = k|Y|$, suy ra $|X| = |Y|$.
+
+**Số cạnh tối đa:** $|E| \le |X||Y| \le \dfrac{n^2}{4}$.
+
+**▸ BỔ ĐỀ VỀ WALK KHÉP KÍN ĐỘ DÀI LẺ**
+
+<Formula title="Bổ đề">
+
+Mọi walk khép kín độ dài lẻ chứa một chu trình độ dài lẻ.
+
+</Formula>
+
+**Chứng minh.** Quy nạp theo độ dài $k$ của walk $W = v_0 v_1 \dots v_k$, $v_k = v_0$.
+- $k = 1$ không xảy ra trong đồ thị đơn. $k = 3$: $W$ là tam giác.
+- $k \ge 5$ lẻ. Nếu $v_1, \dots, v_k$ đôi một khác nhau thì $W$ là chu trình lẻ.
+- Nếu có $v_i = v_j$ với $1 \le i < j \le k$, tách $W$ thành hai walk khép kín:
+$$
+W_1 = v_i v_{i+1} \dots v_j, \qquad W_2 = v_0 \dots v_i v_{j+1} \dots v_k
+$$
+Tổng độ dài hai walk bằng $k$ lẻ, nên **đúng một** walk có độ dài lẻ và nhỏ hơn $k$. Theo giả thiết quy nạp, walk đó chứa chu trình lẻ. (đpcm)
+
+![Tách một walk khép kín độ dài 7 tại đỉnh lặp thành hai walk độ dài 3 và 4](/content/MAT3500/C9/tach-walk.svg)
+
+**Lưu ý:** với độ dài chẵn thì sai. Walk $u v u$ có độ dài 2 nhưng không chứa chu trình nào.
+
+**▸ ĐỊNH LÝ**
+
+<Formula title="Định lý">
+
+$G$ là hai phần khi và chỉ khi $G$ **không có chu trình độ dài lẻ**.
+
+</Formula>
+
+**Chiều thuận.** Đi dọc theo một chu trình, các đỉnh lần lượt thuộc $X, Y, X, Y, \dots$ Muốn quay về đỉnh đầu phải đi số bước chẵn. Vậy mọi chu trình có độ dài chẵn.
+
+**Chiều đảo.** Giả sử $G$ không có chu trình lẻ. Xét từng thành phần liên thông, nên coi $G$ liên thông. Cố định đỉnh $r$. Gọi $X$ là tập các đỉnh $v$ có $d(r, v)$ **chẵn**, $Y$ là tập các đỉnh $v$ có $d(r, v)$ **lẻ**.
+
+Cần chứng minh không có cạnh nào nằm trong $X$ hoặc trong $Y$. Giả sử có cạnh $uv$ với $d(r, u)$ và $d(r, v)$ cùng tính chẵn lẻ. Ghép đường đi ngắn nhất từ $r$ đến $u$, cạnh $uv$, rồi đường đi ngắn nhất từ $v$ về $r$, được walk khép kín độ dài
+$$
+d(r, u) + 1 + d(r, v)
+$$
+là số **lẻ**. Theo bổ đề, $G$ có chu trình lẻ, mâu thuẫn. (đpcm)
+
+**▸ THUẬT TOÁN KIỂM TRA**
+
+- **Bước 1:** Chọn một đỉnh chưa tô, tô màu xanh.
+- **Bước 2:** Duyệt theo chiều rộng ([BFS](/subjects/mat3500-toan-roi-rac/chuong-10-cay/2-tim-kiem-theo-chieu-rong-bfs)). Mỗi hàng xóm chưa tô thì tô màu **khác** với đỉnh đang xét.
+- **Bước 3:** Gặp cạnh nối hai đỉnh **cùng màu** thì kết luận không hai phần. Truy ngược hai đường về đỉnh gốc ra chu trình lẻ.
+- **Bước 4:** Hết đỉnh mà không gặp thì $G$ hai phần, hai màu là $X$ và $Y$.
+
+Thời gian $O(n + m)$.
+
+![Tô hai màu theo khoảng cách từ đỉnh gốc, một đồ thị hai phần và một đồ thị có chu trình lẻ](/content/MAT3500/C9/to-hai-mau.svg)
+
+**Ví dụ.** Đồ thị bên trái: các lớp khoảng cách từ $r$ là $\{r\}$, $\{a, b\}$, $\{c, d\}$, $\{e\}$, mọi cạnh nối hai lớp liên tiếp, nên là hai phần. Đồ thị bên phải có thêm cạnh $cd$ nối hai đỉnh cùng lớp, sinh ra chu trình lẻ $r\,a\,c\,d\,b\,r$ độ dài 5.
+
+**▸ ⚠️ LƯU Ý**
+
+- Phép chia $X, Y$ là duy nhất (không kể đổi chỗ) khi $G$ liên thông. Mỗi thành phần có thể đổi màu độc lập.
+- Đỉnh cô lập xếp vào phần nào cũng được.
+- Đồ thị con của đồ thị hai phần cũng là hai phần.

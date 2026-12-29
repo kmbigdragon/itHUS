@@ -1,0 +1,69 @@
+---
+title: "2. Phương pháp xác suất"
+author: "Trần Đăng Quang Minh"
+description: "Phương pháp xác suất chứng minh tồn tại: đồ thị con hai phần có ít nhất nửa số cạnh, tô ba màu họ tập ba phần tử, tam giác đồng màu."
+---
+
+**▸ Ý TƯỞNG**
+
+<Formula title="Phương pháp xác suất">
+
+Muốn chứng minh **tồn tại** một đối tượng tốt: chọn đối tượng **ngẫu nhiên**, rồi chỉ ra một trong hai điều sau.
+- Xác suất để đối tượng tốt là **dương**.
+- $\mathbb{E}[X] = \mu$. Khi đó có đối tượng với $X \ge \mu$ và có đối tượng với $X \le \mu$.
+
+</Formula>
+
+**Các bước trình bày:**
+- **Bước 1:** Nói rõ chọn ngẫu nhiên thế nào (không gian xác suất).
+- **Bước 2:** Viết đại lượng cần xét thành tổng biến chỉ báo.
+- **Bước 3:** Tính xác suất của từng biến chỉ báo.
+- **Bước 4:** Dùng tính tuyến tính, rồi dùng tính chất tồn tại.
+
+**▸ ĐỒ THỊ CON HAI PHẦN**
+
+**Bài toán 1.** Mọi đồ thị $G$ đều có đồ thị con hai phần $H$ với $|E(H)| \ge \dfrac{|E(G)|}{2}$.
+
+**Chứng minh.** Mỗi đỉnh tung một đồng xu cân đối, độc lập: ngửa thì vào $X$, sấp thì vào $Y$. $H$ gồm các cạnh nối $X$ với $Y$. Với cạnh $e = uv$:
+$$
+P(e \in E(H)) = P(u \in X, v \in Y) + P(u \in Y, v \in X) = \frac14 + \frac14 = \frac12
+$$
+Theo tính tuyến tính, $\mathbb{E}\,|E(H)| = \frac{|E(G)|}{2}$. Vậy có một cách chia với $|E(H)| \ge \frac{|E(G)|}{2}$. (đpcm)
+
+Cách chứng minh không dùng xác suất, bằng thuật toán đổi chỗ từng đỉnh, có ở bài [Đồ thị con có nhiều cạnh](/subjects/mat3500-toan-roi-rac/chuong-9-khai-niem-do-thi/8-do-thi-con-co-nhieu-canh).
+
+![Tất cả cách chia hai phần của đồ thị 4 đỉnh 5 cạnh và số cạnh cắt, trung bình 2,5](/content/MAT3500/C8/cat-ngau-nhien.svg)
+
+**▸ TÔ BA MÀU HỌ TẬP BA PHẦN TỬ**
+
+**Bài toán 2.** Cho $\mathcal{F}$ là họ các tập 3 phần tử của $X$. Tô được các phần tử của $X$ bằng 3 màu sao cho có ít nhất $|\mathcal{F}| \cdot \dfrac{3!}{3^3}$ tập trong $\mathcal{F}$ có ba phần tử **khác màu nhau**.
+
+**Chứng minh.** Tô mỗi phần tử của $X$ bằng một trong 3 màu, đều nhau và độc lập. Với $A = \{a, b, c\} \in \mathcal{F}$: có $3^3$ cách tô, trong đó $3!$ cách cho ba màu khác nhau. Xác suất để $A$ có đủ ba màu là
+$$
+\frac{3!}{3^3} = \frac29
+$$
+Gọi $X$ là số tập có ba màu khác nhau: $\mathbb{E}[X] = |\mathcal{F}| \cdot \frac{3!}{3^3}$. Có một cách tô đạt ít nhất giá trị này. (đpcm)
+
+![Mặt phẳng Fano gồm 7 bộ ba, một cách tô ba màu có 4 bộ ba đủ ba màu](/content/MAT3500/C8/fano.svg)
+
+**▸ TAM GIÁC ĐỒNG MÀU**
+
+**Bài toán 3.** Tô được các cạnh của $K_n$ bằng 3 màu sao cho số tam giác đồng màu $\le \dfrac19 \dbinom n3$.
+
+**Chứng minh.** Tô mỗi cạnh ngẫu nhiên đều một trong 3 màu, độc lập. Một tam giác có 3 cạnh, xác suất cả ba cùng màu là
+$$
+3 \cdot \left(\frac13\right)^3 = \frac19
+$$
+$K_n$ có $\binom n3$ tam giác, nên số tam giác đồng màu trung bình là $\frac19 \binom n3$. Có một cách tô không vượt quá giá trị trung bình. (đpcm)
+
+**▸ GIẢI ĐẤU CÓ NHIỀU ĐƯỜNG ĐI HAMILTON**
+
+**Bài toán 4 (Szele).** Có một [giải đấu](/subjects/mat3500-toan-roi-rac/chuong-11-euler-va-hamilton/5-giai-dau) $n$ đội có ít nhất $\dfrac{n!}{2^{n-1}}$ đường đi Hamilton có hướng.
+
+**Chứng minh.** Mỗi cặp đội chọn đội thắng ngẫu nhiên với xác suất $\frac12$, độc lập. Mỗi thứ tự $v_1, \dots, v_n$ là đường đi Hamilton với xác suất $2^{-(n-1)}$. Có $n!$ thứ tự, dùng tính tuyến tính. (đpcm)
+
+**▸ ⚠️ LƯU Ý**
+
+- Phương pháp xác suất cho chứng minh **chắc chắn đúng**, không phải "đúng với xác suất cao".
+- "Ít nhất" dùng $X \ge \mathbb{E}[X]$, "nhiều nhất" dùng $X \le \mathbb{E}[X]$.
+- Phải nói rõ các lựa chọn **độc lập** khi nhân xác suất.

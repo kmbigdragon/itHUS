@@ -1,0 +1,155 @@
+---
+title: "3. Đồ thị đặc biệt và biểu diễn bằng ma trận"
+author: "Trần Đăng Quang Minh"
+description: "Đồ thị đầy đủ, chu trình, đường đi, hai phần đầy đủ, siêu lập phương, đồ thị bù. Danh sách kề, ma trận kề, ma trận liên thuộc và đếm walk bằng lũy thừa ma trận."
+---
+
+**▸ CÁC ĐỒ THỊ HAY GẶP**
+
+![Các đồ thị K5, C6, P5, K2,3, bánh xe W5 và khối lập phương Q3](/content/MAT3500/C9/dac-biet.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ký hiệu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tên</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số đỉnh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số cạnh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bậc</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$K_n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đầy đủ: mọi cặp đỉnh kề nhau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\binom n2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n - 1$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$C_n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chu trình ($n \ge 3$)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$P_n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đường đi có $n$ đỉnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n - 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hai đầu bậc 1, còn lại bậc 2</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$K_{r,s}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hai phần đầy đủ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$r + s$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$rs$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$s$ (phần $r$ đỉnh), $r$ (phần $s$ đỉnh)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$W_n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bánh xe: $C_n$ thêm một đỉnh kề với tất cả</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n + 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tâm bậc $n$, còn lại bậc 3</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$Q_n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">siêu lập phương</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2^n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n 2^{n-1}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Siêu lập phương $Q_n$:** đỉnh là các xâu nhị phân độ dài $n$, hai xâu kề nhau nếu khác nhau **đúng một** vị trí. Mỗi đỉnh có bậc $n$, nên số cạnh là $\frac{2^n \cdot n}{2}$.
+
+**Đồ thị $k$-chính quy:** mọi đỉnh có bậc $k$. Khi đó $m = \dfrac{kn}{2}$, nên $kn$ phải chẵn.
+
+**Đồ thị bù** $\overline G$: cùng tập đỉnh, $uv$ là cạnh của $\overline G$ khi và chỉ khi $uv$ không là cạnh của $G$.
+$$
+|E(G)| + |E(\overline G)| = \binom n2, \qquad d_{\overline G}(v) = n - 1 - d_G(v)
+$$
+
+**▸ BIỂU DIỄN ĐỒ THỊ**
+
+![Một đồ thị 4 đỉnh 5 cạnh với danh sách kề, ma trận kề và ma trận liên thuộc](/content/MAT3500/C9/ma-tran.svg)
+
+**Danh sách kề:** với mỗi đỉnh, ghi danh sách các đỉnh kề. Tốn $O(n + m)$ bộ nhớ.
+
+**Ma trận kề** $A = (a_{ij})$ cỡ $n \times n$:
+$$
+a_{ij} = \begin{cases} 1 & v_i v_j \in E \\ 0 & v_i v_j \notin E \end{cases}
+$$
+- Đồ thị vô hướng: $A$ đối xứng. Đồ thị đơn: đường chéo bằng 0.
+- Tổng hàng $i$ bằng $d(v_i)$.
+- Tốn $O(n^2)$ bộ nhớ, đổi lại kiểm tra một cạnh chỉ mất $O(1)$.
+
+**Ma trận liên thuộc** $B = (b_{ij})$ cỡ $n \times m$: $b_{ij} = 1$ nếu đỉnh $v_i$ là đầu mút của cạnh $e_j$. Tổng mỗi cột bằng 2, tổng hàng $i$ bằng $d(v_i)$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Danh sách kề</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ma trận kề</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bộ nhớ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n + m)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n^2)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$uv$ có là cạnh?</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(d(u))$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Duyệt các hàng xóm của $u$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(d(u))$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hợp với</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đồ thị thưa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đồ thị dày</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ĐẾM WALK BẰNG LŨY THỪA MA TRẬN**
+
+<Formula title="Định lý">
+
+Phần tử $(i, j)$ của $A^k$ là số walk độ dài $k$ từ $v_i$ đến $v_j$ (walk: dãy đỉnh liên tiếp kề nhau, cho phép lặp, xem [Đường đi, walk và chu trình](/subjects/mat3500-toan-roi-rac/chuong-9-khai-niem-do-thi/5-duong-di-walk-va-chu-trinh)).
+
+</Formula>
+
+**Chứng minh.** Quy nạp theo $k$. $k = 1$: đúng theo định nghĩa $A$. Bước quy nạp: walk độ dài $k + 1$ từ $v_i$ đến $v_j$ gồm một walk độ dài $k$ từ $v_i$ đến một đỉnh $v_l$, rồi cạnh $v_l v_j$. Số walk là
+$$
+\sum_{l=1}^{n} (A^k)_{il}\, a_{lj} = (A^{k+1})_{ij}
+$$
+(đpcm)
+
+**Ví dụ.** Đồ thị trong hình trên có các cạnh $12, 23, 34, 14, 13$:
+$$
+A = \begin{pmatrix} 0&1&1&1\\1&0&1&0\\1&1&0&1\\1&0&1&0 \end{pmatrix}, \quad
+A^2 = \begin{pmatrix} 3&1&2&1\\1&2&1&2\\2&1&3&1\\1&2&1&2 \end{pmatrix}, \quad
+A^3 = \begin{pmatrix} 4&5&5&5\\5&2&5&2\\5&5&4&5\\5&2&5&2 \end{pmatrix}
+$$
+- $(A^2)_{24} = 2$: hai walk $2\,1\,4$ và $2\,3\,4$.
+- Đường chéo của $A^2$ là các bậc $3, 2, 3, 2$.
+- Mỗi tam giác cho 6 walk khép kín độ dài 3 (3 đỉnh xuất phát, 2 chiều), nên số tam giác là $\dfrac{\operatorname{tr}(A^3)}{6} = \dfrac{12}{6} = 2$.
+
+**▸ ⚠️ LƯU Ý**
+
+- $P_n$ ở đây có $n$ **đỉnh**, độ dài $n - 1$.
+- $(A^k)_{ij}$ đếm **walk**, không phải đường đi: walk được lặp đỉnh.

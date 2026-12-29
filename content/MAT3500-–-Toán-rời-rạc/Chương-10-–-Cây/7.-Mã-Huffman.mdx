@@ -1,0 +1,169 @@
+---
+title: "7. Mã Huffman"
+author: "Trần Đăng Quang Minh"
+description: "Mã tiền tố và cây nhị phân, thuật toán Huffman từng bước, tính độ dài mã trung bình, chứng minh tối ưu và so sánh với entropy."
+---
+
+**▸ BÀI TOÁN**
+
+Mã hóa văn bản bằng dãy bit. Mỗi ký tự $c$ có tần suất $f(c)$. Muốn ký tự hay gặp có mã **ngắn**, để tổng số bit ít nhất.
+
+<Formula title="Mã tiền tố">
+
+Mã trong đó **không có từ mã nào là đoạn đầu của từ mã khác**. Nhờ vậy đọc từ trái sang phải là giải mã được ngay, không nhầm lẫn.
+
+</Formula>
+
+**Ví dụ.** $A = 0$, $B = 10$, $C = 11$ là mã tiền tố. $A = 0$, $B = 01$, $C = 1$ không phải: $01$ là $B$ hay $AC$?
+
+**Mã tiền tố ⇔ cây nhị phân có ký tự ở lá.** Nhánh trái ghi 0, nhánh phải ghi 1, từ mã là dãy bit từ gốc đến lá. Độ dài từ mã là mức $d_T(c)$ của lá.
+$$
+B(T) = \sum_{c} f(c)\, d_T(c)
+$$
+là số bit trung bình. Cần tìm cây có $B(T)$ nhỏ nhất.
+
+**▸ THUẬT TOÁN HUFFMAN**
+
+<Formula title="Thuật toán Huffman">
+
+- **Bước 1:** Mỗi ký tự là một cây một đỉnh, trọng số là tần suất.
+- **Bước 2:** Lấy **hai cây trọng số nhỏ nhất**, ghép thành một cây mới, trọng số bằng tổng.
+- **Bước 3:** Lặp đến khi còn một cây. Ghi 0 vào nhánh trái, 1 vào nhánh phải.
+
+</Formula>
+
+**▸ VÍ DỤ**
+
+Tần suất (%): $A\,40$, $B\,20$, $C\,15$, $D\,12$, $E\,8$, $F\,5$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hai cây nhỏ nhất</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cây mới</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Còn lại</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$F\,5$, $E\,8$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">13</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$40, 20, 15, 13, 12$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$D\,12$, $FE\,13$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">25</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$40, 25, 20, 15$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$C\,15$, $B\,20$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">35</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$40, 35, 25$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$DFE\,25$, $CB\,35$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">60</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$60, 40$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$A\,40$, $60$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">100</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$100$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+![Cây Huffman của 6 ký tự và bảng từ mã](/content/MAT3500/C10/huffman.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ký tự</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$A$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$B$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$C$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$D$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$E$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$F$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Từ mã</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">111</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">110</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">100</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1011</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1010</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Độ dài</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+$$
+B(T) = 0{,}4 \cdot 1 + (0{,}2 + 0{,}15 + 0{,}12) \cdot 3 + (0{,}08 + 0{,}05) \cdot 4 = 2{,}33 \text{ bit}
+$$
+Mã độ dài cố định cho 6 ký tự cần 3 bit. Huffman tiết kiệm khoảng $22\%$.
+
+**Tính nhanh:** $B(T)$ bằng tổng trọng số các **đỉnh trong**: $13 + 25 + 35 + 60 + 100 = 233$.
+
+**Giải mã** $1011\,0\,100$: đi từ gốc theo từng bit, gặp lá thì ghi ký tự và quay về gốc, được $E\,A\,D$.
+
+**▸ TÍNH TỐI ƯU**
+
+<Formula title="Bổ đề">
+
+Có một cây tối ưu trong đó hai ký tự tần suất nhỏ nhất $x, y$ là **hai lá anh em** ở mức sâu nhất.
+
+</Formula>
+
+**Chứng minh.** Lấy cây tối ưu $T$. Cây tối ưu là đầy đủ (đỉnh trong chỉ có một con thì rút gọn được). Lấy hai lá anh em $a, b$ ở mức sâu nhất, $f(a) \le f(b)$, $f(x) \le f(y)$. Đổi chỗ $x$ với $a$:
+$$
+B(T) - B(T') = \left( f(a) - f(x) \right)\left( d_T(a) - d_T(x) \right) \ge 0
+$$
+nên không tệ hơn. Đổi tiếp $y$ với $b$, tương tự. (đpcm)
+
+<Formula title="Định lý">
+
+Thuật toán Huffman cho mã tiền tố tối ưu.
+
+</Formula>
+
+**Chứng minh.** Quy nạp theo số ký tự $n$. $n = 2$ rõ ràng. Với $n > 2$, gộp $x, y$ thành ký tự $z$ có $f(z) = f(x) + f(y)$. Với cây $T$ có $x, y$ anh em, gọi $T'$ là cây sau khi gộp:
+$$
+B(T) = B(T') + f(x) + f(y)
+$$
+Theo giả thiết quy nạp, Huffman cho $T'$ tối ưu với $n - 1$ ký tự. Theo bổ đề, có cây tối ưu với $x, y$ anh em, nên $T$ cũng tối ưu. (đpcm)
+
+**▸ SO VỚI ENTROPY**
+
+Entropy $H = -\sum_c f(c) \log_2 f(c)$ là giới hạn dưới của mọi mã. Huffman luôn đạt
+$$
+H \le B(T) < H + 1
+$$
+Ở ví dụ trên $H \approx 2{,}28$, Huffman $2{,}33$ bit, rất sát.
+
+**▸ ⚠️ LƯU Ý**
+
+- Mã Huffman **không duy nhất** (đổi 0 với 1, hoặc khi có trọng số bằng nhau), nhưng $B(T)$ luôn như nhau.
+- Muốn giải mã phải gửi kèm cây hoặc bảng mã.
+- Lấy hai cây nhỏ nhất trong **tất cả** các cây hiện có, kể cả cây vừa ghép.

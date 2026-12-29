@@ -1,0 +1,92 @@
+---
+title: "2. Thuật toán Floyd"
+author: "Trần Đăng Quang Minh"
+description: "Thuật toán Floyd Warshall tìm đường đi ngắn nhất giữa mọi cặp đỉnh, công thức truy hồi, ví dụ các ma trận từng bước và phát hiện chu trình âm."
+---
+
+**▸ BÀI TOÁN**
+
+Tìm khoảng cách ngắn nhất giữa **mọi cặp đỉnh**. Đồ thị có hướng hoặc vô hướng, cho phép trọng số âm nhưng **không có chu trình âm**.
+
+**▸ Ý TƯỞNG**
+
+Đánh số đỉnh $1, \dots, n$. Gọi $D^{(k)}_{ij}$ là độ dài ngắn nhất từ $i$ đến $j$ khi **các đỉnh trung gian chỉ lấy trong $\{1, \dots, k\}$**.
+
+<Formula title="Công thức truy hồi">
+
+$$
+D^{(k)}_{ij} = \min\left( D^{(k-1)}_{ij},\ D^{(k-1)}_{ik} + D^{(k-1)}_{kj} \right)
+$$
+$D^{(0)}$ là ma trận trọng số: $D^{(0)}_{ii} = 0$, $D^{(0)}_{ij} = w(ij)$, không có cạnh thì $\infty$.
+
+</Formula>
+
+**Giải thích.** Đường ngắn nhất từ $i$ đến $j$ với trung gian trong $\{1, \dots, k\}$ có hai khả năng: không đi qua $k$ (số thứ nhất), hoặc đi qua $k$ đúng một lần, tách thành đoạn $i \to k$ và $k \to j$ (số thứ hai).
+
+**▸ VÍ DỤ**
+
+![Đồ thị có hướng 4 đỉnh có trọng số dùng cho ví dụ Floyd](/content/MAT3500/C13/floyd.svg)
+
+$$
+D^{(0)} = \begin{pmatrix} 0 & 3 & \infty & 7 \\ 8 & 0 & 2 & \infty \\ 5 & \infty & 0 & 1 \\ 2 & \infty & \infty & 0 \end{pmatrix}, \quad
+D^{(1)} = \begin{pmatrix} 0 & 3 & \infty & 7 \\ 8 & 0 & 2 & \mathbf{15} \\ 5 & \mathbf{8} & 0 & 1 \\ 2 & \mathbf{5} & \infty & 0 \end{pmatrix}
+$$
+$$
+D^{(2)} = \begin{pmatrix} 0 & 3 & \mathbf{5} & 7 \\ 8 & 0 & 2 & 15 \\ 5 & 8 & 0 & 1 \\ 2 & 5 & \mathbf{7} & 0 \end{pmatrix}, \quad
+D^{(3)} = \begin{pmatrix} 0 & 3 & 5 & \mathbf{6} \\ \mathbf{7} & 0 & 2 & \mathbf{3} \\ 5 & 8 & 0 & 1 \\ 2 & 5 & 7 & 0 \end{pmatrix}
+$$
+$$
+D^{(4)} = \begin{pmatrix} 0 & 3 & 5 & 6 \\ \mathbf{5} & 0 & 2 & 3 \\ \mathbf{3} & \mathbf{6} & 0 & 1 \\ 2 & 5 & 7 & 0 \end{pmatrix}
+$$
+Số đậm là ô vừa thay đổi. Vài ô đã tính:
+- $D^{(1)}_{24} = \min(\infty,\ 8 + 7) = 15$
+- $D^{(3)}_{14} = \min(7,\ 5 + 1) = 6$: đường $1 \to 2 \to 3 \to 4$
+- $D^{(4)}_{21} = \min(7,\ 3 + 2) = 5$: đường $2 \to 3 \to 4 \to 1$
+
+**Cách tính nhanh bước $k$:** giữ nguyên hàng $k$ và cột $k$. Mỗi ô khác so với tổng của ô cùng hàng ở cột $k$ và ô cùng cột ở hàng $k$.
+
+**▸ TÌM LẠI ĐƯỜNG ĐI**
+
+Giữ thêm ma trận $P$, $P_{ij}$ là đỉnh **ngay sau $i$** trên đường từ $i$ đến $j$. Khi cập nhật $D_{ij}$ qua $k$ thì đặt $P_{ij} = P_{ik}$. Đường đi đọc dần: $i,\ P_{ij},\ \dots,\ j$.
+
+**▸ ĐỘ PHỨC TẠP**
+
+Ba vòng lặp lồng nhau: thời gian $O(n^3)$, bộ nhớ $O(n^2)$ vì các ma trận ghi đè lên nhau được.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dijkstra</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Floyd</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tìm từ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một đỉnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mọi đỉnh</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Trọng số âm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được, nếu không có chu trình âm</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thời gian</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n^2)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n^3)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Chu trình âm:** sau khi chạy, nếu có $D_{ii} < 0$ thì có chu trình âm đi qua $i$.
+
+Xem thêm bài [Floyd - Warshall](/subjects/mat3323-toi-uu-roi-rac/chuong-4-duong-di-ngan-nhat/5-thuat-toan-floyd-warshall) của môn Tối ưu rời rạc.
+
+**▸ ⚠️ LƯU Ý**
+
+- Vòng lặp theo $k$ phải ở **ngoài cùng**.
+- Đồ thị vô hướng: mỗi cạnh ghi cả hai ô $(i, j)$ và $(j, i)$. Khi đó một cạnh âm đã là chu trình âm.

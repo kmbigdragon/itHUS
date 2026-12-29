@@ -1,0 +1,104 @@
+---
+title: "4. Biểu diễn số nguyên và lũy thừa modulo"
+author: "Trần Đăng Quang Minh"
+description: "Biểu diễn số nguyên theo cơ số b, đổi giữa hệ thập phân, nhị phân, thập lục phân, cộng nhân nhị phân và thuật toán lũy thừa modulo nhanh."
+---
+
+**▸ BIỂU DIỄN THEO CƠ SỐ $b$**
+
+<Formula title="Định lý">
+
+Cho $b > 1$. Mọi số nguyên dương $n$ viết được **duy nhất** dưới dạng
+$$
+n = a_k b^k + a_{k-1} b^{k-1} + \dots + a_1 b + a_0
+$$
+với $0 \le a_i < b$, $a_k \ne 0$. Viết $n = (a_k a_{k-1} \dots a_0)_b$.
+
+</Formula>
+
+**Cách đổi:** chia liên tiếp cho $b$, ghi số dư. Số dư **đầu tiên** là chữ số hàng thấp nhất.
+
+![Đổi 241 sang hệ nhị phân bằng cách chia liên tiếp cho 2, kết quả 11110001](/content/MAT3500/C6/doi-co-so.svg)
+
+**Đổi nhanh nhị phân sang thập lục phân:** gom 4 bit một từ phải sang. $241 = (1111\ 0001)_2 = (F1)_{16}$.
+
+Số chữ số của $n$ trong cơ số $b$ là $\lfloor \log_b n \rfloor + 1$.
+
+**▸ CỘNG VÀ NHÂN NHỊ PHÂN**
+
+- **Cộng:** cộng từng cột từ phải sang, $1 + 1 = 10$ viết 0 nhớ 1. Hai số $n$ bit cần $O(n)$ phép toán bit.
+- **Nhân:** với mỗi bit 1 của thừa số thứ hai, dịch thừa số thứ nhất sang trái rồi cộng dồn. Cần $O(n^2)$ phép toán bit.
+
+**Ví dụ:** $(1110)_2 + (1011)_2 = (11001)_2$, tức là $14 + 11 = 25$. $(110)_2 \cdot (101)_2 = (110)_2 + (11000)_2 = (11110)_2$, tức là $6 \cdot 5 = 30$.
+
+**▸ LŨY THỪA MODULO**
+
+Tính $a^e \bmod m$ với $e$ lớn. Viết $e$ ở hệ nhị phân, bình phương liên tiếp:
+- **Bước 1:** $x = 1$, $p = a \bmod m$.
+- **Bước 2:** Đi từ bit thấp nhất của $e$. Nếu bit bằng 1: $x = x \cdot p \bmod m$.
+- **Bước 3:** $p = p^2 \bmod m$. Sang bit tiếp theo.
+
+Chỉ cần $O(\log e)$ phép nhân.
+
+**Ví dụ:** $3^{26} \bmod 100$, $26 = (11010)_2$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bit thứ $i$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bit</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$p = 3^{2^i} \bmod 100$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x$ sau bước này</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">81</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$81^2 = 6561 \to 61$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$9 \cdot 61 = 549 \to 49$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$61^2 = 3721 \to 21$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$49 \cdot 21 = 1029 \to 29$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Kết quả 29, khớp với ví dụ ở bài [Hàm Euler](/subjects/mat3500-toan-roi-rac/chuong-6-so-nguyen-to-va-ham-euler/3-ham-euler).
+
+**▸ ỨNG DỤNG: MÃ HÓA RSA**
+
+- Chọn hai số nguyên tố $p, q$, đặt $n = pq$, $\phi(n) = (p-1)(q-1)$.
+- Chọn $e$ với $\gcd(e, \phi(n)) = 1$. Tính $d$ là nghịch đảo của $e$ modulo $\phi(n)$ bằng Euclid mở rộng.
+- **Mã hóa:** $c = m^e \bmod n$. **Giải mã:** $m = c^d \bmod n$.
+
+**Lý do** (với $\gcd(m, n) = 1$): $ed = 1 + k\phi(n)$ nên $c^d \equiv m^{ed} = m \cdot (m^{\phi(n)})^k \equiv m \pmod n$ theo định lý Euler.
+
+**Ví dụ nhỏ:** $p = 7$, $q = 11$, $n = 77$, $\phi(n) = 60$, $e = 17$, $d = 53$. Tin $m = 5$: $c = 5^{17} \bmod 77 = 3$, $3^{53} \bmod 77 = 5$.
+
+**▸ ⚠️ LƯU Ý**
+
+Không tính $a^e$ rồi mới chia lấy dư, số trung gian sẽ rất lớn. Lấy dư sau **mỗi** phép nhân.

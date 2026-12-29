@@ -1,0 +1,81 @@
+---
+title: "6. Tính liên thông"
+author: "Trần Đăng Quang Minh"
+description: "Đồ thị liên thông, thành phần liên thông, số thành phần ít nhất n trừ k, đồ thị liên thông có ít nhất n trừ 1 cạnh, cầu, đỉnh khớp và các điều kiện đủ."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Liên thông">
+
+- $G$ **liên thông** nếu giữa hai đỉnh bất kỳ có đường đi.
+- **Thành phần liên thông** của $G$: đồ thị con liên thông **cực đại** (không nằm trong đồ thị con liên thông nào lớn hơn).
+
+</Formula>
+
+Quan hệ "có đường đi từ $u$ đến $v$" là [quan hệ tương đương](/subjects/mat3500-toan-roi-rac/chuong-2-tap-hop-va-quan-he/4-quan-he-tuong-duong) trên $V$. Mỗi lớp tương đương là tập đỉnh của một thành phần liên thông. Vì vậy các thành phần rời nhau và phủ hết $G$.
+
+![Đồ thị 9 đỉnh có 3 thành phần liên thông](/content/MAT3500/C9/thanh-phan.svg)
+
+**▸ SỐ CẠNH VÀ SỐ THÀNH PHẦN**
+
+<Formula title="Mệnh đề">
+
+Đồ thị $n$ đỉnh, $k$ cạnh có ít nhất $n - k$ thành phần liên thông.
+
+</Formula>
+
+**Chứng minh.** Quy nạp theo $k$.
+- $k = 0$: $n$ đỉnh cô lập, có $n$ thành phần.
+- Bước quy nạp: bỏ một cạnh $e = uv$, đồ thị còn lại có $k - 1$ cạnh nên có ít nhất $n - k + 1$ thành phần. Thêm lại $e$ thì **nhiều nhất hai** thành phần nhập làm một, tức là số thành phần giảm nhiều nhất 1. Vậy còn ít nhất $n - k$. (đpcm)
+
+<Formula title="Hệ quả">
+
+Đồ thị liên thông $n$ đỉnh có ít nhất $n - 1$ cạnh.
+
+</Formula>
+
+Liên thông nghĩa là chỉ có 1 thành phần: $1 \ge n - k$, nên $k \ge n - 1$. Dấu bằng xảy ra đúng khi $G$ là [cây](/subjects/mat3500-toan-roi-rac/chuong-10-cay/1-cay-va-rung).
+
+**Chiều ngược lại sai:** $n - 1$ cạnh chưa chắc liên thông. Ví dụ tam giác và một đỉnh cô lập: 4 đỉnh, 3 cạnh.
+
+**▸ CÁC ĐIỀU KIỆN ĐỦ ĐỂ LIÊN THÔNG**
+
+**1. Nhiều cạnh.** Nếu $m > \dbinom{n-1}{2}$ thì $G$ liên thông.
+
+**Chứng minh.** Giả sử không liên thông. Chia $V$ thành hai phần $a$ và $n - a$ đỉnh không có cạnh nối nhau, $1 \le a \le n-1$. Số cặp không kề ít nhất $a(n-a) \ge n - 1$. Vậy $m \le \binom n2 - (n - 1) = \binom{n-1}{2}$, mâu thuẫn. (đpcm) Chặn này là tốt nhất: $K_{n-1}$ và một đỉnh cô lập.
+
+**2. Bậc lớn.** Nếu $\delta(G) \ge \dfrac{n-1}{2}$ thì $G$ liên thông.
+
+**Chứng minh.** Lấy $u, v$ không kề nhau. $N(u)$ và $N(v)$ nằm trong $n - 2$ đỉnh còn lại, mà $|N(u)| + |N(v)| \ge n - 1 > n - 2$, nên có $w$ chung. Vậy có đường đi $u w v$. (đpcm)
+
+**3. Đồ thị bù.** Trong $G$ và $\overline G$ có ít nhất một đồ thị liên thông.
+
+**Chứng minh.** Giả sử $G$ không liên thông, lấy $u, v$ bất kỳ. Nếu $u, v$ khác thành phần thì $uv \in E(\overline G)$. Nếu cùng thành phần, lấy $w$ ở thành phần khác: $uw, wv \in E(\overline G)$. Vậy $\overline G$ liên thông. (đpcm)
+
+**▸ CẦU VÀ ĐỈNH KHỚP**
+
+- **Cầu:** cạnh $e$ mà $G - e$ có nhiều thành phần hơn $G$.
+- **Đỉnh khớp:** đỉnh $v$ mà $G - v$ có nhiều thành phần hơn $G$.
+
+![Đồ thị có một cầu và ba đỉnh khớp](/content/MAT3500/C9/cau-khop.svg)
+
+<Formula title="Mệnh đề">
+
+Cạnh $e$ là cầu khi và chỉ khi $e$ không nằm trên chu trình nào.
+
+</Formula>
+
+**Chứng minh.** Đặt $e = uv$.
+- Nếu $e$ nằm trên chu trình $C$ thì $C - e$ là đường đi từ $u$ đến $v$. Mọi walk đi qua $e$ đều đi vòng theo $C - e$ được. Bỏ $e$ không làm mất liên thông, $e$ không là cầu.
+- Nếu $e$ không là cầu thì $u, v$ vẫn cùng thành phần trong $G - e$. Có đường đi $P$ từ $u$ đến $v$ không dùng $e$. $P$ cùng với $e$ là chu trình chứa $e$. (đpcm)
+
+**▸ ĐỒ THỊ CÓ HƯỚNG**
+
+- **Liên thông mạnh:** với mọi $u, v$ có đường đi có hướng từ $u$ đến $v$ **và** từ $v$ đến $u$.
+- **Liên thông yếu:** bỏ hướng các cung thì liên thông.
+
+**▸ ⚠️ LƯU Ý**
+
+- Chứng minh liên thông: lấy **hai đỉnh bất kỳ** và chỉ ra đường đi.
+- "Cực đại" khác "lớn nhất": một thành phần liên thông có thể chỉ có 1 đỉnh, miễn là không mở rộng thêm được.

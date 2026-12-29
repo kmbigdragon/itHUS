@@ -1,0 +1,110 @@
+---
+title: "4. Đẳng cấu và đồ thị con"
+author: "Trần Đăng Quang Minh"
+description: "Định nghĩa đẳng cấu đồ thị, cách chứng minh hai đồ thị đẳng cấu hay không, bất biến, đồ thị con, đồ thị con cảm sinh và đồ thị con bao trùm."
+---
+
+**▸ ĐẲNG CẤU**
+
+Đẳng cấu là "cùng một đồ thị, chỉ khác tên đỉnh".
+
+<Formula title="Đẳng cấu">
+
+$G$ và $H$ **đẳng cấu**, viết $G \cong H$, nếu có song ánh $f: V(G) \to V(H)$ sao cho với mọi $u, v \in V(G)$:
+$$
+uv \in E(G) \iff f(u)f(v) \in E(H)
+$$
+
+</Formula>
+
+**Ví dụ 1.** Đồ thị hai phần bên trái và khối lập phương bên phải đẳng cấu.
+
+![Đồ thị hai phần 4 cộng 4 đỉnh đẳng cấu với khối lập phương](/content/MAT3500/C9/dang-cau.svg)
+
+Song ánh:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đỉnh $G$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$a$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$b$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$c$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$d$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$g$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$h$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$i$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$j$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đỉnh $H$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Kiểm tra từng đỉnh ở phần trên: $a$ kề $g, h, i$ ứng với 1 kề $5, 2, 4$. $b$ kề $g, h, j$ ứng với 6 kề $5, 2, 7$. $c$ kề $g, i, j$ ứng với 8 kề $5, 4, 7$. $d$ kề $h, i, j$ ứng với 3 kề $2, 4, 7$. Đủ 12 cạnh ở cả hai bên.
+
+**▸ CHỨNG MINH KHÔNG ĐẲNG CẤU**
+
+Tìm một **bất biến** (tính chất được giữ qua đẳng cấu) khác nhau ở hai đồ thị:
+- số đỉnh, số cạnh, dãy bậc
+- số thành phần liên thông
+- số tam giác, số chu trình độ dài $k$, độ dài chu trình ngắn nhất
+- là hai phần hay không
+- các đỉnh bậc $k$ có kề nhau hay không
+
+![Hai đồ thị 6 đỉnh cùng dãy bậc nhưng không đẳng cấu](/content/MAT3500/C9/khong-dang-cau.svg)
+
+**Ví dụ 2.** Hai đồ thị trên đều có 6 đỉnh, 6 cạnh, mọi đỉnh bậc 2. Chúng không đẳng cấu vì $C_6$ liên thông và không có tam giác, còn đồ thị kia là hai tam giác rời nhau.
+
+**Ví dụ 3.** Số đồ thị 4 đỉnh **khác nhau về đẳng cấu** là 11, trong khi số đồ thị trên tập đỉnh $\{1,2,3,4\}$ là $2^6 = 64$.
+
+![Mười một đồ thị 4 đỉnh đôi một không đẳng cấu](/content/MAT3500/C9/bon-dinh.svg)
+
+**▸ ĐỒ THỊ CON**
+
+<Formula title="Đồ thị con">
+
+- $H$ là **đồ thị con** của $G$, viết $H \subseteq G$, nếu $V(H) \subseteq V(G)$ và $E(H) \subseteq E(G)$.
+- $H$ là đồ thị con **bao trùm** nếu thêm $V(H) = V(G)$.
+- Đồ thị con **cảm sinh** trên $S \subseteq V(G)$, viết $G[S]$: lấy tập đỉnh $S$ và **tất cả** các cạnh của $G$ có hai đầu trong $S$.
+
+</Formula>
+
+- $G - v$: bỏ đỉnh $v$ và mọi cạnh liên thuộc $v$.
+- $G - e$: chỉ bỏ cạnh $e$, giữ nguyên các đỉnh.
+- $G - S$: bỏ mọi đỉnh trong $S$, tức là $G[V \setminus S]$.
+
+![Đồ thị G, một đồ thị con, một đồ thị con cảm sinh và một đồ thị con bao trùm](/content/MAT3500/C9/do-thi-con.svg)
+
+**Ví dụ 4.** $G$ có 5 đỉnh như trong hình. Lấy $S = \{1, 2, 3, 4\}$.
+- Chu trình $1\,2\,3\,4\,1$ là đồ thị con, nhưng **không** cảm sinh vì $G$ còn cạnh $13$.
+- $G[S]$ có đủ 5 cạnh $12, 23, 34, 41, 13$.
+
+Nói "$G$ **chứa** $H$" nghĩa là $G$ có một đồ thị con đẳng cấu với $H$. Ví dụ $G$ chứa $C_4$ và chứa tam giác $K_3$, không chứa $K_4$.
+
+**▸ CÁCH ĐẾM ĐỒ THỊ CON**
+
+Số bản sao của $C_k$ trong $K_n$ ($k \ge 3$): chọn $k$ đỉnh, rồi xếp vòng tròn không kể chiều.
+$$
+\binom nk \cdot \frac{(k-1)!}{2}
+$$
+Ví dụ $K_5$ có $\binom 53 = 10$ tam giác, $\binom 54 \cdot 3 = 15$ chu trình $C_4$ và $12$ chu trình $C_5$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Cùng dãy bậc **không** suy ra đẳng cấu.
+- Chứng minh đẳng cấu phải đưa ra song ánh cụ thể và kiểm tra **mọi** cạnh.
+- Phải kiểm tra cả hai chiều. Nếu hai đồ thị có cùng số cạnh thì chỉ cần một chiều.

@@ -1,0 +1,132 @@
+---
+title: "4. Bài tập về đồ thị"
+author: "Trần Đăng Quang Minh"
+description: "Bài tập ôn tập có lời giải về đồ thị: đồ thị phẳng, số giao điểm, bậc trong đồ thị phẳng, Euler trail và Hamilton của Kn và K_{m,n}, phân hoạch thành k trail."
+---
+
+**▸ ĐỒ THỊ PHẲNG**
+
+**Bài 1.** Chứng minh $K_{5,5}$ không phẳng mà không dùng chặn $3n - 6$.
+
+**Lời giải.** $K_{5,5}$ chứa $K_{3,3}$: lấy 3 đỉnh ở mỗi phần. Đồ thị con của đồ thị phẳng thì phẳng, nên chỉ cần chứng minh $K_{3,3}$ không phẳng. Giả sử có cách vẽ phẳng của $K_{3,3}$ với chu trình $C = x_1 y_1 x_2 y_2 x_3 y_3 x_1$. Ba cạnh $x_1 y_2$, $x_2 y_3$, $x_3 y_1$ đều nối hai đỉnh đối diện trên $C$. Có hai cạnh cùng ở trong hoặc cùng ở ngoài $C$. Các đầu mút của chúng xen kẽ nhau trên $C$, nên theo [định lý Jordan](/subjects/mat3500-toan-roi-rac/chuong-12-do-thi-phang-va-to-mau/1-cach-ve-va-do-thi-phang) hai cạnh này cắt nhau. Mâu thuẫn.
+
+**Cách 2:** đồ thị phẳng hai phần có nhiều nhất $2n - 4 = 16$ cạnh, còn $K_{5,5}$ có 25 cạnh.
+
+**Bài 2.** Xác định mọi $r, s$ nguyên dương để $K_{r,s}$ phẳng.
+
+**Lời giải.** $\min(r, s) \ge 3$: chứa $K_{3,3}$, không phẳng. $\min(r, s) = 1$: hình sao, phẳng. $\min(r, s) = 2$: đặt 2 đỉnh ở $(0, 1)$ và $(0, -1)$, các đỉnh còn lại ở $(1, 0), (2, 0), \dots, (s, 0)$, nối bằng đoạn thẳng thì không cắt nhau. **Đáp số:** $r \le 2$ hoặc $s \le 2$.
+
+**Bài 3.** $G$ có $n$ đỉnh, $3n - 6 + k$ cạnh, $k > 0$. Chứng minh mọi cách vẽ có ít nhất $k$ cặp cạnh cắt nhau.
+
+**Lời giải.** Xét một cách vẽ có $t$ cặp cạnh cắt nhau. Với mỗi cặp, bỏ một cạnh. Bỏ nhiều nhất $t$ cạnh thì được cách vẽ phẳng của một đồ thị $n$ đỉnh, có ít nhất $3n - 6 + k - t$ cạnh. Theo [Số cạnh của đồ thị phẳng](/subjects/mat3500-toan-roi-rac/chuong-12-do-thi-phang-va-to-mau/3-so-canh-cua-do-thi-phang):
+$$
+3n - 6 + k - t \le 3n - 6 \implies t \ge k
+$$
+
+**Bài 4.** $G$ phẳng, có ít hơn 12 đỉnh. Chứng minh $G$ có đỉnh bậc $\le 4$.
+
+**Lời giải.** Giả sử mọi đỉnh bậc $\ge 5$. Khi đó $n \ge 6$ và $2m \ge 5n$. Với $m \le 3n - 6$:
+$$
+5n \le 2m \le 6n - 12 \implies n \ge 12
+$$
+Mâu thuẫn.
+
+**Bài 5.** $G$ phẳng $n$ đỉnh. Chứng minh với 3 đỉnh bất kỳ $x, y, z$: $d(x) + d(y) + d(z) \le 2n + 2$.
+
+**Lời giải.** Đặt $A = \{x, y, z\}$, $B = V \setminus A$. Chia các cạnh chạm $A$ thành hai loại.
+- **Giữa $A$ và $B$:** tạo thành đồ thị con hai phần, phẳng, $n \ge 3$ đỉnh, nên có nhiều nhất $2n - 4$ cạnh.
+- **Trong $A$:** nhiều nhất 3 cạnh, mỗi cạnh được đếm 2 lần trong tổng bậc.
+$$
+d(x) + d(y) + d(z) \le (2n - 4) + 2 \cdot 3 = 2n + 2
+$$
+
+![Các cạnh giữa ba đỉnh x, y, z và phần còn lại tạo thành đồ thị hai phần phẳng](/content/MAT3500/C14/ba-dinh.svg)
+
+**▸ EULER VÀ HAMILTON**
+
+**Bài 6.** Tìm $n$ để $K_n$ có Euler trail, Euler tour, đường đi Hamilton, chu trình Hamilton.
+
+**Lời giải.** $K_n$ liên thông, mọi đỉnh bậc $n - 1$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Có</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Điều kiện</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Vì sao</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Euler tour</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n$ lẻ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mọi bậc $n - 1$ chẵn</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Euler trail</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n$ lẻ hoặc $n = 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cần 0 hoặc 2 đỉnh lẻ. $n$ chẵn thì cả $n$ đỉnh đều lẻ, nên $n = 2$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đường đi Hamilton</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mọi $n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đi qua các đỉnh theo thứ tự bất kỳ</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chu trình Hamilton</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n \ge 3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thứ tự bất kỳ rồi khép lại</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Bài 7.** Khi nào $K_{m,n}$ có Euler tour? Đường đi dài nhất và chu trình dài nhất trong $K_{m,n}$ dài bao nhiêu?
+
+**Lời giải.**
+- **Euler tour:** các bậc là $m$ và $n$. Có Euler tour khi và chỉ khi $m, n$ đều chẵn.
+- **Đường đi dài nhất:** các đỉnh trên đường đi xen kẽ hai phần. Giả sử $m \le n$. Dùng nhiều nhất $m$ đỉnh của phần nhỏ, nên nhiều nhất $m + 1$ đỉnh của phần lớn.
+  - $m < n$: dài nhất có $2m + 1$ đỉnh, độ dài $2m$.
+  - $m = n$: dài nhất có $2n$ đỉnh, độ dài $2n - 1$.
+- **Chu trình dài nhất:** dùng số đỉnh bằng nhau ở hai phần, độ dài $2\min(m, n)$ khi $\min(m, n) \ge 2$. Khi $\min(m, n) = 1$ không có chu trình.
+
+**Bài 8.** $G$ liên thông và có Euler tour. Khẳng định nào đúng?
+
+**(a) $G$ hai phần thì số cạnh chẵn. Đúng.** Số cạnh bằng $\sum_{x \in X} d(x)$, là tổng các số chẵn.
+
+**(b) $G$ có số đỉnh chẵn thì có số cạnh chẵn. Sai.** Lấy tam giác và $C_4$ chung đúng một đỉnh: 6 đỉnh, 7 cạnh, mọi bậc chẵn.
+
+**(c) Với hai cạnh $e, f$ chung một đỉnh, có Euler tour đi $e$ rồi $f$ liên tiếp. Sai.** Lấy hai tam giác chung đỉnh $v$, $e = va$ và $f = vb$ thuộc **cùng** một tam giác. Nếu tour đi $a, v, b$ thì $a$ và $b$ có bậc 2 nên phải đi tiếp $a\,v\,b\,a$, khép kín ngay và không đến được tam giác kia.
+
+![Hai phản ví dụ, tam giác chung đỉnh với hình vuông và hai tam giác chung đỉnh](/content/MAT3500/C14/phan-vi-du.svg)
+
+**Bài 9.** $G$ liên thông có $2k$ đỉnh bậc lẻ, $k > 0$. Chứng minh tập cạnh phân hoạch được thành $k$ trail.
+
+**Lời giải.** Ghép $2k$ đỉnh lẻ thành $k$ cặp, thêm $k$ cạnh mới nối các cặp (cho phép cạnh lặp). Đa đồ thị mới liên thông, mọi bậc chẵn, nên có Euler tour. Bỏ $k$ cạnh mới, tour bị cắt thành $k$ đoạn, mỗi đoạn là một trail.
+
+Còn phải kiểm tra không có đoạn rỗng: hai cạnh mới không có đầu mút chung (mỗi đỉnh lẻ chỉ ở một cặp), nên chúng không đứng liền nhau trên tour. Vậy mỗi đoạn có ít nhất một cạnh. $k$ trail này không có cạnh chung và phủ hết $E(G)$.
+
+![Đồ thị có 4 đỉnh bậc lẻ được chia thành 2 trail](/content/MAT3500/C14/k-trail.svg)
+
+**Bài 10.** Chứng minh mọi đồ thị liên thông có walk đi qua mỗi cạnh đúng hai lần.
+
+**Lời giải.** Thay mỗi cạnh bằng hai cạnh song song. Đa đồ thị mới liên thông, đỉnh $v$ có bậc $2d(v)$ chẵn, nên có Euler tour. Tour này, xem trên $G$, là walk khép kín đi qua mỗi cạnh đúng 2 lần.
+
+**▸ BÀI LUYỆN THÊM**
+
+**Bài 11.** Đồ thị $G$ có 10 đỉnh, 38 cạnh. $G$ có chu trình Hamilton không?
+
+**Lời giải.** $\binom 92 + 1 = 37 < 38$. Theo [Điều kiện đủ để có chu trình Hamilton](/subjects/mat3500-toan-roi-rac/chuong-11-euler-va-hamilton/4-dieu-kien-du-de-co-chu-trinh-hamilton), có.
+
+**Bài 12.** Cây $T$ có $n \ge 2$ đỉnh. Chứng minh $T$ là đồ thị hai phần, và tìm sắc số.
+
+**Lời giải.** Cây không có chu trình nên không có chu trình lẻ, theo [Đồ thị hai phần](/subjects/mat3500-toan-roi-rac/chuong-9-khai-niem-do-thi/7-do-thi-hai-phan) là hai phần. $T$ có ít nhất một cạnh nên $\chi(T) = 2$.
+
+**Bài 13.** Đồ thị phẳng liên thông có 12 đỉnh, mỗi đỉnh bậc 5. Có bao nhiêu mặt? Mỗi mặt có mấy cạnh?
+
+**Lời giải.** $m = 30$, $f = 30 - 12 + 2 = 20$. $2m = 60 = 3f$ và mỗi mặt có ít nhất 3 cạnh, nên mọi mặt là tam giác. Đây là khối hai mươi mặt.
+
+**Bài 14.** $G$ có $n$ đỉnh và $\overline G$ là đồ thị bù. Chứng minh khi $n \ge 11$ thì $G$ và $\overline G$ không thể cùng phẳng.
+
+**Lời giải.** Nếu cùng phẳng thì $\binom n2 \le 2(3n - 6)$, tức $n^2 - 13n + 24 \le 0$. Với $n \ge 11$: $121 - 143 + 24 = 2 > 0$ và vế trái tăng theo $n$, mâu thuẫn.

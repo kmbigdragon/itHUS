@@ -1,0 +1,108 @@
+---
+title: "1. Không gian xác suất và giá trị kỳ vọng"
+author: "Trần Đăng Quang Minh"
+description: "Không gian xác suất hữu hạn, biến ngẫu nhiên, giá trị kỳ vọng, các tính chất có chứng minh và kỳ vọng số điểm cố định của phép thế."
+---
+
+**▸ KHÔNG GIAN XÁC SUẤT**
+
+<Formula title="Định nghĩa">
+
+**Không gian xác suất (hữu hạn)** là cặp $(\Omega, P)$ gồm tập hữu hạn $\Omega \ne \varnothing$ và hàm $P: \Omega \to [0, 1]$ với
+$$
+\sum_{\omega \in \Omega} P(\omega) = 1
+$$
+**Biến cố** là tập con $A \subseteq \Omega$, có xác suất $P(A) = \displaystyle\sum_{\omega \in A} P(\omega)$.
+
+</Formula>
+
+**Phân phối đều:** $P(\omega) = \frac{1}{|\Omega|}$, khi đó $P(A) = \frac{|A|}{|\Omega|}$. Xác suất trở thành phép đếm.
+
+- $P(\overline A) = 1 - P(A)$.
+- $P(A \cup B) = P(A) + P(B) - P(A \cap B)$.
+- **Chặn hợp:** $P(A_1 \cup \dots \cup A_m) \le P(A_1) + \dots + P(A_m)$.
+- $A, B$ **độc lập** nếu $P(A \cap B) = P(A)P(B)$.
+
+**▸ BIẾN NGẪU NHIÊN VÀ KỲ VỌNG**
+
+<Formula title="Định nghĩa">
+
+**Biến ngẫu nhiên** là một hàm $X: \Omega \to \mathbb{R}$. **Giá trị kỳ vọng** của $X$:
+$$
+\mathbb{E}[X] = \sum_{\omega \in \Omega} P(\omega)\, X(\omega) = \sum_{x} x \cdot P(X = x)
+$$
+
+</Formula>
+
+<Formula title="Tính chất">
+
+Cho $X, Y$ là biến ngẫu nhiên trên $\Omega$, $c \in \mathbb{R}$.
+- **(1)** $\mathbb{E}[c] = c$ và $\mathbb{E}[cX] = c\,\mathbb{E}[X]$.
+- **(2) Tuyến tính:** $\mathbb{E}[X + Y] = \mathbb{E}[X] + \mathbb{E}[Y]$, **không cần độc lập**.
+- **(3) Đơn điệu:** $X \le Y$ thì $\mathbb{E}[X] \le \mathbb{E}[Y]$.
+- **(4) Tồn tại:** có $\omega_1$ với $X(\omega_1) \ge \mathbb{E}[X]$ và có $\omega_2$ với $X(\omega_2) \le \mathbb{E}[X]$.
+- **(5)** $X, Y$ độc lập thì $\mathbb{E}[XY] = \mathbb{E}[X]\,\mathbb{E}[Y]$.
+
+</Formula>
+
+**Chứng minh.**
+- **(1)** $\sum P(\omega) c = c \sum P(\omega) = c$ và $\sum P(\omega)\, cX(\omega) = c\, \mathbb{E}[X]$.
+- **(2)** $\sum P(\omega)(X(\omega) + Y(\omega)) = \sum P(\omega) X(\omega) + \sum P(\omega) Y(\omega)$.
+- **(3)** $P(\omega) \ge 0$ nên $P(\omega) X(\omega) \le P(\omega) Y(\omega)$, cộng lại.
+- **(4)** Giả sử $X(\omega) < \mathbb{E}[X]$ với mọi $\omega$. Khi đó
+$$
+\mathbb{E}[X] = \sum P(\omega) X(\omega) < \sum P(\omega)\, \mathbb{E}[X] = \mathbb{E}[X]
+$$
+  vô lý. (Dấu $<$ chặt vì có $\omega$ với $P(\omega) > 0$.) Trường hợp kia tương tự.
+- **(5)** $\displaystyle\sum_{x, y} xy\, P(X = x, Y = y) = \sum_{x,y} xy\, P(X=x) P(Y=y) = \Big(\sum_x x P(X = x)\Big)\Big(\sum_y y P(Y=y)\Big)$. (đpcm)
+
+Tính chất (4) là nền tảng của [phương pháp xác suất](/subjects/mat3500-toan-roi-rac/chuong-8-phuong-phap-xac-suat/2-phuong-phap-xac-suat).
+
+**▸ BIẾN CHỈ BÁO**
+
+<Formula title="Biến chỉ báo">
+
+Với biến cố $A$, đặt $\mathbf{1}_A = 1$ nếu $A$ xảy ra, $0$ nếu không. Khi đó
+$$
+\mathbb{E}[\mathbf{1}_A] = P(A)
+$$
+
+</Formula>
+
+**Mẹo:** muốn tính kỳ vọng của một số đếm, viết nó thành **tổng các biến chỉ báo** rồi dùng tính tuyến tính.
+
+**▸ KỲ VỌNG SỐ ĐIỂM CỐ ĐỊNH**
+
+**Ví dụ 1.** Chọn ngẫu nhiên một phép thế $\sigma$ trên $\{1, \dots, n\}$. Tính kỳ vọng của số điểm cố định.
+
+**Giải.** Gọi $X_i = 1$ nếu $\sigma(i) = i$, ngược lại $X_i = 0$. Số điểm cố định là $X = X_1 + \dots + X_n$. Có $(n-1)!$ phép thế giữ cố định $i$ nên
+$$
+\mathbb{E}[X_i] = P(\sigma(i) = i) = \frac{(n-1)!}{n!} = \frac1n
+$$
+
+$$
+\mathbb{E}[X] = \sum_{i=1}^{n} \mathbb{E}[X_i] = n \cdot \frac1n = 1
+$$
+
+Kết quả luôn là **1**, không phụ thuộc $n$. Các $X_i$ không độc lập nhưng tính tuyến tính vẫn dùng được.
+
+![Kiểm tra với n = 3: số điểm cố định của sáu phép thế, trung bình bằng 1](/content/MAT3500/C8/ky-vong-3.svg)
+
+**Ví dụ 2.** Tung $n$ đồng xu cân đối, số mặt ngửa trung bình là $\frac n2$.
+
+**▸ BẤT ĐẲNG THỨC MARKOV**
+
+<Formula title="Markov">
+
+Nếu $X \ge 0$ và $a > 0$ thì $\ P(X \ge a) \le \dfrac{\mathbb{E}[X]}{a}$.
+
+</Formula>
+
+**Chứng minh.** $\mathbb{E}[X] \ge \sum_{X(\omega) \ge a} P(\omega) X(\omega) \ge a\, P(X \ge a)$. (đpcm)
+
+**Hệ quả:** nếu $X$ nhận giá trị nguyên không âm và $\mathbb{E}[X] < 1$ thì $P(X = 0) > 0$.
+
+**▸ ⚠️ LƯU Ý**
+
+- $\mathbb{E}[XY] = \mathbb{E}[X]\mathbb{E}[Y]$ **cần** độc lập, còn $\mathbb{E}[X + Y] = \mathbb{E}[X] + \mathbb{E}[Y]$ thì không.
+- Kỳ vọng không nhất thiết là giá trị $X$ nhận được. Tung một xúc xắc: $\mathbb{E}[X] = 3{,}5$.

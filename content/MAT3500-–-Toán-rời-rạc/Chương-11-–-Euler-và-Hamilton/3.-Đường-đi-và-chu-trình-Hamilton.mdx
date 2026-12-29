@@ -1,0 +1,90 @@
+---
+title: "3. Đường đi và chu trình Hamilton"
+author: "Trần Đăng Quang Minh"
+description: "Đường đi Hamilton, chu trình Hamilton, điều kiện cần về số thành phần khi bỏ k đỉnh, điều kiện cho đồ thị hai phần và các cách chứng minh không có chu trình."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Hamilton">
+
+- **Đường đi Hamilton:** đường đi qua **mọi đỉnh** của $G$ (mỗi đỉnh đúng một lần).
+- **Chu trình Hamilton:** chu trình qua mọi đỉnh của $G$.
+- Đồ thị có chu trình Hamilton gọi là **đồ thị Hamilton**.
+
+</Formula>
+
+Có chu trình Hamilton thì có đường đi Hamilton (bỏ một cạnh). Ngược lại không đúng, ví dụ $P_n$.
+
+![Chu trình Hamilton của khối lập phương và của khối mười hai mặt](/content/MAT3500/C11/hamilton.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Euler</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hamilton</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đi qua mỗi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cạnh đúng một lần</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đỉnh đúng một lần</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Điều kiện cần và đủ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có, rất đơn giản</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chưa biết điều kiện nào đơn giản</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Độ khó</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(m)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">NP-đầy đủ</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ĐIỀU KIỆN CẦN**
+
+<Formula title="Định lý">
+
+Nếu $G$ có chu trình Hamilton thì với mọi $S \subseteq V(G)$, $S \ne \emptyset$: đồ thị $G - S$ có **nhiều nhất $|S|$** thành phần liên thông.
+
+</Formula>
+
+**Chứng minh.** Gọi $C$ là chu trình Hamilton. Bỏ $|S|$ đỉnh khỏi vòng tròn $C$ thì còn nhiều nhất $|S|$ đoạn. Mỗi đoạn liên thông. $G - S$ chứa mọi đỉnh của $C - S$ và có thêm cạnh, nên số thành phần của $G - S$ không vượt quá số thành phần của $C - S$, tức là $\le |S|$. (đpcm)
+
+Tương tự: có **đường đi** Hamilton thì $G - S$ có nhiều nhất $|S| + 1$ thành phần.
+
+![Bỏ hai đỉnh màu cam thì đồ thị tách thành ba phần nên không có chu trình Hamilton](/content/MAT3500/C11/dieu-kien-can.svg)
+
+**Ví dụ 1.** Trong hình, bỏ $S = \{x, y\}$ còn 3 thành phần. $3 > 2$ nên không có chu trình Hamilton.
+
+**Ví dụ 2.** Đồ thị có [đỉnh khớp](/subjects/mat3500-toan-roi-rac/chuong-9-khai-niem-do-thi/6-tinh-lien-thong) không có chu trình Hamilton: lấy $S$ gồm đỉnh khớp, còn ít nhất 2 thành phần.
+
+**Ví dụ 3: đồ thị hai phần.** Cho $G$ hai phần $X, Y$ với $|X| < |Y|$. Bỏ $S = X$ còn $|Y|$ đỉnh cô lập, $|Y| > |X|$, nên không có chu trình Hamilton. Vậy $K_{m,n}$ có chu trình Hamilton khi và chỉ khi $m = n \ge 2$.
+
+**Ví dụ 4: bàn cờ.** Quân mã đi khắp bàn cờ $5 \times 5$, mỗi ô một lần rồi về ô đầu: không được. Mỗi nước đi đổi màu ô nên đồ thị là hai phần, mà $25 = 13 + 12$ là hai phần không bằng nhau.
+
+**▸ ĐIỀU KIỆN CẦN KHÔNG PHẢI ĐIỀU KIỆN ĐỦ**
+
+Đồ thị Petersen thỏa điều kiện trên với mọi $S$, nhưng **không** có chu trình Hamilton (nó có đường đi Hamilton).
+
+![Đồ thị Petersen 10 đỉnh 15 cạnh và một đường đi Hamilton](/content/MAT3500/C11/petersen.svg)
+
+Vì vậy điều kiện này chỉ dùng để chứng minh **không có** chu trình Hamilton.
+
+**▸ CÁCH CHỨNG MINH KHÔNG CÓ CHU TRÌNH HAMILTON**
+
+- **Cách 1:** Tìm $S$ mà $G - S$ có hơn $|S|$ thành phần.
+- **Cách 2:** Tô hai màu, đếm số đỉnh mỗi màu.
+- **Cách 3: xét cạnh bắt buộc.** Đỉnh bậc 2 thì cả hai cạnh phải nằm trên chu trình. Đỉnh nào đã đủ 2 cạnh thì xóa các cạnh còn lại của nó. Lặp đến khi có mâu thuẫn: một đỉnh có 3 cạnh bắt buộc, hoặc khép vòng quá sớm.
+
+**▸ ⚠️ LƯU Ý**
+
+- Đồ thị thỏa điều kiện cần chưa chắc có chu trình Hamilton.
+- Chu trình Hamilton dùng đúng $n$ cạnh, mỗi đỉnh đúng 2 cạnh.
+- Muốn chứng minh **có** thì chỉ ra chu trình cụ thể, hoặc dùng [điều kiện đủ](/subjects/mat3500-toan-roi-rac/chuong-11-euler-va-hamilton/4-dieu-kien-du-de-co-chu-trinh-hamilton).

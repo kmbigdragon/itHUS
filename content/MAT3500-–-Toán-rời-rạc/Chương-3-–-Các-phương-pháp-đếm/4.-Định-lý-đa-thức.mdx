@@ -1,0 +1,77 @@
+---
+title: "4. Định lý đa thức"
+author: "Trần Đăng Quang Minh"
+description: "Định lý đa thức, hệ số đa thức, công thức truy hồi tổng quát của Pascal, hoán vị lặp và cách tìm hệ số trong khai triển nhiều biến."
+---
+
+**▸ HỆ SỐ ĐA THỨC**
+
+<Formula title="Định nghĩa">
+
+Với $k_1 + k_2 + \dots + k_m = n$, $k_i \ge 0$:
+$$
+\binom{n}{k_1, k_2, \dots, k_m} = \frac{n!}{k_1!\, k_2! \cdots k_m!}
+$$
+
+</Formula>
+
+**Ý nghĩa:** số cách chia $n$ phần tử khác nhau vào $m$ hộp khác nhau, hộp $i$ có đúng $k_i$ phần tử.
+
+**Lý do:** chọn $k_1$ phần tử cho hộp 1, rồi $k_2$ phần tử cho hộp 2, …
+$$
+\binom{n}{k_1}\binom{n - k_1}{k_2} \cdots \binom{k_m}{k_m} = \frac{n!}{k_1!\, k_2! \cdots k_m!}
+$$
+
+Khi $m = 2$: $\binom{n}{k,\, n-k} = \binom{n}{k}$.
+
+**▸ ĐỊNH LÝ ĐA THỨC**
+
+<Formula title="Định lý đa thức">
+
+$$
+(x_1 + x_2 + \dots + x_m)^n = \sum_{\substack{k_1 + \dots + k_m = n \\ k_1, \dots, k_m \ge 0}} \binom{n}{k_1, \dots, k_m} x_1^{k_1} x_2^{k_2} \cdots x_m^{k_m}
+$$
+
+</Formula>
+
+**Chứng minh.** Khai triển tích $n$ thừa số, mỗi thừa số chọn một trong $x_1, \dots, x_m$. Số hạng $x_1^{k_1}\cdots x_m^{k_m}$ xuất hiện khi có $k_1$ thừa số chọn $x_1$, $k_2$ thừa số chọn $x_2$, … Số cách chọn đúng bằng số cách chia $n$ thừa số vào $m$ hộp với số lượng $k_1, \dots, k_m$. (đpcm)
+
+**Ví dụ 1.** Hệ số của $x^2 y^3 z^5$ trong $(x + y + z)^{10}$:
+$$
+\binom{10}{2, 3, 5} = \frac{10!}{2!\,3!\,5!} = 2520
+$$
+
+**Ví dụ 2.** Tổng mọi hệ số của $(x+y+z)^{10}$ là $3^{10} = 59049$ (thay $x = y = z = 1$). Số số hạng khác nhau là số bộ $(k_1, k_2, k_3)$ không âm có tổng 10, bằng $\binom{12}{2} = 66$, xem [Tổ hợp lặp và phương trình nghiệm nguyên](/subjects/mat3500-toan-roi-rac/chuong-3-cac-phuong-phap-dem/5-to-hop-lap-va-phuong-trinh-nghiem-nguyen).
+
+**▸ CÔNG THỨC TRUY HỒI**
+
+<Formula title="Pascal tổng quát">
+
+Với $k_1, \dots, k_m \ge 1$:
+$$
+\binom{n}{k_1, \dots, k_m} = \binom{n-1}{k_1 - 1, k_2, \dots, k_m} + \binom{n-1}{k_1, k_2 - 1, \dots, k_m} + \dots + \binom{n-1}{k_1, \dots, k_m - 1}
+$$
+
+</Formula>
+
+**Chứng minh.** Cố định một phần tử $a$. Chia theo hộp chứa $a$. Nếu $a$ nằm ở hộp $i$ thì còn $n - 1$ phần tử chia vào các hộp với số lượng $k_1, \dots, k_i - 1, \dots, k_m$. Cộng theo $i$. (đpcm)
+
+Khi $m = 2$ đây chính là công thức Pascal.
+
+**▸ HOÁN VỊ LẶP**
+
+<Formula title="Hoán vị có phần tử giống nhau">
+
+Số cách xếp thành hàng $n$ vật, trong đó có $k_1$ vật loại 1, …, $k_m$ vật loại $m$ (các vật cùng loại giống hệt nhau):
+$$
+\frac{n!}{k_1!\, k_2! \cdots k_m!}
+$$
+
+</Formula>
+
+**Ví dụ 3.** Số từ tạo bởi các chữ cái của SUCCESS: 3 chữ S, 2 chữ C, 1 chữ U, 1 chữ E:
+$$
+\frac{7!}{3!\,2!\,1!\,1!} = 420
+$$
+
+![Chia 7 vị trí của từ SUCCESS vào bốn hộp S, C, U, E](/content/MAT3500/C3/da-thuc-hop.svg)

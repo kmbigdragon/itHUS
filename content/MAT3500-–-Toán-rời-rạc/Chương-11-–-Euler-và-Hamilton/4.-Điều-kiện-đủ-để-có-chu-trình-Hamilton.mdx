@@ -1,0 +1,118 @@
+---
+title: "4. Điều kiện đủ để có chu trình Hamilton"
+author: "Trần Đăng Quang Minh"
+description: "Định lý Ore, định lý Dirac với chứng minh đường đi dài nhất, điều kiện theo số cạnh lớn hơn C(n-1,2) cộng 1 và các ví dụ cho thấy chặn là tốt nhất."
+---
+
+**▸ BA ĐIỀU KIỆN ĐỦ**
+
+Cho $G$ có $n \ge 3$ đỉnh. $G$ có chu trình Hamilton nếu một trong các điều sau đúng:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tên</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Điều kiện</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Ore**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$d(u) + d(v) \ge n$ với mọi cặp $u, v$ **không kề nhau**</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">**Dirac**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\delta(G) \ge \dfrac n2$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Số cạnh**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\lvert E(G) \rvert > \dbinom{n-1}{2} + 1$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BƯỚC ĐỔI CHỖ**
+
+Cả ba chứng minh dùng chung một ý. Cho đường đi $v_1 v_2 \dots v_k$. Nếu có $i$ với
+$$
+v_1 v_{i+1} \in E, \qquad v_i v_k \in E
+$$
+thì có chu trình qua đúng $k$ đỉnh đó:
+$$
+v_1 v_2 \dots v_i\, v_k v_{k-1} \dots v_{i+1}\, v_1
+$$
+
+![Hai cạnh chéo trên một đường đi tạo thành chu trình qua mọi đỉnh của đường đi](/content/MAT3500/C11/doi-cho.svg)
+
+**Khi nào có $i$?** Khi mọi hàng xóm của $v_1$ và $v_k$ nằm trên đường đi và $d(v_1) + d(v_k) \ge k$. Đặt
+$$
+A = \{i : v_1 v_{i+1} \in E\}, \qquad B = \{i : v_i v_k \in E\}
+$$
+$|A| = d(v_1)$, $|B| = d(v_k)$, cả hai nằm trong $\{1, \dots, k-1\}$. Vì $|A| + |B| \ge k > k - 1$ nên có $i \in A \cap B$.
+
+**▸ ĐỊNH LÝ DIRAC**
+
+<Formula title="Định lý (Dirac)">
+
+Đồ thị $n \ge 3$ đỉnh có $\delta(G) \ge \dfrac n2$ thì có chu trình Hamilton.
+
+</Formula>
+
+**Chứng minh.**
+- **Bước 1: $G$ liên thông.** $\delta \ge \frac n2 > \frac{n-1}{2}$, theo [Tính liên thông](/subjects/mat3500-toan-roi-rac/chuong-9-khai-niem-do-thi/6-tinh-lien-thong) là đủ.
+- **Bước 2: tạo chu trình.** Lấy $P = v_1 \dots v_k$ là đường đi **dài nhất**. Mọi hàng xóm của $v_1$ và $v_k$ nằm trên $P$. $d(v_1) + d(v_k) \ge n \ge k$, nên theo bước đổi chỗ có chu trình $C$ qua đúng các đỉnh của $P$. (Vì $k - 1 \ge \delta \ge 2$ nên $k \ge 3$.)
+- **Bước 3: $C$ qua mọi đỉnh.** Giả sử còn đỉnh ngoài $C$. $G$ liên thông nên có cạnh $xy$ với $x$ trên $C$, $y$ ngoài $C$. Bắt đầu từ $y$, sang $x$ rồi đi hết vòng $C$: được đường đi $k + 1$ đỉnh, dài hơn $P$. Mâu thuẫn.
+
+Vậy $C$ là chu trình Hamilton. (đpcm)
+
+**Chặn là tốt nhất.** Hai đồ thị $K_m$ có chung đúng một đỉnh: $n = 2m - 1$, $\delta = m - 1 = \frac{n-1}{2}$, có đỉnh khớp nên không có chu trình Hamilton.
+
+**▸ ĐỊNH LÝ ORE**
+
+<Formula title="Định lý (Ore)">
+
+Đồ thị $n \ge 3$ đỉnh có $d(u) + d(v) \ge n$ với mọi cặp $u, v$ không kề nhau thì có chu trình Hamilton.
+
+</Formula>
+
+**Chứng minh.** Giả sử có phản ví dụ. Với $n$ cố định, lấy phản ví dụ $G$ có **nhiều cạnh nhất**. $G$ không phải $K_n$, nên có $u, v$ không kề nhau. Thêm cạnh $uv$ thì điều kiện vẫn đúng, và vì $G$ có nhiều cạnh nhất nên $G + uv$ có chu trình Hamilton. Chu trình này phải chứa $uv$. Bỏ $uv$, $G$ có đường đi Hamilton $u = v_1, v_2, \dots, v_n = v$. Vì $d(v_1) + d(v_n) \ge n$, theo bước đổi chỗ $G$ có chu trình Hamilton, mâu thuẫn. (đpcm)
+
+Dirac là trường hợp riêng của Ore: $d(u) + d(v) \ge \frac n2 + \frac n2 = n$.
+
+**▸ ĐIỀU KIỆN THEO SỐ CẠNH**
+
+<Formula title="Định lý">
+
+Đồ thị $n \ge 3$ đỉnh có $|E(G)| > \dbinom{n-1}{2} + 1$ thì có chu trình Hamilton.
+
+</Formula>
+
+**Chứng minh.** Lấy $u, v$ không kề nhau. Các cạnh không chạm $u, v$ có nhiều nhất $\binom{n-2}{2}$ cạnh, nên
+$$
+d(u) + d(v) \ge |E(G)| - \binom{n-2}{2} \ge \binom{n-1}{2} + 2 - \binom{n-2}{2} = (n - 2) + 2 = n
+$$
+Theo định lý Ore, $G$ có chu trình Hamilton. (đpcm)
+
+**Chặn là tốt nhất.** Lấy $K_{n-1}$ và thêm một đỉnh nối bằng **một** cạnh: có đúng $\binom{n-1}{2} + 1$ cạnh, nhưng đỉnh bậc 1 không nằm trên chu trình nào.
+
+![Hai đồ thị không có chu trình Hamilton cho thấy các chặn là tốt nhất](/content/MAT3500/C11/chan-tot-nhat.svg)
+
+**Chứng minh trực tiếp bằng quy nạp** (không dùng Ore). Điều kiện tương đương với: đồ thị bù $\overline G$ có **nhiều nhất $n - 3$ cạnh**, vì $\binom n2 - \binom{n-1}{2} - 2 = n - 3$.
+- **Cơ sở $n = 3$:** $\overline G$ không có cạnh, $G$ là tam giác.
+- **Chọn $v$:** với $n \ge 4$, tổng bậc trong $\overline G$ nhiều nhất $2(n-3) < 2n$, nên có đỉnh $v$ có bậc $\le 1$ trong $\overline G$. Vậy $d(v) = n - 2$ hoặc $d(v) = n - 1$.
+- **Trường hợp $d(v) = n - 2$:** $v$ là đầu của đúng 1 cạnh trong $\overline G$. Đồ thị bù của $G - v$ có nhiều nhất $n - 4 = (n-1) - 3$ cạnh. Theo quy nạp $G - v$ có chu trình Hamilton $C$. Trên $C$ chỉ có 1 đỉnh không kề $v$, nên có hai đỉnh liên tiếp $x, y$ đều kề $v$. Thay cạnh $xy$ bằng $x v y$.
+- **Trường hợp $d(v) = n - 1$:** nếu $G = K_n$ thì xong. Nếu không, có $x, y$ không kề nhau trong $G$, cả hai khác $v$. Thêm cạnh $xy$ vào $G - v$, đồ thị bù còn nhiều nhất $n - 4$ cạnh, nên có chu trình Hamilton $C$. Nếu $C$ dùng $xy$ thì thay $xy$ bằng $x v y$. Nếu $C$ không dùng $xy$ thì chèn $v$ vào giữa hai đỉnh liên tiếp bất kỳ. (đpcm)
+
+**▸ VÍ DỤ**
+
+**Ví dụ 1.** Bàn tròn 8 người, mỗi người quen ít nhất 4 người khác. Xếp được sao cho ai cũng ngồi cạnh người quen: $\delta \ge 4 = \frac 82$, theo Dirac có chu trình Hamilton.
+
+**Ví dụ 2.** $C_n$ với $n \ge 5$ có chu trình Hamilton nhưng không thỏa cả ba điều kiện. Các điều kiện này là **đủ**, không phải cần.
+
+**▸ ⚠️ LƯU Ý**
+
+- Không thỏa Dirac hay Ore thì **không kết luận được gì**.
+- Ore chỉ xét các cặp **không kề** nhau.
+- Phải kiểm tra $n \ge 3$.

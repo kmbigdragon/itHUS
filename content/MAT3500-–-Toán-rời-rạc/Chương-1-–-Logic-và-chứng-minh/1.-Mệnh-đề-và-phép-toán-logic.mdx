@@ -1,0 +1,115 @@
+---
+title: "1. Mệnh đề và phép toán logic"
+author: "Trần Đăng Quang Minh"
+description: "Mệnh đề, chân trị và các phép phủ định, hội, tuyển, kéo theo, tương đương trong Toán rời rạc: bảng chân trị, thứ tự ưu tiên và ví dụ."
+---
+
+**▸ MỆNH ĐỀ**
+
+<Formula title="Định nghĩa: Mệnh đề">
+
+**Mệnh đề** là một phát biểu hoặc đúng hoặc sai, không thể vừa đúng vừa sai. Giá trị đúng hay sai đó gọi là **chân trị**. Đúng viết là $1$, sai viết là $0$.
+
+</Formula>
+
+**Là mệnh đề:** "5 là số nguyên tố" (đúng), "6 là số nguyên tố" (sai), "$-3 < 2$" (đúng).
+
+**Không phải mệnh đề:**
+- "Ai đang đọc sách?", "Đóng cửa lại!": câu hỏi và câu mệnh lệnh không có đúng sai.
+- "$x + y = z$": chưa biết $x, y, z$ nên chưa xác định được đúng sai. Đây là vị từ, xem bài [Vị từ và lượng từ](/subjects/mat3500-toan-roi-rac/chuong-1-logic-va-chung-minh/4-vi-tu-va-luong-tu).
+
+**Mệnh đề sơ cấp** không tách nhỏ hơn được. **Mệnh đề phức hợp** ghép từ các mệnh đề khác bằng phép toán logic.
+
+**▸ CÁC PHÉP TOÁN**
+
+<Formula title="Năm phép toán logic">
+
+- **Phủ định** $\neg p$: đúng khi $p$ sai.
+- **Hội** $p \wedge q$ (và): đúng khi **cả hai** đúng.
+- **Tuyển** $p \vee q$ (hoặc): sai khi **cả hai** sai.
+- **Kéo theo** $p \to q$ (nếu $p$ thì $q$): chỉ sai khi $p$ đúng mà $q$ sai.
+- **Tương đương** $p \leftrightarrow q$: đúng khi $p, q$ cùng chân trị.
+
+</Formula>
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$p$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$q$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\neg p$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$p \wedge q$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$p \vee q$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$p \oplus q$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$p \to q$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$p \leftrightarrow q$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**0**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+$p \oplus q$ là **tuyển loại** (XOR): đúng khi có đúng một trong hai mệnh đề đúng.
+
+![Vùng đúng của các phép toán logic trên biểu đồ hai hình tròn p và q](/content/MAT3500/C1/phep-toan-logic.svg)
+
+**Thứ tự ưu tiên:** $\neg$ làm trước, rồi $\wedge$, $\vee$, cuối cùng là $\to$, $\leftrightarrow$. Ví dụ $\neg p \vee q \to r$ nghĩa là $((\neg p) \vee q) \to r$.
+
+**▸ BA MỆNH ĐỀ LIÊN QUAN TỚI PHÉP KÉO THEO**
+
+Cho $p \to q$:
+- **Đảo:** $q \to p$.
+- **Phản:** $\neg p \to \neg q$.
+- **Phản đảo:** $\neg q \to \neg p$. Mệnh đề này **tương đương** với $p \to q$.
+
+**Ví dụ:** "Nếu $n$ chia hết cho 4 thì $n$ chẵn" (đúng).
+- Đảo: "Nếu $n$ chẵn thì $n$ chia hết cho 4" (sai, lấy $n = 2$).
+- Phản đảo: "Nếu $n$ lẻ thì $n$ không chia hết cho 4" (đúng).
+
+**▸ ⚠️ LƯU Ý**
+
+- $p \to q$ **đúng** khi $p$ sai, dù $q$ thế nào. "Nếu $1 = 2$ thì tôi là vua" là mệnh đề đúng.
+- "$p$ chỉ khi $q$" là $p \to q$, không phải $q \to p$. "$p$ khi và chỉ khi $q$" mới là $p \leftrightarrow q$.
+- $p$ là **điều kiện đủ** của $q$, còn $q$ là **điều kiện cần** của $p$, khi $p \to q$ đúng.

@@ -1,0 +1,125 @@
+---
+title: "2. Tìm Euler tour và bài toán người đưa thư"
+author: "Trần Đăng Quang Minh"
+description: "Thuật toán Hierholzer ghép chu trình, thuật toán Fleury tránh cầu, ví dụ từng bước và bài toán người đưa thư Trung Hoa với các đỉnh bậc lẻ."
+---
+
+**▸ THUẬT TOÁN HIERHOLZER**
+
+Ý tưởng: tìm từng tour nhỏ rồi **ghép** lại.
+
+<Formula title="Hierholzer">
+
+- **Bước 1:** Chọn đỉnh $v$. Đi theo các cạnh chưa dùng đến khi không đi được nữa. Vì mọi bậc chẵn nên dừng đúng tại $v$, được tour $W$.
+- **Bước 2:** Nếu còn cạnh chưa dùng, chọn đỉnh $x$ trên $W$ còn cạnh chưa dùng. Từ $x$ đi như Bước 1, được tour $W'$.
+- **Bước 3:** Chèn $W'$ vào $W$ tại $x$. Lặp lại Bước 2 đến khi hết cạnh.
+
+</Formula>
+
+Thời gian $O(m)$, vì mỗi cạnh được đi đúng một lần.
+
+**Ví dụ 1.**
+
+![Ba chu trình 1 2 3 1, 3 4 5 3 và 4 6 7 4 được ghép thành Euler tour](/content/MAT3500/C11/hierholzer.svg)
+
+Mọi đỉnh bậc chẵn: đỉnh 3 và 4 bậc 4, còn lại bậc 2.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tour mới</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết quả sau khi ghép</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1\,2\,3\,1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1\,2\,3\,1$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3\,4\,5\,3$ (từ đỉnh 3)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1\,2\,3\,4\,5\,3\,1$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4\,6\,7\,4$ (từ đỉnh 4)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1\,2\,3\,4\,6\,7\,4\,5\,3\,1$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Kiểm tra: tour cuối có 9 cạnh, đúng bằng số cạnh của đồ thị.
+
+**▸ THUẬT TOÁN FLEURY**
+
+<Formula title="Fleury">
+
+- Bắt đầu ở đỉnh bất kỳ (nếu có 2 đỉnh lẻ thì bắt đầu ở một đỉnh lẻ).
+- Mỗi bước đi một cạnh rồi **xóa** cạnh đó. **Không đi qua [cầu](/subjects/mat3500-toan-roi-rac/chuong-9-khai-niem-do-thi/6-tinh-lien-thong)** của đồ thị còn lại, trừ khi không còn lựa chọn khác.
+
+</Formula>
+
+Dễ làm bằng tay, nhưng chậm hơn vì mỗi bước phải kiểm tra cầu.
+
+**Ví dụ 2.** Đồ thị trên, bắt đầu từ 1: đi $1, 2, 3$. Tại 3 còn $31$, $34$, $35$. Cạnh $31$ là cầu của phần còn lại, đi vào đó thì không quay ra được. Chọn $34$. Tại 4 chọn $46$ hoặc $47$ (cạnh $45$ lúc này là cầu). Kết quả $1\,2\,3\,4\,6\,7\,4\,5\,3\,1$.
+
+**▸ BÀI TOÁN NGƯỜI ĐƯA THƯ**
+
+<Formula title="Người đưa thư Trung Hoa">
+
+Cho đồ thị liên thông có trọng số không âm. Tìm walk khép kín **ngắn nhất** đi qua **mỗi cạnh ít nhất một lần**.
+
+</Formula>
+
+**Cách giải:**
+- **Bước 1:** Tìm các đỉnh bậc lẻ. Không có đỉnh lẻ thì Euler tour là đáp án.
+- **Bước 2:** Tính khoảng cách ngắn nhất giữa mọi cặp đỉnh lẻ ([Dijkstra](/subjects/mat3500-toan-roi-rac/chuong-13-bai-toan-toi-uu-tren-do-thi/1-duong-di-ngan-nhat-va-dijkstra)).
+- **Bước 3:** Chia các đỉnh lẻ thành các cặp sao cho tổng khoảng cách nhỏ nhất.
+- **Bước 4:** Nhân đôi các cạnh trên đường đi ngắn nhất của từng cặp. Mọi đỉnh thành bậc chẵn, tìm Euler tour.
+
+**Vì sao đúng.** Các cạnh đi lặp, cùng với đồ thị ban đầu, phải làm mọi bậc chẵn. Vậy trong đa đồ thị các cạnh lặp, đỉnh bậc lẻ chính là đỉnh lẻ của $G$. Đa đồ thị này tách được thành các đường đi nối các cặp đỉnh lẻ. Tổng độ dài nhỏ nhất đạt được khi mỗi đường là đường đi ngắn nhất và cách ghép cặp tốt nhất.
+
+![Hai ví dụ bài toán người đưa thư với 2 đỉnh lẻ và 4 đỉnh lẻ](/content/MAT3500/C11/dua-thu.svg)
+
+**Ví dụ 3 (2 đỉnh lẻ).** Hình bên trái có tổng trọng số 23, đỉnh lẻ là $b$ và $e$. Khoảng cách $d(b, e) = \min(5,\ 3+2+3,\ 4+2+4) = 5$. Đáp số $23 + 5 = 28$.
+
+**Ví dụ 4 (4 đỉnh lẻ).** Hình bên phải là $K_4$, tổng trọng số 18, cả 4 đỉnh đều bậc 3. Có 3 cách ghép cặp:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách ghép</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tổng khoảng cách</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$ab$ và $cd$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1 + 3 = 4$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$ac$ và $bd$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3 + 3 = 6$ (đi $a\,b\,c$ ngắn hơn cạnh $ac$)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$ad$ và $bc$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4 + 2 = 6$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Đáp số $18 + 4 = 22$: đi lặp cạnh $ab$ và $cd$.
+
+**Số cách ghép $2k$ đỉnh thành $k$ cặp** là $(2k-1)(2k-3)\cdots 3 \cdot 1$. Với $k = 2$ có 3 cách, $k = 3$ có 15 cách.
+
+**▸ ⚠️ LƯU Ý**
+
+- Bước 2 lấy khoảng cách **ngắn nhất**, không phải trọng số cạnh trực tiếp.
+- Bài toán đi qua mọi **cạnh** (người đưa thư) giải được nhanh. Bài toán đi qua mọi **đỉnh** (người du lịch) thì NP-khó.

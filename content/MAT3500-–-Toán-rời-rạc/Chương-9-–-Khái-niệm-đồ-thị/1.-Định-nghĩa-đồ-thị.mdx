@@ -1,0 +1,129 @@
+---
+title: "1. Định nghĩa đồ thị"
+author: "Trần Đăng Quang Minh"
+description: "Định nghĩa đồ thị G = (V, E), đỉnh kề, cạnh liên thuộc, đồ thị đơn, đồ thị có hướng, đa đồ thị và cách dùng đồ thị để mô hình hóa bài toán."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Đồ thị">
+
+**Đồ thị** (đơn, vô hướng) $G = (V, E)$ gồm:
+- tập $V$ hữu hạn, khác rỗng. Mỗi phần tử là một **đỉnh**.
+- tập $E$ gồm một số tập con 2 phần tử của $V$. Mỗi phần tử là một **cạnh**.
+
+</Formula>
+
+Cạnh $\{u, v\}$ viết gọn là $uv$. Vì là tập hợp nên $uv = vu$.
+
+- $V(G)$, $E(G)$: tập đỉnh và tập cạnh của $G$.
+- $n = |V(G)|$ là **cấp** của đồ thị, $m = |E(G)|$ là số cạnh.
+- $u, v$ **kề nhau** (là hàng xóm) nếu $uv \in E$.
+- Cạnh $e = uv$ **liên thuộc** với hai đầu mút $u$ và $v$.
+
+![Đồ thị 5 đỉnh 6 cạnh, hai cách vẽ khác nhau của cùng một đồ thị](/content/MAT3500/C9/vi-du.svg)
+
+**Ví dụ.** $V = \{1, 2, 3, 4, 5\}$, $E = \{12, 23, 34, 41, 13, 45\}$. Hai hình trên là **cùng một đồ thị**: vị trí đỉnh và hình dạng cạnh không quan trọng, chỉ quan trọng đỉnh nào nối với đỉnh nào.
+
+Số cạnh của đồ thị $n$ đỉnh: $0 \le m \le \dbinom n2$. Số đồ thị trên tập đỉnh $\{1, \dots, n\}$ là $2^{\binom n2}$, vì mỗi cặp đỉnh có 2 khả năng: có cạnh hoặc không.
+
+**▸ CÁC LOẠI ĐỒ THỊ KHÁC**
+
+![Đồ thị đơn, đồ thị có hướng và đa đồ thị có khuyên](/content/MAT3500/C9/cac-loai.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Loại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cạnh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ dùng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đồ thị đơn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tập $\{u, v\}$ với $u \ne v$, mỗi cặp nhiều nhất một cạnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">quan hệ bạn bè</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đa đồ thị</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cho phép nhiều cạnh nối cùng một cặp, có thể có khuyên $vv$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">các cây cầu nối hai bờ sông</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đồ thị có hướng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cặp có thứ tự $(u, v)$, vẽ mũi tên từ $u$ đến $v$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đường một chiều, liên kết giữa các trang web</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đồ thị có trọng số</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mỗi cạnh kèm một số $w(e)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">độ dài đường, chi phí</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Quy ước:** nói "đồ thị" mà không nói thêm thì hiểu là **đồ thị đơn, vô hướng, hữu hạn**.
+
+**▸ MÔ HÌNH HÓA BẰNG ĐỒ THỊ**
+
+Trả lời hai câu hỏi: **đỉnh là gì** và **khi nào hai đỉnh có cạnh**.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bài toán</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đỉnh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cạnh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Câu hỏi trở thành</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Xếp lịch thi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">môn thi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hai môn có chung sinh viên</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[tô màu đỉnh](/subjects/mat3500-toan-roi-rac/chuong-12-do-thi-phang-va-to-mau/4-to-mau-dinh)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đi qua mọi cây cầu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vùng đất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cây cầu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Euler tour](/subjects/mat3500-toan-roi-rac/chuong-11-euler-va-hamilton/1-trail-tour-va-dinh-ly-euler)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Kéo dây mạng rẻ nhất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">máy tính</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dây có thể kéo</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[cây bao trùm nhỏ nhất](/subjects/mat3500-toan-roi-rac/chuong-10-cay/4-cay-bao-trum-nho-nhat-va-thuat-toan-prim)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Phân công việc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">người và việc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">người làm được việc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[cặp ghép](/subjects/mat3500-toan-roi-rac/chuong-13-bai-toan-toi-uu-tren-do-thi/4-cap-ghep-va-dinh-ly-hall)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tìm đường ngắn nhất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giao lộ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đoạn đường</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Dijkstra](/subjects/mat3500-toan-roi-rac/chuong-13-bai-toan-toi-uu-tren-do-thi/1-duong-di-ngan-nhat-va-dijkstra)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Ví dụ: người nông dân, sói, dê, cải bắp.** Mỗi đỉnh là một trạng thái (ai ở bờ nào) an toàn, mỗi cạnh là một chuyến thuyền. Lời giải là một đường đi từ trạng thái "tất cả ở bờ trái" đến "tất cả ở bờ phải".
+
+![Đồ thị trạng thái của bài toán sói, dê, cải bắp với 10 trạng thái an toàn](/content/MAT3500/C9/qua-song.svg)
+
+Trong hình, mỗi đỉnh ghi những gì còn ở bờ trái (N: người, S: sói, D: dê, C: cải). Có 10 trạng thái an toàn. Đường đi ngắn nhất có 7 cạnh, tức là 7 chuyến thuyền, và có đúng 2 cách.
+
+**▸ ⚠️ LƯU Ý**
+
+- Đồ thị đơn không có khuyên và không có cạnh lặp. Vì $E$ là tập hợp, viết $\{12, 21\}$ vẫn chỉ là **một** cạnh.
+- $E$ có thể rỗng, nhưng $V$ thì không.
+- Hai cạnh cắt nhau trên hình vẽ không tạo thành đỉnh mới.

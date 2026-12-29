@@ -1,0 +1,88 @@
+---
+title: "1. Trail, tour và định lý Euler"
+author: "Trần Đăng Quang Minh"
+description: "Bài toán bảy cây cầu, trail, tour, Euler trail và Euler tour, định lý đồ thị liên thông có Euler tour khi và chỉ khi mọi đỉnh bậc chẵn, chứng minh đầy đủ."
+---
+
+**▸ BÀI TOÁN BẢY CÂY CẦU**
+
+Thành phố Königsberg có 4 vùng đất nối với nhau bằng 7 cây cầu. Có thể đi dạo qua **mỗi cây cầu đúng một lần** rồi về chỗ cũ không? Euler (1736) trả lời là không, và đó là bài toán đầu tiên của lý thuyết đồ thị.
+
+![Bảy cây cầu Königsberg và đa đồ thị tương ứng, bốn đỉnh đều bậc lẻ](/content/MAT3500/C11/konigsberg.svg)
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Trail và tour">
+
+- **Trail:** walk có các **cạnh đôi một khác nhau** (đỉnh được lặp).
+- **Tour:** trail khép kín.
+- **Euler trail:** trail đi qua **mọi cạnh** của $G$, mỗi cạnh đúng một lần.
+- **Euler tour:** tour đi qua mọi cạnh của $G$, mỗi cạnh đúng một lần.
+
+</Formula>
+
+Nói nôm na: vẽ hình **một nét bút**, không nhấc bút, không tô lại cạnh nào. Euler tour còn đòi hỏi về đúng điểm xuất phát.
+
+**Ví dụ 1.** Hình vuông $ABCD$ thêm đường chéo $BD$.
+
+![Hình vuông ABCD có đường chéo BD và Euler trail B D C B A D](/content/MAT3500/C11/euler-vi-du.svg)
+
+- $B\,D\,C\,B\,A\,D$ là Euler trail: đi qua đủ 5 cạnh $BD, DC, CB, BA, AD$.
+- $A\,B\,D\,C\,B\,D$ không là trail: cạnh $BD$ bị đi hai lần.
+- $B\,D\,C\,B$ và $A\,B\,C\,D\,A$ là tour, nhưng không là Euler tour.
+
+**▸ ĐỊNH LÝ EULER**
+
+<Formula title="Bổ đề">
+
+Cho đồ thị $G$ có **mọi đỉnh bậc chẵn**. Mọi trail không kéo dài được nữa đều khép kín.
+
+</Formula>
+
+**Chứng minh.** Cho $W$ là trail từ $u$ đến $v$ không kéo dài được. Giả sử $u \ne v$. Mỗi lần $W$ đi qua $v$ ở giữa dùng 2 cạnh của $v$, lần cuối cùng dùng 1 cạnh. Vậy $W$ dùng một số **lẻ** cạnh liên thuộc $v$. Bậc của $v$ chẵn nên còn cạnh chưa dùng, kéo dài được, mâu thuẫn. (đpcm)
+
+<Formula title="Định lý (Euler)">
+
+Cho $G$ liên thông. $G$ có Euler tour khi và chỉ khi **mọi đỉnh có bậc chẵn**.
+
+</Formula>
+
+**Chiều thuận.** Đi theo Euler tour, mỗi lần qua đỉnh $v$ dùng một cạnh vào và một cạnh ra. Lần xuất phát và lần kết thúc ở cùng một đỉnh cũng ghép thành một cặp. Mỗi cạnh dùng đúng một lần nên $d(v)$ chẵn.
+
+**Chiều đảo.** Lấy $W$ là trail **dài nhất** của $G$. Theo bổ đề, $W$ khép kín. Giả sử $W$ chưa chứa hết các cạnh.
+- **Có cạnh thừa chạm vào $W$:** nếu $W$ đã qua mọi đỉnh thì cạnh thừa nào cũng được. Nếu không, $G$ liên thông nên có cạnh $xy$ với $x$ trên $W$, $y$ ngoài $W$. Cạnh này không thuộc $W$.
+- **Kéo dài:** gọi cạnh thừa đó là $e = xy$ với $x$ trên $W$. Vì $W$ khép kín nên có thể coi $W$ bắt đầu và kết thúc tại $x$. Đi hết $W$ rồi đi tiếp $e$ được trail dài hơn $W$, mâu thuẫn.
+
+Vậy $W$ chứa mọi cạnh, là Euler tour. (đpcm)
+
+![Tour W và một cạnh e chưa dùng chạm vào W tại x, đi hết W rồi đi tiếp e được trail dài hơn](/content/MAT3500/C11/keo-dai.svg)
+
+<Formula title="Hệ quả">
+
+Cho $G$ liên thông. $G$ có Euler trail khi và chỉ khi có **0 hoặc 2** đỉnh bậc lẻ. Nếu có 2 đỉnh bậc lẻ thì trail bắt đầu ở một đỉnh lẻ và kết thúc ở đỉnh lẻ kia.
+
+</Formula>
+
+**Chứng minh.** Nếu có Euler trail từ $u$ đến $v$ với $u \ne v$, thêm một cạnh mới nối $u$ với $v$ thì được Euler tour, mọi đỉnh thành bậc chẵn, nên ban đầu chỉ $u$ và $v$ bậc lẻ. Ngược lại, nếu $u, v$ là hai đỉnh bậc lẻ, thêm cạnh $uv$ (cho phép cạnh lặp), mọi đỉnh bậc chẵn, có Euler tour. Bỏ cạnh vừa thêm khỏi tour thì được Euler trail từ $u$ đến $v$. (đpcm)
+
+Định lý và chứng minh đúng cho cả **đa đồ thị**.
+
+**▸ VÍ DỤ**
+
+**Ví dụ 2: Königsberg.** Bậc các đỉnh là $5, 3, 3, 3$. Có 4 đỉnh bậc lẻ nên không có cả Euler tour lẫn Euler trail.
+
+**Ví dụ 3.** $K_n$ có mọi đỉnh bậc $n - 1$, nên có Euler tour khi và chỉ khi $n$ **lẻ**. $K_{m,n}$ có bậc $m$ và $n$, nên có Euler tour khi và chỉ khi $m, n$ đều **chẵn**.
+
+**Ví dụ 4: $k$ nét bút.** Đồ thị liên thông có $2k$ đỉnh bậc lẻ ($k \ge 1$) thì chia được các cạnh thành $k$ trail. Ghép các đỉnh lẻ thành $k$ cặp, thêm $k$ cạnh mới, được Euler tour. Bỏ $k$ cạnh mới thì tour rời ra thành $k$ trail. Ít hơn $k$ thì không được, vì mỗi trail chỉ có 2 đầu mút. Vậy Königsberg cần 2 lần đi dạo.
+
+**Ví dụ 5: mỗi cạnh đúng hai lần.** Mọi đồ thị liên thông đều có walk khép kín đi qua mỗi cạnh đúng 2 lần. Nhân đôi mỗi cạnh, mọi đỉnh có bậc $2d(v)$ chẵn, nên đa đồ thị mới có Euler tour.
+
+**▸ ĐỒ THỊ CÓ HƯỚNG**
+
+Đồ thị có hướng, liên thông yếu, có Euler tour có hướng khi và chỉ khi $d^+(v) = d^-(v)$ với mọi $v$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Phải kiểm tra **liên thông** trước khi đếm bậc. Hai tam giác rời nhau có mọi bậc chẵn nhưng không có Euler tour.
+- Đồ thị có thêm đỉnh cô lập thì xét phần còn lại.
+- Số đỉnh bậc lẻ luôn chẵn, nên không có trường hợp đúng 1 đỉnh lẻ.
