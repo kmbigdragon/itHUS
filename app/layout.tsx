@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://ithus.bigdragon.info.vn"),
   title: "itHUS - From Big DragoN",
   description:
-    "itHUS tổng hợp bài học các môn Toán - Tin tại Trường ĐH Khoa học Tự nhiên, ĐHQGHN (HUS): Học máy, Tối ưu hóa, Giải tích số, Thị giác máy tính, Khai phá dữ liệu lớn.",
+    "itHUS tổng hợp bài học các môn Toán - Tin tại Trường ĐH Khoa học Tự nhiên, ĐHQGHN (HUS): Lập trình hướng đối tượng, Toán rời rạc, Học máy, Tối ưu hóa, Giải tích số, Thị giác máy tính, Khai phá dữ liệu lớn.",
   openGraph: { siteName: "itHUS", locale: "vi_VN", type: "website" },
 };
 
