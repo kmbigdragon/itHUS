@@ -1,0 +1,186 @@
+---
+title: "1. Từ lớp vô danh đến lambda"
+author: "Trần Đăng Quang Minh"
+description: "Tham số hóa hành vi trong Java qua từng bước: phương thức riêng, interface, lớp vô danh, lambda; cú pháp lambda và biến effectively final."
+---
+
+**▸ BÀI TOÁN**
+
+Có danh sách người. Cần lọc theo nhiều tiêu chí khác nhau: đủ tuổi, sống ở Hà Nội, ... Hãy xem code tốt dần lên thế nào.
+
+```java title="FilterPeople.java"
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Predicate;
+
+public class FilterPeople {
+    record Person(String name, int age, String city) { }
+
+    // Cách 1: mỗi tiêu chí một phương thức. Tiêu chí mới lại chép cả vòng lặp
+    static List<Person> adults(List<Person> people) {
+        List<Person> r = new ArrayList<>();
+        for (Person p : people) if (p.age() >= 18) r.add(p);
+        return r;
+    }
+
+    // Cách 2: đưa tiêu chí ra thành interface
+    interface Check { boolean test(Person p); }
+
+    static List<Person> filter(List<Person> people, Check check) {
+        List<Person> r = new ArrayList<>();
+        for (Person p : people) if (check.test(p)) r.add(p);
+        return r;
+    }
+
+    // Cách 2a: một lớp riêng cho mỗi tiêu chí
+    static class FromHanoi implements Check {
+        @Override public boolean test(Person p) { return p.city().equals("Hà Nội"); }
+    }
+
+    // Cách 3: tổng quát, dùng interface có sẵn
+    static <T> List<T> select(List<T> items, Predicate<T> condition) {
+        List<T> r = new ArrayList<>();
+        for (T x : items) if (condition.test(x)) r.add(x);
+        return r;
+    }
+
+    static void show(List<Person> list) {
+        for (Person p : list) System.out.print(p.name() + " ");
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        List<Person> people = List.of(new Person("An", 20, "Hà Nội"),
+                new Person("Bình", 16, "Huế"), new Person("Chi", 25, "Huế"));
+
+        show(adults(people));
+        show(filter(people, new FromHanoi()));
+
+        // Cách 2b: lớp vô danh, không cần đặt tên lớp
+        show(filter(people, new Check() {
+            @Override public boolean test(Person p) { return p.age() < 18; }
+        }));
+
+        // Cách 2c: lambda, chỉ giữ lại phần có ý nghĩa
+        show(filter(people, p -> p.age() < 18));
+
+        // Cách 3
+        show(select(people, p -> p.age() >= 18 && p.city().equals("Huế")));
+
+        // Cách 4: stream
+        people.stream().filter(p -> p.age() >= 18).map(Person::name).forEach(n -> System.out.print(n + " "));
+        System.out.println();
+    }
+}
+```
+
+```output
+An Chi 
+An 
+Bình 
+Bình 
+Chi 
+An Chi 
+```
+
+![Lớp vô danh năm dòng rút gọn thành lambda một dòng, giữ lại tham số và biểu thức](/content/MAT1202/C10/lambda.svg)
+
+Ý chính: **truyền hành vi làm tham số**. Trước đây phải gói hành vi vào một đối tượng, lambda làm việc đó rất gọn.
+
+**▸ CÚ PHÁP LAMBDA**
+
+<Formula title="Lambda">
+
+`(tham số) -> biểu thức` hoặc `(tham số) -> { các lệnh }`. Đây là một hàm không tên, dùng ở nơi cần một interface có **đúng một** phương thức trừu tượng.
+
+</Formula>
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Viết</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ghi chú</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`() -> 42`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không tham số</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`x -> x * x`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một tham số, bỏ được ngoặc</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`(a, b) -> a + b`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhiều tham số</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`(int a, int b) -> a + b`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ghi rõ kiểu</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`x -> { int y = x + 1; return y; }`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thân nhiều lệnh, cần `return`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Kiểu tham số được suy ra từ interface đích. Cùng một lambda có thể gán cho hai interface khác nhau.
+
+**▸ DÙNG BIẾN BÊN NGOÀI**
+
+Lambda đọc được biến địa phương bên ngoài, với điều kiện biến đó **không đổi sau khi gán** (effectively final):
+
+```java
+int limit = 18;
+Predicate<Integer> p = age -> age >= limit;   // được
+// limit = 20;                                // thêm dòng này thì lỗi ở lambda
+```
+
+Vì lambda có thể chạy sau khi phương thức đã kết thúc, lúc đó biến địa phương không còn. Java chép giá trị vào lambda, nên không cho đổi để tránh hiểu lầm.
+
+Thuộc tính của đối tượng thì đổi được, vì lambda giữ `this`.
+
+**▸ LAMBDA VÀ LỚP VÔ DANH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lớp vô danh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lambda</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`this`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chính đối tượng vô danh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đối tượng **bên ngoài**</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Interface nhiều phương thức</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Kế thừa lớp trừu tượng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Có thuộc tính riêng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Lambda dài quá 3, 4 dòng thì nên tách thành phương thức có tên.
+- Lambda không tự chạy khi viết ra. Chỉ chạy khi có ai gọi phương thức của interface.

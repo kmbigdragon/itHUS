@@ -1,0 +1,193 @@
+---
+title: "4. Truyền tham số trong Java"
+author: "Trần Đăng Quang Minh"
+description: "Truyền theo giá trị và truyền theo tham chiếu, vì sao Java luôn truyền theo giá trị, sửa đối tượng qua tham số, gán lại tham số, ví dụ hoán đổi."
+---
+
+**▸ HAI CÁCH TRUYỀN THAM SỐ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Truyền theo giá trị</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Truyền theo tham chiếu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phương thức nhận</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**bản sao** của giá trị</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**bí danh** của chính biến đó</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Gán lại tham số</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không ảnh hưởng biến ngoài</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">biến ngoài đổi theo</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ví dụ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Java, C</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">C++ với `int &value`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Trong C++, `void process(int value)` nhận bản sao, `void process(int &value)` nhận chính biến ngoài:
+
+```cpp
+void byValue(int value)      { value = 10; }
+void byReference(int &value) { value = 10; }
+
+int x = 7;
+byValue(x);        // x vẫn là 7
+byReference(x);    // x thành 10
+```
+
+<Formula title="Quy tắc của Java">
+
+Java **luôn truyền theo giá trị**. Với kiểu nguyên thủy, giá trị là con số. Với kiểu tham chiếu, giá trị là **địa chỉ** của đối tượng, nên phương thức nhận bản sao của địa chỉ.
+
+</Formula>
+
+**▸ TRUYỀN KIỂU NGUYÊN THỦY**
+
+```java title="PrimitiveDemo.java"
+public class PrimitiveDemo {
+    static void process(int value) {
+        value = 50;
+        System.out.println("Trong phương thức: " + value);
+    }
+
+    public static void main(String[] args) {
+        int someValue = 7;
+        process(someValue);
+        System.out.println("Sau khi gọi: " + someValue);
+    }
+}
+```
+
+```output
+Trong phương thức: 50
+Sau khi gọi: 7
+```
+
+`value` là ô nhớ riêng trong khung của `process`. Khung này bị bỏ khi phương thức kết thúc.
+
+**▸ TRUYỀN ĐỐI TƯỢNG**
+
+```java title="VehicleDemo.java"
+class Vehicle {
+    private String name;
+    Vehicle(String name) { this.name = name; }
+    void setName(String name) { this.name = name; }
+    @Override public String toString() { return "Vehicle[" + name + "]"; }
+}
+
+public class VehicleDemo {
+    // Sửa bên trong đối tượng: bên ngoài THẤY
+    static void rename(Vehicle v) {
+        v.setName("Tên mới");
+    }
+
+    // Gán tham số sang đối tượng khác: bên ngoài KHÔNG thấy
+    static void replace(Vehicle v) {
+        v = new Vehicle("Xe khác");
+        System.out.println("  trong replace: " + v);
+    }
+
+    public static void main(String[] args) {
+        Vehicle vehicle = new Vehicle("Tên cũ");
+        rename(vehicle);
+        System.out.println("sau rename: " + vehicle);
+        replace(vehicle);
+        System.out.println("sau replace: " + vehicle);
+    }
+}
+```
+
+```output
+sau rename: Vehicle[Tên mới]
+  trong replace: Vehicle[Xe khác]
+sau replace: Vehicle[Tên mới]
+```
+
+![So sánh rename sửa cùng một đối tượng và replace chỉ đổi hướng bản sao của tham chiếu](/content/MAT1202/C2/truyen-doi-tuong.svg)
+
+- **`rename`:** `v` và `vehicle` chứa cùng địa chỉ. `v.setName` đi tới đối tượng chung rồi sửa.
+- **`replace`:** `v = new ...` chỉ ghi địa chỉ mới vào ô `v`. Ô `vehicle` trong `main` không đổi.
+
+**▸ HOÁN ĐỔI HAI SỐ**
+
+```java title="SwapDemo.java"
+public class SwapDemo {
+    static void swap(int a, int b) {          // vô ích: chỉ đổi hai bản sao
+        int t = a; a = b; b = t;
+    }
+
+    static void swap(int[] v, int i, int j) { // được: sửa trong mảng
+        int t = v[i]; v[i] = v[j]; v[j] = t;
+    }
+
+    public static void main(String[] args) {
+        int x = 1, y = 2;
+        swap(x, y);
+        System.out.println(x + " " + y);
+
+        int[] v = {1, 2};
+        swap(v, 0, 1);
+        System.out.println(v[0] + " " + v[1]);
+    }
+}
+```
+
+```output
+1 2
+2 1
+```
+
+Trong Java không viết được hàm `swap(int a, int b)` có tác dụng ra ngoài.
+
+**▸ MUỐN TRẢ VỀ NHIỀU KẾT QUẢ**
+
+- Trả về một mảng, hoặc tốt hơn, một đối tượng có các thuộc tính đặt tên rõ ràng.
+- Từ Java 16, dùng `record`: `record MinMax(int min, int max) {}`.
+
+**▸ TÓM TẮT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Việc làm trong phương thức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bên ngoài có thấy?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">gán lại tham số nguyên thủy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">gán lại tham số đối tượng (`v = new ...`)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">sửa thuộc tính của đối tượng (`v.setName(...)`)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**có**</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">sửa phần tử của mảng (`a[0] = 5`)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**có**</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Câu "Java truyền đối tượng theo tham chiếu" là **sai**. Nói đúng: Java truyền **giá trị của tham chiếu**.
+- Phương thức sửa đối tượng của người gọi thì nên nói rõ trong tên hoặc chú thích, vì người gọi có thể không ngờ tới.
+- Truyền `String` vào rồi `s = s + "x"` không ảnh hưởng ra ngoài: phép nối tạo chuỗi mới.

@@ -1,0 +1,176 @@
+---
+title: "3. Ghi đè và final"
+author: "Trần Đăng Quang Minh"
+description: "Ghi đè phương thức trong Java: quy tắc chữ ký, mức truy cập, kiểu trả về, chú thích Override, phân biệt nạp chồng, từ khóa final và che phương thức static."
+---
+
+**▸ GHI ĐÈ LÀ GÌ?**
+
+<Formula title="Ghi đè">
+
+**Ghi đè** (overriding): lớp con viết lại một phương thức của lớp cha với **cùng tên, cùng danh sách tham số**. Khi gọi qua đối tượng lớp con, bản mới được chạy.
+
+</Formula>
+
+```java title="Animals.java"
+class Animal {
+    String sound() { return "..."; }
+}
+
+class Dog extends Animal {
+    @Override String sound() { return "Gâu"; }
+}
+
+class Cat extends Animal {
+    @Override String sound() { return "Meo"; }
+}
+
+public class Animals {
+    public static void main(String[] args) {
+        Animal[] all = { new Dog(), new Cat(), new Animal() };
+        for (Animal a : all) System.out.println(a.sound());
+    }
+}
+```
+
+```output
+Gâu
+Meo
+...
+```
+
+**▸ QUY TẮC**
+
+- Tên và kiểu tham số **giống hệt**.
+- Kiểu trả về giống, hoặc là **lớp con** của kiểu cũ (với kiểu tham chiếu).
+- Mức truy cập **không hẹp hơn**: cha `public` thì con phải `public`.
+- Không ném thêm [ngoại lệ checked](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-7-ngoai-le/2-nem-va-tu-dinh-nghia-ngoai-le) mới hoặc rộng hơn.
+- Không ghi đè được phương thức `private`, `static`, `final` và constructor.
+
+**▸ @OVERRIDE**
+
+`@Override` nhờ trình biên dịch kiểm tra "đây có đúng là ghi đè không". Gõ sai tên hoặc sai tham số thì báo lỗi ngay:
+
+```java
+class Point {
+    @Override
+    public boolean equals(Point other) { ... }   // lỗi: tham số phải là Object
+}
+```
+
+Không có `@Override` thì đoạn trên biên dịch được, nhưng chỉ là nạp chồng, và `ArrayList.contains` sẽ không gọi tới nó.
+
+**▸ NẠP CHỒNG VÀ GHI ĐÈ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nạp chồng (overload)</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ghi đè (override)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Xảy ra ở</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cùng lớp, hoặc cha và con</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cha và con</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Danh sách tham số</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**khác** nhau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**giống** nhau</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Kiểu trả về</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tùy ý</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giống hoặc là lớp con</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chọn lúc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">biên dịch, theo kiểu khai báo</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chạy, theo đối tượng thật</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mục đích</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhiều cách gọi cho một việc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đổi cách làm ở lớp con</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ TỪ KHÓA FINAL**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đặt trước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩa là</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">biến</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chỉ gán một lần</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">phương thức</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lớp con không được ghi đè</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">lớp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không ai được kế thừa (`String`, `Integer`, `Math`)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Dùng `final` cho phương thức khi quy trình trong đó không được phép thay đổi, ví dụ [Template Method](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-13-mau-hanh-vi/3-template-method).
+
+Từ Java 17 có `sealed`: chỉ cho một danh sách lớp nhất định được kế thừa.
+
+```java
+sealed interface Shape permits Circle, Square { }
+```
+
+**▸ STATIC VÀ THUỘC TÍNH THÌ BỊ CHE, KHÔNG BỊ GHI ĐÈ**
+
+```java title="Hiding.java"
+class Parent {
+    String name = "cha";
+    static String kind() { return "static cha"; }
+    String who() { return "phương thức cha"; }
+}
+
+class Child extends Parent {
+    String name = "con";
+    static String kind() { return "static con"; }
+    @Override String who() { return "phương thức con"; }
+}
+
+public class Hiding {
+    public static void main(String[] args) {
+        Parent p = new Child();
+        System.out.println(p.name);          // theo kiểu khai báo
+        System.out.println(Parent.kind() + ", " + Child.kind());
+        System.out.println(p.who());         // theo đối tượng thật
+    }
+}
+```
+
+```output
+cha
+static cha, static con
+phương thức con
+```
+
+Chỉ **phương thức thường** mới được chọn theo đối tượng thật. Thuộc tính và phương thức `static` theo kiểu khai báo.
+
+**▸ ⚠️ LƯU Ý**
+
+- Luôn ghi `@Override`.
+- Đừng đặt thuộc tính ở lớp con trùng tên với lớp cha.
+- Bản ghi đè phải làm đúng điều lớp cha đã hứa. Phương thức `area()` mà lớp con trả về chu vi thì chương trình vẫn chạy, nhưng sai.

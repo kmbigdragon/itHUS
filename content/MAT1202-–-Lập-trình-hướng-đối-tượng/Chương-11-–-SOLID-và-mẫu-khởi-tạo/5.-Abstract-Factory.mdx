@@ -1,0 +1,121 @@
+---
+title: "5. Abstract Factory"
+author: "Trần Đăng Quang Minh"
+description: "Mẫu Abstract Factory trong Java tạo cả một họ đối tượng ăn khớp với nhau, ví dụ nguyên liệu pizza theo vùng, so sánh với Factory Method."
+---
+
+**▸ BÀI TOÁN**
+
+Mỗi vùng có bộ nguyên liệu riêng: New York dùng đế mỏng và sốt cà chua, Chicago dùng đế dày và sốt mận. Phải bảo đảm **không trộn lẫn**: không có bánh đế mỏng mà sốt Chicago.
+
+<Formula title="Abstract Factory">
+
+Cung cấp một interface để tạo **một họ đối tượng liên quan**, mà không cần chỉ rõ lớp cụ thể.
+
+</Formula>
+
+![IngredientFactory có createDough và createSauce, mỗi factory vùng tạo ra bộ nguyên liệu của vùng đó](/content/MAT1202/C11/abstract-factory.svg)
+
+```java title="AbstractFactoryDemo.java"
+interface Dough { String name(); }
+interface Sauce { String name(); }
+
+record ThinDough() implements Dough { public String name() { return "đế mỏng giòn"; } }
+record ThickDough() implements Dough { public String name() { return "đế dày"; } }
+record MarinaraSauce() implements Sauce { public String name() { return "sốt cà chua tỏi"; } }
+record PlumSauce() implements Sauce { public String name() { return "sốt cà chua mận"; } }
+
+interface IngredientFactory {               // abstract factory: tạo cả bộ
+    Dough createDough();
+    Sauce createSauce();
+}
+
+class NYFactory implements IngredientFactory {
+    public Dough createDough() { return new ThinDough(); }
+    public Sauce createSauce() { return new MarinaraSauce(); }
+}
+class ChicagoFactory implements IngredientFactory {
+    public Dough createDough() { return new ThickDough(); }
+    public Sauce createSauce() { return new PlumSauce(); }
+}
+
+class Pizza {
+    private final Dough dough;
+    private final Sauce sauce;
+    Pizza(IngredientFactory f) {            // không biết đang ở vùng nào
+        dough = f.createDough();
+        sauce = f.createSauce();
+    }
+    @Override public String toString() { return "Pizza: " + dough.name() + ", " + sauce.name(); }
+}
+
+public class AbstractFactoryDemo {
+    public static void main(String[] args) {
+        System.out.println(new Pizza(new NYFactory()));
+        System.out.println(new Pizza(new ChicagoFactory()));
+    }
+}
+```
+
+```output
+Pizza: đế mỏng giòn, sốt cà chua tỏi
+Pizza: đế dày, sốt cà chua mận
+```
+
+Chọn factory **một lần**, mọi thứ tạo ra đều khớp nhau. Lớp `Pizza` không nhắc tên lớp cụ thể nào.
+
+**▸ VÍ DỤ KHÁC**
+
+- Giao diện: `ButtonFactory` cho Windows và macOS, nút và hộp chọn phải cùng kiểu.
+- Cơ sở dữ liệu: `Connection`, `Statement`, `ResultSet` của cùng một hãng.
+
+**▸ SO SÁNH VỚI FACTORY METHOD**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Factory Method</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Abstract Factory</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tạo ra</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**một** loại sản phẩm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**một họ** sản phẩm</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Cơ chế</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">kế thừa, ghi đè một phương thức</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hợp thành, truyền đối tượng factory vào</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thêm biến thể mới (vùng mới)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thêm lớp con</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thêm một factory</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Thêm loại sản phẩm mới</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không áp dụng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**khó**: sửa interface và mọi factory</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Hai mẫu hay đi cùng nhau: mỗi phương thức trong Abstract Factory thường là một Factory Method.
+
+**▸ NGUYÊN LÝ PHÍA SAU**
+
+Cả ba kiểu factory đều phục vụ [nguyên lý đảo ngược phụ thuộc](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-11-solid-va-mau-khoi-tao/2-nguyen-ly-solid):
+- Không để biến giữ tham chiếu kiểu lớp cụ thể.
+- Không kế thừa từ lớp cụ thể.
+- Không ghi đè phương thức đã được lớp cha viết sẵn.
+
+Đây là hướng để nhắm tới. Chương trình nào cũng có chỗ phải `new` lớp cụ thể.
+
+**▸ ⚠️ LƯU Ý**
+
+- Số lớp tăng nhanh: 2 vùng và 4 nguyên liệu là 8 lớp sản phẩm, chưa kể factory. Chỉ dùng khi thật sự có nhiều họ.

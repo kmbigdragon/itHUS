@@ -1,0 +1,315 @@
+---
+title: "3. Bài tập thiết kế"
+author: "Trần Đăng Quang Minh"
+description: "Năm bài tập thiết kế hướng đối tượng có lời giải chạy được: thư viện, máy bán nước, biểu thức số học, giỏ hàng, thống kê sinh viên bằng stream."
+---
+
+**▸ CÁCH LÀM BÀI THIẾT KẾ**
+
+- **Bước 1:** gạch chân danh từ (lớp, thuộc tính), động từ (phương thức).
+- **Bước 2:** tìm phần **chung** để đưa lên lớp cha hoặc interface.
+- **Bước 3:** tìm phần **hay thay đổi** để tách riêng.
+- **Bước 4:** vẽ sơ đồ lớp, ghi rõ quan hệ và bội số.
+- **Bước 5:** viết interface trước, cài đặt sau. Thuộc tính `private`, kiểm tra tham số.
+
+**▸ BÀI 1: THƯ VIỆN**
+
+**Đề.** Thư viện có sách và đĩa. Sách mượn tối đa 14 ngày, đĩa 7 ngày. Trả muộn thì phạt: sách 1 nghìn mỗi ngày, đĩa 3 nghìn mỗi ngày. Mỗi người mượn tối đa 2 món. Không mượn được món đang có người mượn.
+
+![Item trừu tượng có Book và Disc, Library giữ các lượt mượn Loan, mỗi Loan gắn với một Item](/content/MAT1202/C14/thu-vien.svg)
+
+```java title="LibraryDemo.java"
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+abstract class Item {
+    private final String title;
+    protected Item(String title) { this.title = title; }
+    public String getTitle() { return title; }
+    protected abstract int maxDays();
+    protected abstract int finePerDay();
+    public final int fine(int days) { return Math.max(0, days - maxDays()) * finePerDay(); }
+}
+class Book extends Item {
+    Book(String t) { super(t); }
+    @Override protected int maxDays() { return 14; }
+    @Override protected int finePerDay() { return 1; }
+}
+class Disc extends Item {
+    Disc(String t) { super(t); }
+    @Override protected int maxDays() { return 7; }
+    @Override protected int finePerDay() { return 3; }
+}
+
+class LibraryException extends RuntimeException { LibraryException(String m) { super(m); } }
+
+class Library {
+    private static final int LIMIT = 2;
+    private record Loan(String member, int day) { }
+    private final Map<Item, Loan> loans = new LinkedHashMap<>();
+
+    void borrow(String member, Item item, int today) {
+        if (loans.containsKey(item)) throw new LibraryException(item.getTitle() + " đang có người mượn");
+        long holding = loans.values().stream().filter(l -> l.member().equals(member)).count();
+        if (holding >= LIMIT) throw new LibraryException(member + " đã mượn đủ " + LIMIT + " món");
+        loans.put(item, new Loan(member, today));
+    }
+
+    int giveBack(Item item, int today) {
+        Loan loan = loans.remove(item);
+        if (loan == null) throw new LibraryException(item.getTitle() + " chưa được mượn");
+        return item.fine(today - loan.day());
+    }
+}
+
+public class LibraryDemo {
+    static void attempt(Runnable r) {
+        try { r.run(); } catch (LibraryException e) { System.out.println("Lỗi: " + e.getMessage()); }
+    }
+
+    public static void main(String[] args) {
+        Library lib = new Library();
+        Item java = new Book("Java căn bản"), poem = new Book("Thơ"), film = new Disc("Phim cũ");
+        lib.borrow("An", java, 1);
+        lib.borrow("An", film, 1);
+        attempt(() -> lib.borrow("Bình", java, 2));
+        attempt(() -> lib.borrow("An", poem, 2));
+        System.out.println("Phạt sách: " + lib.giveBack(java, 20) + " nghìn");
+        System.out.println("Phạt đĩa: " + lib.giveBack(film, 11) + " nghìn");
+        attempt(() -> lib.giveBack(film, 12));
+    }
+}
+```
+
+```output
+Lỗi: Java căn bản đang có người mượn
+Lỗi: An đã mượn đủ 2 món
+Phạt sách: 5 nghìn
+Phạt đĩa: 9 nghìn
+Lỗi: Phim cũ chưa được mượn
+```
+
+**Nhận xét:** `fine` là [Template Method](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-13-mau-hanh-vi/3-template-method). Thêm loại tài liệu mới chỉ cần thêm một lớp con.
+
+**▸ BÀI 2: MÁY BÁN NƯỚC**
+
+**Đề.** Máy có ba trạng thái: chờ tiền, đã có tiền, hết hàng. Bỏ tiền, chọn nước, trả lại tiền. Một lon giá 10.
+
+**Hướng giải:** hành vi phụ thuộc trạng thái, dùng [State](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-13-mau-hanh-vi/5-state).
+
+```java title="VendingDemo.java"
+class VendingMachine {
+    private enum State {
+        IDLE {
+            @Override void insert(VendingMachine m, int money) { m.credit += money; if (m.credit >= PRICE) m.state = READY; }
+            @Override void select(VendingMachine m) { System.out.println("chưa đủ tiền, còn thiếu " + (PRICE - m.credit)); }
+        },
+        READY {
+            @Override void insert(VendingMachine m, int money) { m.credit += money; }
+            @Override void select(VendingMachine m) {
+                m.stock--;
+                System.out.println("mời lấy nước, tiền thừa " + (m.credit - PRICE));
+                m.credit = 0;
+                m.state = m.stock > 0 ? IDLE : SOLD_OUT;
+            }
+        },
+        SOLD_OUT {
+            @Override void insert(VendingMachine m, int money) { System.out.println("hết hàng, trả lại " + money); }
+            @Override void select(VendingMachine m) { System.out.println("hết hàng"); }
+        };
+        abstract void insert(VendingMachine m, int money);
+        abstract void select(VendingMachine m);
+    }
+
+    private static final int PRICE = 10;
+    private State state;
+    private int stock, credit = 0;
+
+    VendingMachine(int stock) { this.stock = stock; state = stock > 0 ? State.IDLE : State.SOLD_OUT; }
+    void insert(int money) { state.insert(this, money); }
+    void select() { state.select(this); }
+}
+
+public class VendingDemo {
+    public static void main(String[] args) {
+        VendingMachine m = new VendingMachine(1);
+        m.insert(5);
+        m.select();
+        m.insert(20);
+        m.select();
+        m.insert(10);
+    }
+}
+```
+
+```output
+chưa đủ tiền, còn thiếu 5
+mời lấy nước, tiền thừa 15
+hết hàng, trả lại 10
+```
+
+**▸ BÀI 3: BIỂU THỨC SỐ HỌC**
+
+**Đề.** Biểu diễn biểu thức như $(2 + 3) \times 4$ thành cây, tính giá trị và in ra. Dễ thêm phép toán.
+
+**Hướng giải:** số và phép toán cùng kiểu `Expr`, dùng Composite.
+
+![Cây biểu thức: nút nhân có con trái là nút cộng 2 và 3, con phải là 4](/content/MAT1202/C14/bieu-thuc.svg)
+
+```java title="ExprDemo.java"
+import java.util.function.IntBinaryOperator;
+
+interface Expr { int eval(); }
+
+record Num(int value) implements Expr {
+    @Override public int eval() { return value; }
+    @Override public String toString() { return String.valueOf(value); }
+}
+
+enum Op {
+    ADD("+", (a, b) -> a + b), SUB("-", (a, b) -> a - b), MUL("*", (a, b) -> a * b);
+    final String symbol;
+    final IntBinaryOperator f;
+    Op(String symbol, IntBinaryOperator f) { this.symbol = symbol; this.f = f; }
+}
+
+record Binary(Op op, Expr left, Expr right) implements Expr {
+    @Override public int eval() { return op.f.applyAsInt(left.eval(), right.eval()); }   // đệ quy
+    @Override public String toString() { return "(" + left + " " + op.symbol + " " + right + ")"; }
+}
+
+public class ExprDemo {
+    public static void main(String[] args) {
+        Expr e = new Binary(Op.MUL, new Binary(Op.ADD, new Num(2), new Num(3)), new Num(4));
+        System.out.println(e + " = " + e.eval());
+        Expr f = new Binary(Op.SUB, e, new Num(6));
+        System.out.println(f + " = " + f.eval());
+    }
+}
+```
+
+```output
+((2 + 3) * 4) = 20
+(((2 + 3) * 4) - 6) = 14
+```
+
+**▸ BÀI 4: GIỎ HÀNG CÓ KHUYẾN MÃI**
+
+**Đề.** Giỏ hàng tính tổng tiền. Khuyến mãi đổi thường xuyên: giảm phần trăm, mua 3 tính 2, giảm khi đủ mức. Khi tổng đổi thì màn hình phải cập nhật.
+
+**Hướng giải:** [Strategy](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-13-mau-hanh-vi/1-strategy) cho khuyến mãi, [Observer](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-13-mau-hanh-vi/2-observer) cho màn hình.
+
+```java title="CartDemo.java"
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+
+record Line(String name, int price, int quantity) { int total() { return price * quantity; } }
+
+interface Promotion {
+    int discount(List<Line> lines);
+
+    static Promotion percent(int p) { return lines -> sum(lines) * p / 100; }
+    static Promotion buy3Pay2() {
+        return lines -> lines.stream().mapToInt(l -> l.quantity() / 3 * l.price()).sum();
+    }
+    static Promotion over(int limit, int off) { return lines -> sum(lines) >= limit ? off : 0; }
+    static int sum(List<Line> lines) { return lines.stream().mapToInt(Line::total).sum(); }
+}
+
+class Cart {
+    private final List<Line> lines = new ArrayList<>();
+    private final List<Consumer<Integer>> listeners = new ArrayList<>();
+    private Promotion promotion = l -> 0;
+
+    void onChange(Consumer<Integer> listener) { listeners.add(listener); }
+    void add(Line l) { lines.add(l); changed(); }
+    void setPromotion(Promotion p) { promotion = p; changed(); }
+    int total() { return Promotion.sum(lines) - promotion.discount(lines); }
+    private void changed() { for (Consumer<Integer> c : listeners) c.accept(total()); }
+}
+
+public class CartDemo {
+    public static void main(String[] args) {
+        Cart cart = new Cart();
+        cart.onChange(t -> System.out.println("Tổng: " + t));
+        cart.add(new Line("bút", 10, 3));
+        cart.add(new Line("vở", 20, 4));
+        cart.setPromotion(Promotion.percent(10));
+        cart.setPromotion(Promotion.buy3Pay2());
+        cart.setPromotion(Promotion.over(100, 25));
+    }
+}
+```
+
+```output
+Tổng: 30
+Tổng: 110
+Tổng: 99
+Tổng: 80
+Tổng: 85
+```
+
+**Kiểm tra tay:** tổng gốc $30 + 80 = 110$. Giảm 10% còn 99. Mua 3 tính 2: bớt 1 bút và 1 vở, còn $110 - 30 = 80$. Đủ 100 thì bớt 25, còn 85.
+
+**▸ BÀI 5: THỐNG KÊ SINH VIÊN BẰNG STREAM**
+
+**Đề.** Từ danh sách sinh viên: điểm cao nhất mỗi lớp, ba người điểm cao nhất, điểm trung bình của người qua môn.
+
+```java title="StatsDemo.java"
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.stream.Collectors;
+
+public class StatsDemo {
+    record Student(String name, String group, double score) { }
+
+    public static void main(String[] args) {
+        List<Student> list = List.of(
+                new Student("An", "K1", 8.5), new Student("Bình", "K2", 4.0),
+                new Student("Chi", "K1", 9.0), new Student("Dũng", "K2", 7.0),
+                new Student("Em", "K1", 3.5), new Student("Giang", "K2", 7.5));
+
+        Map<String, String> best = list.stream().collect(Collectors.groupingBy(
+                Student::group, TreeMap::new,
+                Collectors.collectingAndThen(
+                        Collectors.maxBy(Comparator.comparingDouble(Student::score)),
+                        o -> o.map(Student::name).orElse("-"))));
+        System.out.println(best);
+
+        System.out.println(list.stream()
+                .sorted(Comparator.comparingDouble(Student::score).reversed())
+                .limit(3).map(Student::name).toList());
+
+        System.out.println(list.stream().mapToDouble(Student::score)
+                .filter(x -> x >= 4.0).average().orElse(0));
+    }
+}
+```
+
+```output
+{K1=Chi, K2=Giang}
+[Chi, An, Giang]
+7.2
+```
+
+**Kiểm tra tay:** qua môn có $8.5 + 4 + 9 + 7 + 7.5 = 36$, chia 5 được 7.2.
+
+**▸ TỰ LUYỆN**
+
+- Viết `MyLinkedList<T>` generic cài đặt `Iterable<T>`, có `reverse()` và `addSorted(x)`.
+- Viết lớp `Fraction` bất biến: cộng, trừ, nhân, chia, rút gọn, `equals`, `hashCode`, `compareTo`.
+- Trình xử lý ảnh có các bộ lọc bật tắt tùy ý: dùng mẫu nào? *(Decorator hoặc Chain of Responsibility)*
+- Trò chơi có quái vật tạo theo màn chơi: dùng mẫu nào? *(Factory Method hoặc Abstract Factory)*
+- Phần mềm vẽ cần hoàn tác: dùng mẫu nào? *(Command)*
+
+**▸ TRƯỚC KHI NỘP BÀI**
+
+- Thuộc tính đều `private`? Có getter, setter nào thừa không?
+- Mọi phương thức ghi đè có `@Override`?
+- Biến khai báo bằng interface (`List`, `Map`)?
+- Có lớp nào làm hơn một nhiệm vụ?
+- Có chuỗi `if` theo loại nào nên thay bằng đa hình?
+- Đã thử các trường hợp biên: rỗng, một phần tử, `null`, số âm?

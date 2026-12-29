@@ -1,0 +1,124 @@
+---
+title: "1. Strategy"
+author: "Trần Đăng Quang Minh"
+description: "Mẫu Strategy trong Java tách thuật toán thành các lớp thay thế được cho nhau, ví dụ mô phỏng đàn vịt SimUDuck, đổi hành vi lúc chạy và bằng lambda."
+---
+
+**▸ BÀI TOÁN**
+
+Trò chơi mô phỏng vịt. Lớp cha `Duck` có `swim()`, `quack()`. Giờ cần vịt biết bay.
+- **Thử 1:** thêm `fly()` vào `Duck`. Kết quả: vịt cao su cũng bay.
+- **Thử 2:** vịt cao su ghi đè `fly()` rỗng. Vịt gỗ cũng phải ghi đè `fly()` và `quack()`. Mỗi loại mới lại phải rà lại.
+- **Thử 3:** interface `Flyable`, `Quackable`. Hết vịt cao su bay, nhưng 48 lớp vịt phải **chép** cùng một code bay.
+
+Lời giải: tách phần hay thay đổi (cách bay, cách kêu) ra thành các lớp riêng.
+
+<Formula title="Strategy">
+
+Định nghĩa **một họ thuật toán**, đóng gói từng cái, và làm chúng **thay thế được cho nhau**. Thuật toán thay đổi độc lập với nơi dùng nó.
+
+</Formula>
+
+![Duck giữ một FlyBehavior và một QuackBehavior, mỗi interface có nhiều lớp cài đặt](/content/MAT1202/C13/strategy.svg)
+
+```java title="SimUDuck.java"
+interface FlyBehavior { void fly(); }
+class FlyWithWings implements FlyBehavior { public void fly() { System.out.println("  bay bằng cánh"); } }
+class FlyNoWay implements FlyBehavior { public void fly() { System.out.println("  không bay được"); } }
+class FlyRocket implements FlyBehavior { public void fly() { System.out.println("  bay bằng tên lửa"); } }
+
+interface QuackBehavior { void quack(); }
+class Quack implements QuackBehavior { public void quack() { System.out.println("  quạc quạc"); } }
+class Squeak implements QuackBehavior { public void quack() { System.out.println("  chít chít"); } }
+
+abstract class Duck {
+    private FlyBehavior flyBehavior;
+    private final QuackBehavior quackBehavior;
+
+    protected Duck(FlyBehavior f, QuackBehavior q) { flyBehavior = f; quackBehavior = q; }
+
+    void performFly() { flyBehavior.fly(); }              // giao việc cho strategy
+    void performQuack() { quackBehavior.quack(); }
+    void setFlyBehavior(FlyBehavior f) { flyBehavior = f; }
+    abstract String name();
+}
+
+class MallardDuck extends Duck {
+    MallardDuck() { super(new FlyWithWings(), new Quack()); }
+    String name() { return "Vịt trời"; }
+}
+class RubberDuck extends Duck {
+    RubberDuck() { super(new FlyNoWay(), new Squeak()); }
+    String name() { return "Vịt cao su"; }
+}
+
+public class SimUDuck {
+    public static void main(String[] args) {
+        for (Duck d : new Duck[]{new MallardDuck(), new RubberDuck()}) {
+            System.out.println(d.name());
+            d.performQuack();
+            d.performFly();
+        }
+        Duck d = new RubberDuck();
+        d.setFlyBehavior(new FlyRocket());                 // đổi lúc chạy
+        System.out.println("Vịt cao su nâng cấp");
+        d.performFly();
+    }
+}
+```
+
+```output
+Vịt trời
+  quạc quạc
+  bay bằng cánh
+Vịt cao su
+  chít chít
+  không bay được
+Vịt cao su nâng cấp
+  bay bằng tên lửa
+```
+
+**▸ BA NGUYÊN TẮC RÚT RA**
+
+- Tìm phần thay đổi, **tách nó ra** khỏi phần giữ nguyên.
+- Lập trình theo **interface**.
+- **Ưu tiên hợp thành hơn kế thừa:** vịt **có** cách bay, thay vì **là** loại biết bay.
+
+**▸ STRATEGY BẰNG LAMBDA**
+
+Interface chỉ có một phương thức thì mỗi thuật toán viết bằng [lambda](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-10-lambda-va-stream/1-tu-lop-vo-danh-den-lambda) được:
+
+```java title="Shipping.java"
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.function.DoubleUnaryOperator;
+
+public class Shipping {
+    public static void main(String[] args) {
+        Map<String, DoubleUnaryOperator> fees = new TreeMap<>();
+        fees.put("nhanh", kg -> 30 + 10 * kg);
+        fees.put("thường", kg -> 5 * kg);
+        fees.put("tự lấy", kg -> 0);
+        fees.forEach((name, fee) -> System.out.println(name + ": " + fee.applyAsDouble(4)));
+    }
+}
+```
+
+```output
+nhanh: 70.0
+thường: 20.0
+tự lấy: 0.0
+```
+
+`Comparator` trong `list.sort(comparator)` cũng là Strategy: thuật toán sắp xếp cố định, cách so sánh thì thay được.
+
+**▸ KHI NÀO DÙNG?**
+
+- Có nhiều cách làm một việc và muốn đổi lúc chạy.
+- Có chuỗi `if`, `switch` dài để chọn thuật toán.
+- Nhiều lớp chỉ khác nhau ở một hành vi.
+
+**▸ ⚠️ LƯU Ý**
+
+- Người dùng phải biết các strategy khác nhau thế nào để chọn.
+- Chỉ có một thuật toán, không đổi bao giờ, thì không cần mẫu này.

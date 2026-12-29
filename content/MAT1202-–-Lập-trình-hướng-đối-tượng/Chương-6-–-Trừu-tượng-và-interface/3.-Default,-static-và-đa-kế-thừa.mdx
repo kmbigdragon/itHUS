@@ -1,0 +1,147 @@
+---
+title: "3. Default, static và đa kế thừa"
+author: "Trần Đăng Quang Minh"
+description: "Phương thức default và static trong interface, bài toán kim cương khi đa kế thừa, cách giải quyết xung đột, so sánh interface với lớp trừu tượng."
+---
+
+**▸ PHƯƠNG THỨC DEFAULT**
+
+**Bài toán.** Interface `Collection` đã có hàng triệu lớp cài đặt. Java 8 muốn thêm `stream()`. Nếu thêm phương thức trừu tượng thì mọi lớp cũ hỏng. Giải pháp: phương thức **có thân sẵn** trong interface.
+
+```java title="DefaultDemo.java"
+interface Greeter {
+    String name();                                       // trừu tượng
+
+    default String greet() {                             // có thân sẵn
+        return "Xin chào, tôi là " + name();
+    }
+
+    static Greeter of(String name) {                     // gọi qua Greeter.of
+        return () -> name;
+    }
+}
+
+class Robot implements Greeter {
+    @Override public String name() { return "R2"; }
+    @Override public String greet() { return "BIP " + Greeter.super.greet(); }
+}
+
+public class DefaultDemo {
+    public static void main(String[] args) {
+        System.out.println(Greeter.of("An").greet());
+        System.out.println(new Robot().greet());
+    }
+}
+```
+
+```output
+Xin chào, tôi là An
+BIP Xin chào, tôi là R2
+```
+
+- `default`: lớp cài đặt dùng luôn hoặc ghi đè. Gọi bản gốc bằng `TenInterface.super.method()`.
+- `static`: thuộc về interface, gọi qua tên interface, không được kế thừa.
+- `private` (từ Java 9): để các phương thức `default` dùng chung code.
+
+**▸ BÀI TOÁN KIM CƯƠNG**
+
+Nếu cho phép kế thừa nhiều lớp: `D` kế thừa cả `B` và `C`, hai lớp này cùng ghi đè `f()` của `A`. Gọi `d.f()` thì chạy bản nào? Và `D` có một hay hai bản dữ liệu của `A`?
+
+![Hình thoi: A ở trên, B và C ở giữa, D ở dưới kế thừa cả hai nên không rõ dùng f nào](/content/MAT1202/C6/kim-cuong.svg)
+
+- C++ cho phép, lập trình viên phải tự chỉ rõ.
+- Java **cấm** kế thừa nhiều lớp. Với interface thì được, vì interface không có dữ liệu.
+
+**▸ KHI HAI DEFAULT TRÙNG NHAU**
+
+```java title="Diamond.java"
+interface Camera { default String start() { return "mở ống kính"; } }
+interface Phone  { default String start() { return "tìm sóng"; } }
+
+class SmartPhone implements Camera, Phone {
+    @Override public String start() {                    // bắt buộc phải viết
+        return Phone.super.start() + ", " + Camera.super.start();
+    }
+}
+
+public class Diamond {
+    public static void main(String[] args) {
+        System.out.println(new SmartPhone().start());
+    }
+}
+```
+
+```output
+tìm sóng, mở ống kính
+```
+
+**Quy tắc chọn, theo thứ tự:**
+- **Lớp thắng interface:** có bản ở lớp cha thì dùng bản đó.
+- **Interface con thắng interface cha:** chọn bản cụ thể hơn.
+- **Vẫn ngang nhau:** lớp phải tự ghi đè, không thì lỗi biên dịch.
+
+**▸ INTERFACE HAY LỚP TRỪU TƯỢNG?**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lớp trừu tượng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Interface</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Từ khóa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`extends`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`implements`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Số lượng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhiều</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thuộc tính</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có, đủ loại</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chỉ hằng số</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Constructor</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phương thức có thân</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chỉ `default`, `static`, `private`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Mức truy cập</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tùy ý</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`public` (trừ `private`)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Diễn tả</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**là một loại**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**làm được việc**</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Chọn lớp trừu tượng khi:**
+- Các lớp con là họ hàng gần, có chung dữ liệu và code.
+
+**Chọn interface khi:**
+- Các lớp chẳng liên quan gì nhưng cùng làm được một việc: chim và máy bay đều bay được.
+- Cần một lớp có nhiều vai trò.
+- Muốn tách phần "làm gì" khỏi "làm thế nào".
+
+**Hay dùng cả hai:** `List` là interface, `AbstractList` là lớp trừu tượng viết sẵn phần chung, `ArrayList` kế thừa `AbstractList`.
+
+**▸ ⚠️ LƯU Ý**
+
+- Đừng dùng `default` để nhồi nhiều logic vào interface.
+- Interface chỉ có một phương thức trừu tượng gọi là [functional interface](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-10-lambda-va-stream/2-functional-interface-va-method-reference), viết được bằng lambda.

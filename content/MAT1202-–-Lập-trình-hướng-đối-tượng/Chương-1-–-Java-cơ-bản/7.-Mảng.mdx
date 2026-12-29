@@ -1,0 +1,179 @@
+---
+title: "7. Mảng"
+author: "Trần Đăng Quang Minh"
+description: "Khai báo và khởi tạo mảng trong Java, chỉ số, độ dài, mảng hai chiều, mảng là đối tượng nên gán chỉ chép tham chiếu, lớp Arrays và các thuật toán cơ bản."
+---
+
+**▸ KHAI BÁO VÀ TẠO MẢNG**
+
+**Mảng** là dãy phần tử **cùng kiểu**, độ dài cố định sau khi tạo.
+
+```java
+int[] a = new int[5];          // 5 phần tử, tất cả bằng 0
+int[] b = {3, 1, 4, 1, 5};     // khởi tạo luôn giá trị
+String[] names = new String[3]; // 3 phần tử, tất cả là null
+```
+
+- Chỉ số chạy từ `0` đến `a.length - 1`.
+- Truy cập ngoài khoảng này gây `ArrayIndexOutOfBoundsException` lúc chạy.
+- `length` của mảng là thuộc tính, không có ngoặc.
+
+**▸ MẢNG LÀ ĐỐI TƯỢNG**
+
+```java title="ArrayBasics.java"
+import java.util.Arrays;
+
+public class ArrayBasics {
+    public static void main(String[] args) {
+        int[] a = {3, 1, 4, 1, 5};
+        int[] b = a;                 // b và a cùng trỏ đến MỘT mảng
+        int[] c = a.clone();         // c là mảng mới, chép giá trị
+
+        b[0] = 99;
+        System.out.println("a = " + Arrays.toString(a));
+        System.out.println("c = " + Arrays.toString(c));
+
+        System.out.println(a == b);
+        System.out.println(a == c);
+
+        int[] d = {99, 1, 4, 1, 5};
+        System.out.println(a == d);               // khác địa chỉ
+        System.out.println(Arrays.equals(a, d));  // cùng nội dung
+    }
+}
+```
+
+```output
+a = [99, 1, 4, 1, 5]
+c = [3, 1, 4, 1, 5]
+true
+false
+false
+true
+```
+
+![Hai biến a và b cùng trỏ đến một mảng, biến c trỏ đến mảng khác](/content/MAT1202/C1/mang.svg)
+
+**▸ MẢNG HAI CHIỀU**
+
+Mảng hai chiều trong Java là **mảng của các mảng**. Các hàng có thể dài ngắn khác nhau.
+
+```java title="Matrix.java"
+import java.util.Arrays;
+
+public class Matrix {
+    static int[][] multiply(int[][] a, int[][] b) {
+        int n = a.length, m = b[0].length, k = b.length;
+        int[][] c = new int[n][m];
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < m; j++)
+                for (int t = 0; t < k; t++)
+                    c[i][j] += a[i][t] * b[t][j];
+        return c;
+    }
+
+    public static void main(String[] args) {
+        int[][] a = {{1, 2}, {3, 4}};
+        int[][] b = {{0, 1}, {1, 0}};
+        System.out.println(Arrays.deepToString(multiply(a, b)));
+
+        int[][] triangle = new int[4][];
+        for (int i = 0; i < 4; i++) {
+            triangle[i] = new int[i + 1];
+            triangle[i][0] = triangle[i][i] = 1;
+            for (int j = 1; j < i; j++)
+                triangle[i][j] = triangle[i - 1][j - 1] + triangle[i - 1][j];
+        }
+        for (int[] row : triangle) System.out.println(Arrays.toString(row));
+    }
+}
+```
+
+```output
+[[2, 1], [4, 3]]
+[1]
+[1, 1]
+[1, 2, 1]
+[1, 3, 3, 1]
+```
+
+**▸ LỚP ARRAYS**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phương thức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Việc làm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Arrays.toString(a)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chuỗi dạng `[1, 2, 3]` để in</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`Arrays.sort(a)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sắp tăng dần</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Arrays.binarySearch(a, x)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tìm nhị phân, mảng phải sắp trước</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`Arrays.fill(a, x)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gán mọi phần tử bằng `x`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Arrays.copyOf(a, n)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mảng mới dài `n`, chép từ `a`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`Arrays.equals(a, b)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">so sánh nội dung</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ SẮP XẾP NỔI BỌT**
+
+```java title="BubbleSort.java"
+import java.util.Arrays;
+
+public class BubbleSort {
+    static void sort(int[] v) {
+        for (int i = 0; i < v.length - 1; i++) {
+            boolean changed = false;
+            for (int j = 0; j < v.length - 1 - i; j++) {
+                if (v[j] > v[j + 1]) {
+                    int temp = v[j];
+                    v[j] = v[j + 1];
+                    v[j + 1] = temp;
+                    changed = true;
+                }
+            }
+            System.out.println("Lượt " + (i + 1) + ": " + Arrays.toString(v));
+            if (!changed) break;    // không đổi chỗ lần nào: đã sắp xong
+        }
+    }
+
+    public static void main(String[] args) {
+        sort(new int[]{5, 1, 4, 2, 3});
+    }
+}
+```
+
+```output
+Lượt 1: [1, 4, 2, 3, 5]
+Lượt 2: [1, 2, 3, 4, 5]
+Lượt 3: [1, 2, 3, 4, 5]
+```
+
+Mỗi lượt đưa số lớn nhất của phần chưa sắp về cuối. Lượt 3 không đổi chỗ lần nào nên dừng sớm.
+
+**▸ ⚠️ LƯU Ý**
+
+- `System.out.println(a)` in ra mã kiểu `[I@1b6d3586`, không phải nội dung. Dùng `Arrays.toString`.
+- Độ dài mảng không đổi được. Cần thêm bớt phần tử thì dùng [ArrayList](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-8-collections/2-list).
+- `names[0].length()` khi `names[0]` là `null` gây `NullPointerException`.

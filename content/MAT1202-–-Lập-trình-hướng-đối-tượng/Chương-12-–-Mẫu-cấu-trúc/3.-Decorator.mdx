@@ -1,0 +1,148 @@
+---
+title: "3. Decorator"
+author: "Trần Đăng Quang Minh"
+description: "Mẫu Decorator trong Java thêm chức năng cho đối tượng bằng cách bọc nhiều lớp, ví dụ quán cà phê tính tiền topping và các luồng Java I/O."
+---
+
+**▸ BÀI TOÁN**
+
+Quán cà phê có 4 loại đồ uống và 4 loại topping: sữa, đậu nành, mocha, kem. Nếu mỗi tổ hợp là một lớp (`HouseBlendWithMilkAndMocha`...) thì số lớp **bùng nổ**: chỉ riêng việc có hay không 4 topping đã là $2^4 = 16$ tổ hợp cho mỗi loại.
+
+<Formula title="Decorator">
+
+Gắn thêm trách nhiệm cho một đối tượng **lúc chạy**, bằng cách bọc nó trong một đối tượng khác **cùng kiểu**. Linh hoạt hơn kế thừa.
+
+</Formula>
+
+![Ba lớp bọc lồng nhau: Whip bọc Mocha bọc DarkRoast, cost gọi từ ngoài vào trong rồi cộng dần ra](/content/MAT1202/C12/decorator.svg)
+
+```java title="CoffeeDemo.java"
+interface Beverage { String description(); double cost(); }
+
+class DarkRoast implements Beverage {
+    public String description() { return "cà phê rang đậm"; }
+    public double cost() { return 0.99; }
+}
+class Espresso implements Beverage {
+    public String description() { return "espresso"; }
+    public double cost() { return 1.99; }
+}
+
+abstract class Topping implements Beverage {          // vừa LÀ Beverage, vừa CÓ Beverage
+    protected final Beverage inner;
+    protected Topping(Beverage inner) { this.inner = inner; }
+}
+class Mocha extends Topping {
+    Mocha(Beverage b) { super(b); }
+    public String description() { return inner.description() + " + mocha"; }
+    public double cost() { return inner.cost() + 0.20; }
+}
+class Whip extends Topping {
+    Whip(Beverage b) { super(b); }
+    public String description() { return inner.description() + " + kem"; }
+    public double cost() { return inner.cost() + 0.10; }
+}
+
+public class CoffeeDemo {
+    static void print(Beverage b) { System.out.printf("%s = %.2f%n", b.description(), b.cost()); }
+
+    public static void main(String[] args) {
+        print(new Espresso());
+        print(new Whip(new Mocha(new DarkRoast())));
+        print(new Mocha(new Mocha(new DarkRoast())));       // hai phần mocha
+    }
+}
+```
+
+```output
+espresso = 1.99
+cà phê rang đậm + mocha + kem = 1.29
+cà phê rang đậm + mocha + mocha = 1.39
+```
+
+![Interface Beverage, các đồ uống gốc và lớp Topping vừa cài đặt Beverage vừa giữ một Beverage](/content/MAT1202/C12/decorator-uml.svg)
+
+**Hai quan hệ cùng lúc:**
+- `Topping` **là** `Beverage`: để chỗ nào dùng `Beverage` cũng dùng được nó, kể cả làm ruột cho topping khác.
+- `Topping` **có** `Beverage`: để gọi xuống phần bên trong.
+
+**▸ JAVA I/O LÀ DECORATOR**
+
+```java
+BufferedReader in = new BufferedReader(          // thêm bộ đệm, readLine
+        new InputStreamReader(                   // đổi byte sang ký tự (Adapter)
+                new FileInputStream("a.txt")));  // nguồn thật
+```
+
+Tự viết một decorator cho luồng đọc:
+
+```java title="LowerCaseDemo.java"
+import java.io.FilterReader;
+import java.io.IOException;
+import java.io.Reader;
+import java.io.StringReader;
+
+class LowerCaseReader extends FilterReader {        // FilterReader là lớp Decorator có sẵn
+    LowerCaseReader(Reader in) { super(in); }
+
+    @Override public int read() throws IOException {
+        int c = super.read();
+        return c == -1 ? c : Character.toLowerCase((char) c);
+    }
+}
+
+public class LowerCaseDemo {
+    public static void main(String[] args) throws IOException {
+        try (Reader r = new LowerCaseReader(new StringReader("Xin CHÀO Java"))) {
+            int c;
+            while ((c = r.read()) != -1) System.out.print((char) c);
+            System.out.println();
+        }
+    }
+}
+```
+
+```output
+xin chào java
+```
+
+**▸ DECORATOR HAY KẾ THỪA?**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kế thừa</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Decorator</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Quyết định lúc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">biên dịch</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chạy</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Áp dụng cho</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cả lớp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">từng đối tượng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n$ tính năng tùy chọn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tới $2^n$ lớp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n$ lớp</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ NHƯỢC ĐIỂM**
+
+- Nhiều lớp nhỏ, người mới khó nhìn ra (Java I/O là ví dụ).
+- Code kiểm tra lớp cụ thể (`instanceof DarkRoast`) sẽ hỏng, vì bên ngoài là lớp bọc.
+- Thứ tự bọc có khi ảnh hưởng kết quả.
+
+**▸ ⚠️ LƯU Ý**
+
+- Lớp bọc phải **chuyển tiếp mọi phương thức** của interface. Quên một cái là mất chức năng gốc.

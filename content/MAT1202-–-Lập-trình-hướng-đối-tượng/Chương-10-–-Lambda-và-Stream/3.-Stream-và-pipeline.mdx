@@ -1,0 +1,156 @@
+---
+title: "3. Stream và pipeline"
+author: "Trần Đăng Quang Minh"
+description: "Stream trong Java là gì, khác Collection thế nào, cấu trúc pipeline gồm nguồn, thao tác trung gian, thao tác kết thúc, tính lười, ngắt sớm, tạo stream."
+---
+
+**▸ STREAM LÀ GÌ?**
+
+<Formula title="Stream">
+
+**Stream** là một **dòng phần tử** chảy qua các bước xử lý. Nó không lưu dữ liệu, không sửa nguồn, và chỉ dùng được **một lần**.
+
+</Formula>
+
+```java
+int total = people.stream()                 // nguồn
+        .filter(p -> p.age() >= 18)         // trung gian
+        .mapToInt(Person::income)           // trung gian
+        .sum();                             // kết thúc
+```
+
+![Đường ống stream: nguồn, các thao tác trung gian filter và map, thao tác kết thúc sum](/content/MAT1202/C10/pipeline.svg)
+
+- **Nguồn:** danh sách, mảng, file, hàm sinh.
+- **Thao tác trung gian** (intermediate): trả về stream mới, nên nối tiếp được. **Lười**: chưa chạy ngay.
+- **Thao tác kết thúc** (terminal): cho ra kết quả. Đến đây cả đường ống mới chạy.
+
+**▸ STREAM VÀ COLLECTION**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Collection</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Stream</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Vai trò</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**cất** dữ liệu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**tính toán** trên dữ liệu</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Thêm, xóa phần tử</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Duyệt</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bên ngoài, tự viết vòng lặp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bên trong, stream lo</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Dùng nhiều lần</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một lần</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Kích thước</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hữu hạn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có thể vô hạn</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ TÍNH LƯỜI VÀ NGẮT SỚM**
+
+```java title="LazyDemo.java"
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Stream;
+
+public class LazyDemo {
+    public static void main(String[] args) {
+        Stream<Integer> s = List.of(1, 2, 3, 4, 5, 6).stream()
+                .filter(x -> { System.out.println("lọc " + x); return x % 2 == 0; })
+                .map(x -> { System.out.println("  nhân " + x); return x * 10; });
+        System.out.println("chưa có gì chạy");
+
+        Optional<Integer> first = s.filter(x -> x > 20).findFirst();
+        System.out.println("kết quả " + first.get());
+    }
+}
+```
+
+```output
+chưa có gì chạy
+lọc 1
+lọc 2
+  nhân 2
+lọc 3
+lọc 4
+  nhân 4
+kết quả 40
+```
+
+**Hai điều cần thấy:**
+- Từng phần tử đi **hết đường ống** rồi mới đến phần tử sau. Không phải lọc hết rồi mới nhân.
+- Tìm được 40 thì **dừng luôn**, 5 và 6 không được xét. Đây là ngắt sớm (short-circuit).
+
+**▸ TẠO STREAM**
+
+```java title="CreateStream.java"
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
+
+public class CreateStream {
+    public static void main(String[] args) {
+        System.out.println(List.of("a", "b").stream().count());              // từ danh sách
+        System.out.println(Arrays.stream(new int[]{1, 2, 3}).sum());         // từ mảng
+        System.out.println(Stream.of("x", "y", "z").collect(Collectors.joining("-")));
+        System.out.println(IntStream.range(0, 5).boxed().toList());          // 0 đến 4
+        System.out.println(IntStream.rangeClosed(1, 5).sum());               // 1 đến 5
+        System.out.println(Stream.iterate(1, x -> x * 2).limit(8).toList()); // vô hạn, phải cắt
+        System.out.println(Stream.iterate(1, x -> x < 50, x -> x * 3).toList());
+        System.out.println("java".chars().mapToObj(c -> (char) c).toList());
+        System.out.println(Stream.generate(() -> "lặp").limit(3).toList());
+    }
+}
+```
+
+```output
+2
+6
+x-y-z
+[0, 1, 2, 3, 4]
+15
+[1, 2, 4, 8, 16, 32, 64, 128]
+[1, 3, 9, 27]
+[j, a, v, a]
+[lặp, lặp, lặp]
+```
+
+Đọc file từng dòng: `Files.lines(Path.of("data.txt"))`, nhớ đặt trong `try (...)` để đóng file.
+
+**▸ STREAM KIỂU NGUYÊN THỦY**
+
+`IntStream`, `LongStream`, `DoubleStream` có sẵn `sum`, `average`, `max` và không tốn công đóng hộp.
+- Đổi sang: `mapToInt`, `mapToDouble`.
+- Đổi về: `boxed()`, `mapToObj`.
+
+**▸ STREAM SONG SONG**
+
+`list.parallelStream()` chia việc cho nhiều lõi. Bên trong, nguồn dữ liệu được chia bằng một **Spliterator**. Chỉ đáng dùng khi dữ liệu rất lớn, mỗi phần tử tính lâu, và các bước không phụ thuộc nhau. Với danh sách nhỏ thì thường chậm hơn.
+
+**▸ ⚠️ LƯU Ý**
+
+- Dùng lại stream đã kết thúc sẽ ném `IllegalStateException`.
+- Quên thao tác kết thúc thì **không có gì xảy ra**, và cũng không báo lỗi.
+- Không sửa danh sách nguồn trong khi stream đang chạy.

@@ -1,0 +1,246 @@
+---
+title: "1. Mẫu thiết kế"
+author: "Trần Đăng Quang Minh"
+description: "Mẫu thiết kế design pattern là gì, vì sao nên học, bốn thành phần của một mẫu, ba nhóm khởi tạo, cấu trúc, hành vi và bảng tóm tắt các mẫu."
+---
+
+**▸ MẪU THIẾT KẾ LÀ GÌ?**
+
+<Formula title="Mẫu thiết kế">
+
+**Mẫu thiết kế** (design pattern) là lời giải **đã được kiểm chứng** cho một bài toán thiết kế hay gặp. Nó là ý tưởng tổ chức lớp và đối tượng, không phải đoạn code chép vào là chạy.
+
+</Formula>
+
+Bộ 23 mẫu kinh điển được bốn tác giả hệ thống lại năm 1994, thường gọi là **GoF** (Gang of Four).
+
+Một mẫu được mô tả bằng bốn phần:
+- **Tên:** để nói chuyện với nhau nhanh. "Chỗ này dùng Observer" là đủ hiểu.
+- **Bài toán:** khi nào dùng.
+- **Lời giải:** các lớp và quan hệ giữa chúng.
+- **Hệ quả:** được gì, mất gì.
+
+**▸ BA NHÓM**
+
+![Ba nhóm mẫu: khởi tạo lo việc tạo đối tượng, cấu trúc lo việc ghép lớp, hành vi lo việc phối hợp](/content/MAT1202/C11/ba-nhom.svg)
+
+- **Khởi tạo** (creational): tạo đối tượng sao cho linh hoạt, giấu lớp cụ thể.
+- **Cấu trúc** (structural): ghép lớp và đối tượng thành cấu trúc lớn hơn.
+- **Hành vi** (behavioral): phân chia trách nhiệm và giao tiếp giữa các đối tượng.
+
+**▸ BẢNG CÁC MẪU**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mẫu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhóm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Một câu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Học ở</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Singleton</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khởi tạo</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chỉ một đối tượng trong cả chương trình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Singleton](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-11-solid-va-mau-khoi-tao/3-singleton)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Factory Method</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khởi tạo</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">để lớp con quyết định tạo gì</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Simple Factory và Factory Method](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-11-solid-va-mau-khoi-tao/4-simple-factory-va-factory-method)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Abstract Factory</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khởi tạo</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tạo cả một họ đối tượng đi cùng nhau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Abstract Factory](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-11-solid-va-mau-khoi-tao/5-abstract-factory)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Builder</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khởi tạo</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tạo đối tượng phức tạp qua từng bước</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dưới đây</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Prototype</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khởi tạo</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tạo bằng cách sao chép</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Lớp Object](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-5-ke-thua-va-da-hinh/4-lop-object) (sao chép)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Adapter</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cấu trúc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đổi giao diện này thành giao diện kia</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Adapter](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-12-mau-cau-truc/1-adapter)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Facade</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cấu trúc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một cửa đơn giản cho hệ thống phức tạp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Facade](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-12-mau-cau-truc/2-facade)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Decorator</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cấu trúc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bọc thêm chức năng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Decorator](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-12-mau-cau-truc/3-decorator)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Proxy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cấu trúc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">người đại diện, kiểm soát truy cập</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Proxy](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-12-mau-cau-truc/4-proxy)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Bridge</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cấu trúc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tách hai chiều thay đổi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Bridge](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-12-mau-cau-truc/5-bridge)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Composite</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cấu trúc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cây mà lá và cành dùng như nhau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dưới đây</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Flyweight</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cấu trúc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chia sẻ phần giống nhau để tiết kiệm bộ nhớ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[String và StringBuilder](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-4-lop-va-doi-tuong/7-string-va-stringbuilder) (String pool)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Strategy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hành vi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thay thuật toán lúc chạy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Strategy](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-13-mau-hanh-vi/1-strategy)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Observer</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hành vi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có thay đổi thì báo cho mọi người đăng ký</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Observer](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-13-mau-hanh-vi/2-observer)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Template Method</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hành vi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khung cố định, vài bước để lớp con điền</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Template Method](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-13-mau-hanh-vi/3-template-method)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Iterator</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hành vi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">duyệt mà không cần biết cấu trúc bên trong</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Mẫu Iterator](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-13-mau-hanh-vi/4-mau-iterator)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">State</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hành vi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hành vi đổi theo trạng thái</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[State](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-13-mau-hanh-vi/5-state)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Command</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hành vi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">biến yêu cầu thành đối tượng, hoàn tác được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Command](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-13-mau-hanh-vi/6-command)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chain of Responsibility</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hành vi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chuyển yêu cầu qua một chuỗi xử lý</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Chain of Responsibility](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-13-mau-hanh-vi/7-chain-of-responsibility)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Mediator</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hành vi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mọi liên lạc qua một trung gian</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Mediator](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-13-mau-hanh-vi/8-mediator)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Visitor</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hành vi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thêm phép toán mà không sửa lớp dữ liệu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Visitor](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-13-mau-hanh-vi/9-visitor)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ VÍ DỤ NHANH: BUILDER VÀ COMPOSITE**
+
+```java title="QuickPatterns.java"
+import java.util.ArrayList;
+import java.util.List;
+
+// Builder: nhiều tham số tùy chọn mà vẫn dễ đọc
+class Computer {
+    private final String cpu;
+    private final int ram;
+    private final boolean gpu;
+
+    private Computer(Builder b) { cpu = b.cpu; ram = b.ram; gpu = b.gpu; }
+
+    static class Builder {
+        private final String cpu;           // bắt buộc
+        private int ram = 8;                // tùy chọn
+        private boolean gpu = false;
+        Builder(String cpu) { this.cpu = cpu; }
+        Builder ram(int ram) { this.ram = ram; return this; }
+        Builder gpu() { this.gpu = true; return this; }
+        Computer build() { return new Computer(this); }
+    }
+
+    @Override public String toString() { return cpu + ", " + ram + "GB" + (gpu ? ", có GPU" : ""); }
+}
+
+// Composite: file và thư mục cùng một kiểu
+interface Node { int size(); }
+
+record FileNode(int size) implements Node { }
+
+class Folder implements Node {
+    private final List<Node> children = new ArrayList<>();
+    Folder add(Node n) { children.add(n); return this; }
+    @Override public int size() {
+        int s = 0;
+        for (Node n : children) s += n.size();     // không cần biết n là file hay thư mục
+        return s;
+    }
+}
+
+public class QuickPatterns {
+    public static void main(String[] args) {
+        System.out.println(new Computer.Builder("i5").build());
+        System.out.println(new Computer.Builder("i9").ram(64).gpu().build());
+
+        Folder root = new Folder().add(new FileNode(10))
+                .add(new Folder().add(new FileNode(20)).add(new FileNode(5)));
+        System.out.println(root.size());
+    }
+}
+```
+
+```output
+i5, 8GB
+i9, 64GB, có GPU
+35
+```
+
+**▸ CÁC NGUYÊN TẮC CHUNG**
+
+- **Tách phần hay thay đổi** ra khỏi phần ổn định.
+- **Lập trình theo interface**, không theo lớp cụ thể.
+- **Ưu tiên hợp thành hơn kế thừa.**
+- **Phụ thuộc lỏng** giữa các đối tượng làm việc cùng nhau.
+
+Hầu hết các mẫu chỉ là những cách khác nhau để áp dụng bốn điều này.
+
+**▸ ⚠️ LƯU Ý**
+
+- Đừng dùng mẫu chỉ để cho có. Code đơn giản chạy được thì chưa cần mẫu nào.
+- Nhiều mẫu có sơ đồ lớp **giống hệt nhau** (Strategy và State, Decorator và Proxy). Phân biệt bằng **mục đích**.

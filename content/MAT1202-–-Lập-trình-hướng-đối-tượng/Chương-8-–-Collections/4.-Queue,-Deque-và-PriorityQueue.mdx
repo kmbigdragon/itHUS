@@ -1,0 +1,164 @@
+---
+title: "4. Queue, Deque và PriorityQueue"
+author: "Trần Đăng Quang Minh"
+description: "Hàng đợi FIFO, ngăn xếp LIFO bằng ArrayDeque và hàng đợi ưu tiên PriorityQueue trong Java, hai nhóm phương thức, ví dụ khám bệnh và kiểm tra ngoặc."
+---
+
+**▸ HÀNG ĐỢI**
+
+**Queue** lấy ra theo thứ tự **vào trước ra trước** (FIFO), như xếp hàng mua vé.
+
+![Hàng đợi thêm vào cuối và lấy ra ở đầu, ngăn xếp thêm và lấy cùng ở đỉnh](/content/MAT1202/C8/hang-doi.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Việc</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ném ngoại lệ khi không được</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trả về giá trị đặc biệt</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">thêm vào cuối</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`add(x)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`offer(x)` cho `false`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">lấy ra ở đầu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`remove()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`poll()` cho `null`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">xem phần tử đầu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`element()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`peek()` cho `null`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Thường dùng nhóm bên phải: `offer`, `poll`, `peek`.
+
+**▸ DEQUE: HAI ĐẦU**
+
+`Deque` thêm và lấy được ở **cả hai đầu**, nên dùng làm hàng đợi hay ngăn xếp đều được. Lớp nên dùng: `ArrayDeque`.
+
+```java title="DequeDemo.java"
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.Queue;
+
+public class DequeDemo {
+    static boolean balanced(String s) {
+        Deque<Character> stack = new ArrayDeque<>();
+        for (char c : s.toCharArray()) {
+            switch (c) {
+                case '(' -> stack.push(')');           // cất dấu đóng đang chờ
+                case '[' -> stack.push(']');
+                case '{' -> stack.push('}');
+                case ')', ']', '}' -> {
+                    if (stack.isEmpty() || stack.pop() != c) return false;
+                }
+                default -> { }
+            }
+        }
+        return stack.isEmpty();
+    }
+
+    public static void main(String[] args) {
+        Queue<String> queue = new ArrayDeque<>();
+        queue.offer("A"); queue.offer("B"); queue.offer("C");
+        System.out.println(queue.poll() + " " + queue.peek() + " " + queue);
+
+        Deque<String> stack = new ArrayDeque<>();
+        stack.push("A"); stack.push("B"); stack.push("C");
+        System.out.println(stack.pop() + " " + stack.peek() + " " + stack);
+
+        System.out.println(balanced("a[i] * (b + {c})") + " " + balanced("(]") + " " + balanced("(("));
+    }
+}
+```
+
+```output
+A B [B, C]
+C B [B, A]
+true false false
+```
+
+Lớp `Stack` cũ vẫn dùng được nhưng chậm hơn, nên thay bằng `ArrayDeque`.
+
+**▸ PRIORITYQUEUE**
+
+Lấy ra phần tử **nhỏ nhất** trước, không phải phần tử vào trước. Bên trong là một **đống** (heap nhị phân).
+
+```java title="PriorityDemo.java"
+import java.util.Comparator;
+import java.util.List;
+import java.util.PriorityQueue;
+
+public class PriorityDemo {
+    record Patient(String name, int level) { }       // level nhỏ là nặng
+
+    public static void main(String[] args) {
+        PriorityQueue<Integer> min = new PriorityQueue<>(List.of(5, 1, 4, 2));
+        PriorityQueue<Integer> max = new PriorityQueue<>(Comparator.reverseOrder());
+        max.addAll(min);
+        System.out.println(min.poll() + " " + min.poll() + " | " + max.poll() + " " + max.poll());
+
+        PriorityQueue<Patient> clinic = new PriorityQueue<>(Comparator.comparingInt(Patient::level));
+        clinic.offer(new Patient("An (sốt)", 3));
+        clinic.offer(new Patient("Bình (tai nạn)", 1));
+        clinic.offer(new Patient("Chi (gãy tay)", 2));
+        while (!clinic.isEmpty()) System.out.println(clinic.poll().name());
+    }
+}
+```
+
+```output
+1 2 | 5 4
+Bình (tai nạn)
+Chi (gãy tay)
+An (sốt)
+```
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thao tác</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`ArrayDeque`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`PriorityQueue`</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">thêm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$ trung bình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(\log n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">lấy ra</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(\log n)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">xem đầu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">tìm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- In thẳng `PriorityQueue` hoặc duyệt bằng for-each **không** ra thứ tự sắp xếp. Phải `poll` từng cái.
+- `ArrayDeque` không chứa được `null`.
+- `queue.remove()` trên hàng đợi rỗng ném `NoSuchElementException`.

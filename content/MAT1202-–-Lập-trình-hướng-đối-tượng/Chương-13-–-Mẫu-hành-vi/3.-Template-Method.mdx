@@ -1,0 +1,205 @@
+---
+title: "3. Template Method"
+author: "Trần Đăng Quang Minh"
+description: "Mẫu Template Method trong Java: lớp cha giữ khung thuật toán, lớp con điền vài bước, ví dụ pha trà và cà phê, phương thức hook, nguyên lý Hollywood."
+---
+
+**▸ BÀI TOÁN**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Pha cà phê</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Pha trà</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1. đun nước</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1. đun nước</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2. **pha bột cà phê**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2. **ngâm túi trà**</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3. rót ra cốc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3. rót ra cốc</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4. **thêm đường và sữa**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4. **thêm chanh**</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Bước 1 và 3 giống hệt. Bước 2 và 4 khác, nhưng cùng ý nghĩa: "pha" và "thêm gia vị". Trình tự thì giống nhau.
+
+<Formula title="Template Method">
+
+Định nghĩa **khung của một thuật toán** trong một phương thức ở lớp cha, để một số bước cho lớp con viết. Lớp con đổi được các bước mà không đổi được khung.
+
+</Formula>
+
+![prepare gồm bốn bước cố định, hai bước brew và addCondiments do lớp con Coffee và Tea điền](/content/MAT1202/C13/template.svg)
+
+```java title="BeverageDemo.java"
+abstract class CaffeineBeverage {
+    public final void prepare() {              // template method, final để không ai đổi khung
+        boilWater();
+        brew();
+        pour();
+        if (wantsCondiments()) addCondiments();
+    }
+
+    protected abstract void brew();            // lớp con bắt buộc viết
+    protected abstract void addCondiments();
+
+    private void boilWater() { System.out.println("đun nước"); }
+    private void pour() { System.out.println("rót ra cốc"); }
+
+    protected boolean wantsCondiments() { return true; }   // hook: có sẵn, ghi đè nếu muốn
+}
+
+class Coffee extends CaffeineBeverage {
+    @Override protected void brew() { System.out.println("pha cà phê qua phin"); }
+    @Override protected void addCondiments() { System.out.println("thêm đường và sữa"); }
+}
+
+class Tea extends CaffeineBeverage {
+    private final boolean lemon;
+    Tea(boolean lemon) { this.lemon = lemon; }
+    @Override protected void brew() { System.out.println("ngâm túi trà"); }
+    @Override protected void addCondiments() { System.out.println("thêm chanh"); }
+    @Override protected boolean wantsCondiments() { return lemon; }
+}
+
+public class BeverageDemo {
+    public static void main(String[] args) {
+        new Coffee().prepare();
+        System.out.println("---");
+        new Tea(false).prepare();
+    }
+}
+```
+
+```output
+đun nước
+pha cà phê qua phin
+rót ra cốc
+thêm đường và sữa
+---
+đun nước
+ngâm túi trà
+rót ra cốc
+```
+
+**▸ BA LOẠI BƯỚC**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Loại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khai báo</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lớp con</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">bước chung</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`private` hoặc `final`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không đổi được</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">bước bắt buộc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`abstract`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**phải** viết</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**hook**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có thân mặc định, hoặc rỗng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ghi đè nếu cần</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ NGUYÊN LÝ HOLLYWOOD**
+
+> "Đừng gọi cho chúng tôi, chúng tôi sẽ gọi cho bạn."
+
+Lớp cha điều khiển và **gọi xuống** lớp con đúng lúc. Lớp con không gọi ngược lên để điều khiển. Các framework hoạt động theo cách này: bạn viết vài phương thức, framework quyết định khi nào gọi.
+
+**▸ GẶP Ở ĐÂU TRONG JAVA**
+
+- `Arrays.sort` lo việc sắp xếp, gọi `compareTo` của bạn cho bước so sánh. Cùng ý tưởng, dù không dùng kế thừa.
+- `AbstractList`: viết `get` và `size` là có đủ `contains`, `indexOf`, iterator.
+
+```java title="AbstractListDemo.java"
+import java.util.AbstractList;
+import java.util.List;
+
+class Squares extends AbstractList<Integer> {
+    private final int n;
+    Squares(int n) { this.n = n; }
+    @Override public Integer get(int i) { return i * i; }     // chỉ cần hai phương thức
+    @Override public int size() { return n; }
+}
+
+public class AbstractListDemo {
+    public static void main(String[] args) {
+        List<Integer> s = new Squares(6);
+        System.out.println(s + " " + s.contains(16) + " " + s.indexOf(9) + " " + s.subList(2, 4));
+    }
+}
+```
+
+```output
+[0, 1, 4, 9, 16, 25] true 3 [4, 9]
+```
+
+**▸ SO VỚI STRATEGY**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Template Method</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Strategy</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cơ chế</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">kế thừa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hợp thành</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Thay đổi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**một vài bước**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**cả thuật toán**</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đổi lúc chạy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Dùng chung code</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhiều, ở lớp cha</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ít</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Factory Method là một trường hợp riêng: bước để ngỏ là bước **tạo đối tượng**.
+
+**▸ ⚠️ LƯU Ý**
+
+- Ít bước trừu tượng thôi. Bắt lớp con viết 10 bước thì khung chẳng còn giúp gì.
+- Template method nên là `final`.

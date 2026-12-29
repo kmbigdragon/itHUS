@@ -1,0 +1,133 @@
+---
+title: "4. Mẫu Iterator"
+author: "Trần Đăng Quang Minh"
+description: "Mẫu Iterator trong Java: duyệt các tập hợp có cấu trúc khác nhau theo cùng một cách, ví dụ gộp thực đơn dùng mảng và ArrayList của hai quán ăn."
+---
+
+**▸ BÀI TOÁN**
+
+Hai quán ăn sáp nhập. Quán bánh lưu thực đơn bằng `ArrayList`, quán cơm lưu bằng **mảng**. Phục vụ muốn in cả hai thì phải viết hai kiểu vòng lặp:
+
+```java
+for (int i = 0; i < breakfast.size(); i++) print(breakfast.get(i));
+for (int i = 0; i < lunch.length; i++) print(lunch[i]);        // quán thứ ba lại một kiểu khác
+```
+
+Phục vụ phải biết bên trong mỗi quán lưu thế nào.
+
+<Formula title="Iterator">
+
+Cung cấp cách **truy cập lần lượt** các phần tử của một tập hợp mà **không lộ cấu trúc bên trong**.
+
+</Formula>
+
+![Waitress chỉ biết interface Menu và Iterator, hai thực đơn tạo iterator riêng của mình](/content/MAT1202/C13/iterator-uml.svg)
+
+```java title="MenuDemo.java"
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.NoSuchElementException;
+
+interface Menu extends Iterable<String> { }
+
+class PancakeMenu implements Menu {
+    private final List<String> items = new ArrayList<>(List.of("bánh rán", "bánh kếp"));
+    @Override public Iterator<String> iterator() { return items.iterator(); }     // có sẵn
+}
+
+class DinerMenu implements Menu {
+    private final String[] items = new String[10];
+    private int count = 0;
+    DinerMenu() { items[count++] = "cơm rang"; items[count++] = "bún chả"; }
+
+    @Override public Iterator<String> iterator() {                                // tự viết
+        return new Iterator<String>() {
+            private int position = 0;
+            @Override public boolean hasNext() { return position < count; }
+            @Override public String next() {
+                if (!hasNext()) throw new NoSuchElementException();
+                return items[position++];
+            }
+        };
+    }
+}
+
+class Waitress {
+    private final List<Menu> menus;
+    Waitress(List<Menu> menus) { this.menus = menus; }
+    void print() {
+        for (Menu m : menus) {                  // một vòng lặp cho mọi loại thực đơn
+            for (String item : m) System.out.println("- " + item);
+        }
+    }
+}
+
+public class MenuDemo {
+    public static void main(String[] args) {
+        new Waitress(List.of(new PancakeMenu(), new DinerMenu())).print();
+    }
+}
+```
+
+```output
+- bánh rán
+- bánh kếp
+- cơm rang
+- bún chả
+```
+
+Thêm quán thứ ba lưu bằng `HashMap`: chỉ cần nó trả về được một iterator, `Waitress` không sửa gì.
+
+**▸ NGUYÊN LÝ ĐƠN NHIỆM**
+
+Tập hợp lo việc **lưu**, iterator lo việc **duyệt**. Hai lý do thay đổi khác nhau thì ở hai lớp khác nhau. Nhờ vậy:
+- Nhiều iterator cùng duyệt một tập hợp, mỗi cái ở một vị trí.
+- Có nhiều kiểu duyệt: xuôi, ngược, chỉ phần tử thỏa điều kiện.
+
+```java title="FilterIteratorDemo.java"
+import java.util.Iterator;
+import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.function.Predicate;
+
+class FilterIterator<T> implements Iterator<T> {
+    private final Iterator<T> source;
+    private final Predicate<T> condition;
+    private T next;
+    private boolean ready = false;
+
+    FilterIterator(Iterator<T> source, Predicate<T> condition) { this.source = source; this.condition = condition; }
+
+    @Override public boolean hasNext() {
+        while (!ready && source.hasNext()) {
+            next = source.next();
+            ready = condition.test(next);
+        }
+        return ready;
+    }
+
+    @Override public T next() {
+        if (!hasNext()) throw new NoSuchElementException();
+        ready = false;
+        return next;
+    }
+}
+
+public class FilterIteratorDemo {
+    public static void main(String[] args) {
+        Iterator<Integer> it = new FilterIterator<>(List.of(3, 8, 5, 6, 7, 2).iterator(), x -> x % 2 == 0);
+        while (it.hasNext()) System.out.print(it.next() + " ");
+        System.out.println();
+    }
+}
+```
+
+```output
+8 6 2 
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Cách dùng `Iterator` và `Iterable` có sẵn của Java xem ở [Iterator](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-8-collections/6-iterator).
+- `hasNext()` gọi nhiều lần liên tiếp không được làm mất phần tử. Đoạn trên dùng biến `ready` để bảo đảm điều đó.

@@ -1,0 +1,169 @@
+---
+title: "5. Từ khóa static"
+author: "Trần Đăng Quang Minh"
+description: "Thuộc tính static dùng chung, phương thức static, hằng số static final, khối static, khi nào nên dùng static và vì sao không gọi được phương thức thường."
+---
+
+**▸ STATIC LÀ GÌ?**
+
+<Formula title="static">
+
+Thành phần `static` thuộc về **lớp**, không thuộc về đối tượng nào. Cả chương trình chỉ có **một bản**, có sẵn cả khi chưa tạo đối tượng.
+
+</Formula>
+
+**▸ THUỘC TÍNH STATIC**
+
+```java title="StudentCount.java"
+class Student {
+    private static int count = 0;          // chung cho cả lớp
+    private final int id;                  // riêng từng sinh viên
+    private final String name;
+
+    Student(String name) {
+        count++;
+        this.id = count;
+        this.name = name;
+    }
+
+    static int getCount() { return count; }
+
+    @Override public String toString() { return id + "." + name; }
+}
+
+public class StudentCount {
+    public static void main(String[] args) {
+        System.out.println(Student.getCount());
+        Student a = new Student("An");
+        Student b = new Student("Bình");
+        System.out.println(a + " " + b);
+        System.out.println(Student.getCount());
+    }
+}
+```
+
+```output
+0
+1.An 2.Bình
+2
+```
+
+![Một ô count nằm ở lớp Student dùng chung, mỗi đối tượng có id và name riêng](/content/MAT1202/C4/static.svg)
+
+**▸ PHƯƠNG THỨC STATIC**
+
+Gọi qua tên lớp, không cần đối tượng: `Math.sqrt(2)`, `Integer.parseInt("12")`.
+
+Hợp với việc **không cần trạng thái**: kết quả chỉ phụ thuộc tham số.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phương thức thường</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phương thức `static`</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Gọi qua</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đối tượng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tên lớp</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Có `this`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dùng thuộc tính thường</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**không**</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Dùng thuộc tính static</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ghi đè ở lớp con</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không (chỉ bị che)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+```java
+public class Main {
+    int x = 5;
+    void hello() { }
+
+    public static void main(String[] args) {
+        // System.out.println(x);   // lỗi: x của đối tượng nào?
+        // hello();                 // lỗi tương tự
+        Main m = new Main();
+        m.hello();                  // được: có đối tượng rồi
+    }
+}
+```
+
+`main` là `static` vì JVM phải gọi được nó khi chưa có đối tượng nào.
+
+**▸ HẰNG SỐ**
+
+```java
+public static final double PI = 3.141592653589793;
+public static final int MAX_STUDENTS = 100;
+```
+
+- `static`: chỉ cần một bản. `final`: không đổi được. Tên viết hoa, nối bằng gạch dưới.
+- Hằng số nên có tên thay vì viết thẳng con số vào giữa code.
+
+**▸ KHỐI STATIC**
+
+Chạy **một lần** khi lớp được nạp, dùng để khởi tạo dữ liệu phức tạp:
+
+```java title="Primes.java"
+import java.util.Arrays;
+
+public class Primes {
+    private static final boolean[] COMPOSITE = new boolean[50];
+
+    static {
+        for (int i = 2; i * i < 50; i++)
+            for (int j = i * i; j < 50 && !COMPOSITE[i]; j += i) COMPOSITE[j] = true;
+    }
+
+    static boolean isPrime(int n) { return n >= 2 && !COMPOSITE[n]; }
+
+    public static void main(String[] args) {
+        int[] found = new int[50];
+        int k = 0;
+        for (int i = 0; i < 50; i++) if (isPrime(i)) found[k++] = i;
+        System.out.println(Arrays.toString(Arrays.copyOf(found, k)));
+    }
+}
+```
+
+```output
+[2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]
+```
+
+**▸ LỚP LỒNG STATIC**
+
+```java
+class LinkedList {
+    private static class Node { int value; Node next; }   // không cần đối tượng LinkedList
+    private Node head;
+}
+```
+
+Lớp lồng **không** `static` thì luôn giữ một tham chiếu ngầm tới đối tượng bên ngoài, tốn thêm bộ nhớ. Nếu không dùng tới thì nên để `static`.
+
+**▸ ⚠️ LƯU Ý**
+
+- Biến `static` không `final` gần giống biến toàn cục: ai cũng sửa được, khó kiểm thử. Hạn chế dùng.
+- Gọi `a.getCount()` qua đối tượng vẫn chạy nhưng gây hiểu lầm. Viết `Student.getCount()`.
+- Thấy mình thêm `static` khắp nơi để hết lỗi biên dịch thì nên dừng lại: thường là đang thiếu một đối tượng.

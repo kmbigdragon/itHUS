@@ -1,0 +1,165 @@
+---
+title: "4. Bốn tính chất của OOP"
+author: "Trần Đăng Quang Minh"
+description: "Tổng quan bốn tính chất của lập trình hướng đối tượng: đóng gói, kế thừa, đa hình, trừu tượng, kèm một ví dụ Java dùng cả bốn và so sánh hai cặp dễ nhầm."
+---
+
+**▸ TỔNG QUAN**
+
+![Bốn tính chất của OOP: đóng gói, kế thừa, đa hình, trừu tượng](/content/MAT1202/C3/bon-tru-cot.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tính chất</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Một câu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Công cụ trong Java</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Học ở</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Đóng gói**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gom dữ liệu với thao tác, giấu dữ liệu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`private`, getter, setter</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Đóng gói](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-4-lop-va-doi-tuong/3-dong-goi)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">**Kế thừa**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lớp con dùng lại và mở rộng lớp cha</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`extends`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Kế thừa](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-5-ke-thua-va-da-hinh/1-ke-thua)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Đa hình**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cùng lời gọi, mỗi đối tượng làm một kiểu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ghi đè phương thức</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Đa hình](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-5-ke-thua-va-da-hinh/6-da-hinh)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">**Trừu tượng**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chỉ đưa ra điều cần biết, giấu cách làm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`abstract`, `interface`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Lớp trừu tượng](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-6-truu-tuong-va-interface/1-lop-truu-tuong)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ MỘT VÍ DỤ CÓ CẢ BỐN**
+
+```java title="Company.java"
+abstract class Employee {                       // TRỪU TƯỢNG: chưa rõ lương tính thế nào
+    private String name;                        // ĐÓNG GÓI: chỉ đọc qua getName()
+
+    protected Employee(String name) { this.name = name; }
+
+    public String getName() { return name; }
+
+    public abstract double monthlySalary();     // lớp con phải trả lời
+}
+
+class FullTime extends Employee {               // KẾ THỪA: có sẵn name, getName()
+    private double salary;
+    FullTime(String name, double salary) { super(name); this.salary = salary; }
+    @Override public double monthlySalary() { return salary; }
+}
+
+class PartTime extends Employee {
+    private double hours, rate;
+    PartTime(String name, double hours, double rate) {
+        super(name); this.hours = hours; this.rate = rate;
+    }
+    @Override public double monthlySalary() { return hours * rate; }
+}
+
+public class Company {
+    public static void main(String[] args) {
+        Employee[] staff = { new FullTime("An", 1500), new PartTime("Bình", 80, 10) };
+        double total = 0;
+        for (Employee e : staff) {
+            System.out.println(e.getName() + ": " + e.monthlySalary());  // ĐA HÌNH
+            total += e.monthlySalary();
+        }
+        System.out.println("Tổng: " + total);
+    }
+}
+```
+
+```output
+An: 1500.0
+Bình: 800.0
+Tổng: 2300.0
+```
+
+Thêm loại nhân viên mới (ví dụ thực tập sinh): viết thêm một lớp con, vòng lặp trong `main` **không phải sửa**.
+
+**▸ TỪNG TÍNH CHẤT ĐỂ LÀM GÌ**
+
+- **Đóng gói:** bên ngoài không làm hỏng được dữ liệu. Đổi cách lưu bên trong mà code bên ngoài không phải sửa.
+- **Kế thừa:** phần chung viết một lần ở lớp cha.
+- **Đa hình:** thay các chuỗi `if (loại A) ... else if (loại B) ...` bằng lời gọi phương thức.
+- **Trừu tượng:** nghĩ về bài toán ở mức "cái gì", chưa cần lo "thế nào".
+
+**▸ TRỪU TƯỢNG VÀ ĐÓNG GÓI KHÁC NHAU THẾ NÀO?**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trừu tượng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đóng gói</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Trả lời</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đưa ra **cái gì** cho người dùng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giấu và bảo vệ **thế nào**</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Ở giai đoạn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thiết kế</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cài đặt</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Công cụ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lớp trừu tượng, interface</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`private`, getter, setter</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Ví dụ với ô tô</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">người lái chỉ thấy vô lăng, chân ga</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">động cơ nằm trong nắp máy, không chạm vào được</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ TRƯỚC KHI CÓ OOP**
+
+Trong C vẫn bắt chước được: dùng `struct` chứa dữ liệu và **con trỏ hàm**, tự viết hàm tạo và hàm hủy, truyền đối tượng làm tham số đầu tiên.
+
+```c
+typedef struct Person {
+    char *name;
+    void (*displayInfo)(struct Person *self);   /* con trỏ hàm */
+} Person;
+
+person->displayInfo(person);    /* phải tự truyền chính nó vào */
+```
+
+Java làm sẵn những việc này: `person.displayInfo()` tự truyền `person` vào dưới tên `this`, và tự chọn đúng hàm của lớp con. Cách làm bên trong gần giống bảng con trỏ hàm ở trên, xem [Bảng phương thức ảo](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-5-ke-thua-va-da-hinh/7-bang-phuong-thuc-ao).
+
+**▸ ƯU VÀ NHƯỢC ĐIỂM CỦA OOP**
+
+**Ưu điểm:** chia việc theo nhóm dễ, dùng lại code, dễ bảo trì và mở rộng, mô hình gần với đời thực.
+
+**Nhược điểm:** nhiều lớp và file hơn, khó thấy luồng chạy, thiết kế sai cây kế thừa thì rất khó sửa, chương trình nhỏ thì hơi cồng kềnh.
+
+**▸ ⚠️ LƯU Ý**
+
+- Kế thừa hay bị lạm dụng nhất. Chỉ dùng khi lớp con **là một loại** lớp cha.
+- Bốn tính chất hỗ trợ nhau: đa hình cần kế thừa hoặc interface, trừu tượng cần đa hình để có ích.

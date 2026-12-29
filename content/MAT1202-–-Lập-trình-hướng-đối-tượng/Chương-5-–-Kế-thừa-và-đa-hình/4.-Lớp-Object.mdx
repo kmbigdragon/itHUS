@@ -1,0 +1,167 @@
+---
+title: "4. Lớp Object"
+author: "Trần Đăng Quang Minh"
+description: "Lớp Object gốc của mọi lớp Java: toString, equals, hashCode, clone, getClass; cách viết equals và hashCode đúng quy tắc, sao chép nông và sâu."
+---
+
+**▸ GỐC CỦA MỌI LỚP**
+
+Mọi lớp trong Java đều là con cháu của `java.lang.Object`. Vì vậy đối tượng nào cũng có các phương thức này:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phương thức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mặc định làm gì</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nên ghi đè?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`toString()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trả về tên lớp và mã băm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có, xem [Nạp chồng và toString](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-4-lop-va-doi-tuong/4-nap-chong-va-tostring)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`equals(Object o)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">so sánh địa chỉ, giống `==`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khi cần so sánh nội dung</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`hashCode()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số sinh từ đối tượng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**bắt buộc** nếu ghi đè `equals`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`getClass()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lớp thật của đối tượng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không được (final)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`clone()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chép nông</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nên dùng constructor sao chép thay thế</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ VIẾT EQUALS**
+
+```java title="EqualsDemo.java"
+import java.util.HashSet;
+import java.util.Objects;
+import java.util.Set;
+
+class Student {
+    private final String id;
+    private final String name;
+
+    Student(String id, String name) { this.id = id; this.name = name; }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;                              // cùng một đối tượng
+        if (o == null || getClass() != o.getClass()) return false;
+        Student other = (Student) o;                             // ép kiểu
+        return id.equals(other.id) && name.equals(other.name);   // so từng thuộc tính
+    }
+
+    @Override
+    public int hashCode() { return Objects.hash(id, name); }
+}
+
+public class EqualsDemo {
+    public static void main(String[] args) {
+        Student a = new Student("SV01", "An");
+        Student b = new Student("SV01", "An");
+        System.out.println(a == b);
+        System.out.println(a.equals(b));
+        System.out.println(a.equals(null) + " " + a.equals("SV01"));
+
+        Set<Student> set = new HashSet<>();
+        set.add(a);
+        System.out.println(set.contains(b));
+    }
+}
+```
+
+```output
+false
+true
+false false
+true
+```
+
+<Formula title="Quy tắc của equals">
+
+- **Phản xạ:** `a.equals(a)` là `true`.
+- **Đối xứng:** `a.equals(b)` giống `b.equals(a)`.
+- **Bắc cầu:** `a` bằng `b`, `b` bằng `c` thì `a` bằng `c`.
+- **Nhất quán:** gọi nhiều lần cho cùng kết quả nếu dữ liệu không đổi.
+- `a.equals(null)` là `false`.
+
+</Formula>
+
+**▸ VÌ SAO PHẢI CÓ HASHCODE?**
+
+`HashSet` và `HashMap` tìm phần tử bằng cách tính `hashCode` để biết **ngăn** nào, rồi mới dùng `equals` trong ngăn đó.
+
+- Hai đối tượng `equals` thì `hashCode` **phải bằng nhau**.
+- `hashCode` bằng nhau thì chưa chắc `equals`.
+
+Ghi đè `equals` mà quên `hashCode` thì `set.contains(b)` thường cho `false`: tìm nhầm ngăn.
+
+![Tìm trong HashSet: hashCode chọn ngăn, equals so sánh từng phần tử trong ngăn](/content/MAT1202/C5/hashcode.svg)
+
+**▸ GETCLASS HAY INSTANCEOF?**
+
+- `getClass() != o.getClass()`: chỉ bằng nhau khi **đúng cùng một lớp**. An toàn, nên dùng.
+- `o instanceof Student`: chấp nhận cả lớp con. Nếu lớp con có thêm thuộc tính và viết lại `equals` thì dễ mất tính đối xứng.
+
+**▸ SAO CHÉP NÔNG VÀ SAO CHÉP SÂU**
+
+```java title="CopyDemo.java"
+import java.util.Arrays;
+
+class Team {
+    String name;
+    int[] scores;
+
+    Team(String name, int[] scores) { this.name = name; this.scores = scores; }
+
+    Team shallowCopy() { return new Team(name, scores); }          // chung mảng
+    Team deepCopy()    { return new Team(name, scores.clone()); }  // mảng riêng
+}
+
+public class CopyDemo {
+    public static void main(String[] args) {
+        Team t = new Team("Đỏ", new int[]{1, 2, 3});
+        Team s = t.shallowCopy();
+        Team d = t.deepCopy();
+        t.scores[0] = 99;
+        System.out.println(Arrays.toString(s.scores));
+        System.out.println(Arrays.toString(d.scores));
+    }
+}
+```
+
+```output
+[99, 2, 3]
+[1, 2, 3]
+```
+
+![Sao chép nông dùng chung mảng scores, sao chép sâu có mảng riêng](/content/MAT1202/C5/sao-chep.svg)
+
+- **Nông** (shallow): chép từng thuộc tính, kiểu tham chiếu thì chép địa chỉ.
+- **Sâu** (deep): chép luôn cả các đối tượng bên trong.
+
+`Object.clone()` chỉ chép nông, lớp phải `implements Cloneable`, và phải xử lý `CloneNotSupportedException`. Viết constructor sao chép thì dễ hiểu hơn. Riêng với mảng thì `clone()` rất tiện.
+
+**▸ ⚠️ LƯU Ý**
+
+- Tham số của `equals` phải là `Object`, không phải `Student`.
+- So sánh hai mảng bằng `Arrays.equals(a, b)`. `a.equals(b)` với mảng chỉ so địa chỉ.
+- Thuộc tính `double` thì so sánh bằng `Double.compare(x, y) == 0`.
+- Không dùng thuộc tính hay thay đổi để tính `hashCode`: đổi xong thì không tìm lại được đối tượng trong `HashSet`.

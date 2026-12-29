@@ -1,0 +1,176 @@
+---
+title: "3. Đối tượng, lớp và thông điệp"
+author: "Trần Đăng Quang Minh"
+description: "Đối tượng gồm trạng thái, hành vi, danh tính; lớp là bản thiết kế; tạo đối tượng từ lớp; thông điệp gồm người nhận, tên phương thức và tham số."
+---
+
+**▸ ĐỐI TƯỢNG**
+
+<Formula title="Đối tượng">
+
+Một **đối tượng** (object) có ba thứ:
+- **Trạng thái** (state): dữ liệu nó đang giữ, lưu trong các **thuộc tính**.
+- **Hành vi** (behavior): những việc nó làm được, viết thành các **phương thức**.
+- **Danh tính** (identity): phân biệt nó với mọi đối tượng khác, kể cả khi trạng thái giống hệt.
+
+</Formula>
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đối tượng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trạng thái</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hành vi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Xe đạp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tốc độ, số đang gài</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đổi số, phanh, tăng tốc</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Tài khoản ngân hàng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số tài khoản, số dư</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nạp tiền, rút tiền</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Con chó</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tên, tuổi, đang đói hay no</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sủa, ăn, vẫy đuôi</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ LỚP**
+
+<Formula title="Lớp">
+
+**Lớp** (class) là **bản thiết kế** mô tả các đối tượng cùng loại có những thuộc tính và phương thức nào. Đối tượng tạo từ lớp gọi là một **thể hiện** (instance) của lớp.
+
+</Formula>
+
+![Lớp Professor là bản thiết kế, hai đối tượng walsh và lillian có giá trị thuộc tính riêng](/content/MAT1202/C3/lop-doi-tuong.svg)
+
+```java title="ProfessorDemo.java"
+class Professor {
+    // trạng thái
+    private String name;
+    private String teaches;
+
+    // constructor
+    public Professor(String name, String teaches) {
+        this.name = name;
+        this.teaches = teaches;
+    }
+
+    // hành vi
+    public void introduceSelf() {
+        System.out.println("Tôi là " + name + ", tôi dạy môn " + teaches + ".");
+    }
+}
+
+public class ProfessorDemo {
+    public static void main(String[] args) {
+        Professor walsh = new Professor("Walsh", "Tâm lý học");
+        Professor lillian = new Professor("Lillian", "Thơ");
+        walsh.introduceSelf();
+        lillian.introduceSelf();
+    }
+}
+```
+
+```output
+Tôi là Walsh, tôi dạy môn Tâm lý học.
+Tôi là Lillian, tôi dạy môn Thơ.
+```
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lớp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đối tượng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Giống như</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bản vẽ ngôi nhà</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ngôi nhà đã xây</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Có khi nào</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khi viết code</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khi chương trình chạy</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Số lượng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bao nhiêu cũng được</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chiếm bộ nhớ dữ liệu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có, trên heap</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ THÔNG ĐIỆP**
+
+Các đối tượng làm việc với nhau bằng cách **gửi thông điệp** (gọi phương thức của nhau). Thông điệp có ba phần:
+
+```java
+System.out.println("Hello World");
+```
+
+- **Người nhận:** đối tượng `System.out`.
+- **Tên phương thức:** `println`.
+- **Tham số:** `"Hello World"`.
+
+Người gửi chỉ cần biết người nhận **làm được gì**, không cần biết **làm thế nào**.
+
+```java title="MessageDemo.java"
+class Kitchen {
+    void cook(String dish) { System.out.println("Bếp: đang nấu " + dish); }
+}
+
+class Waiter {
+    private Kitchen kitchen;
+    Waiter(Kitchen kitchen) { this.kitchen = kitchen; }
+
+    void order(String dish) {
+        System.out.println("Phục vụ: nhận món " + dish);
+        kitchen.cook(dish);              // gửi thông điệp cho bếp
+    }
+}
+
+public class MessageDemo {
+    public static void main(String[] args) {
+        Waiter waiter = new Waiter(new Kitchen());
+        waiter.order("phở");             // khách chỉ nói với phục vụ
+    }
+}
+```
+
+```output
+Phục vụ: nhận món phở
+Bếp: đang nấu phở
+```
+
+**▸ TÌM LỚP TỪ ĐỀ BÀI**
+
+- **Danh từ** thường là lớp hoặc thuộc tính.
+- **Động từ** thường là phương thức.
+
+Ví dụ: "**Khách hàng** *mở* **tài khoản**, *nạp* tiền và *rút* tiền từ tài khoản." Có lớp `Customer`, `Account`, phương thức `open`, `deposit`, `withdraw`. "Tiền" ở đây chỉ là một con số, nên là tham số.
+
+**▸ ⚠️ LƯU Ý**
+
+- Hai đối tượng có trạng thái giống nhau vẫn là **hai đối tượng**. `==` giữa chúng cho `false`.
+- Lớp là kiểu, đối tượng là giá trị. Viết `Professor.introduceSelf()` là sai, vì chưa biết giáo sư nào.

@@ -1,0 +1,179 @@
+---
+title: "5. Toán tử"
+author: "Trần Đăng Quang Minh"
+description: "Toán tử số học, so sánh, logic, gán, tăng giảm, điều kiện ba ngôi, toán tử bit trong Java, thứ tự ưu tiên và các bẫy như i++, chia nguyên, == với chuỗi."
+---
+
+**▸ CÁC NHÓM TOÁN TỬ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhóm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Toán tử</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ghi chú</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Số học</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`+ - * / %`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`/` giữa hai số nguyên là chia lấy phần nguyên</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Tăng, giảm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`++ --`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đặt trước và đặt sau khác nhau</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">So sánh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`== != < > <= >=`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">kết quả là `boolean`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Logic</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`&& || !`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dừng sớm khi đã biết kết quả</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Gán</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`= += -= *= /= %=`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`a += b` gần như `a = a + b`, có tự ép kiểu</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Điều kiện</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`dk ? x : y`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`dk` đúng thì lấy `x`, sai thì lấy `y`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bit</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`& | ^ ~ << >> >>>`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tính trên từng bit</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Kiểm tra kiểu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`instanceof`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xem [Ép kiểu lên và xuống](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-5-ke-thua-va-da-hinh/5-ep-kieu-len-va-xuong)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ TĂNG TRƯỚC VÀ TĂNG SAU**
+
+- `i++`: lấy giá trị **cũ** ra dùng, rồi mới tăng.
+- `++i`: tăng trước, rồi lấy giá trị **mới**.
+
+```java title="Operators.java"
+public class Operators {
+    static boolean check(String name, boolean value) {
+        System.out.println("  gọi " + name);
+        return value;
+    }
+
+    public static void main(String[] args) {
+        int i = 5;
+        System.out.println(i++ + " " + i);
+        System.out.println(++i + " " + i);
+
+        System.out.println(-7 / 2 + " " + -7 % 2);
+        System.out.println(Math.floorMod(-7, 2));
+
+        System.out.println("a && b với a sai:");
+        boolean r = check("a", false) && check("b", true);
+        System.out.println("  kết quả " + r);
+
+        System.out.println(1 + 2 + "3" + 4 + 5);
+
+        int x = 12, y = 10;              // 1100 và 1010
+        System.out.println((x & y) + " " + (x | y) + " " + (x ^ y) + " " + (x << 1));
+    }
+}
+```
+
+```output
+5 6
+7 7
+-3 -1
+1
+a && b với a sai:
+  gọi a
+  kết quả false
+3345
+8 14 6 24
+```
+
+**Giải thích:**
+- `-7 / 2` là $-3$ (Java làm tròn về phía 0), nên `-7 % 2` là $-1$.
+- Với `&&`, vế trái sai thì vế phải **không được tính**. Nhờ vậy viết được `if (s != null && s.length() > 0)` mà không lỗi.
+- `1 + 2 + "3" + 4 + 5` tính từ trái sang phải: `3 + "3"` thành chuỗi `"33"`, sau đó nối `"4"`, `"5"`.
+
+**▸ THỨ TỰ ƯU TIÊN**
+
+Từ cao xuống thấp:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Toán tử</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`x++ x--`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`++x --x ! ~` và ép kiểu</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`* / %`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`+ -`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`<< >> >>>`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`< > <= >= instanceof`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`== !=`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`&`, rồi `^`, rồi `|`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`&&`, rồi `||`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`? :`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">11</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`= += -= ...`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Không cần thuộc hết. Nghi ngờ thì thêm ngoặc.
+
+**▸ ⚠️ LƯU Ý**
+
+- `=` là gán, `==` là so sánh.
+- `==` giữa hai đối tượng so sánh **địa chỉ**, không so sánh nội dung. So sánh chuỗi phải dùng `equals` ([String và StringBuilder](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-4-lop-va-doi-tuong/7-string-va-stringbuilder)).
+- `(int) 3.7 + 0.5` ép kiểu trước rồi cộng, được `3.5`. Muốn ép cả tổng phải viết `(int) (3.7 + 0.5)`.

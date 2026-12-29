@@ -1,0 +1,176 @@
+---
+title: "4. Proxy"
+author: "Trần Đăng Quang Minh"
+description: "Mẫu Proxy trong Java đặt một đối tượng đại diện trước đối tượng thật để kiểm soát truy cập: lưu tạm kết quả tải video, chặn trang web, tạo khi cần."
+---
+
+**▸ BÀI TOÁN**
+
+Ứng dụng xem video gọi thư viện tải từ mạng. Mỗi lần mở lại cùng một video là tải lại từ đầu, rất chậm. Thư viện của người khác, không sửa được.
+
+<Formula title="Proxy">
+
+Đặt một **người đại diện** có **cùng giao diện** với đối tượng thật. Người đại diện nhận lời gọi, làm thêm việc trước hoặc sau, rồi mới chuyển cho đối tượng thật khi cần.
+
+</Formula>
+
+![Client gọi VideoService, CachedVideoService giữ kết quả cũ và chỉ gọi RealVideoService khi chưa có](/content/MAT1202/C12/proxy.svg)
+
+```java title="ProxyDemo.java"
+import java.util.HashMap;
+import java.util.Map;
+
+interface VideoService { String getVideo(String id); }
+
+class RealVideoService implements VideoService {
+    @Override public String getVideo(String id) {
+        System.out.println("  ... tải " + id + " từ mạng (chậm)");
+        return "dữ liệu của " + id;
+    }
+}
+
+class CachedVideoService implements VideoService {           // proxy lưu tạm
+    private final VideoService real;
+    private final Map<String, String> cache = new HashMap<>();
+    CachedVideoService(VideoService real) { this.real = real; }
+
+    @Override public String getVideo(String id) {
+        return cache.computeIfAbsent(id, real::getVideo);    // có rồi thì không tải
+    }
+}
+
+public class ProxyDemo {
+    static void watch(VideoService s) {
+        for (String id : new String[]{"meo", "cho", "meo", "meo"}) System.out.println(s.getVideo(id));
+    }
+
+    public static void main(String[] args) {
+        watch(new CachedVideoService(new RealVideoService()));
+    }
+}
+```
+
+```output
+  ... tải meo từ mạng (chậm)
+dữ liệu của meo
+  ... tải cho từ mạng (chậm)
+dữ liệu của cho
+dữ liệu của meo
+dữ liệu của meo
+```
+
+Xem bốn lần nhưng chỉ tải hai lần. Hàm `watch` không biết mình đang dùng proxy.
+
+**▸ PROXY BẢO VỆ**
+
+```java title="InternetDemo.java"
+import java.util.Set;
+
+interface Internet { void connect(String host); }
+
+class RealInternet implements Internet {
+    @Override public void connect(String host) { System.out.println("đã vào " + host); }
+}
+
+class SchoolInternet implements Internet {
+    private final Internet real = new RealInternet();
+    private final Set<String> blocked = Set.of("game.com", "phim.net");
+
+    @Override public void connect(String host) {
+        if (blocked.contains(host)) System.out.println("chặn " + host);
+        else real.connect(host);
+    }
+}
+
+public class InternetDemo {
+    public static void main(String[] args) {
+        Internet net = new SchoolInternet();
+        net.connect("hus.edu.vn");
+        net.connect("game.com");
+    }
+}
+```
+
+```output
+đã vào hus.edu.vn
+chặn game.com
+```
+
+**▸ CÁC LOẠI PROXY**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Loại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Làm gì</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**lưu tạm** (caching)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhớ kết quả cũ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">video ở trên</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">**bảo vệ** (protection)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">kiểm tra quyền</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chặn trang web</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**ảo** (virtual)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chưa tạo đối tượng nặng cho tới khi cần</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ảnh lớn hiện dần</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">**từ xa** (remote)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đại diện cho đối tượng ở máy khác</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gọi dịch vụ qua mạng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**ghi nhật ký**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ghi lại mọi lời gọi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">theo dõi hệ thống</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ PROXY VÀ DECORATOR**
+
+Sơ đồ lớp giống hệt nhau, khác ở mục đích:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Proxy</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Decorator</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Để</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**kiểm soát truy cập**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**thêm chức năng**</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Ai tạo đối tượng thật</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thường proxy tự quản lý</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">người dùng truyền vào</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bọc nhiều lớp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hiếm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thường xuyên</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Proxy lưu tạm phải tính đến lúc dữ liệu gốc **thay đổi**: đặt hạn dùng hoặc cho xóa bộ nhớ tạm.
+- Thêm một tầng thì chậm hơn một chút. Chỉ đáng khi việc được tránh đắt hơn nhiều.

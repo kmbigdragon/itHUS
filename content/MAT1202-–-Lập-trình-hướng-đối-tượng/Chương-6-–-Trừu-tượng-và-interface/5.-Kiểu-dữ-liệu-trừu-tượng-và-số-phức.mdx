@@ -1,0 +1,139 @@
+---
+title: "5. Kiểu dữ liệu trừu tượng và số phức"
+author: "Trần Đăng Quang Minh"
+description: "Kiểu dữ liệu trừu tượng ADT là gì, tách giao diện và cài đặt, ví dụ số phức với hai cách biểu diễn đại số và lượng giác cùng một interface."
+---
+
+**▸ ADT LÀ GÌ?**
+
+<Formula title="Kiểu dữ liệu trừu tượng">
+
+**ADT** (abstract data type) được định nghĩa bằng **các phép toán** và ý nghĩa của chúng, không nói đến cách lưu trữ bên trong.
+
+</Formula>
+
+Ví dụ kiểu `int`: ta biết có `+`, `-`, `*`, không cần biết các bit được cộng ra sao. ADT mở rộng ý đó cho kiểu tự định nghĩa.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">ADT</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cấu trúc dữ liệu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Trả lời</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">làm được gì</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lưu thế nào</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Trong Java</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`interface`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`class`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ví dụ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">danh sách</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mảng, danh sách liên kết</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BÀI TOÁN: SỐ PHỨC**
+
+Số phức $z$ có hai cách biểu diễn:
+- **Đại số:** $z = a + bi$.
+- **Lượng giác:** $z = r(\cos\varphi + i\sin\varphi)$.
+
+Đổi qua lại: $a = r\cos\varphi$, $b = r\sin\varphi$, $r = \sqrt{a^2 + b^2}$.
+
+![Số phức 3 cộng 4i trên mặt phẳng: tọa độ (3, 4) hoặc bán kính 5 và góc phi](/content/MAT1202/C6/so-phuc.svg)
+
+Cộng trừ thì dạng đại số tiện, nhân chia thì dạng lượng giác tiện:
+
+$$(a + bi) + (c + di) = (a + c) + (b + d)i$$
+
+$$z_1 z_2 = r_1 r_2 \left(\cos(\varphi_1 + \varphi_2) + i \sin(\varphi_1 + \varphi_2)\right)$$
+
+**▸ MỘT INTERFACE, HAI CÀI ĐẶT**
+
+```java title="ComplexDemo.java"
+interface Complex {
+    double re();
+    double im();
+    double mod();
+    double arg();
+
+    Complex plus(Complex o);
+    Complex minus(Complex o);
+    Complex times(Complex o);
+    Complex divide(Complex o);
+}
+
+abstract class BaseComplex implements Complex {        // phần chung của hai cách
+    @Override public Complex plus(Complex o)  { return new CartesianComplex(re() + o.re(), im() + o.im()); }
+    @Override public Complex minus(Complex o) { return new CartesianComplex(re() - o.re(), im() - o.im()); }
+    @Override public Complex times(Complex o) { return new PolarComplex(mod() * o.mod(), arg() + o.arg()); }
+    @Override public Complex divide(Complex o) {
+        if (o.mod() == 0) throw new ArithmeticException("chia cho 0");
+        return new PolarComplex(mod() / o.mod(), arg() - o.arg());
+    }
+    @Override public String toString() { return String.format("%.2f %+.2fi", re(), im()); }
+}
+
+class CartesianComplex extends BaseComplex {
+    private final double a, b;
+    CartesianComplex(double a, double b) { this.a = a; this.b = b; }
+    @Override public double re()  { return a; }
+    @Override public double im()  { return b; }
+    @Override public double mod() { return Math.hypot(a, b); }
+    @Override public double arg() { return Math.atan2(b, a); }
+}
+
+class PolarComplex extends BaseComplex {
+    private final double r, phi;
+    PolarComplex(double r, double phi) { this.r = r; this.phi = phi; }
+    @Override public double re()  { return r * Math.cos(phi); }
+    @Override public double im()  { return r * Math.sin(phi); }
+    @Override public double mod() { return r; }
+    @Override public double arg() { return phi; }
+}
+
+public class ComplexDemo {
+    public static void main(String[] args) {
+        Complex x = new CartesianComplex(3, 4);
+        Complex y = new PolarComplex(2, Math.PI / 2);      // chính là 2i
+        System.out.println("x + y = " + x.plus(y));
+        System.out.println("x - y = " + x.minus(y));
+        System.out.println("x * y = " + x.times(y));
+        System.out.println("x / y = " + x.divide(y));
+        System.out.println("|x| = " + x.mod());
+    }
+}
+```
+
+```output
+x + y = 3.00 +6.00i
+x - y = 3.00 +2.00i
+x * y = -8.00 +6.00i
+x / y = 2.00 -1.50i
+|x| = 5.0
+```
+
+**Kiểm tra tay:** $(3 + 4i) \cdot 2i = 6i + 8i^2 = -8 + 6i$. Đúng.
+
+**▸ ĐIỂM ĐÁNG CHÚ Ý**
+
+- Người dùng chỉ biết `Complex`. Trộn hai cách biểu diễn trong một phép tính vẫn chạy.
+- Số phức là **bất biến**: `plus` trả về số mới, không sửa `x`.
+- Phần chung nằm ở lớp trừu tượng `BaseComplex`. Mỗi lớp con chỉ còn bốn hàm đọc.
+- Các phép tính gọi `o.re()`, `o.mod()` chứ không đọc thuộc tính của `o`, vì không biết `o` lưu kiểu nào.
+
+**▸ ⚠️ LƯU Ý**
+
+- Dùng `Math.atan2(b, a)` để ra đúng góc phần tư. `Math.atan(b / a)` sai khi $a < 0$ và lỗi khi $a = 0$.
+- Tính bằng số thực nên kết quả có sai số nhỏ. Đừng so sánh hai số phức bằng `==` trên từng phần.

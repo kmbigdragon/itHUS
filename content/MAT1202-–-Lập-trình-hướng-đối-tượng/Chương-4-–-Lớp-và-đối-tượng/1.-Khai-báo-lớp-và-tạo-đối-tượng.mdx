@@ -1,0 +1,154 @@
+---
+title: "1. Khai báo lớp và tạo đối tượng"
+author: "Trần Đăng Quang Minh"
+description: "Cách khai báo lớp trong Java với thuộc tính và phương thức, tạo đối tượng bằng new, truy cập bằng dấu chấm, giá trị mặc định và quy ước đặt tên."
+---
+
+**▸ CẤU TRÚC MỘT LỚP**
+
+```java title="BicycleDemo.java"
+class Bicycle {
+    // thuộc tính: trạng thái của mỗi chiếc xe
+    int speed;
+    int gear = 1;
+
+    // phương thức: hành vi
+    void speedUp(int increment) {
+        speed += increment;
+    }
+
+    void brake(int decrement) {
+        speed = Math.max(0, speed - decrement);
+    }
+
+    void changeGear(int newGear) {
+        gear = newGear;
+    }
+
+    void print() {
+        System.out.println("tốc độ " + speed + ", số " + gear);
+    }
+}
+
+public class BicycleDemo {
+    public static void main(String[] args) {
+        Bicycle b1 = new Bicycle();
+        Bicycle b2 = new Bicycle();
+
+        b1.speedUp(10);
+        b1.changeGear(2);
+        b2.speedUp(5);
+        b2.brake(8);
+
+        b1.print();
+        b2.print();
+    }
+}
+```
+
+```output
+tốc độ 10, số 2
+tốc độ 0, số 1
+```
+
+![Hai biến b1, b2 trên stack trỏ đến hai đối tượng Bicycle riêng trên heap](/content/MAT1202/C4/hai-xe.svg)
+
+Mỗi đối tượng có **bộ thuộc tính riêng**. Phương thức thì viết một lần, dùng chung cho mọi đối tượng.
+
+**▸ TẠO ĐỐI TƯỢNG**
+
+```java
+Bicycle b1 = new Bicycle();
+```
+
+Dòng này có ba phần:
+- **Khai báo:** `Bicycle b1` tạo biến tham chiếu. Lúc này chưa có đối tượng nào.
+- **Tạo:** `new` xin bộ nhớ trên heap.
+- **Khởi tạo:** `Bicycle()` gọi [constructor](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-4-lop-va-doi-tuong/2-constructor-va-this).
+
+Kết quả của `new` là địa chỉ đối tượng, được gán vào `b1`.
+
+**▸ TRUY CẬP THUỘC TÍNH VÀ PHƯƠNG THỨC**
+
+- Từ bên ngoài: dùng dấu chấm, `b1.speed`, `b1.brake(3)`.
+- Từ bên trong lớp: dùng thẳng tên, `speed`, `brake(3)`.
+
+**▸ GIÁ TRỊ MẶC ĐỊNH CỦA THUỘC TÍNH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kiểu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Giá trị mặc định</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">số nguyên</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`0`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">số thực</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`0.0`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`boolean`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`false`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`char`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ký tự mã 0</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">mọi kiểu tham chiếu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`null`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Biến địa phương thì **không có** giá trị mặc định, phải gán trước khi dùng.
+
+**▸ BA LOẠI BIẾN**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Loại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khai báo ở</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sống đến khi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thuộc tính (instance variable)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trong lớp, ngoài phương thức</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đối tượng bị dọn</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Biến lớp ([static](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-4-lop-va-doi-tuong/5-tu-khoa-static))</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trong lớp, có `static`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chương trình kết thúc</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Biến địa phương, tham số</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trong phương thức</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phương thức kết thúc</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ QUY ƯỚC**
+
+- Tên lớp là danh từ, viết hoa chữ đầu mỗi từ: `BankAccount`.
+- Tên thuộc tính, phương thức viết thường chữ đầu: `balance`, `withdraw`. Phương thức là động từ.
+- Mỗi file `.java` có **nhiều nhất một** lớp `public`, và tên file phải trùng tên lớp đó.
+- Thứ tự hay dùng trong lớp: hằng số, thuộc tính, constructor, phương thức.
+
+**▸ ⚠️ LƯU Ý**
+
+- `Bicycle b;` rồi gọi `b.print()` ngay thì không biên dịch được. `Bicycle b = null;` thì biên dịch được nhưng chạy sẽ báo `NullPointerException`.
+- Các ví dụ đầu để thuộc tính không có `private` cho dễ nhìn. Khi viết thật nên để `private`, xem [Đóng gói](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-4-lop-va-doi-tuong/3-dong-goi).

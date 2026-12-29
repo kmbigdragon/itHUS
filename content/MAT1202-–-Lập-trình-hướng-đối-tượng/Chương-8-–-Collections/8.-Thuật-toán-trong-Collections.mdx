@@ -1,0 +1,149 @@
+---
+title: "8. Thuật toán trong Collections"
+author: "Trần Đăng Quang Minh"
+description: "Các hàm có sẵn trong lớp Collections và Arrays: sort, binarySearch, reverse, shuffle, min, max, frequency, nCopies và danh sách chỉ đọc."
+---
+
+**▸ LỚP COLLECTIONS**
+
+`java.util.Collections` gồm các hàm `static` dùng cho tập hợp.
+
+```java title="Algorithms.java"
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Random;
+
+public class Algorithms {
+    public static void main(String[] args) {
+        List<Integer> a = new ArrayList<>(List.of(5, 2, 8, 2, 9, 1));
+
+        Collections.sort(a);
+        System.out.println("sort      " + a);
+        System.out.println("tìm 8     " + Collections.binarySearch(a, 8));
+        System.out.println("tìm 6     " + Collections.binarySearch(a, 6));
+        Collections.reverse(a);
+        System.out.println("reverse   " + a);
+        Collections.swap(a, 0, 5);
+        System.out.println("swap      " + a);
+        Collections.rotate(a, 2);
+        System.out.println("rotate    " + a);
+        System.out.println("min max   " + Collections.min(a) + " " + Collections.max(a));
+        System.out.println("số lần 2  " + Collections.frequency(a, 2));
+        System.out.println("nCopies   " + Collections.nCopies(3, "x"));
+        System.out.println("rời nhau? " + Collections.disjoint(a, List.of(3, 4)));
+
+        List<Integer> before = new ArrayList<>(a);
+        Collections.shuffle(a, new Random(1));
+        Collections.sort(a);
+        Collections.sort(before);
+        System.out.println(a.equals(before));       // trộn không làm mất phần tử
+    }
+}
+```
+
+```output
+sort      [1, 2, 2, 5, 8, 9]
+tìm 8     4
+tìm 6     -5
+reverse   [9, 8, 5, 2, 2, 1]
+swap      [1, 8, 5, 2, 2, 9]
+rotate    [2, 9, 1, 8, 5, 2]
+min max   1 9
+số lần 2  2
+nCopies   [x, x, x]
+rời nhau? true
+true
+```
+
+**▸ TÌM KIẾM NHỊ PHÂN**
+
+`binarySearch` chỉ đúng khi danh sách **đã sắp tăng**, tốn $O(\log n)$.
+- Tìm thấy: trả về vị trí.
+- Không thấy: trả về $-(p) - 1$, với $p$ là vị trí nên chèn. Ở trên tìm 6 cho $-5$, tức $p = 4$: chèn 6 vào vị trí 4 thì danh sách vẫn tăng.
+
+**▸ DANH SÁCH CHỈ ĐỌC**
+
+```java title="ReadOnly.java"
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+class ClassRoom {
+    private final List<String> students = new ArrayList<>();
+    void enroll(String name) { students.add(name); }
+    List<String> getStudents() { return Collections.unmodifiableList(students); }
+}
+
+public class ReadOnly {
+    public static void main(String[] args) {
+        ClassRoom room = new ClassRoom();
+        room.enroll("An");
+        List<String> view = room.getStudents();
+        try { view.add("người lạ"); }
+        catch (UnsupportedOperationException e) { System.out.println("chỉ được đọc"); }
+        room.enroll("Bình");
+        System.out.println(view);           // khung nhìn: thấy thay đổi bên trong
+    }
+}
+```
+
+```output
+chỉ được đọc
+[An, Bình]
+```
+
+Trả về `unmodifiableList` giữ được [đóng gói](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-4-lop-va-doi-tuong/3-dong-goi) mà không phải chép cả danh sách. Muốn bản chụp cố định thì dùng `List.copyOf(students)`.
+
+**▸ LỚP ARRAYS**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hàm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Việc</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Arrays.sort(a)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sắp xếp mảng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`Arrays.binarySearch(a, x)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tìm nhị phân</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Arrays.equals(a, b)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">so sánh nội dung</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`Arrays.toString(a)`, `deepToString`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">in mảng một chiều, nhiều chiều</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Arrays.copyOf(a, n)`, `copyOfRange`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chép và đổi kích thước</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`Arrays.fill(a, x)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">điền một giá trị</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Arrays.asList(a)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhìn mảng như danh sách</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ SẮP XẾP BÊN TRONG DÙNG GÌ?**
+
+- Mảng kiểu nguyên thủy: quicksort hai chốt. Nhanh, không ổn định, nhưng với số thì không quan trọng.
+- Đối tượng: TimSort, dựa trên merge sort. **Ổn định**, $O(n \log n)$, rất nhanh khi dữ liệu đã gần sắp.
+
+**▸ ⚠️ LƯU Ý**
+
+- `Collections.sort(list)` sửa thẳng danh sách và không trả về gì. Muốn giữ bản cũ thì chép trước.
+- `binarySearch` trên danh sách chưa sắp không báo lỗi, chỉ trả về kết quả sai.

@@ -1,0 +1,119 @@
+---
+title: "1. Lớp trừu tượng"
+author: "Trần Đăng Quang Minh"
+description: "Lớp trừu tượng và phương thức trừu tượng trong Java với abstract, quy tắc khai báo, khi nào nên dùng, ví dụ các hình Shape và quy trình chung."
+---
+
+**▸ VÌ SAO CẦN LỚP TRỪU TƯỢNG?**
+
+Lớp `Shape` có `area()` thì viết gì trong đó? "Hình" chung chung không có diện tích. Trả về 0 là nói dối. Tốt nhất là nói rõ: **chưa biết, lớp con phải trả lời**.
+
+<Formula title="Lớp trừu tượng">
+
+- **Phương thức trừu tượng:** chỉ có khai báo, không có thân, ghi `abstract`.
+- **Lớp trừu tượng:** khai báo với `abstract class`. **Không tạo đối tượng trực tiếp được**.
+
+</Formula>
+
+```java title="AbstractShapes.java"
+abstract class Shape {
+    private static int nextId = 1;
+    private final int id;                       // vẫn có thuộc tính
+    protected final String color;
+
+    protected Shape(String color) {             // vẫn có constructor
+        this.id = nextId++;
+        this.color = color;
+    }
+
+    public abstract double area();              // lớp con phải viết
+
+    public String describe() {                  // vẫn có phương thức thường
+        return String.format("#%d %s màu %s, diện tích %.2f",
+                id, getClass().getSimpleName(), color, area());
+    }
+}
+
+class Circle extends Shape {
+    private final double radius;
+    Circle(String color, double radius) { super(color); this.radius = radius; }
+    @Override public double area() { return Math.PI * radius * radius; }
+}
+
+class Rectangle extends Shape {
+    private final double width, height;
+    Rectangle(String color, double w, double h) { super(color); width = w; height = h; }
+    @Override public double area() { return width * height; }
+}
+
+public class AbstractShapes {
+    public static void main(String[] args) {
+        // new Shape("đỏ");                    // lỗi: Shape is abstract
+        Shape[] shapes = { new Circle("đỏ", 1), new Rectangle("xanh", 2, 3) };
+        for (Shape s : shapes) System.out.println(s.describe());
+    }
+}
+```
+
+```output
+#1 Circle màu đỏ, diện tích 3.14
+#2 Rectangle màu xanh, diện tích 6.00
+```
+
+![Shape trừu tượng với area trừu tượng, Circle, Rectangle và Star kế thừa và tự viết area](/content/MAT1202/C6/shape.svg)
+
+`describe()` của lớp cha gọi `area()` mà lớp cha chưa biết. Lúc chạy, nhờ [đa hình](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-5-ke-thua-va-da-hinh/6-da-hinh), bản của lớp con được gọi.
+
+**▸ QUY TẮC**
+
+- Lớp có **ít nhất một** phương thức trừu tượng thì phải khai báo `abstract`.
+- Lớp `abstract` có thể không có phương thức trừu tượng nào. Khi đó chỉ để cấm tạo đối tượng.
+- Lớp con phải viết **hết** các phương thức trừu tượng. Còn thiếu thì chính nó cũng phải là `abstract`.
+- `abstract` không đi cùng `final`, `private`, `static`: những thứ đó không ghi đè được.
+- Vẫn khai báo biến kiểu lớp trừu tượng được: `Shape s = new Circle(...)`.
+
+**▸ KHI NÀO DÙNG?**
+
+- Nhiều lớp có chung **dữ liệu và code**, nhưng có một vài bước mỗi lớp làm khác nhau.
+- Không có nghĩa khi tạo đối tượng của lớp cha: "một nhân viên" thì phải là nhân viên toàn thời gian hay bán thời gian.
+
+**▸ LỚP CỤ THỂ VÀ LỚP TRỪU TƯỢNG**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lớp cụ thể</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lớp trừu tượng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tạo đối tượng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Phương thức trừu tượng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có thể có</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Constructor</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có, chỉ lớp con gọi qua `super`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Vai trò</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dùng trực tiếp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">làm khung cho lớp con</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Phương thức trừu tượng kết thúc bằng dấu `;`, không có `{ }`. Viết `{ }` thì đó là phương thức có thân rỗng.
+- Constructor của lớp trừu tượng nên để `protected`.

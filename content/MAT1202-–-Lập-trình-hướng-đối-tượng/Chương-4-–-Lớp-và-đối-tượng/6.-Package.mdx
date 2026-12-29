@@ -1,0 +1,100 @@
+---
+title: "6. Package"
+author: "Trần Đăng Quang Minh"
+description: "Package trong Java để tổ chức lớp và tránh trùng tên, khai báo package, import, import static, các package có sẵn và cấu trúc thư mục dự án."
+---
+
+**▸ PACKAGE LÀ GÌ?**
+
+**Package** là một nhóm lớp liên quan, giống như **thư mục** chứa file. Dùng để:
+- **Tránh trùng tên:** `java.util.Date` và `java.sql.Date` là hai lớp khác nhau.
+- **Dễ tìm:** các lớp cùng chủ đề ở cùng chỗ.
+- **Kiểm soát truy cập:** mức mặc định và `protected` dựa vào package.
+
+**▸ TẠO PACKAGE**
+
+```java
+// file: src/vn/edu/hus/bank/Account.java
+package vn.edu.hus.bank;       // phải là dòng lệnh đầu tiên
+
+public class Account { }
+```
+
+![Cây thư mục src/vn/edu/hus với hai package bank và ui, khớp với tên package](/content/MAT1202/C4/package.svg)
+
+- Tên package viết thường, thường là **tên miền đảo ngược**.
+- Đường dẫn thư mục phải **khớp** với tên package.
+- Tên đầy đủ của lớp: `vn.edu.hus.bank.Account`.
+
+Biên dịch và chạy từ dòng lệnh:
+
+```bash
+javac -d out src/vn/edu/hus/bank/*.java src/vn/edu/hus/ui/*.java
+java -cp out vn.edu.hus.ui.Main
+```
+
+**▸ DÙNG LỚP Ở PACKAGE KHÁC**
+
+```java
+// Cách 1: import một lớp (nên dùng)
+import java.util.ArrayList;
+
+// Cách 2: import cả package
+import java.util.*;
+
+// Cách 3: viết tên đầy đủ, dùng khi trùng tên
+java.sql.Date d = java.sql.Date.valueOf("2024-09-02");
+
+// Import thành phần static
+import static java.lang.Math.sqrt;
+double r = sqrt(2);
+```
+
+Lớp cùng package và lớp trong `java.lang` (`String`, `Math`, `System`, `Integer`...) thì không cần import.
+
+**▸ CÁC PACKAGE CÓ SẴN HAY DÙNG**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Package</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Có gì</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`java.lang`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`String`, `Math`, `Object`, lớp bao kiểu nguyên thủy</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`java.util`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Scanner`, `Random`, `ArrayList`, `HashMap`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`java.io`, `java.nio`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đọc ghi file</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`java.time`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ngày giờ</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`java.util.function`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Predicate`, `Function`... cho [lambda](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-10-lambda-va-stream/2-functional-interface-va-method-reference)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`java.util.stream`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[stream](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-10-lambda-va-stream/3-stream-va-pipeline)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Tài liệu Java API liệt kê mọi lớp, constructor và phương thức có sẵn. Gặp lớp lạ thì đọc phần mô tả và bảng phương thức trước.
+
+**▸ ⚠️ LƯU Ý**
+
+- `import java.util.*` **không** lấy các package con như `java.util.stream`.
+- `import` không làm chương trình nặng hơn. Nó chỉ giúp viết tên ngắn.
+- Lớp không khai báo package nằm ở package không tên. Lớp trong package có tên **không import được** nó. Chỉ dùng khi viết thử.

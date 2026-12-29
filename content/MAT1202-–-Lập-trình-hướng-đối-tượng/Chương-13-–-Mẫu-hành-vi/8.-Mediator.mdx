@@ -1,0 +1,146 @@
+---
+title: "8. Mediator"
+author: "Trần Đăng Quang Minh"
+description: "Mẫu Mediator trong Java: các thành phần không gọi nhau trực tiếp mà qua một trung gian, ví dụ hộp thoại đăng nhập và phòng trò chuyện, so với Observer."
+---
+
+**▸ BÀI TOÁN**
+
+Hộp thoại có ô chọn "Đã có tài khoản", ô tên, ô email, nút gửi. Tích vào ô chọn thì ẩn ô email. Gõ tên thì bật nút gửi. Nếu mỗi thành phần tự gọi các thành phần khác thì $n$ thành phần có thể tới $n(n-1)/2$ mối nối, và không dùng lại ô chọn ở hộp thoại khác được.
+
+Giống sân bay: phi công không nói chuyện với nhau, mà qua **đài kiểm soát**.
+
+<Formula title="Mediator">
+
+Một đối tượng **trung gian** đóng gói cách các đối tượng khác phối hợp. Các đối tượng không gọi nhau trực tiếp nữa, chỉ báo cho trung gian.
+
+</Formula>
+
+![Trái: năm thành phần nối với nhau chằng chịt. Phải: mọi thành phần chỉ nối với Mediator](/content/MAT1202/C13/mediator.svg)
+
+```java title="DialogDemo.java"
+interface Mediator { void notify(Component sender, String event); }
+
+abstract class Component {
+    protected Mediator dialog;
+    void setMediator(Mediator m) { dialog = m; }
+}
+
+class Checkbox extends Component {
+    boolean checked = false;
+    void click() { checked = !checked; dialog.notify(this, "click"); }     // chỉ báo tin
+}
+class TextField extends Component {
+    String text = "";
+    boolean visible = true;
+    void type(String s) { text = s; dialog.notify(this, "type"); }
+}
+class Button extends Component {
+    boolean enabled = false;
+}
+
+class LoginDialog implements Mediator {                                    // mọi luật ở đây
+    final Checkbox hasAccount = new Checkbox();
+    final TextField name = new TextField(), email = new TextField();
+    final Button submit = new Button();
+
+    LoginDialog() {
+        for (Component c : new Component[]{hasAccount, name, email, submit}) c.setMediator(this);
+    }
+
+    @Override public void notify(Component sender, String event) {
+        if (sender == hasAccount) email.visible = !hasAccount.checked;
+        submit.enabled = !name.text.isEmpty() && (!email.visible || email.text.contains("@"));
+        System.out.println("email " + (email.visible ? "hiện" : "ẩn") + ", nút gửi " + (submit.enabled ? "bật" : "tắt"));
+    }
+}
+
+public class DialogDemo {
+    public static void main(String[] args) {
+        LoginDialog d = new LoginDialog();
+        d.name.type("An");
+        d.hasAccount.click();
+        d.hasAccount.click();
+        d.email.type("an@hus.edu.vn");
+    }
+}
+```
+
+```output
+email hiện, nút gửi tắt
+email ẩn, nút gửi bật
+email hiện, nút gửi tắt
+email hiện, nút gửi bật
+```
+
+`Checkbox`, `TextField` không biết gì về nhau, nên dùng lại được ở hộp thoại khác.
+
+**▸ VÍ DỤ: PHÒNG TRÒ CHUYỆN**
+
+```java title="ChatDemo.java"
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+class ChatRoom {
+    private final Map<String, User> users = new LinkedHashMap<>();
+    void join(User u) { users.put(u.name, u); }
+    void send(User from, String to, String text) {
+        User target = users.get(to);
+        if (target == null) from.receive("hệ thống", "không có " + to);
+        else target.receive(from.name, text);
+    }
+}
+
+class User {
+    final String name;
+    private final ChatRoom room;
+    User(String name, ChatRoom room) { this.name = name; this.room = room; room.join(this); }
+    void send(String to, String text) { room.send(this, to, text); }
+    void receive(String from, String text) { System.out.println("[" + name + "] " + from + ": " + text); }
+}
+
+public class ChatDemo {
+    public static void main(String[] args) {
+        ChatRoom room = new ChatRoom();
+        User an = new User("An", room), binh = new User("Bình", room);
+        an.send("Bình", "chào");
+        binh.send("Chi", "có đó không?");
+    }
+}
+```
+
+```output
+[Bình] An: chào
+[Bình] hệ thống: không có Chi
+```
+
+**▸ SO SÁNH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mẫu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Quan hệ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mediator</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhiều – nhiều, đi qua **một trung tâm có luật**</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Observer</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một – nhiều, Subject **không biết** người nhận làm gì</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Facade</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một chiều: Facade gọi các lớp phía sau, chúng không biết Facade</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Mediator dễ phình to vì ôm mọi luật. Khi đó tách theo từng nhóm chức năng.

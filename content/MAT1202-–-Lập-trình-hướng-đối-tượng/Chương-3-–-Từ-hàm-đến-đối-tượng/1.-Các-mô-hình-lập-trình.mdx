@@ -1,0 +1,106 @@
+---
+title: "1. Các mô hình lập trình"
+author: "Trần Đăng Quang Minh"
+description: "Mô hình lập trình là gì, lập trình mệnh lệnh và khai báo, có cấu trúc, thủ tục, hướng đối tượng, hàm và logic, so sánh qua cùng một bài toán."
+---
+
+**▸ MÔ HÌNH LẬP TRÌNH LÀ GÌ?**
+
+**Mô hình lập trình** (programming paradigm) là một cách tổ chức và suy nghĩ về chương trình. Một ngôn ngữ có thể hỗ trợ nhiều mô hình. Java chủ yếu là hướng đối tượng, và từ Java 8 có thêm lập trình hàm.
+
+![Cây phân loại mô hình lập trình: mệnh lệnh gồm có cấu trúc, thủ tục, hướng đối tượng; khai báo gồm hàm, logic, truy vấn](/content/MAT1202/C3/mo-hinh.svg)
+
+**▸ MỆNH LỆNH VÀ KHAI BÁO**
+
+- **Mệnh lệnh** (imperative): chỉ rõ **làm thế nào**, từng bước một, có biến thay đổi theo thời gian.
+- **Khai báo** (declarative): nói **muốn gì**, để hệ thống lo cách làm.
+
+Cùng bài toán "tổng bình phương các số chẵn":
+
+```java title="Paradigms.java"
+import java.util.stream.IntStream;
+
+public class Paradigms {
+    public static void main(String[] args) {
+        // Mệnh lệnh: nói từng bước
+        int sum = 0;
+        for (int i = 1; i <= 10; i++) {
+            if (i % 2 == 0) sum += i * i;
+        }
+        System.out.println(sum);
+
+        // Khai báo (kiểu hàm): nói điều muốn có
+        System.out.println(IntStream.rangeClosed(1, 10)
+                .filter(i -> i % 2 == 0)
+                .map(i -> i * i)
+                .sum());
+    }
+}
+```
+
+```output
+220
+220
+```
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mệnh lệnh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khai báo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tập trung vào</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cách làm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">kết quả</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Trạng thái</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">biến thay đổi liên tục</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hạn chế thay đổi</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Điều khiển</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vòng lặp, rẽ nhánh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">biểu thức, hàm, quy tắc</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Ngôn ngữ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">C, Java, Pascal</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">SQL, Haskell, Prolog</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CÁC MÔ HÌNH THEO THỜI GIAN**
+
+**1. Không cấu trúc.** Chương trình là một dãy lệnh dài, dùng `goto` nhảy lung tung. Code thành "mì ống" (spaghetti), rất khó sửa. Ví dụ hợp ngữ, BASIC đời đầu.
+
+**2. Có cấu trúc.** Chỉ dùng ba cấu trúc: tuần tự, rẽ nhánh, lặp. Không cần `goto`. Chia chương trình thành các khối.
+
+**3. Thủ tục.** Chia bài toán lớn thành các **hàm**, thiết kế từ trên xuống. Dữ liệu và hàm tách rời nhau. Ví dụ C, Pascal, Fortran.
+
+**4. Hướng đối tượng.** Gom dữ liệu với hàm thành **đối tượng**, các đối tượng gửi thông điệp cho nhau. Ví dụ Java, C++, C#.
+
+**5. Hàm.** Chương trình là các hàm toán học ghép lại. Hàm là giá trị, truyền đi được. Dữ liệu không bị sửa. Ví dụ Haskell, và [lambda](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-10-lambda-va-stream/2-functional-interface-va-method-reference) trong Java.
+
+**6. Logic.** Viết các sự kiện và quy tắc, hệ thống tự suy ra câu trả lời. Ví dụ Prolog.
+
+**▸ KHỦNG HOẢNG PHẦN MỀM**
+
+Cuối những năm 1960, máy tính mạnh lên nhanh hơn khả năng viết phần mềm. Dự án thường xuyên:
+- vượt ngân sách, trễ hạn
+- chạy chậm, nhiều lỗi, không đúng yêu cầu
+- khó bảo trì, có dự án không bao giờ hoàn thành
+
+Cần cách tổ chức phần mềm lớn tốt hơn. OOP là một câu trả lời: phần mềm phải **an toàn, dùng lại được, linh hoạt, dễ mở rộng, dễ đọc**.
+
+**▸ ⚠️ LƯU Ý**
+
+- Không có mô hình nào tốt nhất cho mọi bài toán. Chương trình nhỏ xử lý số liệu viết kiểu thủ tục có khi gọn hơn.
+- Dùng ngôn ngữ hướng đối tượng không có nghĩa là code tự động hướng đối tượng. Viết mọi thứ trong `static` thì vẫn là lập trình thủ tục.

@@ -1,0 +1,170 @@
+---
+title: "1. Bắt ngoại lệ"
+author: "Trần Đăng Quang Minh"
+description: "Ngoại lệ trong Java là gì, cây phân loại Throwable, try, catch, finally, thứ tự chạy, nhiều catch, ngoại lệ checked và unchecked, try-with-resources."
+---
+
+**▸ NGOẠI LỆ LÀ GÌ?**
+
+<Formula title="Ngoại lệ">
+
+**Ngoại lệ** (exception) là một đối tượng báo rằng có chuyện bất thường lúc chạy: chia cho 0, sai chỉ số, không tìm thấy file. Khi bị **ném** ra, luồng chạy bình thường dừng lại và Java đi tìm chỗ **bắt** nó.
+
+</Formula>
+
+Nếu không ai bắt, chương trình dừng và in [stack trace](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-2-bo-nho-va-truyen-tham-so/3-loi-goi-ham-va-de-quy-tren-stack).
+
+**▸ TRY, CATCH, FINALLY**
+
+```java title="TryDemo.java"
+public class TryDemo {
+    static void parse(String s) {
+        try {
+            System.out.println("đọc \"" + s + "\"");
+            int x = Integer.parseInt(s);            // có thể ném NumberFormatException
+            System.out.println("100 / x = " + 100 / x);  // có thể ném ArithmeticException
+        } catch (NumberFormatException e) {
+            System.out.println("không phải số");
+        } catch (ArithmeticException e) {
+            System.out.println("lỗi tính toán: " + e.getMessage());
+        } finally {
+            System.out.println("-- xong --");       // luôn chạy
+        }
+    }
+
+    public static void main(String[] args) {
+        parse("5");
+        parse("abc");
+        parse("0");
+    }
+}
+```
+
+```output
+đọc "5"
+100 / x = 20
+-- xong --
+đọc "abc"
+không phải số
+-- xong --
+đọc "0"
+lỗi tính toán: / by zero
+-- xong --
+```
+
+![Luồng chạy của try catch finally trong ba trường hợp: không lỗi, lỗi được bắt, lỗi không được bắt](/content/MAT1202/C7/try-catch.svg)
+
+- `try`: đoạn code có thể lỗi. Lỗi ở dòng nào thì **bỏ qua các dòng sau** trong `try`.
+- `catch`: xử lý một loại lỗi. Java thử lần lượt từ trên xuống, dùng cái **đầu tiên khớp**.
+- `finally`: chạy dù có lỗi hay không, kể cả khi `try` có `return`. Dùng để dọn dẹp.
+
+Bắt chung nhiều loại: `catch (IOException | NumberFormatException e)`.
+
+**▸ CÂY PHÂN LOẠI**
+
+![Cây kế thừa: Throwable có Error và Exception, RuntimeException là con của Exception](/content/MAT1202/C7/cay-ngoai-le.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhóm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩa</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Có phải bắt?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Error`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lỗi nặng của máy ảo</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`StackOverflowError`, `OutOfMemoryError`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không nên</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">**Unchecked**: `RuntimeException` và con</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thường là lỗi lập trình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`NullPointerException`, `IndexOutOfBoundsException`, `ClassCastException`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không bắt buộc</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Checked**: các `Exception` còn lại</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lỗi từ bên ngoài, đoán trước được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`IOException`, `SQLException`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**bắt buộc** bắt hoặc khai báo</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ NGOẠI LỆ LAN LÊN THẾ NÀO?**
+
+Phương thức không bắt thì ngoại lệ được chuyển cho **phương thức đã gọi nó**, cứ thế lên đến `main`:
+
+```java title="Propagate.java"
+public class Propagate {
+    static void c() { int[] a = new int[2]; a[5] = 1; }
+    static void b() { c(); System.out.println("không bao giờ in"); }
+    static void a() {
+        try { b(); }
+        catch (IndexOutOfBoundsException e) { System.out.println("a bắt được: " + e.getMessage()); }
+        System.out.println("a chạy tiếp");
+    }
+
+    public static void main(String[] args) { a(); }
+}
+```
+
+```output
+a bắt được: Index 5 out of bounds for length 2
+a chạy tiếp
+```
+
+**▸ TỰ ĐÓNG TÀI NGUYÊN**
+
+File, kết nối mạng... dùng xong phải đóng. `try-with-resources` tự đóng dù có lỗi hay không:
+
+```java title="Resources.java"
+class Res implements AutoCloseable {
+    private final String name;
+    Res(String name) { this.name = name; System.out.println("mở " + name); }
+    void use() { throw new IllegalStateException("hỏng khi dùng " + name); }
+    @Override public void close() { System.out.println("đóng " + name); }
+}
+
+public class Resources {
+    public static void main(String[] args) {
+        try (Res a = new Res("A"); Res b = new Res("B")) {
+            b.use();
+        } catch (IllegalStateException e) {
+            System.out.println("bắt: " + e.getMessage());
+        }
+    }
+}
+```
+
+```output
+mở A
+mở B
+đóng B
+đóng A
+bắt: hỏng khi dùng B
+```
+
+Đóng theo thứ tự **ngược** với lúc mở, và đóng **trước** khi vào `catch`. Đọc file thật thì viết:
+
+```java
+try (BufferedReader in = new BufferedReader(new FileReader("data.txt"))) {
+    String line;
+    while ((line = in.readLine()) != null) System.out.println(line);
+} catch (IOException e) {
+    System.err.println("Không đọc được: " + e.getMessage());
+}
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- `catch` lớp con phải đặt **trước** lớp cha. Để `catch (Exception e)` lên đầu thì các `catch` sau bị báo lỗi biên dịch.
+- Không để `catch` rỗng. Lỗi bị nuốt mất, sau này rất khó tìm.
+- Không viết `return` trong `finally`: nó che mất cả kết quả lẫn ngoại lệ.
+- Đừng dùng ngoại lệ thay cho `if`. Kiểm tra `index < size` rẻ và rõ hơn là bắt `IndexOutOfBoundsException`.

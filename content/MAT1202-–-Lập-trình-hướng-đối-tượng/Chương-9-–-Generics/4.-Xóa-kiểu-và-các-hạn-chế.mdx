@@ -1,0 +1,150 @@
+---
+title: "4. Xóa kiểu và các hạn chế"
+author: "Trần Đăng Quang Minh"
+description: "Type erasure trong Java generics: trình biên dịch xóa tham số kiểu thế nào, bridge method, các việc không làm được với T và cách vòng qua."
+---
+
+**▸ XÓA KIỂU LÀ GÌ?**
+
+<Formula title="Xóa kiểu">
+
+Generics chỉ tồn tại **khi biên dịch**. Sau khi kiểm tra xong, trình biên dịch xóa hết tham số kiểu (**type erasure**), thay bằng kiểu giới hạn, và tự chèn các phép ép kiểu cần thiết.
+
+</Formula>
+
+![Bên trái code viết với T, bên phải code sau khi xóa kiểu với Object và phép ép kiểu được chèn vào](/content/MAT1202/C9/xoa-kieu.svg)
+
+- `T` không giới hạn thì thay bằng `Object`.
+- `T extends Number` thì thay bằng `Number`.
+- `Box<String>` và `Box<Integer>` cùng thành `Box`. JVM chỉ có **một** lớp `Box`.
+
+```java title="Erasure.java"
+import java.util.ArrayList;
+import java.util.List;
+
+public class Erasure {
+    public static void main(String[] args) {
+        List<String> a = new ArrayList<>();
+        List<Integer> b = new ArrayList<>();
+        System.out.println(a.getClass() == b.getClass());
+        System.out.println(a.getClass().getName());
+    }
+}
+```
+
+```output
+true
+java.util.ArrayList
+```
+
+**Vì sao làm vậy?** Để code cũ viết trước Java 5 vẫn chạy chung được với code mới.
+
+**▸ NHỮNG VIỆC KHÔNG LÀM ĐƯỢC**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Không viết được</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Vì sao</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách khác</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`new T()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lúc chạy không biết `T` là gì</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhận `Supplier<T>`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`new T[10]`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mảng cần biết kiểu lúc chạy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`(T[]) new Object[10]`, hoặc dùng `List<T>`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`x instanceof List<Integer>` khi `x` là `Object`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">kiểu đã bị xóa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`x instanceof List<?>`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`Box<int>`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`int` không phải `Object`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Box<Integer>`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`static T value;`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mọi `Box` dùng chung một lớp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bỏ `static`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`class E<T> extends Exception`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`catch` không phân biệt được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không dùng generic</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Hai phương thức sau không ở chung một lớp được, vì sau khi xóa kiểu chúng giống hệt nhau:
+
+```java
+void print(List<String> a) { }
+void print(List<Integer> a) { }     // lỗi: same erasure
+```
+
+**▸ NGĂN XẾP GENERIC DÙNG MẢNG**
+
+```java title="StackDemo.java"
+import java.util.function.Supplier;
+
+class Stack<E> {
+    private E[] data;
+    private int size = 0;
+
+    @SuppressWarnings("unchecked")              // an toàn: chỉ push(E) ghi vào mảng này
+    Stack(int capacity) { data = (E[]) new Object[capacity]; }
+
+    void push(E x) {
+        if (size == data.length) data = java.util.Arrays.copyOf(data, size * 2);
+        data[size++] = x;
+    }
+
+    E pop() {
+        if (size == 0) throw new IllegalStateException("rỗng");
+        E x = data[--size];
+        data[size] = null;
+        return x;
+    }
+
+    boolean isEmpty() { return size == 0; }
+}
+
+public class StackDemo {
+    static <T> T create(Supplier<T> maker) { return maker.get(); }     // thay cho new T()
+
+    public static void main(String[] args) {
+        Stack<String> s = new Stack<>(1);
+        for (String w : "một hai ba".split(" ")) s.push(w);
+        while (!s.isEmpty()) System.out.print(s.pop() + " ");
+        System.out.println();
+        StringBuilder sb = create(StringBuilder::new);
+        System.out.println(sb.append("tạo được").toString());
+    }
+}
+```
+
+```output
+ba hai một 
+tạo được
+```
+
+**▸ CẢNH BÁO UNCHECKED**
+
+Trình biên dịch in cảnh báo "unchecked" khi không bảo đảm được kiểu. Đừng bỏ qua:
+- Sửa được thì sửa: thường là do dùng kiểu thô.
+- Chắc chắn an toàn thì ghi `@SuppressWarnings("unchecked")` ở **phạm vi nhỏ nhất**, kèm chú thích vì sao an toàn.
+
+**▸ ⚠️ LƯU Ý**
+
+- Nhờ phép ép kiểu tự chèn, lỗi `ClassCastException` có thể xảy ra ở dòng không thấy ép kiểu nào. Nguyên nhân thường là kiểu thô ở chỗ khác.
+- C++ template thì khác: mỗi kiểu sinh ra một bản code riêng.

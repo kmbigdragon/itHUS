@@ -1,0 +1,145 @@
+---
+title: "7. Comparable và Comparator"
+author: "Trần Đăng Quang Minh"
+description: "Sắp xếp đối tượng trong Java: Comparable với compareTo cho thứ tự tự nhiên, Comparator cho nhiều cách sắp xếp, comparing, thenComparing, reversed."
+---
+
+**▸ HAI CÁCH NÓI AI ĐỨNG TRƯỚC**
+
+Java biết sắp xếp số và chuỗi. Với lớp tự viết, phải chỉ cách so sánh.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`Comparable<T>`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`Comparator<T>`</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phương thức</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`int compareTo(T other)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`int compare(T a, T b)`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Viết ở</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**trong** lớp cần sắp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**ngoài**, một đối tượng riêng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Số cách sắp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một, thứ tự tự nhiên</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bao nhiêu cũng được</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Gọi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Collections.sort(list)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`list.sort(comparator)`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Package</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`java.lang`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`java.util`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Quy ước:** trả về số **âm** nếu cái đầu đứng trước, **0** nếu ngang nhau, **dương** nếu đứng sau.
+
+**▸ COMPARABLE**
+
+```java title="ComparableDemo.java"
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+class Student implements Comparable<Student> {
+    final String name;
+    final double gpa;
+    Student(String name, double gpa) { this.name = name; this.gpa = gpa; }
+
+    @Override
+    public int compareTo(Student o) {
+        int c = Double.compare(o.gpa, gpa);         // điểm giảm dần
+        return c != 0 ? c : name.compareTo(o.name); // bằng điểm thì theo tên
+    }
+
+    @Override public String toString() { return name + "(" + gpa + ")"; }
+}
+
+public class ComparableDemo {
+    public static void main(String[] args) {
+        List<Student> list = new ArrayList<>(List.of(
+                new Student("Chi", 3.2), new Student("An", 3.8), new Student("Bình", 3.2)));
+        Collections.sort(list);
+        System.out.println(list);
+        System.out.println(Collections.max(list));     // đứng cuối theo thứ tự trên
+    }
+}
+```
+
+```output
+[An(3.8), Bình(3.2), Chi(3.2)]
+Chi(3.2)
+```
+
+**▸ COMPARATOR**
+
+```java title="ComparatorDemo.java"
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
+public class ComparatorDemo {
+    record Student(String name, double gpa, int year) { }
+
+    static void show(String title, List<Student> list) {
+        System.out.print(title + ": ");
+        for (Student s : list) System.out.print(s.name() + " ");
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        List<Student> list = new ArrayList<>(List.of(
+                new Student("Chi", 3.2, 2005), new Student("An", 3.8, 2006),
+                new Student("Bình", 3.2, 2004), new Student("Dũng", 2.5, 2006)));
+
+        list.sort(new Comparator<Student>() {                     // lớp vô danh
+            @Override public int compare(Student a, Student b) { return a.name().compareTo(b.name()); }
+        });
+        show("theo tên", list);
+
+        list.sort((a, b) -> Integer.compare(a.year(), b.year())); // lambda
+        show("theo năm sinh", list);
+
+        list.sort(Comparator.comparingDouble(Student::gpa).reversed()
+                .thenComparing(Student::name));                   // ghép nhiều tiêu chí
+        show("điểm giảm, rồi tên", list);
+    }
+}
+```
+
+```output
+theo tên: An Bình Chi Dũng 
+theo năm sinh: Bình Chi An Dũng 
+điểm giảm, rồi tên: An Bình Chi Dũng 
+```
+
+Sắp xếp trong Java là **ổn định**: hai phần tử ngang nhau giữ nguyên thứ tự cũ. An và Dũng cùng sinh 2006, trước đó An đứng trước Dũng nên sau khi sắp vẫn vậy.
+
+**▸ DÙNG CHO TREESET, TREEMAP, PRIORITYQUEUE**
+
+```java
+Set<Student> s = new TreeSet<>(Comparator.comparing(Student::name));
+Queue<Student> q = new PriorityQueue<>(Comparator.comparingInt(Student::year));
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Đừng viết `return a.x - b.x;`: tràn số khi hai số trái dấu và rất lớn. Dùng `Integer.compare(a.x, b.x)`.
+- `compareTo` nên khớp với `equals`: bằng 0 khi và chỉ khi `equals` là `true`. Nếu không thì `TreeSet` xử lý phần tử trùng khác `HashSet`.
+- So sánh phải bắc cầu. Nếu không, `sort` có thể ném `IllegalArgumentException`.
+- `String.compareTo` so theo mã Unicode, nên chữ "Đ" đứng sau "Z". Sắp tên tiếng Việt thì dùng `Collator`.

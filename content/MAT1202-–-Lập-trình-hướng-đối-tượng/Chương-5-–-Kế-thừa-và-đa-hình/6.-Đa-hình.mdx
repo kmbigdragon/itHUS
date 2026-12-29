@@ -1,0 +1,154 @@
+---
+title: "6. Đa hình"
+author: "Trần Đăng Quang Minh"
+description: "Đa hình trong Java: một lời gọi chạy nhiều bản khác nhau, liên kết tĩnh và động, mảng và tham số đa hình, thay chuỗi if-else bằng đa hình."
+---
+
+**▸ ĐA HÌNH LÀ GÌ?**
+
+<Formula title="Đa hình">
+
+**Đa hình** (polymorphism): cùng một lời gọi phương thức, nhưng chạy khác nhau tùy **đối tượng thật** đang nhận lời gọi.
+
+</Formula>
+
+```java title="Shapes.java"
+class Shape {
+    double area() { return 0; }
+    String name() { return "Hình"; }
+}
+
+class Circle extends Shape {
+    private final double r;
+    Circle(double r) { this.r = r; }
+    @Override double area() { return Math.PI * r * r; }
+    @Override String name() { return "Hình tròn"; }
+}
+
+class Rectangle extends Shape {
+    private final double w, h;
+    Rectangle(double w, double h) { this.w = w; this.h = h; }
+    @Override double area() { return w * h; }
+    @Override String name() { return "Hình chữ nhật"; }
+}
+
+public class Shapes {
+    static void print(Shape s) {                       // tham số đa hình
+        System.out.printf("%s: %.2f%n", s.name(), s.area());
+    }
+
+    static double total(Shape[] shapes) {
+        double sum = 0;
+        for (Shape s : shapes) sum += s.area();        // không hỏi "là hình gì?"
+        return sum;
+    }
+
+    public static void main(String[] args) {
+        Shape[] shapes = { new Circle(1), new Rectangle(2, 3), new Circle(2) };
+        for (Shape s : shapes) print(s);
+        System.out.printf("Tổng: %.2f%n", total(shapes));
+    }
+}
+```
+
+```output
+Hình tròn: 3.14
+Hình chữ nhật: 6.00
+Hình tròn: 12.57
+Tổng: 21.71
+```
+
+![Một lời gọi s.area() rẽ sang ba bản khác nhau tùy đối tượng thật](/content/MAT1202/C5/da-hinh.svg)
+
+**▸ KHÔNG CÓ ĐA HÌNH THÌ SAO?**
+
+```java
+static double area(Object s) {
+    if (s instanceof Circle c)          return Math.PI * c.r * c.r;
+    else if (s instanceof Rectangle q)  return q.w * q.h;
+    else return 0;                      // thêm hình mới mà quên sửa: sai lặng lẽ
+}
+```
+
+Thêm `Triangle` thì phải tìm **mọi** chuỗi `if` như vậy để sửa. Với đa hình chỉ cần viết thêm một lớp. Đây là ý của [nguyên lý mở đóng](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-11-solid-va-mau-khoi-tao/2-nguyen-ly-solid).
+
+**▸ LIÊN KẾT TĨNH VÀ LIÊN KẾT ĐỘNG**
+
+**Liên kết** (binding) là việc nối lời gọi với đoạn code cụ thể.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tĩnh (static binding)</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Động (dynamic binding)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Quyết định lúc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">biên dịch</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chạy</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Dựa vào</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">kiểu khai báo</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đối tượng thật</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Áp dụng cho</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`static`, `private`, constructor, thuộc tính, chọn bản nạp chồng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phương thức thường (ghi đè được)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+```java title="Binding.java"
+class A {
+    void f(A x) { System.out.println("A.f(A)"); }
+}
+
+class B extends A {
+    @Override void f(A x) { System.out.println("B.f(A)"); }
+    void f(B x) { System.out.println("B.f(B)"); }        // nạp chồng, không phải ghi đè
+}
+
+public class Binding {
+    public static void main(String[] args) {
+        A a = new B();
+        B b = new B();
+        a.f(b);
+        b.f(b);
+        b.f(a);
+    }
+}
+```
+
+```output
+B.f(A)
+B.f(B)
+B.f(A)
+```
+
+**Giải thích `a.f(b)`:**
+- **Lúc biên dịch:** `a` có kiểu khai báo `A`, trong `A` chỉ có `f(A)`. Chốt chữ ký `f(A)`.
+- **Lúc chạy:** đối tượng thật là `B`, nên chạy bản `f(A)` của `B`.
+
+**▸ BA ĐIỀU KIỆN ĐỂ CÓ ĐA HÌNH**
+
+- Có quan hệ kế thừa, hoặc cùng cài đặt một [interface](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-6-truu-tuong-va-interface/2-interface).
+- Lớp con ghi đè phương thức.
+- Gọi qua biến kiểu cha hoặc interface.
+
+**▸ LỢI ÍCH**
+
+- Code dùng lớp cha chạy được với cả những lớp con **viết sau này**.
+- Bỏ được các chuỗi `if`, `switch` theo loại.
+- Là nền của hầu hết [mẫu thiết kế](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-11-solid-va-mau-khoi-tao/1-mau-thiet-ke).
+
+**▸ ⚠️ LƯU Ý**
+
+- Lớp `Shape` ở trên có `area()` trả về 0 là không hợp lý: "hình" chung chung thì không có diện tích. Nên khai báo nó là [lớp trừu tượng](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-6-truu-tuong-va-interface/1-lop-truu-tuong).
+- Khai báo biến bằng kiểu tổng quát nhất đủ dùng: `List<String> a = new ArrayList<>();`

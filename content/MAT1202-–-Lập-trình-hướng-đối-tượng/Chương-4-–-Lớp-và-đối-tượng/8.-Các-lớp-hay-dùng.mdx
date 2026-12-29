@@ -1,0 +1,181 @@
+---
+title: "8. Các lớp hay dùng"
+author: "Trần Đăng Quang Minh"
+description: "Scanner đọc dữ liệu, Math, Random, DecimalFormat, lớp bao Integer và Double, autoboxing, bẫy so sánh Integer bằng ==, đọc số từ chuỗi và BigInteger."
+---
+
+**▸ SCANNER: ĐỌC DỮ LIỆU**
+
+```java
+Scanner in = new Scanner(System.in);
+int age = in.nextInt();
+in.nextLine();                    // bỏ ký tự xuống dòng còn sót
+String name = in.nextLine();
+```
+
+- `next()` đọc một từ, `nextLine()` đọc cả dòng, `nextInt()`, `nextDouble()` đọc số.
+- `hasNext()`, `hasNextInt()` kiểm tra còn dữ liệu không.
+
+**Lỗi hay gặp:** `nextInt()` để lại ký tự xuống dòng, `nextLine()` ngay sau đó đọc ra chuỗi rỗng. Thêm một `nextLine()` ở giữa để bỏ nó.
+
+```java title="ScannerDemo.java"
+import java.util.Scanner;
+
+public class ScannerDemo {
+    public static void main(String[] args) {
+        Scanner in = new Scanner("20\nNguyễn An\n7.5 8 9.5");   // đọc từ chuỗi cho dễ thử
+        int age = in.nextInt();
+        in.nextLine();
+        String name = in.nextLine();
+        double sum = 0;
+        int n = 0;
+        while (in.hasNext()) { sum += Double.parseDouble(in.next()); n++; }
+        System.out.println(name + ", " + age + " tuổi, trung bình " + sum / n);
+    }
+}
+```
+
+```output
+Nguyễn An, 20 tuổi, trung bình 8.333333333333334
+```
+
+**▸ MATH, RANDOM, DECIMALFORMAT**
+
+```java title="MathDemo.java"
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
+import java.util.Random;
+
+public class MathDemo {
+    public static void main(String[] args) {
+        System.out.println(Math.pow(2, 10) + " " + Math.sqrt(2) + " " + Math.abs(-7));
+        System.out.println(Math.round(2.5) + " " + Math.floor(-2.5) + " " + Math.ceil(2.1));
+        System.out.println(Math.max(3, 8) + " " + Math.hypot(3, 4) + " " + Math.floorMod(-7, 3));
+
+        Random r = new Random(42);          // cùng hạt giống thì cùng dãy số
+        boolean ok = true;
+        for (int i = 0; i < 1000; i++) {
+            int dice = r.nextInt(6) + 1;    // từ 1 đến 6
+            ok &= dice >= 1 && dice <= 6;
+        }
+        System.out.println(ok);
+
+        DecimalFormat f = new DecimalFormat("#,##0.00", new DecimalFormatSymbols(Locale.US));
+        System.out.println(f.format(1234567.891) + " " + f.format(0.5));
+    }
+}
+```
+
+```output
+1024.0 1.4142135623730951 7
+3 -3.0 3.0
+8 5.0 2
+true
+1,234,567.89 0.50
+```
+
+Số nguyên ngẫu nhiên từ `a` đến `b`: `r.nextInt(b - a + 1) + a`.
+
+**▸ LỚP BAO (WRAPPER)**
+
+Mỗi kiểu nguyên thủy có một lớp tương ứng. Cần dùng khi phải có **đối tượng**, ví dụ để cất vào `ArrayList`.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nguyên thủy</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lớp bao</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`int`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Integer`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`long`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Long`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`double`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Double`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`char`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Character`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`boolean`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Boolean`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Còn `byte`, `short`, `float` thì là `Byte`, `Short`, `Float`.
+
+- **Đóng hộp tự động** (autoboxing): `Integer x = 5;`
+- **Mở hộp tự động** (unboxing): `int y = x;`
+
+```java title="Wrappers.java"
+public class Wrappers {
+    public static void main(String[] args) {
+        int n = Integer.parseInt("123");
+        double d = Double.parseDouble("3.5");
+        System.out.println(n + d);
+        System.out.println(Integer.MAX_VALUE + " " + Integer.toBinaryString(10)
+                + " " + Integer.toHexString(255));
+        System.out.println(Character.isDigit('7') + " " + Character.toUpperCase('a'));
+
+        Integer a = 100, b = 100, c = 1000, e = 1000;
+        System.out.println(a == b);         // may mắn đúng
+        System.out.println(c == e);         // sai!
+        System.out.println(c.equals(e));    // đúng
+    }
+}
+```
+
+```output
+126.5
+2147483647 1010 ff
+true A
+true
+false
+true
+```
+
+Java giữ sẵn các `Integer` từ -128 đến 127 để dùng chung, nên `a == b` cho `true`. Ngoài khoảng đó mỗi lần đóng hộp tạo đối tượng mới. **So sánh lớp bao thì dùng `equals`.**
+
+**▸ SỐ RẤT LỚN**
+
+```java title="Big.java"
+import java.math.BigDecimal;
+import java.math.BigInteger;
+
+public class Big {
+    public static void main(String[] args) {
+        BigInteger f = BigInteger.ONE;
+        for (int i = 2; i <= 30; i++) f = f.multiply(BigInteger.valueOf(i));
+        System.out.println(f);
+
+        System.out.println(0.1 + 0.2);
+        System.out.println(new BigDecimal("0.1").add(new BigDecimal("0.2")));
+    }
+}
+```
+
+```output
+265252859812191058636308480000000
+0.30000000000000004
+0.3
+```
+
+`BigInteger` và `BigDecimal` cũng bất biến: `f.multiply(...)` trả về số mới. Tính tiền thì dùng `BigDecimal`, tạo từ **chuỗi**.
+
+**▸ ⚠️ LƯU Ý**
+
+- Mở hộp một `Integer` đang là `null` gây `NullPointerException`.
+- Dùng `Integer` làm biến cộng dồn trong vòng lặp lớn thì chậm, vì mỗi lần cộng lại tạo đối tượng mới.
+- `Integer.parseInt("12a")` ném `NumberFormatException`. Cách xử lý ở [Bắt ngoại lệ](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-7-ngoai-le/1-bat-ngoai-le).

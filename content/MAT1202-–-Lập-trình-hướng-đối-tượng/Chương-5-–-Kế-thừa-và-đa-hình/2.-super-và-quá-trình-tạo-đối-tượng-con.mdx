@@ -1,0 +1,144 @@
+---
+title: "2. super và quá trình tạo đối tượng con"
+author: "Trần Đăng Quang Minh"
+description: "Từ khóa super gọi constructor và phương thức lớp cha, thứ tự chạy constructor từ cha đến con, lỗi khi cha không có constructor không tham số."
+---
+
+**▸ TỪ KHÓA SUPER**
+
+`super` chỉ **phần thuộc lớp cha** của đối tượng hiện tại. Có hai cách dùng:
+- `super(...)`: gọi constructor của lớp cha.
+- `super.method(...)`: gọi phương thức của lớp cha, dùng khi lớp con đã ghi đè.
+
+```java title="SuperDemo.java"
+class Employee {
+    private final String name;
+    private final double salary;
+
+    Employee(String name, double salary) {
+        this.name = name;
+        this.salary = salary;
+    }
+
+    double getPay() { return salary; }
+
+    String describe() { return name + ": " + getPay(); }
+}
+
+class Manager extends Employee {
+    private final double bonus;
+
+    Manager(String name, double salary, double bonus) {
+        super(name, salary);
+        this.bonus = bonus;
+    }
+
+    @Override
+    double getPay() { return super.getPay() + bonus; }        // cũ + thêm
+
+    @Override
+    String describe() { return "[QL] " + super.describe(); }
+}
+
+public class SuperDemo {
+    public static void main(String[] args) {
+        System.out.println(new Employee("An", 1000).describe());
+        System.out.println(new Manager("Bình", 2000, 500).describe());
+    }
+}
+```
+
+```output
+An: 1000.0
+[QL] Bình: 2500.0
+```
+
+Để ý dòng thứ hai: `super.describe()` chạy code của `Employee`, nhưng trong đó `getPay()` lại gọi bản của `Manager`. Đối tượng thật vẫn là `Manager`.
+
+**▸ THỨ TỰ CHẠY CONSTRUCTOR**
+
+Lớp con không thể có trước khi phần của cha được khởi tạo xong. Vì vậy constructor chạy **từ cha xuống con**.
+
+```java title="Chain.java"
+class A {
+    A() { System.out.println("A()"); }
+}
+
+class B extends A {
+    B() { System.out.println("B()"); }              // tự thêm super() ở đầu
+    B(int x) { this(); System.out.println("B(" + x + ")"); }
+}
+
+class C extends B {
+    C() { super(7); System.out.println("C()"); }
+}
+
+public class Chain {
+    public static void main(String[] args) {
+        new C();
+    }
+}
+```
+
+```output
+A()
+B()
+B(7)
+C()
+```
+
+![Đối tượng C gồm các phần Object, A, B, C xếp chồng, constructor chạy lần lượt từ phần của cha xuống phần của con](/content/MAT1202/C5/tao-con.svg)
+
+**Quy tắc:** nếu constructor không gọi `this(...)` hay `super(...)` thì trình biên dịch tự thêm `super();` vào đầu.
+
+**▸ LỖI HAY GẶP**
+
+```java
+class Person {
+    Person(String name) { }          // không còn constructor mặc định
+}
+
+class Student extends Person {
+    Student() { }                    // lỗi biên dịch: không tìm thấy Person()
+}
+```
+
+**Cách sửa:** gọi rõ `super("...")`, hoặc thêm constructor không tham số cho `Person`.
+
+**▸ THỨ TỰ ĐẦY ĐỦ KHI NEW MỘT LỚP CON**
+
+- **Bước 1:** khối `static` của cha, rồi của con (chỉ lần đầu tiên).
+- **Bước 2:** thuộc tính và khối khởi tạo của cha, rồi constructor của cha.
+- **Bước 3:** thuộc tính và khối khởi tạo của con, rồi constructor của con.
+
+**▸ KHÔNG GỌI PHƯƠNG THỨC GHI ĐÈ ĐƯỢC TRONG CONSTRUCTOR**
+
+```java title="Trap.java"
+class Base {
+    Base() { print(); }                       // gọi bản của lớp con!
+    void print() { System.out.println("Base"); }
+}
+
+class Derived extends Base {
+    private String text = "xin chào";
+    @Override void print() { System.out.println("Derived: " + text); }
+}
+
+public class Trap {
+    public static void main(String[] args) {
+        new Derived().print();
+    }
+}
+```
+
+```output
+Derived: null
+Derived: xin chào
+```
+
+Lần in đầu ra `null`, vì khi constructor của `Base` chạy thì `text` chưa được gán.
+
+**▸ ⚠️ LƯU Ý**
+
+- `super(...)` và `this(...)` không dùng cùng lúc trong một constructor.
+- Không có `super.super.method()`: chỉ lên được một tầng.

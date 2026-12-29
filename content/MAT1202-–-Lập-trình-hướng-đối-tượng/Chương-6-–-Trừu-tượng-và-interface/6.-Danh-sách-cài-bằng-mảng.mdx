@@ -1,0 +1,164 @@
+---
+title: "6. Danh sách cài bằng mảng"
+author: "Trần Đăng Quang Minh"
+description: "ADT danh sách với interface MyList, cài đặt bằng mảng tự tăng kích thước, chèn và xóa phải dịch phần tử, phân tích độ phức tạp từng thao tác."
+---
+
+**▸ ADT DANH SÁCH**
+
+**Danh sách** là dãy phần tử có thứ tự, đánh số từ 0. Các phép toán cần có:
+
+```java
+interface MyList {
+    boolean isEmpty();
+    int size();
+    Object getFirst();
+    Object getAt(int index);
+    boolean contains(Object o);
+    void insertFirst(Object o);
+    void insertAt(int index, Object o);
+    void insertLast(Object o);
+    Object removeFirst();
+    Object removeAt(int index);
+}
+```
+
+Có hai cách cài đặt: **mảng** (bài này) và [danh sách liên kết](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-6-truu-tuong-va-interface/7-danh-sach-lien-ket).
+
+**▸ Ý TƯỞNG**
+
+- Mảng `data` có sức chứa lớn hơn số phần tử đang có. `size` ghi số phần tử thật.
+- **Chèn** vào vị trí $i$: dịch các phần tử từ $i$ trở đi **sang phải** một ô.
+- **Xóa** ở vị trí $i$: dịch các phần tử sau $i$ **sang trái** một ô.
+- **Đầy:** tạo mảng gấp đôi, chép sang.
+
+![Chèn X vào vị trí 1 của mảng A B C D: dịch B, C, D sang phải rồi ghi X](/content/MAT1202/C6/chen-mang.svg)
+
+Khi chèn phải dịch **từ cuối về**. Dịch từ đầu thì ghi đè mất phần tử.
+
+**▸ CODE**
+
+```java title="ArrayListDemo.java"
+class MyArrayList {
+    private Object[] data = new Object[2];
+    private int size = 0;
+
+    public int size() { return size; }
+    public boolean isEmpty() { return size == 0; }
+
+    private void check(int index, int limit) {
+        if (index < 0 || index >= limit)
+            throw new IndexOutOfBoundsException("vị trí " + index + ", kích thước " + size);
+    }
+
+    public Object getAt(int index) { check(index, size); return data[index]; }
+
+    public boolean contains(Object o) {
+        for (int i = 0; i < size; i++) if (data[i].equals(o)) return true;
+        return false;
+    }
+
+    public void insertAt(int index, Object o) {
+        check(index, size + 1);                       // được chèn vào cuối
+        if (size == data.length) grow();
+        for (int i = size; i > index; i--) data[i] = data[i - 1];
+        data[index] = o;
+        size++;
+    }
+
+    public void insertFirst(Object o) { insertAt(0, o); }
+    public void insertLast(Object o)  { insertAt(size, o); }
+
+    public Object removeAt(int index) {
+        check(index, size);
+        Object old = data[index];
+        for (int i = index; i < size - 1; i++) data[i] = data[i + 1];
+        data[--size] = null;                          // để bộ dọn rác thu hồi
+        return old;
+    }
+
+    private void grow() {
+        Object[] bigger = new Object[data.length * 2];
+        System.arraycopy(data, 0, bigger, 0, size);
+        data = bigger;
+        System.out.println("  (mở rộng lên " + data.length + ")");
+    }
+
+    @Override public String toString() {
+        StringBuilder sb = new StringBuilder("[");
+        for (int i = 0; i < size; i++) sb.append(i > 0 ? ", " : "").append(data[i]);
+        return sb.append("]").toString();
+    }
+}
+
+public class ArrayListDemo {
+    public static void main(String[] args) {
+        MyArrayList list = new MyArrayList();
+        list.insertLast("A");
+        list.insertLast("B");
+        list.insertLast("C");
+        list.insertAt(1, "X");
+        list.insertFirst("Đ");
+        System.out.println(list + " size " + list.size());
+        System.out.println(list.removeAt(2) + " -> " + list);
+        System.out.println(list.contains("C") + " " + list.contains("X"));
+    }
+}
+```
+
+```output
+  (mở rộng lên 4)
+  (mở rộng lên 8)
+[Đ, A, X, B, C] size 5
+X -> [Đ, A, B, C]
+true false
+```
+
+**▸ ĐỘ PHỨC TẠP**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thao tác</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chi phí</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Vì sao</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`getAt(i)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tính thẳng địa chỉ</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`insertLast`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$ trung bình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thỉnh thoảng mới phải mở rộng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`insertFirst`, `removeFirst`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dịch cả mảng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`insertAt(i)`, `removeAt(i)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dịch $n - i$ phần tử</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`contains`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">duyệt lần lượt</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Vì sao tăng gấp đôi mà không tăng thêm 1?** Thêm $n$ phần tử, mỗi lần tăng gấp đôi thì tổng số lần chép là $1 + 2 + 4 + \dots < 2n$, trung bình mỗi lần thêm chỉ $O(1)$. Tăng thêm 1 ô thì tổng là $1 + 2 + \dots + n \approx n^2/2$.
+
+**▸ ⚠️ LƯU Ý**
+
+- `insertAt` cho phép `index == size` (chèn cuối), còn `getAt` thì không.
+- Danh sách trên chứa `Object` nên lấy ra phải ép kiểu. [Generics](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-9-generics/1-lop-va-phuong-thuc-generic) giải quyết việc này.
+- `ArrayList` của Java làm đúng như vậy, chỉ khác hệ số mở rộng (khoảng 1.5 lần).

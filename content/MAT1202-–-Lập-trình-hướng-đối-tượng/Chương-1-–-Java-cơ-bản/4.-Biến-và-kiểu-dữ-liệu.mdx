@@ -1,0 +1,221 @@
+---
+title: "4. Biến và kiểu dữ liệu"
+author: "Trần Đăng Quang Minh"
+description: "Khai báo biến, tám kiểu nguyên thủy và kích thước, kiểu tham chiếu, ép kiểu, tràn số, biến địa phương, biến đối tượng, biến static và phạm vi."
+---
+
+**▸ BIẾN**
+
+**Biến** là một ô nhớ có tên và có kiểu. Khai báo: `kiểu tên = giá trị;`
+
+```java
+int age = 20;
+double gpa = 3.45;
+char grade = 'A';
+boolean passed = true;
+String name = "An";
+final int MAX = 100;   // hằng số, không gán lại được
+var count = 10;        // Java 10 trở lên: trình biên dịch tự suy ra kiểu int
+```
+
+**▸ TÁM KIỂU NGUYÊN THỦY**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kiểu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kích thước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Miền giá trị</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mặc định</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`byte`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1 byte</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-128$ đến $127$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`short`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2 byte</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-32768$ đến $32767$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`int`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4 byte</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-2^{31}$ đến $2^{31}-1$ (khoảng $\pm 2{,}1$ tỷ)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`long`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8 byte</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-2^{63}$ đến $2^{63}-1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0L</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`float`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4 byte</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khoảng 7 chữ số có nghĩa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.0f</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`double`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8 byte</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khoảng 15 chữ số có nghĩa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.0</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`char`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2 byte</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một đơn vị mã Unicode, `'\u0000'` đến `'\uffff'`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`'\u0000'`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`boolean`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không quy định</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`true`, `false`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`false`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Kích thước này **giống nhau trên mọi máy**, khác với C.
+
+**Kiểu tham chiếu** là mọi kiểu còn lại: lớp, interface, mảng, `String`. Biến kiểu tham chiếu không chứa đối tượng, mà chứa **địa chỉ** của đối tượng. Giá trị mặc định là `null`. Xem [Kiểu giá trị và kiểu tham chiếu](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-2-bo-nho-va-truyen-tham-so/2-kieu-gia-tri-va-kieu-tham-chieu).
+
+**▸ ÉP KIỂU**
+
+![Chiều ép kiểu tự động từ kiểu nhỏ sang kiểu lớn](/content/MAT1202/C1/ep-kieu.svg)
+
+- **Tự động** từ kiểu nhỏ sang kiểu lớn: `double d = 5;`
+- **Phải ghi rõ** khi từ lớn sang nhỏ, có thể mất thông tin: `int i = (int) 3.99;`
+
+```java title="Types.java"
+public class Types {
+    public static void main(String[] args) {
+        System.out.println(7 / 2);          // chia nguyên
+        System.out.println(7 / 2.0);        // có một số double
+        System.out.println((int) 3.99);     // cắt phần thập phân
+        System.out.println((int) 'A');      // mã của ký tự A
+        System.out.println((char) ('A' + 2));
+
+        int max = Integer.MAX_VALUE;
+        System.out.println(max + 1);        // tràn số
+        System.out.println(max + 1L);       // tính bằng long
+        System.out.println((byte) 200);     // vượt miền của byte
+
+        System.out.println(0.1 + 0.2);      // sai số dấu phẩy động
+        System.out.println(0.1 + 0.2 == 0.3);
+    }
+}
+```
+
+```output
+3
+3.5
+3
+65
+C
+-2147483648
+2147483648
+-56
+0.30000000000000004
+false
+```
+
+- **Tràn số** không báo lỗi. `max + 1` quay vòng về số nhỏ nhất.
+- Không so sánh số thực bằng `==`. Dùng `Math.abs(a - b) < 1e-9`.
+
+**▸ BA LOẠI BIẾN THEO NƠI KHAI BÁO**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Biến địa phương</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Biến đối tượng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Biến static</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Khai báo ở</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trong phương thức, khối lệnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trong lớp, ngoài phương thức</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trong lớp, có `static`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Thuộc về</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lần gọi phương thức</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">từng đối tượng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cả lớp, dùng chung</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sống đến khi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ra khỏi khối</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đối tượng bị dọn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chương trình kết thúc</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Giá trị mặc định</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**không có**, phải gán trước khi dùng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có (0, `false`, `null`)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Nằm ở</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">stack</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">heap, trong đối tượng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vùng nhớ của lớp</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+```java title="Bicycle.java"
+public class Bicycle {
+    private static int count = 0;   // biến static: đếm số xe đã tạo
+    private int gear;               // biến đối tượng: mỗi xe một giá trị
+
+    public Bicycle(int startGear) { // startGear là biến địa phương (tham số)
+        gear = startGear;
+        count++;
+    }
+
+    public static void main(String[] args) {
+        Bicycle a = new Bicycle(1);
+        Bicycle b = new Bicycle(5);
+        System.out.println("Số của a: " + a.gear);
+        System.out.println("Số của b: " + b.gear);
+        System.out.println("Đã tạo " + Bicycle.count + " xe");
+    }
+}
+```
+
+```output
+Số của a: 1
+Số của b: 5
+Đã tạo 2 xe
+```
+
+**▸ PHẠM VI CỦA BIẾN**
+
+Biến chỉ dùng được **trong khối `{ }`** nơi nó được khai báo, từ chỗ khai báo trở đi.
+
+```java
+for (int i = 0; i < 3; i++) {
+    int square = i * i;
+}
+// System.out.println(square);   // lỗi biên dịch: square đã hết phạm vi
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Số nguyên viết thẳng là `int`. Số lớn hơn phải thêm `L`: `long x = 3000000000L;`
+- Số thực viết thẳng là `double`. Kiểu `float` phải thêm `f`: `float y = 1.5f;`
+- `char` dùng nháy đơn `'a'`, `String` dùng nháy kép `"a"`.

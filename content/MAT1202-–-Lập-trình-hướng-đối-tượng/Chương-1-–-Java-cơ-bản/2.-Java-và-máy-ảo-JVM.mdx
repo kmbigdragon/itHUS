@@ -1,0 +1,110 @@
+---
+title: "2. Java và máy ảo JVM"
+author: "Trần Đăng Quang Minh"
+description: "Lịch sử Java, đặc điểm của ngôn ngữ, JDK, JRE, JVM khác nhau thế nào, bytecode và nguyên lý viết một lần chạy mọi nơi, so sánh với C++."
+---
+
+**▸ LỊCH SỬ**
+
+- **1991:** James Gosling và nhóm của ông ở Sun Microsystems bắt đầu dự án Oak, viết phần mềm cho thiết bị điện tử.
+- **1995:** đổi tên thành Java và ra mắt.
+- **2010:** Oracle mua Sun, tiếp tục phát triển Java.
+- **2014:** Java 8 thêm [lambda](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-10-lambda-va-stream/1-tu-lop-vo-danh-den-lambda) và [stream](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-10-lambda-va-stream/3-stream-va-pipeline).
+- Từ 2017, mỗi 6 tháng có một bản mới. Các bản hỗ trợ lâu dài gồm 8, 11, 17, 21, 25.
+
+**▸ ĐẶC ĐIỂM**
+
+- **Hướng đối tượng:** mọi code đều nằm trong lớp.
+- **Độc lập nền tảng:** cùng một file `.class` chạy được trên Windows, Linux, macOS.
+- **Tự dọn bộ nhớ:** không cần giải phóng bộ nhớ bằng tay như C++.
+- **Kiểu tĩnh, kiểm tra chặt:** mỗi biến có kiểu cố định, sai kiểu là không biên dịch.
+- **An toàn:** không có con trỏ tự do, truy cập ngoài mảng bị chặn.
+
+**▸ JDK, JRE, JVM**
+
+![JDK chứa JRE và các công cụ phát triển, JRE chứa JVM và thư viện](/content/MAT1202/C1/jdk.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tên</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Gồm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ai cần</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**JVM** (Java Virtual Machine)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">máy ảo đọc và chạy bytecode</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mọi máy chạy Java</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">**JRE** (Java Runtime Environment)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">JVM + thư viện chuẩn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">người chỉ chạy chương trình</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**JDK** (Java Development Kit)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">JRE + công cụ (`javac`, `jar`, `javadoc`, ...)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">người viết chương trình</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ TỪ MÃ NGUỒN ĐẾN KHI CHẠY**
+
+![Mã nguồn được javac dịch thành bytecode, mỗi hệ điều hành có JVM riêng chạy cùng bytecode đó](/content/MAT1202/C1/jvm.svg)
+
+- **Bước 1:** Viết mã nguồn trong file `HelloWorld.java`.
+- **Bước 2:** `javac HelloWorld.java` dịch ra **bytecode** trong file `HelloWorld.class`.
+- **Bước 3:** `java HelloWorld` khởi động JVM. JVM nạp lớp, kiểm tra bytecode, rồi chạy.
+- **Bước 4:** Đoạn nào chạy nhiều lần thì trình biên dịch **JIT** trong JVM dịch luôn sang mã máy để chạy nhanh.
+
+**Viết một lần, chạy mọi nơi:** bytecode giống nhau trên mọi máy. Thứ khác nhau là JVM, và mỗi hệ điều hành đã có sẵn JVM riêng.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">C++</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Java</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dịch ra</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mã máy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bytecode</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Mang sang hệ điều hành khác</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phải biên dịch lại</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chạy luôn, chỉ cần JVM</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Quản lý bộ nhớ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`new` rồi phải `delete`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bộ dọn rác tự làm</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Con trỏ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có, tính toán được trên địa chỉ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chỉ có tham chiếu</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đa kế thừa lớp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không, dùng [interface](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-6-truu-tuong-va-interface/2-interface)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- `javac` cần **tên file** (có `.java`), `java` cần **tên lớp** (không có `.class`).
+- Java và JavaScript là hai ngôn ngữ khác hẳn nhau.
+- Biên dịch bằng JDK mới rồi chạy bằng JVM cũ hơn sẽ báo lỗi `UnsupportedClassVersionError`.

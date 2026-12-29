@@ -1,0 +1,193 @@
+---
+title: "1. Câu hỏi lý thuyết"
+author: "Trần Đăng Quang Minh"
+description: "Các câu hỏi lý thuyết lập trình hướng đối tượng hay gặp khi thi, có trả lời ngắn gọn: bốn tính chất, interface, đa hình, generics, SOLID, mẫu thiết kế."
+---
+
+**▸ BẢN ĐỒ MÔN HỌC**
+
+![Bản đồ kiến thức: Java cơ bản, lớp và đối tượng, kế thừa đa hình, trừu tượng, collections generics lambda, mẫu thiết kế](/content/MAT1202/C14/ban-do.svg)
+
+**▸ NGÔN NGỮ VÀ BỘ NHỚ**
+
+**1. Vì sao nói Java "viết một lần, chạy mọi nơi"?**
+
+`javac` dịch ra bytecode, không phụ thuộc máy. Mỗi hệ điều hành có JVM riêng để chạy bytecode đó. Xem [Java và máy ảo JVM](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-1-java-co-ban/2-java-va-may-ao-jvm).
+
+**2. Stack và heap khác nhau thế nào?**
+
+Stack chứa biến địa phương và tham số, tự thu hồi khi phương thức kết thúc. Heap chứa đối tượng, do bộ dọn rác thu hồi khi không còn ai trỏ tới. Xem [Stack và heap](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-2-bo-nho-va-truyen-tham-so/1-stack-va-heap).
+
+**3. Java truyền tham số theo giá trị hay theo tham chiếu?**
+
+Luôn theo **giá trị**. Với đối tượng, giá trị là địa chỉ. Vì vậy sửa được bên trong đối tượng, nhưng gán lại tham số thì bên ngoài không thấy. Xem [Truyền tham số trong Java](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-2-bo-nho-va-truyen-tham-so/4-truyen-tham-so-trong-java).
+
+**4. `==` và `equals` khác nhau thế nào?**
+
+`==` so sánh giá trị ô nhớ: với đối tượng là địa chỉ. `equals` so sánh nội dung nếu lớp đã ghi đè. Ghi đè `equals` thì phải ghi đè `hashCode`. Xem [Lớp Object](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-5-ke-thua-va-da-hinh/4-lop-object).
+
+**5. Vì sao `String` bất biến?**
+
+Để chia sẻ được trong String pool, làm khóa `HashMap` an toàn, dùng chung giữa nhiều luồng. Xem [String và StringBuilder](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-4-lop-va-doi-tuong/7-string-va-stringbuilder).
+
+**▸ LỚP VÀ KẾ THỪA**
+
+**6. Nêu bốn tính chất của OOP.**
+
+Đóng gói, kế thừa, đa hình, trừu tượng. Mỗi cái nói được một câu và một ví dụ, xem [Bốn tính chất của OOP](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-3-tu-ham-den-doi-tuong/4-bon-tinh-chat-cua-oop).
+
+**7. Trừu tượng và đóng gói khác nhau ở đâu?**
+
+Trừu tượng quyết định **đưa ra cái gì**. Đóng gói **giấu và bảo vệ** phần bên trong.
+
+**8. Nạp chồng và ghi đè?**
+
+Nạp chồng: cùng tên, **khác** tham số, chọn lúc biên dịch. Ghi đè: lớp con viết lại, **cùng** tham số, chọn lúc chạy. Xem [Ghi đè và final](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-5-ke-thua-va-da-hinh/3-ghi-de-va-final).
+
+**9. Phương thức `static` có ghi đè được không?**
+
+Không. Lớp con khai báo lại thì chỉ **che** đi. Bản được gọi tùy kiểu khai báo.
+
+**10. Khi nào phải gọi `super(...)` rõ ràng?**
+
+Khi lớp cha không có constructor không tham số. Xem [super và quá trình tạo đối tượng con](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-5-ke-thua-va-da-hinh/2-super-va-qua-trinh-tao-doi-tuong-con).
+
+**11. Đa hình lúc chạy hoạt động thế nào?**
+
+Mỗi lớp có bảng phương thức, đối tượng giữ con trỏ đến lớp của nó. Lời gọi tra bảng của đối tượng thật. Xem [Bảng phương thức ảo](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-5-ke-thua-va-da-hinh/7-bang-phuong-thuc-ao).
+
+**12. Vì sao nên ưu tiên hợp thành hơn kế thừa?**
+
+Kế thừa gắn chặt với chi tiết lớp cha, cố định lúc biên dịch, và chỉ được một lớp cha. Hợp thành đổi được lúc chạy và ghép được nhiều thành phần.
+
+**▸ TRỪU TƯỢNG**
+
+**13. Lớp trừu tượng và interface: chọn cái nào?**
+
+Lớp trừu tượng khi các lớp con là họ hàng, có chung dữ liệu và code. Interface khi cần diễn tả một khả năng, hoặc một lớp cần nhiều vai trò. Xem [Default, static và đa kế thừa](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-6-truu-tuong-va-interface/3-default-static-va-da-ke-thua).
+
+**14. Java xử lý bài toán kim cương ra sao?**
+
+Cấm kế thừa nhiều lớp. Hai interface có `default` trùng nhau thì lớp bắt buộc tự ghi đè.
+
+**15. Tụ hợp và hợp thành khác nhau thế nào?**
+
+Tụ hợp: bộ phận sống độc lập (khoa và giảng viên). Hợp thành: bộ phận mất theo toàn thể (nhà và phòng). Xem [Sơ đồ lớp UML](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-6-truu-tuong-va-interface/8-so-do-lop-uml).
+
+**▸ COLLECTIONS, GENERICS, STREAM**
+
+**16. Khi nào dùng `ArrayList`, `LinkedList`, `HashSet`, `TreeSet`, `HashMap`?**
+
+Truy cập theo chỉ số: `ArrayList`. Thêm bớt ở đầu: `LinkedList` hoặc `ArrayDeque`. Loại trùng: `HashSet`. Loại trùng và sắp xếp: `TreeSet`. Tra theo khóa: `HashMap`. Xem [Tổng quan Collections](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-8-collections/1-tong-quan-collections).
+
+**17. `Comparable` và `Comparator`?**
+
+`Comparable` viết trong lớp, một thứ tự tự nhiên. `Comparator` viết ngoài, nhiều cách sắp. Xem [Comparable và Comparator](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-8-collections/7-comparable-va-comparator).
+
+**18. Vì sao `List<Integer>` không phải là con của `List<Number>`?**
+
+Nếu được thì có thể thêm số thực vào danh sách số nguyên qua biến `List<Number>`. Dùng `List<? extends Number>` để chỉ đọc. Xem [Wildcard](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-9-generics/3-wildcard).
+
+**19. Xóa kiểu là gì? Hệ quả?**
+
+Trình biên dịch bỏ tham số kiểu sau khi kiểm tra. Nên không viết được `new T()`, `new T[n]`, `instanceof List<String>` trên một `Object`. Xem [Xóa kiểu và các hạn chế](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-9-generics/4-xoa-kieu-va-cac-han-che).
+
+**20. Thao tác trung gian và thao tác kết thúc của stream?**
+
+Trung gian trả về stream mới và lười. Kết thúc cho kết quả và làm cả đường ống chạy. Xem [Stream và pipeline](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-10-lambda-va-stream/3-stream-va-pipeline).
+
+**▸ THIẾT KẾ**
+
+**21. SOLID là gì?**
+
+Đơn nhiệm, mở đóng, thay thế Liskov, phân tách interface, đảo ngược phụ thuộc. Xem [Nguyên lý SOLID](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-11-solid-va-mau-khoi-tao/2-nguyen-ly-solid).
+
+**22. Phân biệt các cặp dễ nhầm.**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cặp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khác nhau ở</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Strategy – State</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">người dùng chọn thuật toán – trạng thái tự chuyển</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Strategy – Template Method</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hợp thành, thay cả thuật toán – kế thừa, thay vài bước</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Decorator – Proxy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thêm chức năng – kiểm soát truy cập</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Adapter – Facade</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đổi giao diện – đơn giản hóa giao diện</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Adapter – Bridge</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chữa cái có sẵn – thiết kế từ đầu</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Factory Method – Abstract Factory</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một sản phẩm – một họ sản phẩm</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Observer – Mediator</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">báo một chiều cho nhiều nơi – điều phối nhiều phía</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**23. Mẫu nào đang được dùng?**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đoạn code</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mẫu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`new BufferedReader(new FileReader(f))`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Decorator</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`list.sort(comparator)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Strategy</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`list.iterator()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Iterator, Factory Method</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`button.addActionListener(...)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Observer</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Runtime.getRuntime()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Singleton</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`Arrays.asList(mảng)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Adapter</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`new Thread(runnable)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Command</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`new StringBuilder().append(..).toString()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gần với Builder</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

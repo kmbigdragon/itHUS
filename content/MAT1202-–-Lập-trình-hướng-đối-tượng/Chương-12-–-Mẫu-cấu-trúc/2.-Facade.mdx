@@ -1,0 +1,121 @@
+---
+title: "2. Facade"
+author: "Trần Đăng Quang Minh"
+description: "Mẫu Facade trong Java cung cấp một giao diện đơn giản cho hệ thống nhiều lớp phức tạp, ví dụ rạp phim gia đình, nguyên lý ít biết nhau nhất."
+---
+
+**▸ BÀI TOÁN**
+
+Xem phim ở nhà: hạ màn chiếu, bật máy chiếu, chỉnh chế độ, bật âm ly, chỉnh âm lượng, tắt đèn, bật đầu đĩa, chạy phim. Tám bước, năm lớp. Xem xong lại làm ngược lại.
+
+<Formula title="Facade">
+
+Cung cấp **một giao diện đơn giản, thống nhất** cho một nhóm lớp phức tạp phía sau.
+
+</Formula>
+
+![Client chỉ gọi watchMovie của HomeTheater, HomeTheater điều khiển đèn, màn, máy chiếu, âm ly, đầu phát](/content/MAT1202/C12/facade.svg)
+
+```java title="FacadeDemo.java"
+class Lights    { void dim(int p) { System.out.println("đèn còn " + p + "%"); } }
+class Screen    { void down() { System.out.println("hạ màn"); }  void up() { System.out.println("cuốn màn"); } }
+class Projector { void on() { System.out.println("bật máy chiếu"); }  void off() { System.out.println("tắt máy chiếu"); } }
+class Amplifier { void on(int v) { System.out.println("âm lượng " + v); }  void off() { System.out.println("tắt âm ly"); } }
+class Player    { void play(String m) { System.out.println("phát " + m); }  void stop() { System.out.println("dừng phim"); } }
+
+class HomeTheater {                                      // facade
+    private final Lights lights = new Lights();
+    private final Screen screen = new Screen();
+    private final Projector projector = new Projector();
+    private final Amplifier amp = new Amplifier();
+    private final Player player = new Player();
+
+    void watchMovie(String movie) {
+        lights.dim(10);
+        screen.down();
+        projector.on();
+        amp.on(5);
+        player.play(movie);
+    }
+
+    void endMovie() {
+        player.stop();
+        amp.off();
+        projector.off();
+        screen.up();
+        lights.dim(100);
+    }
+}
+
+public class FacadeDemo {
+    public static void main(String[] args) {
+        HomeTheater home = new HomeTheater();
+        home.watchMovie("Mắt biếc");
+        System.out.println("---");
+        home.endMovie();
+    }
+}
+```
+
+```output
+đèn còn 10%
+hạ màn
+bật máy chiếu
+âm lượng 5
+phát Mắt biếc
+---
+dừng phim
+tắt âm ly
+tắt máy chiếu
+cuốn màn
+đèn còn 100%
+```
+
+**▸ LỢI ÍCH**
+
+- Người dùng chỉ biết **một lớp** thay vì năm.
+- Thay máy chiếu mới chỉ sửa trong `HomeTheater`.
+- Facade **không khóa** hệ thống phía sau: ai cần điều khiển kỹ vẫn dùng trực tiếp được.
+
+**▸ NGUYÊN LÝ ÍT BIẾT NHAU NHẤT**
+
+Một phương thức chỉ nên gọi phương thức của:
+- chính đối tượng đó
+- tham số truyền vào
+- đối tượng nó tự tạo
+- thuộc tính của nó
+
+Không nên gọi phương thức trên **kết quả trả về** của một lời gọi khác: `station.getThermometer().getTemperature()`. Đây cũng là luật Demeter ở [Nguyên tắc thiết kế lớp](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-6-truu-tuong-va-interface/4-nguyen-tac-thiet-ke-lop).
+
+**▸ SO SÁNH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Adapter</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Facade</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Decorator</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mục đích</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**đổi** giao diện</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">làm giao diện **đơn giản hơn**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**thêm** chức năng, giữ giao diện</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Bọc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thường một đối tượng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhiều đối tượng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một đối tượng cùng kiểu</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Facade dễ phình thành lớp ôm hết mọi việc. Nó chỉ nên **gọi** các lớp khác, không chứa nghiệp vụ. To quá thì tách thành vài facade.

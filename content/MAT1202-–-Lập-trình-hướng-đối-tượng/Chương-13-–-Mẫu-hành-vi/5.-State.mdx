@@ -1,0 +1,158 @@
+---
+title: "5. State"
+author: "Trần Đăng Quang Minh"
+description: "Mẫu State trong Java: đối tượng đổi hành vi khi trạng thái thay đổi, ví dụ duyệt tài liệu và máy nghe nhạc, so sánh với chuỗi if và với Strategy."
+---
+
+**▸ BÀI TOÁN**
+
+Một bài viết có ba trạng thái: **nháp**, **chờ duyệt**, **đã đăng**. Nút "xuất bản" làm việc khác nhau tùy trạng thái và tùy người bấm:
+
+![Máy trạng thái: Draft sang Moderation sang Published, từ chối thì về Draft](/content/MAT1202/C13/state.svg)
+
+Cách viết thẳng: mọi phương thức đều có một chuỗi `if`.
+
+```java
+void publish() {
+    if (state == DRAFT) { ... }
+    else if (state == MODERATION) { if (user.isAdmin()) ... }
+    else if (state == PUBLISHED) { ... }
+}
+// edit(), reject(), view()... cũng y như vậy. Thêm trạng thái là sửa tất cả.
+```
+
+<Formula title="State">
+
+Cho phép đối tượng **đổi hành vi khi trạng thái bên trong thay đổi**. Mỗi trạng thái là một lớp, đối tượng giao việc cho trạng thái hiện tại.
+
+</Formula>
+
+```java title="DocumentDemo.java"
+interface State {
+    void publish(Document d, boolean admin);
+    default void reject(Document d) { System.out.println("  không có gì để từ chối"); }
+    String name();
+}
+
+class Draft implements State {
+    public void publish(Document d, boolean admin) { d.setState(admin ? new Published() : new Moderation()); }
+    public String name() { return "nháp"; }
+}
+class Moderation implements State {
+    public void publish(Document d, boolean admin) {
+        if (admin) d.setState(new Published());
+        else System.out.println("  chỉ quản trị viên mới duyệt được");
+    }
+    @Override public void reject(Document d) { d.setState(new Draft()); }
+    public String name() { return "chờ duyệt"; }
+}
+class Published implements State {
+    public void publish(Document d, boolean admin) { System.out.println("  đã đăng rồi"); }
+    public String name() { return "đã đăng"; }
+}
+
+class Document {                                        // context
+    private State state = new Draft();
+    void setState(State s) {
+        System.out.println("  " + state.name() + " -> " + s.name());
+        state = s;
+    }
+    void publish(boolean admin) { state.publish(this, admin); }     // không có if nào
+    void reject() { state.reject(this); }
+}
+
+public class DocumentDemo {
+    public static void main(String[] args) {
+        Document d = new Document();
+        d.publish(false);
+        d.publish(false);
+        d.reject();
+        d.publish(false);
+        d.publish(true);
+        d.publish(true);
+    }
+}
+```
+
+```output
+  nháp -> chờ duyệt
+  chỉ quản trị viên mới duyệt được
+  chờ duyệt -> nháp
+  nháp -> chờ duyệt
+  chờ duyệt -> đã đăng
+  đã đăng rồi
+```
+
+**▸ VÍ DỤ NGẮN BẰNG ENUM**
+
+Trạng thái đơn giản, không cần dữ liệu riêng thì dùng `enum`:
+
+```java title="PlayerDemo.java"
+enum PlayerState {
+    STOPPED { PlayerState play() { return PLAYING; } },
+    PLAYING { PlayerState play() { return PAUSED; }  PlayerState lock() { return LOCKED; } },
+    PAUSED  { PlayerState play() { return PLAYING; } },
+    LOCKED  { PlayerState play() { return LOCKED; }  PlayerState lock() { return PLAYING; } };
+
+    abstract PlayerState play();
+    PlayerState lock() { return this; }
+}
+
+public class PlayerDemo {
+    public static void main(String[] args) {
+        PlayerState s = PlayerState.STOPPED;
+        s = s.play(); System.out.print(s + " ");
+        s = s.lock(); System.out.print(s + " ");
+        s = s.play(); System.out.print(s + " ");      // đang khóa, bấm không ăn
+        s = s.lock(); System.out.print(s + " ");
+        s = s.play(); System.out.println(s);
+    }
+}
+```
+
+```output
+PLAYING LOCKED LOCKED PLAYING PAUSED
+```
+
+**▸ STATE VÀ STRATEGY**
+
+Sơ đồ lớp giống nhau. Khác ở chỗ:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">State</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Strategy</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ai đổi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**bản thân các trạng thái** tự chuyển</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">người dùng chọn từ bên ngoài</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Các lớp biết nhau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thường có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Diễn tả</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đang ở **giai đoạn** nào</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">làm **bằng cách** nào</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ KHI NÀO DÙNG?**
+
+- Hành vi phụ thuộc trạng thái, và có nhiều trạng thái.
+- Nhiều phương thức lặp lại cùng một chuỗi `if` theo trạng thái.
+
+**▸ ⚠️ LƯU Ý**
+
+- Vẽ máy trạng thái ra giấy trước khi viết code.
+- Chỉ có hai trạng thái và một phương thức thì `if` là đủ.

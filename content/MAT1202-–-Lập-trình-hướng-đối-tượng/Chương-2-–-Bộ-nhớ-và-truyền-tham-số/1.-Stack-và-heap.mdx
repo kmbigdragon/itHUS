@@ -1,0 +1,133 @@
+---
+title: "1. Stack và heap"
+author: "Trần Đăng Quang Minh"
+description: "Hai vùng nhớ stack và heap trong Java: cái gì nằm ở đâu, sống bao lâu, so sánh tốc độ, StackOverflowError, OutOfMemoryError và bộ dọn rác."
+---
+
+**▸ BỘ NHỚ CỦA CHƯƠNG TRÌNH**
+
+Khi chạy, chương trình được hệ điều hành cấp một vùng nhớ. Hai phần cần quan tâm nhất:
+
+<Formula title="Stack và heap">
+
+- **Stack:** chứa các **biến địa phương và tham số** của những phương thức đang chạy. Mỗi lần gọi phương thức có một **khung** (stack frame) riêng.
+- **Heap:** chứa mọi **đối tượng** (tạo bằng `new`) và mảng.
+
+</Formula>
+
+**▸ STACK**
+
+Stack hoạt động theo kiểu **vào sau ra trước** (LIFO), giống chồng đĩa:
+- **Gọi** một phương thức: đặt thêm một khung lên đỉnh (push).
+- Phương thức **kết thúc**: bỏ khung trên đỉnh (pop). Mọi biến địa phương trong khung mất luôn.
+- Chỉ khung trên đỉnh là đang chạy, các khung dưới đang chờ.
+
+Stack đầy (thường do đệ quy không dừng) thì Java ném `StackOverflowError`.
+
+**▸ HEAP**
+
+- Đối tượng được tạo **lúc chạy** bằng `new`.
+- Đối tượng sống đến khi **không còn biến nào trỏ tới**. Ra khỏi phương thức thì biến mất, còn đối tượng thì chưa chắc.
+- **Bộ dọn rác** (garbage collector) tự tìm và xóa các đối tượng không còn ai trỏ tới.
+- Heap đầy thì Java ném `OutOfMemoryError`.
+
+JVM chia heap thành **thế hệ trẻ** (đối tượng mới tạo) và **thế hệ già** (đối tượng sống lâu). Đa số đối tượng chết rất sớm, nên dọn thế hệ trẻ thường xuyên thì nhanh và hiệu quả.
+
+**▸ VÍ DỤ**
+
+```java title="PersonBuilder.java"
+class Person {
+    private int id;
+    private String name;
+
+    public Person(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    public String getInfo() { return id + " - " + name; }
+}
+
+public class PersonBuilder {
+    private static Person buildPerson(int id, String name) {
+        return new Person(id, name);
+    }
+
+    public static void main(String[] args) {
+        int id = 23;
+        String name = "John";
+        Person person = null;
+        person = buildPerson(id, name);
+        System.out.println(person.getInfo());
+    }
+}
+```
+
+```output
+23 - John
+```
+
+![Bộ nhớ khi constructor Person đang chạy: ba khung trên stack, đối tượng Person và chuỗi John trên heap](/content/MAT1202/C2/stack-heap.svg)
+
+**Từng bước:**
+- **Bước 1:** `main` có khung chứa `id = 23`, `name` và `person`. `id` chứa thẳng số 23. `name` chứa địa chỉ của chuỗi `"John"` trên heap. `person` là `null`.
+- **Bước 2:** Gọi `buildPerson`: thêm khung mới, `id` và `name` được **chép** sang.
+- **Bước 3:** Gọi constructor `Person`: thêm một khung nữa, có thêm `this` trỏ đến đối tượng vừa tạo trên heap.
+- **Bước 4:** Các phương thức kết thúc, hai khung trên bị bỏ. Đối tượng `Person` vẫn còn, vì địa chỉ của nó đã được trả về và gán cho `person` trong `main`.
+
+**▸ SO SÁNH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Stack</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Heap</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chứa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">biến địa phương, tham số, tham chiếu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đối tượng, mảng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Cấp và thu hồi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tự động khi vào và ra phương thức</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`new`, bộ dọn rác thu hồi</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tốc độ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhanh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chậm hơn</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Kích thước</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhỏ (khoảng 1 MB mỗi luồng)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lớn</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thứ tự</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">LIFO, liên tục</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bất kỳ, có thể bị phân mảnh</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Dùng chung giữa các luồng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không, mỗi luồng một stack</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Lỗi khi đầy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`StackOverflowError`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`OutOfMemoryError`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Vùng nhớ heap **không liên quan** đến cấu trúc dữ liệu heap (cây vun đống).
+- Biến kiểu nguyên thủy không phải lúc nào cũng ở stack. Nếu nó là **thuộc tính của đối tượng** thì nằm trong đối tượng, trên heap.
+- Không ép được bộ dọn rác chạy ngay. `System.gc()` chỉ là gợi ý.

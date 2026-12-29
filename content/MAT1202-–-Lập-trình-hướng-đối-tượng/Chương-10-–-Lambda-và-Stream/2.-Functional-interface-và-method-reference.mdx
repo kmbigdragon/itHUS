@@ -1,0 +1,225 @@
+---
+title: "2. Functional interface và method reference"
+author: "Trần Đăng Quang Minh"
+description: "Functional interface trong Java: Predicate, Function, Consumer, Supplier, Operator, ghép hàm bằng andThen, compose, and, or và bốn dạng method reference."
+---
+
+**▸ FUNCTIONAL INTERFACE**
+
+<Formula title="Functional interface">
+
+Interface có **đúng một phương thức trừu tượng**. Có thể có thêm nhiều phương thức `default` và `static`. Đây là kiểu của lambda.
+
+</Formula>
+
+```java
+@FunctionalInterface                       // nhờ trình biên dịch kiểm tra
+interface Transformer<A, B> { B apply(A a); }
+```
+
+**▸ CÁC INTERFACE CÓ SẴN**
+
+Nằm trong `java.util.function`:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Interface</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phương thức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhận → trả</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dùng để</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Predicate<T>`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`test`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`T` → `boolean`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">kiểm tra điều kiện</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`Function<T, R>`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`apply`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`T` → `R`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">biến đổi</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Consumer<T>`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`accept`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`T` → không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">làm gì đó với giá trị</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`Supplier<T>`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`get`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không → `T`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tạo ra giá trị</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`UnaryOperator<T>`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`apply`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`T` → `T`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">biến đổi cùng kiểu</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`BinaryOperator<T>`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`apply`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hai `T` → `T`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gộp hai giá trị</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`BiFunction<T, U, R>`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`apply`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`T`, `U` → `R`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hàm hai biến</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+![Bốn loại hộp: Predicate cho true false, Function biến đổi, Consumer chỉ nhận, Supplier chỉ cho ra](/content/MAT1202/C10/function.svg)
+
+Có bản riêng cho kiểu nguyên thủy để khỏi đóng hộp: `IntPredicate`, `ToIntFunction`, `IntBinaryOperator`...
+
+```java title="FunctionDemo.java"
+import java.util.function.BinaryOperator;
+import java.util.function.Consumer;
+import java.util.function.Function;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
+
+public class FunctionDemo {
+    public static void main(String[] args) {
+        Predicate<String> empty = String::isEmpty;
+        Predicate<String> isShort = s -> s.length() < 4;
+        System.out.println(empty.negate().and(isShort).test("abc") + " " + empty.or(isShort).test("dài lắm"));
+
+        Function<Integer, Integer> plus1 = x -> x + 1, times2 = x -> x * 2;
+        System.out.println(plus1.andThen(times2).apply(5));     // (5 + 1) * 2
+        System.out.println(plus1.compose(times2).apply(5));     // 5 * 2 + 1
+
+        Consumer<String> print = s -> System.out.print("<" + s + ">");
+        print.andThen(s -> System.out.println(" dài " + s.length())).accept("abc");
+
+        Supplier<Double> half = () -> 0.5;
+        BinaryOperator<Integer> max = (a, b) -> a > b ? a : b;
+        System.out.println(half.get() + " " + max.apply(3, 7));
+    }
+}
+```
+
+```output
+true false
+12
+11
+<abc> dài 3
+0.5 7
+```
+
+`f.andThen(g)` chạy `f` trước. `f.compose(g)` chạy `g` trước.
+
+**▸ METHOD REFERENCE**
+
+Khi lambda chỉ gọi một phương thức có sẵn, viết gọn bằng `::`.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dạng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lambda tương đương</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">phương thức static</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Integer::parseInt`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`s -> Integer.parseInt(s)`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">của một đối tượng cụ thể</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`System.out::println`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`x -> System.out.println(x)`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">của đối tượng truyền vào</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`String::length`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`s -> s.length()`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">constructor</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`ArrayList::new`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`() -> new ArrayList<>()`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+```java title="MethodRef.java"
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+import java.util.function.Supplier;
+
+public class MethodRef {
+    record Point(int x, int y) { }
+
+    public static void main(String[] args) {
+        Function<String, Integer> parse = Integer::parseInt;
+        BiFunction<String, String, Boolean> same = String::equalsIgnoreCase;   // (a, b) -> a.equalsIgnoreCase(b)
+        BiFunction<Integer, Integer, Point> make = Point::new;
+        Supplier<List<String>> list = ArrayList::new;
+
+        System.out.println(parse.apply("12") + 1);
+        System.out.println(same.apply("Java", "JAVA"));
+        System.out.println(make.apply(3, 4) + " " + list.get());
+
+        List<String> names = new ArrayList<>(List.of("chi", "An", "bình"));
+        names.sort(String::compareToIgnoreCase);
+        names.forEach(System.out::println);
+    }
+}
+```
+
+```output
+13
+true
+Point[x=3, y=4] []
+An
+bình
+chi
+```
+
+**▸ HÀM TRẢ VỀ HÀM**
+
+```java title="HigherOrder.java"
+import java.util.function.Function;
+import java.util.function.Predicate;
+
+public class HigherOrder {
+    static Predicate<Integer> greaterThan(int limit) { return x -> x > limit; }
+
+    static <A, B, C> Function<A, C> chain(Function<A, B> f, Function<B, C> g) {
+        return x -> g.apply(f.apply(x));
+    }
+
+    public static void main(String[] args) {
+        System.out.println(greaterThan(10).test(12) + " " + greaterThan(20).test(12));
+        System.out.println(chain(String::length, n -> n * n).apply("java"));
+    }
+}
+```
+
+```output
+true false
+16
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Dạng thứ ba dễ nhầm nhất: với `String::equalsIgnoreCase`, tham số **đầu tiên** là đối tượng nhận lời gọi.
+- Tìm interface có sẵn trước khi tự định nghĩa cái mới.
+- Lambda không ném được ngoại lệ checked nếu interface không khai báo `throws`.

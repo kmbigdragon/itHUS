@@ -1,0 +1,105 @@
+---
+title: "5. Phân tích và thiết kế hướng đối tượng"
+author: "Trần Đăng Quang Minh"
+description: "Quy trình phát triển phần mềm, mô hình thác nước, xoắn ốc, mô hình hướng đối tượng, các bước tìm lớp và quan hệ qua ví dụ hệ thống ngân hàng ATM."
+---
+
+**▸ CÁC BƯỚC LÀM PHẦN MỀM**
+
+- **Phát biểu bài toán:** hiểu đúng yêu cầu.
+- **Phân tích:** tìm các khái niệm quan trọng.
+- **Thiết kế:** quyết định có những lớp nào, quan hệ ra sao.
+- **Cài đặt:** viết code.
+- **Kiểm thử:** kiểm tra đúng yêu cầu chưa.
+- **Bảo trì:** sửa lỗi, thêm chức năng sau khi giao.
+
+**▸ MÔ HÌNH THÁC NƯỚC**
+
+![Mô hình thác nước với các pha nối tiếp và mũi tên quay lui](/content/MAT1202/C3/thac-nuoc.svg)
+
+Làm xong pha này mới sang pha sau: yêu cầu, phân tích, thiết kế, cài đặt, kiểm thử, vận hành và bảo trì.
+
+- **Ưu:** đơn giản, có tài liệu cho từng pha, dễ lập kế hoạch.
+- **Nhược:** khách hàng chỉ thấy sản phẩm ở cuối. Phát hiện sai yêu cầu lúc đó thì sửa rất tốn.
+
+**▸ MÔ HÌNH XOẮN ỐC**
+
+Lặp đi lặp lại nhiều vòng. Mỗi vòng gồm bốn việc:
+- **Lập kế hoạch** cho vòng này.
+- **Phân tích rủi ro:** điều gì dễ thất bại nhất? Làm bản thử (prototype) phần đó trước.
+- **Xây dựng:** thiết kế, viết code, kiểm thử.
+- **Khách hàng đánh giá** rồi góp ý cho vòng sau.
+
+Hợp với dự án lớn, nhiều rủi ro. Nhược điểm: cần người giỏi đánh giá rủi ro, khó ước lượng số vòng.
+
+**▸ MÔ HÌNH HƯỚNG ĐỐI TƯỢNG**
+
+Thêm bước **dùng lại**: sau khi thiết kế, tìm trong thư viện xem đã có lớp nào dùng được. Có thì dùng, chưa có thì viết mới, và viết sao cho cất được vào thư viện. Lớp đã qua nhiều dự án thường ít lỗi hơn.
+
+**▸ VÍ DỤ: HỆ THỐNG NGÂN HÀNG**
+
+**Đề bài.** Thiết kế hệ thống ngân hàng có cả giao dịch viên và máy ATM:
+- Giao dịch viên và ATM đều trả tiền mặt. Mạng ATM dùng chung cho nhiều ngân hàng.
+- Mỗi giao dịch gắn với một tài khoản và được ghi lại.
+- Có nhiều loại tài khoản và nhiều loại giao dịch.
+- Có giao dịch ngoại tệ, phải đổi tiền.
+
+**Bước 1: tìm ứng viên cho lớp.** Gạch chân danh từ: ATM, giao dịch viên, quầy, khách hàng, tiền mặt, mạng ngân hàng, ngân hàng, giao dịch, bản ghi giao dịch, tài khoản, tài khoản tiết kiệm, tài khoản vãng lai, rút tiền, nạp tiền, séc, bộ đổi tiền.
+
+**Bước 2: loại bớt.** Bỏ những từ quá mơ hồ ("phần mềm"), chỉ là một thuộc tính ("tiền mặt" là một con số), hoặc trùng nghĩa.
+
+**Bước 3: thêm lớp mới nảy ra.** Cần lớp cha chung `Account` cho các loại tài khoản, `Transaction` cho các loại giao dịch.
+
+**Bước 4: tìm quan hệ.**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Câu hỏi</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Quan hệ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">A **là một** B?</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">kế thừa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`CurrentAccount` là một `Account`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">A **có** B?</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thuộc tính</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Bank` có nhiều `Account`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">A **dùng** B?</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tham số, biến địa phương</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Transaction` dùng `CurrencyConverter`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Bước 5: thêm chi tiết cho từng lớp.**
+- `Bank`: tên, danh sách tài khoản, loại tiền gốc.
+- `Account`: chủ tài khoản, số tài khoản, số dư, lịch sử giao dịch.
+- `CurrentAccount` là một `Account`, có thêm hạn mức thấu chi.
+- `Transaction`: tài khoản, ngày, số tiền. `Withdrawal` và `Deposit` là hai loại `Transaction`.
+- `Cheque` là một `Withdrawal`, có thêm người nhận.
+
+**Bước 6: vẽ sơ đồ lớp.**
+
+![Sơ đồ lớp hệ thống ngân hàng: Bank chứa Account, Account chứa Transaction, các lớp con kế thừa](/content/MAT1202/C3/ngan-hang.svg)
+
+**▸ KIỂM TRA THIẾT KẾ**
+
+- Mỗi lớp có **một nhiệm vụ** nói được trong một câu không?
+- Đọc to câu "A là một B" có nghe đúng không?
+- Có lớp nào làm quá nhiều việc không?
+- Yêu cầu nào hay thay đổi? Phần đó đã tách riêng chưa?
+
+**▸ ⚠️ LƯU Ý**
+
+- Đừng cố thiết kế đủ mọi thứ ngay lần đầu. Làm phần lõi, viết thử, rồi sửa thiết kế.
+- "Hình vuông là một hình chữ nhật" đúng trong toán, nhưng cho `Square` kế thừa `Rectangle` có thể gây lỗi. Xem nguyên lý Liskov ở [Nguyên lý SOLID](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-11-solid-va-mau-khoi-tao/2-nguyen-ly-solid).

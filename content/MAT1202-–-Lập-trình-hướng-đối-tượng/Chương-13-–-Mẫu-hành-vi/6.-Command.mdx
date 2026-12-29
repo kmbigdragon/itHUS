@@ -1,0 +1,132 @@
+---
+title: "6. Command"
+author: "Trần Đăng Quang Minh"
+description: "Mẫu Command trong Java biến một yêu cầu thành đối tượng để lưu, xếp hàng, hoàn tác, ví dụ điều khiển đèn và trình soạn thảo có undo, redo."
+---
+
+**▸ BÀI TOÁN**
+
+Trình soạn thảo có nút Sao chép, mục menu Sao chép, và phím tắt Ctrl+C. Cả ba làm cùng một việc. Viết code vào từng nút thì chép ba lần. Lại còn muốn **hoàn tác** được.
+
+Giống gọi món ở nhà hàng: phục vụ ghi **phiếu** rồi treo lên. Bếp làm theo phiếu. Người ghi không cần biết nấu.
+
+<Formula title="Command">
+
+Đóng gói một **yêu cầu thành một đối tượng**. Nhờ đó có thể truyền yêu cầu đi, xếp hàng, ghi nhật ký, và hoàn tác.
+
+</Formula>
+
+![Invoker giữ Command, ConcreteCommand gọi Receiver, có execute và undo](/content/MAT1202/C13/command.svg)
+
+**Các vai:**
+- **Command:** interface có `execute()`, có thể thêm `undo()`.
+- **Receiver:** đối tượng làm việc thật (đèn, văn bản).
+- **Invoker:** nơi bấm (nút, điều khiển). Chỉ biết `Command`.
+
+```java title="LightDemo.java"
+class Light {                                              // receiver
+    private final String room;
+    Light(String room) { this.room = room; }
+    void on() { System.out.println("đèn " + room + " sáng"); }
+    void off() { System.out.println("đèn " + room + " tắt"); }
+}
+
+interface Command { void execute(); }
+
+class RemoteControl {                                      // invoker
+    private final Command[] slots = new Command[3];
+    void set(int i, Command c) { slots[i] = c; }
+    void press(int i) { if (slots[i] != null) slots[i].execute(); }
+}
+
+public class LightDemo {
+    public static void main(String[] args) {
+        Light kitchen = new Light("bếp"), bedroom = new Light("phòng ngủ");
+        RemoteControl r = new RemoteControl();
+        r.set(0, kitchen::on);                             // lambda làm command
+        r.set(1, kitchen::off);
+        r.set(2, () -> { kitchen.off(); bedroom.off(); }); // một nút nhiều việc
+        r.press(0);
+        r.press(2);
+    }
+}
+```
+
+```output
+đèn bếp sáng
+đèn bếp tắt
+đèn phòng ngủ tắt
+```
+
+**▸ HOÀN TÁC VÀ LÀM LẠI**
+
+- Mỗi command biết cách **đảo ngược** chính nó.
+- Dùng hai ngăn xếp: `done` chứa lệnh đã làm, `undone` chứa lệnh đã hoàn tác.
+- Làm lệnh mới thì xóa hết `undone`.
+
+```java title="EditorDemo.java"
+import java.util.ArrayDeque;
+import java.util.Deque;
+
+interface Command { void execute(); void undo(); }
+
+class Insert implements Command {
+    private final StringBuilder text;
+    private final int position;
+    private final String s;
+    Insert(StringBuilder text, int position, String s) { this.text = text; this.position = position; this.s = s; }
+    public void execute() { text.insert(position, s); }
+    public void undo() { text.delete(position, position + s.length()); }
+}
+
+class Delete implements Command {
+    private final StringBuilder text;
+    private final int from, to;
+    private String removed;                               // nhớ lại để trả về
+    Delete(StringBuilder text, int from, int to) { this.text = text; this.from = from; this.to = to; }
+    public void execute() { removed = text.substring(from, to); text.delete(from, to); }
+    public void undo() { text.insert(from, removed); }
+}
+
+class History {
+    private final Deque<Command> done = new ArrayDeque<>(), undone = new ArrayDeque<>();
+    void run(Command c) { c.execute(); done.push(c); undone.clear(); }
+    void undo() { if (!done.isEmpty()) { Command c = done.pop(); c.undo(); undone.push(c); } }
+    void redo() { if (!undone.isEmpty()) { Command c = undone.pop(); c.execute(); done.push(c); } }
+}
+
+public class EditorDemo {
+    public static void main(String[] args) {
+        StringBuilder text = new StringBuilder();
+        History h = new History();
+        h.run(new Insert(text, 0, "xin chào"));
+        h.run(new Insert(text, 8, " Java"));
+        h.run(new Delete(text, 0, 4));
+        System.out.println(text);
+        h.undo();
+        System.out.println(text);
+        h.undo();
+        System.out.println(text);
+        h.redo();
+        System.out.println(text);
+    }
+}
+```
+
+```output
+chào Java
+xin chào Java
+xin chào
+xin chào Java
+```
+
+**▸ ỨNG DỤNG**
+
+- Hoàn tác, làm lại.
+- Hàng đợi công việc: `Runnable` đưa cho luồng khác chạy cũng là một Command.
+- Ghi lại các lệnh để chạy lại (macro).
+
+**▸ ⚠️ LƯU Ý**
+
+- Command nên giữ đủ thông tin để hoàn tác **tại thời điểm chạy**, như `removed` ở trên.
+- Chỉ cần gọi một hàm, không cần lưu hay hoàn tác, thì lambda là đủ.

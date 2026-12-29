@@ -1,0 +1,334 @@
+---
+title: "2. Đọc code đoán kết quả"
+author: "Trần Đăng Quang Minh"
+description: "Mười hai bài đọc code Java đoán kết quả về tham chiếu, đa hình, nạp chồng, constructor, static, finally, String, generics và stream, có giải thích."
+---
+
+**▸ CÁCH LÀM**
+
+Với lời gọi phương thức `a.f(x)`, luôn hỏi theo thứ tự:
+- **Bước 1:** kiểu **khai báo** của `a` có phương thức `f` nào khớp? Chốt chữ ký.
+- **Bước 2:** nếu `f` là `static`, `private` hay thuộc tính: dùng luôn bản đó.
+- **Bước 3:** nếu là phương thức thường: tìm bản ghi đè ở lớp của **đối tượng thật**.
+
+Hãy tự đoán trước khi xem kết quả.
+
+**▸ BÀI 1: THAM CHIẾU**
+
+```java title="Q1.java"
+public class Q1 {
+    static void change(int[] a, int x) { a[0] = 9; a = new int[]{7, 7}; a[1] = 8; x = 5; }
+
+    public static void main(String[] args) {
+        int[] a = {1, 2};
+        int x = 3;
+        change(a, x);
+        System.out.println(a[0] + " " + a[1] + " " + x);
+    }
+}
+```
+
+```output
+9 2 3
+```
+
+`a[0] = 9` sửa mảng chung. Sau `a = new ...` thì mọi thay đổi thuộc về mảng khác. `x` chỉ là bản sao.
+
+**▸ BÀI 2: ĐA HÌNH VÀ THUỘC TÍNH**
+
+```java title="Q2.java"
+class A {
+    int x = 1;
+    int get() { return x; }
+    static String s() { return "A"; }
+}
+class B extends A {
+    int x = 2;
+    @Override int get() { return x; }
+    static String s() { return "B"; }
+}
+
+public class Q2 {
+    public static void main(String[] args) {
+        A a = new B();
+        System.out.println(a.x + " " + a.get() + " " + ((B) a).x + " " + a.s());
+    }
+}
+```
+
+```output
+1 2 2 A
+```
+
+Thuộc tính và `static` theo kiểu khai báo `A`. Phương thức `get` theo đối tượng thật `B`, và trong `B` thì `x` là 2.
+
+**▸ BÀI 3: NẠP CHỒNG KẾT HỢP GHI ĐÈ**
+
+```java title="Q3.java"
+class A {
+    void f(Object o) { System.out.print("A-Object "); }
+    void f(String s) { System.out.print("A-String "); }
+}
+class B extends A {
+    @Override void f(Object o) { System.out.print("B-Object "); }
+    void f(Integer i) { System.out.print("B-Integer "); }
+}
+
+public class Q3 {
+    public static void main(String[] args) {
+        A a = new B();
+        B b = new B();
+        Object o = "chữ";
+        a.f(5);
+        b.f(5);
+        a.f("chữ");
+        a.f(o);
+        System.out.println();
+    }
+}
+```
+
+```output
+B-Object B-Integer A-String B-Object 
+```
+
+- `a.f(5)`: lớp `A` không có `f(Integer)`, nên chốt `f(Object)`. Lúc chạy dùng bản của `B`.
+- `b.f(5)`: lớp `B` có `f(Integer)`, cụ thể hơn.
+- `a.f("chữ")`: chốt `f(String)`, `B` không ghi đè nên chạy bản của `A`.
+- `a.f(o)`: kiểu khai báo là `Object`, dù bên trong là chuỗi.
+
+**▸ BÀI 4: THỨ TỰ CONSTRUCTOR**
+
+```java title="Q4.java"
+class Base {
+    { System.out.print("1 "); }
+    Base() { System.out.print("2 "); init(); }
+    void init() { System.out.print("3 "); }
+}
+class Sub extends Base {
+    private int n = 7;
+    { System.out.print("4 "); }
+    Sub() { System.out.print("5 "); }
+    @Override void init() { System.out.print("n=" + n + " "); }
+}
+
+public class Q4 {
+    public static void main(String[] args) {
+        new Sub();
+        System.out.println();
+    }
+}
+```
+
+```output
+1 2 n=0 4 5 
+```
+
+Phần của cha chạy hết trước. `init()` là bản của `Sub`, nhưng lúc đó `n` chưa được gán 7.
+
+**▸ BÀI 5: STATIC DÙNG CHUNG**
+
+```java title="Q5.java"
+class Counter {
+    static int total = 0;
+    int mine = 0;
+    void inc() { total++; mine++; }
+}
+
+public class Q5 {
+    public static void main(String[] args) {
+        Counter a = new Counter(), b = new Counter(), c = a;
+        a.inc(); b.inc(); c.inc();
+        System.out.println(Counter.total + " " + a.mine + " " + b.mine + " " + c.mine);
+    }
+}
+```
+
+```output
+3 2 1 2
+```
+
+`c` và `a` là cùng một đối tượng.
+
+**▸ BÀI 6: CHUỖI**
+
+```java title="Q6.java"
+public class Q6 {
+    public static void main(String[] args) {
+        String a = "ab", b = "a" + "b", c = "a";
+        String d = c + "b";
+        a.concat("c");
+        System.out.println((a == b) + " " + (a == d) + " " + a.equals(d) + " " + a);
+        StringBuilder x = new StringBuilder("ab"), y = x;
+        y.append("c");
+        System.out.println(x + " " + (x == y));
+    }
+}
+```
+
+```output
+true false true ab
+abc true
+```
+
+`"a" + "b"` toàn hằng nên được ghép lúc biên dịch và nằm trong pool. `c + "b"` ghép lúc chạy, tạo đối tượng mới. `concat` không sửa `a`.
+
+**▸ BÀI 7: FINALLY**
+
+```java title="Q7.java"
+public class Q7 {
+    static int f(int x) {
+        try {
+            System.out.print("try ");
+            return 10 / x;
+        } catch (ArithmeticException e) {
+            System.out.print("catch ");
+            return -1;
+        } finally {
+            System.out.print("finally ");
+        }
+    }
+
+    public static void main(String[] args) {
+        System.out.println(f(5));
+        System.out.println(f(0));
+    }
+}
+```
+
+```output
+try finally 2
+try catch finally -1
+```
+
+`finally` chạy **sau khi** đã tính giá trị trả về, nhưng **trước khi** phương thức thật sự kết thúc.
+
+**▸ BÀI 8: PHÉP TOÁN**
+
+```java title="Q8.java"
+public class Q8 {
+    public static void main(String[] args) {
+        int i = 5;
+        int j = i++ + ++i;
+        System.out.println(i + " " + j);
+        System.out.println(7 / 2 + " " + 7 / 2.0 + " " + -7 % 3);
+        System.out.println(1 + 2 + "3" + 4 + 5);
+        System.out.println((char) ('a' + 1) + " " + ('a' + 1));
+        byte b = (byte) 200;
+        System.out.println(b);
+    }
+}
+```
+
+```output
+7 12
+3 3.5 -1
+3345
+b 98
+-56
+```
+
+- `i++` cho 5 (rồi `i` thành 6), `++i` cho 7. Tổng 12.
+- Cộng từ trái sang phải: `1 + 2` là số 3, gặp chuỗi thì từ đó trở đi là nối chuỗi.
+- `200 - 256 = -56`.
+
+**▸ BÀI 9: TẬP HỢP**
+
+```java title="Q9.java"
+import java.util.HashSet;
+import java.util.Set;
+import java.util.TreeSet;
+
+public class Q9 {
+    static class P {
+        final int v;
+        P(int v) { this.v = v; }
+        @Override public boolean equals(Object o) { return o instanceof P p && p.v == v; }
+        // quên hashCode
+    }
+
+    public static void main(String[] args) {
+        P p = new P(1);
+        System.out.println(p.equals(new P(1)));
+        Set<String> t = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+        t.add("Java"); t.add("JAVA"); t.add("c");
+        System.out.println(t);
+        Set<Integer> h = new HashSet<>();
+        for (int i = 0; i < 10; i++) h.add(i % 3);
+        System.out.println(h.size());
+    }
+}
+```
+
+```output
+true
+[c, Java]
+3
+```
+
+`TreeSet` dùng bộ so sánh để xét trùng, nên `"JAVA"` bị coi là trùng với `"Java"`. Lớp `P` quên `hashCode` nên cất vào `HashSet` sẽ sai.
+
+**▸ BÀI 10: STREAM LƯỜI**
+
+```java title="Q10.java"
+import java.util.List;
+import java.util.stream.Stream;
+
+public class Q10 {
+    public static void main(String[] args) {
+        Stream<String> s = List.of("a", "bb", "ccc", "dd").stream()
+                .filter(x -> { System.out.print("f" + x + " "); return x.length() > 1; })
+                .map(x -> { System.out.print("m" + x + " "); return x.toUpperCase(); });
+        System.out.print("| ");
+        System.out.println(s.limit(2).toList());
+    }
+}
+```
+
+```output
+| fa fbb mbb fccc mccc [BB, CCC]
+```
+
+Trước thao tác kết thúc không có gì chạy. Đủ 2 phần tử thì dừng, `"dd"` không được xét.
+
+**▸ BÀI 11: DEFAULT VÀ LỚP CHA**
+
+```java title="Q11.java"
+interface I { default String who() { return "I"; } }
+interface J extends I { default String who() { return "J"; } }
+class Base { public String who() { return "Base"; } }
+class X implements I, J { }
+class Y extends Base implements J { }
+
+public class Q11 {
+    public static void main(String[] args) {
+        System.out.println(new X().who() + " " + new Y().who());
+    }
+}
+```
+
+```output
+J Base
+```
+
+`J` cụ thể hơn `I`. Lớp thắng interface.
+
+**▸ BÀI 12: SỬA LỖI BIÊN DỊCH**
+
+Mỗi dòng sau sai ở đâu?
+
+```java
+abstract class S { abstract void f() { } }                 // (a)
+interface T { void g(); }  class U implements T { void g() { } }   // (b)
+List<Number> a = new ArrayList<Integer>();                 // (c)
+final int x = 1; x++;                                      // (d)
+class V { V(int a) { } }  class W extends V { }            // (e)
+int y; System.out.println(y);                              // (f)
+```
+
+- **(a)** Phương thức trừu tượng không có thân: `abstract void f();`
+- **(b)** `g` trong interface là `public`, lớp cài đặt phải ghi `public void g()`.
+- **(c)** Tham số kiểu phải khớp. Dùng `List<? extends Number>`.
+- **(d)** Biến `final` không đổi được.
+- **(e)** `W` cần constructor gọi `super(...)`.
+- **(f)** Biến địa phương chưa được gán.

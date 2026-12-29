@@ -1,0 +1,200 @@
+---
+title: "2. Nguyên lý SOLID"
+author: "Trần Đăng Quang Minh"
+description: "Năm nguyên lý SOLID trong thiết kế hướng đối tượng: đơn nhiệm, mở đóng, thay thế Liskov, phân tách interface, đảo ngược phụ thuộc, có ví dụ sai và đúng."
+---
+
+**▸ TỔNG QUAN**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chữ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tên</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Một câu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**S**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Single Responsibility</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mỗi lớp chỉ có **một lý do để thay đổi**</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">**O**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Open/Closed</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**mở** để mở rộng, **đóng** với sửa đổi</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**L**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Liskov Substitution</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lớp con thay được lớp cha mà chương trình vẫn đúng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">**I**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Interface Segregation</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhiều interface nhỏ tốt hơn một interface to</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**D**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dependency Inversion</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phụ thuộc vào **trừu tượng**, không phụ thuộc lớp cụ thể</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ S: ĐƠN NHIỆM**
+
+```java
+// Sai: ba lý do để sửa lớp này
+class Invoice {
+    double total() { ... }          // đổi cách tính thuế
+    void print() { ... }            // đổi mẫu in
+    void saveToDatabase() { ... }   // đổi cơ sở dữ liệu
+}
+
+// Đúng
+class Invoice { double total() { ... } }
+class InvoicePrinter { void print(Invoice i) { ... } }
+class InvoiceRepository { void save(Invoice i) { ... } }
+```
+
+**▸ O: MỞ VÀ ĐÓNG**
+
+Thêm chức năng bằng cách **viết thêm lớp mới**, không sửa code cũ đang chạy tốt.
+
+```java title="OpenClosed.java"
+import java.util.List;
+
+interface Discount { double apply(double price); }
+
+class NoDiscount implements Discount { public double apply(double p) { return p; } }
+class Percent implements Discount {
+    private final double rate;
+    Percent(double rate) { this.rate = rate; }
+    public double apply(double p) { return p * (1 - rate); }
+}
+class Minus implements Discount {                    // thêm sau, không sửa gì ở trên
+    private final double amount;
+    Minus(double amount) { this.amount = amount; }
+    public double apply(double p) { return Math.max(0, p - amount); }
+}
+
+public class OpenClosed {
+    static double checkout(double price, List<Discount> discounts) {
+        for (Discount d : discounts) price = d.apply(price);
+        return price;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(checkout(200, List.of(new NoDiscount())));
+        System.out.println(checkout(200, List.of(new Percent(0.5), new Minus(30))));
+    }
+}
+```
+
+```output
+200.0
+70.0
+```
+
+Cách sai là một chuỗi `if (type.equals("percent")) ... else if ...`, mỗi loại mới lại phải mở ra sửa.
+
+**▸ L: THAY THẾ LISKOV**
+
+Lớp con phải giữ mọi điều lớp cha đã hứa. Ví dụ kinh điển: hình vuông kế thừa hình chữ nhật.
+
+```java title="Liskov.java"
+class Rectangle {
+    protected int width, height;
+    void setWidth(int w)  { width = w; }
+    void setHeight(int h) { height = h; }
+    int area() { return width * height; }
+}
+
+class Square extends Rectangle {
+    @Override void setWidth(int w)  { width = height = w; }     // giữ cho vuông
+    @Override void setHeight(int h) { width = height = h; }
+}
+
+public class Liskov {
+    static void test(Rectangle r) {
+        r.setWidth(5);
+        r.setHeight(4);
+        System.out.println(r.getClass().getSimpleName() + ": mong 20, được " + r.area());
+    }
+
+    public static void main(String[] args) {
+        test(new Rectangle());
+        test(new Square());
+    }
+}
+```
+
+```output
+Rectangle: mong 20, được 20
+Square: mong 20, được 16
+```
+
+Lớp cha ngầm hứa "đổi chiều cao không ảnh hưởng chiều rộng". `Square` phá lời hứa đó.
+
+**Cách sửa:** không cho kế thừa. Cả hai cùng cài đặt `Shape` có `area()`, và để bất biến.
+
+**Dấu hiệu vi phạm:** lớp con ném `UnsupportedOperationException`, hoặc code phải hỏi `instanceof` để xử lý riêng một lớp con.
+
+**▸ I: PHÂN TÁCH INTERFACE**
+
+```java
+// Sai: máy in thường phải viết cả fax() và scan()
+interface Machine { void print(); void scan(); void fax(); }
+
+// Đúng: ai làm được gì thì nhận cái đó
+interface Printer { void print(); }
+interface Scanner { void scan(); }
+class SimplePrinter implements Printer { ... }
+class OfficeMachine implements Printer, Scanner { ... }
+```
+
+**▸ D: ĐẢO NGƯỢC PHỤ THUỘC**
+
+Module cấp cao (nghiệp vụ) không nên phụ thuộc module cấp thấp (cơ sở dữ liệu, email). **Cả hai** phụ thuộc vào interface.
+
+![Trước: OrderService trỏ thẳng MySqlDatabase. Sau: OrderService trỏ tới interface Storage, MySqlDatabase cài đặt Storage](/content/MAT1202/C11/dip.svg)
+
+```java title="DipDemo.java"
+interface MessageSender { void send(String to, String text); }
+
+class EmailSender implements MessageSender {
+    @Override public void send(String to, String text) { System.out.println("email tới " + to + ": " + text); }
+}
+class SmsSender implements MessageSender {
+    @Override public void send(String to, String text) { System.out.println("sms tới " + to + ": " + text); }
+}
+
+class OrderService {
+    private final MessageSender sender;                       // chỉ biết interface
+    OrderService(MessageSender sender) { this.sender = sender; }   // nhận từ bên ngoài
+    void placeOrder(String customer) { sender.send(customer, "đã nhận đơn"); }
+}
+
+public class DipDemo {
+    public static void main(String[] args) {
+        new OrderService(new EmailSender()).placeOrder("An");
+        new OrderService(new SmsSender()).placeOrder("Bình");
+    }
+}
+```
+
+```output
+email tới An: đã nhận đơn
+sms tới Bình: đã nhận đơn
+```
+
+Đưa đối tượng cần dùng vào qua constructor gọi là **tiêm phụ thuộc** (dependency injection). Khi kiểm thử, truyền vào một `MessageSender` giả.
+
+**▸ ⚠️ LƯU Ý**
+
+- SOLID là hướng dẫn, không phải luật. Chia quá nhỏ cũng làm code khó đọc.
+- Bắt đầu từ code đơn giản. Khi thấy một chỗ **phải sửa lần thứ hai** vì cùng một lý do thì mới tách.

@@ -1,0 +1,173 @@
+---
+title: "1. Kế thừa"
+author: "Trần Đăng Quang Minh"
+description: "Kế thừa trong Java với extends, lớp cha và lớp con, cái gì được kế thừa, private và protected, quan hệ là một và quan hệ có một, cây kế thừa."
+---
+
+**▸ KẾ THỪA LÀ GÌ?**
+
+<Formula title="Kế thừa">
+
+**Kế thừa** (inheritance): lớp con (subclass) có sẵn thuộc tính và phương thức của lớp cha (superclass), rồi **thêm** hoặc **sửa** những gì cần khác. Trong Java dùng từ khóa `extends`.
+
+</Formula>
+
+**Bài toán.** Có lớp `Person` với tên và địa chỉ. Cần thêm `Student` và `Teacher`. Hai lớp này cũng có tên và địa chỉ. Chép lại thì sửa một chỗ phải sửa ba nơi. Kế thừa thì phần chung chỉ viết một lần.
+
+```java title="School.java"
+class Person {
+    private String name;
+    private String address;
+
+    public Person(String name, String address) {
+        this.name = name;
+        this.address = address;
+    }
+
+    public String getName() { return name; }
+    public String getAddress() { return address; }
+    public void setAddress(String address) { this.address = address; }
+}
+
+class Student extends Person {
+    private double gpa;                          // thêm thuộc tính
+
+    public Student(String name, String address, double gpa) {
+        super(name, address);                    // khởi tạo phần của cha
+        this.gpa = gpa;
+    }
+
+    public boolean isGood() { return gpa >= 3.2; }   // thêm phương thức
+}
+
+class Teacher extends Person {
+    private String subject;
+
+    public Teacher(String name, String address, String subject) {
+        super(name, address);
+        this.subject = subject;
+    }
+
+    public String getSubject() { return subject; }
+}
+
+public class School {
+    public static void main(String[] args) {
+        Student s = new Student("An", "Hà Nội", 3.5);
+        Teacher t = new Teacher("Bình", "Huế", "Toán");
+        s.setAddress("Đà Nẵng");                 // phương thức của Person
+        System.out.println(s.getName() + ", " + s.getAddress() + ", " + s.isGood());
+        System.out.println(t.getName() + ", " + t.getSubject());
+    }
+}
+```
+
+```output
+An, Đà Nẵng, true
+Bình, Toán
+```
+
+![Sơ đồ lớp: Student và Teacher kế thừa Person, mũi tên tam giác rỗng chỉ về lớp cha](/content/MAT1202/C5/ke-thua.svg)
+
+**▸ LỚP CON NHẬN ĐƯỢC GÌ?**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thành phần của lớp cha</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lớp con</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`public`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dùng được</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`protected`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dùng được, kể cả khi khác package</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">mặc định</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dùng được nếu cùng package</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`private`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**có trong đối tượng** nhưng không truy cập thẳng được, phải qua getter</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">constructor</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không kế thừa, phải gọi bằng `super(...)`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Đối tượng `Student` vẫn chứa `name`. Nhưng trong lớp `Student` viết `name` thì lỗi biên dịch, phải viết `getName()`.
+
+**▸ LÀ MỘT HAY CÓ MỘT?**
+
+- **Là một** (is-a): dùng kế thừa. Sinh viên **là một** người.
+- **Có một** (has-a): dùng thuộc tính (hợp thành, composition). Ô tô **có một** động cơ.
+
+```java
+class Engine { void start() { } }
+
+class Car {                           // đúng: Car có một Engine
+    private final Engine engine = new Engine();
+    void start() { engine.start(); }  // chuyển việc cho engine
+}
+```
+
+Viết `class Car extends Engine` thì chạy được, nhưng nói rằng "ô tô là một động cơ" là vô lý.
+
+**▸ KẾ THỪA NHIỀU TẦNG**
+
+- Mỗi lớp trong Java chỉ có **một** lớp cha trực tiếp. Không có đa kế thừa lớp.
+- Một lớp có bao nhiêu lớp con cũng được.
+- Chuỗi kế thừa dài tùy ý: `Object` → `Person` → `Student` → `GraduateStudent`. Thực tế nên giữ dưới 3, 4 tầng.
+- Lớp không ghi `extends` thì tự kế thừa [Object](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-5-ke-thua-va-da-hinh/4-lop-object).
+
+**▸ KẾ THỪA HAY HỢP THÀNH?**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kế thừa</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hợp thành</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Quan hệ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">là một</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có một</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Gắn kết với lớp kia</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chặt, thấy cả chi tiết bên trong</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lỏng, chỉ qua phương thức `public`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đổi lúc chạy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được, gán đối tượng khác</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Dùng nhiều lớp cùng lúc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Khi phân vân, **chọn hợp thành**. Kế thừa chỉ khi lớp con thật sự thay được vào mọi chỗ của lớp cha.
+
+**▸ ⚠️ LƯU Ý**
+
+- Sửa lớp cha ảnh hưởng mọi lớp con. Lớp cha nên ổn định.
+- Đừng để thuộc tính `protected` chỉ để lớp con viết ngắn hơn. Giữ `private` rồi cho getter thì an toàn hơn.

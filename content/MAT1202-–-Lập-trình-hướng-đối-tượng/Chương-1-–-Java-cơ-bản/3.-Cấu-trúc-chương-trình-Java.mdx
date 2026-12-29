@@ -1,0 +1,180 @@
+---
+title: "3. Cấu trúc chương trình Java"
+author: "Trần Đăng Quang Minh"
+description: "Chương trình HelloWorld từng dòng, các phần package, import, class, hàm main, chú thích và javadoc, quy tắc đặt tên trong Java và lỗi hay gặp."
+---
+
+**▸ CHƯƠNG TRÌNH ĐẦU TIÊN**
+
+```java title="HelloWorld.java"
+public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Xin chào!");
+    }
+}
+```
+
+```output
+Xin chào!
+```
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phần</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ý nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`public class HelloWorld`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khai báo lớp tên `HelloWorld`, file phải tên `HelloWorld.java`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`main`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nơi chương trình bắt đầu chạy</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`public`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">JVM ở ngoài lớp gọi được</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`static`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gọi được mà không cần tạo đối tượng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`void`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không trả về giá trị</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`String[] args`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">các tham số gõ thêm trên dòng lệnh</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`System.out.println`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">in ra màn hình rồi xuống dòng</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ THỨ TỰ CÁC PHẦN TRONG FILE**
+
+```java title="Circle.java"
+// 1. Khai báo package (nếu có) phải ở dòng lệnh đầu tiên, ví dụ:
+// package vn.hus.shape;
+
+// 2. Các lệnh import
+import java.util.Locale;
+
+// 3. Khai báo lớp
+/** Hình tròn với bán kính cho trước. */
+public class Circle {
+    // 3a. Biến của lớp và của đối tượng
+    private static final double PI = 3.14159;
+    private double radius;
+
+    // 3b. Constructor
+    public Circle(double radius) {
+        this.radius = radius;
+    }
+
+    // 3c. Phương thức
+    public double getArea() {
+        return PI * radius * radius;
+    }
+
+    // 3d. main (không bắt buộc ở mọi lớp)
+    public static void main(String[] args) {
+        Circle c = new Circle(2);
+        System.out.printf(Locale.US, "Diện tích: %.2f%n", c.getArea());
+    }
+}
+```
+
+```output
+Diện tích: 12.57
+```
+
+Thứ tự `package`, `import`, `class` là **bắt buộc**. Thứ tự bên trong lớp là quy ước để dễ đọc.
+
+**▸ CHÚ THÍCH**
+
+```java
+// Chú thích một dòng
+
+/* Chú thích
+   nhiều dòng */
+
+/**
+ * Javadoc: chú thích cho người dùng lớp này.
+ * @param a số thứ nhất
+ * @param b số thứ hai
+ * @return ước chung lớn nhất của a và b
+ */
+public static int gcd(int a, int b) { ... }
+```
+
+Lệnh `javadoc` đọc các chú thích `/** */` và tạo trang tài liệu HTML. Tài liệu của thư viện Java được tạo theo cách này.
+
+**▸ QUY TẮC ĐẶT TÊN**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Loại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Quy ước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Lớp, interface</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">danh từ, viết hoa chữ đầu mỗi từ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`BankAccount`, `Movable`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Phương thức</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">động từ, chữ đầu viết thường</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`getBalance`, `deposit`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Biến</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">danh từ, chữ đầu viết thường</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`firstName`, `count`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hằng số</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">viết hoa hết, nối bằng gạch dưới</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`MAX_VALUE`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Package</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">viết thường hết</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`vn.hus.shape`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Luật bắt buộc:** tên gồm chữ cái, chữ số, `_`, `$`, không bắt đầu bằng chữ số, không trùng từ khóa (`class`, `int`, `new`, ...), phân biệt chữ hoa và chữ thường.
+
+**▸ NHẬP DỮ LIỆU TỪ BÀN PHÍM**
+
+```java
+import java.util.Scanner;
+
+Scanner in = new Scanner(System.in);
+int n = in.nextInt();          // đọc một số nguyên
+double x = in.nextDouble();    // đọc một số thực
+in.nextLine();                 // bỏ ký tự xuống dòng còn lại
+String name = in.nextLine();   // đọc cả dòng
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Tên lớp `public` phải **trùng tên file**, kể cả chữ hoa. Mỗi file có nhiều nhất một lớp `public`.
+- Mỗi lệnh kết thúc bằng `;`. Khối lệnh nằm trong `{ }`.
+- Sau `nextInt()` mà gọi ngay `nextLine()` sẽ nhận được dòng rỗng. Phải gọi `nextLine()` thêm một lần như trên.

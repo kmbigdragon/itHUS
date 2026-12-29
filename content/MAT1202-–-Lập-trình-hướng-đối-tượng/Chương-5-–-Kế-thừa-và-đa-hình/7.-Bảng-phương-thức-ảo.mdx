@@ -1,0 +1,151 @@
+---
+title: "7. Bảng phương thức ảo"
+author: "Trần Đăng Quang Minh"
+description: "Bên trong đa hình: bảng phương thức ảo, C++ thêm con trỏ vptr ẩn, JVM tra bảng phương thức qua lớp của đối tượng, các lệnh gọi và chi phí."
+---
+
+**▸ CÂU HỎI**
+
+```java
+Shape s = getShape();     // không biết trước là hình gì
+s.area();                 // máy làm sao biết phải nhảy đến đâu?
+```
+
+Trình biên dịch không biết `s` là hình gì. Vậy phải có cách tìm **lúc chạy**, và tìm nhanh.
+
+**▸ BẢNG PHƯƠNG THỨC**
+
+Mỗi **lớp** có một bảng ghi địa chỉ code của từng phương thức. Mỗi **đối tượng** giữ một con trỏ đến thông tin của lớp mình.
+
+```java
+class Shape {
+    double area() { ... }
+    String name() { ... }
+}
+class Circle extends Shape {
+    @Override double area() { ... }     // ghi đè
+    double radius() { ... }             // thêm mới
+}
+```
+
+![Đối tượng Circle trỏ đến bảng phương thức của lớp Circle, ô area trỏ bản mới, ô name trỏ bản của Shape](/content/MAT1202/C5/vtable.svg)
+
+**Cách lập bảng cho lớp con:**
+- **Bước 1:** chép bảng của lớp cha, **giữ nguyên vị trí** từng ô.
+- **Bước 2:** phương thức nào được ghi đè thì thay địa chỉ trong ô đó.
+- **Bước 3:** phương thức mới thì thêm ô ở cuối.
+
+Vì `area` luôn ở cùng một vị trí trong bảng của mọi lớp con, lời gọi `s.area()` được dịch thành: *"theo con trỏ của đối tượng đến bảng, lấy ô của `area`, nhảy đến đó"*. Không cần `if`, không cần tìm theo tên.
+
+**▸ TRONG C++**
+
+- Phương thức mặc định là liên kết **tĩnh**. Muốn đa hình phải ghi `virtual`.
+- Lớp có phương thức `virtual` thì mỗi đối tượng có thêm một con trỏ ẩn `vptr` trỏ đến bảng `vtable`.
+
+```cpp
+class Shape {
+public:
+    virtual double area() { return 0; }   // có virtual: liên kết động
+    void print() { }                      // không virtual: liên kết tĩnh
+};
+```
+
+Có thể hình dung trình biên dịch đổi `s->area()` thành `s->vptr[0](s)`: lấy hàm ở ô 0 của bảng rồi truyền chính `s` vào làm `this`.
+
+**▸ TRONG JAVA**
+
+- Mọi phương thức thường đều là "virtual", không phải ghi gì. Muốn cấm ghi đè thì dùng `final`.
+- Mỗi đối tượng trên heap có phần đầu (header) chứa con trỏ đến thông tin lớp. Bảng phương thức nằm ở đó.
+
+Trong bytecode có nhiều lệnh gọi khác nhau:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lệnh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dùng cho</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Liên kết</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`invokestatic`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phương thức `static`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tĩnh</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`invokespecial`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">constructor, `super.method()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tĩnh</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`invokevirtual`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phương thức thường của lớp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">động</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`invokeinterface`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gọi qua interface</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">động</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`invokedynamic`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lambda</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thiết lập ở lần chạy đầu</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Xem được bằng `javap -c TenLop`.
+
+**▸ CÓ CHẬM KHÔNG?**
+
+- Tốn thêm vài lần đọc bộ nhớ, rất nhỏ.
+- JVM còn tối ưu: nếu thấy một chỗ gọi luôn gặp cùng một lớp thì gọi thẳng, thậm chí chép luôn thân phương thức vào.
+
+**Đừng tránh đa hình vì sợ chậm.**
+
+**▸ TỰ LÀM BẢNG PHƯƠNG THỨC**
+
+Để thấy rõ ý tưởng, thử mô phỏng bằng mảng các hàm:
+
+```java title="VTable.java"
+import java.util.function.Function;
+
+public class VTable {
+    static final int AREA = 0, NAME = 1;         // vị trí cố định trong bảng
+
+    record Obj(Function<Obj, Object>[] table, double[] data) {
+        Object call(int slot) { return table[slot].apply(this); }   // s->vptr[slot](s)
+    }
+
+    @SuppressWarnings("unchecked")
+    public static void main(String[] args) {
+        Function<Obj, Object>[] shape = new Function[] {
+            (Function<Obj, Object>) self -> 0.0,
+            (Function<Obj, Object>) self -> "Hình"
+        };
+        Function<Obj, Object>[] square = shape.clone();              // chép bảng cha
+        square[AREA] = self -> self.data()[0] * self.data()[0];      // ghi đè một ô
+
+        Obj a = new Obj(shape, new double[0]);
+        Obj b = new Obj(square, new double[]{5});
+        System.out.println(a.call(NAME) + " " + a.call(AREA));
+        System.out.println(b.call(NAME) + " " + b.call(AREA));
+    }
+}
+```
+
+```output
+Hình 0.0
+Hình 25.0
+```
+
+`b` không ghi đè `NAME` nên vẫn dùng bản của cha.
+
+**▸ ⚠️ LƯU Ý**
+
+- Bảng thuộc về **lớp**, mỗi lớp một bảng. Đối tượng chỉ giữ con trỏ.
+- Ép kiểu lên không đổi con trỏ này. Vì vậy `Shape s = new Circle(1)` vẫn chạy `area` của `Circle`.

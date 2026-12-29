@@ -1,0 +1,197 @@
+---
+title: "5. Thao tác kết thúc và Collectors"
+author: "Trần Đăng Quang Minh"
+description: "Thao tác kết thúc của stream: forEach, reduce, collect, count, match, find; Collectors gom nhóm groupingBy, partitioningBy, toMap, joining, thống kê."
+---
+
+**▸ CÁC THAO TÁC KẾT THÚC**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thao tác</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trả về</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ngắt sớm?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`forEach(việc)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`count()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`long`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`min(cmp)`, `max(cmp)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Optional](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-10-lambda-va-stream/6-optional)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`anyMatch`, `allMatch`, `noneMatch`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`boolean`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**có**</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`findFirst()`, `findAny()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Optional`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**có**</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`reduce(...)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một giá trị</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`toList()`, `collect(...)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tập hợp hoặc giá trị gom</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ REDUCE**
+
+`reduce` gộp dần các phần tử thành một: bắt đầu từ giá trị đầu, mỗi bước gộp với phần tử tiếp theo.
+
+![reduce cộng dồn 4, 5, 3, 9 từ giá trị đầu 0: 4, 9, 12, 21](/content/MAT1202/C10/reduce.svg)
+
+```java title="ReduceDemo.java"
+import java.util.List;
+import java.util.stream.IntStream;
+
+public class ReduceDemo {
+    public static void main(String[] args) {
+        List<Integer> a = List.of(4, 5, 3, 9);
+        System.out.println(a.stream().reduce(0, (x, y) -> x + y));
+        System.out.println(a.stream().reduce(1, (x, y) -> x * y));
+        System.out.println(a.stream().reduce(Integer::max));            // không có giá trị đầu: Optional
+        System.out.println(IntStream.rangeClosed(1, 5).reduce(1, (x, y) -> x * y));
+
+        System.out.println(a.stream().anyMatch(x -> x > 8) + " " + a.stream().allMatch(x -> x > 3)
+                + " " + a.stream().noneMatch(x -> x < 0));
+        System.out.println(a.stream().mapToInt(Integer::intValue).summaryStatistics());
+    }
+}
+```
+
+```output
+21
+540
+Optional[9]
+120
+true false true
+IntSummaryStatistics{count=4, sum=21, min=3, average=5.250000, max=9}
+```
+
+Hàm gộp phải có tính **kết hợp**: `(a + b) + c = a + (b + c)`. Phép trừ thì không, nên không dùng được với stream song song.
+
+**▸ COLLECT VÀ COLLECTORS**
+
+```java title="CollectorsDemo.java"
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.stream.Collectors;
+
+public class CollectorsDemo {
+    record Student(String name, String major, double gpa) { }
+
+    public static void main(String[] args) {
+        List<Student> list = List.of(
+                new Student("An", "Toán", 3.6), new Student("Bình", "Tin", 3.0),
+                new Student("Chi", "Tin", 3.8), new Student("Dũng", "Toán", 2.4),
+                new Student("Em", "Lý", 3.2));
+
+        System.out.println(list.stream().map(Student::name).collect(Collectors.joining(", ", "[", "]")));
+
+        // Gom nhóm
+        Map<String, List<String>> names = list.stream().collect(Collectors.groupingBy(
+                Student::major, TreeMap::new, Collectors.mapping(Student::name, Collectors.toList())));
+        System.out.println(names);
+
+        // Gom nhóm rồi đếm, tính trung bình
+        Map<String, Long> count = list.stream().collect(Collectors.groupingBy(
+                Student::major, TreeMap::new, Collectors.counting()));
+        Map<String, Double> average = list.stream().collect(Collectors.groupingBy(
+                Student::major, TreeMap::new, Collectors.averagingDouble(Student::gpa)));
+        System.out.println(count + " " + average);
+
+        // Chia đôi theo điều kiện
+        System.out.println(list.stream().collect(Collectors.partitioningBy(
+                s -> s.gpa() >= 3.2, Collectors.mapping(Student::name, Collectors.toList()))));
+
+        // Thành Map
+        Map<String, Double> gpa = list.stream().collect(
+                Collectors.toMap(Student::name, Student::gpa, (x, y) -> x, TreeMap::new));
+        System.out.println(gpa);
+    }
+}
+```
+
+```output
+[An, Bình, Chi, Dũng, Em]
+{Lý=[Em], Tin=[Bình, Chi], Toán=[An, Dũng]}
+{Lý=1, Tin=2, Toán=2} {Lý=3.2, Tin=3.4, Toán=3.0}
+{false=[Bình, Dũng], true=[An, Chi, Em]}
+{An=3.6, Bình=3.0, Chi=3.8, Dũng=2.4, Em=3.2}
+```
+
+![groupingBy chia năm sinh viên vào ba nhóm theo ngành rồi áp dụng collector thứ hai cho mỗi nhóm](/content/MAT1202/C10/grouping.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Collector</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết quả</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`toList()`, `toSet()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">danh sách, tập hợp</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`joining(ngăn cách)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một chuỗi</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`groupingBy(khóa)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Map` từ khóa đến danh sách</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`groupingBy(khóa, collector)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Map` từ khóa đến kết quả gom của nhóm</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`partitioningBy(điều kiện)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Map` với hai khóa `true`, `false`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`toMap(khóa, giá trị)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Map`; trùng khóa thì **lỗi** nếu không cho hàm gộp</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`counting()`, `summingInt`, `averagingDouble`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thống kê</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ REDUCE HAY COLLECT?**
+
+- `reduce`: gộp thành **một giá trị bất biến**: tổng, tích, lớn nhất.
+- `collect`: đổ vào **một vật chứa sửa được**: danh sách, map, `StringBuilder`.
+
+**▸ ⚠️ LƯU Ý**
+
+- `stream.toList()` cho danh sách **không sửa được**. Cần sửa thì `collect(Collectors.toCollection(ArrayList::new))`.
+- `groupingBy` mặc định cho `HashMap`, thứ tự nhóm không xác định. Truyền `TreeMap::new` nếu cần sắp.
+- `allMatch` trên stream rỗng cho `true`, `anyMatch` cho `false`.

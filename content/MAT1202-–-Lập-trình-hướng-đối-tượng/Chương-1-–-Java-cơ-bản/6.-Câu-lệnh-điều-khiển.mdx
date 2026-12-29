@@ -1,0 +1,189 @@
+---
+title: "6. Câu lệnh điều khiển"
+author: "Trần Đăng Quang Minh"
+description: "Câu lệnh rẽ nhánh if, switch và vòng lặp while, do while, for, for-each trong Java, lệnh break, continue, nhãn và ví dụ chạy thật."
+---
+
+**▸ RẼ NHÁNH**
+
+```java title="Grade.java"
+public class Grade {
+    static String classify(double score) {
+        if (score >= 8.5) {
+            return "A";
+        } else if (score >= 7.0) {
+            return "B";
+        } else if (score >= 5.5) {
+            return "C";
+        } else if (score >= 4.0) {
+            return "D";
+        } else {
+            return "F";
+        }
+    }
+
+    static int daysInMonth(int month) {
+        switch (month) {
+            case 2:
+                return 28;
+            case 4: case 6: case 9: case 11:
+                return 30;
+            default:
+                return 31;
+        }
+    }
+
+    // Kiểu switch mới (Java 14): không cần break, trả về giá trị
+    static String kind(int day) {
+        return switch (day) {
+            case 6, 7 -> "cuối tuần";
+            default -> "ngày thường";
+        };
+    }
+
+    public static void main(String[] args) {
+        System.out.println(classify(7.8));
+        System.out.println(daysInMonth(9));
+        System.out.println(kind(7));
+    }
+}
+```
+
+```output
+B
+30
+cuối tuần
+```
+
+**Quên `break` trong `switch` kiểu cũ** thì chương trình chạy tiếp xuống các `case` dưới cho đến khi gặp `break` hoặc hết `switch`.
+
+**▸ VÒNG LẶP**
+
+![Sơ đồ khối của while, do while và for](/content/MAT1202/C1/vong-lap.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Vòng lặp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kiểm tra điều kiện</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số lần chạy ít nhất</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dùng khi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`while`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trước</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chưa biết trước số lần</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`do ... while`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phải làm ít nhất một lần, ví dụ hỏi nhập lại</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`for`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trước</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">biết trước số lần</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`for` mỗi phần tử</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tự động</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">duyệt hết mảng hoặc tập hợp</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+```java title="Loops.java"
+public class Loops {
+    public static void main(String[] args) {
+        // while: tổng các chữ số
+        int n = 2026, sum = 0;
+        while (n > 0) {
+            sum += n % 10;
+            n /= 10;
+        }
+        System.out.println("Tổng chữ số: " + sum);
+
+        // do while: số lần chia đôi
+        int x = 100, steps = 0;
+        do {
+            x /= 2;
+            steps++;
+        } while (x > 0);
+        System.out.println("Số lần chia đôi: " + steps);
+
+        // for: in tam giác
+        for (int i = 1; i <= 3; i++) {
+            for (int j = 1; j <= i; j++) {
+                System.out.print("* ");
+            }
+            System.out.println();
+        }
+
+        // for-each: duyệt mảng
+        int[] a = {3, 1, 4};
+        for (int v : a) {
+            System.out.print(v + " ");
+        }
+        System.out.println();
+    }
+}
+```
+
+```output
+Tổng chữ số: 10
+Số lần chia đôi: 7
+* 
+* * 
+* * * 
+3 1 4 
+```
+
+**▸ BREAK VÀ CONTINUE**
+
+- `break`: thoát hẳn vòng lặp **trong cùng** đang chứa nó.
+- `continue`: bỏ phần còn lại của lần lặp này, sang lần lặp tiếp.
+- Muốn thoát vòng ngoài thì đặt **nhãn**:
+
+```java title="Labels.java"
+public class Labels {
+    public static void main(String[] args) {
+        // Tìm cặp (i, j) đầu tiên có i * j = 42
+        search:
+        for (int i = 2; i < 10; i++) {
+            for (int j = 2; j < 10; j++) {
+                if (i * j == 42) {
+                    System.out.println(i + " x " + j);
+                    break search;
+                }
+            }
+        }
+
+        // In các số không chia hết cho 3
+        for (int i = 1; i <= 10; i++) {
+            if (i % 3 == 0) continue;
+            System.out.print(i + " ");
+        }
+        System.out.println();
+    }
+}
+```
+
+```output
+6 x 7
+1 2 4 5 7 8 10 
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Đừng đặt `;` ngay sau `for (...)` hoặc `while (...)`: thân vòng lặp sẽ rỗng.
+- Điều kiện của `if` phải là `boolean`. `if (x = 5)` không biên dịch được, nhờ vậy tránh được lỗi hay gặp ở C.
+- Luôn kiểm tra vòng lặp có **dừng** không: điều kiện phải thay đổi sau mỗi lần lặp.
+- `for`-mỗi-phần-tử không sửa được phần tử của mảng kiểu nguyên thủy, vì `v` chỉ là bản sao.

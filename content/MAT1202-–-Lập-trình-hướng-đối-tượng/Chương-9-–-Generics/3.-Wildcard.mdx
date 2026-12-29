@@ -1,0 +1,147 @@
+---
+title: "3. Wildcard"
+author: "Trần Đăng Quang Minh"
+description: "Vì sao List Integer không phải là con của List Number, ký tự đại diện trong generics, extends để đọc, super để ghi, quy tắc PECS và ví dụ copy."
+---
+
+**▸ GENERICS KHÔNG KẾ THỪA THEO THAM SỐ KIỂU**
+
+`Integer` là con của `Number`, nhưng `List<Integer>` **không** là con của `List<Number>`.
+
+```java
+List<Integer> ints = new ArrayList<>();
+List<Number> nums = ints;       // lỗi biên dịch. Giả sử được thì:
+nums.add(3.14);                 // bỏ số thực vào danh sách số nguyên
+int x = ints.get(0);            // hỏng
+```
+
+Vì vậy phương thức nhận `List<Number>` không nhận được `List<Integer>`. **Ký tự đại diện** `?` (wildcard) giải quyết chuyện này.
+
+![List Integer không nằm dưới List Number, nhưng cả hai đều nằm dưới List của kiểu chưa biết mở rộng Number](/content/MAT1202/C9/wildcard.svg)
+
+**▸ BA LOẠI WILDCARD**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Viết</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩa</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đọc ra kiểu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ghi vào</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`List<? extends Number>`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">danh sách của **một kiểu con nào đó** của `Number`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Number`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không (chỉ `null`)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`List<? super Integer>`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">danh sách của `Integer` hoặc **cha** của nó</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Object`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Integer`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`List<?>`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">danh sách của kiểu chưa biết</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Object`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không (chỉ `null`)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+```java title="WildcardDemo.java"
+import java.util.ArrayList;
+import java.util.List;
+
+public class WildcardDemo {
+    static double sum(List<? extends Number> list) {      // chỉ đọc
+        double s = 0;
+        for (Number n : list) s += n.doubleValue();
+        // list.add(1);                                   // lỗi: có thể là List<Double>
+        return s;
+    }
+
+    static void fill(List<? super Integer> list, int n) { // chỉ ghi
+        for (int i = 1; i <= n; i++) list.add(i);
+    }
+
+    static int countNulls(List<?> list) {                 // không quan tâm kiểu
+        int c = 0;
+        for (Object o : list) if (o == null) c++;
+        return c;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(sum(List.of(1, 2, 3)) + " " + sum(List.of(0.5, 0.25)));
+
+        List<Number> numbers = new ArrayList<>(List.of(9.5));
+        List<Object> objects = new ArrayList<>(List.of("chữ"));
+        fill(numbers, 2);
+        fill(objects, 2);
+        System.out.println(numbers + " " + objects);
+        objects.add(null);
+        System.out.println(countNulls(objects));
+    }
+}
+```
+
+```output
+6.0 0.75
+[9.5, 1, 2] [chữ, 1, 2]
+1
+```
+
+**▸ QUY TẮC PECS**
+
+<Formula title="PECS">
+
+**Producer Extends, Consumer Super.** Tham số **cung cấp** dữ liệu cho mình đọc thì dùng `extends`. Tham số **nhận** dữ liệu mình ghi vào thì dùng `super`. Vừa đọc vừa ghi thì không dùng wildcard.
+
+</Formula>
+
+```java title="CopyDemo.java"
+import java.util.ArrayList;
+import java.util.List;
+
+public class CopyDemo {
+    static <T> void copy(List<? extends T> source, List<? super T> target) {
+        for (T x : source) target.add(x);
+    }
+
+    public static void main(String[] args) {
+        List<Integer> ints = List.of(1, 2, 3);
+        List<Number> numbers = new ArrayList<>();
+        List<Object> objects = new ArrayList<>();
+        CopyDemo.<Number>copy(ints, numbers);
+        copy(ints, objects);
+        System.out.println(numbers + " " + objects);
+    }
+}
+```
+
+```output
+[1, 2, 3] [1, 2, 3]
+```
+
+`source` cung cấp: `extends`. `target` nhận: `super`. Các hàm trong thư viện cũng viết vậy: `Collections.copy`, `list.addAll(Collection<? extends E>)`, `list.sort(Comparator<? super E>)`.
+
+**▸ KHI NÀO DÙNG T, KHI NÀO DÙNG ?**
+
+- Dùng `T` khi kiểu xuất hiện **từ hai chỗ trở lên** và phải khớp nhau, hoặc cần trả về kiểu đó.
+- Dùng `?` khi kiểu chỉ xuất hiện một lần, và không cần gọi tên nó.
+
+```java
+static <T> T first(List<T> list)          // cần T để trả về
+static void printAll(List<?> list)        // không cần tên
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- `List<?>` khác `List<Object>`. `List<Object>` chỉ nhận đúng danh sách `Object`, `List<?>` nhận mọi danh sách.
+- Không dùng wildcard ở **kiểu trả về**: người gọi sẽ phải mang theo `?` khắp nơi.
+- Mảng thì ngược lại: `Number[] a = new Integer[1]` được phép, nhưng `a[0] = 3.14` ném `ArrayStoreException` lúc chạy. Generics an toàn hơn vì báo sớm.

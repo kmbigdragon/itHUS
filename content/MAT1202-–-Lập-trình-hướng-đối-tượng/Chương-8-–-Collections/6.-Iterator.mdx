@@ -1,0 +1,120 @@
+---
+title: "6. Iterator"
+author: "Trần Đăng Quang Minh"
+description: "Iterator và Iterable trong Java: hasNext, next, remove, for-each hoạt động thế nào, ListIterator đi hai chiều, tự viết lớp duyệt được bằng for-each."
+---
+
+**▸ ITERATOR LÀ GÌ?**
+
+**Iterator** là đối tượng đi lần lượt qua các phần tử của một tập hợp, mà người dùng **không cần biết** bên trong lưu bằng mảng, danh sách hay cây.
+
+```java
+interface Iterator<T> {
+    boolean hasNext();    // còn phần tử không?
+    T next();             // trả về phần tử kế tiếp và tiến lên
+    default void remove() // xóa phần tử vừa trả về
+}
+```
+
+![Vị trí của iterator nằm giữa các phần tử, next trả về phần tử vừa bước qua](/content/MAT1202/C8/iterator.svg)
+
+Có thể hình dung iterator đứng **giữa** các phần tử. `next()` bước qua một phần tử và trả về nó.
+
+**▸ FOR-EACH LÀ ITERATOR**
+
+```java
+for (String s : list) System.out.println(s);
+
+// trình biên dịch đổi thành:
+Iterator<String> it = list.iterator();
+while (it.hasNext()) {
+    String s = it.next();
+    System.out.println(s);
+}
+```
+
+Vì vậy, thứ gì có phương thức `iterator()` (tức cài đặt `Iterable`) thì dùng được for-each.
+
+**▸ TỰ VIẾT LỚP DUYỆT ĐƯỢC**
+
+```java title="RangeDemo.java"
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+
+class Range implements Iterable<Integer> {
+    private final int from, to, step;
+    Range(int from, int to, int step) { this.from = from; this.to = to; this.step = step; }
+
+    @Override
+    public Iterator<Integer> iterator() {
+        return new Iterator<Integer>() {
+            private int current = from;                    // trạng thái riêng của lần duyệt này
+            @Override public boolean hasNext() { return current < to; }
+            @Override public Integer next() {
+                if (!hasNext()) throw new NoSuchElementException();
+                int value = current;
+                current += step;
+                return value;
+            }
+        };
+    }
+}
+
+public class RangeDemo {
+    public static void main(String[] args) {
+        Range r = new Range(0, 10, 3);
+        for (int x : r) System.out.print(x + " ");
+        System.out.println();
+        for (int x : r) for (int y : r) if (x + y == 9) System.out.print("(" + x + "," + y + ") ");
+        System.out.println();
+    }
+}
+```
+
+```output
+0 3 6 9 
+(0,9) (3,6) (6,3) (9,0) 
+```
+
+Mỗi lần gọi `iterator()` tạo một đối tượng mới, nên hai vòng lặp lồng nhau không ảnh hưởng nhau. `Range` không lưu dãy số nào, chỉ tính khi cần.
+
+**▸ LISTITERATOR**
+
+Chỉ có ở `List`: đi được **hai chiều**, và thêm, sửa được khi đang duyệt.
+
+```java title="ListIteratorDemo.java"
+import java.util.ArrayList;
+import java.util.List;
+import java.util.ListIterator;
+
+public class ListIteratorDemo {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>(List.of("a", "b", "c"));
+        ListIterator<String> it = list.listIterator();
+        while (it.hasNext()) {
+            String s = it.next();
+            if (s.equals("b")) { it.set("B"); it.add("b2"); }   // sửa rồi chèn sau nó
+        }
+        System.out.println(list);
+        while (it.hasPrevious()) System.out.print(it.previous() + " ");
+        System.out.println();
+    }
+}
+```
+
+```output
+[a, B, b2, c]
+c b2 B a 
+```
+
+**▸ VÌ SAO BÁO LỖI KHI SỬA LÚC DUYỆT?**
+
+`ArrayList` có bộ đếm số lần thay đổi. Iterator nhớ giá trị lúc nó được tạo. Gọi `next()` thấy bộ đếm khác đi thì ném `ConcurrentModificationException`, thay vì chạy tiếp với dữ liệu sai.
+
+Xóa qua `it.remove()` thì iterator tự cập nhật bộ đếm, nên không lỗi.
+
+**▸ ⚠️ LƯU Ý**
+
+- Mỗi lần `next()` chỉ gọi `remove()` được **một** lần.
+- Iterator chỉ đi một lượt. Muốn duyệt lại thì gọi `iterator()` lần nữa.
+- Cách tổ chức này chính là [mẫu Iterator](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-13-mau-hanh-vi/4-mau-iterator).

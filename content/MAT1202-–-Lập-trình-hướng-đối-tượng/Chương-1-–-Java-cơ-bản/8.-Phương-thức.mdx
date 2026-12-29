@@ -1,0 +1,207 @@
+---
+title: "8. Phương thức"
+author: "Trần Đăng Quang Minh"
+description: "Khai báo phương thức, tham số và giá trị trả về, phương thức static và phương thức đối tượng, đệ quy, chia chương trình thành các phương thức nhỏ."
+---
+
+**▸ KHAI BÁO**
+
+```java
+public static int add(int a, int b) {
+    return a + b;
+}
+```
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phần</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ở ví dụ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ý nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mức truy cập</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`public`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ai gọi được, xem [Đóng gói](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-4-lop-va-doi-tuong/3-dong-goi)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`static`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`static`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thuộc về lớp, không cần đối tượng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Kiểu trả về</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`int`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`void` nếu không trả về gì</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Tên</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`add`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">động từ, chữ đầu viết thường</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Danh sách tham số</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`int a, int b`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có thể rỗng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Thân</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`return a + b;`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`return` kết thúc phương thức ngay</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+- **Tham số** (parameter): biến trong khai báo, `a` và `b`.
+- **Đối số** (argument): giá trị đưa vào khi gọi, ví dụ `add(20, 4)`.
+- **Chữ ký** (signature): tên và danh sách kiểu tham số, `add(int, int)`. Không gồm kiểu trả về.
+
+**▸ PHƯƠNG THỨC STATIC VÀ PHƯƠNG THỨC ĐỐI TƯỢNG**
+
+```java title="Calculator.java"
+public class Calculator {
+    private int memory = 0;               // mỗi máy tính có bộ nhớ riêng
+
+    // static: chỉ dùng tham số, không cần đối tượng
+    public static int add(int a, int b)      { return a + b; }
+    public static int multiply(int a, int b) { return a * b; }
+
+    // phương thức đối tượng: dùng biến memory của đối tượng
+    public void store(int value) { memory = value; }
+    public int recall()          { return memory; }
+
+    public static void main(String[] args) {
+        System.out.println(Calculator.add(20, 4));
+        System.out.println(Calculator.multiply(20, 4));
+
+        Calculator c1 = new Calculator();
+        Calculator c2 = new Calculator();
+        c1.store(7);
+        System.out.println(c1.recall() + " " + c2.recall());
+    }
+}
+```
+
+```output
+24
+80
+7 0
+```
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`static`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phương thức đối tượng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Gọi bằng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Calculator.add(1, 2)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`c1.recall()`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Dùng được biến đối tượng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dùng được biến static</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Có `this`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ĐỆ QUY**
+
+Phương thức **gọi lại chính nó**. Cần hai phần:
+- **Trường hợp cơ sở:** trả lời ngay, không gọi tiếp.
+- **Bước đệ quy:** gọi lại với bài toán **nhỏ hơn**, tiến về trường hợp cơ sở.
+
+```java title="Recursion.java"
+public class Recursion {
+    static long factorial(int n) {
+        if (n <= 1) return 1;              // cơ sở
+        return n * factorial(n - 1);       // bước đệ quy
+    }
+
+    static int gcd(int a, int b) {
+        return b == 0 ? a : gcd(b, a % b);
+    }
+
+    static void hanoi(int n, char from, char to, char via) {
+        if (n == 0) return;
+        hanoi(n - 1, from, via, to);
+        System.out.println("Chuyển đĩa " + n + ": " + from + " -> " + to);
+        hanoi(n - 1, via, to, from);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(factorial(10));
+        System.out.println(gcd(48, 30));
+        hanoi(2, 'A', 'C', 'B');
+    }
+}
+```
+
+```output
+3628800
+6
+Chuyển đĩa 1: A -> B
+Chuyển đĩa 2: A -> C
+Chuyển đĩa 1: B -> C
+```
+
+Mỗi lần gọi tốn một khung trên stack, xem cách máy thực hiện ở [Lời gọi hàm và đệ quy trên stack](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-2-bo-nho-va-truyen-tham-so/3-loi-goi-ham-va-de-quy-tren-stack).
+
+**▸ SỐ THAM SỐ THAY ĐỔI**
+
+```java title="Varargs.java"
+public class Varargs {
+    static double average(double... xs) {   // xs là một mảng double
+        if (xs.length == 0) return 0;
+        double sum = 0;
+        for (double x : xs) sum += x;
+        return sum / xs.length;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(average(8, 9));
+        System.out.println(average(7.5, 8.0, 9.5, 10));
+        System.out.println(average());
+    }
+}
+```
+
+```output
+8.5
+8.75
+0.0
+```
+
+**▸ VIẾT PHƯƠNG THỨC TỐT**
+
+- Mỗi phương thức làm **một việc**, tên nói đúng việc đó.
+- Ngắn, thường dưới 20 dòng. Dài hơn thì tách ra.
+- Ít tham số. Trên 4 tham số thì nên gom thành một đối tượng.
+- Đừng chép cùng một đoạn code ở hai nơi: tách thành phương thức.
+
+**▸ ⚠️ LƯU Ý**
+
+- Phương thức có kiểu trả về khác `void` thì **mọi** nhánh phải có `return`.
+- Gọi phương thức đối tượng từ `main` mà không có đối tượng: lỗi `non-static method cannot be referenced from a static context`.
+- Đệ quy thiếu trường hợp cơ sở gây `StackOverflowError`.

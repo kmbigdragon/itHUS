@@ -1,0 +1,172 @@
+---
+title: "7. String và StringBuilder"
+author: "Trần Đăng Quang Minh"
+description: "String trong Java là bất biến, String pool, so sánh chuỗi, các phương thức hay dùng, vì sao nối chuỗi trong vòng lặp chậm và cách dùng StringBuilder."
+---
+
+**▸ STRING LÀ BẤT BIẾN**
+
+Chuỗi đã tạo thì **không sửa được**. Mọi phương thức "sửa" chuỗi đều trả về chuỗi mới.
+
+```java title="Immutable.java"
+public class Immutable {
+    public static void main(String[] args) {
+        String s = "java";
+        s.toUpperCase();                 // kết quả bị bỏ đi
+        System.out.println(s);
+        s = s.toUpperCase();             // gán lại
+        System.out.println(s);
+    }
+}
+```
+
+```output
+java
+JAVA
+```
+
+**▸ STRING POOL VÀ SO SÁNH**
+
+Các chuỗi viết trực tiếp trong code (`"abc"`) được cất ở một vùng riêng trên heap gọi là **String pool**. Hai chuỗi giống nhau dùng chung một đối tượng.
+
+```java title="Pool.java"
+public class Pool {
+    public static void main(String[] args) {
+        String a = "hello";
+        String b = "hello";
+        String c = new String("hello");
+        System.out.println(a == b);           // cùng đối tượng trong pool
+        System.out.println(a == c);           // new luôn tạo đối tượng mới
+        System.out.println(a.equals(c));      // so sánh nội dung
+        System.out.println(a == c.intern());  // intern trả về bản trong pool
+    }
+}
+```
+
+```output
+true
+false
+true
+true
+```
+
+![a và b trỏ cùng chuỗi trong pool, c trỏ đến đối tượng riêng trên heap](/content/MAT1202/C4/string-pool.svg)
+
+**Luôn so sánh chuỗi bằng `equals`.** Dùng `==` có lúc đúng lúc sai, tùy chuỗi được tạo thế nào.
+
+**▸ PHƯƠNG THỨC HAY DÙNG**
+
+```java title="StringMethods.java"
+import java.util.Arrays;
+
+public class StringMethods {
+    public static void main(String[] args) {
+        String s = "  Lập trình Java  ";
+        String t = s.trim();
+        System.out.println(t.length());
+        System.out.println(t.charAt(0) + " " + t.indexOf("Java") + " " + t.indexOf("C++"));
+        System.out.println(t.substring(4, 9) + "|" + t.substring(10));
+        System.out.println(t.contains("Java") + " " + t.startsWith("Lập") + " " + t.isEmpty());
+        System.out.println(t.replace("Java", "C++"));
+        System.out.println(Arrays.toString("an,binh,cuong".split(",")));
+        System.out.println(String.join(" - ", "a", "b", "c"));
+        System.out.println("apple".compareTo("banana") + " " + "Abc".equalsIgnoreCase("aBC"));
+        System.out.println(String.format("%.2f %5d|%-5s|", 3.14159, 42, "ab"));
+        System.out.println("ab".repeat(3));
+    }
+}
+```
+
+```output
+14
+L 10 -1
+trình|Java
+true true false
+Lập trình C++
+[an, binh, cuong]
+a - b - c
+-1 true
+3.14    42|ab   |
+ababab
+```
+
+`compareTo` trả về số âm, 0, hoặc dương khi chuỗi trái đứng trước, bằng, hoặc sau chuỗi phải theo thứ tự từ điển.
+
+**▸ STRINGBUILDER**
+
+Nối chuỗi bằng `+` trong vòng lặp thì mỗi lần tạo một chuỗi mới và chép lại toàn bộ. Nối $n$ lần tốn cỡ $n^2$ thao tác chép.
+
+`StringBuilder` là chuỗi **sửa được**, nối thêm vào cuối rất nhanh:
+
+```java title="BuilderDemo.java"
+public class BuilderDemo {
+    static boolean isPalindrome(String s) {
+        return new StringBuilder(s).reverse().toString().equals(s);
+    }
+
+    public static void main(String[] args) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 1; i <= 5; i++) sb.append(i).append(' ');
+        System.out.println(sb);
+
+        sb.insert(0, "[").setCharAt(sb.length() - 1, ']');
+        System.out.println(sb);
+        sb.deleteCharAt(1).reverse();
+        System.out.println(sb);
+
+        System.out.println(isPalindrome("level") + " " + isPalindrome("java"));
+    }
+}
+```
+
+```output
+1 2 3 4 5 
+[1 2 3 4 5]
+]5 4 3 2 [
+true false
+```
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`String`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`StringBuilder`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`StringBuffer`</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sửa được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">An toàn với nhiều luồng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tốc độ nối nhiều lần</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chậm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhanh nhất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chậm hơn một chút</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Khi nào dùng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mặc định</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ghép trong vòng lặp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hiếm khi</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Viết `"abc".equals(s)` thay cho `s.equals("abc")` thì không lỗi khi `s` là `null`.
+- `substring(a, b)` lấy từ `a` đến **`b - 1`**.
+- Nối vài chuỗi trên một dòng bằng `+` thì cứ dùng, không cần `StringBuilder`.

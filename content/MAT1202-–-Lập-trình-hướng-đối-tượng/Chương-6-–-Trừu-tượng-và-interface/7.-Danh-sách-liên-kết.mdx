@@ -1,0 +1,206 @@
+---
+title: "7. Danh sách liên kết"
+author: "Trần Đăng Quang Minh"
+description: "Danh sách liên kết đơn, đôi, vòng trong Java: cấu trúc nút, chèn, xóa, con trỏ tail, code đầy đủ và bảng so sánh với danh sách bằng mảng."
+---
+
+**▸ CẤU TRÚC**
+
+Mỗi phần tử nằm trong một **nút** (node), gồm dữ liệu và tham chiếu đến nút kế tiếp. Danh sách chỉ giữ nút đầu `head`.
+
+![Danh sách liên kết đơn A, B, C với head trỏ nút đầu, tail trỏ nút cuối, nút cuối trỏ null](/content/MAT1202/C6/lien-ket.svg)
+
+- Không cần ô nhớ liên tục, không cần mở rộng.
+- Muốn đến phần tử thứ $i$ thì phải đi qua $i$ nút trước nó.
+
+**▸ CHÈN VÀ XÓA**
+
+![Chèn X sau A bằng hai phép gán, xóa B bằng cách nối A thẳng tới C](/content/MAT1202/C6/chen-xoa.svg)
+
+**Chèn X sau nút p:**
+- **Bước 1:** `x.next = p.next`
+- **Bước 2:** `p.next = x`
+
+Làm ngược thứ tự thì mất phần đuôi của danh sách.
+
+**Xóa nút sau p:** `p.next = p.next.next`. Nút bị xóa không còn ai trỏ tới, bộ dọn rác thu hồi.
+
+**▸ CODE**
+
+```java title="LinkedListDemo.java"
+class MyLinkedList {
+    private static class Node {
+        Object data;
+        Node next;
+        Node(Object data, Node next) { this.data = data; this.next = next; }
+    }
+
+    private Node head, tail;
+    private int size;
+
+    public int size() { return size; }
+
+    private Node nodeAt(int index) {
+        if (index < 0 || index >= size) throw new IndexOutOfBoundsException("vị trí " + index);
+        Node p = head;
+        for (int i = 0; i < index; i++) p = p.next;
+        return p;
+    }
+
+    public Object getAt(int index) { return nodeAt(index).data; }
+
+    public void insertFirst(Object o) {
+        head = new Node(o, head);
+        if (tail == null) tail = head;          // trước đó rỗng
+        size++;
+    }
+
+    public void insertLast(Object o) {
+        if (head == null) { insertFirst(o); return; }
+        tail.next = new Node(o, null);
+        tail = tail.next;
+        size++;
+    }
+
+    public void insertAt(int index, Object o) {
+        if (index == 0) insertFirst(o);
+        else if (index == size) insertLast(o);
+        else {
+            Node p = nodeAt(index - 1);
+            p.next = new Node(o, p.next);
+            size++;
+        }
+    }
+
+    public Object removeAt(int index) {
+        Object old;
+        if (index == 0) {
+            old = nodeAt(0).data;
+            head = head.next;
+            if (head == null) tail = null;      // vừa xóa nút duy nhất
+        } else {
+            Node p = nodeAt(index - 1);
+            if (p.next == null) throw new IndexOutOfBoundsException("vị trí " + index);
+            old = p.next.data;
+            p.next = p.next.next;
+            if (p.next == null) tail = p;       // vừa xóa nút cuối
+        }
+        size--;
+        return old;
+    }
+
+    public void reverse() {
+        Node prev = null, cur = head;
+        tail = head;
+        while (cur != null) {
+            Node next = cur.next;
+            cur.next = prev;
+            prev = cur;
+            cur = next;
+        }
+        head = prev;
+    }
+
+    @Override public String toString() {
+        StringBuilder sb = new StringBuilder();
+        for (Node p = head; p != null; p = p.next) sb.append(p.data).append(" -> ");
+        return sb.append("null").toString();
+    }
+}
+
+public class LinkedListDemo {
+    public static void main(String[] args) {
+        MyLinkedList list = new MyLinkedList();
+        list.insertLast("A");
+        list.insertLast("B");
+        list.insertLast("C");
+        list.insertAt(1, "X");
+        System.out.println(list);
+        System.out.println(list.removeAt(2) + " | " + list);
+        System.out.println(list.removeAt(2) + " | " + list);
+        list.insertLast("D");
+        list.reverse();
+        System.out.println(list + " | size " + list.size());
+    }
+}
+```
+
+```output
+A -> X -> B -> C -> null
+B | A -> X -> C -> null
+C | A -> X -> null
+D -> X -> A -> null | size 3
+```
+
+Con trỏ `tail` làm cho `insertLast` chỉ tốn $O(1)$. Không có nó thì phải đi hết danh sách.
+
+**▸ CÁC BIẾN THỂ**
+
+![Danh sách liên kết đôi có mũi tên hai chiều, danh sách vòng có nút cuối nối về nút đầu](/content/MAT1202/C6/bien-the.svg)
+
+- **Đôi** (doubly linked): mỗi nút có thêm `prev`. Đi được cả hai chiều, xóa nút cuối $O(1)$. Tốn thêm bộ nhớ. `java.util.LinkedList` là loại này.
+- **Vòng** (circular): nút cuối trỏ về nút đầu. Hợp với việc chia lượt xoay vòng.
+
+**▸ SO SÁNH VỚI MẢNG**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thao tác</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mảng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Liên kết đơn có tail</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">lấy phần tử thứ $i$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">thêm đầu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">thêm cuối</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$ trung bình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">xóa đầu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">xóa cuối</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$ (liên kết đôi: $O(1)$)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">chèn sau một nút đã biết</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">tìm một giá trị</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">bộ nhớ thêm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">các ô trống dự phòng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một tham chiếu mỗi nút</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Chọn:** cần truy cập theo chỉ số thì dùng mảng. Thêm bớt nhiều ở đầu thì dùng liên kết.
+
+**▸ ⚠️ LƯU Ý**
+
+- Luôn thử ba trường hợp biên: danh sách **rỗng**, **một phần tử**, thao tác ở **đầu và cuối**.
+- Quên cập nhật `tail` là lỗi phổ biến nhất.
+- Duyệt bằng `for (i...) list.getAt(i)` trên danh sách liên kết tốn $O(n^2)$. Dùng [iterator](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-8-collections/6-iterator).

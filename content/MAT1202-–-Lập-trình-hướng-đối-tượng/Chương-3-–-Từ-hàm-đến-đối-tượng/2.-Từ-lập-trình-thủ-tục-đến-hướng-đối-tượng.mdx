@@ -1,0 +1,188 @@
+---
+title: "2. Từ lập trình thủ tục đến hướng đối tượng"
+author: "Trần Đăng Quang Minh"
+description: "Viết lại chương trình xử lý mảng từ kiểu thủ tục sang lớp Vector, chỉ ra hạn chế của lập trình thủ tục và lợi ích khi gom dữ liệu với thao tác."
+---
+
+**▸ BÀI TOÁN**
+
+Quản lý một dãy số: khởi tạo, sắp xếp, tìm kiếm, in ra.
+
+**▸ CÁCH 1: THỦ TỤC**
+
+```java title="Procedural.java"
+public class Procedural {
+    static void init(int[] v, int size) {
+        for (int i = 0; i < size; i++) v[i] = (i * 37 + 11) % 100;
+    }
+
+    static void sort(int[] v, int n) {
+        for (int i = 0; i < n - 1; i++)
+            for (int j = 0; j < n - 1 - i; j++)
+                if (v[j] > v[j + 1]) { int t = v[j]; v[j] = v[j + 1]; v[j + 1] = t; }
+    }
+
+    static int search(int[] v, int size, int value) {
+        for (int i = 0; i < size; i++) if (v[i] == value) return i;
+        return -1;
+    }
+
+    static void show(int[] v, int size) {
+        for (int i = 0; i < size; i++) System.out.print(v[i] + " ");
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        int[] v = new int[6];
+        int n = 6;                    // phải tự giữ kích thước
+        init(v, n);                   // phải tự nhớ gọi init
+        sort(v, n);
+        show(v, n);
+        System.out.println(search(v, n, 59));
+    }
+}
+```
+
+```output
+11 22 48 59 85 96 
+3
+```
+
+**▸ VẤN ĐỀ CỦA CÁCH 1**
+
+- **Dữ liệu và thao tác tách rời.** Không có gì cho thấy `sort`, `search`, `show` là của `v`. Có 50 hàm thì không biết hàm nào dùng cho dữ liệu nào.
+- **Dữ liệu không được bảo vệ.** Đoạn code nào cũng sửa được `v[2] = -5`, làm mảng hết thứ tự mà không ai biết.
+- **Dễ quên khởi tạo.** Quên gọi `init` là sai, trình biên dịch không nhắc.
+- **Phải kéo theo nhiều tham số.** `n` luôn đi kèm `v`. Truyền nhầm `n` là lỗi.
+- **Khó dùng lại.** Muốn một dãy luôn sắp tăng thì phải chép và sửa lại các hàm.
+
+**▸ CÁCH 2: HƯỚNG ĐỐI TƯỢNG**
+
+Gom dữ liệu và thao tác vào **một kiểu mới**.
+
+```java title="VectorDemo.java"
+class Vector {
+    private int[] v;                       // dữ liệu được giấu bên trong
+
+    public Vector(int capacity) {          // tạo ra là đã khởi tạo
+        v = new int[capacity];
+        for (int i = 0; i < v.length; i++) v[i] = (i * 37 + 11) % 100;
+    }
+
+    public void sort() {
+        for (int i = 0; i < v.length - 1; i++)
+            for (int j = 0; j < v.length - 1 - i; j++)
+                if (v[j] > v[j + 1]) { int t = v[j]; v[j] = v[j + 1]; v[j + 1] = t; }
+    }
+
+    public int search(int value) {
+        for (int i = 0; i < v.length; i++) if (v[i] == value) return i;
+        return -1;
+    }
+
+    public void show() {
+        for (int x : v) System.out.print(x + " ");
+        System.out.println();
+    }
+}
+
+public class VectorDemo {
+    public static void main(String[] args) {
+        Vector v = new Vector(6);
+        v.sort();
+        v.show();
+        System.out.println(v.search(59));
+    }
+}
+```
+
+```output
+11 22 48 59 85 96 
+3
+```
+
+![Bên trái dữ liệu nằm chung cho mọi hàm truy cập, bên phải mỗi đối tượng giữ dữ liệu của mình](/content/MAT1202/C3/thu-tuc-oop.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Vấn đề</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">OOP giải quyết thế nào</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">dữ liệu và hàm tách rời</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cùng nằm trong lớp `Vector`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">ai cũng sửa được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`private`, chỉ phương thức của lớp truy cập</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">quên khởi tạo</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">constructor chạy tự động khi `new`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">kéo theo nhiều tham số</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đối tượng tự nhớ mọi thứ của nó</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">khó dùng lại</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[kế thừa](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-5-ke-thua-va-da-hinh/1-ke-thua) từ `Vector` để thêm chức năng</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ SO SÁNH HAI CÁCH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thủ tục</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hướng đối tượng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đơn vị cơ bản</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hàm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lớp</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Suy nghĩ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">"cần làm những việc gì?"</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">"có những đối tượng nào?"</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cách gọi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`operation(object, params)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`object.operation(params)`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Thiết kế</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">từ trên xuống</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thường từ dưới lên</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dữ liệu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">di chuyển tự do giữa các hàm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giấu trong đối tượng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Thêm loại dữ liệu mới</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sửa nhiều hàm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thêm một lớp</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- `v.sort()` đọc là "bảo `v` tự sắp xếp". Chủ thể là đối tượng, không phải hàm.
+- Java có sẵn lớp `java.util.Vector`. Ở đây viết lại để học. Khi làm thật thì dùng [ArrayList](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-8-collections/2-list).

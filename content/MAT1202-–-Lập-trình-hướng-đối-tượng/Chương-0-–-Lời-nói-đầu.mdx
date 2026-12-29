@@ -1,0 +1,115 @@
+---
+title: "Lời nói đầu"
+author: "Trần Đăng Quang Minh"
+description: "Giới thiệu môn Lập trình hướng đối tượng MAT1202: nội dung 14 chương từ Java cơ bản đến design patterns, cách học, cách chạy code và cách ôn thi."
+---
+
+**▸ MÔN HỌC NÀY VỀ CÁI GÌ?**
+
+Khi chương trình còn ngắn, viết một loạt hàm là đủ. Khi chương trình có hàng nghìn dòng và nhiều người cùng viết, câu hỏi không còn là "viết thế nào để chạy" mà là **"tổ chức code thế nào để còn sửa được"**.
+
+**Lập trình hướng đối tượng** (OOP) trả lời câu hỏi đó: gom dữ liệu và các thao tác trên dữ liệu vào **đối tượng**, để mỗi phần tự lo việc của mình. Ngôn ngữ dùng trong môn là **Java**.
+
+**▸ NỘI DUNG**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phần</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chương</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nội dung</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Nền tảng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1 – 2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Java cơ bản, stack, heap, tham chiếu, truyền tham số</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đối tượng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3 – 6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lớp, đóng gói, kế thừa, đa hình, lớp trừu tượng, interface, ADT, UML</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Công cụ của Java</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7 – 10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ngoại lệ, Collections, generics, lambda, stream</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Thiết kế</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">11 – 13</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">SOLID và các design pattern</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ôn tập</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">14</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">câu hỏi lý thuyết, đọc code, bài thiết kế</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+![Lộ trình học từ Java cơ bản qua bốn tính chất của OOP đến design patterns](/content/MAT1202/C0/lo-trinh.svg)
+
+**▸ CẦN BIẾT TRƯỚC**
+
+Biết biến, vòng lặp, hàm ở một ngôn ngữ bất kỳ. Nếu chưa, xem môn [Lập trình cơ bản](/subjects/mat2505-lap-trinh-co-ban) trước. Môn học tiếp theo dùng nhiều đến môn này là [Cấu trúc dữ liệu và thuật toán](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan).
+
+**▸ CÁCH CHẠY CODE TRONG BÀI**
+
+- **Bước 1:** Cài JDK (bản 17 trở lên).
+- **Bước 2:** Chép code vào file có tên ghi ở đầu khung code, ví dụ `HelloWorld.java`.
+- **Bước 3:** Mở cửa sổ dòng lệnh ở thư mục đó và gõ:
+
+```bash
+javac HelloWorld.java
+java HelloWorld
+```
+
+Mỗi khung **output** ngay dưới code là kết quả chạy thật của chương trình đó. Hãy tự đoán kết quả trước khi nhìn.
+
+**▸ CÁCH HỌC**
+
+- **Tự gõ lại code**, đừng chỉ đọc. Sau đó sửa một chỗ và đoán xem kết quả đổi thế nào.
+- **Vẽ bộ nhớ** (stack, heap, mũi tên) mỗi khi không hiểu vì sao kết quả như vậy. Chương 2 dạy cách vẽ.
+- Với design pattern, học **vấn đề** trước, sơ đồ lớp sau. Thuộc sơ đồ mà không biết dùng khi nào thì không ích gì.
+- Mỗi pattern nên viết lại một lần với ví dụ của riêng mình.
+
+**▸ KÝ HIỆU TRONG SƠ ĐỒ LỚP**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ký hiệu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ý nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">mũi tên tam giác rỗng, nét liền</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">kế thừa lớp (`extends`)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">mũi tên tam giác rỗng, nét đứt</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thực hiện interface (`implements`)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">mũi tên thường</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lớp này giữ tham chiếu đến lớp kia</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">hình thoi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lớp này chứa lớp kia</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`+`, `-`, `#`, `~`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`public`, `private`, `protected`, mức package</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Chi tiết ở bài [Sơ đồ lớp UML](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-6-truu-tuong-va-interface/8-so-do-lop-uml).

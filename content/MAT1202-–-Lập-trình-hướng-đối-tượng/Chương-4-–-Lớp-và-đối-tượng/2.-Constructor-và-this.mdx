@@ -1,0 +1,196 @@
+---
+title: "2. Constructor và this"
+author: "Trần Đăng Quang Minh"
+description: "Constructor trong Java: mặc định, có tham số, sao chép, nạp chồng constructor, gọi nhau bằng this(), bốn cách dùng từ khóa this và khối khởi tạo."
+---
+
+**▸ CONSTRUCTOR LÀ GÌ?**
+
+<Formula title="Constructor">
+
+**Constructor** (hàm tạo) là khối lệnh chạy tự động khi `new`, dùng để khởi tạo đối tượng. Tên **trùng tên lớp** và **không có kiểu trả về**, kể cả `void`.
+
+</Formula>
+
+```java title="BookDemo.java"
+class Book {
+    private String title;
+    private String author;
+    private double price;
+
+    // không tham số: gọi constructor bên dưới với giá trị mặc định
+    public Book() {
+        this("Chưa đặt tên", "Khuyết danh", 0);
+    }
+
+    // hai tham số
+    public Book(String title, String author) {
+        this(title, author, 100);
+    }
+
+    // đầy đủ
+    public Book(String title, String author, double price) {
+        this.title = title;
+        this.author = author;
+        this.price = price;
+    }
+
+    // sao chép
+    public Book(Book other) {
+        this(other.title, other.author, other.price);
+    }
+
+    public void show() {
+        System.out.println(title + " | " + author + " | " + price);
+    }
+}
+
+public class BookDemo {
+    public static void main(String[] args) {
+        Book a = new Book();
+        Book b = new Book("Số đỏ", "Vũ Trọng Phụng");
+        Book c = new Book("Dế Mèn", "Tô Hoài", 75);
+        Book d = new Book(c);
+        a.show();
+        b.show();
+        c.show();
+        d.show();
+        System.out.println(c == d);
+    }
+}
+```
+
+```output
+Chưa đặt tên | Khuyết danh | 0.0
+Số đỏ | Vũ Trọng Phụng | 100.0
+Dế Mèn | Tô Hoài | 75.0
+Dế Mèn | Tô Hoài | 75.0
+false
+```
+
+**▸ CÁC LOẠI CONSTRUCTOR**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Loại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ý nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">mặc định (default)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trình biên dịch tự thêm khi lớp **không có** constructor nào</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">không tham số</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tự viết, đặt giá trị ban đầu hợp lý</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">có tham số</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhận giá trị ban đầu từ người tạo</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">sao chép (copy)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhận một đối tượng cùng lớp, chép thuộc tính</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Khi đã tự viết một constructor bất kỳ thì **không còn** constructor mặc định nữa:
+
+```java
+class A { A(int x) { } }
+new A();        // lỗi biên dịch: không có constructor A()
+```
+
+**▸ NẠP CHỒNG VÀ GỌI CONSTRUCTOR KHÁC**
+
+Có nhiều constructor khác nhau ở danh sách tham số. Để không chép lại code, một constructor gọi constructor khác bằng `this(...)`. Lời gọi này đặt ở **dòng đầu tiên** của constructor (trước Java 25 là bắt buộc).
+
+**▸ TỪ KHÓA THIS**
+
+`this` là tham chiếu tới **đối tượng hiện tại**, tức đối tượng đang được gọi phương thức.
+
+**1. Phân biệt thuộc tính với tham số trùng tên**
+
+```java
+public void setPrice(double price) {
+    this.price = price;      // this.price là thuộc tính, price là tham số
+}
+```
+
+Viết `price = price;` thì chỉ gán tham số cho chính nó, thuộc tính không đổi.
+
+**2. Gọi constructor khác:** `this(...)` như trên.
+
+**3. Trả về chính mình** để gọi nối tiếp:
+
+```java title="Chaining.java"
+class Pizza {
+    private String description = "Pizza";
+    Pizza add(String topping) {
+        description += " + " + topping;
+        return this;
+    }
+    String getDescription() { return description; }
+}
+
+public class Chaining {
+    public static void main(String[] args) {
+        System.out.println(new Pizza().add("phô mai").add("nấm").getDescription());
+    }
+}
+```
+
+```output
+Pizza + phô mai + nấm
+```
+
+**4. Truyền chính mình cho đối tượng khác:** `list.add(this);`
+
+**▸ THỨ TỰ KHỞI TẠO**
+
+```java title="InitOrder.java"
+class Thing {
+    static { System.out.println("1. khối static (một lần duy nhất)"); }
+
+    int value = init();
+
+    { System.out.println("3. khối khởi tạo, value = " + value); }
+
+    Thing() { System.out.println("4. thân constructor"); }
+
+    int init() { System.out.println("2. gán thuộc tính"); return 5; }
+}
+
+public class InitOrder {
+    public static void main(String[] args) {
+        new Thing();
+        System.out.println("--- tạo cái thứ hai ---");
+        new Thing();
+    }
+}
+```
+
+```output
+1. khối static (một lần duy nhất)
+2. gán thuộc tính
+3. khối khởi tạo, value = 5
+4. thân constructor
+--- tạo cái thứ hai ---
+2. gán thuộc tính
+3. khối khởi tạo, value = 5
+4. thân constructor
+```
+
+Thuộc tính và khối `{ }` chạy theo **thứ tự viết trong file**, sau đó mới đến thân constructor.
+
+**▸ ⚠️ LƯU Ý**
+
+- Viết `public void Book()` thì đó là **phương thức** thường, không phải constructor. Lỗi này rất khó thấy.
+- Constructor sao chép ở trên chép địa chỉ với thuộc tính kiểu tham chiếu. Nếu thuộc tính là mảng hay danh sách thì cần chép cả nội dung.
+- Không dùng `this` trong phương thức `static`: ở đó không có đối tượng hiện tại.
+- Nên kiểm tra tham số trong constructor, để không bao giờ có đối tượng với dữ liệu sai.

@@ -1,0 +1,225 @@
+---
+title: "8. Sơ đồ lớp UML"
+author: "Trần Đăng Quang Minh"
+description: "Đọc và vẽ sơ đồ lớp UML: ô lớp ba phần, ký hiệu mức truy cập, các quan hệ kế thừa, cài đặt, liên kết, tụ hợp, hợp thành, phụ thuộc và bội số."
+---
+
+**▸ UML LÀ GÌ?**
+
+**UML** (Unified Modeling Language) là bộ ký hiệu chuẩn để vẽ thiết kế phần mềm. Hay dùng nhất trong môn này là **sơ đồ lớp** (class diagram).
+
+**▸ Ô LỚP**
+
+![Ô lớp UML ba phần: tên lớp, thuộc tính, phương thức, với chú thích ký hiệu](/content/MAT1202/C6/o-lop.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ký hiệu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`+`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">public</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`-`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">private</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`#`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">protected</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`~`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mặc định (package)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">gạch chân</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">static</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">*in nghiêng*</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">abstract</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+- Thuộc tính: `tên: kiểu`. Phương thức: `tên(tham số: kiểu): kiểu trả về`.
+- Interface ghi thêm `«interface»` phía trên tên.
+
+**▸ SÁU QUAN HỆ**
+
+![Bảng sáu loại quan hệ UML với hình mũi tên tương ứng](/content/MAT1202/C6/quan-he.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Quan hệ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ý nghĩa</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trong code</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Kế thừa** (generalization)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">là một</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`class Circle extends Shape`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">**Cài đặt** (realization)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thực hiện hợp đồng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`class A implements I`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Liên kết** (association)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">biết và dùng lâu dài</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có thuộc tính kiểu kia</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">**Tụ hợp** (aggregation)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có một, nhưng bộ phận **sống độc lập**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhận đối tượng từ bên ngoài</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Hợp thành** (composition)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có một, bộ phận **chết theo** toàn thể</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tự `new` bên trong</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">**Phụ thuộc** (dependency)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dùng tạm thời</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tham số, biến địa phương</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ TỤ HỢP HAY HỢP THÀNH?**
+
+```java
+class Department {                          // tụ hợp
+    private final List<Teacher> teachers = new ArrayList<>();
+    void add(Teacher t) { teachers.add(t); }    // giảng viên có sẵn từ trước
+}
+
+class House {                               // hợp thành
+    private final Room room = new Room();       // phòng sinh ra cùng nhà
+}
+```
+
+- Giải thể khoa thì giảng viên vẫn còn: **tụ hợp**, hình thoi **rỗng**.
+- Phá nhà thì phòng cũng mất: **hợp thành**, hình thoi **đặc**.
+
+Hình thoi luôn nằm ở phía **toàn thể**.
+
+**▸ BỘI SỐ**
+
+Ghi ở hai đầu đường nối: một đối tượng bên này ứng với bao nhiêu đối tượng bên kia.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ký hiệu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`1`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đúng một</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`0..1`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không hoặc một</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`*` hoặc `0..*`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bao nhiêu cũng được</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`1..*`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ít nhất một</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ VÍ DỤ: ĐẶT HÀNG**
+
+Một khách hàng có nhiều đơn. Mỗi đơn có ít nhất một dòng hàng, dòng hàng trỏ đến một sản phẩm. Đơn được trả bằng tiền mặt hoặc thẻ.
+
+![Sơ đồ lớp đặt hàng: Customer, Order, OrderLine, Product, interface Payment với Cash và Card](/content/MAT1202/C6/dat-hang.svg)
+
+**Đọc sơ đồ thành code:**
+
+```java title="OrderDemo.java"
+import java.util.ArrayList;
+import java.util.List;
+
+interface Payment { String pay(double amount); }
+class Cash implements Payment {
+    @Override public String pay(double amount) { return "tiền mặt " + amount; }
+}
+class Card implements Payment {
+    private final String number;
+    Card(String number) { this.number = number; }
+    @Override public String pay(double amount) { return "thẻ " + number + " " + amount; }
+}
+
+record Product(String name, double price) { }
+
+class OrderLine {
+    private final Product product;
+    private final int quantity;
+    OrderLine(Product product, int quantity) { this.product = product; this.quantity = quantity; }
+    double subtotal() { return product.price() * quantity; }
+}
+
+class Order {
+    private final List<OrderLine> lines = new ArrayList<>();
+    void add(Product p, int quantity) { lines.add(new OrderLine(p, quantity)); }  // hợp thành
+    double total() {
+        double sum = 0;
+        for (OrderLine l : lines) sum += l.subtotal();
+        return sum;
+    }
+    String checkout(Payment payment) { return payment.pay(total()); }             // phụ thuộc
+}
+
+class Customer {
+    private final String name;
+    private final List<Order> orders = new ArrayList<>();
+    Customer(String name) { this.name = name; }
+    Order newOrder() { Order o = new Order(); orders.add(o); return o; }
+    @Override public String toString() { return name + " có " + orders.size() + " đơn"; }
+}
+
+public class OrderDemo {
+    public static void main(String[] args) {
+        Customer an = new Customer("An");
+        Order order = an.newOrder();
+        order.add(new Product("Bút", 5), 10);
+        order.add(new Product("Vở", 12), 3);
+        System.out.println(order.checkout(new Card("**42")));
+        System.out.println(an);
+    }
+}
+```
+
+```output
+thẻ **42 86.0
+An có 1 đơn
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Mũi tên kế thừa chỉ từ **con về cha**, tam giác rỗng. Vẽ ngược là lỗi hay gặp nhất.
+- Kế thừa lớp thì nét liền, cài đặt interface thì nét **đứt**.
+- Không cần vẽ mọi getter, setter. Sơ đồ để nhìn ra cấu trúc, không phải để chép lại code.

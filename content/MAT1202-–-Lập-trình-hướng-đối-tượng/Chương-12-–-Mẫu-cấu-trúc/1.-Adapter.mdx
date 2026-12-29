@@ -1,0 +1,132 @@
+---
+title: "1. Adapter"
+author: "Trần Đăng Quang Minh"
+description: "Mẫu Adapter trong Java đổi giao diện của một lớp có sẵn thành giao diện mà chương trình cần, ví dụ vịt và gà tây, object adapter và class adapter."
+---
+
+**▸ BÀI TOÁN**
+
+Chương trình cần `Duck` (có `quack`, `fly`). Trong tay chỉ có `Turkey` (có `gobble`, `flyShort`), và không sửa được lớp này vì là thư viện của người khác.
+
+Giống ổ cắm điện khác chuẩn: không đục tường, chỉ cần **đầu chuyển**.
+
+<Formula title="Adapter">
+
+Đổi giao diện của một lớp thành giao diện khác mà phía sử dụng mong đợi. Nhờ đó các lớp vốn không khớp nhau làm việc chung được.
+
+</Formula>
+
+![Client dùng interface Duck, TurkeyAdapter cài đặt Duck và giữ bên trong một Turkey](/content/MAT1202/C12/adapter.svg)
+
+```java title="AdapterDemo.java"
+interface Duck { void quack(); void fly(); }
+
+class MallardDuck implements Duck {
+    public void quack() { System.out.println("Quạc"); }
+    public void fly() { System.out.println("Bay xa"); }
+}
+
+class WildTurkey {                                   // lớp có sẵn, không sửa được
+    public void gobble() { System.out.println("Gộp gộp"); }
+    public void flyShort() { System.out.println("Bay một đoạn ngắn"); }
+}
+
+class TurkeyAdapter implements Duck {                // mang giao diện Duck
+    private final WildTurkey turkey;                 // bọc Turkey bên trong
+    TurkeyAdapter(WildTurkey turkey) { this.turkey = turkey; }
+    @Override public void quack() { turkey.gobble(); }
+    @Override public void fly() { for (int i = 0; i < 2; i++) turkey.flyShort(); }
+}
+
+public class AdapterDemo {
+    static void test(Duck d) { d.quack(); d.fly(); }
+
+    public static void main(String[] args) {
+        test(new MallardDuck());
+        test(new TurkeyAdapter(new WildTurkey()));
+    }
+}
+```
+
+```output
+Quạc
+Bay xa
+Gộp gộp
+Bay một đoạn ngắn
+Bay một đoạn ngắn
+```
+
+**Các vai:** `Duck` là **Target** (giao diện cần có), `WildTurkey` là **Adaptee** (lớp có sẵn), `TurkeyAdapter` là **Adapter**.
+
+**▸ HAI KIỂU ADAPTER**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Object adapter</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Class adapter</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cách làm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**giữ** adaptee trong thuộc tính</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**kế thừa** adaptee</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Dùng với lớp con của adaptee</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sửa hành vi adaptee</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khó hơn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ghi đè được</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Trong Java</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nên dùng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chỉ được khi Target là interface</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ GẶP Ở ĐÂU TRONG JAVA**
+
+- `Arrays.asList(mảng)`: cho mảng mang giao diện `List`.
+- `new InputStreamReader(System.in)`: đổi luồng byte thành luồng ký tự.
+
+```java title="EnumerationAdapter.java"
+import java.util.Collections;
+import java.util.Enumeration;
+import java.util.Iterator;
+import java.util.List;
+
+class EnumerationIterator<T> implements Iterator<T> {     // giao diện cũ thành giao diện mới
+    private final Enumeration<T> e;
+    EnumerationIterator(Enumeration<T> e) { this.e = e; }
+    @Override public boolean hasNext() { return e.hasMoreElements(); }
+    @Override public T next() { return e.nextElement(); }
+}
+
+public class EnumerationAdapter {
+    public static void main(String[] args) {
+        Enumeration<String> old = Collections.enumeration(List.of("a", "b"));
+        Iterator<String> it = new EnumerationIterator<>(old);
+        while (it.hasNext()) System.out.print(it.next() + " ");
+        System.out.println();
+    }
+}
+```
+
+```output
+a b 
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Adapter chỉ **đổi giao diện**, không thêm chức năng. Thêm chức năng là [Decorator](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-12-mau-cau-truc/3-decorator).
+- Có phương thức không chuyển được thì ném `UnsupportedOperationException` và ghi rõ trong tài liệu.

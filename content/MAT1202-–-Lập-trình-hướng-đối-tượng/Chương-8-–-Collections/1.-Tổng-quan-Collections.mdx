@@ -1,0 +1,146 @@
+---
+title: "1. Tổng quan Collections"
+author: "Trần Đăng Quang Minh"
+description: "Java Collections Framework: các interface Collection, List, Set, Queue, Map, các lớp cài đặt, bốn cấu trúc bên trong và cách chọn đúng loại."
+---
+
+**▸ VÌ SAO CẦN COLLECTIONS?**
+
+Mảng có kích thước cố định, chèn xóa phải tự dịch, tìm kiếm phải tự viết. **Collections Framework** cung cấp sẵn các loại tập hợp đã được tối ưu, gồm ba phần:
+- **Interface:** mô tả làm được gì (`List`, `Set`, `Map`...).
+- **Lớp cài đặt:** làm thế nào (`ArrayList`, `HashSet`...).
+- **Thuật toán:** sắp xếp, tìm kiếm... trong lớp `Collections`.
+
+![Cây interface Collection với List, Set, Queue và các lớp cài đặt, Map đứng riêng](/content/MAT1202/C8/cay-collection.svg)
+
+`Map` **không** kế thừa `Collection`, vì nó lưu các cặp khóa và giá trị.
+
+**▸ CÁC INTERFACE CHÍNH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Interface</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Có thứ tự</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cho trùng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dùng khi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`List`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">theo vị trí</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cần thứ tự, truy cập theo chỉ số</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`Set`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tùy lớp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**không**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">kiểm tra có mặt, loại trùng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Queue`, `Deque`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">theo thứ tự lấy ra</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hàng đợi, ngăn xếp</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`Map`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tùy lớp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khóa không trùng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tra cứu theo khóa</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BỐN CẤU TRÚC BÊN TRONG**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cấu trúc</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lớp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mạnh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Yếu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">mảng tự mở rộng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`ArrayList`, `ArrayDeque`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">truy cập chỉ số $O(1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chèn giữa $O(n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">danh sách liên kết</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`LinkedList`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thêm bớt hai đầu $O(1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">truy cập chỉ số $O(n)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">cây cân bằng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`TreeSet`, `TreeMap`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">luôn sắp xếp, $O(\log n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chậm hơn bảng băm</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">bảng băm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`HashSet`, `HashMap`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tìm, thêm, xóa $O(1)$ trung bình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không có thứ tự</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ PHƯƠNG THỨC CHUNG CỦA COLLECTION**
+
+```java title="CollectionDemo.java"
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+
+public class CollectionDemo {
+    public static void main(String[] args) {
+        Collection<String> c = new ArrayList<>(List.of("a", "b", "c", "b"));
+        System.out.println(c.size() + " " + c.isEmpty() + " " + c.contains("b"));
+        c.add("d");
+        c.remove("b");                              // chỉ xóa cái đầu tiên
+        System.out.println(c);
+
+        c.addAll(List.of("x", "y"));                // hợp
+        c.removeAll(List.of("a", "x"));             // hiệu
+        System.out.println(c);
+        c.retainAll(List.of("b", "y", "z"));        // giao
+        System.out.println(c);
+        c.removeIf(s -> s.equals("y"));             // xóa theo điều kiện
+        System.out.println(c);
+    }
+}
+```
+
+```output
+4 false true
+[a, c, b, d]
+[c, b, d, y]
+[b, y]
+[b]
+```
+
+**▸ CHỌN LOẠI NÀO?**
+
+![Sơ đồ câu hỏi chọn loại tập hợp: có cặp khóa giá trị, có trùng, có cần thứ tự](/content/MAT1202/C8/chon-collection.svg)
+
+**▸ TẬP HỢP KHÔNG SỬA ĐƯỢC**
+
+`List.of(...)`, `Set.of(...)`, `Map.of(...)` tạo tập hợp bất biến. Gọi `add` sẽ ném `UnsupportedOperationException`. Muốn sửa thì bọc lại: `new ArrayList<>(List.of(...))`.
+
+**▸ ⚠️ LƯU Ý**
+
+- Collections chỉ chứa **đối tượng**: viết `List<Integer>`, không viết `List<int>`.
+- Phần tử của `HashSet` và khóa của `HashMap` cần `equals` và `hashCode` đúng ([Lớp Object](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-5-ke-thua-va-da-hinh/4-lop-object)).
+- `Collection` là interface, `Collections` (có s) là lớp chứa các hàm tiện ích.

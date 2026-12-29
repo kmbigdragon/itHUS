@@ -1,0 +1,218 @@
+---
+title: "3. Đóng gói"
+author: "Trần Đăng Quang Minh"
+description: "Đóng gói trong Java: bốn mức truy cập private, mặc định, protected, public; getter và setter có kiểm tra dữ liệu; lớp bất biến và sao chép phòng thủ."
+---
+
+**▸ VÌ SAO CẦN ĐÓNG GÓI?**
+
+```java
+class Account { double balance; }
+
+Account a = new Account();
+a.balance = -5000;          // không ai ngăn được
+```
+
+<Formula title="Đóng gói">
+
+**Đóng gói** (encapsulation) là gom dữ liệu với các phương thức xử lý nó vào một lớp, và **giấu dữ liệu**: bên ngoài chỉ dùng được qua các phương thức mà lớp cho phép.
+
+</Formula>
+
+```java title="AccountDemo.java"
+class Account {
+    private final String owner;
+    private double balance;
+
+    public Account(String owner, double balance) {
+        this.owner = owner;
+        this.balance = Math.max(0, balance);
+    }
+
+    public String getOwner() { return owner; }
+    public double getBalance() { return balance; }
+
+    public void deposit(double amount) {
+        if (amount > 0) balance += amount;
+    }
+
+    public boolean withdraw(double amount) {
+        if (amount <= 0 || amount > balance) return false;
+        balance -= amount;
+        return true;
+    }
+}
+
+public class AccountDemo {
+    public static void main(String[] args) {
+        Account a = new Account("An", 500);
+        a.deposit(200);
+        a.deposit(-1000);                      // bị bỏ qua
+        System.out.println(a.withdraw(600));
+        System.out.println(a.withdraw(600));
+        System.out.println(a.getOwner() + ": " + a.getBalance());
+        // a.balance = -5000;                  // lỗi biên dịch
+    }
+}
+```
+
+```output
+true
+false
+An: 100.0
+```
+
+![Dữ liệu private nằm bên trong, bên ngoài chỉ đi qua các phương thức public](/content/MAT1202/C4/dong-goi.svg)
+
+Dù gọi thế nào, số dư **không bao giờ âm**. Điều luôn đúng như vậy gọi là **bất biến của lớp** (class invariant).
+
+**▸ BỐN MỨC TRUY CẬP**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trong lớp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cùng package</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lớp con khác package</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mọi nơi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`private`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">✓</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">✗</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">✗</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">✗</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">mặc định (không ghi gì)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">✓</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">✓</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">✗</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">✗</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`protected`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">✓</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">✓</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">✓</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">✗</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`public`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">✓</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">✓</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">✓</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">✓</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+![Bốn vòng lồng nhau từ private ở trong đến public ở ngoài](/content/MAT1202/C4/muc-truy-cap.svg)
+
+**Cách chọn:** bắt đầu từ `private`, chỉ mở rộng khi thật sự cần.
+- Thuộc tính: gần như luôn `private`.
+- Phương thức cho bên ngoài dùng: `public`.
+- Phương thức phụ trợ: `private`.
+
+Lớp ngoài cùng chỉ có hai mức: `public` hoặc mặc định.
+
+**▸ GETTER VÀ SETTER**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Getter</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Setter</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Việc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trả về giá trị thuộc tính</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thay đổi thuộc tính</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Tên</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`getName()`, với boolean là `isActive()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`setName(...)`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Kiểu trả về</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">kiểu của thuộc tính</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`void`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+```java
+public void setAge(int age) {
+    if (age < 0 || age > 150) {
+        throw new IllegalArgumentException("Tuổi không hợp lệ: " + age);
+    }
+    this.age = age;
+}
+```
+
+**Lợi ích:**
+- Kiểm tra được dữ liệu trước khi nhận.
+- Cho phép chỉ đọc (chỉ có getter) hoặc chỉ ghi.
+- Đổi được cách lưu bên trong. Ví dụ lưu ngày sinh thay cho tuổi, `getAge()` tính ra, người dùng lớp không phải sửa gì.
+
+**▸ LỚP BẤT BIẾN**
+
+**Lớp bất biến** (immutable): tạo xong thì không đổi được nữa. `String` là một ví dụ. Dùng an toàn, chia sẻ thoải mái.
+
+**Cách viết:**
+- **Bước 1:** Khai báo lớp là `final`, thuộc tính là `private final`.
+- **Bước 2:** Không có setter. Phương thức "thay đổi" thì trả về **đối tượng mới**.
+- **Bước 3:** Thuộc tính là mảng hay danh sách thì **sao chép khi nhận vào và khi trả ra**.
+
+```java title="ImmutableDemo.java"
+import java.util.Arrays;
+
+final class Scores {
+    private final int[] values;
+
+    public Scores(int[] values) {
+        this.values = values.clone();      // chép khi nhận
+    }
+
+    public int[] getValues() {
+        return values.clone();             // chép khi trả
+    }
+
+    @Override public String toString() { return Arrays.toString(values); }
+}
+
+public class ImmutableDemo {
+    public static void main(String[] args) {
+        int[] raw = {8, 9, 10};
+        Scores s = new Scores(raw);
+        raw[0] = 0;                        // sửa mảng gốc
+        s.getValues()[1] = 0;              // sửa mảng nhận được
+        System.out.println(s);
+    }
+}
+```
+
+```output
+[8, 9, 10]
+```
+
+Nếu bỏ hai lần `clone()`, dữ liệu "private" vẫn bị sửa từ bên ngoài, vì mảng là kiểu tham chiếu.
+
+Từ Java 16, `record Point(int x, int y) {}` tự tạo lớp bất biến có sẵn constructor, hàm đọc, `equals`, `hashCode`, `toString`.
+
+**▸ ⚠️ LƯU Ý**
+
+- `private` tính theo **lớp**, không theo đối tượng. Trong lớp `Account` vẫn đọc được `other.balance` của tài khoản khác.
+- Đừng tự động tạo getter và setter cho mọi thuộc tính. `setBalance` cho tài khoản ngân hàng là phá hết đóng gói.
+- `final` với kiểu tham chiếu chỉ khóa địa chỉ. `final int[] a` thì vẫn sửa được `a[0]`.

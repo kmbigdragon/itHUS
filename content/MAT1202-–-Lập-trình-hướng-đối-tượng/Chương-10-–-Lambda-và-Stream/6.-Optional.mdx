@@ -1,0 +1,167 @@
+---
+title: "6. Optional"
+author: "Trần Đăng Quang Minh"
+description: "Optional trong Java để biểu diễn giá trị có thể không có, cách tạo, orElse, orElseGet, map, flatMap, ifPresent và những chỗ không nên dùng."
+---
+
+**▸ VẤN ĐỀ VỚI NULL**
+
+```java
+String city = person.getAddress().getCity().toUpperCase();   // bất kỳ chỗ nào cũng có thể null
+```
+
+Nhìn khai báo `Address getAddress()` không biết nó có thể trả về `null` hay không. Quên kiểm tra là `NullPointerException`.
+
+<Formula title="Optional">
+
+`Optional<T>` là một cái hộp chứa **một** giá trị hoặc **rỗng**. Kiểu trả về `Optional<T>` nói rõ với người gọi: kết quả có thể không có, hãy xử lý.
+
+</Formula>
+
+**▸ TẠO VÀ LẤY GIÁ TRỊ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tạo</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khi nào</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Optional.of(x)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chắc chắn `x` khác `null`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`Optional.ofNullable(x)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`x` có thể là `null`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Optional.empty()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không có gì</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lấy</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khi rỗng thì</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`orElse(giá trị)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trả về giá trị đó</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`orElseGet(hàm)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gọi hàm để tạo giá trị</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`orElseThrow()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ném `NoSuchElementException`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`ifPresent(việc)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không làm gì</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`isPresent()`, `isEmpty()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">kiểm tra</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+```java title="OptionalDemo.java"
+import java.util.List;
+import java.util.Optional;
+
+public class OptionalDemo {
+    record Address(String city) { }
+    record Person(String name, Address address) {
+        Optional<Address> findAddress() { return Optional.ofNullable(address); }
+    }
+
+    static Optional<Person> find(List<Person> people, String name) {
+        return people.stream().filter(p -> p.name().equals(name)).findFirst();
+    }
+
+    static String cityOf(List<Person> people, String name) {
+        return find(people, name)                     // Optional<Person>
+                .flatMap(Person::findAddress)         // Optional<Address>
+                .map(Address::city)                   // Optional<String>
+                .map(String::toUpperCase)
+                .orElse("không rõ");
+    }
+
+    public static void main(String[] args) {
+        List<Person> people = List.of(new Person("An", new Address("Huế")), new Person("Bình", null));
+        System.out.println(cityOf(people, "An"));
+        System.out.println(cityOf(people, "Bình"));
+        System.out.println(cityOf(people, "Chi"));
+
+        find(people, "An").ifPresent(p -> System.out.println("thấy " + p.name()));
+        find(people, "Chi").ifPresentOrElse(p -> System.out.println("thấy"), () -> System.out.println("không thấy"));
+        System.out.println(Optional.of(5).filter(x -> x > 10) + " " + Optional.of(5).map(x -> x * 2));
+    }
+}
+```
+
+```output
+HUẾ
+không rõ
+không rõ
+thấy An
+không thấy
+Optional.empty Optional[10]
+```
+
+![Chuỗi flatMap và map trên Optional: chỗ nào rỗng thì các bước sau bỏ qua, cuối cùng orElse](/content/MAT1202/C10/optional.svg)
+
+Chỗ nào rỗng thì các bước sau tự bỏ qua, không cần `if` lồng nhau.
+
+- `map`: hàm trả về giá trị thường.
+- `flatMap`: hàm đã trả về `Optional`, để không bị `Optional<Optional<...>>`.
+
+**▸ ORELSE HAY ORELSEGET?**
+
+```java title="OrElse.java"
+import java.util.Optional;
+
+public class OrElse {
+    static String expensive() { System.out.println("  (tính tốn kém)"); return "mặc định"; }
+
+    public static void main(String[] args) {
+        Optional<String> o = Optional.of("có sẵn");
+        System.out.println(o.orElse(expensive()));             // vẫn gọi expensive
+        System.out.println(o.orElseGet(OrElse::expensive));    // không gọi
+    }
+}
+```
+
+```output
+  (tính tốn kém)
+có sẵn
+có sẵn
+```
+
+**▸ NÊN VÀ KHÔNG NÊN**
+
+**Nên:** dùng làm **kiểu trả về** của phương thức tìm kiếm.
+
+**Không nên:**
+- Làm thuộc tính hoặc tham số.
+- Trả về `Optional<List<T>>`. Không có gì thì trả về danh sách rỗng.
+- Gọi `get()` mà không kiểm tra. Như vậy không hơn gì `null`.
+- Trả về `null` từ phương thức có kiểu `Optional`.
+
+**▸ ⚠️ LƯU Ý**
+
+- `Optional.of(null)` ném ngay `NullPointerException`.
+- Stream số có loại riêng: `OptionalInt`, `OptionalDouble` với `getAsInt()`, `getAsDouble()`.

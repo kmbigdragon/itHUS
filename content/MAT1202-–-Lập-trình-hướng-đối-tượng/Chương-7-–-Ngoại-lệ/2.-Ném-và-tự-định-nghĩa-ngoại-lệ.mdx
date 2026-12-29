@@ -1,0 +1,194 @@
+---
+title: "2. Ném và tự định nghĩa ngoại lệ"
+author: "Trần Đăng Quang Minh"
+description: "Dùng throw để ném, throws để khai báo ngoại lệ, tự viết lớp ngoại lệ checked và unchecked, giữ nguyên nhân gốc, nguyên tắc xử lý lỗi tốt."
+---
+
+**▸ THROW VÀ THROWS**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`throw`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`throws`</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đặt ở</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trong thân phương thức</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cuối dòng khai báo phương thức</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Việc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**ném** một đối tượng ngoại lệ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**báo trước** có thể ném loại nào</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Theo sau là</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một đối tượng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một hoặc nhiều tên lớp</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+```java
+void readFile(String path) throws IOException {       // báo trước
+    if (path == null) throw new IllegalArgumentException("thiếu đường dẫn");   // ném
+    ...
+}
+```
+
+Gọi phương thức có `throws` một ngoại lệ checked thì phải chọn: **bắt** bằng `try`, hoặc **khai báo tiếp** `throws`.
+
+**▸ TỰ ĐỊNH NGHĨA NGOẠI LỆ**
+
+Kế thừa `Exception` (checked) hoặc `RuntimeException` (unchecked). Nên mang theo **dữ liệu** giúp người bắt xử lý được.
+
+```java title="BankDemo.java"
+class InsufficientFundsException extends Exception {
+    private final double missing;
+
+    InsufficientFundsException(double missing) {
+        super("Thiếu " + missing);
+        this.missing = missing;
+    }
+
+    double getMissing() { return missing; }
+}
+
+class Account {
+    private double balance;
+    Account(double balance) { this.balance = balance; }
+
+    double getBalance() { return balance; }
+
+    void deposit(double amount) {
+        if (amount <= 0) throw new IllegalArgumentException("Số tiền phải dương: " + amount);
+        balance += amount;
+    }
+
+    void withdraw(double amount) throws InsufficientFundsException {
+        if (amount > balance) throw new InsufficientFundsException(amount - balance);
+        balance -= amount;
+    }
+}
+
+public class BankDemo {
+    public static void main(String[] args) {
+        Account a = new Account(100);
+        try {
+            a.withdraw(30);
+            a.withdraw(150);
+            System.out.println("không tới đây");
+        } catch (InsufficientFundsException e) {
+            System.out.println(e.getMessage() + ", nạp thêm rồi rút lại");
+            a.deposit(e.getMissing());
+        }
+        System.out.println("Số dư: " + a.getBalance());
+
+        try { a.deposit(-5); }
+        catch (IllegalArgumentException e) { System.out.println(e.getMessage()); }
+    }
+}
+```
+
+```output
+Thiếu 80.0, nạp thêm rồi rút lại
+Số dư: 150.0
+Số tiền phải dương: -5.0
+```
+
+**▸ CHECKED HAY UNCHECKED?**
+
+- **Checked:** người gọi có thể làm gì đó để phục hồi. Ví dụ thiếu tiền, mất mạng.
+- **Unchecked:** người gọi viết sai. Ví dụ truyền tham số âm. Cần sửa code, không phải bắt.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ngoại lệ có sẵn</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dùng khi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`IllegalArgumentException`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tham số không hợp lệ</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`IllegalStateException`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đối tượng chưa sẵn sàng cho việc này</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`IndexOutOfBoundsException`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sai chỉ số</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`UnsupportedOperationException`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thao tác không được hỗ trợ</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`NullPointerException`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Objects.requireNonNull(x)` tự ném</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ GIỮ NGUYÊN NHÂN GỐC**
+
+Khi đổi ngoại lệ mức thấp thành ngoại lệ có nghĩa hơn, truyền ngoại lệ cũ vào làm **nguyên nhân** (cause):
+
+```java title="CauseDemo.java"
+public class CauseDemo {
+    static int readAge(String text) {
+        try {
+            return Integer.parseInt(text);
+        } catch (NumberFormatException e) {
+            throw new IllegalStateException("File cấu hình sai", e);   // giữ e
+        }
+    }
+
+    public static void main(String[] args) {
+        try {
+            readAge("mười");
+        } catch (IllegalStateException e) {
+            System.out.println(e.getMessage());
+            System.out.println("do: " + e.getCause().getMessage());
+        }
+    }
+}
+```
+
+```output
+File cấu hình sai
+do: For input string: "mười"
+```
+
+**▸ NGUYÊN TẮC**
+
+- **Ném sớm:** kiểm tra tham số ngay đầu phương thức.
+- **Bắt muộn:** bắt ở nơi biết phải làm gì. Không biết thì để nó lan lên.
+- **Thông báo rõ:** ghi cả giá trị sai. "Tuổi không hợp lệ: -3" tốt hơn "Lỗi".
+- **Không để đối tượng dở dang:** kiểm tra xong hết rồi mới sửa thuộc tính.
+- Bắt đúng loại cụ thể, tránh `catch (Exception e)` khắp nơi.
+
+**▸ GHI ĐÈ VÀ THROWS**
+
+Phương thức ghi đè ở lớp con **không được** khai báo thêm ngoại lệ checked mới hoặc rộng hơn lớp cha. Vì người gọi qua kiểu cha không biết để bắt.
+
+```java
+class A { void f() throws IOException { } }
+class B extends A { @Override void f() throws FileNotFoundException { } }  // được: hẹp hơn
+class C extends A { @Override void f() throws Exception { } }              // lỗi biên dịch
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Sau `throw` không viết được lệnh nào nữa trong cùng khối.
+- Constructor cũng ném được ngoại lệ. Khi đó đối tượng coi như chưa được tạo.

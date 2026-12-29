@@ -1,0 +1,143 @@
+---
+title: "2. Kiểu giá trị và kiểu tham chiếu"
+author: "Trần Đăng Quang Minh"
+description: "Khác nhau giữa kiểu giá trị và kiểu tham chiếu, gán biến chép giá trị hay chép địa chỉ, null, so sánh bằng == và equals, đối tượng chứa đối tượng."
+---
+
+**▸ HAI LOẠI BIẾN**
+
+```java
+int x = 2;                    // kiểu giá trị: ô nhớ chứa số 2
+Car car = new Car("Audi");    // kiểu tham chiếu: ô nhớ chứa ĐỊA CHỈ của xe
+```
+
+- **Kiểu giá trị** (8 kiểu nguyên thủy): biến chứa thẳng giá trị.
+- **Kiểu tham chiếu** (lớp, interface, mảng, `String`): biến chứa địa chỉ của đối tượng trên heap, hoặc `null`.
+
+Biến tham chiếu giống như **tờ giấy ghi địa chỉ nhà**. Chép tờ giấy thì có hai tờ giấy, nhưng vẫn chỉ có một ngôi nhà.
+
+**▸ PHÉP GÁN LUÔN CHÉP NỘI DUNG Ô NHỚ**
+
+```java title="Assignment.java"
+class Car {
+    String brand;
+    int price;
+    Car(String brand, int price) { this.brand = brand; this.price = price; }
+}
+
+public class Assignment {
+    public static void main(String[] args) {
+        // Kiểu giá trị: chép số
+        int a = 10;
+        int b = a;
+        a = 17;
+        System.out.println(a + " " + b);
+
+        // Kiểu tham chiếu: chép địa chỉ, hai biến cùng trỏ một xe
+        Car c1 = new Car("Audi", 20000);
+        Car c2 = c1;
+        c1.price = 15000;
+        System.out.println(c1.price + " " + c2.price);
+
+        // Gán c1 sang xe mới: c2 vẫn trỏ xe cũ
+        c1 = new Car("BMW", 30000);
+        System.out.println(c1.brand + " " + c2.brand);
+    }
+}
+```
+
+```output
+17 10
+15000 15000
+BMW Audi
+```
+
+![Sau c2 = c1 hai biến trỏ cùng một xe, sau c1 = new thì mỗi biến trỏ một xe](/content/MAT1202/C2/gan.svg)
+
+- `c1.price = 15000` đi theo địa chỉ tới đối tượng rồi sửa. `c2` nhìn vào cùng đối tượng nên thấy thay đổi.
+- `c1 = new Car(...)` chỉ đổi địa chỉ trong ô `c1`, không ảnh hưởng `c2`.
+
+**▸ ĐỐI TƯỢNG CHỨA ĐỐI TƯỢNG**
+
+Thuộc tính của đối tượng cũng theo quy tắc trên: thuộc tính kiểu nguyên thủy chứa thẳng giá trị, thuộc tính kiểu lớp chứa địa chỉ.
+
+```java title="CarDemo.java"
+class Seats {
+    int numSeats, numDoors;
+    Seats(int s, int d) { numSeats = s; numDoors = d; }
+}
+
+class Car {
+    String brand;
+    int price;
+    Seats seats;
+    Car(String brand, int price, Seats seats) {
+        this.brand = brand; this.price = price; this.seats = seats;
+    }
+}
+
+public class CarDemo {
+    public static void main(String[] args) {
+        Seats x = new Seats(4, 5);
+        Car car1 = new Car("Audi", 20000, x);
+        Car car2 = new Car("Opel", 12000, x);   // dùng chung đối tượng x
+
+        car1.seats.numSeats = 7;
+        System.out.println(car2.seats.numSeats);
+    }
+}
+```
+
+```output
+7
+```
+
+![Hai xe cùng trỏ đến một đối tượng Seats nên sửa qua xe này thì xe kia cũng thấy](/content/MAT1202/C2/long-nhau.svg)
+
+`car1` và `car2` dùng chung một đối tượng `Seats`. Muốn mỗi xe có riêng thì phải tạo hai đối tượng.
+
+**▸ NULL**
+
+`null` nghĩa là **không trỏ đến đối tượng nào**. Gọi phương thức hay lấy thuộc tính qua `null` gây `NullPointerException`.
+
+```java
+String s = null;
+// s.length();                      // NullPointerException
+if (s != null && s.length() > 0) {  // an toàn: && dừng sớm
+    ...
+}
+```
+
+**▸ SO SÁNH: == VÀ EQUALS**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`==`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`equals`</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Kiểu giá trị</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">so sánh giá trị</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không có</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Kiểu tham chiếu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">so sánh **địa chỉ**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">so sánh **nội dung**, nếu lớp có viết lại</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Chi tiết về `equals` ở bài [Lớp Object](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-5-ke-thua-va-da-hinh/4-lop-object).
+
+**▸ ⚠️ LƯU Ý**
+
+- Hai biến cùng trỏ một đối tượng gọi là **bí danh** (alias). Rất nhiều lỗi khó tìm là do quên mất chuyện này.
+- Muốn có bản sao thật sự thì phải tạo đối tượng mới và chép từng thuộc tính.
+- `String` là kiểu tham chiếu, nhưng không sửa được nội dung ([String và StringBuilder](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-4-lop-va-doi-tuong/7-string-va-stringbuilder)), nên dùng gần như kiểu giá trị.

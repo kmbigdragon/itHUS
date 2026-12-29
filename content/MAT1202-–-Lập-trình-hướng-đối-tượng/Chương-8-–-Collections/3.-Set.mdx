@@ -1,0 +1,141 @@
+---
+title: "3. Set"
+author: "Trần Đăng Quang Minh"
+description: "Set trong Java không chứa phần tử trùng: HashSet, LinkedHashSet, TreeSet khác nhau về thứ tự và tốc độ, các phép hợp, giao, hiệu, tìm trong khoảng."
+---
+
+**▸ TẬP HỢP**
+
+`Set` giống tập hợp trong toán: **không có phần tử trùng**. `add` trả về `false` nếu phần tử đã có.
+
+```java title="SetDemo.java"
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
+
+public class SetDemo {
+    public static void main(String[] args) {
+        List<String> words = List.of("trên", "trời", "có", "đám", "mây", "xanh", "trên", "có");
+        System.out.println(new LinkedHashSet<>(words));     // theo thứ tự thêm vào
+        System.out.println(new TreeSet<>(List.of(5, 1, 4, 1, 3)));   // sắp xếp
+
+        Set<Integer> s = new HashSet<>();
+        System.out.println(s.add(7) + " " + s.add(7) + " " + s.size());
+    }
+}
+```
+
+```output
+[trên, trời, có, đám, mây, xanh]
+[1, 3, 4, 5]
+true false 1
+```
+
+**▸ BA LỚP CÀI ĐẶT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`HashSet`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`LinkedHashSet`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`TreeSet`</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bên trong</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bảng băm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bảng băm và danh sách liên kết</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cây đỏ đen</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Thứ tự duyệt</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không xác định</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thứ tự thêm vào</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**tăng dần**</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thêm, xóa, tìm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$ trung bình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$ trung bình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(\log n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Cần ở phần tử</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`equals`, `hashCode`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`equals`, `hashCode`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Comparable hoặc Comparator](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-8-collections/7-comparable-va-comparator)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ PHÉP TOÁN TẬP HỢP**
+
+```java title="SetOps.java"
+import java.util.Set;
+import java.util.TreeSet;
+
+public class SetOps {
+    public static void main(String[] args) {
+        Set<Integer> a = Set.of(1, 2, 3, 4), b = Set.of(3, 4, 5);
+
+        Set<Integer> union = new TreeSet<>(a);
+        union.addAll(b);
+        Set<Integer> inter = new TreeSet<>(a);
+        inter.retainAll(b);
+        Set<Integer> diff = new TreeSet<>(a);
+        diff.removeAll(b);
+
+        System.out.println("hợp  " + union);
+        System.out.println("giao " + inter);
+        System.out.println("hiệu " + diff);
+        System.out.println("con? " + a.containsAll(inter));
+    }
+}
+```
+
+```output
+hợp  [1, 2, 3, 4, 5]
+giao [3, 4]
+hiệu [1, 2]
+con? true
+```
+
+Chép sang tập mới trước khi tính, để không làm hỏng `a`.
+
+**▸ TÌM TRONG KHOẢNG VỚI TREESET**
+
+```java title="TreeSetDemo.java"
+import java.util.List;
+import java.util.TreeSet;
+
+public class TreeSetDemo {
+    public static void main(String[] args) {
+        TreeSet<Integer> t = new TreeSet<>(List.of(10, 20, 30, 40, 50));
+        System.out.println(t.first() + " " + t.last());
+        System.out.println(t.floor(25) + " " + t.ceiling(25));   // gần nhất bên dưới, bên trên
+        System.out.println(t.headSet(30) + " " + t.tailSet(30));
+        System.out.println(t.subSet(20, 45) + " " + t.descendingSet());
+    }
+}
+```
+
+```output
+10 50
+20 30
+[10, 20] [30, 40, 50]
+[20, 30, 40] [50, 40, 30, 20, 10]
+```
+
+`headSet(30)` không lấy 30, `tailSet(30)` thì có.
+
+**▸ ⚠️ LƯU Ý**
+
+- Đừng dựa vào thứ tự của `HashSet`. Có lúc trông như sắp xếp, nhưng không được bảo đảm.
+- `TreeSet` coi hai phần tử là trùng khi `compareTo` bằng 0, **không dùng** `equals`. So sánh theo tên thì hai người trùng tên chỉ giữ một.
+- Không sửa thuộc tính dùng trong `hashCode` của đối tượng đang nằm trong `HashSet`.

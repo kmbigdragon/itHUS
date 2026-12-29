@@ -1,0 +1,155 @@
+---
+title: "2. List"
+author: "Trần Đăng Quang Minh"
+description: "List trong Java: ArrayList và LinkedList khác nhau thế nào, các phương thức get, set, add, remove, bẫy remove với Integer, xóa khi đang duyệt."
+---
+
+**▸ DANH SÁCH**
+
+`List` giữ phần tử theo **vị trí**, từ 0. Cho phép trùng và cho phép `null`.
+
+```java title="ListDemo.java"
+import java.util.ArrayList;
+import java.util.List;
+
+public class ListDemo {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>();
+        list.add("Lan");
+        list.add("Minh");
+        list.add(1, "Hoa");                     // chèn vào vị trí 1
+        list.set(0, "Linh");                    // thay phần tử 0
+        System.out.println(list + " " + list.get(2) + " " + list.indexOf("Hoa"));
+
+        for (int i = 0; i < list.size(); i++) System.out.print(i + ":" + list.get(i) + " ");
+        System.out.println();
+        for (String s : list) System.out.print(s.length() + " ");
+        System.out.println();
+
+        list.remove("Hoa");
+        list.remove(0);
+        System.out.println(list);
+    }
+}
+```
+
+```output
+[Linh, Hoa, Minh] Minh 1
+0:Linh 1:Hoa 2:Minh 
+4 3 4 
+[Minh]
+```
+
+**▸ ARRAYLIST VÀ LINKEDLIST**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thao tác</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`ArrayList`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`LinkedList`</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`get(i)`, `set(i, x)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`add(x)` ở cuối</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$ trung bình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">thêm, xóa ở đầu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">chèn giữa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$ do dịch</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$ do đi tìm vị trí</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">bộ nhớ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gọn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tốn hơn, hai tham chiếu mỗi nút</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Mặc định dùng `ArrayList`.** Kể cả khi chèn giữa, `ArrayList` thường vẫn nhanh hơn vì dữ liệu nằm liền nhau trong bộ nhớ. Cần thêm bớt ở hai đầu thì dùng `ArrayDeque` ([Queue, Deque và PriorityQueue](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-8-collections/4-queue-deque-va-priorityqueue)).
+
+**▸ BẪY REMOVE VỚI INTEGER**
+
+```java title="RemoveTrap.java"
+import java.util.ArrayList;
+import java.util.List;
+
+public class RemoveTrap {
+    public static void main(String[] args) {
+        List<Integer> a = new ArrayList<>(List.of(5, 3, 1));
+        a.remove(1);                        // xóa ở VỊ TRÍ 1
+        System.out.println(a);
+        a.remove(Integer.valueOf(1));       // xóa GIÁ TRỊ 1
+        System.out.println(a);
+    }
+}
+```
+
+```output
+[5, 1]
+[5]
+```
+
+**▸ XÓA KHI ĐANG DUYỆT**
+
+```java title="RemoveLoop.java"
+import java.util.ArrayList;
+import java.util.ConcurrentModificationException;
+import java.util.Iterator;
+import java.util.List;
+
+public class RemoveLoop {
+    public static void main(String[] args) {
+        List<Integer> a = new ArrayList<>(List.of(1, 2, 4, 5, 6));
+        try {
+            for (Integer x : a) if (x % 2 == 0) a.remove(x);      // sai
+        } catch (ConcurrentModificationException e) {
+            System.out.println("Không được sửa danh sách khi for-each");
+        }
+
+        a = new ArrayList<>(List.of(1, 2, 4, 5, 6));
+        Iterator<Integer> it = a.iterator();                       // đúng
+        while (it.hasNext()) if (it.next() % 2 == 0) it.remove();
+        System.out.println(a);
+
+        a = new ArrayList<>(List.of(1, 2, 4, 5, 6));
+        a.removeIf(x -> x % 2 == 0);                               // gọn nhất
+        System.out.println(a);
+    }
+}
+```
+
+```output
+Không được sửa danh sách khi for-each
+[1, 5]
+[1, 5]
+```
+
+**▸ CHUYỂN QUA LẠI VỚI MẢNG**
+
+```java
+String[] arr = list.toArray(new String[0]);
+List<String> copy = new ArrayList<>(Arrays.asList(arr));
+```
+
+`Arrays.asList(arr)` chỉ là "vỏ bọc" quanh mảng: `set` được nhưng `add` thì lỗi.
+
+**▸ ⚠️ LƯU Ý**
+
+- `subList(a, b)` là **khung nhìn** vào danh sách gốc, sửa nó là sửa danh sách gốc.
+- Biết trước khoảng bao nhiêu phần tử thì tạo `new ArrayList<>(1000)` để đỡ phải mở rộng nhiều lần.

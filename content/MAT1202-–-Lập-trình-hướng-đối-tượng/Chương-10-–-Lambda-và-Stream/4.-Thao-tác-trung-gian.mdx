@@ -1,0 +1,151 @@
+---
+title: "4. Thao tác trung gian"
+author: "Trần Đăng Quang Minh"
+description: "Các thao tác trung gian của stream trong Java: filter, map, flatMap, distinct, sorted, limit, skip, peek, takeWhile, dropWhile với ví dụ từng thao tác."
+---
+
+**▸ BẢNG TÓM TẮT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thao tác</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Việc</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhớ trạng thái?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`filter(điều kiện)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giữ phần tử thỏa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`map(hàm)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">biến đổi từng phần tử</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`flatMap(hàm)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mỗi phần tử thành một stream rồi **trải phẳng**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`distinct()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bỏ trùng (theo `equals`)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`sorted()`, `sorted(cmp)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sắp xếp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có, phải gom hết</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`limit(n)`, `skip(n)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lấy, bỏ $n$ phần tử đầu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`takeWhile`, `dropWhile`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lấy, bỏ cho đến khi điều kiện sai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`peek(việc)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhìn phần tử đi qua, để gỡ lỗi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ FILTER, MAP, SORTED, LIMIT**
+
+```java title="MiddleOps.java"
+import java.util.Comparator;
+import java.util.List;
+
+public class MiddleOps {
+    record Dish(String name, int calories, boolean vegetarian) { }
+
+    static final List<Dish> MENU = List.of(
+            new Dish("Thịt kho", 800, false), new Dish("Gà rán", 400, false),
+            new Dish("Khoai tây", 530, true), new Dish("Cơm", 350, true),
+            new Dish("Trái cây", 120, true), new Dish("Pizza", 550, true));
+
+    public static void main(String[] args) {
+        System.out.println(MENU.stream()
+                .filter(d -> d.calories() > 300)
+                .sorted(Comparator.comparingInt(Dish::calories))
+                .map(Dish::name)
+                .limit(3)
+                .toList());
+
+        System.out.println(MENU.stream().filter(Dish::vegetarian).map(Dish::name).skip(1).toList());
+
+        List<Integer> a = List.of(3, 1, 4, 1, 5, 9, 2, 6);
+        System.out.println(a.stream().distinct().sorted().toList());
+        System.out.println(a.stream().takeWhile(x -> x < 5).toList() + " " + a.stream().dropWhile(x -> x < 5).toList());
+    }
+}
+```
+
+```output
+[Cơm, Gà rán, Khoai tây]
+[Cơm, Trái cây, Pizza]
+[1, 2, 3, 4, 5, 6, 9]
+[3, 1, 4, 1] [5, 9, 2, 6]
+```
+
+`takeWhile` dừng ở phần tử đầu tiên sai. `filter` thì xét hết.
+
+**▸ FLATMAP**
+
+`map` biến mỗi phần tử thành **một** phần tử. `flatMap` biến mỗi phần tử thành **nhiều** (0, 1, hoặc hơn) rồi nối tất cả lại.
+
+![flatMap trải ba danh sách con thành một dãy phẳng](/content/MAT1202/C10/flatmap.svg)
+
+```java title="FlatMapDemo.java"
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
+
+public class FlatMapDemo {
+    public static void main(String[] args) {
+        List<List<Integer>> nested = List.of(List.of(1, 2), List.of(3), List.of(4, 5));
+        System.out.println(nested.stream().flatMap(List::stream).toList());
+
+        // Các chữ cái khác nhau trong danh sách từ
+        System.out.println(Stream.of("cam", "mai").flatMap(w -> Arrays.stream(w.split(""))).distinct().toList());
+
+        // Bộ ba Pythagoras: thay cho hai vòng for lồng nhau
+        IntStream.rangeClosed(1, 20).boxed()
+                .flatMap(a -> IntStream.rangeClosed(a, 20).boxed()
+                        .filter(b -> Math.sqrt(a * a + b * b) % 1 == 0)
+                        .map(b -> "(" + a + "," + b + "," + (int) Math.sqrt(a * a + b * b) + ")"))
+                .limit(4)
+                .forEach(System.out::print);
+        System.out.println();
+    }
+}
+```
+
+```output
+[1, 2, 3, 4, 5]
+[c, a, m, i]
+(3,4,5)(5,12,13)(6,8,10)(8,15,17)
+```
+
+**▸ THỨ TỰ CÁC BƯỚC ẢNH HƯỞNG TỐC ĐỘ**
+
+- Đặt `filter` **sớm** để các bước sau làm ít hơn.
+- `sorted` phải gom hết phần tử. Đặt nó sau `filter`.
+- `limit` sau `sorted` chỉ cắt kết quả, còn sắp xếp thì vẫn phải xét hết.
+
+**▸ ⚠️ LƯU Ý**
+
+- Hàm truyền vào không nên sửa biến bên ngoài. Muốn gom kết quả thì dùng `collect`, đừng `forEach(x -> list.add(x))`.
+- `map` trả về `null` thì phần tử `null` vẫn đi tiếp. Lọc bằng `filter(Objects::nonNull)`.
+- `peek` chỉ để xem. Có trường hợp Java bỏ qua nó để tối ưu.

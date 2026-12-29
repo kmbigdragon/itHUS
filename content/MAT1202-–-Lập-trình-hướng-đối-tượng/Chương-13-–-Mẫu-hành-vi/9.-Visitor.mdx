@@ -1,0 +1,160 @@
+---
+title: "9. Visitor"
+author: "Trần Đăng Quang Minh"
+description: "Mẫu Visitor trong Java thêm phép toán mới cho một nhóm lớp mà không sửa chúng, double dispatch, ví dụ xuất bản đồ ra XML và so sánh với sealed."
+---
+
+**▸ BÀI TOÁN**
+
+Bản đồ gồm nhiều loại nút: thành phố, nhà máy, điểm du lịch. Cần xuất ra XML. Rồi sẽ cần xuất JSON, tính thống kê... Mỗi việc lại thêm một phương thức vào **mọi** lớp nút, trong khi các lớp này đang chạy ổn định và không nên sửa.
+
+<Formula title="Visitor">
+
+Tách **phép toán** ra khỏi **các lớp dữ liệu** mà nó làm việc trên. Thêm phép toán mới chỉ cần thêm một lớp Visitor.
+
+</Formula>
+
+![Các nút có accept nhận Visitor, Visitor có visit cho từng loại nút, hai lần chọn phương thức](/content/MAT1202/C13/visitor.svg)
+
+```java title="MapDemo.java"
+import java.util.List;
+
+interface Visitor {
+    void visitCity(City c);
+    void visitFactory(Factory f);
+}
+
+interface MapNode { void accept(Visitor v); }        // chỉ thêm đúng một phương thức này
+
+class City implements MapNode {
+    final String name; final int population;
+    City(String name, int population) { this.name = name; this.population = population; }
+    @Override public void accept(Visitor v) { v.visitCity(this); }
+}
+class Factory implements MapNode {
+    final String product;
+    Factory(String product) { this.product = product; }
+    @Override public void accept(Visitor v) { v.visitFactory(this); }
+}
+
+class XmlExport implements Visitor {                 // phép toán 1
+    private final StringBuilder out = new StringBuilder();
+    public void visitCity(City c) { out.append("<city name='").append(c.name).append("'/>"); }
+    public void visitFactory(Factory f) { out.append("<factory makes='").append(f.product).append("'/>"); }
+    String result() { return out.toString(); }
+}
+class Statistics implements Visitor {                // phép toán 2, thêm sau
+    private int people = 0, factories = 0;
+    public void visitCity(City c) { people += c.population; }
+    public void visitFactory(Factory f) { factories++; }
+    String result() { return people + " nghìn dân, " + factories + " nhà máy"; }
+}
+
+public class MapDemo {
+    public static void main(String[] args) {
+        List<MapNode> map = List.of(new City("Huế", 650), new Factory("xe"), new City("Vinh", 350));
+        XmlExport xml = new XmlExport();
+        Statistics st = new Statistics();
+        for (MapNode n : map) { n.accept(xml); n.accept(st); }
+        System.out.println(xml.result());
+        System.out.println(st.result());
+    }
+}
+```
+
+```output
+<city name='Huế'/><factory makes='xe'/><city name='Vinh'/>
+1000 nghìn dân, 1 nhà máy
+```
+
+**▸ VÌ SAO CẦN ACCEPT? DOUBLE DISPATCH**
+
+Sao không gọi thẳng `visitor.visit(node)` với nhiều bản nạp chồng?
+
+```java title="DispatchDemo.java"
+class Node { }
+class City extends Node { }
+
+class Printer {
+    void visit(Node n) { System.out.println("nút chung"); }
+    void visit(City c) { System.out.println("thành phố"); }
+}
+
+public class DispatchDemo {
+    public static void main(String[] args) {
+        Node n = new City();
+        new Printer().visit(n);       // nạp chồng chọn theo kiểu khai báo
+    }
+}
+```
+
+```output
+nút chung
+```
+
+[Nạp chồng](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-4-lop-va-doi-tuong/4-nap-chong-va-tostring) được chọn **lúc biên dịch** theo kiểu `Node`, nên không đúng bản. Visitor đi qua hai lần chọn **lúc chạy**:
+- **Lần 1:** `n.accept(v)` chọn theo kiểu thật của **nút**.
+- **Lần 2:** trong `accept`, `v.visitCity(this)` chọn theo kiểu thật của **visitor**.
+
+**▸ ĐƯỢC VÀ MẤT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thay đổi</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phương thức nằm trong lớp dữ liệu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Visitor</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">thêm **phép toán**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sửa mọi lớp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thêm **một** lớp</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">thêm **loại nút**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thêm một lớp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sửa **mọi** visitor</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Vì vậy chỉ dùng khi các lớp dữ liệu **ổn định**, còn phép toán thì hay thêm. Ví dụ cây cú pháp của trình biên dịch.
+
+**▸ CÁCH VIẾT MỚI VỚI SEALED**
+
+Từ Java 21, `sealed` và `switch` theo kiểu làm được việc tương tự mà ngắn hơn:
+
+```java title="SealedVisitor.java"
+import java.util.List;
+
+sealed interface MailClient permits Gmail, Outlook { }
+record Gmail(String account) implements MailClient { }
+record Outlook(String server) implements MailClient { }
+
+public class SealedVisitor {
+    static String configureForMac(MailClient c) {          // phép toán ở ngoài lớp
+        return switch (c) {                                // thiếu một loại là lỗi biên dịch
+            case Gmail g -> "Mac + Gmail " + g.account();
+            case Outlook o -> "Mac + Outlook " + o.server();
+        };
+    }
+
+    public static void main(String[] args) {
+        for (MailClient c : List.of(new Gmail("an"), new Outlook("hus")))
+            System.out.println(configureForMac(c));
+    }
+}
+```
+
+```output
+Mac + Gmail an
+Mac + Outlook hus
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Visitor chỉ thấy được phần `public` của nút. Đôi khi phải mở thêm getter, làm giảm đóng gói.

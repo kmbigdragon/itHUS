@@ -1,0 +1,140 @@
+---
+title: "7. Chain of Responsibility"
+author: "Trần Đăng Quang Minh"
+description: "Mẫu Chain of Responsibility trong Java: chuyển yêu cầu qua chuỗi các bộ xử lý, ví dụ kiểm tra đơn hàng nhiều bước và duyệt chi theo cấp."
+---
+
+**▸ BÀI TOÁN**
+
+Hệ thống đặt hàng ban đầu chỉ kiểm tra đăng nhập. Rồi thêm kiểm tra dữ liệu, thêm chặn thử mật khẩu nhiều lần, thêm bộ nhớ tạm... Tất cả nhét vào một phương thức, dài dần và không dùng lại được.
+
+<Formula title="Chain of Responsibility">
+
+Cho yêu cầu đi qua **một chuỗi các bộ xử lý**. Mỗi bộ xử lý quyết định: xử lý, chặn lại, hoặc **chuyển cho bộ kế tiếp**.
+
+</Formula>
+
+![Yêu cầu đi qua AuthCheck, RateLimit, Validation rồi tới xử lý đơn, bước nào sai thì dừng](/content/MAT1202/C13/chain.svg)
+
+```java title="OrderChain.java"
+import java.util.HashMap;
+import java.util.Map;
+
+record Request(String user, String password, int quantity) { }
+
+abstract class Handler {
+    private Handler next;
+
+    Handler then(Handler next) { this.next = next; return next; }     // nối chuỗi
+
+    final String handle(Request r) {
+        String error = check(r);
+        if (error != null) return "CHẶN: " + error;                    // dừng tại đây
+        return next == null ? "ĐẶT HÀNG THÀNH CÔNG" : next.handle(r);  // chuyển tiếp
+    }
+
+    protected abstract String check(Request r);                        // null là qua
+}
+
+class RateLimit extends Handler {
+    private final Map<String, Integer> count = new HashMap<>();
+    @Override protected String check(Request r) {
+        return count.merge(r.user(), 1, Integer::sum) > 2 ? "thử quá nhiều lần" : null;
+    }
+}
+class AuthCheck extends Handler {
+    private final Map<String, String> accounts = Map.of("an", "123", "binh", "abc");
+    @Override protected String check(Request r) {
+        return r.password().equals(accounts.get(r.user())) ? null : "sai mật khẩu";
+    }
+}
+class Validation extends Handler {
+    @Override protected String check(Request r) { return r.quantity() > 0 ? null : "số lượng phải dương"; }
+}
+
+public class OrderChain {
+    public static void main(String[] args) {
+        Handler chain = new RateLimit();
+        chain.then(new AuthCheck()).then(new Validation());
+
+        System.out.println(chain.handle(new Request("an", "123", 5)));
+        System.out.println(chain.handle(new Request("binh", "sai", 5)));
+        System.out.println(chain.handle(new Request("an", "123", 0)));
+        System.out.println(chain.handle(new Request("an", "123", 1)));
+    }
+}
+```
+
+```output
+ĐẶT HÀNG THÀNH CÔNG
+CHẶN: sai mật khẩu
+CHẶN: số lượng phải dương
+CHẶN: thử quá nhiều lần
+```
+
+Thêm bước kiểm tra: viết một lớp rồi nối vào chuỗi. Đổi thứ tự: sửa một dòng.
+
+**▸ HAI KIỂU CHUỖI**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kiểu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ai xử lý</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**đi qua hết**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mọi bước đều xem, bước nào cũng có quyền chặn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">kiểm tra đơn hàng ở trên</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">**một người nhận**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bước đầu tiên làm được thì làm, rồi dừng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trợ giúp theo ngữ cảnh, duyệt chi</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+```java title="ApprovalDemo.java"
+class Approver {
+    private final String title;
+    private final int limit;
+    private final Approver boss;
+    Approver(String title, int limit, Approver boss) { this.title = title; this.limit = limit; this.boss = boss; }
+
+    String approve(int amount) {
+        if (amount <= limit) return title + " duyệt " + amount;
+        return boss == null ? "không ai đủ quyền duyệt " + amount : boss.approve(amount);
+    }
+}
+
+public class ApprovalDemo {
+    public static void main(String[] args) {
+        Approver director = new Approver("Giám đốc", 1000, null);
+        Approver manager = new Approver("Trưởng phòng", 200, director);
+        Approver leader = new Approver("Tổ trưởng", 50, manager);
+        for (int x : new int[]{30, 180, 700, 5000}) System.out.println(leader.approve(x));
+    }
+}
+```
+
+```output
+Tổ trưởng duyệt 30
+Trưởng phòng duyệt 180
+Giám đốc duyệt 700
+không ai đủ quyền duyệt 5000
+```
+
+**Trợ giúp trong giao diện** cũng vậy: bấm F1 ở một nút, nút không có lời giải thích thì chuyển cho khung chứa nó, rồi tới cửa sổ.
+
+[Ngoại lệ](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-7-ngoai-le/1-bat-ngoai-le) lan từ phương thức này lên phương thức gọi nó, cũng là một chuỗi như vậy.
+
+**▸ ⚠️ LƯU Ý**
+
+- Có thể **không ai xử lý** yêu cầu. Cuối chuỗi nên có cách xử lý mặc định.
+- Thứ tự quan trọng: việc rẻ và hay chặn nên đặt trước.

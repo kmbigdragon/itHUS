@@ -1,0 +1,177 @@
+---
+title: "4. Simple Factory và Factory Method"
+author: "Trần Đăng Quang Minh"
+description: "Mẫu Factory trong Java: tách việc tạo đối tượng bằng Simple Factory, rồi để lớp con quyết định bằng Factory Method, ví dụ cửa hàng pizza và so sánh."
+---
+
+**▸ BÀI TOÁN**
+
+```java
+Pizza orderPizza(String type) {
+    Pizza pizza;
+    if (type.equals("cheese")) pizza = new CheesePizza();
+    else if (type.equals("veggie")) pizza = new VeggiePizza();   // hay thay đổi
+    else ...
+
+    pizza.prepare();      // phần này thì ổn định
+    pizza.bake();
+    pizza.cut();
+    return pizza;
+}
+```
+
+Đổi thực đơn là phải mở `orderPizza` ra sửa. Từ khóa `new` buộc code vào lớp cụ thể.
+
+**▸ SIMPLE FACTORY**
+
+Chuyển đoạn `new` sang một lớp chuyên tạo. Đây chưa phải mẫu GoF, nhưng rất hay dùng.
+
+```java title="SimpleFactoryDemo.java"
+interface Pizza { String name(); }
+class CheesePizza implements Pizza { public String name() { return "pizza phô mai"; } }
+class VeggiePizza implements Pizza { public String name() { return "pizza rau"; } }
+
+class SimplePizzaFactory {
+    Pizza create(String type) {
+        return switch (type) {
+            case "cheese" -> new CheesePizza();
+            case "veggie" -> new VeggiePizza();
+            default -> throw new IllegalArgumentException("không có loại " + type);
+        };
+    }
+}
+
+class PizzaStore {
+    private final SimplePizzaFactory factory;
+    PizzaStore(SimplePizzaFactory factory) { this.factory = factory; }
+
+    Pizza order(String type) {
+        Pizza p = factory.create(type);           // không còn new ở đây
+        System.out.println("chuẩn bị, nướng, cắt " + p.name());
+        return p;
+    }
+}
+
+public class SimpleFactoryDemo {
+    public static void main(String[] args) {
+        PizzaStore store = new PizzaStore(new SimplePizzaFactory());
+        store.order("cheese");
+        store.order("veggie");
+    }
+}
+```
+
+```output
+chuẩn bị, nướng, cắt pizza phô mai
+chuẩn bị, nướng, cắt pizza rau
+```
+
+**▸ FACTORY METHOD**
+
+**Tình huống mới:** mở chi nhánh New York (đế mỏng) và Chicago (đế dày). Quy trình đặt hàng giống nhau, chỉ khác loại bánh được tạo.
+
+<Formula title="Factory Method">
+
+Định nghĩa một phương thức để tạo đối tượng, nhưng **để lớp con quyết định** tạo lớp nào.
+
+</Formula>
+
+![PizzaStore trừu tượng có createPizza trừu tượng, NYStore và ChicagoStore tạo loại pizza riêng](/content/MAT1202/C11/factory-method.svg)
+
+```java title="FactoryMethodDemo.java"
+abstract class Pizza {
+    protected String name, dough;
+    void prepare() { System.out.println("Chuẩn bị " + name + ", " + dough); }
+    void cut() { System.out.println("  cắt miếng tam giác"); }
+}
+
+class NYCheesePizza extends Pizza {
+    NYCheesePizza() { name = "phô mai kiểu New York"; dough = "đế mỏng"; }
+}
+class ChicagoCheesePizza extends Pizza {
+    ChicagoCheesePizza() { name = "phô mai kiểu Chicago"; dough = "đế dày"; }
+    @Override void cut() { System.out.println("  cắt miếng vuông"); }
+}
+
+abstract class PizzaStore {
+    public final Pizza order() {              // quy trình chung, không đổi
+        Pizza p = createPizza();
+        p.prepare();
+        p.cut();
+        return p;
+    }
+    protected abstract Pizza createPizza();   // factory method
+}
+
+class NYStore extends PizzaStore {
+    @Override protected Pizza createPizza() { return new NYCheesePizza(); }
+}
+class ChicagoStore extends PizzaStore {
+    @Override protected Pizza createPizza() { return new ChicagoCheesePizza(); }
+}
+
+public class FactoryMethodDemo {
+    public static void main(String[] args) {
+        PizzaStore[] stores = { new NYStore(), new ChicagoStore() };
+        for (PizzaStore s : stores) s.order();
+    }
+}
+```
+
+```output
+Chuẩn bị phô mai kiểu New York, đế mỏng
+  cắt miếng tam giác
+Chuẩn bị phô mai kiểu Chicago, đế dày
+  cắt miếng vuông
+```
+
+**Các vai:**
+- **Product:** `Pizza`. **ConcreteProduct:** `NYCheesePizza`...
+- **Creator:** `PizzaStore`, có phương thức tạo trừu tượng.
+- **ConcreteCreator:** `NYStore`, `ChicagoStore`.
+
+**▸ SO SÁNH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Simple Factory</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Factory Method</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chọn lớp bằng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tham số, `switch`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lớp con ghi đè</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Thêm loại mới</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**sửa** lớp factory</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**thêm** lớp con</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cơ chế</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hợp thành</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">kế thừa</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Khi nào</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một chỗ tạo, ít thay đổi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có quy trình chung, mỗi nhánh tạo thứ khác nhau</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ GẶP Ở ĐÂU TRONG JAVA**
+
+- `collection.iterator()`: mỗi tập hợp tạo iterator riêng. Đây là Factory Method.
+- `List.of()`, `Integer.valueOf()`: phương thức `static` trả về đối tượng, gọi là **static factory method**. Khác với mẫu ở trên.
+
+**▸ ⚠️ LƯU Ý**
+
+- Nếu lớp cha không có quy trình chung nào thì Factory Method là thừa.
+- Factory không làm biến mất `new`, chỉ gom nó về một nơi.

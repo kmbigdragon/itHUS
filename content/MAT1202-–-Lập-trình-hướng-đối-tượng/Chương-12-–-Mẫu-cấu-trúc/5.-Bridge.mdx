@@ -1,0 +1,149 @@
+---
+title: "5. Bridge"
+author: "Trần Đăng Quang Minh"
+description: "Mẫu Bridge trong Java tách trừu tượng khỏi cài đặt để hai chiều thay đổi độc lập, ví dụ hình và màu, điều khiển từ xa và thiết bị."
+---
+
+**▸ BÀI TOÁN**
+
+Có hình tròn, hình vuông, và màu đỏ, xanh. Dùng kế thừa: `RedCircle`, `BlueCircle`, `RedSquare`, `BlueSquare`. Thêm một màu là thêm một lớp cho **mỗi** hình. Với $m$ hình và $n$ màu cần $m \times n$ lớp.
+
+Nguyên nhân: đang nhét **hai chiều thay đổi độc lập** vào một cây kế thừa.
+
+<Formula title="Bridge">
+
+Tách một lớp lớn thành **hai cây lớp** riêng, nối với nhau bằng **hợp thành**, để mỗi bên phát triển độc lập.
+
+</Formula>
+
+![Trước: bốn lớp cho hai hình hai màu. Sau: cây Shape và cây Color nối với nhau bằng quan hệ có một](/content/MAT1202/C12/bridge.svg)
+
+Sau khi tách chỉ còn $m + n$ lớp. Với 5 hình và 6 màu: 11 lớp thay vì 30.
+
+```java title="BridgeShapes.java"
+interface Color { String fill(); }
+record Red() implements Color { public String fill() { return "đỏ"; } }
+record Blue() implements Color { public String fill() { return "xanh"; } }
+
+abstract class Shape {
+    protected final Color color;                 // cây cầu
+    protected Shape(Color color) { this.color = color; }
+    abstract String draw();
+}
+class Circle extends Shape {
+    Circle(Color c) { super(c); }
+    @Override String draw() { return "hình tròn " + color.fill(); }
+}
+class Square extends Shape {
+    Square(Color c) { super(c); }
+    @Override String draw() { return "hình vuông " + color.fill(); }
+}
+
+public class BridgeShapes {
+    public static void main(String[] args) {
+        for (Color c : new Color[]{new Red(), new Blue()})
+            System.out.println(new Circle(c).draw() + ", " + new Square(c).draw());
+    }
+}
+```
+
+```output
+hình tròn đỏ, hình vuông đỏ
+hình tròn xanh, hình vuông xanh
+```
+
+**▸ VÍ DỤ: ĐIỀU KHIỂN VÀ THIẾT BỊ**
+
+Một chiều là **điều khiển** (cơ bản, nâng cao), chiều kia là **thiết bị** (tivi, đài).
+
+```java title="RemoteDemo.java"
+interface Device {                                     // phía cài đặt
+    boolean isOn();
+    void setOn(boolean on);
+    int getVolume();
+    void setVolume(int v);
+}
+
+class SimpleDevice implements Device {
+    private final String name;
+    private boolean on = false;
+    private int volume = 30;
+    SimpleDevice(String name) { this.name = name; }
+    public boolean isOn() { return on; }
+    public void setOn(boolean on) { this.on = on; }
+    public int getVolume() { return volume; }
+    public void setVolume(int v) { volume = Math.max(0, Math.min(100, v)); }
+    @Override public String toString() { return name + (on ? " bật" : " tắt") + ", âm lượng " + volume; }
+}
+
+class Remote {                                         // phía trừu tượng
+    protected final Device device;
+    Remote(Device device) { this.device = device; }
+    void togglePower() { device.setOn(!device.isOn()); }
+    void volumeUp() { device.setVolume(device.getVolume() + 10); }
+}
+
+class AdvancedRemote extends Remote {                  // mở rộng, không đụng tới thiết bị
+    AdvancedRemote(Device device) { super(device); }
+    void mute() { device.setVolume(0); }
+}
+
+public class RemoteDemo {
+    public static void main(String[] args) {
+        Device tv = new SimpleDevice("Tivi"), radio = new SimpleDevice("Đài");
+        Remote basic = new Remote(tv);
+        basic.togglePower();
+        basic.volumeUp();
+        AdvancedRemote advanced = new AdvancedRemote(radio);
+        advanced.mute();
+        System.out.println(tv);
+        System.out.println(radio);
+    }
+}
+```
+
+```output
+Tivi bật, âm lượng 40
+Đài tắt, âm lượng 0
+```
+
+**▸ KHI NÀO DÙNG?**
+
+- Lớp đang thay đổi theo **hai chiều độc lập** trở lên.
+- Muốn đổi phần cài đặt lúc chạy.
+- Tên lớp ghép hai khái niệm: `WindowsCheckbox`, `MacCheckbox`, `WindowsButton`...
+
+**▸ PHÂN BIỆT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mẫu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cấu trúc</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dùng để</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bridge</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có một interface bên trong</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thiết kế **từ đầu** để hai chiều độc lập</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Adapter</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có một lớp bên trong</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**chữa** hai thứ có sẵn không khớp nhau</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Strategy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có một interface bên trong</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thay **thuật toán**</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Chỉ có một chiều thay đổi thì không cần Bridge.

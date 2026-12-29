@@ -1,0 +1,104 @@
+---
+title: "2. Giới hạn kiểu"
+author: "Trần Đăng Quang Minh"
+description: "Bounded type trong Java generics với T extends, gọi được phương thức của kiểu giới hạn, nhiều giới hạn, tìm phần tử lớn nhất với Comparable."
+---
+
+**▸ VẤN ĐỀ**
+
+```java
+static <T> double sum(List<T> list) {
+    double s = 0;
+    for (T x : list) s += x.doubleValue();   // lỗi biên dịch
+    return s;
+}
+```
+
+`T` có thể là bất cứ gì, nên trình biên dịch chỉ cho gọi các phương thức của `Object`. Cần nói thêm: `T` phải là **một loại số**.
+
+<Formula title="Giới hạn trên">
+
+`<T extends Number>` nghĩa là `T` chỉ được là `Number` hoặc **lớp con** của nó. Từ khóa `extends` dùng cho cả lớp và interface.
+
+</Formula>
+
+```java title="Bounded.java"
+import java.util.List;
+
+public class Bounded {
+    static <T extends Number> double sum(List<T> list) {
+        double s = 0;
+        for (T x : list) s += x.doubleValue();         // gọi được phương thức của Number
+        return s;
+    }
+
+    static <T extends Comparable<T>> T max(List<T> list) {
+        T best = list.get(0);
+        for (T x : list) if (x.compareTo(best) > 0) best = x;
+        return best;
+    }
+
+    static <T extends Comparable<T>> int countGreater(T[] a, T pivot) {
+        int c = 0;
+        for (T x : a) if (x.compareTo(pivot) > 0) c++;
+        return c;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(sum(List.of(1, 2, 3)) + " " + sum(List.of(1.5, 2.5)));
+        // sum(List.of("a"));                          // lỗi biên dịch
+        System.out.println(max(List.of(3, 9, 4)) + " " + max(List.of("lê", "táo", "cam")));
+        System.out.println(countGreater(new Integer[]{5, 1, 8, 7}, 5));
+    }
+}
+```
+
+```output
+6.0 4.0
+9 táo
+2
+```
+
+**▸ LỚP CÓ GIỚI HẠN KIỂU**
+
+```java title="PairMax.java"
+class Range<T extends Comparable<T>> {
+    private final T low, high;
+
+    Range(T low, T high) {
+        if (low.compareTo(high) > 0) throw new IllegalArgumentException(low + " > " + high);
+        this.low = low;
+        this.high = high;
+    }
+
+    boolean contains(T x) { return low.compareTo(x) <= 0 && x.compareTo(high) <= 0; }
+}
+
+public class PairMax {
+    public static void main(String[] args) {
+        System.out.println(new Range<>(1, 10).contains(7));
+        System.out.println(new Range<>("cam", "ổi").contains("bưởi"));
+    }
+}
+```
+
+```output
+true
+false
+```
+
+**▸ NHIỀU GIỚI HẠN**
+
+Nối bằng `&`. Nếu có lớp thì lớp phải đứng đầu, sau đó là các interface:
+
+```java
+static <T extends Number & Comparable<T>> T clamp(T x, T low, T high) {
+    if (x.compareTo(low) < 0) return low;
+    return x.compareTo(high) > 0 ? high : x;
+}
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Toán tử `>`, `<`, `+` không dùng được với `T`. Phải gọi `compareTo`, `doubleValue`.
+- `<T super Integer>` không tồn tại. `super` chỉ dùng với [wildcard](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-9-generics/3-wildcard).

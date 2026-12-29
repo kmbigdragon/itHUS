@@ -1,0 +1,131 @@
+---
+title: "4. Nạp chồng và toString"
+author: "Trần Đăng Quang Minh"
+description: "Nạp chồng phương thức trong Java: quy tắc chữ ký, cách trình biên dịch chọn phương thức, lỗi nhập nhằng; viết toString để in đối tượng."
+---
+
+**▸ NẠP CHỒNG PHƯƠNG THỨC**
+
+<Formula title="Nạp chồng">
+
+**Nạp chồng** (overloading) là có nhiều phương thức **cùng tên** trong một lớp, khác nhau ở **danh sách tham số**: khác số lượng, khác kiểu, hoặc khác thứ tự kiểu.
+
+</Formula>
+
+Chữ ký (signature) của phương thức gồm tên và danh sách kiểu tham số. Kiểu trả về và tên tham số **không** thuộc chữ ký.
+
+```java title="Overload.java"
+public class Overload {
+    static int sum(int a, int b)             { return a + b; }
+    static int sum(int a, int b, int c)      { return a + b + c; }
+    static double sum(double a, double b)    { return a + b; }
+    static int sum(int... values) {          // số tham số tùy ý
+        int s = 0;
+        for (int v : values) s += v;
+        return s;
+    }
+
+    // static double sum(int a, int b) {...}  // lỗi: chỉ khác kiểu trả về
+
+    public static void main(String[] args) {
+        System.out.println(sum(1, 2));
+        System.out.println(sum(1, 2, 3));
+        System.out.println(sum(1.5, 2));
+        System.out.println(sum(1, 2, 3, 4));
+        System.out.println(sum());
+    }
+}
+```
+
+```output
+3
+6
+3.5
+10
+0
+```
+
+**▸ TRÌNH BIÊN DỊCH CHỌN THẾ NÀO?**
+
+Theo thứ tự ưu tiên, dừng ở bước đầu tiên tìm được:
+- **Bước 1:** khớp đúng kiểu, hoặc mở rộng kiểu (`int` thành `long`, `double`; lớp con thành lớp cha).
+- **Bước 2:** đóng hộp và mở hộp (`int` thành `Integer`).
+- **Bước 3:** tham số tùy ý `...`.
+
+Nếu có nhiều phương thức khớp ở cùng một bước thì chọn cái **cụ thể nhất**.
+
+```java title="Choose.java"
+public class Choose {
+    static void f(long x)     { System.out.println("long"); }
+    static void f(Integer x)  { System.out.println("Integer"); }
+    static void f(Object x)   { System.out.println("Object"); }
+    static void f(int... x)   { System.out.println("int..."); }
+
+    public static void main(String[] args) {
+        f(5);              // mở rộng kiểu được ưu tiên hơn đóng hộp
+        f("abc");
+        f(5, 6);
+        Object o = "abc";
+        f(o);
+    }
+}
+```
+
+```output
+long
+Object
+int...
+Object
+```
+
+Việc chọn xảy ra **lúc biên dịch**, dựa vào kiểu khai báo. Đây là chỗ khác với [ghi đè](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-5-ke-thua-va-da-hinh/3-ghi-de-va-final).
+
+Lời gọi khớp hai phương thức ngang nhau thì báo lỗi **nhập nhằng** (ambiguous):
+
+```java
+static void g(int a, double b) { }
+static void g(double a, int b) { }
+g(1, 2);       // lỗi biên dịch: ambiguous
+```
+
+**▸ TOSTRING**
+
+In một đối tượng chưa viết `toString` thì ra tên lớp kèm mã băm, không có ích gì. Viết lại `toString` để in nội dung:
+
+```java title="ToStringDemo.java"
+class Point {
+    private final int x, y;
+    Point(int x, int y) { this.x = x; this.y = y; }
+
+    @Override
+    public String toString() {
+        return "(" + x + ", " + y + ")";
+    }
+}
+
+public class ToStringDemo {
+    public static void main(String[] args) {
+        Point p = new Point(3, 4);
+        System.out.println(p);                    // tự gọi p.toString()
+        System.out.println("Điểm " + p);          // nối chuỗi cũng tự gọi
+        System.out.println(String.format("%s và %s", p, new Point(0, 0)));
+    }
+}
+```
+
+```output
+(3, 4)
+Điểm (3, 4)
+(3, 4) và (0, 0)
+```
+
+**▸ KHI NÀO NÊN NẠP CHỒNG?**
+
+- Khi các phương thức làm **cùng một việc** với kiểu dữ liệu khác nhau: `print(int)`, `print(String)`.
+- Khi muốn có tham số mặc định: bản ít tham số gọi bản nhiều tham số.
+
+**▸ ⚠️ LƯU Ý**
+
+- Hai phương thức cùng tên mà làm hai việc khác hẳn nhau thì nên đặt tên khác.
+- Java không cho tự định nghĩa toán tử như C++. Muốn cộng hai số phức thì viết `a.plus(b)`.
+- Nhớ ghi `@Override` khi viết `toString`. Gõ nhầm thành `tostring` thì trình biên dịch sẽ báo.

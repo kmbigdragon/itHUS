@@ -1,0 +1,176 @@
+---
+title: "2. Interface"
+author: "Trần Đăng Quang Minh"
+description: "Interface trong Java là bản hợp đồng, implements, cài đặt nhiều interface, dùng interface làm kiểu, ví dụ Movable và cách giảm phụ thuộc giữa các lớp."
+---
+
+**▸ INTERFACE LÀ GÌ?**
+
+<Formula title="Interface">
+
+**Interface** là một **bản hợp đồng**: liệt kê các phương thức mà lớp cam kết sẽ có. Lớp nhận hợp đồng bằng từ khóa `implements`.
+
+</Formula>
+
+Giống ổ cắm điện: nhà sản xuất nào cũng được, miễn đúng chuẩn phích cắm.
+
+```java title="MovableDemo.java"
+interface Movable {
+    void moveUp();
+    void moveDown();
+    void moveLeft();
+    void moveRight();
+}
+
+class MovablePoint implements Movable {
+    private int x, y;
+    private final int speed;
+
+    MovablePoint(int x, int y, int speed) { this.x = x; this.y = y; this.speed = speed; }
+
+    @Override public void moveUp()    { y += speed; }
+    @Override public void moveDown()  { y -= speed; }
+    @Override public void moveLeft()  { x -= speed; }
+    @Override public void moveRight() { x += speed; }
+    @Override public String toString() { return "(" + x + "," + y + ")"; }
+}
+
+class MovableCircle implements Movable {
+    private final MovablePoint center;      // có một tâm
+    private final int radius;
+
+    MovableCircle(int x, int y, int speed, int radius) {
+        center = new MovablePoint(x, y, speed);
+        this.radius = radius;
+    }
+
+    @Override public void moveUp()    { center.moveUp(); }
+    @Override public void moveDown()  { center.moveDown(); }
+    @Override public void moveLeft()  { center.moveLeft(); }
+    @Override public void moveRight() { center.moveRight(); }
+    @Override public String toString() { return "tròn tâm " + center + " r=" + radius; }
+}
+
+public class MovableDemo {
+    static void walk(Movable m) {           // nhận bất cứ thứ gì di chuyển được
+        m.moveUp();
+        m.moveRight();
+        m.moveRight();
+    }
+
+    public static void main(String[] args) {
+        Movable[] items = { new MovablePoint(0, 0, 1), new MovableCircle(5, 5, 2, 10) };
+        for (Movable m : items) { walk(m); System.out.println(m); }
+    }
+}
+```
+
+```output
+(2,1)
+tròn tâm (9,7) r=10
+```
+
+![MovablePoint và MovableCircle cài đặt interface Movable bằng mũi tên nét đứt, MovableCircle có một MovablePoint](/content/MAT1202/C6/movable.svg)
+
+**▸ TRONG INTERFACE CÓ GÌ?**
+
+- Phương thức trừu tượng: tự động là `public abstract`, không cần ghi.
+- Hằng số: tự động là `public static final`.
+- Từ Java 8: phương thức `default` và `static` có thân, xem [Default, static và đa kế thừa](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-6-truu-tuong-va-interface/3-default-static-va-da-ke-thua).
+- **Không có** thuộc tính thường, không có constructor.
+
+**▸ MỘT LỚP NHIỀU INTERFACE**
+
+```java title="MultiInterface.java"
+interface Flyable { String fly(); }
+interface Swimmable { String swim(); }
+
+abstract class Animal {
+    protected final String name;
+    protected Animal(String name) { this.name = name; }
+}
+
+class Duck extends Animal implements Flyable, Swimmable {
+    Duck(String name) { super(name); }
+    @Override public String fly()  { return name + " bay"; }
+    @Override public String swim() { return name + " bơi"; }
+}
+
+class Penguin extends Animal implements Swimmable {
+    Penguin(String name) { super(name); }
+    @Override public String swim() { return name + " bơi rất nhanh"; }
+}
+
+public class MultiInterface {
+    public static void main(String[] args) {
+        Swimmable[] swimmers = { new Duck("Vịt"), new Penguin("Cánh cụt") };
+        for (Swimmable s : swimmers) {
+            System.out.println(s.swim());
+            if (s instanceof Flyable f) System.out.println(f.fly());
+        }
+    }
+}
+```
+
+```output
+Vịt bơi
+Vịt bay
+Cánh cụt bơi rất nhanh
+```
+
+Thứ tự viết: `extends` trước, `implements` sau. Interface cũng kế thừa interface khác, và được kế thừa **nhiều**: `interface A extends B, C`.
+
+**▸ LẬP TRÌNH THEO INTERFACE**
+
+Khai báo bằng kiểu interface, chỉ nhắc tên lớp cụ thể ở chỗ `new`:
+
+```java
+List<String> names = new ArrayList<>();   // đổi sang LinkedList: sửa đúng một chỗ
+```
+
+**Lợi ích:**
+- Đổi cách cài đặt mà code dùng nó không phải sửa.
+- Hai người làm song song: thống nhất interface trước.
+- Kiểm thử dễ: viết một lớp giả cài đặt cùng interface.
+
+**▸ INTERFACE CÓ SẴN HAY GẶP**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Interface</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cam kết</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Học ở</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Comparable<T>`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">so sánh được với đối tượng cùng loại</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Comparable và Comparator](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-8-collections/7-comparable-va-comparator)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`Iterable<T>`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">duyệt được bằng for-each</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Iterator](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-8-collections/6-iterator)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Runnable`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có một việc để chạy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Từ lớp vô danh đến lambda](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-10-lambda-va-stream/1-tu-lop-vo-danh-den-lambda)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`List`, `Set`, `Map`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">các loại tập hợp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Tổng quan Collections](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-8-collections/1-tong-quan-collections)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Khi cài đặt phải ghi `public` cho phương thức. Quên thì lỗi biên dịch vì mức truy cập bị hẹp lại.
+- Interface nên nhỏ, chỉ một chủ đề. Interface 20 phương thức bắt mọi lớp phải viết cả 20.
+- Thêm phương thức trừu tượng vào interface đã có nhiều người dùng sẽ làm hỏng hết các lớp cài đặt.

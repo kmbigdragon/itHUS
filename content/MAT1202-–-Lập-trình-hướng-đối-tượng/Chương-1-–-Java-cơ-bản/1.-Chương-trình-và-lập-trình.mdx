@@ -1,0 +1,168 @@
+---
+title: "1. Chương trình và lập trình"
+author: "Trần Đăng Quang Minh"
+description: "Chương trình máy tính là gì, phần mềm hệ thống và ứng dụng, ngôn ngữ bậc cao và bậc thấp, trình biên dịch, trình thông dịch và các bước giải một bài toán."
+---
+
+**▸ CHƯƠNG TRÌNH MÁY TÍNH**
+
+<Formula title="Chương trình">
+
+**Chương trình** là một dãy các lệnh chỉ cho máy tính làm một việc cụ thể. **Lập trình** là viết ra dãy lệnh đó bằng một ngôn ngữ lập trình.
+
+</Formula>
+
+CPU chỉ hiểu **mã máy**, là dãy bit 0 và 1. Con người viết bằng ngôn ngữ dễ đọc hơn, rồi có một chương trình khác dịch sang mã máy.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Loại phần mềm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Việc làm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phần mềm hệ thống</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">điều khiển phần cứng, cho chương trình khác chạy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Windows, Linux, trình điều khiển máy in, trình biên dịch</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Phần mềm ứng dụng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phục vụ trực tiếp người dùng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trình duyệt, Word, trò chơi</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CÁC MỨC NGÔN NGỮ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đặc điểm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mã máy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`10110000 01100001`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">CPU chạy trực tiếp, người gần như không đọc được</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hợp ngữ (assembly)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`MOV AL, 61h`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mỗi lệnh ứng với một lệnh máy, phụ thuộc loại CPU</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bậc cao</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">C, C++, Java, Python</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gần ngôn ngữ người, không phụ thuộc CPU, cần dịch</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BIÊN DỊCH VÀ THÔNG DỊCH**
+
+![Ba con đường từ mã nguồn đến khi chạy: biên dịch, thông dịch và cách của Java](/content/MAT1202/C1/bien-dich.svg)
+
+- **Trình biên dịch** (compiler): dịch **toàn bộ** mã nguồn thành mã máy trước khi chạy. Chạy nhanh, nhưng file chạy chỉ dùng được cho một loại máy. Ví dụ C, C++.
+- **Trình thông dịch** (interpreter): đọc và thực hiện **từng lệnh** lúc chạy. Chạy chậm hơn, nhưng mang sang máy khác dễ. Ví dụ Python, JavaScript.
+- **Java làm cả hai:** biên dịch ra **bytecode**, rồi máy ảo JVM chạy bytecode. Xem [Java và máy ảo JVM](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-1-java-co-ban/2-java-va-may-ao-jvm).
+
+**Các bước biên dịch của C/C++:**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đầu vào</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đầu ra</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Việc làm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tiền xử lý</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`main.c`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mã đã mở rộng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chèn `#include`, thay `#define`, bỏ chú thích</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Biên dịch</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mã đã mở rộng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hợp ngữ `.s`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">kiểm tra cú pháp, dịch sang hợp ngữ</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hợp dịch</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hợp ngữ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mã đối tượng `.o`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dịch sang mã máy</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Liên kết</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">các file `.o`, thư viện</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">file chạy `.exe`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nối lời gọi hàm với nơi định nghĩa hàm</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ GIẢI MỘT BÀI TOÁN BẰNG CHƯƠNG TRÌNH**
+
+- **Bước 1:** Hiểu đề: đầu vào là gì, đầu ra là gì.
+- **Bước 2:** Tìm **thuật toán**: dãy bước rõ ràng, hữu hạn, cho kết quả đúng.
+- **Bước 3:** Viết code.
+- **Bước 4:** Biên dịch, sửa lỗi cú pháp.
+- **Bước 5:** Chạy thử với nhiều đầu vào, kể cả đầu vào đặc biệt (rỗng, 0, số âm, rất lớn).
+- **Bước 6:** Sửa lỗi (debug) và quay lại Bước 5.
+
+Một thuật toán cần có: đầu vào, đầu ra, từng bước **xác định rõ**, **dừng** sau hữu hạn bước và cho kết quả **đúng**.
+
+**▸ BA LOẠI LỖI**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Loại lỗi</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phát hiện khi</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Lỗi cú pháp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">biên dịch</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thiếu dấu `;`, sai kiểu dữ liệu</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Lỗi lúc chạy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đang chạy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chia cho 0, truy cập ngoài mảng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Lỗi logic</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhìn kết quả</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tính trung bình mà quên chia</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Lỗi logic khó tìm nhất vì chương trình vẫn chạy bình thường.
+
+**▸ ⚠️ LƯU Ý**
+
+- Biên dịch thành công **không** có nghĩa là chương trình đúng.
+- Lỗi càng phát hiện sớm càng dễ sửa. Java kiểm tra kiểu rất chặt để bắt nhiều lỗi ngay lúc biên dịch.

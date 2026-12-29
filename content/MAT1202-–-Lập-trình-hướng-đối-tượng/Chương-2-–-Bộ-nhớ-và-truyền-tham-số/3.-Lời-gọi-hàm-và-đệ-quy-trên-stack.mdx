@@ -1,0 +1,132 @@
+---
+title: "3. Lời gọi hàm và đệ quy trên stack"
+author: "Trần Đăng Quang Minh"
+description: "Xem từng khung stack được thêm và bỏ khi gọi phương thức, theo dõi đệ quy tính giai thừa từng bước, StackOverflowError và đọc stack trace."
+---
+
+**▸ GỌI PHƯƠNG THỨC LỒNG NHAU**
+
+```java title="StackDemo.java"
+public class StackDemo {
+    public static void main(String[] args) {
+        int a = 42;
+        int b = 17;
+        func1();
+        System.out.println("Done.");
+    }
+
+    static void func1() {
+        int c = 99;
+        func2();
+    }
+
+    static void func2() {
+        int d = 0;
+        System.out.println("Đang ở func2, d = " + d);
+    }
+}
+```
+
+```output
+Đang ở func2, d = 0
+Done.
+```
+
+![Bốn trạng thái của stack khi main gọi func1, func1 gọi func2 rồi lần lượt kết thúc](/content/MAT1202/C2/goi-ham.svg)
+
+- `main` chạy: khung có `a = 42`, `b = 17`.
+- `main` gọi `func1`: thêm khung có `c = 99`. `main` dừng lại chờ.
+- `func1` gọi `func2`: thêm khung có `d = 0`.
+- `func2` xong, bỏ khung. Quay lại `func1`, ngay sau lời gọi. `func1` cũng xong, bỏ khung. Quay lại `main`.
+
+Mỗi khung còn nhớ **địa chỉ quay về**: chỗ cần chạy tiếp sau khi phương thức kết thúc. Biến `a` của `main` không nhìn thấy được từ `func1`: mỗi phương thức chỉ thấy khung của mình.
+
+**▸ ĐỆ QUY**
+
+```java title="FactorialDemo.java"
+public class FactorialDemo {
+    static int factorial(int n, String indent) {
+        System.out.println(indent + "vào factorial(" + n + ")");
+        int result = (n == 1) ? 1 : n * factorial(n - 1, indent + "  ");
+        System.out.println(indent + "ra  factorial(" + n + ") = " + result);
+        return result;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(factorial(4, ""));
+    }
+}
+```
+
+```output
+vào factorial(4)
+  vào factorial(3)
+    vào factorial(2)
+      vào factorial(1)
+      ra  factorial(1) = 1
+    ra  factorial(2) = 2
+  ra  factorial(3) = 6
+ra  factorial(4) = 24
+24
+```
+
+![Stack khi factorial(1) đang chạy: bốn khung với bốn giá trị n khác nhau và giá trị trả về](/content/MAT1202/C2/de-quy.svg)
+
+Bốn lần gọi có **bốn biến `n` khác nhau**, mỗi biến ở một khung. Khi `factorial(1)` trả về 1, khung của nó bị bỏ, `factorial(2)` tính $2 \cdot 1$ rồi trả về, cứ thế đến `main`.
+
+**▸ KHI STACK ĐẦY**
+
+```java title="Overflow.java"
+public class Overflow {
+    static int depth = 0;
+
+    static void forever() {
+        depth++;
+        forever();              // không có trường hợp cơ sở
+    }
+
+    public static void main(String[] args) {
+        try {
+            forever();
+        } catch (StackOverflowError e) {
+            System.out.println("Stack đầy sau hơn 1000 lần gọi: " + (depth > 1000));
+        }
+    }
+}
+```
+
+```output
+Stack đầy sau hơn 1000 lần gọi: true
+```
+
+**Cách sửa:** kiểm tra trường hợp cơ sở, kiểm tra tham số có tiến về cơ sở không. Nếu độ sâu thật sự lớn thì đổi sang vòng lặp.
+
+**▸ ĐỌC STACK TRACE**
+
+Khi có lỗi, Java in ra các khung đang có trên stack, từ đỉnh xuống đáy:
+
+```java title="Trace.java"
+public class Trace {
+    static int divide(int a, int b) { return a / b; }
+
+    static int average(int sum, int count) { return divide(sum, count); }
+
+    public static void main(String[] args) {
+        System.out.println(average(10, 0));
+    }
+}
+```
+
+```output
+Exception in thread "main" java.lang.ArithmeticException: / by zero
+	at Trace.divide(Trace.java:2)
+	at Trace.average(Trace.java:4)
+	at Trace.main(Trace.java:7)
+```
+
+Đọc như sau: lỗi chia cho 0 ở `divide`, do `average` gọi, do `main` gọi. Bắt đầu tìm lỗi từ dòng **trên cùng thuộc code của mình**.
+
+**▸ ⚠️ LƯU Ý**
+
+- Đệ quy tốn thêm bộ nhớ cho mỗi lần gọi. Vòng lặp thì không.
+- Biến địa phương của lần gọi trước không còn khi gọi lại phương thức. Muốn giữ giá trị giữa các lần gọi thì dùng thuộc tính của đối tượng.

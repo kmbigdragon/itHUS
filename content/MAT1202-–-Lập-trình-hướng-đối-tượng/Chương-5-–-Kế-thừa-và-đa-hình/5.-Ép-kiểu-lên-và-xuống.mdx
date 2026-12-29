@@ -1,0 +1,144 @@
+---
+title: "5. Ép kiểu lên và xuống"
+author: "Trần Đăng Quang Minh"
+description: "Upcasting và downcasting trong Java, kiểu khai báo và kiểu thật của đối tượng, ClassCastException, toán tử instanceof và pattern matching."
+---
+
+**▸ KIỂU KHAI BÁO VÀ KIỂU THẬT**
+
+```java
+Animal a = new Dog();
+```
+
+- **Kiểu khai báo** (tĩnh) của `a` là `Animal`: quyết định **được gọi phương thức nào**. Trình biên dịch chỉ biết kiểu này.
+- **Kiểu thật** (động) là `Dog`: quyết định **bản nào được chạy**.
+
+**▸ ÉP LÊN (UPCASTING)**
+
+Gán đối tượng lớp con cho biến lớp cha. **Tự động, luôn an toàn**, vì con chó nào cũng là động vật.
+
+```java
+Animal a = new Dog();
+```
+
+Đối tượng không bị thay đổi gì. Chỉ là nhìn nó qua "ô cửa" hẹp hơn: qua `a` không gọi được `fetch()` chỉ có ở `Dog`.
+
+**▸ ÉP XUỐNG (DOWNCASTING)**
+
+Từ biến lớp cha về lớp con. Phải **viết rõ**, và có thể **lỗi lúc chạy**.
+
+```java title="CastDemo.java"
+class Animal { void eat() { System.out.println("ăn"); } }
+
+class Dog extends Animal { void fetch() { System.out.println("nhặt bóng"); } }
+
+class Cat extends Animal { void climb() { System.out.println("leo cây"); } }
+
+public class CastDemo {
+    static void play(Animal a) {
+        if (a instanceof Dog) {              // cách cũ
+            Dog d = (Dog) a;
+            d.fetch();
+        } else if (a instanceof Cat c) {     // từ Java 16: kiểm tra và ép luôn
+            c.climb();
+        }
+    }
+
+    public static void main(String[] args) {
+        Animal a = new Dog();
+        a.eat();
+        // a.fetch();                        // lỗi biên dịch
+        ((Dog) a).fetch();                   // được: a thật sự là Dog
+        play(new Cat());
+
+        try {
+            Cat c = (Cat) a;                 // biên dịch được, chạy thì lỗi
+            c.climb();
+        } catch (ClassCastException e) {
+            System.out.println("Không ép được Dog thành Cat");
+        }
+        System.out.println(null instanceof Animal);
+    }
+}
+```
+
+```output
+ăn
+nhặt bóng
+leo cây
+Không ép được Dog thành Cat
+false
+```
+
+![Ép lên đi từ Dog tới Animal luôn được, ép xuống phải kiểm tra, ép ngang sang Cat thì lỗi](/content/MAT1202/C5/ep-kieu.svg)
+
+**▸ INSTANCEOF**
+
+`x instanceof T` cho `true` khi `x` khác `null` và kiểu thật của `x` là `T` hoặc con cháu của `T`.
+
+Từ Java 21, có thể dùng `switch` theo kiểu:
+
+```java title="SwitchType.java"
+sealed interface Shape permits Circle, Rect { }
+record Circle(double r) implements Shape { }
+record Rect(double w, double h) implements Shape { }
+
+public class SwitchType {
+    static double area(Shape s) {
+        return switch (s) {
+            case Circle c -> Math.PI * c.r() * c.r();
+            case Rect(double w, double h) -> w * h;
+        };
+    }
+
+    public static void main(String[] args) {
+        System.out.printf("%.2f %.2f%n", area(new Circle(1)), area(new Rect(2, 3)));
+    }
+}
+```
+
+```output
+3.14 6.00
+```
+
+**▸ TÓM TẮT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ép lên</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ép xuống</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hướng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">con → cha</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cha → con</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Viết</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tự động</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`(Dog) a`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">An toàn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">luôn luôn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phải kiểm tra bằng `instanceof`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Mất gì, được gì</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không gọi được phương thức riêng của con</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gọi lại được</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Nhiều `instanceof` nối nhau thường là dấu hiệu nên dùng [đa hình](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-5-ke-thua-va-da-hinh/6-da-hinh).
+- Ép kiểu không biến đối tượng này thành đối tượng khác. Khác với ép `(int) 3.7`, ở đó giá trị bị đổi thật.
+- Hai lớp không có quan hệ cha con thì ép kiểu bị báo lỗi ngay khi biên dịch.

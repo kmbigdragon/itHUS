@@ -1,0 +1,129 @@
+---
+title: "4. Nguyên tắc thiết kế lớp"
+author: "Trần Đăng Quang Minh"
+description: "Che giấu thông tin, độ phụ thuộc coupling và độ kết dính cohesion, điều kiện trước, điều kiện sau, thiết kế theo hợp đồng và ví dụ tách lớp."
+---
+
+**▸ CHE GIẤU THÔNG TIN**
+
+**Che giấu thông tin** (information hiding): mỗi lớp giấu đi một **quyết định thiết kế** có thể thay đổi. Bên ngoài chỉ biết **giao diện** của lớp.
+
+Ví dụ: lớp `Date` có thể lưu ba số ngày, tháng, năm, hoặc lưu số ngày tính từ một mốc. Nếu thuộc tính là `private`, đổi cách lưu không ảnh hưởng ai.
+
+**Cách tự kiểm tra:** muốn đổi cách lưu dữ liệu bên trong thì phải sửa bao nhiêu file? Càng ít càng tốt.
+
+**▸ COUPLING VÀ COHESION**
+
+<Formula title="Hai thước đo">
+
+- **Coupling** (độ phụ thuộc): các lớp dính vào nhau nhiều hay ít. Muốn **thấp**.
+- **Cohesion** (độ kết dính): các phần trong một lớp có cùng phục vụ một việc không. Muốn **cao**.
+
+</Formula>
+
+![Bên trái bốn lớp nối chằng chịt, bên phải mỗi lớp chỉ nối qua một interface](/content/MAT1202/C6/coupling.svg)
+
+**Phụ thuộc cao** (nên tránh):
+
+```java
+class Report {
+    void print(Database db) {
+        for (Row r : db.connection.tables.get("sv").rows) { ... }   // biết quá nhiều
+    }
+}
+```
+
+**Phụ thuộc thấp:**
+
+```java
+interface StudentSource { List<Student> findAll(); }
+
+class Report {
+    void print(StudentSource source) {
+        for (Student s : source.findAll()) { ... }    // chỉ biết một phương thức
+    }
+}
+```
+
+**Kết dính thấp:** lớp `Utils` vừa đọc file, vừa gửi thư, vừa tính lương. Nên tách ra ba lớp.
+
+Dấu hiệu: tên lớp chung chung (`Manager`, `Helper`, `Data`), hoặc phải dùng chữ "và" khi mô tả nhiệm vụ của lớp.
+
+**▸ LUẬT DEMETER**
+
+"Chỉ nói chuyện với bạn thân, đừng nói với bạn của bạn." Tránh viết:
+
+```java
+order.getCustomer().getAddress().getCity().getName();
+```
+
+Đổi cấu trúc của `Address` là hỏng ở đây. Nên thêm `order.getCityName()`.
+
+**▸ THIẾT KẾ THEO HỢP ĐỒNG**
+
+Mỗi phương thức là một hợp đồng giữa người gọi và người viết:
+
+- **Điều kiện trước** (precondition): người gọi phải bảo đảm **trước khi** gọi.
+- **Điều kiện sau** (postcondition): phương thức bảo đảm **sau khi** chạy xong.
+- **Bất biến** (invariant): luôn đúng giữa các lần gọi.
+
+```java title="ContractDemo.java"
+class Stack {
+    private final int[] data;
+    private int size = 0;                    // bất biến: 0 <= size <= data.length
+
+    Stack(int capacity) { data = new int[capacity]; }
+
+    /**
+     * Thêm x vào đỉnh.
+     * Trước: ngăn xếp chưa đầy.
+     * Sau: size tăng 1, đỉnh là x.
+     */
+    public void push(int x) {
+        if (size == data.length) throw new IllegalStateException("đầy");
+        int oldSize = size;
+        data[size++] = x;
+        assert size == oldSize + 1 && data[size - 1] == x;
+    }
+
+    /** Trước: không rỗng. Sau: size giảm 1, trả về đỉnh cũ. */
+    public int pop() {
+        if (size == 0) throw new IllegalStateException("rỗng");
+        return data[--size];
+    }
+
+    public boolean isEmpty() { return size == 0; }
+}
+
+public class ContractDemo {
+    public static void main(String[] args) {
+        Stack s = new Stack(2);
+        s.push(1);
+        s.push(2);
+        try { s.push(3); } catch (IllegalStateException e) { System.out.println("Lỗi: " + e.getMessage()); }
+        while (!s.isEmpty()) System.out.println(s.pop());
+    }
+}
+```
+
+```output
+Lỗi: đầy
+2
+1
+```
+
+- Phương thức `public`: kiểm tra điều kiện trước và **ném ngoại lệ**.
+- `assert`: chỉ để bắt lỗi của chính mình khi phát triển. Mặc định bị tắt, bật bằng `java -ea`.
+
+**▸ HỢP ĐỒNG VÀ KẾ THỪA**
+
+Khi lớp con ghi đè phương thức:
+- Điều kiện trước **không được chặt hơn**: cha nhận mọi số nguyên thì con không được đòi số dương.
+- Điều kiện sau **không được lỏng hơn**: cha hứa trả về mảng đã sắp thì con cũng phải vậy.
+
+Đây chính là nội dung [nguyên lý Liskov](/subjects/mat1202-lap-trinh-huong-doi-tuong/chuong-11-solid-va-mau-khoi-tao/2-nguyen-ly-solid).
+
+**▸ ⚠️ LƯU Ý**
+
+- Phụ thuộc bằng 0 là không thể: các lớp phải làm việc với nhau. Mục tiêu là phụ thuộc **ít** và phụ thuộc vào thứ **ít thay đổi**.
+- Viết chú thích cho phương thức thì ghi "trả về gì, khi nào lỗi", không cần tả lại code.

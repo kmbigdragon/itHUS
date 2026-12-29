@@ -1,0 +1,211 @@
+---
+title: "1. Lớp và phương thức generic"
+author: "Trần Đăng Quang Minh"
+description: "Generics trong Java giải quyết vấn đề gì, viết lớp generic, phương thức generic, nhiều tham số kiểu, quy ước đặt tên và suy luận kiểu tự động."
+---
+
+**▸ TRƯỚC KHI CÓ GENERICS**
+
+Trước Java 5, danh sách chứa `Object`. Cho gì vào cũng được, lấy ra phải ép kiểu:
+
+```java title="BeforeGenerics.java"
+import java.util.ArrayList;
+import java.util.List;
+
+public class BeforeGenerics {
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    public static void main(String[] args) {
+        List list = new ArrayList();          // không nói chứa gì
+        list.add("xin chào");
+        list.add(42);                         // cho nhầm, không ai báo
+        try {
+            for (Object o : list) System.out.println(((String) o).length());
+        } catch (ClassCastException e) {
+            System.out.println("lỗi lúc chạy, ở rất xa chỗ cho nhầm");
+        }
+    }
+}
+```
+
+```output
+8
+lỗi lúc chạy, ở rất xa chỗ cho nhầm
+```
+
+Với generics: `List<String> list` thì `list.add(42)` báo lỗi **ngay khi biên dịch**, và lấy ra không cần ép kiểu.
+
+<Formula title="Generics">
+
+**Generics** cho phép viết lớp, interface, phương thức với **tham số kiểu**. Người dùng điền kiểu cụ thể vào khi sử dụng.
+
+</Formula>
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dùng `Object`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dùng generics</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phát hiện sai kiểu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lúc chạy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**lúc biên dịch**</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Ép kiểu khi lấy ra</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phải tự ép</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không cần</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dùng lại cho nhiều kiểu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ LỚP GENERIC**
+
+```java title="BoxDemo.java"
+class Box<T> {
+    private T value;
+    public Box(T value) { this.value = value; }
+    public T get() { return value; }
+    public void set(T value) { this.value = value; }
+}
+
+class Pair<K, V> {
+    private final K key;
+    private final V value;
+    Pair(K key, V value) { this.key = key; this.value = value; }
+    K getKey() { return key; }
+    V getValue() { return value; }
+    Pair<V, K> swap() { return new Pair<>(value, key); }
+    @Override public String toString() { return "(" + key + ", " + value + ")"; }
+}
+
+public class BoxDemo {
+    public static void main(String[] args) {
+        Box<Integer> a = new Box<>(10);
+        int x = a.get() + 1;                       // không ép kiểu
+        Box<String> b = new Box<>("java");
+        System.out.println(x + " " + b.get().toUpperCase());
+        // a.set("chữ");                           // lỗi biên dịch
+
+        Pair<String, Integer> p = new Pair<>("tuổi", 20);
+        System.out.println(p + " " + p.swap());
+        Box<Pair<String, Integer>> nested = new Box<>(p);
+        System.out.println(nested.get().getKey());
+    }
+}
+```
+
+```output
+11 JAVA
+(tuổi, 20) (20, tuổi)
+tuổi
+```
+
+![Khuôn Box của T được điền Integer hoặc String để thành hai kiểu dùng khác nhau](/content/MAT1202/C9/box.svg)
+
+Phần `<>` ở vế phải để trống (diamond): trình biên dịch tự suy ra từ vế trái.
+
+**▸ QUY ƯỚC ĐẶT TÊN**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tên</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`T`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">kiểu bất kỳ (type)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`E`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phần tử của tập hợp (element)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`K`, `V`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khóa và giá trị</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`R`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">kiểu kết quả (result)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`N`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">kiểu số</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ PHƯƠNG THỨC GENERIC**
+
+Tham số kiểu `<T>` viết **trước kiểu trả về**. Lớp chứa nó không cần là generic.
+
+```java title="GenericMethods.java"
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+public class GenericMethods {
+    static <T> int countOccurrences(T[] list, T item) {
+        int count = 0;
+        for (T x : list) {
+            if (item == null ? x == null : item.equals(x)) count++;
+        }
+        return count;
+    }
+
+    static <T> void swap(T[] a, int i, int j) { T t = a[i]; a[i] = a[j]; a[j] = t; }
+
+    static <T> List<T> reversed(List<T> list) {
+        List<T> r = new ArrayList<>();
+        for (int i = list.size() - 1; i >= 0; i--) r.add(list.get(i));
+        return r;
+    }
+
+    public static void main(String[] args) {
+        String[] words = {"a", "b", "a", null};
+        System.out.println(countOccurrences(words, "a") + " " + countOccurrences(words, null));
+        Integer[] nums = {1, 2, 3};
+        swap(nums, 0, 2);                                    // tự suy ra T là Integer
+        System.out.println(Arrays.toString(nums));
+        System.out.println(reversed(List.of("x", "y", "z")));
+        System.out.println(GenericMethods.<Integer>reversed(List.of(1, 2)));   // viết rõ
+    }
+}
+```
+
+```output
+2 1
+[3, 2, 1]
+[z, y, x]
+[2, 1]
+```
+
+**▸ INTERFACE GENERIC**
+
+```java
+interface Comparable<T> { int compareTo(T other); }
+
+class Student implements Comparable<Student> { ... }   // điền kiểu cụ thể
+class Tree<E> implements Iterable<E> { ... }           // vẫn để ngỏ
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Tham số kiểu chỉ nhận **kiểu tham chiếu**: `Box<Integer>`, không có `Box<int>`.
+- Bỏ trống kiểu, viết `Box b = new Box(5)`, gọi là **kiểu thô** (raw type). Chỉ có để chạy được code cũ, đừng dùng.
+- Phương thức `static` không dùng được `T` của lớp. Phải tự khai báo `<T>` riêng.

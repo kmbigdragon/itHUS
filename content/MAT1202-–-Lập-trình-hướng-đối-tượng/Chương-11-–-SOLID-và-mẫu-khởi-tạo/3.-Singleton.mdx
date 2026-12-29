@@ -1,0 +1,186 @@
+---
+title: "3. Singleton"
+author: "Trần Đăng Quang Minh"
+description: "Mẫu Singleton trong Java bảo đảm một lớp chỉ có một đối tượng: khởi tạo sớm, khởi tạo lười, double-checked locking, holder, enum và nhược điểm."
+---
+
+**▸ BÀI TOÁN**
+
+Có những thứ chỉ nên có **một** trong cả chương trình: bộ ghi nhật ký, cấu hình, bể kết nối. Tạo hai cái thì tốn tài nguyên hoặc dữ liệu lệch nhau.
+
+<Formula title="Singleton">
+
+Bảo đảm một lớp chỉ có **một thể hiện**, và cho một điểm truy cập chung tới nó.
+
+</Formula>
+
+**▸ CÁCH LÀM**
+
+- **Bước 1:** constructor để `private`, không ai `new` được.
+- **Bước 2:** một biến `static` giữ đối tượng duy nhất.
+- **Bước 3:** một phương thức `static` trả về nó.
+
+![Sơ đồ lớp Singleton với thuộc tính static instance, constructor private và getInstance, nhiều nơi gọi cùng nhận một đối tượng](/content/MAT1202/C11/singleton.svg)
+
+```java title="SingletonDemo.java"
+class Logger {
+    private static Logger instance;             // chưa tạo
+    private int lines = 0;
+
+    private Logger() { System.out.println("(tạo Logger)"); }
+
+    public static Logger getInstance() {
+        if (instance == null) instance = new Logger();   // lần đầu mới tạo
+        return instance;
+    }
+
+    public void log(String text) { lines++; System.out.println(lines + ": " + text); }
+}
+
+public class SingletonDemo {
+    public static void main(String[] args) {
+        System.out.println("bắt đầu");
+        Logger.getInstance().log("mở file");
+        Logger.getInstance().log("đóng file");
+        System.out.println(Logger.getInstance() == Logger.getInstance());
+    }
+}
+```
+
+```output
+bắt đầu
+(tạo Logger)
+1: mở file
+2: đóng file
+true
+```
+
+**▸ VẤN ĐỀ VỚI NHIỀU LUỒNG**
+
+Hai luồng cùng thấy `instance == null` thì tạo ra **hai** đối tượng. Các cách sửa:
+
+**Khởi tạo sớm:** tạo ngay khi nạp lớp. Đơn giản, an toàn.
+
+```java
+private static final Logger INSTANCE = new Logger();
+```
+
+**Khóa hai lần kiểm tra** (double-checked locking): chỉ khóa ở lần tạo đầu tiên.
+
+```java
+private static volatile Logger instance;
+
+public static Logger getInstance() {
+    if (instance == null) {                    // lần 1: không khóa, nhanh
+        synchronized (Logger.class) {
+            if (instance == null) instance = new Logger();   // lần 2: chắc chắn
+        }
+    }
+    return instance;
+}
+```
+
+`volatile` là bắt buộc, nếu không luồng khác có thể thấy đối tượng chưa khởi tạo xong.
+
+**Lớp giữ** (holder): vừa lười vừa an toàn, không cần khóa. Nên dùng.
+
+**Enum:** gọn nhất, chống được cả việc tạo thêm qua đọc file hay reflection.
+
+```java title="SingletonSafe.java"
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.stream.IntStream;
+
+class Config {
+    private Config() { }
+    private static class Holder { static final Config INSTANCE = new Config(); }
+    static Config getInstance() { return Holder.INSTANCE; }     // lớp Holder chỉ nạp ở đây
+}
+
+enum Counter {
+    INSTANCE;
+    private int value = 0;
+    synchronized int next() { return ++value; }
+}
+
+public class SingletonSafe {
+    public static void main(String[] args) {
+        Set<Config> seen = ConcurrentHashMap.newKeySet();
+        IntStream.range(0, 1000).parallel().forEach(i -> seen.add(Config.getInstance()));
+        System.out.println("số đối tượng Config: " + seen.size());
+
+        IntStream.range(0, 1000).parallel().forEach(i -> Counter.INSTANCE.next());
+        System.out.println(Counter.INSTANCE.next());
+    }
+}
+```
+
+```output
+số đối tượng Config: 1
+1001
+```
+
+**▸ SO SÁNH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lười</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">An toàn nhiều luồng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ghi chú</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`if (instance == null)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**không**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chỉ dùng khi có một luồng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">khởi tạo sớm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đơn giản nhất</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`synchronized` cả phương thức</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lần gọi nào cũng phải khóa</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">khóa hai lần kiểm tra</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dễ viết sai</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">lớp giữ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nên dùng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">enum</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gọn, an toàn nhất</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ NHƯỢC ĐIỂM**
+
+- Giống **biến toàn cục**: lớp nào cũng dùng được, khó biết ai phụ thuộc ai.
+- Khó kiểm thử: không thay bằng bản giả được, trạng thái còn sót giữa các bài kiểm thử.
+- Lớp vừa làm việc của mình vừa lo chuyện chỉ có một đối tượng, trái nguyên lý đơn nhiệm.
+
+Nhiều khi chỉ cần tạo **một** đối tượng trong `main` rồi truyền cho nơi cần là đủ.
+
+**▸ ⚠️ LƯU Ý**
+
+- Lớp toàn phương thức `static` (như `Math`) không phải Singleton: không có đối tượng, không cài đặt được interface.

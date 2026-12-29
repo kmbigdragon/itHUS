@@ -1,0 +1,127 @@
+---
+title: "5. Map"
+author: "Trần Đăng Quang Minh"
+description: "Map trong Java lưu cặp khóa và giá trị: HashMap, LinkedHashMap, TreeMap, các cách duyệt, đếm tần số từ, merge, computeIfAbsent và bảng băm bên trong."
+---
+
+**▸ ÁNH XẠ**
+
+`Map<K, V>` lưu các cặp **khóa → giá trị**. Khóa không trùng. Giống từ điển: tra từ (khóa) ra nghĩa (giá trị).
+
+```java title="MapDemo.java"
+import java.util.Map;
+import java.util.TreeMap;
+
+public class MapDemo {
+    public static void main(String[] args) {
+        Map<String, Double> gpa = new TreeMap<>();
+        gpa.put("An", 3.2);
+        gpa.put("Bình", 2.8);
+        gpa.put("An", 3.5);                             // ghi đè giá trị cũ
+        System.out.println(gpa + " " + gpa.size());
+        System.out.println(gpa.get("An") + " " + gpa.get("Chi") + " " + gpa.getOrDefault("Chi", 0.0));
+        System.out.println(gpa.containsKey("Bình") + " " + gpa.remove("Bình"));
+
+        gpa.put("Dũng", 3.0);
+        for (Map.Entry<String, Double> e : gpa.entrySet()) {
+            System.out.println(e.getKey() + " -> " + e.getValue());
+        }
+        System.out.println(gpa.keySet() + " " + gpa.values());
+    }
+}
+```
+
+```output
+{An=3.5, Bình=2.8} 2
+3.5 null 0.0
+true 2.8
+An -> 3.5
+Dũng -> 3.0
+[An, Dũng] [3.5, 3.0]
+```
+
+`get` trả về `null` khi không có khóa. Dùng `getOrDefault` cho an toàn.
+
+**▸ BA LỚP CÀI ĐẶT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`HashMap`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`LinkedHashMap`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`TreeMap`</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thứ tự khóa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không xác định</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thứ tự thêm vào</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tăng dần</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`get`, `put`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$ trung bình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$ trung bình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(\log n)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Khóa `null`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được một</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được một</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ĐẾM TẦN SỐ VÀ GOM NHÓM**
+
+```java title="WordCount.java"
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+
+public class WordCount {
+    public static void main(String[] args) {
+        String text = "một con vịt xòe ra hai cái cánh một con chim";
+        Map<String, Integer> count = new TreeMap<>();
+        for (String w : text.split(" ")) count.merge(w, 1, Integer::sum);
+        System.out.println(count);
+
+        Map<Integer, List<String>> byLength = new TreeMap<>();
+        for (String w : text.split(" ")) {
+            byLength.computeIfAbsent(w.length(), k -> new ArrayList<>()).add(w);
+        }
+        System.out.println(byLength);
+    }
+}
+```
+
+```output
+{chim=1, con=2, cái=1, cánh=1, hai=1, một=2, ra=1, vịt=1, xòe=1}
+{2=[ra], 3=[một, con, vịt, xòe, hai, cái, một, con], 4=[cánh, chim]}
+```
+
+- `merge(w, 1, Integer::sum)`: chưa có thì đặt 1, có rồi thì cộng thêm 1.
+- `computeIfAbsent(k, ...)`: chưa có khóa thì tạo danh sách mới, rồi trả về danh sách đó.
+
+**▸ BÊN TRONG HASHMAP**
+
+![HashMap gồm mảng các ngăn, khóa được băm ra số ngăn, các khóa cùng ngăn nối thành danh sách](/content/MAT1202/C8/hashmap.svg)
+
+- **Bước 1:** tính `hashCode` của khóa, đổi thành **số ngăn** trong mảng.
+- **Bước 2:** đi trong ngăn đó, dùng `equals` để tìm đúng khóa.
+- **Đụng độ** (collision): nhiều khóa rơi vào cùng một ngăn. Java nối chúng thành danh sách, ngăn nào dài quá (từ 8 phần tử, khi bảng đủ lớn) thì đổi sang cây.
+- Khi số phần tử vượt 75% số ngăn thì gấp đôi số ngăn và chia lại.
+
+`hashCode` phân tán tốt thì mỗi ngăn chỉ vài phần tử, nên tra cứu gần như $O(1)$. `hashCode` luôn trả về một số thì mọi khóa chung một ngăn, chậm hẳn đi.
+
+**▸ ⚠️ LƯU Ý**
+
+- Khóa nên là kiểu **bất biến**: `String`, `Integer`, `record`.
+- `int n = map.get("x")` khi không có khóa `"x"` gây `NullPointerException` do mở hộp `null`.
+- Duyệt bằng `entrySet()` tốt hơn duyệt `keySet()` rồi `get` từng khóa.

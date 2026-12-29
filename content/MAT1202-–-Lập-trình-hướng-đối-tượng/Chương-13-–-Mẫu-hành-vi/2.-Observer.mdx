@@ -1,0 +1,142 @@
+---
+title: "2. Observer"
+author: "Trần Đăng Quang Minh"
+description: "Mẫu Observer trong Java: một đối tượng thay đổi thì mọi đối tượng đăng ký được báo, ví dụ trạm thời tiết, kiểu đẩy và kéo, listener giao diện."
+---
+
+**▸ BÀI TOÁN**
+
+Trạm thời tiết đo nhiệt độ, độ ẩm. Có nhiều màn hình cần cập nhật khi số đo đổi, và sau này sẽ thêm loại màn hình khác. Cách viết thẳng:
+
+```java
+void measurementsChanged() {
+    currentDisplay.update(temp, humidity);      // gắn chặt với từng lớp cụ thể
+    statisticsDisplay.update(temp, humidity);   // thêm màn hình là phải sửa ở đây
+}
+```
+
+Giống đăng ký báo: tòa soạn không cần biết người đọc là ai. Ai đăng ký thì nhận, hủy thì thôi.
+
+<Formula title="Observer">
+
+Tạo quan hệ **một – nhiều** giữa các đối tượng: khi một đối tượng (**Subject**) đổi trạng thái, mọi đối tượng phụ thuộc (**Observer**) được báo và cập nhật tự động.
+
+</Formula>
+
+![Subject WeatherData giữ danh sách Observer, khi có số đo mới thì gọi update của từng màn hình](/content/MAT1202/C13/observer.svg)
+
+```java title="WeatherStation.java"
+import java.util.ArrayList;
+import java.util.List;
+
+interface Observer { void update(double temperature, double humidity); }
+
+interface Subject {
+    void register(Observer o);
+    void remove(Observer o);
+}
+
+class WeatherData implements Subject {
+    private final List<Observer> observers = new ArrayList<>();
+    private double temperature, humidity;
+
+    @Override public void register(Observer o) { observers.add(o); }
+    @Override public void remove(Observer o) { observers.remove(o); }
+
+    void setMeasurements(double t, double h) {
+        temperature = t;
+        humidity = h;
+        for (Observer o : new ArrayList<>(observers)) o.update(temperature, humidity);
+    }
+}
+
+class CurrentDisplay implements Observer {
+    @Override public void update(double t, double h) {
+        System.out.println("Hiện tại: " + t + " độ, ẩm " + h + "%");
+    }
+}
+
+class StatisticsDisplay implements Observer {
+    private double sum = 0, max = Double.NEGATIVE_INFINITY;
+    private int count = 0;
+    @Override public void update(double t, double h) {
+        sum += t;
+        count++;
+        max = Math.max(max, t);
+        System.out.println("Thống kê: trung bình " + sum / count + ", cao nhất " + max);
+    }
+}
+
+public class WeatherStation {
+    public static void main(String[] args) {
+        WeatherData data = new WeatherData();
+        Observer current = new CurrentDisplay();
+        data.register(current);
+        data.register(new StatisticsDisplay());
+
+        data.setMeasurements(28, 70);
+        data.remove(current);                     // hủy đăng ký
+        System.out.println("---");
+        data.setMeasurements(32, 60);
+    }
+}
+```
+
+```output
+Hiện tại: 28.0 độ, ẩm 70.0%
+Thống kê: trung bình 28.0, cao nhất 28.0
+---
+Thống kê: trung bình 30.0, cao nhất 32.0
+```
+
+**▸ PHỤ THUỘC LỎNG**
+
+- Subject chỉ biết Observer có `update`. Không biết lớp cụ thể, không biết để làm gì.
+- Thêm loại Observer mới **không sửa** Subject.
+- Đăng ký, hủy được bất cứ lúc nào.
+
+**▸ ĐẨY HAY KÉO?**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đẩy (push)</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kéo (pull)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cách làm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Subject gửi dữ liệu trong `update(t, h)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Subject chỉ báo "có thay đổi", Observer tự gọi getter</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Thêm số đo mới</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phải đổi `update` của mọi Observer</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chỉ thêm getter</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dữ liệu thừa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhận cả thứ không cần</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lấy đúng thứ cần</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Kéo thường linh hoạt hơn khi dữ liệu nhiều.
+
+**▸ GẶP Ở ĐÂU?**
+
+- Giao diện: `button.addActionListener(e -> ...)`. Nút là Subject, listener là Observer.
+- Bảng tính: sửa một ô, các ô và biểu đồ liên quan tự cập nhật.
+
+`java.util.Observable` có sẵn nhưng đã bị khuyên bỏ từ Java 9: nó là lớp chứ không phải interface, nên phải kế thừa.
+
+**▸ ⚠️ LƯU Ý**
+
+- **Quên hủy đăng ký** là nguồn rò rỉ bộ nhớ: Subject còn giữ tham chiếu nên bộ dọn rác không thu hồi được Observer.
+- Đừng dựa vào **thứ tự** được báo.
+- Trong `update` mà lại sửa Subject thì dễ lặp vô hạn.
