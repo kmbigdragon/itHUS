@@ -1,0 +1,198 @@
+---
+title: "2. Ví dụ tài khoản ngân hàng"
+author: "Trần Đăng Quang Minh"
+description: "Ba lớp BankAccount, SavingsAccount, CheckingAccount đầy đủ, ghi đè nộp và rút, tính phí giao dịch và theo dõi số dư từng bước."
+---
+
+**▸ LỚP CHA**
+
+```java title="BankAccount.java"
+public class BankAccount {
+    private final String accountNumber;
+    private double balance;
+
+    public BankAccount(String accountNumber, double balance) {
+        this.accountNumber = accountNumber;
+        this.balance = balance;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+
+    public void deposit(double amount) {
+        balance += amount;
+    }
+
+    public void withdraw(double amount) {
+        balance -= amount;
+    }
+
+    public void transfer(BankAccount other, double amount) {
+        withdraw(amount);
+        other.deposit(amount);
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%s: %.2f", accountNumber, balance);
+    }
+}
+```
+
+**▸ TÀI KHOẢN TIẾT KIỆM**
+
+Thêm lãi suất và phương thức cộng lãi:
+
+```java title="SavingsAccount.java"
+public class SavingsAccount extends BankAccount {
+    private final double interestRate;      // phần trăm một kỳ
+
+    public SavingsAccount(String accountNumber, double balance, double interestRate) {
+        super(accountNumber, balance);      // gọi hàm dựng của lớp cha
+        this.interestRate = interestRate;
+    }
+
+    public void addInterest() {
+        deposit(getBalance() * interestRate / 100);
+    }
+}
+```
+
+**▸ TÀI KHOẢN THANH TOÁN**
+
+Mỗi kỳ được 3 giao dịch miễn phí, từ giao dịch thứ 4 mất 2.0 mỗi lần:
+
+```java title="CheckingAccount.java"
+public class CheckingAccount extends BankAccount {
+    private static final int FREE_TRANSACTIONS = 3;
+    private static final double FEE = 2.0;
+    private int transactionCount = 0;
+
+    public CheckingAccount(String accountNumber, double balance) {
+        super(accountNumber, balance);
+    }
+
+    @Override
+    public void deposit(double amount) {
+        transactionCount++;
+        super.deposit(amount);              // gọi bản của lớp cha
+    }
+
+    @Override
+    public void withdraw(double amount) {
+        transactionCount++;
+        super.withdraw(amount);
+    }
+
+    public void deductFees() {
+        if (transactionCount > FREE_TRANSACTIONS) {
+            super.withdraw(FEE * (transactionCount - FREE_TRANSACTIONS));
+        }
+        transactionCount = 0;
+    }
+}
+```
+
+`deposit` và `withdraw` đếm giao dịch, rồi gọi `super` để làm việc thật.
+
+**▸ CHẠY THỬ**
+
+```java title="AccountTest.java"
+public class AccountTest {
+    public static void main(String[] args) {
+        SavingsAccount savings = new SavingsAccount("TK-1", 10000, 0.5);
+        CheckingAccount checking = new CheckingAccount("TK-2", 1000);
+
+        savings.transfer(checking, 2000);
+        checking.withdraw(1500);
+        checking.withdraw(80);
+        savings.transfer(checking, 1000);
+        checking.withdraw(400);
+        System.out.println(savings);
+        System.out.println(checking);
+
+        savings.addInterest();
+        checking.deductFees();
+        System.out.println("Cuối tháng");
+        System.out.println(savings);
+        System.out.println(checking);
+    }
+}
+```
+```output
+TK-1: 7000.00
+TK-2: 2020.00
+Cuối tháng
+TK-1: 7035.00
+TK-2: 2016.00
+```
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lệnh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">TK-1</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">TK-2</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số giao dịch của TK-2</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">ban đầu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">chuyển 2000 sang TK-2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">TK-2 rút 1500</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1500</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">TK-2 rút 80</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1420</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">chuyển 1000 sang TK-2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2420</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">TK-2 rút 400</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2020</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">cộng lãi, trừ phí</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7035</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2016</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Lãi: $7000 \times 0.5\% = 35$. Phí: $(5 - 3) \times 2 = 4$.
+
+**▸ VÌ SAO CHUYỂN KHOẢN VẪN ĐẾM ĐÚNG**
+
+`transfer` viết trong `BankAccount`, gọi `other.deposit(amount)`. `other` là `CheckingAccount` nên bản **đã ghi đè** được chạy, và số giao dịch tăng.
+
+**▸ ⚠️ LƯU Ý**
+
+- Quên `super.` trong `deposit` của lớp con thì phương thức tự gọi chính nó mãi, tràn ngăn xếp.
+- `deductFees` gọi `super.withdraw` để việc trừ phí không bị tính là một giao dịch.
+- Ví dụ này chưa kiểm tra rút quá số dư. Cách làm ở [Ném ngoại lệ](/subjects/mat2505-lap-trinh-co-ban/chuong-10-ngoai-le/3-nem-ngoai-le).

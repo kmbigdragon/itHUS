@@ -1,0 +1,249 @@
+---
+title: "2. Bài tập biểu diễn dữ liệu"
+author: "Trần Đăng Quang Minh"
+description: "Bài tập có lời giải về mã bù hai, thứ tự byte, tràn số, dịch bit, nhân bằng dịch, mã hóa và giải mã số thực IEEE 754."
+---
+
+**▸ BÀI 1**
+
+Viết $-37$ bằng 8 bit mã bù hai. Dãy bit đó là số không dấu nào?
+
+- **Bước 1:** $37$ = `0010 0101`.
+- **Bước 2:** Đảo: `1101 1010`.
+- **Bước 3:** Cộng 1: `1101 1011` = `0xDB`.
+- Không dấu: $256 - 37 = 219$.
+
+**▸ BÀI 2**
+
+Trên máy little endian, bốn byte liền nhau là `F4 FF FF FF`. Đọc như `int` được số nào?
+
+- **Bước 1:** Đảo byte: `0xFFFFFFF4`.
+- **Bước 2:** Bit dấu bằng 1. Đảo rồi cộng 1: `0x0000000B + 1 = 0x0000000C` = 12.
+- Đáp số: $-12$.
+
+**▸ BÀI 3**
+
+Tính `0x64 + 0x32` với 8 bit. Có tràn không?
+
+- `0x64` = 100, `0x32` = 50, tổng 150 = `0x96`.
+- Không dấu: $150 \le 255$, **không tràn**.
+- Có dấu: $150 > 127$, **tràn dương**, kết quả là $150 - 256 = -106$.
+
+**▸ BÀI 4**
+
+Cho `x = 0xA7` (8 bit). Tính `x << 3`, `x >> 2` logic và số học.
+
+`0xA7` = `1010 0111`.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phép</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bit</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hệ 16</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`x << 3`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`0011 1000`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`0x38`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`x >> 2` logic</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`0010 1001`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`0x29`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`x >> 2` số học</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`1110 1001`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`0xE9`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BÀI 5**
+
+Tính $-13 / 4$ bằng dịch phải, có và không có độ lệch.
+
+- Dịch thẳng: $\lfloor -3.25 \rfloor = -4$. Sai so với phép `/`.
+- Có độ lệch: $(-13 + 3) \gg 2 = \lfloor -2.5 \rfloor = -3$. Đúng.
+
+**▸ BÀI 6**
+
+Viết `x * 36` và `x * 28` bằng dịch, cộng, trừ.
+
+- $36 = 32 + 4$: `(x << 5) + (x << 2)`.
+- $28 = 32 - 4$: `(x << 5) - (x << 2)`.
+
+**▸ BÀI 7**
+
+Mã hóa $-6.75$ thành `float`.
+
+- **Bước 1:** $6.75 = 110.11_{2} = 1.1011_{2} \times 2^{2}$.
+- **Bước 2:** $s = 1$. $exp = 2 + 127 = 129$ = `10000001`.
+- **Bước 3:** $frac$ = `1011` rồi 19 số 0.
+- **Bước 4:** `1 10000001 10110000000000000000000` = `0xC0D80000`.
+
+**▸ BÀI 8**
+
+Số dấu chấm động 8 bit: 1 bit dấu, 4 bit mũ, 3 bit phần lẻ, $Bias = 7$. Điền bảng.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dãy bit</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Loại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$E$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$M$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Giá trị</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`0 1010 110`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chuẩn hóa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$10 - 7 = 3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.75$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$14$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`0 0000 001`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không chuẩn hóa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1 - 7 = -6$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1/8$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2^{-9} = 1/512$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`0 0001 000`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chuẩn hóa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-6$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2^{-6} = 1/64$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`0 1110 111`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chuẩn hóa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$7$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.875$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$240$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`0 1111 000`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đặc biệt</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$+\infty$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BÀI 9**
+
+`int x, y` bất kỳ, `unsigned ux = x`. Biểu thức nào **luôn** đúng?
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Biểu thức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Luôn đúng?</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Giải thích</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`ux >= 0`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số không dấu</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`x * x >= 0`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tràn, ví dụ $x = 65535$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`x > y` suy ra `-x < -y`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$y = TMin$ thì $-y = y$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`ux > -1`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không bao giờ đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1$ thành $UMax$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`(x & 7) != 7 || (x << 29) < 0`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ba bit cuối là `111` thì sau khi dịch, bit dấu bằng 1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`x >> 3 == x / 8`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sai khi $x$ âm và không chia hết cho 8</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BÀI 10**
+
+`double d; float f; int i;` Biểu thức nào luôn đúng (không xét NaN, vô cực)?
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Biểu thức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Luôn đúng?</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Giải thích</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`i == (int) (double) i`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">53 bit đủ chứa 32 bit</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`i == (int) (float) i`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`float` chỉ có 24 bit</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`f == (float) (double) f`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mở rộng rồi thu lại</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`d == (double) (float) d`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mất chữ số</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`f == -(-f)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chỉ đổi bit dấu</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`1.0 / 2 == 1 / 2.0`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cả hai bằng 0.5</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`d * d >= 0.0`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bình phương không âm</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`(f + d) - f == d`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">làm tròn</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

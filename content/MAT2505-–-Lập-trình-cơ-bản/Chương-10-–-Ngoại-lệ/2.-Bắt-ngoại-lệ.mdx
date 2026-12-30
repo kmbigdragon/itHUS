@@ -1,0 +1,112 @@
+---
+title: "2. Bắt ngoại lệ"
+author: "Trần Đăng Quang Minh"
+description: "Dùng try, catch, finally, nhiều nhánh catch theo thứ tự từ cụ thể đến tổng quát, thứ tự chạy và try tự đóng tài nguyên."
+---
+
+**▸ CẤU TRÚC**
+
+<Formula title="Bắt ngoại lệ">
+
+`try { lệnh có thể lỗi } catch (Loại e) { xử lý } finally { luôn chạy }`
+
+</Formula>
+
+![Thứ tự chạy trong ba tình huống](/content/MAT2505/C10/try-catch-finally.svg)
+
+**▸ NHIỀU NHÁNH CATCH**
+
+```java title="MultiCatch.java"
+public class MultiCatch {
+    static void test(int size, int divisor) {
+        try {
+            int[] a = new int[size];
+            a[5] = 30 / divisor;
+            System.out.println("a[5] = " + a[5]);
+        } catch (ArithmeticException e) {
+            System.out.println("Lỗi tính toán: " + e.getMessage());
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Lỗi chỉ số: " + e.getMessage());
+        } finally {
+            System.out.println("  xong test(" + size + ", " + divisor + ")");
+        }
+    }
+
+    public static void main(String[] args) {
+        test(10, 3);
+        test(10, 0);
+        test(5, 3);
+        test(5, 0);       // cả hai lỗi: phép chia được tính trước
+    }
+}
+```
+```output
+a[5] = 10
+  xong test(10, 3)
+Lỗi tính toán: / by zero
+  xong test(10, 0)
+Lỗi chỉ số: Index 5 out of bounds for length 5
+  xong test(5, 3)
+Lỗi tính toán: / by zero
+  xong test(5, 0)
+```
+
+`test(5, 0)` có cả hai lỗi, nhưng phép chia `30 / divisor` tính trước nên chỉ gặp `ArithmeticException`. Gặp lỗi đầu tiên là rời `try` ngay.
+
+Quy tắc chọn: xét các `catch` từ trên xuống, dùng nhánh **đầu tiên** khớp kiểu. Vì vậy lớp con viết trước, lớp cha viết sau. Viết `catch (Exception e)` lên đầu thì các nhánh sau báo lỗi dịch.
+
+Hai loại xử lý giống nhau thì gộp: `catch (ArithmeticException | NullPointerException e)`.
+
+**▸ FINALLY**
+
+```java title="FinallyOrder.java"
+public class FinallyOrder {
+    static int test(boolean fail) {
+        try {
+            System.out.println("  try");
+            if (fail) {
+                throw new IllegalStateException("hỏng");
+            }
+            return 1;
+        } catch (IllegalStateException e) {
+            System.out.println("  catch: " + e.getMessage());
+            return 2;
+        } finally {
+            System.out.println("  finally");
+        }
+    }
+
+    public static void main(String[] args) {
+        System.out.println("kết quả " + test(false));
+        System.out.println("kết quả " + test(true));
+    }
+}
+```
+```output
+  try
+  finally
+kết quả 1
+  try
+  catch: hỏng
+  finally
+kết quả 2
+```
+
+`finally` chạy kể cả khi `try` hoặc `catch` có `return`. Dùng để dọn dẹp: đóng tệp, đóng kết nối.
+
+**▸ TRY TỰ ĐÓNG**
+
+```java
+try (Scanner in = new Scanner(new File("data.txt"))) {
+    // đọc tệp
+}   // in tự đóng, dù có lỗi hay không
+```
+
+Gọn hơn `finally`. Dùng cho mọi thứ cần đóng.
+
+**▸ ⚠️ LƯU Ý**
+
+- Không để `catch` rỗng. Lỗi bị giấu đi thì rất khó tìm. Ít nhất in `e.printStackTrace()`.
+- `finally` không chạy nếu gọi `System.exit(...)`.
+- Không viết `return` trong `finally`: nó che mất ngoại lệ.
+- Chỉ bọc phần có thể lỗi, không bọc cả chương trình.

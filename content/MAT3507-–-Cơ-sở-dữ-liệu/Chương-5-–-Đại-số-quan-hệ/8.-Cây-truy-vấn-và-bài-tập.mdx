@@ -1,0 +1,126 @@
+---
+title: "8. Cây truy vấn và bài tập"
+author: "Trần Đăng Quang Minh"
+description: "Viết truy vấn thành cây, tối ưu bằng cách đẩy phép chọn xuống, và các bài tập đại số quan hệ có lời giải."
+---
+
+**▸ CÂY TRUY VẤN**
+
+Lá là các quan hệ, mỗi nút là một phép toán, tính từ dưới lên.
+
+![Cùng kết quả, khối lượng tính khác nhau](/content/MAT3507/C5/cay-truy-van.svg)
+
+**Quy tắc tối ưu:**
+
+- **Bước 1:** Tách phép chọn, đẩy xuống gần lá nhất có thể.
+- **Bước 2:** Đổi tích + chọn thành phép kết.
+- **Bước 3:** Đẩy phép chiếu xuống, chỉ giữ cột cần dùng.
+- **Bước 4:** Kết những quan hệ nhỏ trước.
+
+<Formula title="Một số phép tương đương">
+
+$$
+\sigma_{P}(r \bowtie s) = \sigma_{P}(r) \bowtie s
+$$
+
+nếu $P$ chỉ dùng cột của $r$.
+
+$$
+r \bowtie s = s \bowtie r, \qquad (r \bowtie s) \bowtie t = r \bowtie (s \bowtie t)
+$$
+
+với kết tự nhiên.
+
+</Formula>
+
+**▸ BÀI TẬP**
+
+Bốn bài trên CSDL công ty. Điều kiện có chữ tiếng Việt viết trong khối cho dễ đọc.
+
+**Bài 1.** Tên các dự án ở Phú Nhuận.
+
+```text
+π TenDA ( σ DiaDiem = 'Phú Nhuận' (DUAN) )
+```
+
+```sql
+SELECT DISTINCT TenDA FROM DUAN WHERE DiaDiem = 'Phú Nhuận';
+```
+
+```output
+    tenda
+-------------
+ Sản phẩm Z
+ Tái tổ chức
+(2 rows)
+```
+
+**Bài 2.** Tên trưởng phòng của các phòng có trụ sở ở Phú Nhuận.
+
+```text
+P1 ← σ TruSo = 'Phú Nhuận' (TRUSO_PHONG)
+P2 ← P1 ⋈ PHONGBAN
+KQ ← π Ten, TenPB ( P2 ⋈ TrPhong = MaNV NHANVIEN )
+```
+
+```sql
+SELECT DISTINCT NV.Ten, PB.TenPB
+FROM TRUSO_PHONG TS
+JOIN PHONGBAN PB ON TS.MaPB = PB.MaPB
+JOIN NHANVIEN NV ON PB.TrPhong = NV.MaNV
+WHERE TS.TruSo = 'Phú Nhuận';
+```
+
+```output
+  ten  |   tenpb
+-------+------------
+ Nghĩa | Nghiên cứu
+ Vinh  | Quản lý
+(2 rows)
+```
+
+**Bài 3.** Mã nhân viên làm cả dự án 1 **và** dự án 2.
+
+```text
+π MaNV (σ MaDA = 1 (THAMGIA))  ∩  π MaNV (σ MaDA = 2 (THAMGIA))
+```
+
+```sql
+SELECT MaNV FROM THAMGIA WHERE MaDA = 1
+INTERSECT
+SELECT MaNV FROM THAMGIA WHERE MaDA = 2;
+```
+
+```output
+ manv
+------
+ 103
+ 105
+(2 rows)
+```
+
+**Bài 4.** Tên trưởng phòng không có thân nhân.
+
+```text
+TP ← π TrPhong (PHONGBAN)
+KT ← TP − π MaNV (THANNHAN)
+KQ ← π Ten ( KT ⋈ TrPhong = MaNV NHANVIEN )
+```
+
+```sql
+SELECT Ten FROM NHANVIEN WHERE MaNV IN (
+    SELECT TrPhong FROM PHONGBAN EXCEPT SELECT MaNV FROM THANNHAN
+);
+```
+
+```output
+ ten
+------
+ Vinh
+(1 row)
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Bài 3 viết $\sigma_{MaDA = 1 \land MaDA = 2}(THAMGIA)$ thì luôn rỗng: một dòng chỉ có một MaDA.
+- "Và" giữa **hai dòng khác nhau** thì dùng phép giao hoặc phép kết, không dùng $\land$.

@@ -1,0 +1,231 @@
+---
+title: "2. Hàm và thủ tục lưu trữ"
+author: "Trần Đăng Quang Minh"
+description: "Viết hàm và thủ tục bằng PL pgSQL: biến, câu lệnh IF, vòng lặp, SELECT INTO, báo lỗi, bắt lỗi và cách gọi."
+---
+
+**▸ LÀ GÌ, ĐỂ LÀM GÌ**
+
+**Hàm** (function) và **thủ tục** (procedure) là chương trình lưu ngay trong CSDL.
+
+- Nhiều ứng dụng dùng chung một chỗ xử lý.
+- Giảm số lần gửi qua mạng: gọi một lần, chạy nhiều lệnh.
+- Phân quyền: cho gọi thủ tục mà không cho sửa bảng.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hàm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thủ tục</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Trả về</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một giá trị hoặc một bảng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Gọi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trong `SELECT`, `WHERE`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`CALL ten(...)`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`COMMIT` bên trong</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ HÀM ĐƠN GIẢN**
+
+```sql
+CREATE FUNCTION luong_nam(luong_thang INT, he_so NUMERIC DEFAULT 13)
+RETURNS NUMERIC AS $$
+BEGIN
+    RETURN luong_thang * he_so;
+END;
+$$ LANGUAGE plpgsql;
+
+SELECT Ten, luong_nam(Luong) AS Nam13, luong_nam(Luong, 12) AS Nam12
+FROM NHANVIEN WHERE MaPB = 4;
+```
+
+```output
+  ten  | nam13  | nam12
+-------+--------+--------
+ Hằng  | 559000 | 516000
+ Vương | 325000 | 300000
+ Quang | 325000 | 300000
+(3 rows)
+```
+
+Phần thân đặt giữa hai dấu `$$`.
+
+**▸ BIẾN, IF VÀ SELECT INTO**
+
+```sql
+CREATE FUNCTION xep_loai(ma CHAR(3)) RETURNS TEXT AS $$
+DECLARE
+    v_luong NHANVIEN.Luong%TYPE;   -- cùng kiểu với cột Luong
+    v_tb    NUMERIC;
+BEGIN
+    SELECT Luong INTO v_luong FROM NHANVIEN WHERE MaNV = ma;
+    IF NOT FOUND THEN
+        RETURN 'không có nhân viên ' || ma;
+    END IF;
+    SELECT AVG(Luong) INTO v_tb FROM NHANVIEN;
+    IF v_luong > 1.2 * v_tb THEN RETURN 'cao';
+    ELSIF v_luong >= 0.8 * v_tb THEN RETURN 'trung bình';
+    ELSE RETURN 'thấp';
+    END IF;
+END;
+$$ LANGUAGE plpgsql;
+
+SELECT xep_loai('106') AS a, xep_loai('103') AS b, xep_loai('105') AS c, xep_loai('999') AS d;
+```
+
+```output
+  a  |     b      |  c   |           d
+-----+------------+------+------------------------
+ cao | trung bình | thấp | không có nhân viên 999
+(1 row)
+```
+
+**▸ VÒNG LẶP**
+
+```sql
+CREATE FUNCTION bao_cao() RETURNS TABLE (phong TEXT, danh_sach TEXT) AS $$
+DECLARE
+    p RECORD;
+    n RECORD;
+BEGIN
+    FOR p IN SELECT MaPB, TenPB FROM PHONGBAN ORDER BY MaPB LOOP
+        phong := p.TenPB;
+        danh_sach := '';
+        FOR n IN SELECT Ten FROM NHANVIEN WHERE MaPB = p.MaPB ORDER BY Ten LOOP
+            danh_sach := danh_sach || n.Ten || ' ';
+        END LOOP;
+        RETURN NEXT;               -- thêm một dòng vào kết quả
+    END LOOP;
+END;
+$$ LANGUAGE plpgsql;
+
+SELECT * FROM bao_cao();
+```
+
+```output
+   phong    |      danh_sach
+------------+---------------------
+ Quản lý    | Vinh
+ Điều hành  | Hằng Quang Vương
+ Nghiên cứu | Anh Hùng Nam Nghĩa
+(3 rows)
+```
+
+Việc này một câu SQL cũng làm được, nhanh hơn: `SELECT TenPB, string_agg(Ten, ' ') ... GROUP BY TenPB`. Chỉ dùng vòng lặp khi không viết được bằng một câu.
+
+**▸ THỦ TỤC VÀ BÁO LỖI**
+
+```sql
+CREATE PROCEDURE chuyen_phong(ma CHAR(3), phong_moi INT) AS $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM PHONGBAN WHERE TrPhong = ma) THEN
+        RAISE EXCEPTION 'Nhân viên % đang là trưởng phòng', ma;
+    END IF;
+    UPDATE NHANVIEN
+    SET MaPB = phong_moi,
+        MaGSat = (SELECT TrPhong FROM PHONGBAN WHERE MaPB = phong_moi)
+    WHERE MaNV = ma;
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'Không có nhân viên %', ma;
+    END IF;
+END;
+$$ LANGUAGE plpgsql;
+
+CALL chuyen_phong('105', 4);
+SELECT MaNV, Ten, MaGSat, MaPB FROM NHANVIEN WHERE MaNV = '105';
+CALL chuyen_phong('106', 5);
+```
+
+```output
+ manv | ten | magsat | mapb
+------+-----+--------+------
+ 105  | Anh | 106    |    4
+(1 row)
+
+ERROR:  Nhân viên 106 đang là trưởng phòng
+CONTEXT:  PL/pgSQL function chuyen_phong(character,integer) line 4 at RAISE
+```
+
+`RAISE EXCEPTION` dừng thủ tục và hủy mọi thay đổi đã làm trong đó.
+
+**▸ BẮT LỖI**
+
+```sql
+CREATE FUNCTION chia(a NUMERIC, b NUMERIC) RETURNS NUMERIC AS $$
+BEGIN
+    RETURN a / b;
+EXCEPTION
+    WHEN division_by_zero THEN RETURN NULL;
+END;
+$$ LANGUAGE plpgsql;
+SELECT chia(10, 4) AS x, chia(10, 0) AS y;
+```
+
+```output
+         x          |  y
+--------------------+------
+ 2.5000000000000000 | NULL
+(1 row)
+```
+
+**▸ CÁC HỆ KHÁC**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">PostgreSQL</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">SQL Server</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">MySQL</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ngôn ngữ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">PL/pgSQL</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">T-SQL</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">SQL/PSM</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Biến</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`v INT;`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`DECLARE @v INT`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`DECLARE v INT;`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Gán</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`v := 1;`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`SET @v = 1`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`SET v = 1;`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Gọi thủ tục</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`CALL p(1)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`EXEC p 1`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`CALL p(1)`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Đặt tên biến khác tên cột (thêm `v_`). Trùng tên thì `WHERE MaNV = MaNV` luôn đúng hoặc báo lỗi mơ hồ.
+- Sửa hàm dùng `CREATE OR REPLACE FUNCTION`.

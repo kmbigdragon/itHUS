@@ -1,0 +1,76 @@
+---
+title: "5. Thư mục và đường dẫn"
+author: "Trần Đăng Quang Minh"
+description: "Cây thư mục, đường dẫn tuyệt đối và tương đối, thư mục lưu tên và số inode thế nào, các bước tìm một tệp theo đường dẫn."
+---
+
+**▸ CÂY THƯ MỤC**
+
+Các tệp xếp thành cây. Gốc của cây trên Linux là `/`.
+
+![Cây thư mục với đường dẫn tuyệt đối và tương đối](/content/MAT3366/C5/cay-thu-muc.svg)
+
+- **Đường dẫn tuyệt đối**: bắt đầu từ gốc, ví dụ `/home/lan/a.txt`. Đứng ở đâu cũng dùng được.
+- **Đường dẫn tương đối**: tính từ thư mục hiện tại. `.` là thư mục hiện tại, `..` là thư mục cha.
+
+Đang ở `/home/nam`, tệp trên viết là `../lan/a.txt`.
+
+Windows dùng `\` và có nhiều gốc: `C:\`, `D:\`. Linux chỉ có một gốc, ổ đĩa khác được **gắn** (mount) vào một thư mục, ví dụ `/mnt/usb`.
+
+**▸ THƯ MỤC CHỨA GÌ**
+
+Thư mục cũng là một tệp. Nội dung là danh sách các dòng:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hệ thống</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mỗi dòng gồm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">FAT</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tên, thuộc tính, kích thước, khối đầu</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Unix</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tên và **số inode**</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ TÌM TỆP THEO ĐƯỜNG DẪN**
+
+Tìm `/home/lan/a.txt`:
+
+![Đi qua lần lượt các inode để tìm tệp](/content/MAT3366/C5/duong-dan.svg)
+
+- **Bước 1:** Đọc inode của thư mục gốc (vị trí biết trước). Nội dung ở khối 5.
+- **Bước 2:** Đọc khối 5, tìm `home`: inode 3.
+- **Bước 3:** Đọc inode 3, nội dung ở khối 10. Tìm `lan`: inode 7.
+- **Bước 4:** Đọc inode 7, nội dung ở khối 30. Tìm `a.txt`: inode 9.
+- **Bước 5:** Đọc inode 9, nội dung ở khối 50.
+
+Mỗi bậc trong đường dẫn tốn 2 lần đọc đĩa. Đường dẫn càng dài càng chậm, nên hệ điều hành giữ lại kết quả tìm gần đây trong bộ nhớ.
+
+Đường dẫn tương đối thì bắt đầu từ inode của thư mục hiện tại thay vì từ gốc.
+
+**▸ TÊN DÀI NGẮN KHÁC NHAU**
+
+- Mỗi dòng dài cố định 255 ký tự: đơn giản, bỏ phí nhiều chỗ.
+- Mỗi dòng ghi kèm độ dài: gọn hơn, nhưng xóa một dòng để lại khoảng trống.
+- Tên để riêng ở cuối thư mục, dòng chỉ ghi vị trí của tên: dòng dài bằng nhau, dễ dùng lại.
+
+Thư mục có hàng nghìn tệp thì tìm lần lượt rất chậm. Hệ thống mới dùng bảng băm hoặc cây.
+
+**▸ CÁC THAO TÁC**
+
+`mkdir` tạo, `rmdir` xóa thư mục rỗng, `opendir`, `readdir`, `closedir` đọc danh sách, `rename` đổi tên, `link` và `unlink` thêm, bớt tên.
+
+**▸ ⚠️ LƯU Ý**
+
+- Quyền **x** trên thư mục là quyền đi qua. Muốn đọc `/home/lan/a.txt` phải có quyền x trên cả `/`, `/home` và `/home/lan`.
+- Số inode của thư mục gốc tùy hệ thống. Với ext4 là 2.

@@ -1,0 +1,78 @@
+---
+title: "4. Dạng chuẩn Boyce Codd"
+author: "Trần Đăng Quang Minh"
+description: "Mọi vế trái đều là siêu khóa, khác gì dạng chuẩn 3, ví dụ đạt dạng chuẩn 3 mà chưa đạt BCNF và cái giá khi tách."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Dạng chuẩn Boyce Codd (BCNF)">
+
+Với mọi phụ thuộc hàm không hiển nhiên $X \to A$ của $R$: $X$ là **siêu khóa**.
+
+</Formula>
+
+Bỏ hẳn ngoại lệ "$A$ là thuộc tính khóa" của 3NF. BCNF thì không còn dư thừa do phụ thuộc hàm.
+
+**▸ VÍ DỤ**
+
+$R(A, B, C, D)$, $F = \{A \to BCD,\ BC \to AD,\ D \to B\}$.
+
+- **Bước 1:** Tìm khóa: $A$; $BC$; và $CD$, vì $D \to B$ nên $CD \to BC$.
+- **Bước 2:** Mọi thuộc tính đều là thuộc tính khóa, nên đạt **3NF**.
+- **Bước 3:** $D \to B$, $D^{+} = DB$, không là siêu khóa. **Không đạt BCNF.**
+
+![Giá trị cột B lặp lại theo D](/content/MAT3507/C10/bcnf.svg)
+
+**Tách:** $R_{1}(A, C, D)$ và $R_{2}(\underline{D}, B)$. Không mất thông tin vì $D$ là khóa của $R_{2}$.
+
+**Cái giá:** $BC \to AD$ không còn kiểm tra được trong một bảng.
+
+**▸ VÍ DỤ THỰC TẾ**
+
+HOC(SinhVien, MonHoc, GiangVien): mỗi giảng viên chỉ dạy một môn, mỗi sinh viên học mỗi môn với một giảng viên.
+
+- $SinhVien, MonHoc \to GiangVien$
+- $GiangVien \to MonHoc$
+
+Khóa: (SinhVien, MonHoc) và (SinhVien, GiangVien). Đạt 3NF, không đạt BCNF.
+
+Tách thành (<u>GiangVien</u>, MonHoc) và (<u>SinhVien, GiangVien</u>): hết dư thừa, nhưng không ngăn được một sinh viên học một môn với hai giảng viên.
+
+**▸ CHỌN 3NF HAY BCNF**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">3NF</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">BCNF</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Luôn tách được không mất thông tin</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Luôn bảo toàn phụ thuộc hàm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**có**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dư thừa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có thể còn ít</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Thực tế: cố đạt BCNF. Nếu làm mất phụ thuộc hàm quan trọng thì dừng ở 3NF.
+
+**▸ ⚠️ LƯU Ý**
+
+- Bảng có **hai** thuộc tính luôn đạt BCNF.
+- Chỉ có **một** khóa và đạt 3NF thì cũng đạt BCNF. Muốn 3NF mà không BCNF phải có ít nhất hai khóa **chung nhau** một thuộc tính.

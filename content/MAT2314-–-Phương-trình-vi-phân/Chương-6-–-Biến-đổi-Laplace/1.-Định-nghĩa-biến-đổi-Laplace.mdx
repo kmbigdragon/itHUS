@@ -1,0 +1,65 @@
+---
+title: "1. Định nghĩa biến đổi Laplace"
+author: "Trần Đăng Quang Minh"
+description: "Biến một hàm của t thành một hàm của s bằng tích phân suy rộng, điều kiện tồn tại và ba ví dụ tính từ định nghĩa."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Biến đổi Laplace">
+
+$$
+\mathcal{L}\{f\}(s) = F(s) = \int_{0}^{\infty} e^{-st}f(t)\,dt
+$$
+
+</Formula>
+
+$f(t)$ xét với $t \ge 0$. Kết quả là hàm của $s$, viết bằng chữ hoa.
+
+**▸ ĐỂ LÀM GÌ**
+
+![Đổi phương trình vi phân thành phương trình đại số](/content/MAT2314/C6/so-do.svg)
+
+- Đạo hàm biến thành phép **nhân** với $s$.
+- Điều kiện đầu có sẵn trong công thức, không phải tìm $C_{1}, C_{2}$.
+- Xử lý được vế phải bật tắt đột ngột.
+
+**▸ TÍNH TỪ ĐỊNH NGHĨA**
+
+**1.** $f = 1$:
+
+$$
+\int_{0}^{\infty}e^{-st}\,dt = \left[-\frac{e^{-st}}{s}\right]_{0}^{\infty} = \frac{1}{s}, \quad s > 0
+$$
+
+**2.** $f = e^{ct}$:
+
+$$
+\int_{0}^{\infty}e^{-(s - c)t}\,dt = \frac{1}{s - c}, \quad s > c
+$$
+
+**3.** $f = t$: tích phân từng phần,
+
+$$
+\int_{0}^{\infty}te^{-st}\,dt = \left[-\frac{te^{-st}}{s}\right]_{0}^{\infty} + \frac{1}{s}\int_{0}^{\infty}e^{-st}\,dt = \frac{1}{s^{2}}
+$$
+
+**▸ KHI NÀO TỒN TẠI**
+
+<Formula title="Điều kiện đủ">
+
+$f$ liên tục từng khúc trên mọi đoạn $[0, T]$ và có **bậc mũ**: $|f(t)| \le Me^{at}$ khi $t$ đủ lớn. Khi đó $F(s)$ tồn tại với $s > a$ và $F(s) \to 0$ khi $s \to \infty$.
+
+</Formula>
+
+- Đa thức, sin, cos, hàm mũ: đều có.
+- $e^{t^{2}}$: không có, tăng nhanh hơn mọi $e^{at}$.
+- $F(s) = 1$ hay $F(s) = s$ không phải biến đổi của hàm nào như vậy, vì không dần về 0.
+
+**▸ DUY NHẤT**
+
+Hai hàm liên tục có cùng biến đổi Laplace thì bằng nhau trên $[0, \infty)$. Nhờ vậy mới tra bảng ngược được.
+
+**▸ ⚠️ LƯU Ý**
+
+- $\mathcal{L}\{fg\} \ne \mathcal{L}\{f\}\mathcal{L}\{g\}$.

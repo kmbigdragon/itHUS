@@ -1,0 +1,64 @@
+---
+title: "1. Số dựng được"
+author: "Trần Đăng Quang Minh"
+description: "Các phép dựng cơ bản, số dựng được tạo thành trường kín với căn bậc hai, điều kiện về bậc và điều kiện đủ."
+---
+
+**▸ LUẬT CHƠI**
+
+Cho hai điểm cách nhau 1 đơn vị. Chỉ được:
+
+- Kẻ đường thẳng qua hai điểm đã có.
+- Vẽ đường tròn có tâm là điểm đã có, đi qua điểm đã có.
+- Lấy giao điểm.
+
+Số thực $a$ **dựng được** nếu dựng được đoạn thẳng dài $|a|$.
+
+**▸ CÁC PHÉP TÍNH DỰNG ĐƯỢC**
+
+![Tích bằng tam giác đồng dạng, căn bậc hai bằng nửa đường tròn](/content/MAT3347/C8/phep-dung.svg)
+
+- $a \pm b$: đặt hai đoạn nối nhau.
+- $ab$, $a/b$: tam giác đồng dạng.
+- $\sqrt{a}$: đường cao trong nửa đường tròn đường kính $1 + a$. $h^{2} = 1 \cdot a$.
+
+Vậy các số dựng được tạo thành một **trường**, kín với phép lấy căn bậc hai của số dương.
+
+**▸ KHÔNG LÀM ĐƯỢC GÌ HƠN**
+
+Các điểm đã có tọa độ trong trường $F$:
+
+- Đường thẳng: phương trình bậc nhất, hệ số trong $F$.
+- Đường tròn: phương trình bậc hai, hệ số trong $F$.
+- Giao điểm: giải phương trình bậc nhất hoặc bậc hai. Hai đường tròn thì trừ hai phương trình cho nhau, được một đường thẳng.
+
+Mỗi bước tọa độ mới nằm trong $F$ hoặc $F(\sqrt{d})$.
+
+<Formula title="Định lý">
+
+Số $a$ dựng được khi và chỉ khi có tháp
+
+$$
+\mathbb{Q} = F_{0} \subseteq F_{1} \subseteq \dots \subseteq F_{n} \subseteq \mathbb{R}, \qquad a \in F_{n}, \quad [F_{i+1} : F_{i}] = 2
+$$
+
+</Formula>
+
+<Formula title="Hệ quả">
+
+$a$ dựng được thì $[\mathbb{Q}(a) : \mathbb{Q}]$ là **lũy thừa của 2**.
+
+</Formula>
+
+**▸ ĐIỀU KIỆN ĐỦ**
+
+Bậc là lũy thừa của 2 **chưa đủ**. Đúng phải là: trường phân rã của đa thức tối tiểu của $a$ có bậc là lũy thừa của 2.
+
+**Vì sao:** nhóm cấp $2^{k}$ luôn có chuỗi nhóm con, mỗi bước chỉ số 2. Theo tương ứng Galois được tháp trường, mỗi bước bậc 2.
+
+**Ví dụ không đủ:** $f = x^{4} - 4x + 2$ bất khả quy (Eisenstein, $p = 2$), nhóm $S_{4}$ cấp 24. $f(0) = 2$, $f(1) = -1$, $f(2) = 10$ nên có hai nghiệm thực. Chúng có bậc 4 nhưng **không** dựng được.
+
+**▸ ⚠️ LƯU Ý**
+
+- Thước ở đây không có vạch chia. Cho phép đánh dấu lên thước thì dựng được nhiều hơn, ví dụ chia ba góc.
+- "Không dựng được" là nói dựng **chính xác**. Dựng gần đúng thì luôn được.

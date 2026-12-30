@@ -1,0 +1,102 @@
+---
+title: "1. Cơ sở dữ liệu và hệ quản trị"
+author: "Trần Đăng Quang Minh"
+description: "Cơ sở dữ liệu là gì, hệ quản trị cơ sở dữ liệu làm những việc gì, vì sao không lưu bằng tệp thường."
+---
+
+**▸ CƠ SỞ DỮ LIỆU**
+
+**Cơ sở dữ liệu** (CSDL): tập dữ liệu có liên quan với nhau, được tổ chức để nhiều người dùng, nhiều chương trình cùng khai thác, tồn tại lâu dài.
+
+**Hệ quản trị cơ sở dữ liệu** (HQTCSDL): phần mềm tạo và quản lý CSDL. Ví dụ PostgreSQL, MySQL, SQL Server, Oracle, SQLite.
+
+**Hệ cơ sở dữ liệu** = CSDL + HQTCSDL + chương trình ứng dụng.
+
+**▸ VÌ SAO KHÔNG DÙNG TỆP**
+
+![Lưu bằng tệp thì mỗi chương trình tự giữ một bản dữ liệu](/content/MAT3507/C1/tep-va-csdl.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Vấn đề khi dùng tệp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">HQTCSDL giải quyết</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Một thông tin lưu nhiều nơi, sửa sót</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lưu một chỗ, có ràng buộc</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Muốn hỏi câu mới phải viết chương trình mới</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ngôn ngữ truy vấn</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hai người cùng sửa thì mất dữ liệu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">điều khiển tương tranh</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đang ghi thì mất điện</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhật ký, tự phục hồi</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ai mở được tệp là xem được hết</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phân quyền tới từng bảng, từng cột</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đổi cách lưu phải sửa mọi chương trình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dữ liệu tách khỏi chương trình</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ HỆ QUẢN TRỊ LÀM GÌ**
+
+- **Tạo CSDL mới** và khai báo cấu trúc (lược đồ) bằng **ngôn ngữ định nghĩa dữ liệu** (DDL).
+- **Truy vấn và sửa** dữ liệu bằng **ngôn ngữ thao tác dữ liệu** (DML).
+- **Lưu lượng dữ liệu rất lớn** trong thời gian dài, truy cập nhanh nhờ chỉ mục.
+- **Bền vững:** khôi phục được khi có lỗi hoặc dùng sai.
+- **Nhiều người cùng dùng** mà không ảnh hưởng lẫn nhau.
+
+**▸ BỐN TÍNH CHẤT CỦA GIAO TÁC**
+
+**Giao tác** là một nhóm thao tác coi như một. Ví dụ chuyển tiền: trừ tài khoản này, cộng tài khoản kia.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tính chất</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**A** – nguyên tố</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">làm hết hoặc không làm gì</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">**C** – nhất quán</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trước và sau đều thỏa mọi ràng buộc</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**I** – cô lập</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">các giao tác chạy cùng lúc không thấy trạng thái dở dang của nhau</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">**D** – bền vững</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đã xác nhận xong thì không mất, kể cả mất điện</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Chi tiết ở [bài Giao tác](/subjects/mat3507-co-so-du-lieu/chuong-8-rang-buoc-trigger-va-thu-tuc/6-giao-tac).
+
+**▸ ⚠️ LƯU Ý**
+
+- CSDL là **dữ liệu**, HQTCSDL là **phần mềm**. Nói "CSDL MySQL" là nói tắt.
+- Dữ liệu nhỏ, một người dùng, không cần truy vấn phức tạp thì tệp vẫn là lựa chọn hợp lý.

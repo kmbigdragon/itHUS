@@ -1,0 +1,96 @@
+---
+title: "3. Bố cục"
+author: "Trần Đăng Quang Minh"
+description: "Các cách sắp xếp thành phần FlowLayout, GridLayout, BorderLayout, lồng nhiều khung JPanel và vì sao không nên đặt tọa độ tuyệt đối."
+---
+
+**▸ VÌ SAO CẦN BỘ SẮP XẾP**
+
+Đặt tọa độ từng nút bằng tay thì khi đổi cỡ cửa sổ, đổi phông chữ hay đổi máy, giao diện vỡ. **Bộ sắp xếp** (layout) tự tính vị trí và kích thước.
+
+![Cùng các nút, ba cách sắp xếp](/content/MAT2505/C12/bo-cuc.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bộ sắp xếp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách xếp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dùng cho</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`FlowLayout`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trái sang phải, hết chỗ thì xuống dòng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hàng nút</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`GridLayout(m, n)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lưới $m$ hàng $n$ cột, ô bằng nhau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bàn phím số</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`BorderLayout`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5 vùng, `CENTER` giãn hết cỡ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cửa sổ chính</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Mặc định: `JFrame` dùng `BorderLayout`, `JPanel` dùng `FlowLayout`.
+
+**▸ LỒNG CÁC KHUNG**
+
+Giao diện thật ghép từ nhiều `JPanel`, mỗi khung một kiểu sắp xếp:
+
+```java
+JPanel buttons = new JPanel(new FlowLayout());
+buttons.add(new JButton("Lưu"));
+buttons.add(new JButton("Hủy"));
+
+frame.add(new JTextArea(10, 40), BorderLayout.CENTER);
+frame.add(buttons, BorderLayout.SOUTH);
+```
+
+- **Bước 1:** Vẽ giao diện ra giấy.
+- **Bước 2:** Chia thành các vùng lớn: trên, giữa, dưới.
+- **Bước 3:** Mỗi vùng là một `JPanel`, chọn cách sắp xếp.
+- **Bước 4:** Vùng nào còn phức tạp thì chia tiếp.
+
+**▸ BA CÁCH LÀM GIAO DIỆN**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ưu điểm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhược điểm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tọa độ tuyệt đối, `setLayout(null)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đặt đúng chỗ mình muốn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vỡ khi đổi cỡ</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Bộ sắp xếp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tự co giãn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phải nghĩ cách chia vùng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Kéo thả trong IDE</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhanh, thấy ngay</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mã sinh ra dài, khó sửa tay</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- `BorderLayout` mỗi vùng chỉ chứa **một** thành phần. Thêm hai nút vào `CENTER` thì chỉ thấy nút sau.
+- `add(x)` không ghi vùng thì hiểu là `CENTER`.

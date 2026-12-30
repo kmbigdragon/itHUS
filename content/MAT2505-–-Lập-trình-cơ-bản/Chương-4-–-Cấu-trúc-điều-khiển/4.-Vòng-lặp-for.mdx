@@ -1,0 +1,100 @@
+---
+title: "4. Vòng lặp for"
+author: "Trần Đăng Quang Minh"
+description: "Vòng lặp for với khởi tạo, điều kiện, bước tăng, tính tổng, giai thừa, đếm ngược và khi nào dùng for thay cho while."
+---
+
+**▸ CẤU TRÚC**
+
+<Formula title="Vòng lặp for">
+
+`for (khởi_tạo; điều_kiện; bước_tăng) { thân }`
+
+</Formula>
+
+- **Bước 1:** Khởi tạo, một lần duy nhất.
+- **Bước 2:** Kiểm tra điều kiện, sai thì ra khỏi vòng lặp.
+- **Bước 3:** Chạy thân.
+- **Bước 4:** Chạy bước tăng, quay lại bước 2.
+
+```java title="ForDemo.java"
+public class ForDemo {
+    public static void main(String[] args) {
+        int sum = 0;
+        for (int i = 1; i <= 100; i++) {
+            sum += i;
+        }
+        System.out.println("1 + ... + 100 = " + sum);
+
+        for (int i = 10; i > 0; i -= 3) {
+            System.out.print(i + " ");
+        }
+        System.out.println();
+
+        long fact = 1;
+        for (int i = 2; i <= 20; i++) {
+            fact *= i;
+        }
+        System.out.println("20! = " + fact);
+    }
+}
+```
+```output
+1 + ... + 100 = 5050
+10 7 4 1 
+20! = 2432902008176640000
+```
+
+`20!` vượt quá `int` nên phải dùng `long`. `21!` thì `long` cũng tràn.
+
+**▸ HAI MẪU HAY DÙNG**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lặp $n$ lần</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Biến chạy</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`for (int i = 0; i < n; i++)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0 tới $n - 1$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`for (int i = 1; i <= n; i++)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1 tới $n$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Duyệt mảng, chuỗi dùng mẫu thứ nhất vì chỉ số bắt đầu từ 0.
+
+**▸ BIẾN CỘNG DỒN**
+
+- Tính **tổng**: bắt đầu từ 0, `sum += ...`.
+- Tính **tích**: bắt đầu từ 1, `p *= ...`.
+- **Đếm**: bắt đầu từ 0, `count++`.
+- Biến cộng dồn khai báo **ngoài** vòng lặp.
+
+**▸ FOR VÀ WHILE**
+
+`for` viết lại được bằng `while`:
+
+```java
+int i = 0;
+while (i < n) {
+    // thân
+    i++;
+}
+```
+
+Biết trước số lần thì dùng `for`, chưa biết thì dùng `while`.
+
+**▸ ⚠️ LƯU Ý**
+
+- Không sửa biến đếm trong thân `for`.
+- Lệch một đơn vị là lỗi hay gặp nhất: xét kỹ lần đầu và lần cuối.
+- Biến khai báo trong `for (int i ...)` hết hiệu lực khi vòng lặp xong.

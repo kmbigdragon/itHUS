@@ -1,0 +1,186 @@
+---
+title: "5. Truy vấn cơ bản"
+author: "Trần Đăng Quang Minh"
+description: "Cấu trúc SELECT, FROM, WHERE, đối chiếu với đại số quan hệ, bỏ trùng, bí danh, tính toán, sắp xếp và thứ tự thực hiện."
+---
+
+**▸ CẤU TRÚC**
+
+<Formula title="Truy vấn cơ bản">
+
+```sql
+SELECT cột1, cột2, ...
+FROM bảng1, bảng2, ...
+WHERE điều_kiện;
+```
+
+</Formula>
+
+Tương ứng với đại số quan hệ:
+
+$$
+\pi_{A_{1}, A_{2}}\big(\sigma_{P}(r_{1} \times r_{2})\big)
+$$
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">SQL</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đại số quan hệ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`SELECT`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phép chiếu</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`FROM`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tích Descartes</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`WHERE`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phép chọn</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ VÍ DỤ**
+
+```sql
+SELECT Ho, Ten, NgaySinh FROM NHANVIEN WHERE MaPB = 5;
+```
+
+```output
+   ho   |  ten  |  ngaysinh
+--------+-------+------------
+ Nguyễn | Nghĩa | 1975-12-08
+ Trần   | Hùng  | 1985-01-09
+ Lê     | Nam   | 1982-09-15
+ Đỗ     | Anh   | 1992-07-31
+(4 rows)
+```
+
+`SELECT *` lấy mọi cột. Không có `WHERE` thì lấy mọi dòng.
+
+**▸ BỎ DÒNG TRÙNG**
+
+```sql
+SELECT Luong FROM NHANVIEN;
+SELECT DISTINCT Luong FROM NHANVIEN;
+```
+
+```output
+ luong
+-------
+ 55000
+ 40000
+ 43000
+ 30000
+ 38000
+ 25000
+ 25000
+ 25000
+(8 rows)
+
+ luong
+-------
+ 43000
+ 30000
+ 40000
+ 25000
+ 55000
+ 38000
+(6 rows)
+```
+
+**▸ TÍNH TOÁN VÀ BÍ DANH**
+
+```sql
+SELECT Ho || ' ' || Ten AS HoTen, Luong * 12 AS "Lương năm"
+FROM NHANVIEN WHERE MaPB = 4;
+```
+
+```output
+   hoten   | Lương năm
+-----------+-----------
+ Vũ Hằng   |    516000
+ Bùi Vương |    300000
+ Hồ Quang  |    300000
+(3 rows)
+```
+
+- `||` nối chuỗi. MySQL dùng `CONCAT`, SQL Server dùng `+` hoặc `CONCAT`.
+- Bí danh có dấu cách hoặc có dấu tiếng Việt cần giữ hoa thường thì đặt trong nháy **kép**.
+
+**▸ SẮP XẾP**
+
+```sql
+SELECT MaPB, Luong, Ten FROM NHANVIEN ORDER BY MaPB, Luong DESC, Ten;
+```
+
+```output
+ mapb | luong |  ten
+------+-------+-------
+    1 | 55000 | Vinh
+    4 | 43000 | Hằng
+    4 | 25000 | Quang
+    4 | 25000 | Vương
+    5 | 40000 | Nghĩa
+    5 | 38000 | Nam
+    5 | 30000 | Hùng
+    5 | 25000 | Anh
+(8 rows)
+```
+
+Xếp theo MaPB trước. Cùng phòng thì lương giảm dần. Cùng lương thì theo tên. Mặc định là `ASC` (tăng dần).
+
+```sql
+SELECT Ten, Luong FROM NHANVIEN ORDER BY Luong DESC LIMIT 3;
+```
+
+```output
+  ten  | luong
+-------+-------
+ Vinh  | 55000
+ Hằng  | 43000
+ Nghĩa | 40000
+(3 rows)
+```
+
+`LIMIT 3` lấy 3 dòng đầu. SQL Server viết `SELECT TOP 3`. Chuẩn SQL viết `FETCH FIRST 3 ROWS ONLY`.
+
+**▸ THỨ TỰ THỰC HIỆN**
+
+![SELECT viết đầu tiên nhưng chạy gần cuối](/content/MAT3507/C6/thu-tu.svg)
+
+Hệ quả:
+
+```sql
+SELECT Ten, Luong * 12 AS LuongNam FROM NHANVIEN WHERE LuongNam > 400000;
+SELECT Ten, Luong * 12 AS LuongNam FROM NHANVIEN WHERE Luong * 12 > 400000 ORDER BY LuongNam;
+```
+
+```output
+ERROR:  column "luongnam" does not exist
+LINE 1: ...T Ten, Luong * 12 AS LuongNam FROM NHANVIEN WHERE LuongNam >...
+                                                             ^
+HINT:  Perhaps you meant to reference the column "nhanvien.luong".
+  ten  | luongnam
+-------+----------
+ Nam   |   456000
+ Nghĩa |   480000
+ Hằng  |   516000
+ Vinh  |   660000
+(4 rows)
+```
+
+`WHERE` chưa biết bí danh, còn `ORDER BY` thì biết.
+
+**▸ ⚠️ LƯU Ý**
+
+- Không có `ORDER BY` thì thứ tự dòng **không được đảm bảo**, dù lần chạy nào cũng thấy giống nhau.
+- `SELECT DISTINCT a, b` bỏ trùng theo **cặp** (a, b), không phải riêng a.
+- Trong chương trình thật nên nêu rõ cột thay vì `SELECT *`.

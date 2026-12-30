@@ -1,0 +1,57 @@
+---
+title: "1. Phương trình vận chuyển"
+author: "Trần Đăng Quang Minh"
+description: "Mô hình chất trôi theo dòng nước, nghiệm là dáng ban đầu trượt đi với vận tốc không đổi, đường đặc trưng đầu tiên."
+---
+
+**▸ MÔ HÌNH**
+
+Chất màu trôi trong ống nước chảy với vận tốc $c$. $u(x, t)$ là nồng độ. Sau thời gian $t$, mọi hạt đi được $ct$, nên nồng độ tại $x$ lúc $t$ bằng nồng độ tại $x - ct$ lúc đầu.
+
+<Formula title="Phương trình vận chuyển">
+
+$$
+u_{t} + cu_{x} = 0, \quad u(x, 0) = f(x) \;\Rightarrow\; u(x, t) = f(x - ct)
+$$
+
+</Formula>
+
+![Trái: mỗi đường mang một giá trị u. Phải: đồ thị chỉ trượt đi, không đổi dáng](/content/MAT3365/C2/van-chuyen.svg)
+
+**▸ VÌ SAO**
+
+Đi theo dòng nước: $x(t) = x_{0} + ct$. Dọc đường này
+
+$$
+\frac{d}{dt}u(x(t), t) = u_{x}\cdot x'(t) + u_{t} = cu_{x} + u_{t} = 0
+$$
+
+Vậy $u$ không đổi dọc đường. Đường $x - ct = x_{0}$ gọi là **đường đặc trưng**.
+
+**▸ THÊM NGUỒN**
+
+$u_{t} + cu_{x} = g(x, t)$: dọc đặc trưng, $\dfrac{du}{dt} = g(x_{0} + ct, t)$. Tích phân lên:
+
+$$
+u(x, t) = f(x - ct) + \int_{0}^{t}g(x - c(t - s), s)\,ds
+$$
+
+**Ví dụ:** $u_{t} + 2u_{x} = x$, $u(x, 0) = \sin x$.
+
+- $g(x - 2(t - s), s) = x - 2t + 2s$. Tích phân từ 0 tới $t$: $(x - 2t)t + t^{2} = xt - t^{2}$.
+- $u = \sin(x - 2t) + xt - t^{2}$.
+- Thử: $u_{t} + 2u_{x} = [-2\cos(x - 2t) + x - 2t] + 2[\cos(x - 2t) + t] = x$.
+
+**▸ ỐNG CÓ ĐẦU**
+
+$x > 0$, $c > 0$: nước chảy vào ở đầu $x = 0$, cần thêm $u(0, t) = h(t)$.
+
+- $x > ct$: đặc trưng xuất phát từ lúc $t = 0$, $u = f(x - ct)$.
+- $x < ct$: đặc trưng xuất phát từ đầu ống lúc $t - \dfrac{x}{c}$, $u = h\!\left(t - \dfrac{x}{c}\right)$.
+
+$c < 0$: nước chảy ra ở $x = 0$, **không** được cho thêm điều kiện ở đó.
+
+**▸ ⚠️ LƯU Ý**
+
+- $f(x - ct)$ với $c > 0$ là chạy sang **phải**. Hay nhầm dấu.
+- Dạng có hàm mất mát $u_{t} + cu_{x} = -ku$: dọc đặc trưng $u$ giảm theo $e^{-kt}$, nên $u = e^{-kt}f(x - ct)$.

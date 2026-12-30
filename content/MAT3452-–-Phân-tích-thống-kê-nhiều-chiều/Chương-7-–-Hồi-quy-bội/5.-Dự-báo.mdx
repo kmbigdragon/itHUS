@@ -1,0 +1,59 @@
+---
+title: "5. Dự báo"
+author: "Trần Đăng Quang Minh"
+description: "Dự báo giá trị trung bình và dự báo một quan sát mới trong hồi quy bội, vì sao khoảng thứ hai rộng hơn và nguy cơ ngoại suy."
+---
+
+**▸ HAI CÂU HỎI KHÁC NHAU**
+
+Cho $x_{0} = (1, x_{01}, \dots, x_{0k})^T$.
+
+- **Câu hỏi 1:** trung bình của $Y$ với mọi đối tượng có $x_{0}$ là bao nhiêu?
+- **Câu hỏi 2:** giá trị $Y$ của **một** đối tượng mới có $x_{0}$ là bao nhiêu?
+
+Cả hai đều dự báo bằng $x_{0}^T\hat{\beta}$, nhưng độ chắc chắn khác nhau.
+
+<Formula title="Khoảng cho giá trị trung bình">
+
+$$
+x_{0}^T\hat{\beta} \pm t_{N-k-1}(\alpha/2)\;\hat{\sigma}\sqrt{x_{0}^T(X^TX)^{-1}x_{0}}
+$$
+
+</Formula>
+
+<Formula title="Khoảng cho một quan sát mới">
+
+$$
+x_{0}^T\hat{\beta} \pm t_{N-k-1}(\alpha/2)\;\hat{\sigma}\sqrt{1 + x_{0}^T(X^TX)^{-1}x_{0}}
+$$
+
+</Formula>
+
+Số 1 thêm vào là do sai số $\varepsilon_{0}$ của riêng đối tượng mới. Dù biết chính xác $\beta$ thì sai số này vẫn còn.
+
+**▸ VÍ DỤ**
+
+Công ty có 20 nhân viên, quảng cáo 12: $x_{0} = (1, 20, 12)^T$.
+
+- **Bước 1:** $x_{0}^T\hat{\beta} = 32.277 + 2.506 \cdot 20 + 4.759 \cdot 12 = 139.5$.
+- **Bước 2:** $x_{0}^T(X^TX)^{-1}x_{0} = 0.0842$.
+- **Bước 3:** $t_{9}(0.025) = 2.262$, $\hat{\sigma} = 4.003$.
+- **Bước 4:** Trung bình: $\pm 2.262 \times 4.003 \times \sqrt{0.0842} = \pm 2.63$, khoảng $(136.9;\ 142.1)$.
+- **Bước 5:** Một công ty: $\pm 2.262 \times 4.003 \times \sqrt{1.0842} = \pm 9.43$, khoảng $(130.1;\ 148.9)$.
+
+![Dải tin cậy cho trung bình và cho một công ty mới](/content/MAT3452/C7/du-bao.svg)
+
+Trong R: `predict(m, newdata, interval = "confidence")` cho khoảng thứ nhất, `interval = "prediction"` cho khoảng thứ hai.
+
+**▸ NGOẠI SUY**
+
+Đại lượng $x_{0}^T(X^TX)^{-1}x_{0}$ lớn dần khi $x_{0}$ ra xa vùng dữ liệu, nên khoảng dự báo rộng ra. Nhưng nguy hiểm hơn: ngoài vùng dữ liệu, quan hệ tuyến tính có thể **không còn đúng**, và công thức không báo cho ta biết điều đó.
+
+Phải kiểm tra cả **tổ hợp** các biến. 25 nhân viên và quảng cáo 6 đều nằm trong khoảng của từng biến, nhưng không có công ty nào như vậy.
+
+- $x_{0}^T(X^TX)^{-1}x_{0}$ lớn hơn $\max h_{ii} = 0.49$ thì coi là ngoại suy.
+
+**▸ ⚠️ LƯU Ý**
+
+- Báo khoảng cho trung bình khi người ta hỏi về một đối tượng là sai: khoảng đó hẹp hơn thực tế nhiều.
+- Khoảng dự báo cho một quan sát **cần** giả thiết sai số chuẩn, dù mẫu lớn.

@@ -1,0 +1,51 @@
+---
+title: "2. Ổn định của nghiệm"
+author: "Trần Đăng Quang Minh"
+description: "Định nghĩa ổn định Lyapunov và ổn định tiệm cận, tiêu chuẩn trị riêng cho hệ tuyến tính, tiêu chuẩn Routh Hurwitz cho bậc hai và ba."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+$\mathbf{u}^{*}$ là điểm cân bằng.
+
+- **Ổn định:** với mọi $\varepsilon > 0$ có $\delta > 0$: bắt đầu cách $\mathbf{u}^{*}$ dưới $\delta$ thì ở mãi trong vòng $\varepsilon$.
+- **Ổn định tiệm cận:** ổn định, và mọi quỹ đạo bắt đầu đủ gần thì tiến về $\mathbf{u}^{*}$ khi $t \to \infty$.
+- **Không ổn định:** không phải ổn định.
+
+![Vòng δ là nơi xuất phát, vòng ε là nơi được phép ở](/content/MAT2314/C8/on-dinh.svg)
+
+**▸ HỆ TUYẾN TÍNH HỆ SỐ HẰNG**
+
+<Formula title="Tiêu chuẩn trị riêng">
+
+$\mathbf{u}' = A\mathbf{u}$:
+
+- Mọi trị riêng có phần thực **âm**: ổn định tiệm cận.
+- Có trị riêng phần thực **dương**: không ổn định.
+- Không có phần thực dương, có phần thực bằng 0: ổn định khi các trị riêng phần thực 0 **đủ vectơ riêng**, ngược lại không ổn định.
+
+</Formula>
+
+**Ví dụ:** $\begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$ ổn định (đứng yên), còn $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ không ổn định: $x = x_{0} + y_{0}t$ chạy ra xa.
+
+**▸ KHÔNG CẦN GIẢI TRỊ RIÊNG**
+
+<Formula title="Tiêu chuẩn Routh Hurwitz">
+
+Mọi nghiệm có phần thực âm khi và chỉ khi:
+
+- Bậc hai $\lambda^{2} + a_{1}\lambda + a_{2}$: $a_{1} > 0$, $a_{2} > 0$.
+- Bậc ba $\lambda^{3} + a_{1}\lambda^{2} + a_{2}\lambda + a_{3}$: $a_{1} > 0$, $a_{3} > 0$, $a_{1}a_{2} > a_{3}$.
+
+</Formula>
+
+**Ví dụ:** $y''' + 2y'' + 3y' + ky = 0$ ổn định tiệm cận khi $k > 0$ và $2 \cdot 3 > k$, tức $0 < k < 6$.
+
+**▸ NGHIỆM BẤT KỲ**
+
+Với hệ tuyến tính $\mathbf{u}' = A(t)\mathbf{u} + \mathbf{f}(t)$, hiệu hai nghiệm là nghiệm của hệ thuần nhất. Vì vậy **mọi** nghiệm cùng ổn định hoặc cùng không ổn định, giống nghiệm 0 của hệ thuần nhất.
+
+**▸ ⚠️ LƯU Ý**
+
+- $A$ phụ thuộc $t$: trị riêng âm tại mọi $t$ **không** đủ để kết luận ổn định.
+- Bậc ba có mọi hệ số dương vẫn chưa đủ, phải thêm $a_{1}a_{2} > a_{3}$.

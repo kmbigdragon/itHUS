@@ -1,0 +1,69 @@
+---
+title: "1. Mô hình dây rung"
+author: "Trần Đăng Quang Minh"
+description: "Lập phương trình truyền sóng từ định luật Newton cho một đoạn dây nhỏ, ý nghĩa của từng đại lượng và từng điều kiện."
+---
+
+**▸ LẬP PHƯƠNG TRÌNH**
+
+Dây căng dọc trục $Ox$, lệch rất ít theo phương đứng. $u(x, t)$ là độ lệch của điểm $x$ lúc $t$. Lực căng $T$, khối lượng trên một đơn vị dài $\rho$.
+
+![Hai lực căng ở hai đầu không cùng phương nên có lực đứng còn dư](/content/MAT3365/C5/day-rung.svg)
+
+- **Bước 1:** Lực đứng tại mỗi đầu xấp xỉ $T$ nhân hệ số góc, tức $Tu_{x}$.
+- **Bước 2:** Lực còn dư: $Tu_{x}(x + \Delta x, t) - Tu_{x}(x, t) \approx Tu_{xx}\Delta x$.
+- **Bước 3:** Định luật Newton: $\rho\Delta x\,u_{tt} = Tu_{xx}\Delta x$.
+
+<Formula title="Phương trình truyền sóng">
+
+$$
+u_{tt} = c^{2}u_{xx}, \qquad c = \sqrt{\frac{T}{\rho}}
+$$
+
+</Formula>
+
+**Đọc phương trình:** chỗ nào dây lõm xuống ($u_{xx} < 0$, dây cong như đỉnh núi) thì bị kéo xuống. Chỗ lõm lên thì bị kéo lên.
+
+**▸ Ý NGHĨA CÁC ĐIỀU KIỆN**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Viết</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u(x, 0) = f(x)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hình dạng dây lúc bắt đầu</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{t}(x, 0) = g(x)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vận tốc ban đầu của từng điểm</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u(0, t) = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đầu dây buộc chặt</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{x}(0, t) = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đầu dây trượt tự do trên cột đứng</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+- **Gảy đàn:** $f \ne 0$, $g = 0$.
+- **Gõ đàn (piano):** $f = 0$, $g \ne 0$.
+
+**▸ NHÌN THẤY GÌ**
+
+- Dây căng hơn: $c$ lớn, sóng nhanh, âm cao.
+- Dây nặng hơn: $c$ nhỏ, âm trầm.
+
+**▸ ⚠️ LƯU Ý**
+
+- $c$ là vận tốc của **sóng** chạy ngang, $u_{t}$ là vận tốc của **điểm dây** đi lên xuống. Hai thứ khác nhau.
+- Mô hình chỉ đúng khi dây lệch ít.

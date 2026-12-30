@@ -1,0 +1,89 @@
+---
+title: "2. Trường chia đường tròn"
+author: "Trần Đăng Quang Minh"
+description: "Nhóm Galois của trường sinh bởi căn đơn vị là nhóm các số khả nghịch mod n, ví dụ với n bằng 5, 7, 8 và các trường con."
+---
+
+**▸ NHÓM GALOIS**
+
+$\mathbb{Q}(\zeta_{n})$ là trường phân rã của $x^{n} - 1$, nên Galois trên $\mathbb{Q}$, bậc $\varphi(n)$.
+
+<Formula title="Nhóm Galois của trường chia đường tròn">
+
+$$
+Gal(\mathbb{Q}(\zeta_{n})/\mathbb{Q}) \cong (\mathbb{Z}/n)^{*}, \qquad \sigma_{k}: \zeta_{n} \mapsto \zeta_{n}^{k}
+$$
+
+</Formula>
+
+Vì $\sigma_{k}\sigma_{l}(\zeta) = \zeta^{kl}$: hợp thành ứng với phép nhân mod $n$. Nhóm này **giao hoán**.
+
+**▸ VÍ DỤ N = 5**
+
+$(\mathbb{Z}/5)^{*} = \{1, 2, 3, 4\}$ xyclic, sinh bởi 2. Nhóm con duy nhất ở giữa: $\{1, 4\}$.
+
+- **Bước 1:** $\sigma_{4}(\zeta) = \zeta^{-1}$, nên $\alpha = \zeta + \zeta^{-1} = 2\cos 72^{\circ}$ đứng yên.
+- **Bước 2:** Chia $\Phi_{5}(\zeta) = 0$ cho $\zeta^{2}$: $\zeta^{2} + \zeta^{-2} + \zeta + \zeta^{-1} + 1 = 0$. Mà $\zeta^{2} + \zeta^{-2} = \alpha^{2} - 2$, nên $\alpha^{2} + \alpha - 1 = 0$.
+- **Bước 3:** $\cos 72^{\circ} = \dfrac{\sqrt{5} - 1}{4}$. Trường con là $\mathbb{Q}(\sqrt{5})$.
+
+**▸ VÍ DỤ N = 7**
+
+$(\mathbb{Z}/7)^{*}$ xyclic cấp 6, sinh bởi 3: $3, 2, 6, 4, 5, 1$. Hai nhóm con ở giữa: $\{1, 6\}$ và $\{1, 2, 4\}$.
+
+![Bốn trường con ứng với bốn ước của 6](/content/MAT3347/C6/dan-bac-bay.svg)
+
+**Nhóm $\{1, 2, 4\}$:** lấy tổng $\eta = \zeta + \zeta^{2} + \zeta^{4}$, và $\bar{\eta} = \zeta^{3} + \zeta^{5} + \zeta^{6}$.
+
+- $\eta + \bar{\eta} = -1$.
+- $\eta\bar{\eta} = 3 + (\zeta + \dots + \zeta^{6}) = 2$.
+- $\eta$ là nghiệm của $x^{2} + x + 2$, nên $\eta = \dfrac{-1 + \sqrt{-7}}{2}$. Trường con là $\mathbb{Q}(\sqrt{-7})$.
+
+**Nhóm $\{1, 6\}$:** $\zeta + \zeta^{-1} = 2\cos\dfrac{2\pi}{7}$ là nghiệm của $x^{3} + x^{2} - 2x - 1$, bậc 3.
+
+**▸ VÍ DỤ N = 8**
+
+$(\mathbb{Z}/8)^{*} = \{1, 3, 5, 7\}$, mọi phần tử bình phương bằng 1, nên là $V_{4}$, **không** xyclic. $\mathbb{Q}(\zeta_{8}) = \mathbb{Q}(\sqrt{2}, i)$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhóm con</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đứng yên</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trường</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{1, 7\}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\zeta + \zeta^{7} = \sqrt{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\sqrt{2})$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{1, 5\}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\zeta^{2} = i$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(i)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{1, 3\}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\zeta + \zeta^{3} = i\sqrt{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(i\sqrt{2})$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ MỌI MỞ RỘNG GIAO HOÁN**
+
+<Formula title="Định lý Kronecker và Weber">
+
+Mọi mở rộng Galois hữu hạn của $\mathbb{Q}$ có nhóm giao hoán đều nằm trong một trường $\mathbb{Q}(\zeta_{n})$.
+
+</Formula>
+
+Ví dụ $\sqrt{5} \in \mathbb{Q}(\zeta_{5})$, $\sqrt{-7} \in \mathbb{Q}(\zeta_{7})$, $\sqrt{2} \in \mathbb{Q}(\zeta_{8})$. Định lý này công nhận.
+
+**▸ ⚠️ LƯU Ý**
+
+- $(\mathbb{Z}/n)^{*}$ xyclic chỉ khi $n = 1, 2, 4, p^{k}, 2p^{k}$ với $p$ nguyên tố lẻ.
+- $n$ lẻ thì $\mathbb{Q}(\zeta_{2n}) = \mathbb{Q}(\zeta_{n})$, vì $\zeta_{2n} = -\zeta_{n}^{(n + 1)/2}$.

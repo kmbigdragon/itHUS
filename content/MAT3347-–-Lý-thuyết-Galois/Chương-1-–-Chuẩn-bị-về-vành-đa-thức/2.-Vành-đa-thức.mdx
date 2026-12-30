@@ -1,0 +1,62 @@
+---
+title: "2. Vành đa thức"
+author: "Trần Đăng Quang Minh"
+description: "Chia đa thức có dư, nghiệm và nhân tử bậc nhất, ước chung lớn nhất, thuật toán Euclid và đẳng thức Bezout trong vành đa thức."
+---
+
+**▸ CHIA CÓ DƯ**
+
+$F$ là trường. Với $f, g \in F[x]$, $g \ne 0$, có duy nhất $q, r$ sao cho
+
+<Formula title="Chia đa thức">
+
+$$
+f = qg + r
+$$
+
+với $\deg r < \deg g$ hoặc $r = 0$.
+
+</Formula>
+
+![Chia x⁴ − 3x² + 2x + 5 cho x² + x − 1](/content/MAT3347/C1/chia-da-thuc.svg)
+
+- **Bước 1:** Chia hệ số cao nhất của $f$ cho hệ số cao nhất của $g$, được một hạng tử của thương.
+- **Bước 2:** Nhân hạng tử đó với $g$, trừ khỏi $f$.
+- **Bước 3:** Lặp lại với phần còn lại tới khi bậc nhỏ hơn $\deg g$.
+
+**▸ NGHIỆM**
+
+Chia $f$ cho $x - a$ được dư $f(a)$. Vì vậy:
+
+- $a$ là nghiệm của $f$ khi và chỉ khi $x - a$ là ước của $f$.
+- Đa thức bậc $n$ khác 0 có **không quá** $n$ nghiệm trong một trường.
+
+**▸ ƯỚC CHUNG LỚN NHẤT**
+
+<Formula title="Đẳng thức Bezout">
+
+$$
+\gcd(f, g) = sf + tg
+$$
+
+với $s, t$ nào đó trong $F[x]$.
+
+</Formula>
+
+**Ví dụ:** $f = x^{3} - 2$, $g = x + 1$ trên $\mathbb{Q}$.
+
+- **Bước 1:** $x^{3} - 2 = (x^{2} - x + 1)(x + 1) - 3$.
+- **Bước 2:** Dư $-3$ là hằng số khác 0, nên $\gcd = 1$.
+- **Bước 3:** $1 = \dfrac{1}{3}(x^{2} - x + 1)(x + 1) - \dfrac{1}{3}(x^{3} - 2)$.
+
+Đẳng thức này dùng để tính nghịch đảo ở chương 2.
+
+**▸ MỌI IĐÊAN SINH BỞI MỘT ĐA THỨC**
+
+$F[x]$ là vành chính. Iđêan $I \ne 0$ sinh bởi đa thức **bậc nhỏ nhất** trong $I$: chia mọi $f \in I$ cho nó, phần dư cũng thuộc $I$ và có bậc nhỏ hơn, nên bằng 0.
+
+**▸ ⚠️ LƯU Ý**
+
+- Phép chia cần $F$ là trường. Trong $\mathbb{Z}[x]$ không chia được $x$ cho $2x$.
+- Đa thức khác **hàm** đa thức: trên $\mathbb{F}_{2}$, $x^{2} + x$ bằng 0 tại mọi điểm nhưng không phải đa thức 0.
+- $\gcd$ không đổi khi mở rộng trường, vì thuật toán Euclid chỉ dùng các hệ số ban đầu.

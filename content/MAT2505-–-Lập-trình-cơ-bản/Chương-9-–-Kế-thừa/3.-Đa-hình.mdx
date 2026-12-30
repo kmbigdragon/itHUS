@@ -1,0 +1,137 @@
+---
+title: "3. Đa hình"
+author: "Trần Đăng Quang Minh"
+description: "Biến kiểu lớp cha giữ đối tượng lớp con, Java chọn phương thức theo đối tượng thật, instanceof và bốn đặc trưng của hướng đối tượng."
+---
+
+**▸ MỘT BIẾN, NHIỀU LOẠI ĐỐI TƯỢNG**
+
+Biến kiểu lớp cha giữ được đối tượng của mọi lớp con: `Animal a = new Dog("Vàng");`.
+
+![Cùng lời gọi speak, mỗi đối tượng chạy theo cách của nó](/content/MAT2505/C9/da-hinh.svg)
+
+```java title="Animals.java"
+class Animal {
+    String name;
+
+    Animal(String name) {
+        this.name = name;
+    }
+
+    String sound() {
+        return "...";
+    }
+
+    void speak() {
+        System.out.println(name + " kêu " + sound());
+    }
+}
+
+class Dog extends Animal {
+    Dog(String name) {
+        super(name);
+    }
+
+    @Override
+    String sound() {
+        return "gâu gâu";
+    }
+
+    void fetch() {
+        System.out.println(name + " nhặt bóng");
+    }
+}
+
+class Cat extends Animal {
+    Cat(String name) {
+        super(name);
+    }
+
+    @Override
+    String sound() {
+        return "meo";
+    }
+}
+
+public class Animals {
+    public static void main(String[] args) {
+        Animal[] list = {new Dog("Vàng"), new Cat("Mướp"), new Animal("Con lạ")};
+        for (Animal a : list) {
+            a.speak();
+            if (a instanceof Dog d) {
+                d.fetch();
+            }
+        }
+    }
+}
+```
+```output
+Vàng kêu gâu gâu
+Vàng nhặt bóng
+Mướp kêu meo
+Con lạ kêu ...
+```
+
+`speak` viết một lần trong `Animal`, bên trong gọi `sound()`. Đối tượng thật là `Dog` thì `sound()` của `Dog` chạy.
+
+**▸ TÌM PHƯƠNG THỨC**
+
+- **Bước 1:** Lấy lớp thật của đối tượng, tức lớp viết sau `new`.
+- **Bước 2:** Lớp đó có phương thức thì chạy.
+- **Bước 3:** Không có thì tìm ở lớp cha, cứ thế đi lên.
+
+![Tìm từ lớp thật, không có thì lên lớp cha](/content/MAT2505/C9/tim-phuong-thuc.svg)
+
+**▸ KIỂU CỦA BIẾN QUYẾT ĐỊNH ĐƯỢC GỌI GÌ**
+
+Biến `a` kiểu `Animal` không gọi được `a.fetch()`, dù bên trong là `Dog`. Muốn gọi thì kiểm tra rồi đổi kiểu:
+
+```java
+if (a instanceof Dog d) {
+    d.fetch();
+}
+```
+
+**▸ BỐN ĐẶC TRƯNG CỦA HƯỚNG ĐỐI TƯỢNG**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đặc trưng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩa</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trong môn này</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Trừu tượng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chỉ giữ những gì cần</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">interface `Shape`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đóng gói</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">che dữ liệu sau phương thức</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`CreditCard`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Kế thừa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dùng lại mã lớp cha</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`BankAccount`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đa hình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một lời gọi, nhiều cách chạy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Animal`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Môn [Lập trình hướng đối tượng](/subjects/mat1202-lap-trinh-huong-doi-tuong) học kỹ bốn đặc trưng này.
+
+**▸ ⚠️ LƯU Ý**
+
+- Ép sai kiểu, ví dụ `(Dog) cat`, dịch được nhưng chạy thì lỗi `ClassCastException`.
+- Phương thức `static`, `private` và thuộc tính **không** có đa hình.
+- Dùng nhiều `instanceof` liên tiếp là dấu hiệu nên chuyển việc đó thành phương thức ghi đè.

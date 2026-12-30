@@ -1,0 +1,41 @@
+---
+title: "3. Thực thể yếu và liên kết nhiều ngôi"
+author: "Trần Đăng Quang Minh"
+description: "Thực thể không có khóa riêng, khóa bộ phận, liên kết xác định, khi nào dùng liên kết ba ngôi và vì sao không tách được."
+---
+
+**▸ THỰC THỂ YẾU**
+
+**Thực thể yếu:** không đủ thuộc tính để tự làm khóa, phải nhờ khóa của thực thể khác (**thực thể chủ**).
+
+THANNHAN chỉ có tên, giới tính, ngày sinh. Hai nhân viên khác nhau có thể cùng có con tên Anh.
+
+![THANNHAN phụ thuộc vào NHANVIEN](/content/MAT3507/C3/thuc-the-yeu.svg)
+
+- **Khóa bộ phận** (gạch chân nét đứt): phân biệt các thực thể yếu của **cùng một** chủ. Một nhân viên không có hai thân nhân trùng tên.
+- **Khóa đầy đủ** = khóa của chủ + khóa bộ phận: (MaNV, TenTN).
+- **Liên kết xác định** (hình thoi đôi): nối thực thể yếu với chủ.
+- Thực thể yếu **luôn** tham gia toàn phần: không có chủ thì không tồn tại.
+
+Ví dụ khác: phòng học trong tòa nhà (phòng 201 của tòa A và tòa B), dòng hàng trong hóa đơn.
+
+**▸ LIÊN KẾT BA NGÔI**
+
+![Nhà cung cấp cung cấp linh kiện cho dự án](/content/MAT3507/C3/ba-ngoi.svg)
+
+**Vì sao không tách thành ba liên kết hai ngôi?** Giả sử biết:
+
+- Nhà cung cấp S bán linh kiện P.
+- Nhà cung cấp S có cung cấp cho dự án D.
+- Dự án D có dùng linh kiện P.
+
+Vẫn **chưa** kết luận được S cung cấp P cho D: có thể D mua P của người khác, và mua của S thứ khác.
+
+**▸ CÁCH KHÁC: DÙNG THỰC THỂ YẾU**
+
+Có thể coi CUNGCAP là một thực thể yếu có **ba** chủ: NHACUNGCAP, LINHKIEN, DUAN, nối bằng ba liên kết xác định. Dùng khi công cụ vẽ chỉ hỗ trợ liên kết hai ngôi.
+
+**▸ ⚠️ LƯU Ý**
+
+- Không phải thực thể nào phụ thuộc cũng là yếu. Bằng lái xe thuộc về một người, nhưng có số bằng riêng nên là thực thể mạnh.
+- Trước khi vẽ liên kết ba ngôi, tự hỏi: ba thứ có **luôn đi cùng nhau** trong một sự kiện không?

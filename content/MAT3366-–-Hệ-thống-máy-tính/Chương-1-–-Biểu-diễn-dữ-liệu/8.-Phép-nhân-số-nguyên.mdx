@@ -1,0 +1,138 @@
+---
+title: "8. Phép nhân số nguyên"
+author: "Trần Đăng Quang Minh"
+description: "Nhân trong w bit giữ w bit thấp, nhân bằng phép dịch và cộng, lỗi tràn khi tính kích thước cấp phát bộ nhớ và cách tránh."
+---
+
+**▸ TÍCH CẦN 2w BIT**
+
+Tích của hai số $w$ bit có thể dài tới $2w$ bit. Phép `*` trong C chỉ giữ **$w$ bit thấp**.
+
+<Formula title="Nhân trong w bit">
+
+$$
+u *_{w} v = (u \cdot v) \bmod 2^{w}
+$$
+
+</Formula>
+
+Với số có dấu: vẫn lấy đúng $w$ bit thấp đó, rồi đọc bằng mã bù hai. Hai phép nhân có dấu và không dấu cho **cùng dãy bit** ở $w$ bit thấp, chỉ khác nhau ở $w$ bit cao.
+
+![Nhân 3 bit với ba cặp số, tính không dấu và có dấu](/content/MAT3366/C1/nhan-3-bit.svg)
+
+Làm chi tiết cặp `100` và `101`, $w = 3$:
+
+- **Bước 1:** Không dấu: $4 \times 5 = 20$ = `010100`. Giữ 3 bit thấp: `100` = 4.
+- **Bước 2:** Có dấu: $-4 \times -3 = 12$ = `001100`. Giữ 3 bit thấp: `100` = −4.
+- **Bước 3:** Hai kết quả cùng là dãy `100`.
+
+**▸ NHÂN BẰNG PHÉP DỊCH**
+
+<Formula title="Nhân với lũy thừa của 2">
+
+$$
+x \ll k = x \cdot 2^{k} \pmod{2^{w}}
+$$
+
+</Formula>
+
+Phép dịch và cộng nhanh hơn phép nhân, nên trình biên dịch hay đổi phép nhân với hằng số thành dịch và cộng.
+
+![Đổi phép nhân với 14 thành hai phép dịch và một phép trừ](/content/MAT3366/C1/nhan-bang-dich.svg)
+
+Cách tìm công thức: viết hằng số $K$ bằng hệ 2. Mỗi đoạn bit 1 liền nhau từ vị trí $n$ xuống vị trí $m$ có hai cách tính:
+
+- Cách A: $(x \ll n) + (x \ll (n-1)) + \dots + (x \ll m)$.
+- Cách B: $(x \ll (n+1)) - (x \ll m)$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$K$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hệ 2</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Công thức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số phép dịch</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số phép cộng/trừ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`110`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`(x<<2) + (x<<1)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">31</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`11111`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`(x<<5) - x`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">−6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`(x<<1) - (x<<3)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">55</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`110111`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`(x<<6) - (x<<3) - x`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ LỖI TRÀN KHI CẤP PHÁT BỘ NHỚ**
+
+Hàm nhận `ele_cnt` phần tử, mỗi phần tử `ele_size` byte, rồi gọi `malloc(ele_cnt * ele_size)`. Với $2^{20} + 1$ phần tử, mỗi phần tử $2^{12}$ byte và phép nhân 32 bit:
+
+$$
+(2^{20} + 1) \cdot 2^{12} = 2^{32} + 2^{12} \equiv 2^{12} = 4096 \pmod{2^{32}}
+$$
+
+Chương trình chỉ xin được 4096 byte nhưng lại chép hơn 4 tỷ byte vào đó. Thư viện XDR của Sun từng có lỗ hổng này.
+
+```c title="mul.c"
+#include <stdint.h>
+#include <stdio.h>
+
+int main(void) {
+    uint32_t ele_cnt = 1048577;                 // 2^20 + 1
+    uint32_t ele_size = 4096;                   // 2^12
+    uint32_t bytes = ele_cnt * ele_size;        // kích thước đưa vào malloc
+    printf("cần  %llu byte\n", (unsigned long long) ele_cnt * ele_size);
+    printf("xin  %u byte\n", bytes);
+
+    uint32_t ok;
+    if (__builtin_mul_overflow(ele_cnt, ele_size, &ok))
+        printf("tràn, không cấp phát\n");
+
+    int x = 7;
+    printf("%d %d\n", x * 14, (x << 4) - (x << 1));
+    return 0;
+}
+```
+```output
+cần  4294971392 byte
+xin  4096 byte
+tràn, không cấp phát
+98 98
+```
+
+Cách tránh:
+
+- Dùng `calloc(n, size)`: hàm này tự kiểm tra tràn.
+- Kiểm tra trước: `if (size != 0 && n > SIZE_MAX / size)` thì từ chối.
+- Dùng `__builtin_mul_overflow`.
+
+**▸ ⚠️ LƯU Ý**
+
+- Kiểm tra `p / a != b` sau khi đã nhân chỉ dùng được cho số **không dấu**. Với số có dấu, tràn đã là hành vi không xác định trước khi kịp kiểm tra.
+- Đổi sang `uint64_t` trước khi nhân: `(uint64_t) a * b`. Viết `(uint64_t) (a * b)` là đã muộn.

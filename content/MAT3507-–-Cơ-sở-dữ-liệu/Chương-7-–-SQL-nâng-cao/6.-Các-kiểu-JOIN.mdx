@@ -1,0 +1,135 @@
+---
+title: "6. Các kiểu JOIN"
+author: "Trần Đăng Quang Minh"
+description: "INNER, LEFT, RIGHT, FULL, CROSS JOIN, khác nhau giữa điều kiện đặt ở ON và ở WHERE, dùng nhiều kết ngoài liên tiếp."
+---
+
+**▸ TÓM TẮT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kiểu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Giữ lại</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`JOIN` hoặc `INNER JOIN`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dòng khớp</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`LEFT JOIN`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dòng khớp + dòng bảng trái không khớp</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`RIGHT JOIN`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dòng khớp + dòng bảng phải không khớp</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`FULL JOIN`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dòng khớp + dòng không khớp của cả hai</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`CROSS JOIN`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mọi cặp</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+![Bốn phép kết trên cùng dữ liệu](/content/MAT3507/C7/ket-ngoai.svg)
+
+Chữ `OUTER` viết hay không đều được: `LEFT OUTER JOIN`.
+
+**▸ THÊM DỮ LIỆU ĐỂ THẤY KHÁC BIỆT**
+
+```sql
+INSERT INTO PHONGBAN VALUES (7, 'Kế toán', NULL, NULL);
+INSERT INTO NHANVIEN (MaNV, Ho, Ten, Luong) VALUES ('109', 'Mai', 'Tú', 20000);
+
+SELECT NV.Ten, PB.TenPB
+FROM NHANVIEN NV FULL JOIN PHONGBAN PB ON NV.MaPB = PB.MaPB
+WHERE NV.MaPB IS NULL OR PB.TenPB LIKE 'K%' OR PB.MaPB = 4;
+```
+
+```output
+  ten  |   tenpb
+-------+-----------
+ Hằng  | Điều hành
+ Vương | Điều hành
+ Quang | Điều hành
+ Tú    | NULL
+ NULL  | Kế toán
+(5 rows)
+```
+
+Tú không có phòng, phòng Kế toán không có người: kết đủ giữ cả hai.
+
+**▸ ĐIỀU KIỆN Ở ON HAY Ở WHERE**
+
+**Mọi phòng, kèm nhân viên lương trên 40000 nếu có:**
+
+```sql
+-- Đúng: điều kiện lọc bảng phải đặt ở ON
+SELECT PB.TenPB, NV.Ten FROM PHONGBAN PB
+LEFT JOIN NHANVIEN NV ON PB.MaPB = NV.MaPB AND NV.Luong > 40000;
+-- Sai: đặt ở WHERE thì phòng không có ai bị loại
+SELECT PB.TenPB, NV.Ten FROM PHONGBAN PB
+LEFT JOIN NHANVIEN NV ON PB.MaPB = NV.MaPB
+WHERE NV.Luong > 40000;
+```
+
+```output
+   tenpb    | ten
+------------+------
+ Quản lý    | Vinh
+ Điều hành  | Hằng
+ Nghiên cứu | NULL
+ Kế toán    | NULL
+(4 rows)
+
+   tenpb   | ten
+-----------+------
+ Quản lý   | Vinh
+ Điều hành | Hằng
+(2 rows)
+```
+
+- `ON` xét **khi ghép**. Không khớp thì vẫn giữ dòng trái, điền `NULL`.
+- `WHERE` xét **sau khi ghép**. `NULL > 40000` ra `NULL` nên dòng bị bỏ.
+
+Với `INNER JOIN` thì đặt ở đâu cũng như nhau.
+
+**▸ NHIỀU KẾT NGOÀI**
+
+**Mọi nhân viên, tên phòng, tên người giám sát:**
+
+```sql
+SELECT NV.Ten, PB.TenPB, GS.Ten AS GiamSat
+FROM NHANVIEN NV
+LEFT JOIN PHONGBAN PB ON NV.MaPB = PB.MaPB
+LEFT JOIN NHANVIEN GS ON NV.MaGSat = GS.MaNV
+ORDER BY NV.MaNV;
+```
+
+```output
+  ten  |   tenpb    | giamsat
+-------+------------+---------
+ Vinh  | Quản lý    | NULL
+ Nghĩa | Nghiên cứu | Vinh
+ Hùng  | Nghiên cứu | Nghĩa
+ Nam   | Nghiên cứu | Nghĩa
+ Anh   | Nghiên cứu | Nghĩa
+ Hằng  | Điều hành  | Vinh
+ Vương | Điều hành  | Hằng
+ Quang | Điều hành  | Hằng
+ Tú    | NULL       | NULL
+(9 rows)
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Sau một `LEFT JOIN` mà nối tiếp bằng `JOIN` thường dựa vào bảng bên phải thì các dòng `NULL` lại mất.
+- MySQL không có `FULL JOIN`, phải hội `LEFT JOIN` với `RIGHT JOIN`.

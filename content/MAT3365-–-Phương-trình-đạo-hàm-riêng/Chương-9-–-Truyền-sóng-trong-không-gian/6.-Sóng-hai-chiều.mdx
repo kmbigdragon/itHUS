@@ -1,0 +1,79 @@
+---
+title: "6. Sóng hai chiều"
+author: "Trần Đăng Quang Minh"
+description: "Phương pháp hạ chiều, công thức Poisson cho sóng phẳng hai chiều, tách dữ kiện thành các hàm một biến."
+---
+
+**▸ HẠ CHIỀU**
+
+Coi hàm của $(x, y)$ là hàm của $(x, y, z)$ không phụ thuộc $z$. Dùng Kirchhoff, rồi chiếu mặt cầu xuống mặt phẳng: hai nửa mặt cầu, mỗi nửa có $dS = \dfrac{ct}{\sqrt{c^{2}t^{2} - \rho^{2}}}dxdy$, $\rho$ là khoảng cách tới $P$.
+
+<Formula title="Công thức Poisson cho sóng hai chiều">
+
+$$
+u(P, t) = \frac{\partial}{\partial t}\left[\frac{1}{2\pi c}\iint_{\rho < ct}\frac{\varphi\,dA}{\sqrt{c^{2}t^{2} - \rho^{2}}}\right] + \frac{1}{2\pi c}\iint_{\rho < ct}\frac{\psi\,dA}{\sqrt{c^{2}t^{2} - \rho^{2}}}
+$$
+
+</Formula>
+
+Tích phân trên **cả hình tròn**, nên sau khi sóng đi qua, dữ kiện vẫn còn ảnh hưởng.
+
+**▸ VÍ DỤ 1: TẠI TÂM**
+
+$\psi = 1$ khi $\rho < a$, $0$ khi $\rho > a$. Tại tâm:
+
+- $ct \le a$: $u = \dfrac{1}{c}\displaystyle\int_{0}^{ct}\frac{\rho\,d\rho}{\sqrt{c^{2}t^{2} - \rho^{2}}} = t$.
+- $ct > a$: $u = \dfrac{ct - \sqrt{c^{2}t^{2} - a^{2}}}{c}$, giảm dần, cỡ $\dfrac{a^{2}}{2c^{2}t}$.
+
+Trong ba chiều, cũng dữ kiện này cho $u = t$ rồi **bằng 0** ngay khi $ct > a$.
+
+**▸ VÍ DỤ 2: TÁCH THÀNH HÀM MỘT BIẾN**
+
+$u_{tt} = 4\Delta u$ trong mặt phẳng, $\varphi = 0$, và
+
+- $\psi = 1$ khi $|x| > 1$, $y > 0$;
+- $\psi = -1$ khi $|x| < 1$, $y < 0$;
+- $\psi = 0$ ở phần còn lại.
+
+Tính $u(10, 6, t)$.
+
+- **Bước 1:** Nhận ra $\psi = \chi_{\{y > 0\}} - \chi_{\{|x| < 1\}}$. Thử cả bốn vùng: $1 - 0$, $0 - 1$, $1 - 1$, $0 - 0$. Đúng.
+- **Bước 2:** Phần theo $y$, một chiều với $c = 2$: $u_{1} = \dfrac{1}{4}\displaystyle\int_{6 - 2t}^{6 + 2t}\chi_{\{y > 0\}}dy$. Bằng $t$ khi $t \le 3$, bằng $\dfrac{t + 3}{2}$ khi $t > 3$.
+- **Bước 3:** Phần theo $x$: $u_{2} = \dfrac{1}{4}\times$ độ dài phần chung của $[10 - 2t, 10 + 2t]$ và $[-1, 1]$. Bằng $0$ khi $2t \le 9$, $\dfrac{2t - 9}{4}$ khi $9 < 2t < 11$, $\dfrac{1}{2}$ khi $2t \ge 11$.
+- **Bước 4:** $u = u_{1} - u_{2}$:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$t$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$u(10, 6, t)$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0 \le t \le 3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$t$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$3 \le t \le 4.5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{t + 3}{2}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4.5 \le t \le 5.5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{15}{4}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$t \ge 5.5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{t + 2}{2}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Bốn đoạn nối liền nhau tại $t = 3$, $4.5$, $5.5$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Dữ kiện dạng "góc", "chữ thập" thường tách được thành tổng các hàm một biến. Thử cách này trước khi tính tích phân.
+- **Tổng** thì tách được, **tích** thì không: $\psi = \psi_{1}(x)\psi_{2}(y)$ không cho $u = u_{1}u_{2}$ như truyền nhiệt.

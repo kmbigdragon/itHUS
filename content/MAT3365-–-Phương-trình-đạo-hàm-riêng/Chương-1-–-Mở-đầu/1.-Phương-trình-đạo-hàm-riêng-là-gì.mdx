@@ -1,0 +1,121 @@
+---
+title: "1. Phương trình đạo hàm riêng là gì"
+author: "Trần Đăng Quang Minh"
+description: "Định nghĩa, cấp, các mức tuyến tính, nửa tuyến tính, tựa tuyến tính và ba phương trình quan trọng nhất của môn học."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+**Phương trình đạo hàm riêng** là phương trình có ẩn là hàm **nhiều biến** và có đạo hàm riêng của hàm đó.
+
+- **Cấp:** cấp của đạo hàm cao nhất.
+- **Nghiệm:** hàm có đủ đạo hàm liên tục, thay vào thấy đúng tại mọi điểm trong miền.
+
+**Ví dụ:** $u_{t} = u_{xx}$ là cấp hai. $u = e^{-t}\sin x$ là nghiệm: $u_{t} = -e^{-t}\sin x$ và $u_{xx} = -e^{-t}\sin x$.
+
+**▸ MỨC ĐỘ TUYẾN TÍNH**
+
+Xét phương trình cấp một $a\,u_{x} + b\,u_{y} = f$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Loại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$a, b$ phụ thuộc</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$f$ phụ thuộc</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tuyến tính</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x, y$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bậc nhất theo $u$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{x} + yu_{y} = xu$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Nửa tuyến tính</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x, y$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x, y, u$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{x} + u_{y} = u^{2}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tựa tuyến tính</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x, y, u$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x, y, u$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{t} + uu_{x} = 0$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Loại sau rộng hơn loại trước. Càng xuống dưới càng nhiều chuyện lạ: nghiệm có thể vô hạn hoặc gãy sau một thời gian.
+
+**Tuyến tính thuần nhất** thì cộng được:
+
+<Formula title="Nguyên lý chồng chất">
+
+$u_{1}, u_{2}$ là nghiệm của phương trình tuyến tính thuần nhất thì $C_{1}u_{1} + C_{2}u_{2}$ cũng là nghiệm.
+
+Phương trình không thuần nhất: nghiệm của vế phải $f_{1} + f_{2}$ bằng nghiệm với $f_{1}$ cộng nghiệm với $f_{2}$.
+
+</Formula>
+
+**▸ BA PHƯƠNG TRÌNH CHÍNH**
+
+<Formula title="Sóng, nhiệt, Laplace">
+
+$$
+u_{tt} = c^{2}u_{xx}, \qquad u_{t} = Ku_{xx}, \qquad u_{xx} + u_{yy} = 0
+$$
+
+</Formula>
+
+![Sóng chạy đi, nhiệt lan ra, Laplace là trạng thái đứng yên](/content/MAT3365/C1/ba-phuong-trinh.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sóng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhiệt</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Laplace</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thời gian</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có, cấp hai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có, cấp một</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chỗ gãy ban đầu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">còn mãi, chạy theo đặc trưng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mất ngay</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không có trong miền</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Vận tốc truyền tin</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$c$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vô hạn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ NGHIỆM TỔNG QUÁT CHỨA HÀM TÙY Ý**
+
+Phương trình vi phân thường: nghiệm chứa **hằng số** tùy ý. Phương trình đạo hàm riêng: nghiệm chứa **hàm** tùy ý.
+
+- $u_{x} = 0$ với $u(x, y)$: $u = g(y)$, $g$ tùy ý.
+- $u_{xy} = 0$: $u_{x} = p(x)$, vậy $u = P(x) + g(y)$.
+- $u_{xx} + u = 0$: coi $y$ là tham số, $u = g(y)\cos x + h(y)\sin x$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Tích phân theo $x$ thì "hằng số" là một hàm của $y$. Quên điều này là mất nghiệm.
+- $u_{t} + uu_{x} = 0$ **không** tuyến tính, nên không cộng hai nghiệm được.

@@ -1,0 +1,149 @@
+---
+title: "9. Chia cho lũy thừa của 2"
+author: "Trần Đăng Quang Minh"
+description: "Chia số nguyên bằng phép dịch phải, vì sao số âm bị làm tròn sai và cách cộng thêm độ lệch để làm tròn về 0."
+---
+
+**▸ CHIA SỐ KHÔNG DẤU**
+
+<Formula title="Chia không dấu cho lũy thừa của 2">
+
+$$
+u \gg k = \left\lfloor \frac{u}{2^{k}} \right\rfloor
+$$
+
+</Formula>
+
+Lý do: viết $u$ theo các bit. Dịch phải $k$ bit bỏ đi $k$ bit thấp nhất, phần còn lại là
+
+$$
+\sum_{i=k}^{w-1} x_{i} \cdot 2^{i-k}
+$$
+
+đúng bằng phần nguyên của $u / 2^{k}$.
+
+Ví dụ `u = 15213` (`3B 6D`):
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phép chia</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Giá trị thật</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết quả dịch</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hệ 16</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`u >> 1`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7606.5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7606</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`1D B6`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`u >> 4`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">950.8125</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">950</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`03 B6`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`u >> 8`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">59.4257…</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">59</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`00 3B`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CHIA SỐ CÓ DẤU**
+
+Dịch phải số học vẫn cho $\lfloor x / 2^{k} \rfloor$, tức là **làm tròn xuống**. Nhưng phép `/` trong C **làm tròn về 0**. Với số âm, hai kiểu làm tròn khác nhau.
+
+![So sánh làm tròn xuống và làm tròn về 0 khi chia số âm cho 4](/content/MAT3366/C1/chia-lam-tron.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x / 2^{k}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Giá trị thật</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dịch phải</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phép `/`</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$5 / 4$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.25</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$-5 / 4$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−1.25</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**−2**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−1</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-8 / 4$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−2</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CỘNG THÊM ĐỘ LỆCH**
+
+<Formula title="Chia số có dấu cho lũy thừa của 2, làm tròn về 0">
+
+$$
+\frac{x}{2^{k}} \to
+\begin{cases}
+x \gg k & x \ge 0 \\
+(x + 2^{k} - 1) \gg k & x < 0
+\end{cases}
+$$
+
+</Formula>
+
+Vì $\lceil x / y \rceil = \lfloor (x + y - 1) / y \rfloor$, cộng thêm $2^{k} - 1$ biến làm tròn xuống thành làm tròn lên. Với số âm, làm tròn lên chính là làm tròn về 0.
+
+Ví dụ $-5 / 4$, $k = 2$, 8 bit:
+
+- **Bước 1:** $-5$ = `1111 1011`. Số âm nên phải cộng độ lệch.
+- **Bước 2:** Cộng $2^{2} - 1 = 3$: $-2$ = `1111 1110`.
+- **Bước 3:** Dịch phải số học 2 bit: `1111 1111` = $-1$. Đúng.
+
+Ví dụ $-8 / 4$: $-8 + 3 = -5$ = `1111 1011`, dịch phải 2 bit ra `1111 1110` = $-2$. Số chia hết không bị ảnh hưởng.
+
+```c title="divide.c"
+#include <stdio.h>
+
+int div_pow2(int x, int k) {
+    return (x < 0 ? x + (1 << k) - 1 : x) >> k;
+}
+
+int main(void) {
+    int a[] = {5, -5, -8, -12340};
+    int k[] = {2, 2, 2, 4};
+    for (int i = 0; i < 4; i++)
+        printf("%6d / %2d = %5d, dịch thẳng %5d, có cộng bù %5d\n",
+               a[i], 1 << k[i], a[i] / (1 << k[i]), a[i] >> k[i], div_pow2(a[i], k[i]));
+    return 0;
+}
+```
+```output
+     5 /  4 =     1, dịch thẳng     1, có cộng bù     1
+    -5 /  4 =    -1, dịch thẳng    -2, có cộng bù    -1
+    -8 /  4 =    -2, dịch thẳng    -2, có cộng bù    -2
+-12340 / 16 =  -771, dịch thẳng  -772, có cộng bù  -771
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Không thay `x / 2` bằng `x >> 1` khi `x` có thể âm.
+- Phép chia thường chậm hơn phép nhân nhiều lần. Trình biên dịch tự đổi phép chia cho hằng số $2^{k}$ thành dịch, kèm độ lệch khi cần, nên không phải viết tay.

@@ -1,0 +1,89 @@
+---
+title: "3. Chuẩn hóa trước khi tính"
+author: "Trần Đăng Quang Minh"
+description: "Vì sao biến có đơn vị lớn lấn át thành phần chính, làm trên ma trận tương quan và so sánh kết quả của hai cách."
+---
+
+**▸ VẤN ĐỀ ĐƠN VỊ ĐO**
+
+$$
+\Sigma = \begin{pmatrix} 1 & 4 \\ 4 & 100 \end{pmatrix}, \qquad \rho = \begin{pmatrix} 1 & 0.4 \\ 0.4 & 1 \end{pmatrix}
+$$
+
+**Tính trên $\Sigma$:**
+
+- **Bước 1:** $\lambda^{2} - 101\lambda + 84 = 0$, nên $\lambda_{1} = 100.16$, $\lambda_{2} = 0.84$.
+- **Bước 2:** $e_{1} = (0.040, 0.999)^T$, $e_{2} = (0.999, -0.040)^T$.
+- **Bước 3:** $Y_{1} = 0.040X_{1} + 0.999X_{2}$, chiếm $100.16/101 = 99.2\%$.
+
+$Y_{1}$ gần như chính là $X_{2}$, chỉ vì $X_{2}$ có phương sai lớn. Đổi đơn vị của $X_{1}$ từ mét sang milimét thì kết quả đảo ngược.
+
+**▸ CHUẨN HÓA**
+
+<Formula title="Biến chuẩn hóa">
+
+$$
+Z_{j} = \frac{X_{j} - \mu_{j}}{\sqrt{\sigma_{jj}}}, \qquad D(Z) = \rho
+$$
+
+</Formula>
+
+Thành phần chính của $Z$ tính từ ma trận tương quan $\rho$:
+
+- $\sum D(Y_{i}) = \sum \lambda_{i} = n$ (số biến).
+- Tỷ lệ của thành phần thứ $k$ là $\lambda_{k}/n$.
+- $\rho_{Y_{i}, Z_{j}} = e_{ij}\sqrt{\lambda_{i}}$.
+
+**Tính trên $\rho$:**
+
+- **Bước 1:** $(1 - \lambda)^{2} = 0.16$, nên $\lambda_{1} = 1.4$, $\lambda_{2} = 0.6$.
+- **Bước 2:** $e_{1} = (0.707, 0.707)^T$, $e_{2} = (0.707, -0.707)^T$.
+- **Bước 3:** $Y_{1} = 0.707Z_{1} + 0.707Z_{2}$, chiếm $1.4/2 = 70\%$.
+
+![Thành phần chính thứ nhất trên dữ liệu gốc và dữ liệu chuẩn hóa](/content/MAT3452/C5/chuan-hoa.svg)
+
+Viết lại theo biến gốc: $Y_{1} = 0.707(X_{1} - \mu_{1}) + 0.0707(X_{2} - \mu_{2})$, khác hẳn kết quả từ $\Sigma$. Hai cách **không** đổi qua lại cho nhau được.
+
+**▸ KHI NÀO CHUẨN HÓA**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tình huống</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nên</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Các biến khác đơn vị (kg, cm, đồng)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chuẩn hóa</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Cùng đơn vị, phương sai chênh nhau nhiều</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thường chuẩn hóa</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cùng đơn vị, độ lớn của phương sai có ý nghĩa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">để nguyên</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Với dữ liệu kẹo, muối tính bằng mg có độ lệch chuẩn 48, chất béo tính bằng g có độ lệch chuẩn 3. Không chuẩn hóa thì thành phần đầu chỉ toàn là muối.
+
+**▸ MA TRẬN TƯƠNG QUAN ĐỀU**
+
+Khi mọi hệ số tương quan bằng nhau và bằng $\rho > 0$:
+
+$$
+\lambda_{1} = 1 + (n - 1)\rho, \qquad e_{1} = \left( \tfrac{1}{\sqrt{n}}, \dots, \tfrac{1}{\sqrt{n}} \right)^T, \qquad \lambda_{2} = \dots = \lambda_{n} = 1 - \rho
+$$
+
+Thành phần đầu tỷ lệ với **trung bình cộng** của các biến chuẩn hóa. Gặp nhiều khi các biến là điểm của nhiều môn thi.
+
+**▸ ⚠️ LƯU Ý**
+
+- `princomp(X, cor = TRUE)` hoặc `prcomp(X, scale. = TRUE)` trong R để chuẩn hóa. Mặc định của cả hai là **không** chuẩn hóa.
+- Luôn ghi rõ đã làm trên $\Sigma$ hay $\rho$ khi báo cáo kết quả.

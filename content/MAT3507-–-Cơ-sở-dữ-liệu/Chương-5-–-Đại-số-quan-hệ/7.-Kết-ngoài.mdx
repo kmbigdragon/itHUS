@@ -1,0 +1,94 @@
+---
+title: "7. Kết ngoài"
+author: "Trần Đăng Quang Minh"
+description: "Kết ngoài trái, phải, đủ, dùng khi muốn giữ lại dòng không khớp, ví dụ mọi nhân viên kèm phòng họ làm trưởng."
+---
+
+**▸ BA LOẠI**
+
+Kết thường bỏ dòng không khớp. **Kết ngoài** giữ lại, phần thiếu điền `NULL`.
+
+![So sánh bốn phép kết](/content/MAT3507/C5/ket-ngoai.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phép</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Giữ lại</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`r ⟕ s` kết ngoài trái</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mọi dòng của r</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`r ⟖ s` kết ngoài phải</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mọi dòng của s</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`r ⟗ s` kết ngoài đủ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mọi dòng của cả hai</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ VIẾT BẰNG CÁC PHÉP CƠ BẢN**
+
+Kết ngoài trái = kết thường, hội thêm các dòng của $r$ không khớp, ghép với một dòng toàn `NULL`:
+
+$$
+(r \bowtie s) \ \cup\ \big((r - \pi_{R}(r \bowtie s)) \times \{(null, \dots, null)\}\big)
+$$
+
+**▸ VÍ DỤ**
+
+**Mọi nhân viên, kèm tên phòng nếu người đó là trưởng phòng:**
+
+```sql
+SELECT NV.Ho, NV.Ten, PB.TenPB
+FROM NHANVIEN NV LEFT JOIN PHONGBAN PB ON NV.MaNV = PB.TrPhong
+ORDER BY NV.MaNV;
+```
+
+```output
+   ho   |  ten  |   tenpb
+--------+-------+------------
+ Phạm   | Vinh  | Quản lý
+ Nguyễn | Nghĩa | Nghiên cứu
+ Trần   | Hùng  | NULL
+ Lê     | Nam   | NULL
+ Đỗ     | Anh   | NULL
+ Vũ     | Hằng  | Điều hành
+ Bùi    | Vương | NULL
+ Hồ     | Quang | NULL
+(8 rows)
+```
+
+Kết thường chỉ ra ba trưởng phòng. Kết ngoài trái ra đủ tám người.
+
+**Tìm dòng không khớp:** kết ngoài rồi chọn chỗ `NULL`. Ví dụ nhân viên không có thân nhân:
+
+```sql
+SELECT NV.MaNV, NV.Ten
+FROM NHANVIEN NV LEFT JOIN THANNHAN TN ON NV.MaNV = TN.MaNV
+WHERE TN.MaNV IS NULL ORDER BY NV.MaNV;
+```
+
+```output
+ manv |  ten
+------+-------
+ 101  | Vinh
+ 104  | Nam
+ 105  | Anh
+ 107  | Vương
+ 108  | Quang
+(5 rows)
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- `r ⟕ s` và `s ⟖ r` cho cùng dữ liệu, chỉ khác thứ tự cột.
+- Đặt điều kiện trên bảng bên phải vào `WHERE` thì các dòng `NULL` bị loại, kết ngoài thành kết thường. Muốn giữ phải đặt điều kiện vào `ON`.

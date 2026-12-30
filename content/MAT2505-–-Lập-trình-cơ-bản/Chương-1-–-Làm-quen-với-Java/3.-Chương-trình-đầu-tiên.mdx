@@ -1,0 +1,149 @@
+---
+title: "3. Chương trình đầu tiên"
+author: "Trần Đăng Quang Minh"
+description: "Viết, dịch và chạy chương trình Hello World, giải thích từng dòng, chú thích trong Java và cách đọc thông báo lỗi khi dịch."
+---
+
+**▸ HELLO WORLD**
+
+```java title="HelloWorld.java"
+public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+    }
+}
+```
+```output
+Hello, World!
+```
+
+![Lớp chứa phương thức main, main chứa các câu lệnh](/content/MAT2505/C1/cau-truc.svg)
+
+- **Lớp** `HelloWorld`: mọi mã Java nằm trong lớp.
+- **Phương thức** `main`: nơi chương trình bắt đầu. Viết đúng `public static void main(String[] args)`.
+- `System.out.println(...)`: in ra màn hình rồi xuống dòng. `print` thì không xuống dòng.
+- **Dấu chấm phẩy** kết thúc mỗi câu lệnh.
+
+**▸ CHÚ THÍCH**
+
+Chú thích là phần cho người đọc, trình dịch bỏ qua.
+
+```java title="Comments.java"
+/** Chú thích tài liệu: mô tả lớp, dùng cho javadoc. */
+public class Comments {
+    public static void main(String[] args) {
+        // chú thích một dòng
+        System.out.println("Dòng 1");
+        /* chú thích
+           nhiều dòng */
+        System.out.println("Dòng 2"); // có thể đặt cuối dòng lệnh
+    }
+}
+```
+```output
+Dòng 1
+Dòng 2
+```
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Viết</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dùng khi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`// ...`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giải thích một dòng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`/* ... */`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhiều dòng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`/** ... */`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mô tả lớp, phương thức; lệnh `javadoc` lấy ra làm tài liệu</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ĐỌC THÔNG BÁO LỖI**
+
+```java title="Missing.java"
+public class Missing {
+    public static void main(String[] args) {
+        System.out.println("Hello")
+        system.out.println("World");
+    }
+}
+```
+```output
+Missing.java:3: error: ';' expected
+        System.out.println("Hello")
+                                   ^
+1 error
+```
+
+- **Tệp và dòng**: `Missing.java:3`, tức là dòng 3.
+- **Lỗi gì**: `';' expected`, thiếu dấu chấm phẩy.
+- **Dấu ^**: chỗ trình dịch phát hiện ra lỗi.
+
+Sửa xong lỗi này thì lộ ra lỗi thứ hai: `system` viết thường.
+
+```java title="Missing2.java"
+public class Missing2 {
+    public static void main(String[] args) {
+        System.out.println("Hello");
+        system.out.println("World");
+    }
+}
+```
+```output
+Missing2.java:4: error: package system does not exist
+        system.out.println("World");
+              ^
+1 error
+```
+
+Java phân biệt chữ hoa và chữ thường: `System` khác `system`.
+
+**▸ BA LOẠI LỖI**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Loại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khi nào</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Lỗi cú pháp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lúc dịch</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thiếu `;`, sai tên</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Lỗi khi chạy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lúc chạy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chia cho 0, chỉ số ngoài mảng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Lỗi logic</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chạy bình thường nhưng kết quả sai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cộng nhầm thành trừ</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Trình dịch **không** tìm được lỗi logic. Loại này phải tự kiểm thử.
+
+**▸ ⚠️ LƯU Ý**
+
+- Lớp `public` phải trùng tên với tệp, kể cả chữ hoa.
+- Nhiều lỗi cùng lúc: sửa lỗi **đầu tiên** rồi dịch lại, các lỗi sau thường tự hết.

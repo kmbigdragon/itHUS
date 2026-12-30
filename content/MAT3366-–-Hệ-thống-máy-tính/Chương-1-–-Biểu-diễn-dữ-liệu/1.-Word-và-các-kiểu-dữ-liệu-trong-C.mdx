@@ -1,0 +1,241 @@
+---
+title: "1. Word và các kiểu dữ liệu trong C"
+author: "Trần Đăng Quang Minh"
+description: "Word máy tính là gì, kích thước các kiểu dữ liệu C trên máy 32 bit và 64 bit, địa chỉ byte và địa chỉ của word trong bộ nhớ."
+---
+
+**▸ BỘ NHỚ LÀ MỘT DÃY BYTE**
+
+Bộ nhớ là một mảng byte rất dài. Mỗi byte có một số thứ tự, gọi là **địa chỉ**. Chương trình chỉ thấy địa chỉ, không cần biết byte đó nằm ở thanh RAM nào.
+
+- 1 byte = 8 bit.
+- Viết byte bằng hệ 16 cho gọn: mỗi chữ số hệ 16 ứng với 4 bit. Một byte đi từ `00` đến `FF`.
+- Trong C, số hệ 16 viết với tiền tố `0x`: `0xFA1D37B`.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hệ 10</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hệ 2</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hệ 16</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hệ 10</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hệ 2</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hệ 16</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0001</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1001</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0010</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1010</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">A</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0011</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">11</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1011</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">B</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0100</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">12</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1100</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">C</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0101</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">13</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1101</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">D</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0110</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">14</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1110</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">E</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0111</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">15</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1111</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">F</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ WORD LÀ GÌ**
+
+**Word** là kích thước số nguyên mà máy xử lý một lần, cũng là kích thước của một địa chỉ.
+
+<Formula title="Số địa chỉ của máy có word w bit">
+
+$$
+2^{w} \text{ byte}
+$$
+
+</Formula>
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Máy</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kích thước word</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Không gian địa chỉ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">32 bit</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4 byte</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2^{32}$ byte = 4 GB</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">64 bit</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8 byte</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2^{64}$ byte, khoảng $1.8 \times 10^{19}$ byte</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Máy 32 bit không dùng được quá 4 GB cho một chương trình. Đây là lý do chính để chuyển sang 64 bit.
+
+**▸ ĐỊA CHỈ CỦA MỘT WORD**
+
+Địa chỉ của một word là địa chỉ của byte **đầu tiên** trong word đó. Hai word liền nhau cách nhau 4 byte (máy 32 bit) hoặc 8 byte (máy 64 bit).
+
+![Cùng 16 byte bộ nhớ chia thành word 32 bit và word 64 bit](/content/MAT3366/C1/word.svg)
+
+**▸ KÍCH THƯỚC CÁC KIỂU TRONG C**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kiểu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Máy 32 bit</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Linux 64 bit</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Windows 64 bit</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`char`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`short`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`int`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`long`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`long long`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`float`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`double`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">con trỏ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Kiểm tra trên máy đang dùng bằng `sizeof`:
+
+```c title="sizes.c"
+#include <stdio.h>
+
+int main(void) {
+    printf("char      %zu\n", sizeof(char));
+    printf("short     %zu\n", sizeof(short));
+    printf("int       %zu\n", sizeof(int));
+    printf("long      %zu\n", sizeof(long));
+    printf("long long %zu\n", sizeof(long long));
+    printf("float     %zu\n", sizeof(float));
+    printf("double    %zu\n", sizeof(double));
+    printf("char *    %zu\n", sizeof(char *));
+    printf("Word: %zu bit\n", sizeof(void *) * 8);
+    return 0;
+}
+```
+```output
+char      1
+short     2
+int       4
+long      8
+long long 8
+float     4
+double    8
+char *    8
+Word: 64 bit
+```
+
+Kết quả trên là của Linux 64 bit.
+
+**▸ ⚠️ LƯU Ý**
+
+- Chuẩn C không quy định `int` phải đúng 4 byte. Cần kích thước chắc chắn thì dùng `int32_t`, `uint64_t` trong `<stdint.h>`.
+- `long` là 8 byte trên Linux 64 bit nhưng vẫn là 4 byte trên Windows 64 bit.
+- Không cất con trỏ vào biến `int` trên máy 64 bit: con trỏ 8 byte sẽ bị cắt mất nửa trên.

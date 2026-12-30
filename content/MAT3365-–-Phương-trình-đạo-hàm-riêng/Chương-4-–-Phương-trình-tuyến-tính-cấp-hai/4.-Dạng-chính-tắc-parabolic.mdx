@@ -1,0 +1,59 @@
+---
+title: "4. Dạng chính tắc parabolic"
+author: "Trần Đăng Quang Minh"
+description: "Chỉ có một họ đặc trưng, biến thứ hai chọn tùy ý, phương trình còn một đạo hàm cấp hai."
+---
+
+**▸ PHƯƠNG PHÁP**
+
+$\Delta = 0$: một họ đặc trưng $\varphi(x, y) = C$, từ $\dfrac{dy}{dx} = \dfrac{B}{2A}$.
+
+<Formula title="Dạng chính tắc">
+
+Đặt $\xi = \varphi$, $\eta$ **tùy ý** miễn $J \ne 0$ (thường chọn $\eta = x$ hoặc $\eta = y$):
+
+$$
+v_{\eta\eta} = \Phi(\xi, \eta, v, v_{\xi}, v_{\eta})
+$$
+
+</Formula>
+
+Vì $\Delta' = B'^{2} - 4A'C' = 0$ và $A' = 0$ nên tự động $B' = 0$.
+
+**▸ VÍ DỤ 1**
+
+$u_{xx} - 2u_{xy} + u_{yy} + u_{x} - u_{y} = 1$.
+
+- **Bước 1:** $\Delta = 4 - 4 = 0$. $\dfrac{dy}{dx} = -1$, $x + y = C$.
+- **Bước 2:** $\xi = x + y$, $\eta = x$. $u_{x} = v_{\xi} + v_{\eta}$, $u_{y} = v_{\xi}$.
+- **Bước 3:** $u_{xx} = v_{\xi\xi} + 2v_{\xi\eta} + v_{\eta\eta}$, $u_{xy} = v_{\xi\xi} + v_{\xi\eta}$, $u_{yy} = v_{\xi\xi}$. Tổng: $v_{\eta\eta} + v_{\eta} = 1$.
+- **Bước 4:** Phương trình vi phân theo $\eta$: $v = \eta + g(\xi) + h(\xi)e^{-\eta}$.
+
+$$
+u = x + g(x + y) + h(x + y)e^{-x}
+$$
+
+**▸ VÍ DỤ 2**
+
+$u_{xx} + 6u_{xy} + 9u_{yy} + u_{x} + 3u_{y} = e^{x}$. Tìm nghiệm tổng quát, rồi tìm hai nghiệm có $u(x, 3x) = \dfrac{e^{x}}{2} + 1$.
+
+- **Bước 1:** $\dfrac{dy}{dx} = 3$. $\xi = y - 3x$, $\eta = x$.
+- **Bước 2:** $u_{x} + 3u_{y} = -3v_{\xi} + v_{\eta} + 3v_{\xi} = v_{\eta}$. Áp dụng hai lần: $u_{xx} + 6u_{xy} + 9u_{yy} = v_{\eta\eta}$.
+- **Bước 3:** $v_{\eta\eta} + v_{\eta} = e^{\eta}$, $v = \dfrac{e^{\eta}}{2} + g(\xi) + h(\xi)e^{-\eta}$.
+- **Bước 4:** $u = \dfrac{e^{x}}{2} + g(y - 3x) + h(y - 3x)e^{-x}$.
+- **Bước 5:** Trên $y = 3x$: $g(0) + h(0)e^{-x} = 1$ với mọi $x$, nên $g(0) = 1$, $h(0) = 0$.
+
+Hai nghiệm: $g = 1, h = 0$ cho $u = \dfrac{e^{x}}{2} + 1$; $g = 1, h = \xi$ cho $u = \dfrac{e^{x}}{2} + 1 + (y - 3x)e^{-x}$.
+
+**▸ VÍ DỤ 3**
+
+$x^{2}u_{xx} + 2xyu_{xy} + y^{2}u_{yy} = 0$, $x > 0$.
+
+- $\dfrac{dy}{dx} = \dfrac{y}{x}$, $\xi = \dfrac{y}{x}$, $\eta = x$.
+- Kết quả: $x^{2}v_{\eta\eta} = 0$, $v = \eta g(\xi) + h(\xi)$.
+- $u = x\,g\!\left(\dfrac{y}{x}\right) + h\!\left(\dfrac{y}{x}\right)$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Chỉ có một họ đặc trưng, đừng cố tìm họ thứ hai. $\eta$ là **tự chọn**.
+- Dữ kiện trên $y = 3x$ ở ví dụ 2 nằm trên đặc trưng nên có vô số nghiệm.

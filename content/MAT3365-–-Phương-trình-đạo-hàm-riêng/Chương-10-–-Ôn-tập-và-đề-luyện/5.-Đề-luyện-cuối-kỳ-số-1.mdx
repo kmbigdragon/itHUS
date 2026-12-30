@@ -1,0 +1,97 @@
+---
+title: "5. Đề luyện cuối kỳ số 1"
+author: "Trần Đăng Quang Minh"
+description: "Laplace với Neumann trong góc phần tư vành khăn, truyền nhiệt nửa mặt phẳng kèm duy nhất, sóng ba chiều với hai nguồn."
+---
+
+**▸ ĐỀ BÀI**
+
+**Câu 1.** $\Delta u = 0$ khi $1 < r < 2$, $0 < \theta < \dfrac{\pi}{2}$. Trên hai cạnh thẳng $\partial_{\nu}u = 0$. Trên $r = 1$: $\partial_{\nu}u = 1 + 2\cos 2\theta$. Trên $r = 2$: $\partial_{\nu}u = C$. $\nu$ là pháp tuyến ngoài.
+
+- (a) Tìm $C$ để bài toán có nghiệm.
+- (b) Giải bài toán với $C$ đó.
+
+**Câu 2.**
+
+- (a) Chứng minh bài toán $u_{t} = u_{xx} - 3u$, $0 < x < 2$, $u_{x}(0, t) = u(2, t) = 0$, $u(x, 0) = f(x)$ có nhiều nhất một nghiệm.
+- (b) Giải $u_{t} = \Delta u - u$, $x > 0$, $-\infty < y < \infty$, $u(0, y, t) = 0$, $u(x, y, 0) = xe^{-x^{2}}\cos y$.
+
+**Câu 3.** $u_{tt} = 9\Delta u$ trong $\mathbb{R}^{3}$, $u(X, 0) = 0$, $u_{t}(X, 0) = \chi_{B_{1}} + 2\chi_{B_{2}}$. $B_{1}$, $B_{2}$ là hình cầu bán kính 1, tâm $O$ và $Q = (0, 0, 4)$. $P = (0, 0, 10)$.
+
+- (a) $P$ rời vị trí cân bằng lúc nào?
+- (b) Tính $u(P, t)$ với mọi $t > 0$.
+
+**▸ LỜI GIẢI**
+
+**Câu 1.** Pháp tuyến ngoài: trên $r = 1$ là $-u_{r}$, trên $r = 2$ là $u_{r}$.
+
+- (a) Tổng tích phân của $\partial_{\nu}u$ trên biên bằng 0: $\displaystyle\int_{0}^{\pi/2}(1 + 2\cos 2\theta)d\theta + 2\cdot C\cdot\frac{\pi}{2} = \frac{\pi}{2} + C\pi = 0$. $C = -\dfrac{1}{2}$.
+- (b) Hai cạnh $u_{\theta} = 0$ nên hàm riêng là $\cos 2n\theta$:
+
+$$
+u = a_{0} + b_{0}\ln r + \sum_{n=1}^{\infty}\left(a_{n}r^{2n} + b_{n}r^{-2n}\right)\cos 2n\theta
+$$
+
+$u_{r}(1) = -1 - 2\cos 2\theta$, $u_{r}(2) = -\dfrac{1}{2}$.
+
+- Số hạng tự do: $b_{0} = -1$ và $\dfrac{b_{0}}{2} = -\dfrac{1}{2}$. Khớp nhau, đúng nhờ chọn $C$.
+- $n = 1$: $2a_{1} - 2b_{1} = -2$, $4a_{1} - \dfrac{b_{1}}{4} = 0$. Suy ra $a_{1} = \dfrac{1}{15}$, $b_{1} = \dfrac{16}{15}$.
+- $n \ge 2$: bằng 0.
+
+$$
+u = a_{0} - \ln r + \frac{1}{15}\left(r^{2} + \frac{16}{r^{2}}\right)\cos 2\theta
+$$
+
+với $a_{0}$ tùy ý.
+
+**Câu 2.** (a) $w$ là hiệu hai nghiệm, $I(t) = \displaystyle\int_{0}^{2}w^{2}dx$, $I(0) = 0$.
+
+$$
+I' = 2\int_{0}^{2}w(w_{xx} - 3w)dx = 2[ww_{x}]_{0}^{2} - 2\int_{0}^{2}w_{x}^{2}dx - 6\int_{0}^{2}w^{2}dx \le 0
+$$
+
+vì $w_{x}(0, t) = 0$ và $w(2, t) = 0$. Vậy $0 \le I(t) \le I(0) = 0$, $w = 0$.
+
+(b) $u = e^{-t}v$, $v_{t} = \Delta v$. Thác triển **lẻ** theo $x$: $xe^{-x^{2}}$ đã lẻ sẵn. Dữ kiện tách biến:
+
+- $xe^{-x^{2}}$ cho $\dfrac{x}{(1 + 4t)^{3/2}}e^{-x^{2}/(1 + 4t)}$;
+- $\cos y$ cho $e^{-t}\cos y$.
+
+$$
+u = \frac{x\,e^{-2t}\cos y}{(1 + 4t)^{3/2}}\,e^{-\frac{x^{2}}{1 + 4t}}
+$$
+
+**Câu 3.** $c = 3$. Khoảng cách tới hai tâm: $PO = 10$, $PQ = 6$.
+
+- (a) Gần nhất là $B_{2}$, cách $6 - 1 = 5$. Rời cân bằng lúc $t = \dfrac{5}{3}$.
+- (b) Dùng $\dfrac{a^{2} - (ct - d)^{2}}{4cd}$:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$t$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$u(P, t)$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{5}{3} < t < \dfrac{7}{3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{1 - (3t - 6)^{2}}{36}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$3 < t < \dfrac{11}{3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{1 - (3t - 10)^{2}}{120}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Còn lại</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Câu 1: cung $r = 2$ có $ds = 2d\theta$. Quên số 2 sẽ ra $C = -1$ và hệ số $b_{0}$ mâu thuẫn.
+- Câu 2(b): $u = e^{-t}v$ và $v$ có thêm $e^{-t}$ từ $\cos y$, tổng cộng $e^{-2t}$.

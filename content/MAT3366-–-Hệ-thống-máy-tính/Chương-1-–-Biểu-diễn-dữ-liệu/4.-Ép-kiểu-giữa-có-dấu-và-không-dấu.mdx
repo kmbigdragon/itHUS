@@ -1,0 +1,188 @@
+---
+title: "4. Ép kiểu giữa có dấu và không dấu"
+author: "Trần Đăng Quang Minh"
+description: "Ép kiểu trong C giữ nguyên các bit, quy tắc đổi dấu ngầm khi so sánh, các lỗi bảo mật do trộn số có dấu và không dấu."
+---
+
+**▸ ÉP KIỂU GIỮ NGUYÊN BIT**
+
+Ép kiểu giữa `int` và `unsigned` **không đổi các bit**, chỉ đổi cách đọc.
+
+<Formula title="Đổi giữa hai cách đọc (w bit)">
+
+$$
+T2U(x) =
+\begin{cases}
+x & x \ge 0 \\
+x + 2^{w} & x < 0
+\end{cases}
+\qquad
+U2T(u) =
+\begin{cases}
+u & u \le TMax \\
+u - 2^{w} & u > TMax
+\end{cases}
+$$
+
+</Formula>
+
+![Ép kiểu 4 bit giữa số có dấu và số không dấu](/content/MAT3366/C1/ep-kieu.svg)
+
+```c title="cast.c"
+#include <stdio.h>
+
+int main(void) {
+    unsigned u = 4294967295u;                   // UMax với 32 bit
+    int t = (int) u;
+    printf("u = %u, t = %d\n", u, t);
+    printf("u = %x, t = %x\n", u, t);
+
+    short a = -12345;
+    unsigned short b = (unsigned short) a;
+    printf("a = %d, b = %u\n", a, b);
+    return 0;
+}
+```
+```output
+u = 4294967295, t = -1
+u = ffffffff, t = ffffffff
+a = -12345, b = 53191
+```
+
+Kiểm tra bằng công thức: $-12345 + 65536 = 53191$.
+
+**▸ ÉP KIỂU NGẦM**
+
+- Hằng số viết bình thường là có dấu. Thêm chữ `u` thì thành không dấu: `0u`, `4294967295u`.
+- Gán biến có dấu cho biến không dấu, hoặc ngược lại, cũng là ép kiểu.
+- Trong **một biểu thức** có cả `int` và `unsigned int`, số có dấu bị đổi thành **không dấu**. Quy tắc này áp dụng cho cả các phép so sánh.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Biểu thức (32 bit)</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kiểu dùng để so sánh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết quả</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`0 == 0u`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không dấu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đúng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`-1 < 0`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có dấu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đúng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`-1 < 0u`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không dấu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**sai**</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`2147483647 > -2147483647 - 1`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có dấu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đúng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`2147483647u > -2147483647 - 1`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không dấu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**sai**</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`-1 > -2`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có dấu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đúng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`(unsigned) -1 > -2`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không dấu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đúng</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+```c title="compare.c"
+#include <stdio.h>
+
+int main(void) {
+    unsigned int a = 1;
+    int b = -1;
+    if (a > b) printf("a lớn hơn b\n");
+    else printf("a nhỏ hơn b, vì b được đọc thành %u\n", (unsigned) b);
+    printf("(int) a > b: %d\n", (int) a > b);
+    return 0;
+}
+```
+```output
+a nhỏ hơn b, vì b được đọc thành 4294967295
+(int) a > b: 1
+```
+
+**▸ LỖI THƯỜNG GẶP 1: VÒNG LẶP VỚI ĐỘ DÀI KHÔNG DẤU**
+
+```c title="sum_bug.c"
+#include <stdio.h>
+
+float sum_elements(float a[], unsigned length) {
+    float result = 0;
+    for (int i = 0; i <= length - 1; i++)
+        result += a[i];
+    return result;
+}
+
+int main(void) {
+    float a[1] = {1.5};
+    printf("%f\n", sum_elements(a, 1));
+    fflush(stdout);
+    printf("%f\n", sum_elements(a, 0));
+    return 0;
+}
+```
+```output
+1.500000
+Segmentation fault (core dumped)
+```
+
+Với `length = 0`:
+
+- **Bước 1:** `length - 1` tính trên số không dấu, ra `UMax` = 4294967295.
+- **Bước 2:** `i <= length - 1` so sánh không dấu, luôn đúng.
+- **Bước 3:** Vòng lặp đọc quá mảng, chương trình bị dừng.
+
+Cách sửa: viết `i < length`.
+
+**▸ LỖI THƯỜNG GẶP 2: ĐỘ DÀI ÂM**
+
+Hàm chép dữ liệu nhận `maxlen` kiểu `int`, rồi truyền cho `memcpy` có tham số kiểu `size_t` (không dấu):
+
+```c title="size_len.c"
+#include <stdio.h>
+#define KSIZE 1024
+
+int main(void) {
+    int maxlen = -528;                                  // kẻ tấn công truyền số âm
+    int len = KSIZE < maxlen ? KSIZE : maxlen;          // phép so sánh int: vẫn là -528
+    printf("len = %d\n", len);
+    printf("memcpy nhận n = %zu byte\n", (size_t) len);
+    return 0;
+}
+```
+```output
+len = -528
+memcpy nhận n = 18446744073709551088 byte
+```
+
+Phép kiểm tra `KSIZE < maxlen` làm trên `int` nên `-528` lọt qua. Tới `memcpy`, số đó thành một số khổng lồ và chương trình đọc tràn sang vùng nhớ khác. Đã có lỗ hổng thật kiểu này trong hệ điều hành.
+
+Cách sửa: khai báo độ dài bằng `size_t` từ đầu, hoặc kiểm tra `maxlen < 0` trước.
+
+**▸ ⚠️ LƯU Ý**
+
+- Không trộn `int` và `unsigned` trong một phép so sánh. Biên dịch với `-Wall -Wextra` để được cảnh báo.
+- Vẫn nên dùng số không dấu khi cần các bit thuần túy (mặt nạ, cờ) hoặc số học modulo.
+- Khi đếm lùi bằng biến không dấu, điều kiện `i >= 0` luôn đúng.

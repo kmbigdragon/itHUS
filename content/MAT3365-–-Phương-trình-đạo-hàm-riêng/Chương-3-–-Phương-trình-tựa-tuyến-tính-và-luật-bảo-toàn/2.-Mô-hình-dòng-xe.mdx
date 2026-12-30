@@ -1,0 +1,58 @@
+---
+title: "2. Mô hình dòng xe"
+author: "Trần Đăng Quang Minh"
+description: "Bảo toàn số xe trên đường, quan hệ mật độ và vận tốc, vận tốc của sóng khác vận tốc của xe."
+---
+
+**▸ BẢO TOÀN SỐ XE**
+
+$\rho(x, t)$: mật độ xe. $q$: lưu lượng (số xe qua một điểm trong một đơn vị thời gian). Trên đoạn $(a, b)$, số xe chỉ đổi do vào ở $a$ và ra ở $b$:
+
+$$
+\frac{d}{dt}\int_{a}^{b}\rho\,dx = q(a, t) - q(b, t) = -\int_{a}^{b}q_{x}\,dx
+$$
+
+Đúng với mọi đoạn nên:
+
+<Formula title="Luật bảo toàn">
+
+$$
+\rho_{t} + (q(\rho))_{x} = 0 \quad \text{hay} \quad \rho_{t} + q'(\rho)\rho_{x} = 0
+$$
+
+</Formula>
+
+**▸ QUAN HỆ MẬT ĐỘ VÀ VẬN TỐC**
+
+Đường càng đông, xe đi càng chậm. Mô hình đơn giản nhất: $v = v_{m}\left(1 - \dfrac{\rho}{\rho_{m}}\right)$. Chọn đơn vị để $v_{m} = \rho_{m} = 1$:
+
+$$
+v = 1 - \rho, \qquad q = \rho v = \rho(1 - \rho), \qquad q'(\rho) = 1 - 2\rho
+$$
+
+![Hệ số góc của tiếp tuyến là vận tốc của sóng mật độ](/content/MAT3365/C3/luu-luong.svg)
+
+**▸ HAI VẬN TỐC KHÁC NHAU**
+
+- **Vận tốc xe** $v = 1 - \rho \ge 0$: xe luôn tiến.
+- **Vận tốc sóng** $q'(\rho) = 1 - 2\rho$: vận tốc của một giá trị mật độ. Khi $\rho > \dfrac{1}{2}$, sóng đi **lùi**.
+
+Đó là lý do trên đường tắc, chỗ dồn xe lan ngược về phía sau dù không xe nào lùi.
+
+**▸ GIẢI KHI CHƯA CÓ CHUYỆN GÌ XẢY RA**
+
+Dọc đặc trưng $x = s + (1 - 2\rho_{0}(s))t$, mật độ giữ nguyên $\rho_{0}(s)$.
+
+- $\rho_{0}$ **giảm** theo $x$ (phía trước thưa hơn): đặc trưng xòe ra, nghiệm trơn mãi.
+- $\rho_{0}$ **tăng** theo $x$ (phía trước đông hơn): đặc trưng chụm lại, có lúc cắt nhau.
+
+**Ví dụ:** $\rho_{0}(x) = \dfrac{1 - x}{2}$ trên $(-1, 1)$: $1 - 2\rho_{0}(s) = s$. $x = s + st$, $s = \dfrac{x}{1 + t}$.
+
+$$
+\rho = \frac{1}{2}\left(1 - \frac{x}{1 + t}\right), \qquad |x| < 1 + t
+$$
+
+**▸ ⚠️ LƯU Ý**
+
+- Trong bài toán dòng xe, vận tốc đặc trưng là $q'(\rho)$, **không** phải $v(\rho)$.
+- Với Burgers $f(u) = \dfrac{u^{2}}{2}$ thì ngược lại: dữ kiện **tăng** mới xòe ra.

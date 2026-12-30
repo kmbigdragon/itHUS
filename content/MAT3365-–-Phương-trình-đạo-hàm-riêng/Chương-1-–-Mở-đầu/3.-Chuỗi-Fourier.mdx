@@ -1,0 +1,91 @@
+---
+title: "3. Chuỗi Fourier"
+author: "Trần Đăng Quang Minh"
+description: "Khai triển một hàm trên đoạn thành chuỗi sin hoặc chuỗi cos, cách tính hệ số, bảng tích phân hay gặp và sự hội tụ ở chỗ nhảy."
+---
+
+**▸ CHUỖI SIN VÀ CHUỖI COS**
+
+$f$ cho trên $(0, L)$. Có thể khai triển theo **sin** hoặc theo **cos**, tùy bài toán cần loại nào.
+
+<Formula title="Hai chuỗi trên nửa đoạn">
+
+$$
+f(x) = \sum_{n=1}^{\infty}b_{n}\sin\frac{n\pi x}{L}, \qquad b_{n} = \frac{2}{L}\int_{0}^{L}f(x)\sin\frac{n\pi x}{L}\,dx
+$$
+
+$$
+f(x) = a_{0} + \sum_{n=1}^{\infty}a_{n}\cos\frac{n\pi x}{L}, \qquad a_{0} = \frac{1}{L}\int_{0}^{L}f\,dx, \quad a_{n} = \frac{2}{L}\int_{0}^{L}f(x)\cos\frac{n\pi x}{L}\,dx
+$$
+
+</Formula>
+
+$a_{0}$ ở đây là **giá trị trung bình** của $f$, không có thừa số 2.
+
+![Chuỗi sin là hàm lẻ chu kỳ 2L, chuỗi cos là hàm chẵn chu kỳ 2L](/content/MAT3365/C1/thac-trien.svg)
+
+**▸ CHUỖI TRÊN ĐƯỜNG TRÒN**
+
+$f(\theta)$ có chu kỳ $2\pi$ thì cần cả sin lẫn cos:
+
+$$
+f(\theta) = a_{0} + \sum_{n=1}^{\infty}(a_{n}\cos n\theta + b_{n}\sin n\theta), \qquad a_{0} = \frac{1}{2\pi}\int_{0}^{2\pi}f, \quad a_{n} = \frac{1}{\pi}\int_{0}^{2\pi}f\cos n\theta, \quad b_{n} = \frac{1}{\pi}\int_{0}^{2\pi}f\sin n\theta
+$$
+
+**▸ TÍNH HỆ SỐ**
+
+**Cách 1, đồng nhất:** $f$ đã là tổng các sin, cos cần thiết thì đọc hệ số luôn. Các công thức hay dùng:
+
+- $\sin^{2}x = \dfrac{1 - \cos 2x}{2}$, $\cos^{2}x = \dfrac{1 + \cos 2x}{2}$
+- $\sin^{3}x = \dfrac{3\sin x - \sin 3x}{4}$, $\cos^{3}x = \dfrac{3\cos x + \cos 3x}{4}$
+- $\sin x\cos 2x = \dfrac{\sin 3x - \sin x}{2}$
+
+**Cách 2, tích phân từng phần.** Bảng trên $(0, L)$, viết $\omega_{n} = \dfrac{n\pi}{L}$, $n \ge 1$:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$f$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\displaystyle\int_{0}^{L}f\sin\omega_{n}x\,dx$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\displaystyle\int_{0}^{L}f\cos\omega_{n}x\,dx$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{1 - (-1)^{n}}{\omega_{n}}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$x$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{(-1)^{n+1}L}{\omega_{n}}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{(-1)^{n} - 1}{\omega_{n}^{2}}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{(-1)^{n+1}L^{2}}{\omega_{n}} + \dfrac{2((-1)^{n} - 1)}{\omega_{n}^{3}}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{2L(-1)^{n}}{\omega_{n}^{2}}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Ví dụ:** $f = x(\pi - x)$ trên $(0, \pi)$, chuỗi sin:
+
+- **Bước 1:** $b_{n} = \dfrac{2}{\pi}\left(\pi\displaystyle\int x\sin nx - \int x^{2}\sin nx\right)$.
+- **Bước 2:** Theo bảng: $\pi\cdot\dfrac{(-1)^{n+1}\pi}{n} - \dfrac{(-1)^{n+1}\pi^{2}}{n} - \dfrac{2((-1)^{n} - 1)}{n^{3}} = \dfrac{2(1 - (-1)^{n})}{n^{3}}$.
+- **Bước 3:** $b_{n} = \dfrac{4(1 - (-1)^{n})}{\pi n^{3}}$, tức $\dfrac{8}{\pi n^{3}}$ với $n$ lẻ, 0 với $n$ chẵn.
+
+**▸ HỘI TỤ**
+
+![Hàm có chỗ nhảy ở biên thì hội tụ chậm và luôn vọt lên ở gần chỗ nhảy](/content/MAT3365/C1/fourier.svg)
+
+- $f$ trơn từng khúc: chuỗi hội tụ về $f$ tại điểm liên tục, về **trung bình hai phía** tại điểm nhảy (của hàm đã thác triển).
+- Hệ số giảm như $\dfrac{1}{n}$ khi có chỗ nhảy, như $\dfrac{1}{n^{2}}$ khi liên tục mà gãy, nhanh hơn nữa khi trơn hơn.
+
+**▸ ⚠️ LƯU Ý**
+
+- $\cos n\pi = (-1)^{n}$, $\sin n\pi = 0$. Rút gọn ngay, đừng để nguyên.
+- Trường hợp $n = 0$ của chuỗi cos phải tính **riêng**.
+- Hàm $\sin\pi x$ trên $(0, \pi)$ **không** phải hàm riêng $\sin nx$ (vì $\pi$ không nguyên), phải tính tích phân.

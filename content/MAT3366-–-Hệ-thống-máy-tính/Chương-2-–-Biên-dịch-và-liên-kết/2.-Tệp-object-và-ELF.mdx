@@ -1,0 +1,122 @@
+---
+title: "2. Tệp object và ELF"
+author: "Trần Đăng Quang Minh"
+description: "Ba loại tệp object, cấu trúc tệp ELF với các section text, data, bss, và cách xem bằng lệnh readelf trên Linux."
+---
+
+**▸ BA LOẠI TỆP OBJECT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Loại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đuôi</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dùng để</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tái định vị được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`.o`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ghép với tệp `.o` khác thành chương trình</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chạy được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nạp thẳng vào bộ nhớ và chạy</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chia sẻ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`.so`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nạp vào bộ nhớ lúc chạy (Windows gọi là DLL)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Trên Linux cả ba loại đều dùng chung một định dạng là **ELF** (Executable and Linkable Format).
+
+**▸ CẤU TRÚC TỆP ELF**
+
+![Các phần của một tệp ELF từ đầu đến cuối](/content/MAT3366/C2/elf.svg)
+
+Ba section quan trọng nhất:
+
+- `.text`: mã lệnh. Chỉ đọc và chạy.
+- `.data`: biến toàn cục và biến `static` **đã có** giá trị đầu khác 0.
+- `.bss`: biến toàn cục và biến `static` **chưa có** giá trị đầu. Tệp chỉ ghi kích thước, không ghi nội dung. Khi nạp vào bộ nhớ, vùng này được điền toàn số 0.
+
+Biến cục bộ thường không nằm trong section nào, chúng ở stack hoặc trong thanh ghi.
+
+**▸ XEM BẰNG READELF**
+
+```bash
+readelf -h swap.o      # phần đầu
+readelf -S swap.o      # danh sách section
+```
+
+```output
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Type:                              REL (Relocatable file)
+  Machine:                           Advanced Micro Devices X86-64
+  Number of section headers:         15
+```
+
+```output
+  [Nr] Name              Type            Address          Off    Size
+  [ 1] .text             PROGBITS        0000000000000000 000040 000043
+  [ 2] .rela.text        RELA            0000000000000000 0001e0 000090
+  [ 4] .bss              NOBITS          0000000000000000 000088 000008
+  [ 5] .data.rel         PROGBITS        0000000000000000 000088 000008
+  [12] .symtab           SYMTAB          0000000000000000 000118 0000a8
+```
+
+Đọc kết quả:
+
+- `.text` dài `0x43` = 67 byte: đó là mã của hàm `swap`.
+- `.bss` dài 8 byte (con trỏ `bufp1`) nhưng loại là `NOBITS`: không chiếm chỗ trong tệp.
+- `.data.rel` dài 8 byte: con trỏ `bufp0`. Giá trị của nó là một địa chỉ, chưa biết khi dịch nên phải để riêng.
+- Cột `Address` toàn 0 vì tệp `.o` chưa được gán địa chỉ.
+
+**▸ BẢNG SECTION VÀ BẢNG SEGMENT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bảng section</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bảng segment</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ai dùng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bộ liên kết</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bộ nạp chương trình</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Cho biết</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">section nào nằm ở đâu trong tệp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phần nào của tệp nạp vào địa chỉ nào, quyền gì</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Có trong `.o`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Có trong tệp chạy được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có, nhưng xóa được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bắt buộc</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- `int a[1000000];` ở ngoài hàm không làm tệp to thêm vì nằm trong `.bss`. Viết `int a[1000000] = {1};` thì tệp to thêm 4 MB.
+- Biến toàn cục không gán giá trị luôn bằng 0. Biến cục bộ không gán thì có giá trị rác.

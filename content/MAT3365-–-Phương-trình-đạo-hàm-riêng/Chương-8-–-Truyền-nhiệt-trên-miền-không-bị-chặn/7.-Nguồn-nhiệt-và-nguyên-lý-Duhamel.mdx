@@ -1,0 +1,52 @@
+---
+title: "7. Nguồn nhiệt và nguyên lý Duhamel"
+author: "Trần Đăng Quang Minh"
+description: "Phương trình truyền nhiệt có nguồn, nguồn tại mỗi thời điểm trở thành dữ kiện đầu, tính nhanh bằng bảng."
+---
+
+**▸ BÀI TOÁN**
+
+$u_{t} = Ku_{xx} + F(x, t)$, $u(x, 0) = 0$.
+
+Nguồn trong khoảng $ds$ quanh lúc $s$ thêm vào nhiệt độ $F(x, s)ds$. Lượng này lan ra trong thời gian $t - s$ còn lại.
+
+<Formula title="Duhamel cho nhiệt">
+
+Với mỗi $s$, giải $w_{t} = Kw_{xx}$, $w(x, 0; s) = F(x, s)$. Khi đó
+
+$$
+u(x, t) = \int_{0}^{t}w(x, t - s; s)\,ds = \int_{0}^{t}\int_{-\infty}^{\infty}\frac{e^{-\frac{(x - y)^{2}}{4K(t - s)}}}{\sqrt{4\pi K(t - s)}}F(y, s)\,dy\,ds
+$$
+
+</Formula>
+
+Khác với sóng: ở đây $F$ là **giá trị** đầu của $w$, vì phương trình chỉ có đạo hàm cấp một theo $t$.
+
+**▸ CÁC BƯỚC**
+
+- **Bước 1:** Coi $s$ là tham số, tra bảng tìm $w(x, t; s)$.
+- **Bước 2:** Thay $t$ bằng $t - s$.
+- **Bước 3:** Tích phân theo $s$ từ 0 tới $t$.
+
+**▸ VÍ DỤ**
+
+**1.** $K = 1$, $F = e^{-t}\sin x$.
+
+- $w(x, t; s) = e^{-s}e^{-t}\sin x$. $w(x, t - s; s) = e^{-s}e^{-(t - s)}\sin x = e^{-t}\sin x$.
+- $u = te^{-t}\sin x$.
+
+**2.** $K = 1$, $F = tx^{2}$.
+
+- $w = s(x^{2} + 2t)$. $w(x, t - s; s) = sx^{2} + 2s(t - s)$.
+- $u = \dfrac{x^{2}t^{2}}{2} + \dfrac{t^{3}}{3}$. Thử: $u_{t} = x^{2}t + t^{2}$, $u_{xx} = t^{2}$.
+
+**3.** Mặt phẳng, $u_{t} = \Delta u + xe^{-t}$: $x$ điều hòa nên không đổi khi lan. $u = x\displaystyle\int_{0}^{t}e^{-s}ds = x(1 - e^{-t})$.
+
+**▸ CÓ BIÊN**
+
+Thác triển $F$ theo $x$ cùng kiểu với $f$, rồi làm như trên. Trên đoạn thì dùng chuỗi: $T_{n} = \displaystyle\int_{0}^{t}e^{-K\lambda_{n}(t - s)}F_{n}(s)ds$, cũng là Duhamel.
+
+**▸ ⚠️ LƯU Ý**
+
+- Có cả $f$ và $F$ thì nghiệm là **tổng**: Poisson của $f$ cộng tích phân Duhamel của $F$.
+- Sau khi thay $t \to t - s$, chữ $s$ trong $F(x, s)$ giữ nguyên.

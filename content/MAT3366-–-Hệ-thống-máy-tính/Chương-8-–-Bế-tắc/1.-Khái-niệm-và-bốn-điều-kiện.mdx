@@ -1,0 +1,117 @@
+---
+title: "1. Khái niệm và bốn điều kiện"
+author: "Trần Đăng Quang Minh"
+description: "Bế tắc là gì, tài nguyên lấy lại được và không lấy lại được, bốn điều kiện cần để có bế tắc, đồ thị cấp phát tài nguyên."
+---
+
+**▸ VÍ DỤ**
+
+Hai tiến trình cùng cần máy quét và máy in:
+
+- A giữ máy quét, xin máy in.
+- B giữ máy in, xin máy quét.
+
+A chờ B, B chờ A. Không ai đi tiếp được.
+
+**Bế tắc** (deadlock): một nhóm tiến trình mà mỗi tiến trình đều chờ một sự kiện chỉ tiến trình khác **trong nhóm** mới tạo ra được.
+
+**▸ TÀI NGUYÊN**
+
+Mỗi lần dùng tài nguyên gồm ba bước: **xin**, **dùng**, **trả**.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Loại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đặc điểm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Lấy lại được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lấy đi giữa chừng mà không hỏng việc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bộ nhớ (đưa tạm ra đĩa), CPU</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Không lấy lại được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lấy đi là hỏng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">máy in đang in dở, đầu ghi đĩa</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Bế tắc thường chỉ gặp với tài nguyên **không lấy lại được**.
+
+**▸ BẾ TẮC VỚI HAI SEMAPHORE**
+
+```c
+// tiến trình A              // tiến trình B
+down(&r1);                   down(&r2);
+down(&r2);                   down(&r1);
+use_both();                  use_both();
+up(&r2);                     up(&r1);
+up(&r1);                     up(&r2);
+```
+
+A có `r1`, B có `r2`, rồi mỗi bên chờ cái còn lại. Đổi B thành xin `r1` trước, `r2` sau thì hết bế tắc.
+
+**▸ BỐN ĐIỀU KIỆN**
+
+Có bế tắc thì phải có **đủ cả bốn** điều kiện:
+
+- **Loại trừ lẫn nhau**: mỗi tài nguyên chỉ một tiến trình giữ tại một lúc.
+- **Giữ và chờ**: đang giữ tài nguyên mà vẫn xin thêm.
+- **Không lấy lại**: chỉ tiến trình đang giữ mới tự trả.
+- **Chờ vòng**: có dãy tiến trình, mỗi tiến trình chờ tài nguyên của tiến trình kế, tiến trình cuối chờ tiến trình đầu.
+
+Phá được một điều kiện là không còn bế tắc. Xem [Phá vỡ các điều kiện gây bế tắc](/subjects/mat3366-he-thong-may-tinh/chuong-8-be-tac/6-pha-vo-cac-dieu-kien-gay-be-tac).
+
+**▸ ĐỒ THỊ CẤP PHÁT TÀI NGUYÊN**
+
+![Hai loại cung và một chu trình gây bế tắc](/content/MAT3366/C8/do-thi.svg)
+
+- Cung từ **tài nguyên tới tiến trình**: đang giữ.
+- Cung từ **tiến trình tới tài nguyên**: đang chờ.
+- Mỗi loại tài nguyên chỉ có **một** cái: có chu trình khi và chỉ khi có bế tắc.
+- Có nhiều cái cùng loại: chu trình chưa chắc là bế tắc.
+
+**▸ BỐN CÁCH ĐỐI PHÓ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ý tưởng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bỏ qua</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">coi như không có, bị thì khởi động lại</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Phát hiện và khôi phục</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">để xảy ra, tìm thấy rồi gỡ</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tránh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xét kỹ trước mỗi lần cấp (thuật toán nhà băng)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Ngăn ngừa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">làm cho một trong bốn điều kiện không thể xảy ra</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Windows và Linux phần lớn chọn cách **bỏ qua** cho chương trình người dùng, còn gọi là thuật toán đà điểu. Lý do: bế tắc hiếm, mà các cách kia tốn kém.
+
+**▸ ⚠️ LƯU Ý**
+
+- Bốn điều kiện là điều kiện **cần**. Có đủ cả bốn mà mỗi loại có nhiều cái thì vẫn có thể chưa bế tắc.
+- Phân biệt với **chết đói**: tiến trình chờ rất lâu vì luôn bị nhường, nhưng hệ thống vẫn chạy.

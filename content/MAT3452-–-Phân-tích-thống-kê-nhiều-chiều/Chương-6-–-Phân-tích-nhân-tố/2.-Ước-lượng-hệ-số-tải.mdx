@@ -1,0 +1,213 @@
+---
+title: "2. Ước lượng hệ số tải"
+author: "Trần Đăng Quang Minh"
+description: "Ước lượng ma trận hệ số tải bằng phương pháp thành phần chính, tính phần chung, phần riêng, ma trận phần dư và chọn số nhân tố."
+---
+
+**▸ PHƯƠNG PHÁP THÀNH PHẦN CHÍNH**
+
+Từ khai triển phổ $\Sigma = \sum_{i=1}^{n} \lambda_{i}e_{i}e_{i}^T$, giữ $m$ số hạng đầu:
+
+<Formula title="Ước lượng hệ số tải và phần riêng">
+
+$$
+L = \left( \sqrt{\lambda_{1}}\,e_{1}, \; \sqrt{\lambda_{2}}\,e_{2}, \; \dots, \; \sqrt{\lambda_{m}}\,e_{m} \right), \qquad
+\psi_{i} = \sigma_{ii} - \sum_{j=1}^{m} l_{ij}^{2}
+$$
+
+</Formula>
+
+Phần đường chéo khớp đúng. Phần ngoài đường chéo còn lệch, gọi là **ma trận phần dư** $\Sigma - LL^T - \Psi$.
+
+<Formula title="Chặn trên của phần dư">
+
+$$
+\sum_{i,k} (\sigma_{ik} - \hat{\sigma}_{ik})^{2} \le \lambda_{m+1}^{2} + \dots + \lambda_{n}^{2}
+$$
+
+</Formula>
+
+Các giá trị riêng bị bỏ nhỏ thì phần dư nhỏ.
+
+**▸ CÁC BƯỚC**
+
+- **Bước 1:** Tính ma trận tương quan $R$ (thường làm trên dữ liệu chuẩn hóa).
+- **Bước 2:** Tìm giá trị riêng và vectơ riêng đơn vị.
+- **Bước 3:** Chọn $m$.
+- **Bước 4:** $L$ có cột $j$ là $\sqrt{\lambda_{j}}e_{j}$.
+- **Bước 5:** $h_{i}^{2} = \sum_{j} l_{ij}^{2}$, $\psi_{i} = 1 - h_{i}^{2}$.
+- **Bước 6:** Xem ma trận phần dư.
+
+**▸ VÍ DỤ: KHẢO SÁT MỘT MÓN ĂN MỚI**
+
+Khách chấm điểm năm mục. Ma trận tương quan:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Vị ngon</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đáng tiền</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mùi thơm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dễ ăn vặt</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Năng lượng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Vị ngon</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.02</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**0.96**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.42</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.01</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đáng tiền</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.02</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.13</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**0.71**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**0.85**</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mùi thơm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**0.96**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.13</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.50</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.11</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Dễ ăn vặt</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.42</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**0.71**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.50</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**0.79**</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Năng lượng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.01</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**0.85**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.11</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**0.79**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Nhìn bảng đã thấy hai nhóm: (vị ngon, mùi thơm) và (đáng tiền, năng lượng), còn dễ ăn vặt gần nhóm thứ hai hơn.
+
+```python title="nhan_to.py"
+import numpy as np
+
+R = np.array([[1.00, 0.02, 0.96, 0.42, 0.01],       # vị ngon
+              [0.02, 1.00, 0.13, 0.71, 0.85],       # đáng tiền
+              [0.96, 0.13, 1.00, 0.50, 0.11],       # mùi thơm
+              [0.42, 0.71, 0.50, 1.00, 0.79],       # dễ ăn vặt
+              [0.01, 0.85, 0.11, 0.79, 1.00]])      # nhiều năng lượng
+lam, E = np.linalg.eigh(R)
+lam, E = lam[::-1], E[:, ::-1]
+E = E * np.sign(E.sum(axis=0))
+print("giá trị riêng:", lam.round(3))
+m = 2
+L = E[:, :m] * np.sqrt(lam[:m])
+h2 = (L ** 2).sum(axis=1)
+print("L | h2 | psi")
+print(np.c_[L, h2, 1 - h2].round(3))
+print("tỷ lệ giải thích:", (lam[:m].sum() / len(R)).round(3))
+print("phần dư R - LL^T - Psi:")
+print((R - L @ L.T - np.diag(1 - h2)).round(3))
+
+
+def varimax(L, vong=100):
+    p, k = L.shape
+    A, T = L / np.sqrt((L ** 2).sum(axis=1))[:, None], np.eye(k)
+    for _ in range(vong):
+        B = A @ T
+        u, _, vt = np.linalg.svd(A.T @ (B ** 3 - B * (B ** 2).mean(axis=0)))
+        T = u @ vt
+    return L @ T
+
+
+print("sau khi quay varimax:")
+print(varimax(L).round(3))
+```
+```output
+giá trị riêng: [2.853 1.806 0.204 0.102 0.034]
+L | h2 | psi
+[[ 0.56   0.816  0.979  0.021]
+ [ 0.777 -0.524  0.879  0.121]
+ [ 0.645  0.748  0.976  0.024]
+ [ 0.939 -0.105  0.893  0.107]
+ [ 0.798 -0.543  0.932  0.068]]
+tỷ lệ giải thích: 0.932
+phần dư R - LL^T - Psi:
+[[ 0.     0.013 -0.012 -0.02   0.006]
+ [ 0.013  0.     0.02  -0.075 -0.055]
+ [-0.012  0.02   0.    -0.028  0.001]
+ [-0.02  -0.075 -0.028  0.    -0.017]
+ [ 0.006 -0.055  0.001 -0.017  0.   ]]
+sau khi quay varimax:
+[[ 0.02   0.989]
+ [ 0.937 -0.011]
+ [ 0.129  0.979]
+ [ 0.842  0.428]
+ [ 0.965 -0.016]]
+```
+
+Tính tay cho biến "vị ngon": $\lambda_{1} = 2.853$, $\lambda_{2} = 1.806$, $e_{11} = 0.331$, $e_{21} = 0.607$.
+
+- $l_{11} = \sqrt{2.853} \times 0.331 = 0.56$.
+- $l_{12} = \sqrt{1.806} \times 0.607 = 0.816$.
+- $h_{1}^{2} = 0.56^{2} + 0.816^{2} = 0.979$, $\psi_{1} = 0.021$.
+
+**▸ CHỌN SỐ NHÂN TỐ**
+
+- Hai giá trị riêng lớn hơn 1, giải thích $(2.853 + 1.806)/5 = 93.2\%$.
+- Phần dư lớn nhất chỉ $0.075$.
+
+Vậy $m = 2$ là đủ.
+
+<Formula title="Tỷ lệ phương sai do nhân tố thứ j giải thích">
+
+$$
+\frac{l_{1j}^{2} + \dots + l_{nj}^{2}}{tr(R)} = \frac{\lambda_{j}}{n}
+$$
+
+</Formula>
+
+**▸ CÁC PHƯƠNG PHÁP KHÁC**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phương pháp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đặc điểm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thành phần chính</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đơn giản, không cần giả thiết phân phối</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Nhân tố chính</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lặp lại với phần chung đặt trên đường chéo</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hợp lý cực đại</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cần giả thiết chuẩn, kiểm định được số nhân tố; `factanal` trong R</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Phải dùng vectơ riêng **đơn vị** rồi nhân $\sqrt{\lambda}$. Bỏ bước chia độ dài thì $LL^T + \Psi$ không khớp đường chéo.
+- Tăng $m$ thì các cột cũ của $L$ giữ nguyên, chỉ thêm cột mới. Phương pháp hợp lý cực đại thì không như vậy.

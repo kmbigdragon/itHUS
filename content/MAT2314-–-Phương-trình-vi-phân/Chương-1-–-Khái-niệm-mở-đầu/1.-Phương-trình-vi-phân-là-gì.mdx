@@ -1,0 +1,93 @@
+---
+title: "1. Phương trình vi phân là gì"
+author: "Trần Đăng Quang Minh"
+description: "Định nghĩa phương trình vi phân, cấp, tuyến tính, nghiệm tổng quát, nghiệm riêng, nghiệm kỳ dị và cách thử lại nghiệm."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+**Phương trình vi phân** là phương trình có chứa **đạo hàm** của hàm cần tìm.
+
+<Formula title="Dạng tổng quát cấp n">
+
+$$
+F(x, y, y', y'', \dots, y^{(n)}) = 0
+$$
+
+</Formula>
+
+$x$ là biến, $y = y(x)$ là hàm cần tìm. **Cấp** là cấp của đạo hàm cao nhất.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phương trình</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cấp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tuyến tính</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$y' = 2xy$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$y'' + 4y = \sin x$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$y' = y^{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không, vì có $y^{2}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$yy'' + (y')^{2} = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Tuyến tính** nghĩa là $y, y', \dots$ chỉ có bậc một, không nhân với nhau. Hệ số được phụ thuộc $x$.
+
+Chỉ có một biến $x$ thì gọi là phương trình vi phân **thường**. Có nhiều biến và đạo hàm riêng thì là phương trình **đạo hàm riêng**.
+
+**▸ NGHIỆM**
+
+**Nghiệm** trên khoảng $I$ là hàm $y(x)$ có đủ đạo hàm, thay vào thì phương trình đúng với mọi $x \in I$.
+
+![Họ đường cong nghiệm của một phương trình đơn giản](/content/MAT2314/C1/ho-nghiem.svg)
+
+- **Nghiệm tổng quát:** họ nghiệm chứa hằng số tùy ý. Cấp $n$ thì có $n$ hằng số.
+- **Nghiệm riêng:** cho hằng số giá trị cụ thể.
+- **Nghiệm kỳ dị:** nghiệm không lấy được từ nghiệm tổng quát.
+- **Tích phân tổng quát:** nghiệm viết ở dạng ẩn $\Phi(x, y) = C$.
+
+**▸ THỬ LẠI NGHIỆM**
+
+Kiểm tra $y = Ce^{x^{2}}$ là nghiệm của $y' = 2xy$:
+
+- **Bước 1:** $y' = C \cdot 2x\,e^{x^{2}}$.
+- **Bước 2:** $2xy = 2x \cdot Ce^{x^{2}}$.
+- **Bước 3:** Hai vế bằng nhau. Đúng.
+
+Đạo hàm dễ hơn tích phân, nên luôn thử lại được kết quả.
+
+**▸ LẬP PHƯƠNG TRÌNH TỪ HỌ ĐƯỜNG**
+
+Họ có $n$ hằng số thì đạo hàm $n$ lần rồi khử hằng số.
+
+**Ví dụ:** $y = C_{1}e^{x} + C_{2}e^{2x}$.
+
+- **Bước 1:** $y' = C_{1}e^{x} + 2C_{2}e^{2x}$, $y'' = C_{1}e^{x} + 4C_{2}e^{2x}$.
+- **Bước 2:** $y' - y = C_{2}e^{2x}$, $y'' - y' = 2C_{2}e^{2x}$.
+- **Bước 3:** $y'' - y' = 2(y' - y)$, tức $y'' - 3y' + 2y = 0$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Nghiệm luôn đi kèm **khoảng xác định**. $y = 1/x$ không phải một nghiệm trên cả trục số, mà là hai nghiệm trên $(-\infty, 0)$ và $(0, +\infty)$.
+- Đừng quên cộng hằng số $C$ **ngay khi** tích phân, không phải ở dòng cuối.

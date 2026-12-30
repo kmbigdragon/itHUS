@@ -1,0 +1,157 @@
+---
+title: "6. Điều kiện trong WHERE"
+author: "Trần Đăng Quang Minh"
+description: "So sánh, AND OR NOT, BETWEEN, IN, LIKE với ký tự đại diện, làm việc với ngày tháng và biểu thức CASE."
+---
+
+**▸ SO SÁNH VÀ LOGIC**
+
+`=`, `<>` (khác), `<`, `<=`, `>`, `>=`, nối bằng `AND`, `OR`, `NOT`. `AND` ưu tiên hơn `OR`:
+
+```sql
+SELECT Ten, MaPB, Luong FROM NHANVIEN WHERE MaPB = 4 OR MaPB = 5 AND Luong > 35000;
+SELECT Ten, MaPB, Luong FROM NHANVIEN WHERE (MaPB = 4 OR MaPB = 5) AND Luong > 35000;
+```
+
+```output
+  ten  | mapb | luong
+-------+------+-------
+ Nghĩa |    5 | 40000
+ Hằng  |    4 | 43000
+ Nam   |    5 | 38000
+ Vương |    4 | 25000
+ Quang |    4 | 25000
+(5 rows)
+
+  ten  | mapb | luong
+-------+------+-------
+ Nghĩa |    5 | 40000
+ Hằng  |    4 | 43000
+ Nam   |    5 | 38000
+(3 rows)
+```
+
+Câu đầu lấy **mọi** người phòng 4. Nên dùng ngoặc cho rõ.
+
+**▸ BETWEEN VÀ IN**
+
+```sql
+SELECT Ten, Luong FROM NHANVIEN WHERE Luong BETWEEN 30000 AND 40000;
+SELECT Ten, MaPB FROM NHANVIEN WHERE MaPB IN (1, 4);
+```
+
+```output
+  ten  | luong
+-------+-------
+ Nghĩa | 40000
+ Hùng  | 30000
+ Nam   | 38000
+(3 rows)
+
+  ten  | mapb
+-------+------
+ Vinh  |    1
+ Hằng  |    4
+ Vương |    4
+ Quang |    4
+(4 rows)
+```
+
+`BETWEEN a AND b` lấy **cả hai đầu**.
+
+**▸ LIKE**
+
+![Hai ký tự đại diện](/content/MAT3507/C6/like.svg)
+
+```sql
+-- Nhân viên ở Quận 1 (không lấy Quận 10)
+SELECT Ten, DiaChi FROM NHANVIEN WHERE DiaChi LIKE '%Quận 1';
+-- Tên có 4 chữ cái, bắt đầu bằng H, kết thúc bằng ng
+SELECT Ten FROM NHANVIEN WHERE Ten LIKE 'H_ng';
+-- Tìm chính ký tự %
+SELECT x FROM (VALUES ('5% tổng'), ('50%'), ('500')) t(x) WHERE x LIKE '5!%%' ESCAPE '!';
+```
+
+```output
+  ten  |         diachi
+-------+------------------------
+ Vinh  | 45 Lê Lợi, Quận 1
+ Vương | 33 Nguyễn Trãi, Quận 1
+(2 rows)
+
+ ten
+------
+ Hằng
+ Hùng
+(2 rows)
+
+    x
+---------
+ 5% tổng
+(1 row)
+```
+
+**▸ NGÀY THÁNG**
+
+```sql
+SELECT Ten, NgaySinh, EXTRACT(YEAR FROM NgaySinh) AS Nam FROM NHANVIEN WHERE NgaySinh >= '1985-01-01';
+SELECT TenPB, NgNhanChuc + 150 AS HetThuThach FROM PHONGBAN;
+SELECT date '2025-12-31' - date '2025-09-02' AS SoNgay;
+```
+
+```output
+  ten  |  ngaysinh  | nam
+-------+------------+------
+ Hùng  | 1985-01-09 | 1985
+ Anh   | 1992-07-31 | 1992
+ Vương | 1988-01-19 | 1988
+ Quang | 1989-03-29 | 1989
+(4 rows)
+
+   tenpb    | hetthuthach
+------------+-------------
+ Quản lý    | 2001-11-16
+ Điều hành  | 2015-05-31
+ Nghiên cứu | 2008-10-19
+(3 rows)
+
+ songay
+--------
+    120
+(1 row)
+```
+
+Trong PostgreSQL cộng số vào `DATE` là cộng **ngày**. MySQL dùng `DATE_ADD`, SQL Server dùng `DATEADD`.
+
+**▸ CASE**
+
+```sql
+SELECT Ten, Luong,
+       CASE WHEN Luong >= 40000 THEN 'cao'
+            WHEN Luong >= 30000 THEN 'trung bình'
+            ELSE 'thấp'
+       END AS Muc
+FROM NHANVIEN ORDER BY Luong DESC;
+```
+
+```output
+  ten  | luong |    muc
+-------+-------+------------
+ Vinh  | 55000 | cao
+ Hằng  | 43000 | cao
+ Nghĩa | 40000 | cao
+ Nam   | 38000 | trung bình
+ Hùng  | 30000 | trung bình
+ Anh   | 25000 | thấp
+ Vương | 25000 | thấp
+ Quang | 25000 | thấp
+(8 rows)
+```
+
+Xét từ trên xuống, gặp nhánh đúng đầu tiên thì dừng.
+
+**▸ ⚠️ LƯU Ý**
+
+- Mẫu của `LIKE` phải đặt trong nháy đơn. Dùng `=` với `'%Quận 1'` thì so đúng từng ký tự, kể cả dấu `%`.
+- `LIKE` trong PostgreSQL **phân biệt** hoa thường, muốn không phân biệt dùng `ILIKE`. MySQL mặc định không phân biệt.
+- `BETWEEN 40000 AND 30000` không báo lỗi mà ra rỗng.

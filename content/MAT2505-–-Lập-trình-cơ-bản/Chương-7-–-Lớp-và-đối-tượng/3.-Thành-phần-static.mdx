@@ -1,0 +1,115 @@
+---
+title: "3. Thành phần static"
+author: "Trần Đăng Quang Minh"
+description: "Biến static dùng chung cho cả lớp, phương thức static gọi bằng tên lớp, và vì sao main không gọi thẳng được phương thức thường."
+---
+
+**▸ BIẾN STATIC**
+
+```java title="Counter.java"
+public class Counter {
+    int myCount = 0;             // mỗi đối tượng một biến riêng
+    static int ourCount = 0;     // cả lớp dùng chung một biến
+
+    void increment() {
+        myCount++;
+        ourCount++;
+    }
+
+    public static void main(String[] args) {
+        Counter counter1 = new Counter();
+        Counter counter2 = new Counter();
+        counter1.increment();
+        counter1.increment();
+        counter2.increment();
+        System.out.println("counter1: " + counter1.myCount + " " + Counter.ourCount);
+        System.out.println("counter2: " + counter2.myCount + " " + Counter.ourCount);
+    }
+}
+```
+```output
+counter1: 2 3
+counter2: 1 3
+```
+
+![Mỗi đối tượng có myCount riêng, cả lớp chung một ourCount](/content/MAT2505/C7/static.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thường</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`static`</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Số bản</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mỗi đối tượng một bản</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một bản cho cả lớp</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Gọi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`counter1.myCount`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Counter.ourCount`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cần đối tượng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Dùng `this`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Dùng `static` cho: hằng số (`static final double PI`), bộ đếm chung, phương thức chỉ phụ thuộc tham số (`Math.sqrt`).
+
+**▸ LỖI HAY GẶP**
+
+```java title="StaticError.java"
+public class StaticError {
+    int count = 0;
+
+    void hello() {
+        System.out.println("hello");
+    }
+
+    public static void main(String[] args) {
+        count = 5;
+        hello();
+    }
+}
+```
+```output
+StaticError.java:9: error: non-static variable count cannot be referenced from a static context
+        count = 5;
+        ^
+StaticError.java:10: error: non-static method hello() cannot be referenced from a static context
+        hello();
+        ^
+2 errors
+```
+
+`main` là `static`, chạy khi **chưa có** đối tượng nào, nên không biết `count` của ai.
+
+Hai cách sửa:
+
+- Tạo đối tượng: `StaticError e = new StaticError(); e.hello();`
+- Hoặc thêm `static` vào phương thức nếu nó không dùng thuộc tính nào.
+
+**▸ SYSTEM.OUT.PRINTLN**
+
+- `System` là lớp.
+- `out` là thuộc tính **static** của `System`, kiểu `PrintStream`.
+- `println` là phương thức **thường** của đối tượng `out`.
+
+**▸ ⚠️ LƯU Ý**
+
+- Không thêm `static` vào mọi thứ chỉ để hết lỗi. Dữ liệu của từng đối tượng phải là thuộc tính thường.
+- Gọi `counter1.ourCount` dịch được nhưng dễ hiểu nhầm. Nên viết `Counter.ourCount`.

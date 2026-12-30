@@ -1,0 +1,161 @@
+---
+title: "5. In có định dạng"
+author: "Trần Đăng Quang Minh"
+description: "Dùng printf để in số thập phân, căn cột, điền số 0, các mã định dạng thường gặp và cách in bảng thẳng hàng."
+---
+
+**▸ PRINTF**
+
+<Formula title="Mã định dạng">
+
+`%[cờ][độ rộng][.số chữ số lẻ]loại`
+
+</Formula>
+
+![Ý nghĩa từng phần của mã định dạng và kết quả in ra](/content/MAT2505/C3/dinh-dang.svg)
+
+```java title="Format.java"
+public class Format {
+    public static void main(String[] args) {
+        int n = 42;
+        double t = 3.14159265;
+        System.out.printf("n = %d, t = %.2f%n", n, t);
+        System.out.printf("[%5d] [%-5d] [%05d]%n", n, n, n);
+        System.out.printf("[%8.3f] [%-8.3f] [%+.1f]%n", t, t, t);
+        System.out.printf("[%10s] [%-10s]%n", "Java", "Java");
+        System.out.printf("%,d%n", 1234567);
+        System.out.printf("%.1f%%%n", 85.456);
+        System.out.printf("%c %b %x %e%n", 'A', true, 255, 12345.678);
+    }
+}
+```
+```output
+n = 42, t = 3.14
+[   42] [42   ] [00042]
+[   3.142] [3.142   ] [+3.1]
+[      Java] [Java      ]
+1,234,567
+85.5%
+A true ff 1.234568e+04
+```
+
+**▸ CÁC LOẠI**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mã</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dùng cho</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`%d`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số nguyên</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`42`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`%f`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số thực, mặc định 6 chữ số lẻ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`3.141593`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`%e`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dạng mũ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`1.234568e+04`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`%s`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chuỗi, hoặc bất kỳ giá trị nào</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Java`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`%c`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ký tự</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`A`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`%b`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đúng sai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`true`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`%x`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số hệ 16</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`ff`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`%n`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xuống dòng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`%%`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dấu phần trăm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`%`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cờ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`-`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">căn trái</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`0`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">điền số 0 vào trước</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`+`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">luôn in dấu</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`,`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ngăn cách hàng nghìn</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ IN BẢNG**
+
+```java title="Table.java"
+public class Table {
+    public static void main(String[] args) {
+        System.out.printf("%-10s%8s%10s%n", "Hàng", "SL", "Tiền");
+        System.out.printf("%-10s%8d%10.2f%n", "Bút", 12, 36.5);
+        System.out.printf("%-10s%8d%10.2f%n", "Vở", 5, 62.0);
+        System.out.printf("%-10s%8d%10.2f%n", "Thước", 100, 1250.75);
+    }
+}
+```
+```output
+Hàng            SL      Tiền
+Bút             12     36.50
+Vở               5     62.00
+Thước          100   1250.75
+```
+
+Cột chữ căn trái `%-10s`, cột số căn phải `%10.2f` để các chữ số thẳng hàng.
+
+**▸ LẤY CHUỖI THAY VÌ IN**
+
+`String s = String.format("%.2f", t);` dùng cùng mã định dạng, nhưng trả về chuỗi.
+
+**▸ ⚠️ LƯU Ý**
+
+- Sai loại gây lỗi khi chạy: `printf("%d", 3.5)` ném `IllegalFormatConversionException`.
+- `%.2f` **làm tròn** khi in, giá trị của biến không đổi.
+- Dấu thập phân theo vùng của máy. Muốn luôn là dấu chấm: `System.out.printf(Locale.US, ...)`.

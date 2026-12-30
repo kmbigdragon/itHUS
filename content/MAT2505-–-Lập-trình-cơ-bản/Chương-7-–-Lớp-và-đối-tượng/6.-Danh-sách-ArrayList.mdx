@@ -1,0 +1,131 @@
+---
+title: "6. Danh sách ArrayList"
+author: "Trần Đăng Quang Minh"
+description: "Danh sách co giãn được, thêm, xóa, sửa, duyệt, dùng với Integer, và lỗi bỏ sót phần tử khi xóa trong lúc duyệt."
+---
+
+**▸ SO VỚI MẢNG**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mảng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`ArrayList`</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Độ dài</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cố định</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tự co giãn</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Kiểu phần tử</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bất kỳ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chỉ kiểu lớp: `Integer`, `Double`, `String`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Lấy phần tử</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`a[i]`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`list.get(i)`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Sửa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`a[i] = x`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`list.set(i, x)`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Độ dài</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`a.length`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`list.size()`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CÁC THAO TÁC**
+
+```java title="ListDemo.java"
+import java.util.ArrayList;
+
+public class ListDemo {
+    public static void main(String[] args) {
+        ArrayList<String> list = new ArrayList<>();
+        list.add("Mơ");
+        list.add("Mận");
+        list.add("Đào");
+        list.add(1, "Chanh");           // chèn vào vị trí 1
+        System.out.println(list + ", có " + list.size());
+
+        list.set(0, "Cam");             // thay phần tử 0
+        list.remove("Mận");             // xóa theo giá trị
+        list.remove(0);                 // xóa theo vị trí
+        System.out.println(list + ", phần tử 1 là " + list.get(1));
+        System.out.println(list.contains("Đào") + " " + list.indexOf("Cam"));
+
+        ArrayList<Integer> numbers = new ArrayList<>();
+        for (int i = 1; i <= 5; i++) {
+            numbers.add(i * i);
+        }
+        int sum = 0;
+        for (int n : numbers) {
+            sum += n;
+        }
+        System.out.println(numbers + ", tổng " + sum);
+    }
+}
+```
+```output
+[Mơ, Chanh, Mận, Đào], có 4
+[Chanh, Đào], phần tử 1 là Đào
+true -1
+[1, 4, 9, 16, 25], tổng 55
+```
+
+- `ArrayList<String>`: danh sách các `String`. Kiểu nằm trong dấu nhọn.
+- `add(1, "Chanh")`: chèn, các phần tử sau lùi một chỗ.
+- Số nguyên dùng `Integer`. Java tự đổi qua lại giữa `int` và `Integer`.
+
+**▸ XÓA KHI ĐANG DUYỆT**
+
+![Xóa xong các phần tử sau dồn lên nhưng i vẫn tăng](/content/MAT2505/C7/xoa-khi-duyet.svg)
+
+```java title="RemoveTrap.java"
+import java.util.ArrayList;
+import java.util.List;
+
+public class RemoveTrap {
+    public static void main(String[] args) {
+        ArrayList<Integer> a = new ArrayList<>(List.of(4, 6, 8, 3));
+        for (int i = 0; i < a.size(); i++) {
+            if (a.get(i) % 2 == 0) {
+                a.remove(i);              // các phần tử sau dồn lên, bị bỏ sót
+            }
+        }
+        System.out.println("duyệt xuôi:  " + a);
+
+        ArrayList<Integer> b = new ArrayList<>(List.of(4, 6, 8, 3));
+        for (int i = b.size() - 1; i >= 0; i--) {
+            if (b.get(i) % 2 == 0) {
+                b.remove(i);
+            }
+        }
+        System.out.println("duyệt ngược: " + b);
+    }
+}
+```
+```output
+duyệt xuôi:  [6, 3]
+duyệt ngược: [3]
+```
+
+Cách khác gọn nhất: `a.removeIf(x -> x % 2 == 0);`.
+
+**▸ ⚠️ LƯU Ý**
+
+- `ArrayList<int>` không dịch được. Phải là `ArrayList<Integer>`.
+- Với `ArrayList<Integer>`, `remove(3)` xóa ở **vị trí** 3. Xóa **giá trị** 3 phải viết `remove(Integer.valueOf(3))`.
+- Xóa trong vòng `for each` gây lỗi `ConcurrentModificationException`.
+- So sánh hai `Integer` bằng `equals`, không dùng `==`.

@@ -1,0 +1,142 @@
+---
+title: "2. Các kiểu cơ bản"
+author: "Trần Đăng Quang Minh"
+description: "Tám kiểu cơ bản của Java với kích thước và khoảng giá trị, tràn số, hậu tố L và f, đổi kiểu tự động và ép kiểu."
+---
+
+**▸ TÁM KIỂU CƠ BẢN**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kiểu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kích thước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khoảng giá trị</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`byte`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8 bit</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−128 đến 127</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`100`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`short`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">16 bit</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−32768 đến 32767</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`20000`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`int`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">32 bit</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khoảng ±2.1 tỷ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`42`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`long`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">64 bit</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khoảng ±9.2 tỷ tỷ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`42L`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`float`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">32 bit</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khoảng 7 chữ số đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`2.5f`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`double`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">64 bit</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khoảng 15 chữ số đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`2.5`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`char`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">16 bit</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một ký tự</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`'A'`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`boolean`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">máy ảo tự chọn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`true`, `false`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`true`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Thường dùng `int` cho số nguyên, `double` cho số thực.
+
+```java title="Types.java"
+public class Types {
+    public static void main(String[] args) {
+        System.out.println("byte:  " + Byte.MIN_VALUE + " đến " + Byte.MAX_VALUE);
+        System.out.println("short: " + Short.MIN_VALUE + " đến " + Short.MAX_VALUE);
+        System.out.println("int:   " + Integer.MIN_VALUE + " đến " + Integer.MAX_VALUE);
+        System.out.println("long:  " + Long.MIN_VALUE + " đến " + Long.MAX_VALUE);
+
+        int big = 2147483647;
+        System.out.println("tràn số: " + (big + 1));
+
+        long population = 8_000_000_000L;     // cần chữ L
+        float f = 0.5f;                       // cần chữ f
+        char c = 'A';
+        boolean ok = true;
+        System.out.println(population + " " + f + " " + c + " " + (int) c + " " + ok);
+        System.out.println(0.1 + 0.2);
+    }
+}
+```
+```output
+byte:  -128 đến 127
+short: -32768 đến 32767
+int:   -2147483648 đến 2147483647
+long:  -9223372036854775808 đến 9223372036854775807
+tràn số: -2147483648
+8000000000 0.5 A 65 true
+0.30000000000000004
+```
+
+**▸ TRÀN SỐ**
+
+`int` lớn nhất là 2147483647. Cộng thêm 1 thì quay về số nhỏ nhất, **không báo lỗi**. Tính số lớn (giai thừa, tổng dài) thì dùng `long`.
+
+**▸ SỐ THỰC KHÔNG CHÍNH XÁC TUYỆT ĐỐI**
+
+`0.1 + 0.2` ra `0.30000000000000004`, vì 0.1 không viết đúng được trong hệ hai. Vì vậy không so sánh hai số thực bằng `==`, mà xem chúng **gần nhau** chưa: `Math.abs(a - b) < 1e-9`.
+
+**▸ ĐỔI KIỂU**
+
+![Theo chiều mũi tên thì tự đổi, ngược lại phải ép kiểu](/content/MAT2505/C2/doi-kieu.svg)
+
+```java title="FloatError2.java"
+public class FloatError2 {
+    public static void main(String[] args) {
+        float b = 0.5;
+        int n = 3.7;
+    }
+}
+```
+```output
+FloatError2.java:3: error: incompatible types: possible lossy conversion from double to float
+        float b = 0.5;
+                  ^
+FloatError2.java:4: error: incompatible types: possible lossy conversion from double to int
+        int n = 3.7;
+                ^
+2 errors
+```
+
+- `0.5` là `double`. Muốn là `float` phải viết `0.5f`.
+- `3.7` không tự thành `int`. Phải ép: `(int) 3.7`, được 3.
+- Số nguyên viết thẳng trong mã là `int`. Số 8000000000 quá lớn, phải viết `8000000000L`.
+
+**▸ ⚠️ LƯU Ý**
+
+- `(int)` **cắt** phần lẻ, không làm tròn. Làm tròn dùng `Math.round`.
+- `char` cũng là số: `'A'` có mã 65, `'A' + 1` là 66.
+- `String` không phải kiểu cơ bản mà là lớp, nên viết hoa chữ S.

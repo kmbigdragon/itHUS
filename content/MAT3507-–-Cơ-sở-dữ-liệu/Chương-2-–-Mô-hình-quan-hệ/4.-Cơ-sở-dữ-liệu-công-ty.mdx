@@ -1,0 +1,221 @@
+---
+title: "4. Cơ sở dữ liệu công ty"
+author: "Trần Đăng Quang Minh"
+description: "Lược đồ sáu bảng dùng làm ví dụ xuyên suốt môn học, ý nghĩa từng bảng, khóa ngoại và toàn bộ dữ liệu mẫu."
+---
+
+**▸ YÊU CẦU**
+
+- Công ty chia thành các **phòng ban**. Mỗi phòng có tên, mã số, một trưởng phòng, ngày nhận chức, và có thể có nhiều trụ sở.
+- Mỗi phòng quản lý một số **dự án**. Dự án có tên, mã số, địa điểm.
+- **Nhân viên** thuộc một phòng, có một người giám sát, tham gia nhiều dự án. Cần lưu số giờ làm mỗi tuần cho từng dự án.
+- Lưu **thân nhân** của nhân viên để làm bảo hiểm.
+
+**▸ LƯỢC ĐỒ**
+
+![Sáu bảng và các khóa ngoại](/content/MAT3507/C2/luoc-do-cong-ty.svg)
+
+**▸ DỮ LIỆU**
+
+Lương tính bằng nghìn đồng.
+
+```sql
+SELECT * FROM PHONGBAN;
+SELECT * FROM NHANVIEN ORDER BY MaNV;
+```
+
+```output
+ mapb |   tenpb    | trphong | ngnhanchuc
+------+------------+---------+------------
+    1 | Quản lý    | 101     | 2001-06-19
+    4 | Điều hành  | 106     | 2015-01-01
+    5 | Nghiên cứu | 102     | 2008-05-22
+(3 rows)
+
+ manv |   ho   |  ten  |  ngaysinh  | gioitinh |           diachi           | luong | magsat | mapb
+------+--------+-------+------------+----------+----------------------------+-------+--------+------
+ 101  | Phạm   | Vinh  | 1967-11-10 | Nam      | 45 Lê Lợi, Quận 1          | 55000 | NULL   |    1
+ 102  | Nguyễn | Nghĩa | 1975-12-08 | Nam      | 12 Lý Thường Kiệt, Quận 10 | 40000 | 101    |    5
+ 103  | Trần   | Hùng  | 1985-01-09 | Nam      | 73 Lý Thường Kiệt, Quận 10 | 30000 | 102    |    5
+ 104  | Lê     | Nam   | 1982-09-15 | Nam      | 97 Quang Trung, Gò Vấp     | 38000 | 102    |    5
+ 105  | Đỗ     | Anh   | 1992-07-31 | Nữ       | 56 Võ Văn Tần, Quận 3      | 25000 | 102    |    5
+ 106  | Vũ     | Hằng  | 1971-06-20 | Nữ       | 29 Hai Bà Trưng, Quận 3    | 43000 | 101    |    4
+ 107  | Bùi    | Vương | 1988-01-19 | Nữ       | 33 Nguyễn Trãi, Quận 1     | 25000 | 106    |    4
+ 108  | Hồ     | Quang | 1989-03-29 | Nam      | 98 Trần Phú, Quận 5        | 25000 | 106    |    4
+(8 rows)
+```
+
+```sql
+SELECT * FROM DUAN;
+SELECT * FROM THAMGIA ORDER BY MaNV, MaDA;
+```
+
+```output
+ mada |    tenda    |  diadiem  | phongql
+------+-------------+-----------+---------
+    1 | Sản phẩm X  | Tân Bình  |       5
+    2 | Sản phẩm Y  | Thủ Đức   |       5
+    3 | Sản phẩm Z  | Phú Nhuận |       5
+   10 | Tin học hóa | Gò Vấp    |       4
+   20 | Tái tổ chức | Phú Nhuận |       1
+   30 | Phúc lợi    | Gò Vấp    |       4
+(6 rows)
+
+ manv | mada | sogio
+------+------+-------
+ 101  |   20 |  NULL
+ 102  |    2 |  10.0
+ 102  |    3 |  10.0
+ 102  |   10 |  10.0
+ 102  |   20 |  10.0
+ 103  |    1 |  32.5
+ 103  |    2 |   7.5
+ 104  |    3 |  40.0
+ 105  |    1 |  20.0
+ 105  |    2 |  20.0
+ 106  |   20 |  15.0
+ 106  |   30 |  20.0
+ 107  |   10 |  10.0
+ 107  |   30 |  30.0
+ 108  |   10 |  35.0
+ 108  |   30 |   5.0
+(16 rows)
+```
+
+```sql
+SELECT * FROM TRUSO_PHONG;
+SELECT * FROM THANNHAN;
+```
+
+```output
+ mapb |   truso
+------+-----------
+    1 | Phú Nhuận
+    4 | Gò Vấp
+    5 | Tân Bình
+    5 | Thủ Đức
+    5 | Phú Nhuận
+(5 rows)
+
+ manv | tentn | gioitinh |  ngaysinh  | quanhe
+------+-------+----------+------------+--------
+ 102  | Anh   | Nữ       | 2006-04-05 | con
+ 102  | Thế   | Nam      | 2003-10-25 | con
+ 102  | Lan   | Nữ       | 1978-05-03 | vợ
+ 106  | An    | Nam      | 1970-02-28 | chồng
+ 103  | Minh  | Nam      | 2018-01-04 | con
+ 103  | Anh   | Nữ       | 2020-12-30 | con
+(6 rows)
+```
+
+**▸ ĐỌC THỬ DỮ LIỆU**
+
+- Vinh (101) là người đứng đầu, `MaGSat` là `NULL`.
+- Nghĩa (102) là trưởng phòng Nghiên cứu, giám sát 103, 104, 105.
+- Hằng (106) là trưởng phòng Điều hành, giám sát 107, 108.
+- Vinh tham gia dự án 20 nhưng chưa khai số giờ: `SoGio` là `NULL`.
+
+**▸ TẠO CƠ SỞ DỮ LIỆU NÀY**
+
+Toàn bộ lệnh tạo bảng và nạp dữ liệu, chép về chạy được ngay:
+
+```sql title="congty.sql"
+-- CSDL công ty. Lương tính bằng nghìn đồng.
+CREATE TABLE PHONGBAN (
+    MaPB       INT PRIMARY KEY,
+    TenPB      VARCHAR(30) NOT NULL UNIQUE,
+    TrPhong    CHAR(3),
+    NgNhanChuc DATE
+);
+
+CREATE TABLE NHANVIEN (
+    MaNV     CHAR(3) PRIMARY KEY,
+    Ho       VARCHAR(20) NOT NULL,
+    Ten      VARCHAR(20) NOT NULL,
+    NgaySinh DATE,
+    GioiTinh CHAR(3) CHECK (GioiTinh IN ('Nam', 'Nữ')),
+    DiaChi   VARCHAR(40),
+    Luong    INT CHECK (Luong > 0),
+    MaGSat   CHAR(3) REFERENCES NHANVIEN (MaNV),
+    MaPB     INT REFERENCES PHONGBAN (MaPB)
+);
+
+CREATE TABLE TRUSO_PHONG (
+    MaPB  INT REFERENCES PHONGBAN (MaPB),
+    TruSo VARCHAR(20),
+    PRIMARY KEY (MaPB, TruSo)
+);
+
+CREATE TABLE DUAN (
+    MaDA    INT PRIMARY KEY,
+    TenDA   VARCHAR(30) NOT NULL UNIQUE,
+    DiaDiem VARCHAR(20),
+    PhongQL INT REFERENCES PHONGBAN (MaPB)
+);
+
+CREATE TABLE THAMGIA (
+    MaNV  CHAR(3) REFERENCES NHANVIEN (MaNV),
+    MaDA  INT REFERENCES DUAN (MaDA),
+    SoGio NUMERIC(4, 1),
+    PRIMARY KEY (MaNV, MaDA)
+);
+
+CREATE TABLE THANNHAN (
+    MaNV     CHAR(3) REFERENCES NHANVIEN (MaNV),
+    TenTN    VARCHAR(20),
+    GioiTinh CHAR(3),
+    NgaySinh DATE,
+    QuanHe   VARCHAR(10),
+    PRIMARY KEY (MaNV, TenTN)
+);
+
+INSERT INTO PHONGBAN VALUES
+    (1, 'Quản lý', NULL, NULL),
+    (4, 'Điều hành', NULL, NULL),
+    (5, 'Nghiên cứu', NULL, NULL);
+
+INSERT INTO NHANVIEN VALUES
+    ('101', 'Phạm',   'Vinh',  '1967-11-10', 'Nam', '45 Lê Lợi, Quận 1',         55000, NULL,  1),
+    ('102', 'Nguyễn', 'Nghĩa', '1975-12-08', 'Nam', '12 Lý Thường Kiệt, Quận 10', 40000, '101', 5),
+    ('106', 'Vũ',     'Hằng',  '1971-06-20', 'Nữ',  '29 Hai Bà Trưng, Quận 3',   43000, '101', 4),
+    ('103', 'Trần',   'Hùng',  '1985-01-09', 'Nam', '73 Lý Thường Kiệt, Quận 10', 30000, '102', 5),
+    ('104', 'Lê',     'Nam',   '1982-09-15', 'Nam', '97 Quang Trung, Gò Vấp',    38000, '102', 5),
+    ('105', 'Đỗ',     'Anh',   '1992-07-31', 'Nữ',  '56 Võ Văn Tần, Quận 3',     25000, '102', 5),
+    ('107', 'Bùi',    'Vương', '1988-01-19', 'Nữ',  '33 Nguyễn Trãi, Quận 1',    25000, '106', 4),
+    ('108', 'Hồ',     'Quang', '1989-03-29', 'Nam', '98 Trần Phú, Quận 5',       25000, '106', 4);
+
+UPDATE PHONGBAN SET TrPhong = '101', NgNhanChuc = '2001-06-19' WHERE MaPB = 1;
+UPDATE PHONGBAN SET TrPhong = '106', NgNhanChuc = '2015-01-01' WHERE MaPB = 4;
+UPDATE PHONGBAN SET TrPhong = '102', NgNhanChuc = '2008-05-22' WHERE MaPB = 5;
+ALTER TABLE PHONGBAN ADD FOREIGN KEY (TrPhong) REFERENCES NHANVIEN (MaNV);
+
+INSERT INTO TRUSO_PHONG VALUES
+    (1, 'Phú Nhuận'), (4, 'Gò Vấp'), (5, 'Tân Bình'), (5, 'Thủ Đức'), (5, 'Phú Nhuận');
+
+INSERT INTO DUAN VALUES
+    (1,  'Sản phẩm X',   'Tân Bình',  5),
+    (2,  'Sản phẩm Y',   'Thủ Đức',   5),
+    (3,  'Sản phẩm Z',   'Phú Nhuận', 5),
+    (10, 'Tin học hóa',  'Gò Vấp',    4),
+    (20, 'Tái tổ chức',  'Phú Nhuận', 1),
+    (30, 'Phúc lợi',     'Gò Vấp',    4);
+
+INSERT INTO THAMGIA VALUES
+    ('103', 1, 32.5), ('103', 2, 7.5), ('104', 3, 40), ('105', 1, 20), ('105', 2, 20),
+    ('102', 2, 10), ('102', 3, 10), ('102', 10, 10), ('102', 20, 10),
+    ('107', 30, 30), ('107', 10, 10), ('108', 10, 35), ('108', 30, 5),
+    ('106', 30, 20), ('106', 20, 15), ('101', 20, NULL);
+
+INSERT INTO THANNHAN VALUES
+    ('102', 'Anh',  'Nữ',  '2006-04-05', 'con'),
+    ('102', 'Thế',  'Nam', '2003-10-25', 'con'),
+    ('102', 'Lan',  'Nữ',  '1978-05-03', 'vợ'),
+    ('106', 'An',   'Nam', '1970-02-28', 'chồng'),
+    ('103', 'Minh', 'Nam', '2018-01-04', 'con'),
+    ('103', 'Anh',  'Nữ',  '2020-12-30', 'con');
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- NHANVIEN trỏ tới PHONGBAN, PHONGBAN lại trỏ tới NHANVIEN: **khóa ngoại vòng tròn**. Phải tạo một bảng trước, thêm khóa ngoại sau bằng `ALTER TABLE`, và nạp trưởng phòng sau khi đã có nhân viên.
+- PostgreSQL đổi tên bảng, tên cột thành chữ thường khi in ra. `MaNV` và `manv` là một.

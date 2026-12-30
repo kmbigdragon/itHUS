@@ -1,0 +1,51 @@
+---
+title: "9. Laplace trong nửa mặt phẳng"
+author: "Trần Đăng Quang Minh"
+description: "Dùng biến đổi Fourier theo x, công thức Poisson cho nửa mặt phẳng và ý nghĩa góc nhìn."
+---
+
+**▸ TÌM NGHIỆM**
+
+$u_{xx} + u_{yy} = 0$, $y > 0$, $u(x, 0) = f(x)$, $u$ bị chặn.
+
+- **Bước 1:** Biến đổi theo $x$: $\hat{u}_{yy} = \xi^{2}\hat{u}$.
+- **Bước 2:** $\hat{u} = A(\xi)e^{|\xi|y} + B(\xi)e^{-|\xi|y}$. Bị chặn khi $y \to \infty$ nên $A = 0$.
+- **Bước 3:** $\hat{u} = \hat{f}(\xi)e^{-y|\xi|}$. Theo bảng, $e^{-y|\xi|}$ là biến đổi của $\dfrac{y}{\pi(x^{2} + y^{2})}$.
+
+<Formula title="Công thức Poisson cho nửa mặt phẳng">
+
+$$
+u(x, y) = \frac{y}{\pi}\int_{-\infty}^{\infty}\frac{f(s)}{(x - s)^{2} + y^{2}}\,ds
+$$
+
+</Formula>
+
+Hàm trọng số dương, tổng bằng 1. $u$ lại là một phép lấy trung bình của $f$.
+
+**▸ VÍ DỤ 1: GÓC NHÌN**
+
+$f = \chi_{[-1, 1]}$:
+
+$$
+u = \frac{1}{\pi}\left[\arctan\frac{x + 1}{y} - \arctan\frac{x - 1}{y}\right] = \frac{\varphi}{\pi}
+$$
+
+$\varphi$ là góc nhìn đoạn $[-1, 1]$ từ điểm $(x, y)$.
+
+![Góc nhìn không đổi trên cung tròn đi qua hai đầu đoạn](/content/MAT3365/C8/nua-mat-phang.svg)
+
+**▸ VÍ DỤ 2**
+
+- $f = \cos ax$: $u = e^{-|a|y}\cos ax$.
+- $f = \dfrac{1}{1 + x^{2}}$: $\hat{f} = \pi e^{-|\xi|}$, $\hat{u} = \pi e^{-(1 + y)|\xi|}$, vậy $u = \dfrac{1 + y}{x^{2} + (1 + y)^{2}}$.
+
+**▸ GÓC PHẦN TƯ**
+
+$x > 0$, $y > 0$, $u(x, 0) = f(x)$, thêm điều kiện trên $x = 0$: thác triển $f$ lẻ (nếu $u(0, y) = 0$) hoặc chẵn (nếu $u_{x}(0, y) = 0$) rồi dùng công thức.
+
+**Ví dụ 3:** $u(0, y) = 0$, $u(x, 0) = 1$: $f^{*}$ là hàm dấu, $u = \dfrac{2}{\pi}\arctan\dfrac{x}{y}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Không có điều kiện bị chặn thì $u + Cy$ cũng là nghiệm.
+- $e^{-y|\xi|}$ có **trị tuyệt đối**. Viết $e^{-y\xi}$ thì vô hạn khi $\xi \to -\infty$.

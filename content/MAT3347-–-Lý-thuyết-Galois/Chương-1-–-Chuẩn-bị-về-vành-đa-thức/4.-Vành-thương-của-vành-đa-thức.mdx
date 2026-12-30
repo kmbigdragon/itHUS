@@ -1,0 +1,81 @@
+---
+title: "4. Vành thương của vành đa thức"
+author: "Trần Đăng Quang Minh"
+description: "Vành thương theo một đa thức, là trường khi đa thức bất khả quy, cách tính cộng nhân trong đó và xây trường bốn phần tử."
+---
+
+**▸ CÁC PHẦN TỬ**
+
+$f \in F[x]$ bậc $n$. Trong $F[x]/(f)$, mỗi đa thức được thay bằng **phần dư** khi chia cho $f$. Vì vậy mỗi phần tử viết duy nhất dạng
+
+$$
+c_{0} + c_{1}\alpha + \dots + c_{n-1}\alpha^{n-1}, \qquad \alpha = \bar{x}
+$$
+
+và $f(\alpha) = 0$. Đây là không gian vectơ $n$ chiều trên $F$.
+
+<Formula title="Định lý">
+
+$F[x]/(f)$ là trường khi và chỉ khi $f$ bất khả quy trên $F$.
+
+</Formula>
+
+**Chứng minh.** $f$ bất khả quy, $g \not\equiv 0$ thì $\gcd(f, g) = 1$, nên $sg + tf = 1$, tức $\bar{s}\bar{g} = 1$: có nghịch đảo. Ngược lại $f = gh$ thì $\bar{g}\bar{h} = 0$ mà cả hai khác 0: không phải trường.
+
+**▸ VÍ DỤ 1: SỐ PHỨC**
+
+$\mathbb{R}[x]/(x^{2} + 1)$: $\alpha^{2} = -1$. Phần tử $a + b\alpha$ nhân đúng như số phức. Đây chính là $\mathbb{C}$.
+
+**▸ VÍ DỤ 2: TRƯỜNG BỐN PHẦN TỬ**
+
+$x^{2} + x + 1$ không có nghiệm trong $\mathbb{F}_{2}$ nên bất khả quy. Trường $\mathbb{F}_{2}[x]/(x^{2} + x + 1)$ gồm $0, 1, \alpha, \alpha + 1$, với $\alpha^{2} = \alpha + 1$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\times$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$1$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\alpha$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\alpha + 1$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\alpha$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\alpha + 1$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\alpha$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\alpha$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\alpha + 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\alpha + 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\alpha + 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\alpha$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Ví dụ $\alpha(\alpha + 1) = \alpha^{2} + \alpha = (\alpha + 1) + \alpha = 1$.
+
+**▸ MỌI ĐA THỨC ĐỀU CÓ NGHIỆM Ở ĐÂU ĐÓ**
+
+<Formula title="Định lý Kronecker">
+
+Với $f \in F[x]$ bậc $\ge 1$, có một trường $E \supseteq F$ chứa nghiệm của $f$.
+
+</Formula>
+
+Lấy một nhân tử bất khả quy $p$ của $f$, đặt $E = F[x]/(p)$. Khi đó $\bar{x}$ là nghiệm. Ta không cần biết trước nghiệm, mà **dựng ra** trường chứa nó.
+
+**▸ ⚠️ LƯU Ý**
+
+- Tính trong vành thương: cứ gặp $\alpha^{n}$ thì thay bằng biểu thức bậc thấp hơn từ $f(\alpha) = 0$.
+- $\mathbb{F}_{2}[x]/(x^{2} + 1)$ **không** phải trường, vì $x^{2} + 1 = (x + 1)^{2}$.

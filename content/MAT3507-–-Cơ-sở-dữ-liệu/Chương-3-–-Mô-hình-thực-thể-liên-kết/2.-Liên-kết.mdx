@@ -1,0 +1,76 @@
+---
+title: "2. Liên kết"
+author: "Trần Đăng Quang Minh"
+description: "Kiểu liên kết, bậc, vai trò, tỉ số lực lượng một một, một nhiều, nhiều nhiều, ràng buộc tham gia và thuộc tính của liên kết."
+---
+
+**▸ KIỂU LIÊN KẾT**
+
+**Liên kết** nối các thực thể với nhau. Ví dụ Hùng **làm việc ở** phòng Nghiên cứu. **Kiểu liên kết** vẽ bằng hình thoi. Động từ trong yêu cầu thường là liên kết.
+
+**Bậc của liên kết:** số kiểu thực thể tham gia.
+
+- Bậc 1 (đệ quy): NHANVIEN giám sát NHANVIEN.
+- Bậc 2: NHANVIEN làm việc ở PHONGBAN. Hay gặp nhất.
+- Bậc 3: NHACUNGCAP cung cấp LINHKIEN cho DUAN.
+
+**Vai trò:** với liên kết đệ quy phải ghi rõ ai làm gì: một bên là người giám sát, một bên là người bị giám sát.
+
+**▸ TỈ SỐ LỰC LƯỢNG**
+
+Một thực thể bên này nối với **tối đa** bao nhiêu thực thể bên kia.
+
+![Ba loại tỉ số](/content/MAT3507/C3/luc-luong.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Loại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách đọc</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1 : 1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">QUANLY</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một người quản lý tối đa một phòng, một phòng có tối đa một trưởng phòng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1 : N</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">LAMVIEC</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một phòng nhiều nhân viên, một nhân viên tối đa một phòng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">M : N</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">THAMGIA</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một nhân viên nhiều dự án, một dự án nhiều nhân viên</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CÁCH XÁC ĐỊNH**
+
+- **Bước 1:** Lấy **một** nhân viên. Người đó làm ở tối đa mấy phòng? Một. Ghi 1 ở phía PHONGBAN.
+- **Bước 2:** Lấy **một** phòng. Phòng đó có tối đa mấy nhân viên? Nhiều. Ghi N ở phía NHANVIEN.
+
+**▸ RÀNG BUỘC THAM GIA**
+
+- **Toàn phần** (nét đôi): mọi thực thể đều phải tham gia. Phòng nào cũng phải có trưởng phòng.
+- **Một phần** (nét đơn): có thể không tham gia. Không phải nhân viên nào cũng là trưởng phòng.
+
+Ghi chính xác hơn bằng cặp **(min, max)**: PHONGBAN tham gia QUANLY với (1, 1), NHANVIEN tham gia QUANLY với (0, 1).
+
+**▸ THUỘC TÍNH CỦA LIÊN KẾT**
+
+`SoGio` không thuộc nhân viên, cũng không thuộc dự án, mà thuộc **cặp** (nhân viên, dự án). Vẽ gắn vào hình thoi.
+
+Với liên kết 1 : N, thuộc tính của liên kết có thể chuyển sang thực thể phía N. Với M : N thì không chuyển được.
+
+**▸ ⚠️ LƯU Ý**
+
+- Tỉ số lực lượng là **tối đa** theo quy định, không phải số đang có trong dữ liệu.
+- Số ghi ở phía nào thì đọc cho phía đó: chữ N cạnh NHANVIEN nghĩa là một phòng có N nhân viên.
+- Đừng vẽ khóa ngoại thành thuộc tính. Trong ER, NHANVIEN không có thuộc tính `MaPB`, chỉ có liên kết LAMVIEC.

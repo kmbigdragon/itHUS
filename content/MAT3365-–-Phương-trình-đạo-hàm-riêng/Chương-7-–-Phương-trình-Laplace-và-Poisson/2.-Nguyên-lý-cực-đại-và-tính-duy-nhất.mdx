@@ -1,0 +1,59 @@
+---
+title: "2. Nguyên lý cực đại và tính duy nhất"
+author: "Trần Đăng Quang Minh"
+description: "Hàm điều hòa đạt lớn nhất và nhỏ nhất trên biên, hệ quả duy nhất nghiệm, trường hợp miền ngoài hình cầu."
+---
+
+**▸ NGUYÊN LÝ CỰC ĐẠI**
+
+<Formula title="Nguyên lý cực đại">
+
+$D$ bị chặn, $u$ điều hòa trong $D$ và liên tục tới biên:
+
+$$
+\min_{\partial D}u \le u(x, y) \le \max_{\partial D}u
+$$
+
+Nếu $D$ liên thông và $u$ đạt lớn nhất tại một điểm **bên trong** thì $u$ là hằng số.
+
+</Formula>
+
+**Vì sao:** nếu $P$ ở trong là chỗ lớn nhất thì trung bình quanh $P$ bằng đúng số lớn nhất, nên mọi điểm xung quanh cũng bằng nó. Lan ra khắp miền.
+
+**Ý nghĩa:** khi ổn định và không có nguồn, chỗ nóng nhất phải ở trên biên.
+
+**▸ DUY NHẤT CHO DIRICHLET**
+
+$\Delta u = f$ trong $D$, $u = \varphi$ trên $\partial D$ có nhiều nhất một nghiệm.
+
+- **Bước 1:** $w = u_{1} - u_{2}$ có $\Delta w = 0$, $w = 0$ trên biên.
+- **Bước 2:** Nguyên lý cực đại: $0 \le w \le 0$.
+- **Bước 3:** $w = 0$.
+
+**Phụ thuộc liên tục:** hai dữ kiện biên lệch nhau không quá $\varepsilon$ thì hai nghiệm lệch nhau không quá $\varepsilon$.
+
+**▸ MIỀN KHÔNG BỊ CHẶN**
+
+Ngoài hình cầu đơn vị trong không gian: $\Delta u = f$, $u = \varphi$ khi $r = 1$. Không thêm gì thì **không** duy nhất: $1 - \dfrac{1}{r}$ điều hòa và bằng 0 trên biên.
+
+Thêm điều kiện $u \to 0$ khi $r \to \infty$ thì duy nhất:
+
+- **Bước 1:** $w$ là hiệu hai nghiệm: $\Delta w = 0$, $w = 0$ khi $r = 1$, $w \to 0$ ở vô cùng.
+- **Bước 2:** Lấy điểm $P$ bất kỳ và $\varepsilon > 0$. Chọn $R > |P|$ sao cho $|w| \le \varepsilon$ khi $r \ge R$.
+- **Bước 3:** Trong miền $1 < r < R$, biên gồm hai mặt cầu, trên đó $|w| \le \varepsilon$. Nguyên lý cực đại: $|w(P)| \le \varepsilon$.
+- **Bước 4:** $\varepsilon$ tùy ý nên $w(P) = 0$.
+
+**▸ DUY NHẤT CHO NEUMANN: NĂNG LƯỢNG**
+
+$\Delta w = 0$ trong $D$, $\partial_{\nu}w = 0$ trên $\partial D$:
+
+$$
+\iint_{D}(w_{x}^{2} + w_{y}^{2})\,dx\,dy = \oint_{\partial D}w\,\partial_{\nu}w\,ds - \iint_{D}w\,\Delta w\,dx\,dy = 0
+$$
+
+Vậy $w_{x} = w_{y} = 0$, $w$ là **hằng số**. Hai nghiệm Neumann sai khác nhau một hằng số.
+
+**▸ ⚠️ LƯU Ý**
+
+- Nguyên lý cực đại dạng này cho $\Delta u = 0$. Với $\Delta u = 1$, bên trong có thể **nhỏ** hơn trên biên.
+- Miền không bị chặn phải nói rõ điều kiện ở vô cùng.

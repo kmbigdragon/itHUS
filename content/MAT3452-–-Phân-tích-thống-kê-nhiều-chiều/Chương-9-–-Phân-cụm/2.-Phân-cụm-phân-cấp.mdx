@@ -1,0 +1,257 @@
+---
+title: "2. Phân cụm phân cấp"
+author: "Trần Đăng Quang Minh"
+description: "Phương pháp kết nối đơn, kết nối đầy đủ, kết nối trung bình, vẽ cây phân cấp và chọn số cụm, ví dụ năm đối tượng từng bước."
+---
+
+**▸ Ý TƯỞNG**
+
+Bắt đầu mỗi đối tượng là một cụm. Mỗi bước gộp **hai cụm gần nhau nhất**. Lặp lại tới khi còn một cụm.
+
+**▸ KHOẢNG CÁCH GIỮA HAI CỤM**
+
+<Formula title="Ba cách nối">
+
+$$
+\begin{aligned}
+\text{single:} \quad & d_{(UV)W} = \min(d_{UW}, d_{VW}) \\
+\text{complete:} \quad & d_{(UV)W} = \max(d_{UW}, d_{VW}) \\
+\text{average:} \quad & d_{(UV)W} = \frac{1}{N_{UV}N_{W}} \sum_{i \in UV} \sum_{k \in W} d_{ik}
+\end{aligned}
+$$
+
+</Formula>
+
+- **Kết nối đơn** (single): hai phần tử gần nhất.
+- **Kết nối đầy đủ** (complete): hai phần tử xa nhất.
+- **Kết nối trung bình** (average): trung bình mọi cặp.
+
+**▸ VÍ DỤ VỚI KẾT NỐI ĐƠN**
+
+Ma trận khoảng cách của 5 đối tượng:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">1</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">2</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">3</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">4</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">5</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">11</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**2**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+- **Bước 1:** Nhỏ nhất là $d_{53} = 2$. Gộp thành (35). Tính lại:
+  - $d_{(35)1} = \min(3, 11) = 3$
+  - $d_{(35)2} = \min(7, 10) = 7$
+  - $d_{(35)4} = \min(9, 8) = 8$
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">(35)</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">1</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">2</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">4</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">(35)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**3**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+- **Bước 2:** Nhỏ nhất là 3. Gộp thành (135). $d_{(135)2} = \min(7, 9) = 7$, $d_{(135)4} = \min(8, 6) = 6$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">(135)</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">2</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">4</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">(135)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**5**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+- **Bước 3:** Nhỏ nhất là 5. Gộp thành (24). $d_{(135)(24)} = \min(7, 6) = 6$.
+- **Bước 4:** Gộp tất cả ở mức 6.
+
+```python title="ket_noi.py"
+import numpy as np
+
+D = np.array([[0, 9, 3, 6, 11], [9, 0, 7, 5, 10], [3, 7, 0, 9, 2], [6, 5, 9, 0, 8], [11, 10, 2, 8, 0]])
+for ten, gop in (("đơn", min), ("đầy đủ", max)):
+    print("kết nối", ten)
+    cum = [[i] for i in range(5)]
+    while len(cum) > 1:
+        kc = lambda a, b: gop(D[i, j] for i in a for j in b)
+        d, i, j = min((kc(cum[i], cum[j]), i, j) for i in range(len(cum)) for j in range(i))
+        moi = sorted(cum[i] + cum[j])
+        cum = [c for t, c in enumerate(cum) if t not in (i, j)] + [moi]
+        print(f"  mức {d:2d}: gộp thành {[t + 1 for t in moi]}")
+```
+```output
+kết nối đơn
+  mức  2: gộp thành [3, 5]
+  mức  3: gộp thành [1, 3, 5]
+  mức  5: gộp thành [2, 4]
+  mức  6: gộp thành [1, 2, 3, 4, 5]
+kết nối đầy đủ
+  mức  2: gộp thành [3, 5]
+  mức  5: gộp thành [2, 4]
+  mức  9: gộp thành [1, 2, 4]
+  mức 11: gộp thành [1, 2, 3, 4, 5]
+```
+
+**▸ CÂY PHÂN CẤP**
+
+Vẽ các lần gộp thành cây, chiều cao là mức gộp.
+
+![Cây của kết nối đơn và kết nối đầy đủ trên cùng dữ liệu](/content/MAT3452/C9/cay-phan-cap.svg)
+
+Hai cách cho kết quả khác nhau: kết nối đơn đưa đối tượng 1 vào cùng (3, 5), kết nối đầy đủ đưa 1 vào cùng (2, 4).
+
+**▸ CHỌN SỐ CỤM**
+
+Cắt ngang cây ở chỗ có **khoảng cách lớn** giữa hai lần gộp liên tiếp. Với kết nối đơn: các mức 2, 3, 5, 6. Khoảng lớn nhất là từ 3 lên 5. Cắt ở mức 4 được ba cụm: (135), 2, 4.
+
+**▸ SO SÁNH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ưu điểm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhược điểm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đơn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tìm được cụm hình dài, cong</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dễ bị xâu chuỗi: hai cụm dính nhau vì vài điểm ở giữa</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đầy đủ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cụm gọn, tròn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhạy với điểm lạ</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Trung bình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cân bằng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">kết quả đổi khi đổi thang đo</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Ward</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cụm đều nhau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thiên về cụm hình cầu, cỡ bằng nhau</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Trong R: `hclust(dist(X), method = "single")`, vẽ bằng `plot`, cắt bằng `cutree(h, k = 3)`.
+
+**▸ ⚠️ LƯU Ý**
+
+- Đã gộp thì **không tách ra** nữa. Gộp nhầm sớm thì sai tới cuối.
+- Thử vài cách nối và vài khoảng cách. Cụm thật thì cách nào cũng thấy.

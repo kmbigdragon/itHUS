@@ -1,0 +1,101 @@
+---
+title: "1. Nhóm, vành và trường"
+author: "Trần Đăng Quang Minh"
+description: "Nhắc lại nhóm, nhóm con chuẩn tắc, vành, iđêan, trường, đặc số của trường và trường con nguyên tố, những thứ dùng suốt môn học."
+---
+
+**▸ NHÓM**
+
+**Nhóm** là tập $G$ có một phép toán kết hợp, có đơn vị $1$, mọi phần tử có nghịch đảo.
+
+- **Cấp** của nhóm hữu hạn: số phần tử $|G|$.
+- **Định lý Lagrange:** $H$ là nhóm con của $G$ thì $|G| = |H| \cdot [G : H]$, với $[G : H]$ là chỉ số.
+- **Nhóm con chuẩn tắc** $H \trianglelefteq G$: $gHg^{-1} = H$ với mọi $g$. Khi đó có **nhóm thương** $G/H$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhóm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cấp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mô tả</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$C_{n}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xyclic, sinh bởi một phần tử</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$S_{n}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n!$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mọi hoán vị của $n$ phần tử</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$A_{n}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n!/2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hoán vị chẵn</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$V_{4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$C_{2} \times C_{2}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$D_{n}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đối xứng của đa giác đều $n$ cạnh</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ VÀNH VÀ TRƯỜNG**
+
+**Vành** có hai phép cộng và nhân. Trong môn này mọi vành đều giao hoán, có đơn vị $1$.
+
+![Các loại vành, càng vào trong càng nhiều tính chất](/content/MAT3347/C1/cau-truc.svg)
+
+**Trường** là vành mà mọi phần tử khác 0 đều có nghịch đảo: cộng, trừ, nhân, chia được.
+
+- $\mathbb{Q}, \mathbb{R}, \mathbb{C}$ là các trường vô hạn.
+- $\mathbb{F}_{p} = \mathbb{Z}/p$ với $p$ nguyên tố là trường có $p$ phần tử.
+
+**▸ IĐÊAN VÀ VÀNH THƯƠNG**
+
+**Iđêan** $I$ của vành $R$: nhóm con của phép cộng, và $ra \in I$ với mọi $r \in R$, $a \in I$. Khi đó có vành thương $R/I$.
+
+<Formula title="Khi nào vành thương là trường">
+
+$R/I$ là trường khi và chỉ khi $I$ là iđêan **cực đại**: $I \ne R$ và không có iđêan nào nằm hẳn giữa $I$ và $R$.
+
+</Formula>
+
+**▸ ĐẶC SỐ**
+
+**Đặc số** của trường $F$ là số nguyên dương nhỏ nhất $p$ mà $\underbrace{1 + \dots + 1}_{p} = 0$. Không có số nào như vậy thì đặc số là 0.
+
+- Đặc số là 0 hoặc số nguyên tố. Vì nếu $p = ab$ thì $(a \cdot 1)(b \cdot 1) = 0$, một trong hai phải bằng 0.
+- Đặc số 0: $F$ chứa $\mathbb{Q}$. Đặc số $p$: $F$ chứa $\mathbb{F}_{p}$.
+
+<Formula title="Trong trường đặc số p">
+
+$$
+(a + b)^{p} = a^{p} + b^{p}
+$$
+
+</Formula>
+
+Vì $\binom{p}{k}$ chia hết cho $p$ khi $0 < k < p$.
+
+**▸ ĐỒNG CẤU TRƯỜNG**
+
+Đồng cấu trường $\varphi: F \to E$ có hạt nhân là iđêan của $F$, mà trường chỉ có hai iđêan là $0$ và $F$. Do $\varphi(1) = 1 \ne 0$ nên hạt nhân bằng 0.
+
+**Mọi đồng cấu trường đều là đơn ánh.**
+
+**▸ ⚠️ LƯU Ý**
+
+- $\mathbb{Z}/n$ chỉ là trường khi $n$ nguyên tố. Trường 4 phần tử **không** phải $\mathbb{Z}/4$.
+- Đặc số $p$ không có nghĩa là hữu hạn: $\mathbb{F}_{p}(t)$ vô hạn.

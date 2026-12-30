@@ -1,0 +1,75 @@
+---
+title: "1. Thiết kế lớp tốt"
+author: "Trần Đăng Quang Minh"
+description: "Thế nào là chương trình tốt, chia lớp theo trách nhiệm, che giấu dữ liệu, và danh sách kiểm tra trước khi nộp bài."
+---
+
+**▸ CHƯƠNG TRÌNH TỐT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tiêu chí</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Câu hỏi kiểm tra</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mọi dữ liệu hợp lệ đều cho kết quả đúng?</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Dễ đọc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">người khác đọc có hiểu không?</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dễ sửa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đổi một yêu cầu phải sửa mấy chỗ?</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Dùng lại được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phần này dùng cho bài khác được không?</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hiệu quả</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dữ liệu lớn có chạy nổi không?</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Đúng** luôn đứng đầu. Chỉ tối ưu tốc độ khi đã đúng và thật sự chậm.
+
+**▸ LỚP TỐT**
+
+- **Một trách nhiệm**: lớp `Circle` lo hình tròn, không lo việc in báo cáo.
+- **Thuộc tính `private`**, phương thức cần cho bên ngoài thì `public`.
+- **Luôn hợp lệ**: hàm dựng và `set` không cho giá trị vô lý, ví dụ bán kính âm.
+- **Ít phương thức công khai**: bên ngoài biết càng ít thì sau này càng dễ sửa.
+- **Không lặp mã**: hai chỗ giống nhau thì tách thành phương thức.
+
+**▸ VÍ DỤ KIỂM TRA TRONG HÀM DỰNG**
+
+```java
+public Circle(double radius) {
+    if (radius <= 0) {
+        throw new IllegalArgumentException("bán kính phải dương: " + radius);
+    }
+    this.radius = radius;
+}
+```
+
+Báo lỗi ngay chỗ sai, thay vì để diện tích sai lan sang chỗ khác.
+
+**▸ TRƯỚC KHI NỘP BÀI**
+
+- **Bước 1:** Chạy với dữ liệu thường.
+- **Bước 2:** Chạy với dữ liệu ở **biên**: 0, 1, mảng rỗng, số âm.
+- **Bước 3:** Chạy với dữ liệu **sai**: chữ thay vì số.
+- **Bước 4:** Đọc lại, xóa mã thừa và các lệnh in thử.
+
+**▸ ⚠️ LƯU Ý**
+
+- Viết `get`, `set` cho mọi thuộc tính một cách máy móc thì `private` không còn tác dụng.
+- Lớp có tên kiểu `Manager`, `Utils` chứa đủ thứ thường là dấu hiệu cần chia nhỏ.

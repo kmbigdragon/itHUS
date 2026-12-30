@@ -1,0 +1,101 @@
+---
+title: "7. Chỉ mục và phân quyền"
+author: "Trần Đăng Quang Minh"
+description: "Chỉ mục B tree giúp tìm nhanh, khi nào nên tạo, xem kế hoạch bằng EXPLAIN, cấp và thu quyền bằng GRANT, REVOKE."
+---
+
+**▸ CHỈ MỤC**
+
+Không có chỉ mục, tìm một dòng phải đọc **cả bảng**. **Chỉ mục** giống mục lục của sách: cây đã sắp xếp, trỏ tới vị trí từng dòng.
+
+![Từ gốc tới lá chỉ vài bước](/content/MAT3507/C8/chi-muc.svg)
+
+**▸ THỬ TRÊN BẢNG LỚN**
+
+```sql
+CREATE TABLE DIEM AS
+SELECT i AS MaSV, (random() * 100)::INT AS Diem, 'Sinh viên ' || i AS Ten
+FROM generate_series(1, 200000) i;
+ANALYZE DIEM;
+
+EXPLAIN (COSTS OFF) SELECT * FROM DIEM WHERE MaSV = 12345;
+CREATE INDEX diem_masv ON DIEM (MaSV);
+EXPLAIN (COSTS OFF) SELECT * FROM DIEM WHERE MaSV = 12345;
+```
+
+```output
+        QUERY PLAN
+--------------------------
+ Seq Scan on diem
+   Filter: (masv = 12345)
+(2 rows)
+
+             QUERY PLAN
+------------------------------------
+ Index Scan using diem_masv on diem
+   Index Cond: (masv = 12345)
+(2 rows)
+```
+
+`EXPLAIN` in **kế hoạch** thực hiện. `Seq Scan` là đọc cả bảng, `Index Scan` là đi theo chỉ mục.
+
+**▸ KHI NÀO NÊN TẠO**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nên</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Không nên</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">cột hay dùng trong `WHERE`, `JOIN`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bảng nhỏ</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">cột nhiều giá trị khác nhau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cột ít giá trị như giới tính</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">khóa ngoại</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bảng ghi liên tục, ít đọc</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+- `PRIMARY KEY` và `UNIQUE` **tự có** chỉ mục. Khóa ngoại thì không (MySQL thì có).
+- Mỗi chỉ mục làm `INSERT`, `UPDATE`, `DELETE` chậm hơn vì phải sửa cả cây.
+- Chỉ mục nhiều cột `(a, b)` dùng được cho điều kiện trên `a`, hoặc trên cả `a` và `b`, hầu như không giúp điều kiện chỉ có `b`.
+
+**▸ PHÂN QUYỀN**
+
+```sql
+CREATE ROLE ithus_ketoan;
+GRANT SELECT ON NHANVIEN TO ithus_ketoan;
+GRANT UPDATE (Luong) ON NHANVIEN TO ithus_ketoan;
+SET ROLE ithus_ketoan;
+UPDATE NHANVIEN SET Luong = Luong + 100 WHERE MaNV = '103';
+UPDATE NHANVIEN SET MaPB = 1 WHERE MaNV = '103';
+SELECT * FROM DUAN;
+RESET ROLE;
+REVOKE ALL ON NHANVIEN FROM ithus_ketoan;
+DROP ROLE ithus_ketoan;
+```
+
+```output
+ERROR:  permission denied for table nhanvien
+ERROR:  permission denied for table duan
+```
+
+Kế toán chỉ sửa được cột lương, không đổi được phòng, không xem được dự án.
+
+- `GRANT quyền ON bảng TO ai`: cấp. Thêm `WITH GRANT OPTION` để người đó cấp tiếp được.
+- `REVOKE quyền ON bảng FROM ai`: thu lại.
+
+**▸ ⚠️ LƯU Ý**
+
+- Điều kiện như `Ten LIKE '%an'` hay `lower(Ten) = 'an'` không dùng được chỉ mục thường trên `Ten`.
+- Chỉ cấp **vừa đủ** quyền cần dùng. Chương trình web không nên chạy bằng tài khoản quản trị.

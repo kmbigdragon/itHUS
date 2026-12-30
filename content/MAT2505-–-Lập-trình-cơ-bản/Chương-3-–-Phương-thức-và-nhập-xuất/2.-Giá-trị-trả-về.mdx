@@ -1,0 +1,108 @@
+---
+title: "2. Giá trị trả về"
+author: "Trần Đăng Quang Minh"
+description: "Phương thức trả về giá trị bằng return, dùng kết quả trong biểu thức, Java truyền tham số bằng cách chép giá trị."
+---
+
+**▸ TRẢ VỀ GIÁ TRỊ**
+
+<Formula title="Phương thức trả về giá trị">
+
+`static kiểu_trả_về tên(tham số) { ... return biểu_thức; }`
+
+</Formula>
+
+```java title="Square3.java"
+public class Square3 {
+    static double square(double x) {
+        return x * x;
+    }
+
+    static double hypotenuse(double a, double b) {
+        return Math.sqrt(square(a) + square(b));
+    }
+
+    public static void main(String[] args) {
+        System.out.println(square(5));
+        System.out.println(square(1.5) + 1);
+        System.out.println(hypotenuse(3, 4));
+    }
+}
+```
+```output
+25.0
+3.25
+5.0
+```
+
+- `return` đưa giá trị ra và **kết thúc** phương thức ngay.
+- Lời gọi dùng được như một giá trị: `square(1.5) + 1`.
+- `hypotenuse` dùng lại `square`: ghép các phương thức nhỏ thành phương thức lớn.
+
+**▸ IN RA HAY TRẢ VỀ?**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">In ra</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trả về</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Khai báo</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`void`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`double`, `int`, …</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Dùng tiếp kết quả</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Kiểm thử</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phải nhìn màn hình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">so sánh được bằng mã</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Nên **trả về** kết quả, để `main` lo việc in.
+
+**▸ JAVA CHÉP GIÁ TRỊ**
+
+```java title="SquareChange.java"
+public class SquareChange {
+    static void printSquare(int x) {
+        System.out.println("trong hàm, lúc đầu: x = " + x);
+        x = x * x;
+        System.out.println("trong hàm, lúc sau: x = " + x);
+    }
+
+    public static void main(String[] args) {
+        int x = 5;
+        System.out.println("main, trước khi gọi: x = " + x);
+        printSquare(x);
+        System.out.println("main, sau khi gọi: x = " + x);
+    }
+}
+```
+```output
+main, trước khi gọi: x = 5
+trong hàm, lúc đầu: x = 5
+trong hàm, lúc sau: x = 25
+main, sau khi gọi: x = 5
+```
+
+![Biến x của phương thức là bản sao, sửa nó không đổi x của main](/content/MAT2505/C3/truyen-gia-tri.svg)
+
+Phương thức nhận **bản sao** của giá trị. Muốn đổi biến ở nơi gọi thì trả về rồi gán: `x = square(x);`.
+
+**▸ ⚠️ LƯU Ý**
+
+- Phương thức khác `void` thì **mọi** nhánh phải có `return`, nếu không trình dịch báo `missing return statement`.
+- Gọi `square(5);` mà không gán, không in thì kết quả mất.
+- `void` vẫn dùng được `return;` để thoát sớm.

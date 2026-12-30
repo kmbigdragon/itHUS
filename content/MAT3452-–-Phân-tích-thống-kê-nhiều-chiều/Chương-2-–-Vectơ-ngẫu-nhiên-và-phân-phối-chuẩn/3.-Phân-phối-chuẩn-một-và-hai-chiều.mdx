@@ -1,0 +1,63 @@
+---
+title: "3. Phân phối chuẩn một và hai chiều"
+author: "Trần Đăng Quang Minh"
+description: "Mật độ chuẩn một chiều, quy tắc 68 – 95 – 99.7, mật độ chuẩn hai chiều theo hệ số tương quan và đường mức elip."
+---
+
+**▸ MỘT CHIỀU**
+
+<Formula title="Mật độ chuẩn một chiều">
+
+$$
+f(x) = \frac{1}{\sqrt{2\pi}\,\sigma} \exp\left\{ -\frac{(x - \mu)^{2}}{2\sigma^{2}} \right\}
+$$
+
+</Formula>
+
+![Diện tích dưới đường cong chuẩn theo số lần độ lệch chuẩn](/content/MAT3452/C2/chuan-mot-chieu.svg)
+
+Chuẩn hóa: $Z = (X - \mu)/\sigma \sim N(0, 1)$. Bình phương lại: $Z^{2} \sim \chi^{2}_{1}$.
+
+**▸ HAI CHIỀU**
+
+<Formula title="Mật độ chuẩn hai chiều">
+
+$$
+\begin{aligned}
+f(x, y) &= \frac{1}{2\pi \sigma_{X}\sigma_{Y}\sqrt{1 - \rho^{2}}} \exp\left\{ -\frac{q}{2(1 - \rho^{2})} \right\} \\
+q &= \frac{(x - \mu_{X})^{2}}{\sigma_{X}^{2}} - \frac{2\rho(x - \mu_{X})(y - \mu_{Y})}{\sigma_{X}\sigma_{Y}} + \frac{(y - \mu_{Y})^{2}}{\sigma_{Y}^{2}}
+\end{aligned}
+$$
+
+</Formula>
+
+Năm tham số: $\mu_{X}, \mu_{Y}, \sigma_{X}, \sigma_{Y}, \rho$.
+
+**▸ ĐƯỜNG MỨC**
+
+Các điểm có cùng mật độ nằm trên đường $q = const$, đó là một **elip** tâm $\mu$.
+
+![Đường mức với ba bộ tham số khác nhau](/content/MAT3452/C2/chuan-hai-chieu.svg)
+
+- $\rho = 0$ và $\sigma_{X} = \sigma_{Y}$: đường tròn.
+- $\rho > 0$: elip nghiêng lên bên phải.
+- $|\rho|$ càng gần 1 thì elip càng dẹt.
+
+**▸ TRƯỜNG HỢP ĐẶC BIỆT**
+
+**$\rho = 0$:** số hạng giữa mất đi, $f(x, y) = f_{X}(x) \cdot f_{Y}(y)$. Vậy $X$, $Y$ **độc lập**. Với phân phối chuẩn, không tương quan thì độc lập.
+
+**$\rho = \pm 1$:** $\sqrt{1 - \rho^{2}} = 0$, công thức mật độ không dùng được. Lúc này $Y = aX + b$, mọi giá trị nằm trên một đường thẳng. Phân phối gọi là **suy biến**, không có mật độ hai chiều.
+
+**▸ TÍNH XÁC SUẤT**
+
+$X, Y \sim N(0, 1)$, $\rho = 0.6$. Tính $P(X + Y > 2)$.
+
+- **Bước 1:** $X + Y$ có phân phối chuẩn, trung bình 0.
+- **Bước 2:** Phương sai $1 + 1 + 2 \cdot 0.6 = 3.2$, độ lệch chuẩn $1.789$.
+- **Bước 3:** $P(X + Y > 2) = P(Z > 2 / 1.789) = P(Z > 1.118) \approx 0.132$.
+
+**▸ ⚠️ LƯU Ý**
+
+- $X$ và $Y$ cùng có phân phối chuẩn **chưa đủ** để $(X, Y)$ chuẩn hai chiều.
+- Hệ số trong số mũ là $\frac{1}{2(1 - \rho^{2})}$, hay bị quên số 2.

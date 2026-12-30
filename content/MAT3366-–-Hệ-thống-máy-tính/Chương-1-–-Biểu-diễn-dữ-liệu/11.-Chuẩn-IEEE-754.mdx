@@ -1,0 +1,211 @@
+---
+title: "11. Chuẩn IEEE 754"
+author: "Trần Đăng Quang Minh"
+description: "Cấu trúc bit dấu, phần mũ, phần định trị của float và double, số chuẩn hóa, số không chuẩn hóa, vô cực và NaN, kèm ví dụ mã hóa."
+---
+
+**▸ CÔNG THỨC**
+
+<Formula title="Giá trị của số dấu chấm động">
+
+$$
+V = (-1)^{s} \cdot M \cdot 2^{E}
+$$
+
+</Formula>
+
+- $s$: dấu, 0 là dương, 1 là âm.
+- $M$: phần định trị.
+- $E$: số mũ.
+
+![Bố cục bit của số 32 bit và 64 bit theo chuẩn IEEE 754](/content/MAT3366/C1/ieee-bo-cuc.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kiểu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tổng số bit</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`s`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`exp` ($k$ bit)</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`frac` ($n$ bit)</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$Bias = 2^{k-1} - 1$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`float`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">32</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">23</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">127</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`double`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">64</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">11</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">52</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1023</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BA TRƯỜNG HỢP**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trường hợp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`exp`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$E$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$M$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chuẩn hóa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không toàn 0, không toàn 1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$exp - Bias$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1 + frac$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Không chuẩn hóa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">toàn 0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1 - Bias$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$frac$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Giá trị đặc biệt</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">toàn 1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Trong đó $frac$ là số $0.f_{n-1} f_{n-2} \dots f_{0}$ trong hệ 2.
+
+- **Chuẩn hóa**: chữ số 1 trước dấu chấm luôn có nên không cần lưu. Được thêm 1 bit chính xác.
+- **Không chuẩn hóa**: dùng cho số 0 và các số rất gần 0. Có $+0$ và $-0$.
+- **Đặc biệt**: `frac` toàn 0 là $\pm\infty$ (tràn số, chia cho 0). `frac` khác 0 là **NaN**, không phải số ($\sqrt{-1}$, $\infty - \infty$).
+
+Vì sao $E = 1 - Bias$ chứ không phải $0 - Bias$: để số không chuẩn hóa lớn nhất nối liền với số chuẩn hóa nhỏ nhất.
+
+**▸ MÃ HÓA 256.5 THÀNH FLOAT**
+
+- **Bước 1:** Đổi sang hệ 2: $256.5 = 1\,0000\,0000.1_{2}$.
+- **Bước 2:** Đưa về dạng $1.xxx \times 2^{E}$: $1.00000000\,1_{2} \times 2^{8}$.
+- **Bước 3:** $exp = 8 + 127 = 135$ = `10000111`.
+- **Bước 4:** $frac$ = `00000000100000000000000` (bỏ số 1 đầu, thêm 0 cho đủ 23 bit).
+- **Bước 5:** Ghép: `0 10000111 00000000100000000000000` = `0x43804000`.
+
+![Các bước mã hóa số 256.5 thành 32 bit](/content/MAT3366/C1/ma-hoa-256.svg)
+
+Kiểm tra bằng chương trình:
+
+```c title="float_bits.c"
+#include <math.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+
+void show(const char *name, float x) {
+    uint32_t b;
+    memcpy(&b, &x, sizeof b);                   // chép nguyên các bit
+    printf("%-6s %08x  s=%u e=%3u f=%06x  %.10g\n",
+           name, b, b >> 31, (b >> 23) & 0xFF, b & 0x7FFFFF, x);
+}
+
+int main(void) {
+    show("256.5", 256.5f);
+    show("0.1", 0.1f);
+    show("1.0", 1.0f);
+    show("+0", 0.0f);
+    show("-0", -0.0f);
+    show("min", 1e-45f);
+    show("+inf", INFINITY);
+    show("NaN", NAN);
+    return 0;
+}
+```
+```output
+256.5  43804000  s=0 e=135 f=004000  256.5
+0.1    3dcccccd  s=0 e=123 f=4ccccd  0.1000000015
+1.0    3f800000  s=0 e=127 f=000000  1
++0     00000000  s=0 e=  0 f=000000  0
+-0     80000000  s=1 e=  0 f=000000  -0
+min    00000001  s=0 e=  0 f=000001  1.401298464e-45
++inf   7f800000  s=0 e=255 f=000000  inf
+NaN    7fc00000  s=0 e=255 f=400000  nan
+```
+
+**▸ GIẢI MÃ NGƯỢC LẠI**
+
+Cho `0xC0A00000`:
+
+- **Bước 1:** Viết bit: `1 10000001 01000000000000000000000`.
+- **Bước 2:** $s = 1$, số âm. $exp = 129$, $E = 129 - 127 = 2$.
+- **Bước 3:** $M = 1.01_{2} = 1.25$.
+- **Bước 4:** $V = -1.25 \times 2^{2} = -5$.
+
+**▸ CÁC MỐC ĐÁNG NHỚ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Giá trị</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`exp`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`frac`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`float`</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`00…0`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`00…0`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Dương nhỏ nhất không chuẩn hóa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`00…0`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`00…1`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2^{-149} \approx 1.4 \times 10^{-45}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dương nhỏ nhất chuẩn hóa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`00…1`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`00…0`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2^{-126} \approx 1.2 \times 10^{-38}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`01…1`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`00…0`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Lớn nhất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`11…0`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`11…1`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\approx 3.4 \times 10^{38}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+![Các số biểu diễn được trên trục số với định dạng nhỏ](/content/MAT3366/C1/truc-so.svg)
+
+Các số dày đặc gần 0 và thưa dần khi ra xa.
+
+**▸ ⚠️ LƯU Ý**
+
+- `float` giữ khoảng 7 chữ số thập phân có nghĩa, `double` khoảng 15 đến 16 chữ số.
+- `NaN` không bằng chính nó: `x != x` đúng khi `x` là NaN. Dùng `isnan(x)`.
+- $+0 = -0$ khi so sánh, nhưng $1 / {+0} = +\infty$ còn $1 / {-0} = -\infty$.

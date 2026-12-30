@@ -1,0 +1,87 @@
+---
+title: "9. Phương trình khuyết một biến"
+author: "Trần Đăng Quang Minh"
+description: "Phương trình thiếu y hoặc thiếu x, chưa rút được y phẩy, giải bằng tham số p bằng y phẩy, bảng các trường hợp và ví dụ."
+---
+
+**▸ CÔNG CỤ CHUNG**
+
+Đặt $p = y'$, tức $dy = p\,dx$. Tìm $x$ và $y$ theo một tham số.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dạng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách làm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$y' = f(x)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tích phân trực tiếp</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$y' = f(y)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tách biến, nhớ nghiệm $f(y) = 0$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x = f(y')$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x = f(p)$, $y = \int p f'(p)\,dp + C$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$y = f(y')$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$y = f(p)$, $x = \int \frac{f'(p)}{p}\,dp + C$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$F(x, y') = 0$ hoặc $F(y, y') = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tham số hóa đường cong $F = 0$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ VÍ DỤ 1: RÚT ĐƯỢC X**
+
+$x = 1 + y' + y'^{2}$.
+
+- **Bước 1:** $x = 1 + p + p^{2}$, $dx = (1 + 2p)\,dp$.
+- **Bước 2:** $dy = p\,dx = (p + 2p^{2})\,dp$.
+- **Bước 3:** Nghiệm dạng tham số:
+
+$$
+x = 1 + p + p^{2}, \qquad y = \frac{p^{2}}{2} + \frac{2p^{3}}{3} + C
+$$
+
+**▸ VÍ DỤ 2: RÚT ĐƯỢC Y**
+
+$y = y' + y'^{3}$.
+
+- **Bước 1:** $y = p + p^{3}$, $dy = (1 + 3p^{2})\,dp$.
+- **Bước 2:** $p \ne 0$: $dx = \dfrac{dy}{p} = \left(\dfrac{1}{p} + 3p\right)dp$.
+- **Bước 3:** $x = \ln|p| + \dfrac{3p^{2}}{2} + C$, $y = p + p^{3}$.
+- **Bước 4:** $p = 0$: $y = 0$, là nghiệm.
+
+**▸ VÍ DỤ 3: THAM SỐ HÓA, THIẾU Y**
+
+$x^{2} + y'^{2} = 2$.
+
+- **Bước 1:** Đường tròn: $x = \sqrt{2}\sin t$, $p = \sqrt{2}\cos t$.
+- **Bước 2:** $dy = p\,dx = 2\cos^{2}t\,dt = (1 + \cos 2t)\,dt$.
+- **Bước 3:** $x = \sqrt{2}\sin t$, $y = t + \dfrac{\sin 2t}{2} + C$.
+
+**▸ VÍ DỤ 4: THAM SỐ HÓA, THIẾU X**
+
+$y^{2} + y'^{2} = 1$.
+
+- **Bước 1:** $y = \sin t$, $p = \cos t$.
+- **Bước 2:** $dx = \dfrac{dy}{p} = \dfrac{\cos t\,dt}{\cos t} = dt$ khi $\cos t \ne 0$. Vậy $t = x + C$.
+- **Bước 3:** $y = \sin(x + C)$.
+- **Bước 4:** $p = 0$: $y = 1$ và $y = -1$ cũng là nghiệm.
+
+![Hai đường đỏ tiếp xúc với mọi đường hình sin](/content/MAT2314/C2/ky-di.svg)
+
+**▸ ⚠️ LƯU Ý**
+
+- Dạng $y = f(y')$ phải **chia cho** $p$, nên luôn xét riêng $p = 0$.
+- Nghiệm tham số là đáp số hợp lệ. Không cần cố khử $p$.

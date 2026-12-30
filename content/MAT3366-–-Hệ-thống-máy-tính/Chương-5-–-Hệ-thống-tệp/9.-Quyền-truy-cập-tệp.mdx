@@ -1,0 +1,117 @@
+---
+title: "9. Quyền truy cập tệp"
+author: "Trần Đăng Quang Minh"
+description: "Ma trận quyền, danh sách ACL và capability, quyền rwx trong Unix, đổi chuỗi quyền sang số cho lệnh chmod."
+---
+
+**▸ MA TRẬN QUYỀN**
+
+Ghi quyền thành bảng: mỗi hàng là một người dùng, mỗi cột là một tệp.
+
+![Đọc ma trận quyền theo cột và theo hàng](/content/MAT3366/C5/ma-tran-quyen.svg)
+
+Bảng thật rất lớn và gần như toàn ô trống. Có hai cách cất gọn:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Theo cột: ACL</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Theo hàng: capability</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cất ở đâu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cùng tệp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cùng tiến trình hoặc người dùng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Trả lời nhanh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ai được dùng tệp này</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">người này dùng được những gì</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thu hồi quyền trên một tệp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dễ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khó</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ QUYỀN TRONG UNIX**
+
+Unix rút ACL xuống còn ba nhóm người: **chủ tệp**, **nhóm**, **người khác**. Mỗi nhóm có ba quyền.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Quyền</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Với tệp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Với thư mục</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`r` (4)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đọc nội dung</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xem danh sách tên</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`w` (2)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sửa nội dung</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thêm, xóa, đổi tên tệp bên trong</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`x` (1)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chạy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đi qua thư mục</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+![Đổi chuỗi quyền rwxr-x--x thành số 751](/content/MAT3366/C5/quyen-rwx.svg)
+
+```bash
+chmod 751 chay.sh       # đặt bằng số
+chmod g+w,o-r a.txt     # thêm, bớt từng quyền
+chown lan:hocsinh a.txt # đổi chủ và nhóm
+```
+
+**▸ HỆ THỐNG XÉT QUYỀN THẾ NÀO**
+
+- **Bước 1:** Người dùng là `root`: gần như làm được mọi thứ.
+- **Bước 2:** Là chủ tệp: xét ba quyền đầu, **dừng**.
+- **Bước 3:** Thuộc nhóm của tệp: xét ba quyền giữa, **dừng**.
+- **Bước 4:** Còn lại: xét ba quyền cuối.
+
+Vì dừng ngay ở nhóm đầu tiên khớp, tệp có quyền `---rwxrwx` thì chính chủ tệp lại không đọc được, trong khi người khác đọc được.
+
+**▸ QUYỀN MẶC ĐỊNH**
+
+Tệp mới tạo có quyền 666, thư mục 777, rồi **bỏ bớt** các bit có trong `umask`.
+
+<Formula title="Quyền của tệp mới">
+
+$$
+mode = 666_{8} \;\&\; {\sim}umask
+$$
+
+</Formula>
+
+Với `umask` = 022: tệp có quyền 644 (`rw-r--r--`), thư mục có quyền 755 (`rwxr-xr-x`).
+
+**▸ BÀI TẬP NHỎ**
+
+- `rw-r-----` là số nào? $4+2 = 6$, $4$, $0$. Đáp số 640.
+- 700 là chuỗi nào? `rwx------`.
+- Quyền nào cần để xóa tệp `/home/lan/a.txt`? Quyền `w` và `x` trên thư mục `/home/lan`, không phải quyền trên `a.txt`.
+
+**▸ ⚠️ LƯU Ý**
+
+- Không đặt 777 cho tệp trên máy chủ: ai cũng sửa được.
+- Tệp chương trình có bit setuid (`rws`) chạy với quyền của **chủ tệp**, ví dụ lệnh `passwd`.

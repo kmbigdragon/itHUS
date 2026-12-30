@@ -1,0 +1,66 @@
+---
+title: "3. Vùng chân không và sóng giãn"
+author: "Trần Đăng Quang Minh"
+description: "Khi đặc trưng tách nhau ra để lại một vùng trống, lấp vùng đó bằng quạt đặc trưng, bài toán đèn xanh."
+---
+
+**▸ ĐÈN XANH**
+
+Đèn đỏ ở $x = 0$, xe xếp kín phía sau: $\rho_{0} = 1$ khi $x < 0$, $\rho_{0} = 0$ khi $x > 0$. Lúc $t = 0$ đèn xanh.
+
+- Bên trái: vận tốc sóng $1 - 2 = -1$, đặc trưng $x = s - t$, $s < 0$, phủ vùng $x < -t$.
+- Bên phải: vận tốc sóng $1$, đặc trưng $x = s + t$, $s > 0$, phủ vùng $x > t$.
+- Vùng $-t < x < t$: **không có** đặc trưng nào đi qua. Đó là **vùng chân không**.
+
+![Vùng trống được lấp bằng quạt đường thẳng xuất phát từ gốc](/content/MAT3365/C3/den-xanh.svg)
+
+**▸ LẤP BẰNG QUẠT**
+
+Coi chỗ nhảy tại $x = 0$ là mọi giá trị từ 1 xuống 0 dồn vào một điểm. Mỗi giá trị $\rho$ đi ra với vận tốc $q'(\rho)$ của nó.
+
+<Formula title="Sóng giãn">
+
+Với $u_{t} + f'(u)u_{x} = 0$ và chỗ nhảy tại $x_{0}$ mà $f'(u_{-}) < f'(u_{+})$, trong vùng $f'(u_{-}) < \dfrac{x - x_{0}}{t} < f'(u_{+})$:
+
+$$
+f'(u) = \frac{x - x_{0}}{t}
+$$
+
+</Formula>
+
+Đèn xanh: $1 - 2\rho = \dfrac{x}{t}$, vậy
+
+$$
+\rho(x, t) = \begin{cases} 1, & x < -t \\ \dfrac{1}{2}\left(1 - \dfrac{x}{t}\right), & -t < x < t \\ 0, & x > t \end{cases}
+$$
+
+Thử trong quạt: $\rho_{t} = \dfrac{x}{2t^{2}}$, $\rho_{x} = -\dfrac{1}{2t}$, $(1 - 2\rho)\rho_{x} = \dfrac{x}{t}\cdot\left(-\dfrac{1}{2t}\right) = -\dfrac{x}{2t^{2}}$. Tổng bằng 0.
+
+**Đọc kết quả:** tại vạch đèn $x = 0$, $\rho = \dfrac{1}{2}$ suốt thời gian, lưu lượng $\dfrac{1}{4}$ là lớn nhất có thể. Xe đứng ở $x = -d$ bắt đầu nhúc nhích lúc $t = d$.
+
+**▸ CÁC BƯỚC LÀM**
+
+- **Bước 1:** Tính vận tốc đặc trưng ở mỗi khúc của dữ kiện.
+- **Bước 2:** Vẽ các đường biên của từng vùng trên mặt phẳng $(x, t)$.
+- **Bước 3:** Vùng có đúng một đặc trưng đi qua: $u$ bằng giá trị ban đầu.
+- **Bước 4:** Vùng trống: vẽ quạt từ điểm nhảy, giải $f'(u) = \dfrac{x - x_{0}}{t}$.
+- **Bước 5:** Kiểm tra liên tục ở hai mép quạt.
+
+**▸ HAI VÙNG TRỐNG**
+
+$u_{t} + (1 + u)u_{x} = 0$, $u(x, 0) = -2$ khi $x < -1$; $0$ khi $|x| < 1$; $2$ khi $x > 1$.
+
+- **Bước 1:** Vận tốc $1 + u$: $-1$, $1$, $3$.
+- **Bước 2:** Vùng trái $x < -1 - t$, vùng giữa $-1 + t < x < 1 + t$, vùng phải $x > 1 + 3t$.
+- **Bước 4:** Quạt từ $-1$: $1 + u = \dfrac{x + 1}{t}$. Quạt từ $1$: $1 + u = \dfrac{x - 1}{t}$.
+
+$$
+u = \begin{cases} -2, & x < -1 - t \\ \dfrac{x + 1}{t} - 1, & -1 - t < x < -1 + t \\ 0, & -1 + t < x < 1 + t \\ \dfrac{x - 1}{t} - 1, & 1 + t < x < 1 + 3t \\ 2, & x > 1 + 3t \end{cases}
+$$
+
+![Vùng giữa rộng luôn bằng 2 vì hai mép cùng chạy với vận tốc 1](/content/MAT3365/C3/chan-khong.svg)
+
+**▸ ⚠️ LƯU Ý**
+
+- Điểm nhảy ở $x_{0}$ thì quạt là $\dfrac{x - x_{0}}{t}$. Quên trừ $x_{0}$ là lỗi rất hay gặp.
+- Quạt cho $f'(u)$, chưa phải $u$. Còn một bước giải ra $u$.

@@ -1,0 +1,129 @@
+---
+title: "1. Hàm điều hòa"
+author: "Trần Đăng Quang Minh"
+description: "Nghiệm của phương trình Laplace, các ví dụ cần nhớ, ý nghĩa trạng thái cân bằng và tính chất giá trị trung bình."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+$u$ **điều hòa** trong miền $D$ nếu $\Delta u = 0$ tại mọi điểm của $D$.
+
+- $\Delta u = 0$: phương trình **Laplace**.
+- $\Delta u = f$: phương trình **Poisson**.
+
+**Ý nghĩa:** nhiệt độ đã ổn định, không đổi theo thời gian, bên trong không có nguồn. Khi đó $u_{t} = 0$ nên $\Delta u = 0$.
+
+**▸ CÁC VÍ DỤ CẦN NHỚ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hàm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Miền</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a + bx + cy$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cả mặt phẳng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$xy$, $x^{2} - y^{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cả mặt phẳng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{3} - 3xy^{2}$, $3x^{2}y - y^{3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cả mặt phẳng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$r^{n}\cos n\theta$, $r^{n}\sin n\theta$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cả mặt phẳng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\ln r = \dfrac{1}{2}\ln(x^{2} + y^{2})$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trừ gốc</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$r^{-n}\cos n\theta$, $r^{-n}\sin n\theta$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trừ gốc</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$e^{x}\cos y$, $\sin x\sinh y$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cả mặt phẳng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{1}{\sqrt{x^{2} + y^{2} + z^{2}}}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không gian, trừ gốc</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Các cặp $r^{n}\cos n\theta$, $r^{n}\sin n\theta$ là phần thực, phần ảo của $(x + iy)^{n}$. Ví dụ $n = 2$: $x^{2} - y^{2}$ và $2xy$.
+
+**▸ GIÁ TRỊ TRUNG BÌNH**
+
+<Formula title="Tính chất trung bình">
+
+$u$ điều hòa trong miền chứa hình tròn tâm $P$ bán kính $R$:
+
+$$
+u(P) = \frac{1}{2\pi}\int_{0}^{2\pi}u(P + R(\cos\theta, \sin\theta))\,d\theta
+$$
+
+Trong không gian: thay đường tròn bằng mặt cầu, $u(P) = \dfrac{1}{4\pi R^{2}}\displaystyle\iint_{|X - P| = R}u\,dS$.
+
+</Formula>
+
+![Có chỗ cao, có chỗ thấp, trung bình lại vừa bằng giá trị ở tâm](/content/MAT3365/C7/trung-binh.svg)
+
+**Chứng minh:** gọi $m(r)$ là trung bình trên đường tròn bán kính $r$.
+
+- $m'(r) = \dfrac{1}{2\pi}\displaystyle\int_{0}^{2\pi}u_{r}\,d\theta = \frac{1}{2\pi r}\oint\partial_{\nu}u\,ds = \frac{1}{2\pi r}\iint\Delta u\,dx\,dy = 0$.
+- Vậy $m(r)$ là hằng số. Cho $r \to 0$: $m = u(P)$.
+
+**Ví dụ:** $u$ điều hòa trong $r < 1$, $u = 1$ trên nửa trên, $0$ trên nửa dưới của biên. Giá trị ở tâm là $\dfrac{1}{2}$, không cần giải.
+
+**▸ LƯỚI Ô VUÔNG**
+
+Thay đạo hàm bằng sai phân, $\Delta u = 0$ trở thành: mỗi điểm bằng **trung bình bốn điểm kề**. Lặp phép lấy trung bình là ra nghiệm:
+
+```python title="laplace_luoi.py"
+import numpy as np
+
+# Laplace trong hình vuông (0, pi)^2: cạnh trên u = x(pi - x), ba cạnh kia u = 0
+n = 40
+x = np.linspace(0, np.pi, n + 1)
+u = np.zeros((n + 1, n + 1))            # u[i, j] ở điểm (x_i, y_j)
+u[:, n] = x * (np.pi - x)
+
+for lap in range(1, 20001):
+    cu = u.copy()
+    # mỗi điểm trong bằng trung bình bốn điểm kề
+    u[1:-1, 1:-1] = (cu[2:, 1:-1] + cu[:-2, 1:-1] + cu[1:-1, 2:] + cu[1:-1, :-2]) / 4
+    if np.abs(u - cu).max() < 1e-9:
+        break
+
+def chuoi(x, y):
+    k = np.arange(1, 40, 2)
+    return np.sum(8 / (np.pi * k**3) * np.sin(k * x) * np.sinh(k * y) / np.sinh(k * np.pi))
+
+print("số lần lặp:", lap)
+for i, j in ((20, 20), (10, 30), (20, 36)):
+    print(f"({x[i]:.3f}, {x[j]:.3f}): lưới {u[i, j]:.5f}, chuỗi {chuoi(x[i], x[j]):.5f}")
+```
+
+```output
+số lần lặp: 4773
+(1.571, 1.571): lưới 0.50695, chuỗi 0.50659
+(0.785, 2.356): lưới 0.82151, chuỗi 0.82114
+(1.571, 2.827): lưới 1.82392, chuỗi 1.82373
+```
+
+Cột chuỗi là nghiệm ở bài 3.
+
+**▸ ⚠️ LƯU Ý**
+
+- Tích hai hàm điều hòa nói chung **không** điều hòa: $x\cdot x = x^{2}$ có $\Delta = 2$.
+- $\ln r$ không điều hòa tại gốc, nên trong hình tròn không được giữ số hạng này.

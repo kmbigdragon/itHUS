@@ -1,0 +1,138 @@
+---
+title: "Lời nói đầu"
+author: "Trần Đăng Quang Minh"
+description: "Môn Cơ sở dữ liệu học thiết kế, truy vấn và chuẩn hóa dữ liệu: gồm những phần nào, cần cài gì và nên đọc theo thứ tự nào."
+---
+
+**▸ MÔN NÀY HỌC GÌ**
+
+Ba việc chính:
+
+- **Thiết kế:** từ yêu cầu bằng lời tới các bảng.
+- **Truy vấn:** lấy đúng dữ liệu cần tìm bằng đại số quan hệ và SQL.
+- **Đánh giá:** bảng đã tốt chưa, tách thế nào cho hết dư thừa.
+
+![Các chương và quan hệ giữa chúng](/content/MAT3507/C0/lo-trinh.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chương</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nội dung</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tổng quan, lịch sử, ba mức dữ liệu</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mô hình quan hệ, khóa, ràng buộc</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sơ đồ thực thể liên kết (ER)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chuyển sơ đồ ER thành bảng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đại số quan hệ</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">SQL cơ bản</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">SQL nâng cao</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ràng buộc, trigger, thủ tục, giao tác</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phụ thuộc hàm</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dạng chuẩn và phân rã</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">11</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ôn tập</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CẦN BIẾT TRƯỚC**
+
+- **Tập hợp và logic:** hợp, giao, hiệu, "với mọi", "tồn tại".
+- Biết lập trình một chút thì chương 8 dễ hơn. Không bắt buộc.
+
+**▸ CÀI ĐẶT**
+
+Mọi câu SQL đều chạy trên **PostgreSQL 16**, kết quả in ra là kết quả thật. Chỗ nào MySQL hoặc SQL Server khác nhiều thì có ghi.
+
+- **Bước 1:** Cài PostgreSQL từ trang postgresql.org.
+- **Bước 2:** Tạo CSDL: `createdb congty`.
+- **Bước 3:** Chép đoạn SQL ở bài [Cơ sở dữ liệu công ty](/subjects/mat3507-co-so-du-lieu/chuong-2-mo-hinh-quan-he/4-co-so-du-lieu-cong-ty) vào tệp `congty.sql`, chạy `psql -d congty -f congty.sql`.
+- **Bước 4:** Mở `psql -d congty` và gõ thử các câu trong bài.
+
+**▸ KÝ HIỆU**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ký hiệu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$R(A, B, C)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lược đồ quan hệ</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$r$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thể hiện, tức dữ liệu đang có</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$t[A]$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giá trị cột $A$ của dòng $t$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center"><u>MaNV</u></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thuộc tính khóa chính</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sigma, \pi, \rho$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chọn, chiếu, đổi tên</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\bowtie, \div$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">kết, chia</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$X \to Y$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$X$ xác định $Y$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$X^{+}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bao đóng của $X$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- SQL phải **gõ và chạy** mới nhớ. Che kết quả, tự đoán trước rồi mới chạy.
+- Tên bảng, tên cột viết không dấu cho dễ gõ.

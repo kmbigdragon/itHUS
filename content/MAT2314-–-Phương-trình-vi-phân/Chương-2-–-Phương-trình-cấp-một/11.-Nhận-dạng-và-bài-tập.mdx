@@ -1,0 +1,82 @@
+---
+title: "11. Nhận dạng và bài tập"
+author: "Trần Đăng Quang Minh"
+description: "Sơ đồ nhận dạng phương trình cấp một, tám bài tập trộn các dạng có lời giải ngắn và chương trình kiểm tra bằng sympy."
+---
+
+**▸ SƠ ĐỒ NHẬN DẠNG**
+
+![Thử lần lượt từ trên xuống](/content/MAT2314/C2/nhan-dang.svg)
+
+**▸ BÀI TẬP**
+
+**Bài 1.** $xy' + y = y^{2}$.
+
+- Tách biến: $\dfrac{dy}{y(y - 1)} = \dfrac{dx}{x}$, $\ln\left|\dfrac{y - 1}{y}\right| = \ln|x| + C_{1}$.
+- $y = \dfrac{1}{1 - Cx}$, và $y = 0$.
+
+**Bài 2.** $y' = (x + y + 1)^{2}$.
+
+- $z = x + y + 1$, $z' = 1 + z^{2}$. $y = \tan(x + C) - x - 1$.
+
+**Bài 3.** $xy' = y + \sqrt{x^{2} + y^{2}}$, $x > 0$.
+
+- Thuần nhất, $y = ux$: $xu' = \sqrt{1 + u^{2}}$, $\ln(u + \sqrt{1 + u^{2}}) = \ln x + C_{1}$.
+- $y + \sqrt{x^{2} + y^{2}} = Cx^{2}$, $C > 0$. Rút gọn: $y = \dfrac{C^{2}x^{2} - 1}{2C}$.
+
+**Bài 4.** $(1 + x^{2})y' + 2xy = \cos x$.
+
+- Vế trái là $\big((1 + x^{2})y\big)'$. $y = \dfrac{\sin x + C}{1 + x^{2}}$.
+
+**Bài 5.** $y\,dx + (x - y^{3})\,dy = 0$.
+
+- Coi $x$ là hàm của $y$: $\dfrac{dx}{dy} + \dfrac{x}{y} = y^{2}$, $\mu = y$: $xy = \dfrac{y^{4}}{4} + C$. Nghiệm $y = 0$ ứng với $C = 0$.
+
+**Bài 6.** $y' + y = e^{x}y^{2}$.
+
+- Bernoulli, $z = 1/y$: $z' - z = -e^{x}$, $z = e^{x}(C - x)$. $y = \dfrac{e^{-x}}{C - x}$, và $y = 0$.
+
+**Bài 7.** $(2xy + 3)\,dx + (x^{2} - 1)\,dy = 0$.
+
+- $M_{y} = N_{x} = 2x$. $x^{2}y + 3x - y = C$.
+
+**Bài 8.** $y = xy' + \dfrac{1}{y'}$.
+
+- Clairaut: $y = Cx + \dfrac{1}{C}$. Kỳ dị: $x = \dfrac{1}{p^{2}}$, $y = \dfrac{2}{p}$, tức $y^{2} = 4x$.
+
+**▸ KIỂM TRA BẰNG SYMPY**
+
+`dsolve` giải, `checkodesol` thay ngược lại vào phương trình.
+
+```python title="kiem_tra.py"
+from sympy import Function, Eq, dsolve, checkodesol, symbols, exp, sin
+
+x = symbols("x", positive=True)
+y = Function("y")
+pt = [
+    Eq(y(x).diff(x) - 4 * y(x) / x, x**5 * exp(x)),
+    Eq(x**2 * y(x).diff(x) + y(x) ** 2, x * y(x)),
+    Eq(y(x).diff(x, 2) - 3 * y(x).diff(x) + 2 * y(x), exp(2 * x) * (x**2 - 2)),
+    Eq(y(x).diff(x, 2) + 4 * y(x), sin(2 * x)),
+]
+for p in pt:
+    ng = dsolve(p, y(x))
+    ng = ng[0] if isinstance(ng, list) else ng
+    print(p.lhs, "=", p.rhs)
+    print("   y =", ng.rhs, "  thử lại:", checkodesol(p, ng)[0])
+```
+```output
+Derivative(y(x), x) - 4*y(x)/x = x**5*exp(x)
+   y = x**4*(C1 + x*exp(x) - exp(x))   thử lại: True
+x**2*Derivative(y(x), x) + y(x)**2 = x*y(x)
+   y = x/(C1 + log(x))   thử lại: True
+2*y(x) - 3*Derivative(y(x), x) + Derivative(y(x), (x, 2)) = (x**2 - 2)*exp(2*x)
+   y = (C1 + (C2 + x**3/3 - x**2)*exp(x))*exp(x)   thử lại: True
+4*y(x) + Derivative(y(x), (x, 2)) = sin(2*x)
+   y = C2*sin(2*x) + (C1 - x/4)*cos(2*x)   thử lại: True
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Một phương trình có thể thuộc **nhiều dạng**. $x^{2}y' + y^{2} = xy$ vừa thuần nhất vừa Bernoulli. Chọn dạng tính tích phân dễ hơn.
+- Máy thường **bỏ sót** nghiệm kỳ dị như $y = 0$. Phải tự xét.

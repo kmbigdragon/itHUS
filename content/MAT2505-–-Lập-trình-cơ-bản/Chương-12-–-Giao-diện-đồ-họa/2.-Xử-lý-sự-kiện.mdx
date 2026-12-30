@@ -1,0 +1,145 @@
+---
+title: "2. Xử lý sự kiện"
+author: "Trần Đăng Quang Minh"
+description: "Nguồn sự kiện, đối tượng sự kiện, bộ lắng nghe ActionListener, đăng ký xử lý nút bấm và viết gọn bằng lambda."
+---
+
+**▸ LẬP TRÌNH THEO SỰ KIỆN**
+
+Chương trình thường chạy từ trên xuống rồi hết. Chương trình có giao diện thì **chờ**: người dùng bấm gì thì chạy đoạn mã tương ứng.
+
+![Bấm nút, Swing gọi phương thức đã đăng ký](/content/MAT2505/C12/su-kien.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phần</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trong ví dụ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Nguồn sự kiện</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`button`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đối tượng sự kiện</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`ActionEvent event`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bộ lắng nghe</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`ButtonHandler`, cài đặt `ActionListener`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CÁC BƯỚC**
+
+- **Bước 1:** Viết lớp cài đặt `ActionListener`, việc cần làm đặt trong `actionPerformed`.
+- **Bước 2:** Đăng ký: `button.addActionListener(new ButtonHandler())`.
+- **Bước 3:** Mỗi lần bấm, Swing gọi `actionPerformed`.
+
+```java title="ClickCounter.java"
+import java.awt.FlowLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+
+public class ClickCounter extends JPanel {
+    private int count = 0;
+    private final JLabel label = new JLabel("0 lần");
+    final JButton button = new JButton("Bấm");
+
+    public ClickCounter() {
+        setLayout(new FlowLayout());
+        add(button);
+        add(label);
+        button.addActionListener(new ButtonHandler());     // đăng ký bộ xử lý
+    }
+
+    private class ButtonHandler implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent event) {
+            count++;
+            label.setText(count + " lần");
+        }
+    }
+
+    String getText() {
+        return label.getText();
+    }
+}
+```
+
+`ButtonHandler` là **lớp bên trong** nên dùng thẳng được `count` và `label`.
+
+Thử không cần mở cửa sổ, dùng `doClick()` để giả lập bấm:
+
+```java title="ClickCounterTest.java"
+public class ClickCounterTest {
+    public static void main(String[] args) {
+        ClickCounter panel = new ClickCounter();
+        System.out.println(panel.getText());
+        panel.button.doClick();          // giả lập bấm chuột
+        panel.button.doClick();
+        System.out.println(panel.getText());
+    }
+}
+```
+```output
+0 lần
+2 lần
+```
+
+**▸ VIẾT GỌN**
+
+`ActionListener` chỉ có một phương thức, nên thay được bằng lambda:
+
+```java
+button.addActionListener(event -> {
+    count++;
+    label.setText(count + " lần");
+});
+```
+
+**▸ CÁC SỰ KIỆN KHÁC**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bộ lắng nghe</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khi nào</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`ActionListener`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bấm nút, Enter trong ô nhập, chọn mục</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`KeyListener`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gõ phím</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`MouseListener`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bấm chuột, đưa chuột vào, ra</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`ItemListener`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đổi trạng thái ô đánh dấu</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Nhiều nút dùng chung một bộ lắng nghe thì hỏi `event.getSource()` để biết nút nào.
+
+**▸ ⚠️ LƯU Ý**
+
+- Việc lâu (tải tệp, tính toán nặng) trong `actionPerformed` làm cửa sổ **đứng hình**. Dùng `SwingWorker` để chạy ở luồng khác.
+- Gọi `addActionListener` hai lần thì mỗi lần bấm chạy hai lần.

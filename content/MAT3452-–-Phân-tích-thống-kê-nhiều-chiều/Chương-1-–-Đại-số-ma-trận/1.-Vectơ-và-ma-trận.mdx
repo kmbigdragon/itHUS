@@ -1,0 +1,115 @@
+---
+title: "1. Vectơ và ma trận"
+author: "Trần Đăng Quang Minh"
+description: "Nhắc lại vectơ, độ dài, tích vô hướng, góc, nhân ma trận, chuyển vị, nghịch đảo và ma trận trực giao dùng trong thống kê nhiều chiều."
+---
+
+**▸ VÌ SAO CẦN MA TRẬN**
+
+Mỗi đối tượng được đo nhiều đại lượng: một thanh kẹo có calo, chất béo, đường, muối. Ta xếp các số đo thành một **vectơ**, và xếp mọi đối tượng thành một **ma trận**. Công thức của thống kê nhiều chiều viết bằng ma trận sẽ gọn và giống hệt công thức một chiều.
+
+**▸ VECTƠ**
+
+Vectơ trong môn này luôn là **vectơ cột**. Chữ $T$ viết trên là chuyển vị.
+
+$$
+x = \begin{pmatrix} x_{1} \\ x_{2} \\ \vdots \\ x_{n} \end{pmatrix}, \qquad x^T = (x_{1}, x_{2}, \dots, x_{n})
+$$
+
+<Formula title="Độ dài, tích vô hướng, góc">
+
+$$
+|x| = \sqrt{x^Tx}, \qquad x^Ty = \sum_{i=1}^{n} x_{i} y_{i}, \qquad \cos\theta = \frac{x^Ty}{|x|\,|y|}
+$$
+
+</Formula>
+
+Hình chiếu của $y$ lên $x$ là $\dfrac{x^Ty}{x^Tx}\, x$.
+
+![Tích vô hướng, góc và hình chiếu của hai vectơ trong mặt phẳng](/content/MAT3452/C1/tich-vo-huong.svg)
+
+- $x^Ty = 0$: hai vectơ **vuông góc**.
+- $e$ có $|e| = 1$: vectơ **đơn vị**. Đưa $x$ về đơn vị bằng cách chia cho $|x|$.
+
+**▸ NHÂN MA TRẬN**
+
+$A$ cỡ $m \times k$, $B$ cỡ $k \times n$ thì $AB$ cỡ $m \times n$. Phần tử $(i, j)$ là tích vô hướng của **hàng** $i$ của $A$ với **cột** $j$ của $B$.
+
+Ví dụ:
+
+$$
+\begin{pmatrix} 3 & -1 & 2 \\ 1 & 5 & 4 \end{pmatrix}
+\begin{pmatrix} -2 \\ 7 \\ 9 \end{pmatrix}
+= \begin{pmatrix} 3(-2) - 1(7) + 2(9) \\ 1(-2) + 5(7) + 4(9) \end{pmatrix}
+= \begin{pmatrix} 5 \\ 69 \end{pmatrix}
+$$
+
+**▸ CHUYỂN VỊ VÀ NGHỊCH ĐẢO**
+
+<Formula title="Các quy tắc hay dùng">
+
+$$
+(AB)^T = B^TA^T, \qquad (AB)^{-1} = B^{-1}A^{-1}, \qquad (A^T)^{-1} = (A^{-1})^T
+$$
+
+</Formula>
+
+Nghịch đảo ma trận $2 \times 2$:
+
+$$
+\begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} = \frac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}
+$$
+
+Ví dụ $A = \begin{pmatrix} 3 & 2 \\ 4 & 1 \end{pmatrix}$: $\det A = 3 - 8 = -5$, nên
+
+$$
+A^{-1} = \begin{pmatrix} -0.2 & 0.4 \\ 0.8 & -0.6 \end{pmatrix}
+$$
+
+**▸ VÀI LOẠI MA TRẬN**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Loại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Điều kiện</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Gặp ở đâu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đối xứng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$A^T = A$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mọi ma trận hiệp phương sai</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đường chéo</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ngoài đường chéo bằng 0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">các biến không tương quan</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đơn vị $I$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đường chéo bằng 1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">biến đã chuẩn hóa, không tương quan</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Trực giao</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$Q^TQ = QQ^T = I$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phép xoay trục</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Ma trận trực giao giữ nguyên độ dài: $|Qx| = |x|$, và $Q^{-1} = Q^T$.
+
+**▸ VẾT**
+
+$tr(A)$ là tổng các phần tử trên đường chéo. Tính chất hay dùng: $tr(AB) = tr(BA)$, và $x^TAx = tr(Axx^T)$.
+
+**▸ ⚠️ LƯU Ý**
+
+- $x^Ty$ là một **số**, còn $xy^T$ là một **ma trận**.
+- $AB \ne BA$ nói chung.
+- $A$ cỡ $n \times p$ thì $A^T$ cỡ $p \times n$.

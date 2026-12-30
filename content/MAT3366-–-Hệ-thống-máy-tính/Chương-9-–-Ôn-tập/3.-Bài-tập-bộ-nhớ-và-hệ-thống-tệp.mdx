@@ -1,0 +1,88 @@
+---
+title: "3. Bài tập bộ nhớ và hệ thống tệp"
+author: "Trần Đăng Quang Minh"
+description: "Bài tập có lời giải về đổi địa chỉ, kích thước bảng trang, thay trang FIFO, LRU, tối ưu, inode, FAT, bản đồ bit và quyền tệp."
+---
+
+**▸ BÀI 1: ĐỔI ĐỊA CHỈ**
+
+Trang 4 KB. Bảng trang: trang 4 → khung 9, trang 5 → khung 3, trang 6 không có trong bộ nhớ. Đổi các địa chỉ ảo 20500, 16384, 25000.
+
+- 20500: trang $\lfloor 20500/4096 \rfloor = 5$, độ dời 20. Địa chỉ thật $3 \times 4096 + 20 = 12308$.
+- 16384: trang 4, độ dời 0. Địa chỉ thật $9 \times 4096 = 36864$.
+- 25000: trang 6, độ dời 424. **Lỗi trang**.
+
+**▸ BÀI 2: KÍCH THƯỚC BẢNG TRANG**
+
+Địa chỉ ảo 36 bit, trang 4 KB, mỗi mục 8 byte.
+
+- Số trang: $2^{36-12} = 2^{24}$.
+- Bảng một mức: $2^{24} \times 2^{3} = 2^{27}$ byte = 128 MB.
+- Mỗi trang chứa $2^{12-3} = 512$ mục, dùng 9 bit. Số mức: $\lceil 24 / 9 \rceil = 3$.
+
+**▸ BÀI 3: BẢNG HAI MỨC**
+
+Tách địa chỉ `0x00C05010` theo 10 + 10 + 12 bit.
+
+- `0x00C05010` = 0000 0000 11 | 00 0000 0101 | 0000 0001 0000.
+- PT1 = 3, PT2 = 5, độ dời = `0x10` = 16.
+- Kiểm tra: $3 \times 4\,\text{MB} + 5 \times 4\,\text{KB} + 16$.
+
+**▸ BÀI 4: THAY TRANG**
+
+Chuỗi 2 3 2 1 5 2 4 5 3 2 5 2, ba khung trống lúc đầu. Đếm lỗi trang với FIFO, LRU, tối ưu.
+
+![Ba thuật toán chạy trên cùng một chuỗi](/content/MAT3366/C9/bt-thay-trang.svg)
+
+FIFO 9 lỗi, LRU 7 lỗi, tối ưu 6 lỗi.
+
+Lần thứ 5 (trang 5), bộ nhớ có 2, 3, 1:
+
+- FIFO loại 2 (vào sớm nhất).
+- LRU loại 3 (dùng gần nhất ở lần 2, lâu nhất).
+- Tối ưu loại 1 (không bao giờ dùng lại).
+
+**▸ BÀI 5: BUDDY**
+
+Bộ nhớ 512 KB. Lần lượt xin A = 60, B = 100, C = 30 KB. Mỗi yêu cầu nhận khối nào?
+
+- A: làm tròn 64. Chia 512 → 256 → 128 → 64. A ở địa chỉ 0, cỡ 64. Còn rỗi 64, 128, 256.
+- B: làm tròn 128. Lấy khối 128 ở địa chỉ 128.
+- C: làm tròn 32. Chia khối 64 ở địa chỉ 64. C ở địa chỉ 64, cỡ 32. Còn rỗi 32 ở địa chỉ 96 và 256 ở địa chỉ 256.
+- Bỏ phí bên trong: $4 + 28 + 2 = 34$ KB.
+
+**▸ BÀI 6: INODE**
+
+Khối 1 KB, số khối dài 4 byte. Inode có 10 con trỏ trực tiếp, một gián tiếp cấp 1, một cấp 2, một cấp 3. Tệp lớn nhất bao nhiêu? Byte số 300 000 nằm ở đâu?
+
+- Một khối chứa $1024 / 4 = 256$ số.
+- Tối đa $10 + 256 + 256^{2} + 256^{3} = 16\,843\,018$ khối, khoảng 16 GB.
+- $300000 = 292 \times 1024 + 992$: khối 292, độ dời 992.
+- $292 - 10 = 282$, $282 - 256 = 26$: thuộc cấp 2, mục 0 của khối cấp 2, mục 26 của khối cấp 1.
+- Đọc 3 khối nếu inode đã có trong bộ nhớ.
+
+**▸ BÀI 7: FAT**
+
+Bảng FAT (chỉ các mục khác rỗi): 3 → 8, 4 → hết, 5 → 3, 6 → 4, 8 → hết, 9 → 6. Hai tệp bắt đầu ở 5 và 9 gồm những khối nào?
+
+- Tệp thứ nhất: 5 → 3 → 8.
+- Tệp thứ hai: 9 → 6 → 4.
+
+**▸ BÀI 8: BẢN ĐỒ BIT**
+
+Đĩa 16 GB, khối 4 KB. Bản đồ bit chiếm bao nhiêu khối?
+
+- Số khối: $2^{34} / 2^{12} = 2^{22}$.
+- Bản đồ: $2^{22}$ bit = $2^{19}$ byte = 512 KB = 128 khối.
+
+**▸ BÀI 9: ĐỌC THEO ĐƯỜNG DẪN**
+
+Chưa có gì trong bộ nhớ đệm, chỉ biết vị trí inode gốc. Đọc byte đầu tiên của `/a/b/c.txt` cần mấy lần đọc đĩa, biết mỗi thư mục vừa một khối?
+
+- Inode và nội dung của `/`, `/a`, `/a/b`, `c.txt`: $4 \times 2 = 8$ lần.
+
+**▸ BÀI 10: QUYỀN TỆP**
+
+- `chmod 640 a.txt` cho quyền gì? `rw-r-----`.
+- `umask 027`, tạo tệp mới thì quyền là gì? $666_{8}$ bỏ các bit của $027_{8}$, còn 640.
+- Tệp có quyền `r--rw-rw-`, chủ là Lan. Lan ghi được không? **Không**, vì là chủ nên chỉ xét ba quyền đầu.

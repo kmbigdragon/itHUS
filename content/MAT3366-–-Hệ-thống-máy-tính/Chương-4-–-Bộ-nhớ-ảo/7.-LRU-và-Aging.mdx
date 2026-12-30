@@ -1,0 +1,129 @@
+---
+title: "7. LRU và Aging"
+author: "Trần Đăng Quang Minh"
+description: "Thuật toán LRU loại trang lâu không dùng nhất, cài bằng ma trận bit, và thuật toán Aging mô phỏng LRU bằng bộ đếm 8 bit."
+---
+
+**▸ LRU**
+
+**LRU** (Least Recently Used): loại trang mà lần dùng gần nhất đã **lâu nhất**.
+
+Lý do: trang vừa dùng nhiều thì có lẽ sắp tới vẫn dùng. Trang lâu rồi không dùng thì có lẽ còn lâu mới dùng.
+
+Chuỗi 7 0 1 2 0 3 0 4 2 3 0 3 với 3 khung:
+
+![LRU chạy từng bước với 3 khung](/content/MAT3366/C4/lru.svg)
+
+- Lần 4 (trang 2): lần dùng gần nhất của 7, 0, 1 là 1, 2, 3. Loại 7.
+- Lần 6 (trang 3): lần dùng gần nhất của 2, 0, 1 là 4, 5, 3. Loại 1, giữ được 0.
+- Lần 8 (trang 4): của 2, 0, 3 là 4, 7, 6. Loại 2.
+
+LRU có 9 lỗi, ít hơn FIFO (10 lỗi).
+
+**▸ CÀI ĐẶT LRU**
+
+**Cách 1: danh sách móc nối.** Trang vừa dùng chuyển lên đầu. Loại trang ở cuối. Phải sửa danh sách ở **mỗi** lần truy cập bộ nhớ, quá chậm.
+
+**Cách 2: bộ đếm.** Phần cứng có bộ đếm 64 bit tăng sau mỗi lệnh, ghi vào mục của trang vừa dùng. Loại trang có số nhỏ nhất.
+
+**Cách 3: ma trận bit** $n \times n$ cho $n$ khung, ban đầu toàn 0. Khi dùng trang $k$:
+
+- **Bước 1:** Ghi 1 vào mọi ô của **hàng** $k$.
+- **Bước 2:** Ghi 0 vào mọi ô của **cột** $k$.
+- **Bước 3:** Khi cần loại, chọn hàng có giá trị nhị phân nhỏ nhất.
+
+![Ma trận bit sau mỗi lần dùng trang 0, 1, 2, 1](/content/MAT3366/C4/lru-ma-tran.svg)
+
+Vì sao đúng: ô $(i, j) = 1$ nghĩa là $i$ được dùng sau $j$. Hàng ít số 1 nhất là trang lâu không dùng nhất.
+
+**▸ AGING: LRU GẦN ĐÚNG**
+
+Ít máy có phần cứng cho LRU thật. **Aging** chỉ cần bit R và một bộ đếm nhỏ cho mỗi trang.
+
+Ở mỗi nhịp đồng hồ:
+
+- **Bước 1:** Dịch phải bộ đếm của mọi trang 1 bit.
+- **Bước 2:** Đưa bit R vào bit **cao nhất** của bộ đếm.
+- **Bước 3:** Xóa mọi bit R.
+- **Khi cần loại**: chọn trang có bộ đếm nhỏ nhất.
+
+<Formula title="Aging với bộ đếm 8 bit">
+
+$$
+age \leftarrow \left\lfloor \frac{age}{2} \right\rfloor + 128 \cdot R
+$$
+
+</Formula>
+
+![Bộ đếm của 6 trang qua 5 nhịp đồng hồ](/content/MAT3366/C4/aging.svg)
+
+```c title="aging.c"
+#include <stdint.h>
+#include <stdio.h>
+#define N 6
+
+int main(void) {
+    const char *R[] = {"101011", "110010", "110101", "100010", "011000"};
+    uint8_t age[N] = {0};
+    for (int t = 0; t < 5; t++)
+        for (int p = 0; p < N; p++)
+            age[p] = age[p] >> 1 | (R[t][p] == '1') << 7;       // dịch phải, đưa bit R vào đầu
+
+    int victim = 0;
+    for (int p = 0; p < N; p++) {
+        printf("trang %d: ", p);
+        for (int i = 7; i >= 0; i--) putchar('0' + (age[p] >> i & 1));
+        printf(" = %d\n", age[p]);
+        if (age[p] < age[victim]) victim = p;
+    }
+    printf("loại trang %d\n", victim);
+    return 0;
+}
+```
+```output
+trang 0: 01111000 = 120
+trang 1: 10110000 = 176
+trang 2: 10001000 = 136
+trang 3: 00100000 = 32
+trang 4: 01011000 = 88
+trang 5: 00101000 = 40
+loại trang 3
+```
+
+Trang 3 và trang 5 đều không được dùng ở hai nhịp cuối. Ở nhịp thứ ba cả hai đều được dùng. Trước đó trang 5 còn được dùng ở nhịp đầu, trang 3 thì không. Vì vậy loại trang 3.
+
+**▸ LRU VÀ AGING KHÁC NHAU Ở ĐÂU**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">LRU</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Aging</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phân biệt trong một nhịp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">biết trang nào dùng sau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không biết, chỉ có 1 bit</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Nhớ được bao xa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mãi mãi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8 nhịp với bộ đếm 8 bit</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phần cứng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cần loại đặc biệt</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chỉ cần bit R</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- LRU cập nhật cả khi trang **đã có sẵn** trong bộ nhớ. FIFO thì không.
+- Aging nhớ 8 nhịp là đủ dùng. Trang 8 nhịp không ai đụng tới thì loại cũng không sao.

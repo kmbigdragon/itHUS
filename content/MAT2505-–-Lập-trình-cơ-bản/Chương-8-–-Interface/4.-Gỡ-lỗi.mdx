@@ -1,0 +1,95 @@
+---
+title: "4. Gỡ lỗi"
+author: "Trần Đăng Quang Minh"
+description: "Các bước tìm và sửa lỗi logic, in giá trị trung gian, dùng trình gỡ lỗi của IDE, điểm dừng và ví dụ tính trung bình sai."
+---
+
+**▸ QUY TRÌNH**
+
+![Tái hiện, thu nhỏ, khoanh vùng, sửa, thử lại](/content/MAT2505/C8/go-loi.svg)
+
+**▸ VÍ DỤ**
+
+Trung bình của 7, 8, 10 phải là 8.33, chương trình lại ra 6:
+
+```java title="BuggyAverage.java"
+public class BuggyAverage {
+    static double average(int[] a) {
+        int sum = 0;
+        for (int i = 1; i < a.length; i++) {      // lỗi 1: bỏ sót a[0]
+            sum += a[i];
+        }
+        return sum / a.length;                    // lỗi 2: chia nguyên
+    }
+
+    static double averageFixed(int[] a) {
+        int sum = 0;
+        for (int x : a) {
+            sum += x;
+        }
+        return (double) sum / a.length;
+    }
+
+    public static void main(String[] args) {
+        int[] a = {7, 8, 10};
+        System.out.println("có lỗi: " + average(a));
+        System.out.println("đã sửa: " + averageFixed(a));
+    }
+}
+```
+```output
+có lỗi: 6.0
+đã sửa: 8.333333333333334
+```
+
+- **Bước 1:** Tái hiện: `average({7, 8, 10})` ra 6.0.
+- **Bước 2:** Thu nhỏ: thử `{7}` ra 0.0. Một phần tử mà đã sai.
+- **Bước 3:** Khoanh vùng: in `sum` trong vòng lặp. Mảng `{7}` thì không in gì, tức là vòng lặp không chạy. **Lỗi 1**: `i` bắt đầu từ 1.
+- **Bước 4:** Sửa lỗi 1, `{7, 8, 10}` ra 8.0, vẫn chưa đúng. `sum` là 25, 25 / 3 phải là 8.33. **Lỗi 2**: chia nguyên.
+- **Bước 5:** Sửa lỗi 2, thử lại tất cả ví dụ cũ.
+
+**▸ TRÌNH GỠ LỖI CỦA IDE**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thao tác</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Làm gì</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Điểm dừng (breakpoint)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chương trình dừng lại ở dòng này</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Step over</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chạy một dòng, không đi vào phương thức</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Step into</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đi vào bên trong phương thức</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Step out</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chạy nốt phương thức hiện tại</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Resume</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chạy tới điểm dừng tiếp theo</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Lúc dừng xem được giá trị của mọi biến, không cần viết lệnh in.
+
+**▸ KHI CHƯƠNG TRÌNH BỊ NGẮT**
+
+Đọc thông báo từ trên xuống: dòng đầu là lỗi gì, dòng tiếp theo là **tệp và số dòng**. Tìm dòng đầu tiên thuộc mã của mình.
+
+**▸ ⚠️ LƯU Ý**
+
+- Mỗi lần chỉ sửa **một** chỗ rồi chạy lại. Sửa nhiều chỗ cùng lúc thì không biết chỗ nào có tác dụng.
+- Lỗi do trình dịch hay thư viện là cực kỳ hiếm. Hãy nghi ngờ mã của mình trước.

@@ -1,0 +1,132 @@
+---
+title: "6. Hàm tập hợp và gom nhóm"
+author: "Trần Đăng Quang Minh"
+description: "Các hàm đếm, tổng, trung bình, lớn nhất, nhỏ nhất, phép gom nhóm trong đại số quan hệ, cách xử lý NULL và ví dụ."
+---
+
+**▸ HÀM TẬP HỢP**
+
+Nhận một **cột giá trị**, trả về **một** giá trị: `count`, `sum`, `avg`, `max`, `min`.
+
+<Formula title="Phép gom nhóm">
+
+$$
+{}_{G_{1}, \dots, G_{k}}\mathcal{F}_{F_{1}(A_{1}), \dots, F_{m}(A_{m})}(r)
+$$
+
+$G_{i}$ là cột gom nhóm, $F_{j}$ là hàm tập hợp. Không có $G$ thì cả quan hệ là một nhóm.
+
+</Formula>
+
+![Số nhân viên và lương trung bình mỗi phòng](/content/MAT3507/C5/gom-nhom.svg)
+
+**▸ VÍ DỤ TÍNH TAY**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">A</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">B</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">C</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">D</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">α</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">α</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">α</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">β</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">β</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">β</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">12</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">β</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">β</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">20</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phép tính</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết quả</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">gom theo A, B, tính sum(C), avg(C)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(α, α, 1, 1), (α, β, 5, 5), (β, β, 32, 16)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">gom theo A, tính max(C), min(C)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(α, 5, 1), (β, 20, 12)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">không gom, count(C), avg(D)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(4, 7)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ VÍ DỤ TRÊN CSDL CÔNG TY**
+
+**Mỗi phòng: mã phòng, số nhân viên, lương trung bình.**
+
+$$
+{}_{MaPB}\mathcal{F}_{count(MaNV),\ avg(Luong)}(NHANVIEN)
+$$
+
+```sql
+SELECT MaPB, count(MaNV) AS SoNV, round(avg(Luong)) AS LuongTB
+FROM NHANVIEN GROUP BY MaPB ORDER BY MaPB;
+```
+
+```output
+ mapb | sonv | luongtb
+------+------+---------
+    1 |    1 |   55000
+    4 |    3 |   31000
+    5 |    4 |   33250
+(3 rows)
+```
+
+**▸ NULL TRONG HÀM TẬP HỢP**
+
+Dự án 20 có ba người: 10 giờ, 15 giờ và một `NULL`.
+
+```sql
+SELECT count(*) AS SoDong, count(SoGio) AS CoSoGio, sum(SoGio) AS Tong, avg(SoGio) AS TrungBinh
+FROM THAMGIA WHERE MaDA = 20;
+```
+
+```output
+ sodong | cosogio | tong |      trungbinh
+--------+---------+------+---------------------
+      3 |       2 | 25.0 | 12.5000000000000000
+(1 row)
+```
+
+Trung bình là $25/2 = 12.5$, không phải $25/3$: `NULL` bị bỏ qua.
+
+**▸ ⚠️ LƯU Ý**
+
+- Không bỏ dòng trùng **trước** khi tính. Hai người cùng lương 25000 thì tính cả hai.
+- Mọi hàm trừ `count(*)` đều bỏ qua `NULL`.

@@ -1,0 +1,252 @@
+---
+title: "5. Phép toán trên bit"
+author: "Trần Đăng Quang Minh"
+description: "Các phép AND, OR, XOR, NOT trên bit, dịch trái, dịch phải logic và số học, mặt nạ bit và cách đổi chỗ hai biến bằng XOR."
+---
+
+**▸ BỐN PHÉP TOÁN CƠ BẢN**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">a</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">b</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`a & b`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`a | b`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`a ^ b`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`~a`</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Với số nhiều bit, tính riêng từng cột:
+
+![Các phép AND, OR, XOR, NOT với a = 0x69 và b = 0x55](/content/MAT3366/C1/phep-bit.svg)
+
+**▸ DÙNG BIT ĐỂ BIỂU DIỄN TẬP HỢP**
+
+Dãy $w$ bit biểu diễn một tập con của $\{0, 1, \dots, w-1\}$: bit $i$ bằng 1 nghĩa là $i$ thuộc tập.
+
+- `0110 1001` là $\{0, 3, 5, 6\}$.
+- `0101 0101` là $\{0, 2, 4, 6\}$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phép bit</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phép tập hợp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết quả</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`&`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giao</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{0, 6\}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`|`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hợp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{0, 2, 3, 4, 5, 6\}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`^`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hiệu đối xứng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{2, 3, 4, 5\}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`~` trên `b`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phần bù</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{1, 3, 5, 7\}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ PHÉP DỊCH**
+
+- **Dịch trái** `x << k`: bỏ $k$ bit bên trái, thêm $k$ số 0 bên phải.
+- **Dịch phải logic**: thêm $k$ số 0 bên trái. Dùng cho số **không dấu**.
+- **Dịch phải số học**: chép bit dấu vào $k$ chỗ bên trái. Trình biên dịch C thông dụng dùng cho số **có dấu**.
+
+![Dịch trái và hai kiểu dịch phải với x = 0x95](/content/MAT3366/C1/dich-bit.svg)
+
+```c title="shift.c"
+#include <stdio.h>
+
+int main(void) {
+    unsigned char u = 0x95;                     // 1001 0101
+    signed char s = (signed char) 0x95;         // cùng các bit, giá trị -107
+    printf("u << 4 = %02x\n", (unsigned char) (u << 4));
+    printf("u >> 4 = %02x\n", (unsigned char) (u >> 4));
+    printf("s >> 4 = %02x\n", (unsigned char) (s >> 4));
+    return 0;
+}
+```
+```output
+u << 4 = 50
+u >> 4 = 09
+s >> 4 = f9
+```
+
+**▸ MẶT NẠ BIT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Việc cần làm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách viết</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Lấy bit thứ `i`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`(x >> i) & 1`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Bật bit thứ `i`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`x | (1u << i)`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tắt bit thứ `i`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`x & ~(1u << i)`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đảo bit thứ `i`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`x ^ (1u << i)`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Lấy byte thấp nhất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`x & 0xFF`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ĐỔI CHỖ HAI BIẾN BẰNG XOR**
+
+Dựa vào tính chất $a \oplus a = 0$ và $a \oplus 0 = a$:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lệnh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`*x`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`*y`</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ban đầu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$b$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`*x = *x ^ *y`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a \oplus b$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$b$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`*y = *x ^ *y`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a \oplus b$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(a \oplus b) \oplus b = a$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`*x = *x ^ *y`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(a \oplus b) \oplus a = b$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+```c title="bits.c"
+#include <stdio.h>
+
+void print_byte(unsigned char b) {
+    for (int i = 7; i >= 0; i--)
+        putchar((b >> i) & 1 ? '1' : '0');              // lấy bit thứ i
+    putchar('\n');
+}
+
+void swap(int *x, int *y) {                             // x và y phải là hai ô khác nhau
+    *x = *x ^ *y;
+    *y = *x ^ *y;
+    *x = *x ^ *y;
+}
+
+int main(void) {
+    unsigned char a = 0x69, b = 0x55;
+    print_byte(a);
+    print_byte(b);
+    printf("&  "); print_byte(a & b);
+    printf("|  "); print_byte(a | b);
+    printf("^  "); print_byte(a ^ b);
+    printf("~a "); print_byte(~a);
+
+    int x = 5, y = 9;
+    swap(&x, &y);
+    printf("x = %d, y = %d\n", x, y);
+    return 0;
+}
+```
+```output
+01101001
+01010101
+&  01000001
+|  01111101
+^  00111100
+~a 10010110
+x = 9, y = 5
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Phân biệt `&`, `|`, `~` với `&&`, `||`, `!`. Phép logic chỉ trả về 0 hoặc 1: `!0x41` là 0 còn `~0x41` là `0xBE` (8 bit).
+- `&&` và `||` dừng sớm: `p && *p` an toàn khi `p` là con trỏ rỗng, còn `p & *p` thì không.
+- Dịch với `k < 0` hoặc `k >= w` là hành vi không xác định.
+- Hàm đổi chỗ bằng XOR hỏng khi `x` và `y` trỏ cùng một ô: ô đó thành 0.

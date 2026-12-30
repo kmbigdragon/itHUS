@@ -1,0 +1,54 @@
+---
+title: "9. Phương trình Poisson trong tọa độ cực"
+author: "Trần Đăng Quang Minh"
+description: "Tìm nghiệm riêng cho vế phải là lũy thừa của r nhân sin cos, rồi đưa về Laplace."
+---
+
+**▸ NGHIỆM RIÊNG**
+
+<Formula title="Công thức cần nhớ">
+
+$$
+\Delta(r^{k}\cos n\theta) = (k^{2} - n^{2})\,r^{k-2}\cos n\theta
+$$
+
+tương tự với $\sin$. Vậy với $\Delta u = r^{m}\cos n\theta$, $(m + 2)^{2} \ne n^{2}$:
+
+$$
+p = \frac{r^{m+2}\cos n\theta}{(m + 2)^{2} - n^{2}}
+$$
+
+</Formula>
+
+- $\Delta u = 1$: $p = \dfrac{r^{2}}{4}$.
+- $\Delta u = x = r\cos\theta$: $p = \dfrac{r^{3}\cos\theta}{8}$.
+- $\Delta u = x^{2} + y^{2}$: $p = \dfrac{r^{4}}{16}$.
+
+**▸ CÁC BƯỚC**
+
+- **Bước 1:** Viết vế phải theo $r, \theta$, tách thành tổng các $r^{m}\cos n\theta$, $r^{m}\sin n\theta$.
+- **Bước 2:** Tìm $p$. Đặt $w = u - p$: $\Delta w = 0$.
+- **Bước 3:** Sửa biên cho $w$, giải Laplace.
+
+**▸ VÍ DỤ**
+
+**1.** $\Delta u = 1$ khi $r < 1$, $u = 0$ khi $r = 1$: $w = -\dfrac{1}{4}$ trên biên nên $w = -\dfrac{1}{4}$. $u = \dfrac{r^{2} - 1}{4}$.
+
+**2.** $\Delta u = x$ khi $r < 1$, $u = 0$ khi $r = 1$: $w = -\dfrac{1}{8}\cos\theta$ trên biên, $w = -\dfrac{r\cos\theta}{8}$. $u = \dfrac{(r^{3} - r)\cos\theta}{8} = \dfrac{x(x^{2} + y^{2} - 1)}{8}$.
+
+**3.** $\Delta u = 4$ khi $1 < r < 2$, $u = 0$ trên hai mép: $u = r^{2} + a + b\ln r$. $a = -1$, $b = -\dfrac{3}{\ln 2}$.
+
+$$
+u = r^{2} - 1 - \frac{3\ln r}{\ln 2}
+$$
+
+**4, Neumann:** $\Delta u = 2$ khi $r < 1$, $\partial_{\nu}u = C + \cos\theta$ khi $r = 1$.
+
+- Tương thích: $2\pi = 2\pi C$, $C = 1$.
+- $p = \dfrac{r^{2}}{2}$, $p_{r}(1) = 1$. $w_{r} = \cos\theta$: $w = r\cos\theta + a_{0}$.
+- $u = \dfrac{r^{2}}{2} + r\cos\theta + a_{0}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Diện tích hình tròn là $\pi R^{2}$, chu vi $2\pi R$. Tính lại mỗi khi $R \ne 1$.
+- $(m + 2)^{2} = n^{2}$ (ví dụ $\Delta u = \cos 2\theta$) thì nghiệm riêng có thêm $\ln r$: $p = \dfrac{r^{2}\ln r}{4}\cos 2\theta$.

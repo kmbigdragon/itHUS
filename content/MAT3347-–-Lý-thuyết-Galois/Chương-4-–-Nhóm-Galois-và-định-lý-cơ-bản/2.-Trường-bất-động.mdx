@@ -1,0 +1,77 @@
+---
+title: "2. Trường bất động"
+author: "Trần Đăng Quang Minh"
+description: "Các phần tử được cả một nhóm giữ nguyên, định lý Artin về bậc và cách tìm đa thức tối tiểu từ quỹ đạo của phần tử."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+$H$ là một nhóm hữu hạn các tự đẳng cấu của $K$.
+
+<Formula title="Trường bất động">
+
+$$
+K^{H} = \{a \in K : \sigma(a) = a \;\; \forall \sigma \in H\}
+$$
+
+</Formula>
+
+$K^{H}$ là trường: tổng, tích, nghịch đảo của các phần tử đứng yên thì cũng đứng yên.
+
+**Ví dụ:** $K = \mathbb{Q}(\sqrt{2}, \sqrt{3})$, $H = \{1, \tau\}$ với $\tau$ đổi dấu $\sqrt{3}$.
+
+- **Bước 1:** Viết $a + b\sqrt{2} + c\sqrt{3} + d\sqrt{6}$.
+- **Bước 2:** Tác động: $a + b\sqrt{2} - c\sqrt{3} - d\sqrt{6}$.
+- **Bước 3:** Hai số bằng nhau khi $c = d = 0$. Vậy $K^{H} = \mathbb{Q}(\sqrt{2})$.
+
+**▸ ĐỊNH LÝ ARTIN**
+
+<Formula title="Định lý Artin">
+
+$$
+[K : K^{H}] = |H|, \qquad Gal(K/K^{H}) = H
+$$
+
+</Formula>
+
+**Ý chứng minh.** Lấy $\alpha \in K$ và **quỹ đạo** của nó $\{\alpha_{1}, \dots, \alpha_{r}\} = \{\sigma(\alpha) : \sigma \in H\}$.
+
+- **Bước 1:** $g(x) = (x - \alpha_{1}) \cdots (x - \alpha_{r})$. $H$ chỉ hoán vị các nhân tử, nên hệ số của $g$ thuộc $K^{H}$.
+- **Bước 2:** Vậy mọi $\alpha$ đại số, tách được trên $K^{H}$, bậc $r \le |H|$.
+- **Bước 3:** Theo định lý phần tử nguyên thủy, $[K : K^{H}] \le |H|$.
+- **Bước 4:** $H \subseteq Gal(K/K^{H})$ và cấp của nhóm này không quá $[K : K^{H}]$. Vậy tất cả bằng nhau.
+
+**▸ ĐA THỨC TỐI TIỂU TỪ QUỸ ĐẠO**
+
+<Formula title="Công thức quỹ đạo">
+
+$$
+m_{\alpha}(x) = \prod_{\beta \in H\alpha} (x - \beta) \quad (K^{H})
+$$
+
+Mỗi phần tử của quỹ đạo tính một lần. Đây là đa thức tối tiểu của $\alpha$ trên $K^{H}$.
+
+</Formula>
+
+**Ví dụ:** $\alpha = \sqrt{2} + \sqrt{3}$, $H = Gal(K/\mathbb{Q})$ cấp 4. Quỹ đạo là $\pm\sqrt{2} \pm \sqrt{3}$, bốn số khác nhau.
+
+$$
+(x^{2} - (\sqrt{2} + \sqrt{3})^{2})(x^{2} - (\sqrt{2} - \sqrt{3})^{2}) = (x^{2} - 5)^{2} - 24 = x^{4} - 10x^{2} + 1
+$$
+
+Được luôn đa thức tối tiểu, không phải kiểm tra bất khả quy.
+
+**▸ VÍ DỤ VỚI PHÂN THỨC**
+
+$K = \mathbb{Q}(t)$, $\sigma: t \mapsto 1/t$, $H = \{1, \sigma\}$.
+
+- **Bước 1:** $s = t + 1/t$ đứng yên, nên $\mathbb{Q}(s) \subseteq K^{H}$.
+- **Bước 2:** $t$ là nghiệm của $x^{2} - sx + 1$, nên $[K : \mathbb{Q}(s)] \le 2$.
+- **Bước 3:** $[K : K^{H}] = 2$ theo Artin. Vậy $K^{H} = \mathbb{Q}(s)$.
+
+Nói cách khác: phân thức không đổi khi thay $t$ bằng $1/t$ luôn viết được theo $t + 1/t$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Nhóm càng **lớn** thì trường bất động càng **nhỏ**.
+- $K^{Gal(K/F)}$ luôn chứa $F$ nhưng có thể lớn hơn: $\mathbb{Q}(\sqrt[3]{2})$ có nhóm $\{1\}$, trường bất động là cả trường.

@@ -1,0 +1,98 @@
+---
+title: "3. Mở rộng Galois"
+author: "Trần Đăng Quang Minh"
+description: "Bốn điều kiện tương đương của mở rộng Galois, cách nhận biết và bảng ví dụ các mở rộng Galois, không Galois."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Các điều kiện tương đương">
+
+Với $K/F$ hữu hạn, bốn điều sau tương đương. Khi đó $K/F$ gọi là **mở rộng Galois**.
+
+- $|Gal(K/F)| = [K : F]$.
+- $K^{Gal(K/F)} = F$: chỉ có $F$ đứng yên.
+- $K/F$ chuẩn tắc và tách được.
+- $K$ là trường phân rã của một đa thức tách được trên $F$.
+
+</Formula>
+
+**Ý chứng minh.**
+
+- **1 và 2:** đặt $G = Gal(K/F)$. Theo Artin $[K : K^{G}] = |G|$. Mà $F \subseteq K^{G}$, nên $|G| = [K : F]$ khi và chỉ khi $K^{G} = F$.
+- **2 suy ra 3:** $m_{\alpha}$ là tích các $(x - \beta)$ theo quỹ đạo của $\alpha$. Mọi nghiệm thuộc $K$ và khác nhau.
+- **3 suy ra 4:** chuẩn tắc, hữu hạn thì là trường phân rã. Tách được thì chọn được đa thức không có nghiệm bội.
+- **4 suy ra 1:** định lý thác triển cho đúng $[K : F]$ tự đẳng cấu.
+
+**▸ CÁCH NHẬN BIẾT TRÊN Q**
+
+Đặc số 0 nên luôn tách được. Chỉ cần kiểm tra **chuẩn tắc**: có phải trường phân rã không.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mở rộng của $\mathbb{Q}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bậc</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cấp của nhóm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Galois?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\sqrt{d})$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\sqrt{2}, \sqrt{3})$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\sqrt[3]{2})$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\sqrt[3]{2}, \omega)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\sqrt[4]{2})$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\zeta_{n})$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\varphi(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\varphi(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+$\mathbb{Q}(\sqrt[4]{2})$ chỉ chứa hai nghiệm $\pm\sqrt[4]{2}$ của $x^{4} - 2$, nên nhóm có 2 phần tử.
+
+**▸ TRONG MỘT THÁP**
+
+$F \subseteq E \subseteq K$, $K/F$ Galois.
+
+- $K/E$ **luôn** Galois: vẫn là trường phân rã của đa thức cũ.
+- $E/F$ **chưa chắc**. Ví dụ $E = \mathbb{Q}(\sqrt[3]{2})$ trong $K = \mathbb{Q}(\sqrt[3]{2}, \omega)$.
+
+**▸ BAO ĐÓNG GALOIS**
+
+$E/F$ hữu hạn, tách được thì có mở rộng Galois nhỏ nhất chứa $E$: trường phân rã của đa thức tối tiểu của phần tử nguyên thủy. Nhờ vậy mọi mở rộng tách được đều nghiên cứu được bằng nhóm.
+
+**▸ ⚠️ LƯU Ý**
+
+- "Galois" là tính chất của **cặp** $K/F$, không phải của riêng $K$.
+- Galois không bắc cầu: $\mathbb{Q} \subset \mathbb{Q}(\sqrt{2}) \subset \mathbb{Q}(\sqrt[4]{2})$, mỗi bước Galois nhưng cả tháp thì không.

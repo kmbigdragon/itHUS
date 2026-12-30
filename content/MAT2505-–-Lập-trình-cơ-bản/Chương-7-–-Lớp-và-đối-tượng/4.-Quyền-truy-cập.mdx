@@ -1,0 +1,136 @@
+---
+title: "4. Quyền truy cập"
+author: "Trần Đăng Quang Minh"
+description: "Các mức private, không ghi gì, protected, public, vì sao thuộc tính nên để private và cách bảo vệ dữ liệu qua phương thức."
+---
+
+**▸ VÌ SAO CẦN CHE GIẤU**
+
+Nếu ai cũng sửa được số nợ của thẻ thì hạn mức không còn ý nghĩa. Để thuộc tính là `private`, bên ngoài chỉ thay đổi được qua các phương thức có **kiểm tra**.
+
+```java title="CreditCard.java"
+public class CreditCard {
+    private final String number;
+    private double debt = 0;
+    private final double limit;
+
+    public CreditCard(String number, double limit) {
+        this.number = number;
+        this.limit = limit;
+    }
+
+    public boolean charge(double amount) {
+        if (amount <= 0 || debt + amount > limit) {
+            return false;
+        }
+        debt += amount;
+        return true;
+    }
+
+    public double getDebt() {
+        return debt;
+    }
+
+    public String getMaskedNumber() {
+        return "**** " + number.substring(number.length() - 4);
+    }
+}
+```
+```java title="CreditCardTest.java"
+public class CreditCardTest {
+    public static void main(String[] args) {
+        CreditCard card = new CreditCard("1234567890123456", 100);
+        System.out.println(card.charge(70));
+        System.out.println(card.charge(50));      // vượt hạn mức
+        System.out.println(card.charge(-1000));   // số âm
+        System.out.println(card.getMaskedNumber() + " nợ " + card.getDebt());
+    }
+}
+```
+```output
+true
+false
+false
+**** 3456 nợ 70.0
+```
+
+Lớp khác cố sửa thẳng thì không dịch được:
+
+```java title="Malicious.java"
+public class Malicious {
+    public static void main(String[] args) {
+        CreditCard card = new CreditCard("1234567890123456", 100);
+        card.debt = -5000;
+        System.out.println(card.number);
+    }
+}
+```
+```output
+Malicious.java:4: error: debt has private access in CreditCard
+        card.debt = -5000;
+            ^
+Malicious.java:5: error: number has private access in CreditCard
+        System.out.println(card.number);
+                               ^
+2 errors
+```
+
+**▸ BỐN MỨC**
+
+![Mỗi mức cho phép rộng hơn mức bên trong](/content/MAT2505/C7/quyen-truy-cap.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trong lớp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cùng gói</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lớp con ở gói khác</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mọi nơi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`private`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">✓</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">không ghi gì</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">✓</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">✓</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`protected`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">✓</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">✓</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">✓</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`public`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">✓</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">✓</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">✓</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">✓</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ GET VÀ SET**
+
+- `getDebt()`: cho **xem** dữ liệu.
+- `setX(...)`: cho **sửa**, có kiểm tra giá trị.
+- Không cần sửa từ ngoài thì đừng viết `set`.
+
+**▸ ⚠️ LƯU Ý**
+
+- Không ghi gì **không** phải là `private`: mọi lớp cùng gói đều dùng được.
+- Trả về một mảng `private` là trả về địa chỉ, bên ngoài sửa được. Nên trả về bản sao `a.clone()`.
+- `private` bảo vệ khỏi lập trình viên dùng nhầm, không phải cách mã hóa bí mật.

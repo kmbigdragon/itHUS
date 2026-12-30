@@ -1,0 +1,83 @@
+---
+title: "4. Chuyển sơ đồ công ty đầy đủ"
+author: "Trần Đăng Quang Minh"
+description: "Bảy bước chuyển sơ đồ ER sang lược đồ quan hệ, áp dụng cho sơ đồ công ty và bảng tóm tắt các quy tắc."
+---
+
+**▸ BẢY BƯỚC**
+
+- **Bước 1: Thực thể mạnh.** NHANVIEN(<u>MaNV</u>, Ho, Ten, NgaySinh, GioiTinh, DiaChi, Luong), PHONGBAN(<u>MaPB</u>, TenPB), DUAN(<u>MaDA</u>, TenDA, DiaDiem).
+- **Bước 2: Thực thể yếu.** THANNHAN(<u>MaNV, TenTN</u>, GioiTinh, NgaySinh, QuanHe).
+- **Bước 3: Liên kết 1 : 1.** QUANLY: thêm `TrPhong`, `NgNhanChuc` vào PHONGBAN.
+- **Bước 4: Liên kết 1 : N.** LAMVIEC: thêm `MaPB` vào NHANVIEN. GIAMSAT: thêm `MaGSat` vào NHANVIEN. PHUTRACH: thêm `PhongQL` vào DUAN.
+- **Bước 5: Liên kết M : N.** THAMGIA(<u>MaNV, MaDA</u>, SoGio).
+- **Bước 6: Thuộc tính đa trị.** TRUSO_PHONG(<u>MaPB, TruSo</u>).
+- **Bước 7: Liên kết nhiều ngôi.** Không có.
+
+Kết quả đúng là lược đồ ở [chương 2](/subjects/mat3507-co-so-du-lieu/chuong-2-mo-hinh-quan-he/4-co-so-du-lieu-cong-ty).
+
+**▸ BẢNG TÓM TẮT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trong ER</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trong quan hệ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Kiểu thực thể mạnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bảng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Kiểu thực thể yếu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bảng, khóa gồm khóa của chủ</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Liên kết 1 : 1, 1 : N</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khóa ngoại</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Liên kết M : N, nhiều ngôi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bảng gồm các khóa ngoại</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thuộc tính đơn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cột</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Thuộc tính phức hợp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhiều cột</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thuộc tính đa trị</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bảng riêng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Thuộc tính khóa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khóa chính hoặc `UNIQUE`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BÀI TẬP: THƯ VIỆN**
+
+**Yêu cầu:** Sách có mã, tên, nhiều tác giả. Mỗi đầu sách có nhiều **bản sao** đánh số 1, 2, 3. Độc giả có mã thẻ, tên. Độc giả mượn bản sao, lưu ngày mượn, ngày trả. Một bản sao được mượn nhiều lần.
+
+**Lời giải:**
+
+- SACH(<u>MaSach</u>, TenSach)
+- TACGIA_SACH(<u>MaSach, TacGia</u>): thuộc tính đa trị
+- BANSAO(<u>MaSach, SoBan</u>, TinhTrang): thực thể yếu của SACH
+- DOCGIA(<u>MaThe</u>, Ten)
+- MUON(<u>MaSach, SoBan, NgayMuon</u>, MaThe, NgayTra)
+
+Khóa của MUON có `NgayMuon` vì một bản sao được mượn nhiều lần. Không cần `MaThe` trong khóa: cùng một bản sao, một ngày chỉ một người mượn.
+
+**▸ ⚠️ LƯU Ý**
+
+- Chuyển xong nên kiểm tra lại bằng **dạng chuẩn** ở chương 10. ER vẽ đúng thì thường đã ở dạng chuẩn 3.
+- Giả sử về khóa (một ngày một bản chỉ mượn một lần) phải ghi rõ ra.

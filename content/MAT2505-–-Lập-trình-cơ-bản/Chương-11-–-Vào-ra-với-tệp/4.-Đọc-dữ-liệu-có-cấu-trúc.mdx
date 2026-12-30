@@ -1,0 +1,79 @@
+---
+title: "4. Đọc dữ liệu có cấu trúc"
+author: "Trần Đăng Quang Minh"
+description: "Đọc tệp gồm nhiều bản ghi bằng Scanner, tính toán, bắt lỗi không tìm thấy tệp, đọc tệp csv và ghi báo cáo."
+---
+
+**▸ MỖI DÒNG MỘT BẢN GHI**
+
+Tệp `data.txt`:
+
+```text title="data.txt"
+An 8.5
+Bình 7
+Chi 9.25
+```
+```java title="ReadScores.java"
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+
+public class ReadScores {
+    public static void main(String[] args) {
+        try (Scanner in = new Scanner(new File("data.txt"))) {
+            double sum = 0;
+            int count = 0;
+            while (in.hasNext()) {
+                String name = in.next();
+                double score = in.nextDouble();
+                System.out.printf("%-6s%6.2f%n", name, score);
+                sum += score;
+                count++;
+            }
+            System.out.printf("Trung bình %.3f%n", sum / count);
+        } catch (FileNotFoundException e) {
+            System.out.println("Không tìm thấy data.txt");
+        }
+    }
+}
+```
+```output
+An      8.50
+Bình    7.00
+Chi     9.25
+Trung bình 8.250
+```
+
+`new Scanner(new File(...))` đọc tệp như đọc bàn phím. `hasNext()` hỏi còn dữ liệu không.
+
+**▸ CÁC BƯỚC XỬ LÝ TỆP**
+
+- **Bước 1:** Mở tệp trong `try (...)`.
+- **Bước 2:** Còn dữ liệu thì đọc **đủ một bản ghi**.
+- **Bước 3:** Xử lý bản ghi: cộng dồn, in, lưu vào danh sách.
+- **Bước 4:** Hết tệp, tính kết quả chung.
+- **Bước 5:** Tệp tự đóng.
+
+**▸ TỆP CSV**
+
+Các cột cách nhau bằng dấu phẩy, tên có thể chứa dấu cách:
+
+```java
+String[] part = in.nextLine().split(",");
+String name = part[0].trim();
+double score = Double.parseDouble(part[1].trim());
+```
+
+**▸ GHI BÁO CÁO**
+
+```java
+try (PrintWriter out = new PrintWriter("report.txt")) {
+    out.printf("%-10s%8.2f%n", name, score);
+}
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- `new Scanner("data.txt")` đọc chính **chuỗi** `data.txt`, không phải tệp. Phải có `new File(...)`.
+- `Scanner` để đọc, `PrintWriter` để ghi. Không đảo ngược được.
+- Tệp văn bản chỉ đọc tuần tự từ đầu. Sửa một dòng ở giữa thì phải ghi lại cả tệp, vì độ dài dòng thay đổi.

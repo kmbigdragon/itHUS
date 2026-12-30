@@ -1,0 +1,49 @@
+---
+title: "1. Khái niệm về hệ"
+author: "Trần Đăng Quang Minh"
+description: "Hệ phương trình vi phân cấp một, dạng ma trận, đổi phương trình cấp n thành hệ và ví dụ hai bể nước thông nhau."
+---
+
+**▸ DẠNG**
+
+<Formula title="Hệ tuyến tính cấp một">
+
+$$
+\mathbf{u}' = A(t)\mathbf{u} + \mathbf{f}(t), \qquad \mathbf{u} = \begin{pmatrix} u_{1} \\ \vdots \\ u_{n} \end{pmatrix}
+$$
+
+$\mathbf{f} = 0$: hệ **thuần nhất**. $A$ không phụ thuộc $t$: hệ **hệ số hằng**.
+
+</Formula>
+
+$A, \mathbf{f}$ liên tục trên $I$ thì với mọi $t_{0} \in I$ và $\mathbf{u}_{0}$, bài toán $\mathbf{u}(t_{0}) = \mathbf{u}_{0}$ có đúng một nghiệm trên cả $I$.
+
+**▸ VÍ DỤ: HAI BỂ THÔNG NHAU**
+
+Mỗi bể 100 lít, bơm 10 lít/phút từ bể này sang bể kia và ngược lại. $x, y$ là số kg muối.
+
+![Muối dàn đều sang hai bể](/content/MAT2314/C7/hai-be.svg)
+
+$$
+\begin{pmatrix} x \\ y \end{pmatrix}' = \begin{pmatrix} -0.1 & 0.1 \\ 0.1 & -0.1 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix}
+$$
+
+Cộng hai phương trình: $(x + y)' = 0$, tổng muối không đổi. Trừ: $(x - y)' = -0.2(x - y)$. Với $x(0) = 80$, $y(0) = 20$: $x + y = 100$, $x - y = 60e^{-0.2t}$, nên $x = 50 + 30e^{-0.2t}$.
+
+**▸ ĐỔI PHƯƠNG TRÌNH CẤP N THÀNH HỆ**
+
+- **Bước 1:** Đặt $u_{1} = y$, $u_{2} = y'$, ..., $u_{n} = y^{(n-1)}$.
+- **Bước 2:** $u_{1}' = u_{2}$, $u_{2}' = u_{3}$, ...
+- **Bước 3:** Phương trình ban đầu cho $u_{n}'$.
+
+**Ví dụ:** $y'' + 3y' + 2y = \sin t$:
+
+$$
+\begin{pmatrix} u_{1} \\ u_{2} \end{pmatrix}' = \begin{pmatrix} 0 & 1 \\ -2 & -3 \end{pmatrix}\begin{pmatrix} u_{1} \\ u_{2} \end{pmatrix} + \begin{pmatrix} 0 \\ \sin t \end{pmatrix}
+$$
+
+Đa thức đặc trưng của ma trận: $\lambda^{2} + 3\lambda + 2$, giống hệt của phương trình. Máy tính giải phương trình cấp cao đều qua bước đổi này.
+
+**▸ ⚠️ LƯU Ý**
+
+- Hệ $n$ ẩn cần $n$ điều kiện đầu, tất cả ở **cùng một** thời điểm $t_{0}$.

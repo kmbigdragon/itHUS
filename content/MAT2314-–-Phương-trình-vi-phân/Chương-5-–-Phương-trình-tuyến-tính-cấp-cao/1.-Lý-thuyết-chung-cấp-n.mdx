@@ -1,0 +1,80 @@
+---
+title: "1. Lý thuyết chung cấp n"
+author: "Trần Đăng Quang Minh"
+description: "Phương trình tuyến tính cấp n, không gian nghiệm n chiều, Wronskian cấp n, công thức Abel và cấu trúc nghiệm tổng quát."
+---
+
+**▸ DẠNG**
+
+<Formula title="Phương trình tuyến tính cấp n">
+
+$$
+y^{(n)} + p_{1}(x)y^{(n-1)} + \dots + p_{n-1}(x)y' + p_{n}(x)y = f(x)
+$$
+
+</Formula>
+
+$p_{i}, f$ liên tục trên $I$. Cho $n$ điều kiện $y(x_{0}), y'(x_{0}), \dots, y^{(n-1)}(x_{0})$ thì có đúng một nghiệm trên $I$.
+
+Mọi điều đã biết ở cấp hai đều đúng, chỉ thay 2 bằng $n$:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cấp hai</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cấp n</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Số chiều không gian nghiệm (H)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Wronskian</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">định thức $2 \times 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">định thức $n \times n$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Công thức Abel</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$W = W_{0}e^{-\int p}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$W = W_{0}e^{-\int p_{1}}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Nghiệm (N)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$C_{1}y_{1} + C_{2}y_{2} + y_{*}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$C_{1}y_{1} + \dots + C_{n}y_{n} + y_{*}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ WRONSKIAN**
+
+$$
+W = \begin{vmatrix}
+y_{1} & y_{2} & \dots & y_{n} \\
+y_{1}' & y_{2}' & \dots & y_{n}' \\
+\vdots & \vdots & & \vdots \\
+y_{1}^{(n-1)} & y_{2}^{(n-1)} & \dots & y_{n}^{(n-1)}
+\end{vmatrix}
+$$
+
+$n$ nghiệm của (H) độc lập tuyến tính khi và chỉ khi $W \ne 0$ tại một điểm (khi đó $W \ne 0$ tại mọi điểm).
+
+**Ví dụ:** $1, x, x^{2}$ là nghiệm của $y''' = 0$.
+
+$$
+W = \begin{vmatrix} 1 & x & x^{2} \\ 0 & 1 & 2x \\ 0 & 0 & 2 \end{vmatrix} = 2 \ne 0
+$$
+
+**▸ GIẢM CẤP**
+
+Biết một nghiệm $y_{1}$ của (H): đặt $y = y_{1}u$, $v = u'$ thì được phương trình tuyến tính cấp $n - 1$ của $v$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Công thức Abel chỉ dùng **$p_{1}$**, hệ số của $y^{(n-1)}$. Các hệ số khác không ảnh hưởng tới $W$.

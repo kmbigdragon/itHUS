@@ -1,0 +1,91 @@
+---
+title: "8. Hình quạt và vành khăn giao quạt"
+author: "Trần Đăng Quang Minh"
+description: "Hai cạnh thẳng cho hàm riêng theo góc, hai cung cho hệ số, bài mẫu bốn cạnh Neumann giải đầy đủ."
+---
+
+**▸ HÌNH QUẠT**
+
+$0 < \theta < \alpha$, $0 < r < R$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hai cạnh thẳng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hàm riêng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số hạng trong quạt</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u = 0$ cả hai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sin\dfrac{n\pi\theta}{\alpha}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$r^{n\pi/\alpha}\sin\dfrac{n\pi\theta}{\alpha}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">cách nhiệt cả hai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\cos\dfrac{n\pi\theta}{\alpha}$, $n \ge 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$r^{n\pi/\alpha}\cos\dfrac{n\pi\theta}{\alpha}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u = 0$ tại $0$, cách nhiệt tại $\alpha$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sin\dfrac{(n + 1/2)\pi\theta}{\alpha}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$r^{(n + 1/2)\pi/\alpha}\sin\dfrac{(n + 1/2)\pi\theta}{\alpha}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Ngoài quạt: đổi dấu số mũ. Vành khăn giao quạt: giữ cả hai dấu.
+
+**Ví dụ 1:** $\alpha = \dfrac{\pi}{3}$, $R = 1$, hai cạnh thẳng $u = 0$, cung $u = 1$.
+
+- Số hạng $r^{3n}\sin 3n\theta$. $1 = \displaystyle\sum_{n = 1, 3, \dots}\frac{4}{n\pi}\sin 3n\theta$.
+- $u = \dfrac{4}{\pi}\displaystyle\sum_{n = 1, 3, \dots}\frac{r^{3n}}{n}\sin 3n\theta$.
+
+**Ví dụ 2:** $\alpha = \dfrac{\pi}{2}$, $R = 1$, $u = 0$ tại $\theta = 0$, $u_{\theta} = 0$ tại $\theta = \dfrac{\pi}{2}$, cung $u = \sin\theta + \sin 3\theta$.
+
+- Hàm riêng $\sin(2n + 1)\theta$. $u = r\sin\theta + r^{3}\sin 3\theta$.
+
+**▸ BÀI MẪU: BỐN CẠNH NEUMANN**
+
+$\Delta u = 0$ khi $1 < x^{2} + y^{2} < 4$, $x > 0$, $y > 0$; $\partial_{\nu}u = 0$ trên hai trục; $\partial_{\nu}u = x^{2} - y^{2} + 1$ khi $r = 1$; $\partial_{\nu}u = C$ khi $r = 2$.
+
+**(a) Tìm $C$.** Tổng dòng qua biên bằng 0:
+
+$$
+\int_{0}^{\pi/2}(\cos 2\theta + 1)\,d\theta + \int_{0}^{\pi/2}C\cdot 2\,d\theta = \frac{\pi}{2} + \pi C = 0 \;\Rightarrow\; C = -\frac{1}{2}
+$$
+
+**(b) Giải.**
+
+- **Bước 1:** Đổi sang cực: $v_{\theta} = 0$ khi $\theta = 0, \dfrac{\pi}{2}$; $-v_{r}(1, \theta) = \cos 2\theta + 1$; $v_{r}(2, \theta) = -\dfrac{1}{2}$.
+- **Bước 2:** Hàm riêng $\cos 2n\theta$, $n \ge 0$:
+
+$$
+v = a_{0} + b_{0}\ln r + \sum_{n=1}^{\infty}(a_{n}r^{2n} + b_{n}r^{-2n})\cos 2n\theta
+$$
+
+- **Bước 3:** $v_{r} = \dfrac{b_{0}}{r} + \displaystyle\sum 2n(a_{n}r^{2n-1} - b_{n}r^{-2n-1})\cos 2n\theta$.
+- **Bước 4, $r = 1$:** $b_{0} = -1$; $2(a_{1} - b_{1}) = -1$; $a_{n} = b_{n}$ khi $n \ge 2$.
+- **Bước 5, $r = 2$:** $\dfrac{b_{0}}{2} = -\dfrac{1}{2}$ đúng; $2a_{1} - \dfrac{b_{1}}{8} = 0$; suy ra $a_{n} = b_{n} = 0$ khi $n \ge 2$.
+- **Bước 6:** $b_{1} = 16a_{1}$, $a_{1} = \dfrac{1}{30}$, $b_{1} = \dfrac{8}{15}$.
+
+$$
+u = a_{0} - \ln r + \left(\frac{r^{2}}{30} + \frac{8}{15r^{2}}\right)\cos 2\theta = a_{0} - \frac{1}{2}\ln(x^{2} + y^{2}) + \frac{x^{2} - y^{2}}{30} + \frac{8(x^{2} - y^{2})}{15(x^{2} + y^{2})^{2}}
+$$
+
+**(c) Thử lại.** $v_{\theta}$ chứa $\sin 2\theta$, bằng 0 tại $\theta = 0, \dfrac{\pi}{2}$. $-v_{r}(1) = 1 - \left(\dfrac{1}{15} - \dfrac{16}{15}\right)\cos 2\theta = 1 + \cos 2\theta$. $v_{r}(2) = -\dfrac{1}{2} + \left(\dfrac{2}{15} - \dfrac{2}{15}\right)\cos 2\theta = -\dfrac{1}{2}$.
+
+![Hai cạnh thẳng cách nhiệt nên đường mức đâm vuông góc](/content/MAT3365/C7/vanh-khan-quat.svg)
+
+**▸ QUẠT KHÔNG BẮT ĐẦU TỪ GÓC 0**
+
+$\dfrac{\pi}{4} < \theta < \dfrac{3\pi}{4}$ (tức $y > |x|$), hai cạnh cách nhiệt: hàm riêng $\cos 2n\left(\theta - \dfrac{\pi}{4}\right)$. Phải dời góc, ví dụ $\sin 2\theta = \cos 2\left(\theta - \dfrac{\pi}{4}\right)$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Cung bán kính 2 có phần tử độ dài $2d\theta$. Quên số 2 là $C$ sai.
+- Mép trong có $\partial_{\nu} = -\partial_{r}$.
+- Số mũ là $\dfrac{n\pi}{\alpha}$, không phải $n$.

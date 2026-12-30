@@ -1,0 +1,79 @@
+---
+title: "5. break và continue"
+author: "Trần Đăng Quang Minh"
+description: "Thoát khỏi vòng lặp bằng break, bỏ qua một lượt bằng continue, ví dụ tìm số chia hết và lập lịch học trong tháng."
+---
+
+**▸ SO SÁNH**
+
+![continue sang lượt sau, break ra khỏi vòng lặp](/content/MAT2505/C4/break-continue.svg)
+
+- `break`: ra khỏi vòng lặp ngay.
+- `continue`: bỏ phần còn lại của lượt này, sang lượt sau. Trong `for`, bước tăng **vẫn chạy**.
+
+**▸ BREAK: TÌM THẤY THÌ DỪNG**
+
+Số lớn nhất có ba chữ số chia hết cho 23:
+
+```java title="BreakDemo.java"
+public class BreakDemo {
+    public static void main(String[] args) {
+        // số lớn nhất có 3 chữ số chia hết cho 23
+        for (int i = 999; i >= 100; i--) {
+            if (i % 23 == 0) {
+                System.out.println("Tìm thấy " + i);
+                break;
+            }
+        }
+    }
+}
+```
+```output
+Tìm thấy 989
+```
+
+Đi từ lớn xuống, gặp số đầu tiên thoả mãn là số lớn nhất. Kiểm tra: $989 = 23 \times 43$.
+
+**▸ CONTINUE: BỎ QUA**
+
+In lịch học tháng 3/2020, bỏ thứ bảy và chủ nhật:
+
+```java title="Schedule.java"
+public class Schedule {
+    public static void main(String[] args) {
+        // tháng 3/2020 có 31 ngày, ngày 1 là chủ nhật
+        String[] subject = {"nghỉ", "Tin", "Giải tích", "Tiếng Anh", "Môn chung", "Đại số", "nghỉ"};
+        int lessons = 0;
+        for (int day = 1; day <= 31; day++) {
+            int weekday = (day - 1) % 7;        // 0 là chủ nhật, 1 là thứ hai
+            if (weekday == 0 || weekday == 6) {
+                continue;                       // cuối tuần thì bỏ qua
+            }
+            lessons++;
+            if (day <= 7) {
+                System.out.println(day + "/3: " + subject[weekday]);
+            }
+        }
+        System.out.println("Cả tháng có " + lessons + " buổi học");
+    }
+}
+```
+```output
+2/3: Tin
+3/3: Giải tích
+4/3: Tiếng Anh
+5/3: Môn chung
+6/3: Đại số
+Cả tháng có 22 buổi học
+```
+
+Ngày 1/3/2020 là chủ nhật nên `(day - 1) % 7` cho 0 vào chủ nhật, 1 vào thứ hai, …, 6 vào thứ bảy.
+
+**▸ THOÁT HAI VÒNG LẶP**
+
+`break` chỉ thoát vòng **trong cùng**. Muốn thoát cả hai: đưa vào một phương thức rồi dùng `return`.
+
+**▸ ⚠️ LƯU Ý**
+
+- Trong `while`, `continue` nhảy thẳng về kiểm tra điều kiện. Nếu lệnh tăng nằm **sau** `continue` thì bị bỏ qua, dễ lặp vô hạn.
+- `break` trong `switch` nằm trong vòng lặp: chỉ thoát `switch`, không thoát vòng lặp.

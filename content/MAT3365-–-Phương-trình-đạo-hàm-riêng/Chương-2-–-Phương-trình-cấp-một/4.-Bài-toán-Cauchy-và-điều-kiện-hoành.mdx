@@ -1,0 +1,63 @@
+---
+title: "4. Bài toán Cauchy và điều kiện hoành"
+author: "Trần Đăng Quang Minh"
+description: "Cho giá trị trên một đường cong, khi nào có đúng một nghiệm, khi nào vô nghiệm hoặc vô số nghiệm, tham số hóa để giải."
+---
+
+**▸ BÀI TOÁN CAUCHY**
+
+Cho $u$ trên một đường cong $\Gamma$: $x = x_{0}(s)$, $y = y_{0}(s)$, $u = u_{0}(s)$. Tìm nghiệm ở gần $\Gamma$.
+
+Mỗi đường đặc trưng xuất phát từ một điểm của $\Gamma$ và mang giá trị từ đó đi. Muốn được vậy, đặc trưng phải **cắt** $\Gamma$ thật sự.
+
+<Formula title="Điều kiện hoành">
+
+Tại mọi điểm của $\Gamma$, hướng đặc trưng $(a, b)$ **không song song** với tiếp tuyến $(x_{0}', y_{0}')$:
+
+$$
+\begin{vmatrix} a & b \\ x_{0}'(s) & y_{0}'(s) \end{vmatrix} \ne 0
+$$
+
+Khi đó có đúng một nghiệm ở gần $\Gamma$.
+
+</Formula>
+
+![Ba vị trí của đường mang dữ kiện](/content/MAT3365/C2/hoanh.svg)
+
+**▸ KHI ĐIỀU KIỆN HOÀNH HỎNG**
+
+$2u_{x} + 3u_{y} = 0$, nghiệm tổng quát $u = f(3x - 2y)$. Cho dữ kiện trên $\Gamma$: $3x - 2y = 0$, tức $x = 2s$, $y = 3s$. Định thức: $2\cdot 3 - 3\cdot 2 = 0$.
+
+- $u(2s, 3s) = 5$: chỉ cần $f(0) = 5$. **Vô số nghiệm:** $5$, $5 + (3x - 2y)$, $5\cos(3x - 2y)$.
+- $u(2s, 3s) = s$: cần $f(0) = s$ với mọi $s$. **Vô nghiệm.**
+
+Trên đường đặc trưng, dữ kiện phải tự thỏa phương trình, nếu không là mâu thuẫn.
+
+**▸ GIẢI BẰNG THAM SỐ**
+
+- **Bước 1:** Tham số hóa $\Gamma$ theo $s$.
+- **Bước 2:** Giải $\dfrac{dx}{d\tau} = a$, $\dfrac{dy}{d\tau} = b$, $\dfrac{du}{d\tau} = f - cu$ với giá trị đầu trên $\Gamma$ khi $\tau = 0$.
+- **Bước 3:** Từ $x(\tau, s)$, $y(\tau, s)$ rút $\tau$, $s$ theo $x, y$.
+- **Bước 4:** Thay vào $u(\tau, s)$.
+
+**Ví dụ:** $u_{x} + 2u_{y} = u$, $u = \cos x$ trên đường $y = x$.
+
+- **Bước 1:** $x = s$, $y = s$, $u = \cos s$. Định thức: $1\cdot 1 - 2\cdot 1 = -1 \ne 0$.
+- **Bước 2:** $x = s + \tau$, $y = s + 2\tau$, $u = e^{\tau}\cos s$.
+- **Bước 3:** $\tau = y - x$, $s = 2x - y$.
+- **Bước 4:** $u = e^{y - x}\cos(2x - y)$.
+
+Thử: $u_{x} = -u - 2e^{y-x}\sin(2x - y)$, $u_{y} = u + e^{y-x}\sin(2x - y)$. Cộng: $u_{x} + 2u_{y} = u$.
+
+**▸ DỮ KIỆN TRÊN ĐẶC TRƯNG, TÌM HAI NGHIỆM**
+
+Phương trình ở ví dụ 3 bài trước: $u = e^{x^{3}/3}g\!\left(\dfrac{y^{2}}{2} - e^{x}\right)$. Tìm hai nghiệm thỏa $u(x, \sqrt{2}\,e^{x/2}) = e^{x^{3}/3}$.
+
+- Trên đường này $\dfrac{y^{2}}{2} - e^{x} = 0$: là một đặc trưng.
+- Điều kiện chỉ là $g(0) = 1$.
+- Chọn $g = 1$ và $g(\xi) = 1 + \xi$: $u = e^{x^{3}/3}$ và $u = e^{x^{3}/3}\left(1 + \dfrac{y^{2}}{2} - e^{x}\right)$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Điều kiện hoành là **không** song song. Song song là trường hợp hỏng.
+- Điều kiện hoành chỉ bảo đảm nghiệm ở **gần** $\Gamma$, đi xa vẫn có thể gặp chuyện.

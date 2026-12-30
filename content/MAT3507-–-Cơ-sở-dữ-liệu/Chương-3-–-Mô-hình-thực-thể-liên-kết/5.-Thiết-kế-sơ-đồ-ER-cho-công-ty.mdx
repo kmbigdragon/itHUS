@@ -1,0 +1,156 @@
+---
+title: "5. Thiết kế sơ đồ ER cho công ty"
+author: "Trần Đăng Quang Minh"
+description: "Đi từ yêu cầu bằng lời tới sơ đồ ER hoàn chỉnh theo từng bước, và những lỗi hay gặp khi vẽ sơ đồ."
+---
+
+**▸ YÊU CẦU**
+
+- Phòng ban có tên, mã số, một trưởng phòng, ngày nhận chức, nhiều trụ sở.
+- Phòng quản lý nhiều dự án. Dự án có tên, mã số, một địa điểm.
+- Nhân viên có mã, họ tên, địa chỉ, lương, giới tính, ngày sinh. Thuộc một phòng, làm nhiều dự án, mỗi dự án có số giờ. Có người giám sát.
+- Lưu thân nhân: tên, giới tính, ngày sinh, quan hệ.
+
+**▸ BƯỚC 1: TÌM KIỂU THỰC THỂ**
+
+PHONGBAN, DUAN, NHANVIEN, THANNHAN. THANNHAN không có mã riêng nên là thực thể **yếu**.
+
+**▸ BƯỚC 2: TÌM THUỘC TÍNH VÀ KHÓA**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kiểu thực thể</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khóa</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thuộc tính khác</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">PHONGBAN</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">MaPB, TenPB</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">TruSo (đa trị)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">DUAN</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">MaDA, TenDA</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">DiaDiem</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">NHANVIEN</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">MaNV</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">HoTen (phức hợp), DiaChi, Luong, GioiTinh, NgaySinh</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">THANNHAN</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">TenTN (bộ phận)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">GioiTinh, NgaySinh, QuanHe</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BƯỚC 3: TÌM LIÊN KẾT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Liên kết</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Giữa</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tỉ số</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tham gia toàn phần</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">LAMVIEC</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">NHANVIEN, PHONGBAN</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">N : 1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cả hai</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">QUANLY</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">NHANVIEN, PHONGBAN</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1 : 1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">PHONGBAN</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">PHUTRACH</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">PHONGBAN, DUAN</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1 : N</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">DUAN</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">THAMGIA</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">NHANVIEN, DUAN</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">M : N</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cả hai</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">GIAMSAT</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">NHANVIEN, NHANVIEN</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1 : N</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không bên nào</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">CO</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">NHANVIEN, THANNHAN</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1 : N</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">THANNHAN</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BƯỚC 4: THUỘC TÍNH CỦA LIÊN KẾT**
+
+- `NgNhanChuc` thuộc QUANLY.
+- `SoGio` thuộc THAMGIA.
+
+**▸ BƯỚC 5: VẼ**
+
+![Sơ đồ ER hoàn chỉnh](/content/MAT3507/C3/er-cong-ty.svg)
+
+**▸ BƯỚC 6: KIỂM TRA LẠI**
+
+- Mỗi câu trong yêu cầu đã có chỗ trong sơ đồ chưa?
+- Mỗi kiểu thực thể mạnh đã có khóa chưa?
+- Có thông tin nào lưu hai lần không?
+
+**▸ LỖI HAY GẶP**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lỗi</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sửa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Vẽ `MaPB` là thuộc tính của NHANVIEN</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dùng liên kết LAMVIEC</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Vẽ cả công ty là một thực thể</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chỉ có một công ty thì không cần</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Gắn `SoGio` vào NHANVIEN</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gắn vào THAMGIA</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hai liên kết khác nghĩa vẽ chung một hình thoi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tách LAMVIEC và QUANLY</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Không có một đáp án duy nhất. Hai sơ đồ khác nhau có thể đều đúng, miễn là đủ yêu cầu.
+- Yêu cầu mơ hồ thì phải **hỏi lại**, đừng tự đoán.

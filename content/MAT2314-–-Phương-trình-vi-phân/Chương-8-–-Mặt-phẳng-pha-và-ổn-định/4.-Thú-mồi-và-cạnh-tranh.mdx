@@ -1,0 +1,91 @@
+---
+title: "4. Thú mồi và cạnh tranh"
+author: "Trần Đăng Quang Minh"
+description: "Mô hình Lotka Volterra, quỹ đạo khép kín, tích phân đầu, mô hình hai loài cạnh tranh và cách đọc kết quả từ mặt phẳng pha."
+---
+
+**▸ THÚ VÀ MỒI**
+
+$x$ là số con mồi, $y$ là số thú săn.
+
+<Formula title="Phương trình Lotka Volterra">
+
+$$
+x' = x(a - by), \qquad y' = y(cx - d)
+$$
+
+</Formula>
+
+Không có thú thì mồi tăng theo hàm mũ. Không có mồi thì thú chết dần. Gặp nhau (tỉ lệ $xy$) thì mồi giảm, thú tăng.
+
+**Ví dụ:** $x' = x(2 - y)$, $y' = y(x - 3)$.
+
+- **Bước 1:** Cân bằng: $(0, 0)$ và $(3, 2)$.
+- **Bước 2:** $J = \begin{pmatrix} 2 - y & -x \\ y & x - 3 \end{pmatrix}$.
+- **Bước 3:** $(0, 0)$: $\lambda = 2, -3$, yên ngựa.
+- **Bước 4:** $(3, 2)$: $J = \begin{pmatrix} 0 & -3 \\ 2 & 0 \end{pmatrix}$, $\lambda = \pm i\sqrt{6}$. Tuyến tính hóa chưa kết luận được.
+
+**Tích phân đầu:** $\dfrac{dy}{dx} = \dfrac{y(x - 3)}{x(2 - y)}$ tách biến:
+
+$$
+\frac{2 - y}{y}\,dy = \frac{x - 3}{x}\,dx \quad \Longrightarrow \quad V = x - 3\ln x + y - 2\ln y = C
+$$
+
+$V$ nhỏ nhất đúng tại $(3, 2)$, nên các đường mức khép kín quanh điểm đó.
+
+![Số lượng hai loài lặp theo chu kỳ](/content/MAT2314/C8/thu-moi.svg)
+
+**Chu kỳ khi dao động nhỏ:** khoảng $\dfrac{2\pi}{\sqrt{6}} \approx 2.57$.
+
+**Trung bình theo chu kỳ** luôn là $(3, 2)$, dù bắt đầu ở đâu. Chia $x' = x(2 - y)$ cho $x$ rồi tích phân một chu kỳ: $0 = 2T - \int y$, nên trung bình của $y$ là 2.
+
+**▸ HAI LOÀI CẠNH TRANH**
+
+$x' = x(3 - x - 2y)$, $y' = y(2 - x - y)$.
+
+- **Bước 1:** Cân bằng: $(0, 0)$, $(3, 0)$, $(0, 2)$, và $x + 2y = 3$, $x + y = 2$ cho $(1, 1)$.
+- **Bước 2:** $J = \begin{pmatrix} 3 - 2x - 2y & -2x \\ -y & 2 - x - 2y \end{pmatrix}$.
+- **Bước 3:**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Điểm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trị riêng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kiểu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(0, 0)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3, 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nút đẩy</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$(3, 0)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-3, -1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nút hút</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(0, 2)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1, -2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nút hút</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$(1, 1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1 \pm \sqrt{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">yên ngựa</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+![Hai vùng hút, ngăn cách bởi đường đi vào yên ngựa](/content/MAT2314/C8/canh-tranh.svg)
+
+Hai loài cùng ăn một thứ và cạnh tranh mạnh thì chỉ một loài sống sót. Loài nào thắng tùy số lượng ban đầu.
+
+**▸ ⚠️ LƯU Ý**
+
+- Chỉ xét góc phần tư $x \ge 0, y \ge 0$. Hai trục tọa độ là quỹ đạo nên không quỹ đạo nào đi ra khỏi góc này.
+- Mô hình thú mồi rất nhạy: thêm một hạng tử nhỏ $-\varepsilon x^{2}$ là quỹ đạo khép kín biến thành xoắn ốc hút.

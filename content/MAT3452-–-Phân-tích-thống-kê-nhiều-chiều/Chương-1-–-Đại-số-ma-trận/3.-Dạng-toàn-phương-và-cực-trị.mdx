@@ -1,0 +1,146 @@
+---
+title: "3. Dạng toàn phương và cực trị"
+author: "Trần Đăng Quang Minh"
+description: "Ma trận xác định dương, bất đẳng thức Cauchy – Schwarz mở rộng, giá trị lớn nhất của dạng toàn phương trên mặt cầu."
+---
+
+**▸ DẠNG TOÀN PHƯƠNG**
+
+Với $A$ đối xứng, $x^TAx = \sum_{i} \sum_{j} a_{ij} x_{i} x_{j}$ gọi là **dạng toàn phương**.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tên</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Điều kiện</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tương đương</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Xác định dương</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^TAx > 0$ với mọi $x \ne 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mọi $\lambda_{i} > 0$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Xác định không âm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^TAx \ge 0$ với mọi $x$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mọi $\lambda_{i} \ge 0$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Ví dụ $3x_{1}^{2} + 2x_{2}^{2} - 2\sqrt{2}\, x_{1} x_{2}$ có ma trận $\begin{pmatrix} 3 & -\sqrt{2} \\ -\sqrt{2} & 2 \end{pmatrix}$. Phương trình $\lambda^{2} - 5\lambda + 4 = 0$ cho $\lambda = 4$ và $1$, đều dương: **xác định dương**.
+
+Ma trận hiệp phương sai luôn xác định không âm, vì $x^T\Sigma x$ chính là phương sai của $x^TX$.
+
+**▸ KHOẢNG CÁCH**
+
+Với $A$ xác định dương, $\sqrt{(x - \mu)^TA(x - \mu)}$ là một khoảng cách. Tập các điểm cách $\mu$ đúng $c$ là một **elip**, trục theo các vectơ riêng của $A$, nửa trục dài $c/\sqrt{\lambda_{i}}$.
+
+**▸ CAUCHY – SCHWARZ**
+
+<Formula title="Bất đẳng thức Cauchy – Schwarz và dạng mở rộng">
+
+$$
+\begin{aligned}
+(b^Td)^{2} &\le (b^Tb)(d^Td) \\
+(b^Td)^{2} &\le (b^TBb)(d^TB^{-1}d) \qquad (B > 0)
+\end{aligned}
+$$
+
+</Formula>
+
+Dấu bằng ở dòng hai xảy ra khi $b = c\,B^{-1}d$ với $c$ là hằng số.
+
+**Chứng minh dòng hai:** viết $b^Td = b^TB^{1/2} B^{-1/2} d = (B^{1/2}b)^T(B^{-1/2}d)$ rồi áp dụng dòng một cho hai vectơ $B^{1/2}b$ và $B^{-1/2}d$.
+
+**▸ HAI BÀI TOÁN CỰC ĐẠI**
+
+<Formula title="Bổ đề cực đại">
+
+$$
+\max_{x \ne 0} \frac{(x^Td)^{2}}{x^TBx} = d^TB^{-1}d, \qquad \text{at } x = c\,B^{-1}d
+$$
+
+</Formula>
+
+<Formula title="Cực trị của dạng toàn phương">
+
+$$
+\begin{aligned}
+\max_{x \ne 0} \frac{x^TBx}{x^Tx} &= \lambda_{1} \quad (x = e_{1}), \qquad \min_{x \ne 0} \frac{x^TBx}{x^Tx} = \lambda_{n} \quad (x = e_{n}) \\
+\max_{x \perp e_{1}, \dots, e_{k}} \frac{x^TBx}{x^Tx} &= \lambda_{k+1} \quad (x = e_{k+1})
+\end{aligned}
+$$
+
+</Formula>
+
+**Vì sao:** đặt $y = P^Tx$ thì $x^TBx = \sum \lambda_{i} y_{i}^{2}$ và $x^Tx = \sum y_{i}^{2}$. Tỷ số là trung bình có trọng số của các $\lambda_{i}$, nên nằm giữa $\lambda_{n}$ và $\lambda_{1}$.
+
+![Dạng toàn phương lớn nhất theo hướng vectơ riêng đầu tiên](/content/MAT3452/C1/dang-toan-phuong.svg)
+
+**▸ TÍNH CỤ THỂ**
+
+$B = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}$, $d = (1, 2)^T$.
+
+- **Bước 1:** $B^{-1} = \dfrac{1}{5}\begin{pmatrix} 3 & -1 \\ -1 & 2 \end{pmatrix}$.
+- **Bước 2:** $B^{-1}d = (0.2, 0.6)^T$.
+- **Bước 3:** Giá trị lớn nhất $d^TB^{-1}d = 0.2 + 1.2 = 1.4$.
+
+Thử bằng 100 000 vectơ ngẫu nhiên:
+
+```python title="cuc_tri.py"
+import numpy as np
+
+B = np.array([[2, 1], [1, 3]])
+d = np.array([1, 2])
+c = np.linalg.solve(B, d)               # B^-1 d
+print("max (x^T d)^2 / x^T B x =", (d @ c).round(4), "tại x =", c.round(4))
+
+rng = np.random.default_rng(0)
+X = rng.normal(size=(100000, 2))        # thử 100 000 vectơ bất kỳ
+ti_so = (X @ d) ** 2 / np.einsum("ij,jk,ik->i", X, B, X)
+print("lớn nhất khi thử ngẫu nhiên:", ti_so.max().round(4))
+
+lam = np.linalg.eigvalsh(B)
+q = np.einsum("ij,jk,ik->i", X, B, X) / (X ** 2).sum(axis=1)
+print("giá trị riêng:", lam.round(4))
+print("x^T B x / x^T x nằm trong:", q.min().round(4), q.max().round(4))
+```
+```output
+max (x^T d)^2 / x^T B x = 1.4 tại x = [0.2 0.6]
+lớn nhất khi thử ngẫu nhiên: 1.4
+giá trị riêng: [1.382 3.618]
+x^T B x / x^T x nằm trong: 1.382 3.618
+```
+
+**▸ DÙNG Ở ĐÂU**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết quả</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dùng cho</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\max (x^Td)^{2}/x^TBx$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thống kê $T^{2}$, hướng phân biệt hai nhóm</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\max x^TBx/x^Tx$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thành phần chính</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Phép chia cho $x^Tx$ là cần thiết. Không có nó thì $x^TBx$ lớn bao nhiêu cũng được bằng cách kéo dài $x$.
+- Mọi phần tử của ma trận đều dương **không** có nghĩa là xác định dương: $\begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$ có giá trị riêng $-1$.

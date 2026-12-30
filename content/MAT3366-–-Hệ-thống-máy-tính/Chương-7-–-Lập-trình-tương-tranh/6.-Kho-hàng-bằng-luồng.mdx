@@ -1,0 +1,159 @@
+---
+title: "6. Kho hàng bằng luồng"
+author: "Trần Đăng Quang Minh"
+description: "Chương trình nhà sản xuất và người tiêu dùng nhiều luồng với semaphore không tên, kiểm tra không mất món hàng nào."
+---
+
+**▸ KHÁC GÌ SO VỚI TIẾN TRÌNH**
+
+Các luồng đã dùng chung biến toàn cục, nên:
+
+- kho và semaphore chỉ cần là biến toàn cục;
+- không cần `mmap`, không cần `fork`;
+- `sem_init` với `pshared = 0`.
+
+**▸ CHƯƠNG TRÌNH**
+
+Hai nhà sản xuất, hai người tiêu dùng, kho 3 ngăn. Mỗi nhà sản xuất làm ra các số từ 1 đến 100 000.
+
+```c title="pc_thread.c"
+#include <pthread.h>
+#include <semaphore.h>
+#include <stdio.h>
+
+#define N 3                                     // số ngăn trong kho
+#define ITEMS 100000                            // mỗi nhà sản xuất làm ra
+#define P 2
+#define C 2
+
+sem_t mutex, empty, full;
+int buf[N], in = 0, out = 0;
+long long total[C];
+
+void *producer(void *arg) {
+    (void) arg;
+    for (int item = 1; item <= ITEMS; item++) {
+        sem_wait(&empty);
+        sem_wait(&mutex);
+        buf[in] = item;
+        in = (in + 1) % N;
+        sem_post(&mutex);
+        sem_post(&full);
+    }
+    return NULL;
+}
+
+void *consumer(void *arg) {
+    int id = *(int *) arg;
+    for (int k = 0; k < ITEMS * P / C; k++) {
+        sem_wait(&full);
+        sem_wait(&mutex);
+        int item = buf[out];
+        out = (out + 1) % N;
+        sem_post(&mutex);
+        sem_post(&empty);
+        total[id] += item;
+    }
+    return NULL;
+}
+
+int main(void) {
+    pthread_t p[P], c[C];
+    int id[C];
+    sem_init(&mutex, 0, 1);                     // tham số 0: dùng giữa các luồng
+    sem_init(&empty, 0, N);
+    sem_init(&full, 0, 0);
+    for (int i = 0; i < P; i++) pthread_create(&p[i], NULL, producer, NULL);
+    for (int i = 0; i < C; i++) {
+        id[i] = i;
+        pthread_create(&c[i], NULL, consumer, &id[i]);
+    }
+    for (int i = 0; i < P; i++) pthread_join(p[i], NULL);
+    for (int i = 0; i < C; i++) pthread_join(c[i], NULL);
+
+    long long expect = (long long) ITEMS * (ITEMS + 1) / 2 * P;
+    printf("làm ra %lld, lấy ra %lld\n", expect, total[0] + total[1]);
+    return 0;
+}
+```
+```output
+làm ra 10000100000, lấy ra 10000100000
+```
+
+```bash
+gcc -pthread pc_thread.c -o pc_thread
+```
+
+**▸ KIỂM TRA ĐÚNG SAI**
+
+Không thể nhìn từng món để biết đúng hay sai. Cách kiểm tra: **tổng** các số làm ra phải bằng tổng các số lấy ra.
+
+$$
+2 \cdot \frac{100000 \cdot 100001}{2} = 10\,000\,100\,000
+$$
+
+Hai số bằng nhau: không mất món nào, không lấy trùng món nào.
+
+Mỗi người tiêu dùng cộng vào ô `total[id]` riêng. Nếu cùng cộng vào một biến thì lại sinh ra ganh đua mới.
+
+**▸ VÌ SAO MUTEX VẪN CẦN**
+
+Có 2 nhà sản xuất. Khi `empty` còn 2, cả hai cùng qua được `sem_wait(&empty)`. Không có `mutex` thì:
+
+- **Bước 1:** Cả hai cùng đọc `in = 0`.
+- **Bước 2:** Cả hai cùng ghi vào `buf[0]`, một món bị đè.
+- **Bước 3:** `in` chỉ tăng lên 1.
+
+`empty` và `full` chỉ đếm ngăn, không ngăn được hai luồng cùng sửa.
+
+Riêng trường hợp **một** nhà sản xuất và **một** người tiêu dùng thì bỏ `mutex` vẫn đúng: `in` chỉ do một bên sửa, `out` chỉ do bên kia sửa.
+
+**▸ KẾT THÚC KHI KHÔNG BIẾT TRƯỚC SỐ MÓN**
+
+Chương trình trên biết trước mỗi người tiêu dùng lấy bao nhiêu món. Khi không biết, nhà sản xuất gửi **món kết thúc** (ví dụ −1), mỗi người tiêu dùng một món. Nhận được −1 thì dừng.
+
+**▸ SO SÁNH HAI CÁCH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tiến trình</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Luồng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chia sẻ kho</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`mmap`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">biến toàn cục</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`pshared`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tạo</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`fork`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`pthread_create`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chờ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`wait`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`pthread_join`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Một bên bị lỗi bộ nhớ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bên kia vẫn sống</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chết cả</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Số lần `sem_wait(&full)` của mọi người tiêu dùng phải bằng số món làm ra. Lệch nhau thì có luồng ngủ mãi và `pthread_join` không trả về.
+- Kho càng nhỏ thì các luồng càng phải ngủ và thức nhiều, chương trình càng chậm.

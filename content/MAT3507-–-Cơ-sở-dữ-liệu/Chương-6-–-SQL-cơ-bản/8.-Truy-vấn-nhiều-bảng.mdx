@@ -1,0 +1,125 @@
+---
+title: "8. Truy vấn nhiều bảng"
+author: "Trần Đăng Quang Minh"
+description: "Ghép bảng bằng điều kiện ở WHERE và bằng JOIN, ghép ba bảng trở lên, tự ghép một bảng, bí danh cho bảng."
+---
+
+**▸ HAI CÁCH VIẾT**
+
+**Tên và địa chỉ nhân viên phòng Nghiên cứu.**
+
+```sql
+-- Cách 1: điều kiện ghép nằm trong WHERE
+SELECT NV.Ten, NV.DiaChi
+FROM NHANVIEN NV, PHONGBAN PB
+WHERE NV.MaPB = PB.MaPB AND PB.TenPB = 'Nghiên cứu';
+
+-- Cách 2: JOIN ... ON
+SELECT NV.Ten, NV.DiaChi
+FROM NHANVIEN NV JOIN PHONGBAN PB ON NV.MaPB = PB.MaPB
+WHERE PB.TenPB = 'Nghiên cứu';
+```
+
+```output
+  ten  |           diachi
+-------+----------------------------
+ Nghĩa | 12 Lý Thường Kiệt, Quận 10
+ Hùng  | 73 Lý Thường Kiệt, Quận 10
+ Nam   | 97 Quang Trung, Gò Vấp
+ Anh   | 56 Võ Văn Tần, Quận 3
+(4 rows)
+
+  ten  |           diachi
+-------+----------------------------
+ Nghĩa | 12 Lý Thường Kiệt, Quận 10
+ Hùng  | 73 Lý Thường Kiệt, Quận 10
+ Nam   | 97 Quang Trung, Gò Vấp
+ Anh   | 56 Võ Văn Tần, Quận 3
+(4 rows)
+```
+
+Kết quả như nhau. Nên dùng `JOIN`: điều kiện ghép và điều kiện lọc tách rời, quên điều kiện ghép là báo lỗi ngay.
+
+**▸ BÍ DANH CHO BẢNG**
+
+`NHANVIEN NV` đặt tên ngắn. Bắt buộc khi:
+
+- Hai bảng có cột trùng tên: `MaPB` có ở cả hai, viết không kèm tên bảng thì báo lỗi.
+- Dùng một bảng hai lần.
+
+```sql
+SELECT Ten FROM NHANVIEN, PHONGBAN WHERE MaPB = MaPB;
+```
+
+```output
+ERROR:  column reference "mapb" is ambiguous
+LINE 1: SELECT Ten FROM NHANVIEN, PHONGBAN WHERE MaPB = MaPB;
+                                                 ^
+```
+
+**▸ BA BẢNG**
+
+**Với mỗi dự án ở Gò Vấp: mã dự án, tên phòng quản lý, tên trưởng phòng.**
+
+```sql
+SELECT DA.MaDA, DA.TenDA, PB.TenPB, NV.Ten AS TruongPhong
+FROM DUAN DA
+JOIN PHONGBAN PB ON DA.PhongQL = PB.MaPB
+JOIN NHANVIEN NV ON PB.TrPhong = NV.MaNV
+WHERE DA.DiaDiem = 'Gò Vấp';
+```
+
+```output
+ mada |    tenda    |   tenpb   | truongphong
+------+-------------+-----------+-------------
+   10 | Tin học hóa | Điều hành | Hằng
+   30 | Phúc lợi    | Điều hành | Hằng
+(2 rows)
+```
+
+**Cách nghĩ:**
+
+- **Bước 1:** Cần cột nào? Chúng ở những bảng nào?
+- **Bước 2:** Các bảng nối nhau qua khóa ngoại nào? Cần thêm bảng trung gian không?
+- **Bước 3:** Viết `FROM` và `JOIN` trước.
+- **Bước 4:** Thêm `WHERE`, cuối cùng mới viết `SELECT`.
+
+**▸ TỰ GHÉP**
+
+**Những cặp nhân viên cùng địa bàn Quận 10:**
+
+```sql
+SELECT A.Ten, B.Ten AS Ten2
+FROM NHANVIEN A JOIN NHANVIEN B ON A.MaNV < B.MaNV
+WHERE A.DiaChi LIKE '%Quận 10' AND B.DiaChi LIKE '%Quận 10';
+```
+
+```output
+  ten  | ten2
+-------+------
+ Nghĩa | Hùng
+(1 row)
+```
+
+Dùng `A.MaNV < B.MaNV` để không ghép một người với chính mình, và không ra cả (Nghĩa, Hùng) lẫn (Hùng, Nghĩa).
+
+**▸ USING VÀ NATURAL JOIN**
+
+```sql
+SELECT Ten, MaDA, SoGio FROM NHANVIEN JOIN THAMGIA USING (MaNV) WHERE MaDA = 1;
+```
+
+```output
+ ten  | mada | sogio
+------+------+-------
+ Hùng |    1 |  32.5
+ Anh  |    1 |  20.0
+(2 rows)
+```
+
+`USING (MaNV)` thay cho `ON a.MaNV = b.MaNV`. `NATURAL JOIN` tự ghép theo **mọi** cột cùng tên, nên tránh dùng.
+
+**▸ ⚠️ LƯU Ý**
+
+- Ghép một nhiều thì dòng phía một **lặp lại**. Hỏi "phòng nào có nhân viên lương trên 25000" phải thêm `DISTINCT`.
+- $n$ bảng cần ít nhất $n - 1$ điều kiện ghép.

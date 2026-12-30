@@ -1,0 +1,62 @@
+---
+title: "4. Dãy xấp xỉ Picard"
+author: "Trần Đăng Quang Minh"
+description: "Đổi bài toán Cauchy thành phương trình tích phân, lặp để ra dãy hàm hội tụ về nghiệm, ví dụ ba bước và ước lượng sai số."
+---
+
+**▸ ĐỔI THÀNH PHƯƠNG TRÌNH TÍCH PHÂN**
+
+Bài toán Cauchy tương đương với
+
+$$
+y(x) = y_{0} + \int_{x_{0}}^{x} f(s, y(s))\,ds
+$$
+
+Hàm cần tìm nằm ở cả hai vế, nên giải bằng cách **lặp**.
+
+<Formula title="Dãy Picard">
+
+$$
+\varphi_{0}(x) = y_{0}, \qquad \varphi_{n+1}(x) = y_{0} + \int_{x_{0}}^{x} f(s, \varphi_{n}(s))\,ds
+$$
+
+</Formula>
+
+**▸ VÍ DỤ**
+
+$y' = x + y$, $y(0) = 1$.
+
+- **Bước 1:** $\varphi_{0} = 1$.
+- **Bước 2:** $\varphi_{1} = 1 + \displaystyle\int_{0}^{x}(s + 1)\,ds = 1 + x + \frac{x^{2}}{2}$.
+- **Bước 3:** $\varphi_{2} = 1 + \displaystyle\int_{0}^{x}\left(1 + 2s + \frac{s^{2}}{2}\right)ds = 1 + x + x^{2} + \frac{x^{3}}{6}$.
+- **Bước 4:** $\varphi_{3} = 1 + x + x^{2} + \dfrac{x^{3}}{3} + \dfrac{x^{4}}{24}$.
+
+Nghiệm đúng $y = 2e^{x} - x - 1 = 1 + x + x^{2} + \dfrac{x^{3}}{3} + \dfrac{x^{4}}{12} + \dots$
+
+![Các xấp xỉ bám dần vào nghiệm](/content/MAT2314/C1/picard.svg)
+
+**▸ VÌ SAO HỘI TỤ**
+
+- **Bước 1:** $|\varphi_{1} - \varphi_{0}| \le M|x - x_{0}|$.
+- **Bước 2:** Dùng Lipschitz: $|\varphi_{2} - \varphi_{1}| \le L\displaystyle\int |\varphi_{1} - \varphi_{0}| \le ML\frac{|x - x_{0}|^{2}}{2}$.
+- **Bước 3:** Cứ thế: $|\varphi_{n+1} - \varphi_{n}| \le M L^{n}\dfrac{|x - x_{0}|^{n+1}}{(n+1)!}$.
+- **Bước 4:** Chuỗi $\sum \dfrac{M L^{n} h^{n+1}}{(n+1)!}$ hội tụ, nên dãy hội tụ đều về một hàm liên tục $\varphi$. Qua giới hạn trong tích phân, $\varphi$ là nghiệm.
+
+**Duy nhất:** hai nghiệm $\varphi, \psi$ thì $|\varphi - \psi| \le L \left|\displaystyle\int_{x_{0}}^{x} |\varphi - \psi|\right|$. Bất đẳng thức Gronwall cho $\varphi = \psi$.
+
+<Formula title="Bất đẳng thức Gronwall">
+
+$u \ge 0$ liên tục, $C \ge 0$, $L \ge 0$ và $u(x) \le C + L\displaystyle\int_{x_{0}}^{x} u(s)\,ds$ với $x \ge x_{0}$ thì
+
+$$
+u(x) \le C e^{L(x - x_{0})}
+$$
+
+</Formula>
+
+Lấy $C = 0$ thì $u = 0$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Mỗi bước lặp thay $\varphi_{n}$ vào **chỗ của** $y$ trong $f$, còn $x$ đổi thành biến tích phân $s$.
+- Phương pháp này chủ yếu dùng để **chứng minh**. Tính số thì dùng Runge Kutta.

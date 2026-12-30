@@ -1,0 +1,59 @@
+---
+title: "2. Tổ chức đĩa và phân vùng"
+author: "Trần Đăng Quang Minh"
+description: "Rãnh, sector, cylinder của ổ đĩa cứng, bảng phân vùng, siêu khối và thời gian đọc đĩa, khác biệt giữa ổ cứng và SSD."
+---
+
+**▸ CẤU TẠO Ổ ĐĨA CỨNG**
+
+![Rãnh, sector và cylinder của ổ đĩa cứng](/content/MAT3366/C5/dia.svg)
+
+- **Rãnh** (track): một vòng tròn trên mặt đĩa.
+- **Sector**: một đoạn của rãnh, 512 byte hoặc 4 KB. Đây là đơn vị đọc ghi nhỏ nhất của đĩa.
+- **Cylinder**: các rãnh cùng bán kính trên mọi mặt đĩa.
+
+**▸ THỜI GIAN ĐỌC**
+
+<Formula title="Thời gian đọc một khối">
+
+$$
+T = T_{seek} + T_{rotation} + T_{transfer}
+$$
+
+</Formula>
+
+Ví dụ đĩa 7200 vòng/phút, dời đầu đọc trung bình 9 ms, truyền 150 MB/s, đọc 4 KB:
+
+- **Bước 1:** Một vòng mất $60 / 7200 = 8.33$ ms. Chờ trung bình nửa vòng: 4.17 ms.
+- **Bước 2:** Truyền 4 KB mất khoảng 0.027 ms.
+- **Bước 3:** Tổng: $9 + 4.17 + 0.027 \approx 13.2$ ms.
+
+Gần như toàn bộ thời gian là dời đầu đọc và chờ quay. Vì vậy nên để các khối của một tệp **gần nhau**.
+
+SSD không có phần quay nên đọc chỗ nào cũng nhanh như nhau, khoảng 0.05 đến 0.1 ms.
+
+**▸ KHỐI**
+
+Hệ thống tệp gom nhiều sector thành một **khối** (block), thường 4 KB. Tệp luôn chiếm số nguyên khối.
+
+- Tệp 5000 byte, khối 4 KB: chiếm 2 khối, thừa $8192 - 5000 = 3192$ byte.
+- Khối lớn: đọc nhanh hơn, bỏ phí nhiều hơn. Khối nhỏ thì ngược lại.
+
+**▸ PHÂN VÙNG**
+
+Một đĩa chia thành nhiều **phân vùng**, mỗi phân vùng có hệ thống tệp riêng.
+
+![Bảng phân vùng và các phần bên trong một phân vùng](/content/MAT3366/C5/phan-vung.svg)
+
+Khi bật máy:
+
+- **Bước 1:** Chương trình có sẵn trên bo mạch đọc sector đầu tiên (MBR) hoặc phân vùng khởi động.
+- **Bước 2:** Mã ở đó tìm phân vùng khởi động, đọc khối khởi động của phân vùng.
+- **Bước 3:** Mã trong khối khởi động nạp hệ điều hành.
+
+**Siêu khối** (superblock) chứa thông tin chung của hệ thống tệp: loại, số khối, số inode. Hỏng siêu khối là mất cả phân vùng, nên hệ thống giữ nhiều bản sao.
+
+**▸ ⚠️ LƯU Ý**
+
+- Bảng của MBR chỉ quản lý đĩa tới 2 TB và 4 phân vùng chính. Đĩa lớn dùng GPT.
+- Xem các phân vùng trên Linux bằng `lsblk`, xem chỗ trống bằng `df -h`.

@@ -1,0 +1,133 @@
+---
+title: "4. Nhận dạng phân phối chuẩn"
+author: "Trần Đăng Quang Minh"
+description: "Kiểm tra dữ liệu có phân phối chuẩn nhiều chiều không bằng khoảng cách Mahalanobis, tiêu chuẩn khi bình phương và Shapiro – Wilk."
+---
+
+**▸ VÌ SAO PHẢI KIỂM TRA**
+
+Các kiểm định ở chương sau giả thiết dữ liệu có phân phối chuẩn nhiều chiều. Kiểm tra theo hai bước.
+
+**▸ BƯỚC 1: TỪNG BIẾN**
+
+Nếu cả vectơ chuẩn thì từng thành phần phải chuẩn. Dùng đồ thị phân vị hoặc kiểm định Shapiro – Wilk cho từng biến.
+
+Có một biến không chuẩn thì cả vectơ không chuẩn. Nhưng mọi biến đều chuẩn thì **chưa đủ** để kết luận, phải làm bước 2.
+
+**▸ BƯỚC 2: KHOẢNG CÁCH MAHALANOBIS**
+
+<Formula title="Khoảng cách Mahalanobis">
+
+$$
+d_{i}^{2} = (X_{i} - \bar{X})^TS^{-1}(X_{i} - \bar{X})
+$$
+
+</Formula>
+
+Nếu dữ liệu chuẩn nhiều chiều và $N$ lớn thì các $d_{i}^{2}$ gần như là mẫu từ $\chi^{2}_{n}$. Vậy chỉ cần kiểm tra các số $d_{i}^{2}$ có theo $\chi^{2}_{n}$ không.
+
+**Tiêu chuẩn khi bình phương:**
+
+- **Bước a:** Chọn $1 > \alpha_{1} > \dots > \alpha_{k} > 0$. Các mốc là $\chi^{2}_{n}(\alpha_{1}) < \dots < \chi^{2}_{n}(\alpha_{k})$, chia trục thành $k + 1$ khoảng.
+- **Bước b:** Xác suất mỗi khoảng: $p_{1} = 1 - \alpha_{1}$, $p_{i} = \alpha_{i-1} - \alpha_{i}$, $p_{k+1} = \alpha_{k}$.
+- **Bước c:** Đếm số quan sát $\eta_{i}$ rơi vào mỗi khoảng, mỗi khoảng nên có ít nhất 5.
+- **Bước d:** Tính
+
+<Formula title="Thống kê khi bình phương">
+
+$$
+\chi^{2} = \sum_{i=1}^{k+1} \frac{(\eta_{i} - N p_{i})^{2}}{N p_{i}} = \sum_{i=1}^{k+1} \frac{\eta_{i}^{2}}{N p_{i}} - N
+$$
+
+</Formula>
+
+- **Bước e:** $\chi^{2} \ge \chi^{2}_{k}(\alpha)$ thì bác bỏ giả thiết chuẩn.
+
+**▸ DỮ LIỆU KẸO**
+
+Chọn $\alpha_{i} = 0.8, 0.6, 0.4, 0.2$: năm khoảng, mỗi khoảng 20%, kỳ vọng $38 \times 0.2 = 7.6$ quan sát.
+
+![Đồ thị phân vị và số quan sát trong từng khoảng](/content/MAT3452/C3/mahalanobis.svg)
+
+```python title="nhan_dang.py"
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+X = pd.read_csv("candy.csv").iloc[:, 1:].to_numpy(float)
+N, n = X.shape
+for ten, cot in zip(["calories", "fat", "satfat", "carbs", "sugar", "sodium"], X.T):
+    print(f"{ten:9s} Shapiro p = {stats.shapiro(cot).pvalue:.4f}")
+
+tb, S = X.mean(axis=0), np.cov(X.T)
+d2 = np.einsum("ij,jk,ik->i", X - tb, np.linalg.inv(S), X - tb)     # Mahalanobis bình phương
+print("lớn nhất:", np.sort(d2)[-3:].round(2), " ngưỡng 5%:", stats.chi2.isf(0.05, n).round(2))
+
+alpha = [0.8, 0.6, 0.4, 0.2]                    # chia thành 5 khoảng, mỗi khoảng 20%
+moc = stats.chi2.isf(alpha, n)
+dem = np.histogram(d2, np.r_[0, moc, np.inf])[0]
+chi2 = (dem ** 2 / (N * 0.2)).sum() - N
+print("mốc:", moc.round(2), " số quan sát:", dem)
+print("chi2 =", chi2.round(3), " ngưỡng:", stats.chi2.isf(0.05, 4).round(3))
+
+z = stats.norm.ppf(stats.chi2.cdf(d2, n))
+print("Shapiro của z: p =", stats.shapiro(z).pvalue.round(4))
+```
+```output
+calories  Shapiro p = 0.1800
+fat       Shapiro p = 0.0555
+satfat    Shapiro p = 0.0175
+carbs     Shapiro p = 0.1218
+sugar     Shapiro p = 0.0380
+sodium    Shapiro p = 0.0908
+lớn nhất: [10.55 14.24 15.04]  ngưỡng 5%: 12.59
+mốc: [3.07 4.57 6.21 8.56]  số quan sát: [ 8  6 10  8  6]
+chi2 = 1.474  ngưỡng: 9.488
+Shapiro của z: p = 0.9752
+```
+
+- $\chi^{2} = \dfrac{8^{2} + 6^{2} + 10^{2} + 8^{2} + 6^{2}}{7.6} - 38 = \dfrac{300}{7.6} - 38 = 1.474 < 9.488$: **không bác bỏ** tính chuẩn.
+- Từng biến thì `satfat` và `sugar` có p nhỏ hơn 0.05, hơi lệch chuẩn.
+- Hai quan sát có $d^{2} > 12.59$ (14.24 và 15.04). Với 38 quan sát, trung bình khoảng $38 \times 0.05 \approx 2$ quan sát vượt ngưỡng 5%, nên chưa có gì bất thường.
+
+**▸ CÁCH KHÁC: ĐỔI VỀ CHUẨN MỘT CHIỀU**
+
+- **Bước 1:** $u_{i} = F_{\chi^{2}_{n}}(d_{i}^{2})$, phân phối đều trên $(0, 1)$.
+- **Bước 2:** $z_{i} = \Phi^{-1}(u_{i})$, phân phối $N(0, 1)$.
+- **Bước 3:** Kiểm định Shapiro – Wilk cho $z_{i}$. Dữ liệu kẹo cho $p = 0.975$.
+
+Trong R: `mah <- mahalanobis(X, colMeans(X), var(X))` rồi `shapiro.test(qnorm(pchisq(mah, 6)))`.
+
+**▸ DỮ LIỆU KHÔNG CHUẨN THÌ LÀM GÌ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dấu hiệu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phép đổi thử</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Lệch phải, giá trị dương</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\ln x$ hoặc $\sqrt{x}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Tỷ lệ trong $(0, 1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\ln\dfrac{p}{1 - p}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Vài điểm quá xa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">kiểm tra lại xem có ghi nhầm</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Mẫu lớn thì các kiểm định về trung bình vẫn dùng được nhờ định lý giới hạn trung tâm.
+
+**▸ ⚠️ LƯU Ý**
+
+- Không bác bỏ **không** có nghĩa là đã chứng minh dữ liệu chuẩn, chỉ là chưa thấy bằng chứng ngược lại.
+- $d_{i}^{2}$ dùng chung $\bar{X}$ và $S$ nên không hoàn toàn độc lập. Kết quả là gần đúng, tốt khi $N$ lớn.

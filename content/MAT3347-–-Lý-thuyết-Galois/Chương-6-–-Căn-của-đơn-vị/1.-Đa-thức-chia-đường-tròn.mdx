@@ -1,0 +1,85 @@
+---
+title: "1. Đa thức chia đường tròn"
+author: "Trần Đăng Quang Minh"
+description: "Căn bậc n của đơn vị, căn nguyên thủy, đa thức chia đường tròn, cách tính lần lượt và tính bất khả quy."
+---
+
+**▸ CĂN BẬC N CỦA ĐƠN VỊ**
+
+Nghiệm của $x^{n} - 1$ trong $\mathbb{C}$: $\zeta_{n}^{k}$, $k = 0, \dots, n - 1$, với $\zeta_{n} = e^{2\pi i/n}$. Chúng là $n$ đỉnh của đa giác đều trên đường tròn đơn vị, lập thành nhóm xyclic cấp $n$.
+
+**Căn nguyên thủy** bậc $n$: có cấp đúng bằng $n$. Đó là các $\zeta_{n}^{k}$ với $\gcd(k, n) = 1$, có $\varphi(n)$ số ($\varphi$ là hàm Euler).
+
+![Mười hai căn bậc 12, tô màu theo cấp](/content/MAT3347/C6/can-don-vi.svg)
+
+**▸ ĐA THỨC CHIA ĐƯỜNG TRÒN**
+
+<Formula title="Định nghĩa">
+
+$$
+\Phi_{n}(x) = \prod_{\gcd(k, n) = 1} (x - \zeta_{n}^{k}), \qquad x^{n} - 1 = \prod_{d \mid n} \Phi_{d}(x)
+$$
+
+</Formula>
+
+Mỗi căn bậc $n$ có cấp $d$ nào đó là ước của $n$, nên gom theo cấp được đẳng thức thứ hai.
+
+**▸ CÁCH TÍNH**
+
+Chia $x^{n} - 1$ cho mọi $\Phi_{d}$ với $d \mid n$, $d < n$.
+
+**Ví dụ** $\Phi_{6}$:
+
+- **Bước 1:** $\Phi_{1} = x - 1$, $\Phi_{2} = x + 1$, $\Phi_{3} = x^{2} + x + 1$.
+- **Bước 2:** $\Phi_{1}\Phi_{3} = x^{3} - 1$, $\Phi_{1}\Phi_{2}\Phi_{3} = (x^{3} - 1)(x + 1)$.
+- **Bước 3:** $\Phi_{6} = \dfrac{x^{6} - 1}{(x^{3} - 1)(x + 1)} = \dfrac{x^{3} + 1}{x + 1} = x^{2} - x + 1$.
+
+```python title="chia_duong_tron.py"
+from sympy import cyclotomic_poly, symbols, totient
+
+x = symbols("x")
+for n in range(1, 13):
+    print(f"n = {n:2}, bậc {int(totient(n))}: {cyclotomic_poly(n, x)}")
+print("hệ số của n = 105 có:", min(cyclotomic_poly(105, x, polys=True).all_coeffs()))
+```
+```output
+n =  1, bậc 1: x - 1
+n =  2, bậc 1: x + 1
+n =  3, bậc 2: x**2 + x + 1
+n =  4, bậc 2: x**2 + 1
+n =  5, bậc 4: x**4 + x**3 + x**2 + x + 1
+n =  6, bậc 2: x**2 - x + 1
+n =  7, bậc 6: x**6 + x**5 + x**4 + x**3 + x**2 + x + 1
+n =  8, bậc 4: x**4 + 1
+n =  9, bậc 6: x**6 + x**3 + 1
+n = 10, bậc 4: x**4 - x**3 + x**2 - x + 1
+n = 11, bậc 10: x**10 + x**9 + x**8 + x**7 + x**6 + x**5 + x**4 + x**3 + x**2 + x + 1
+n = 12, bậc 4: x**4 - x**2 + 1
+hệ số của n = 105 có: -2
+```
+
+**Công thức nhanh**, $p$ nguyên tố:
+
+- $\Phi_{p} = x^{p - 1} + \dots + x + 1$.
+- $\Phi_{p^{k}}(x) = \Phi_{p}(x^{p^{k-1}})$. Ví dụ $\Phi_{9} = x^{6} + x^{3} + 1$.
+- $n$ lẻ, $n > 1$: $\Phi_{2n}(x) = \Phi_{n}(-x)$.
+
+**▸ BẤT KHẢ QUY**
+
+<Formula title="Định lý">
+
+$\Phi_{n}$ có hệ số nguyên và bất khả quy trên $\mathbb{Q}$ với mọi $n$.
+
+</Formula>
+
+Với $n = p$ đã chứng minh bằng Eisenstein. **Ý chứng minh chung:**
+
+- **Bước 1:** Gọi $g$ là đa thức tối tiểu của $\zeta_{n}$, $x^{n} - 1 = gh$, hệ số nguyên theo bổ đề Gauss.
+- **Bước 2:** Lấy số nguyên tố $p \nmid n$ và nghiệm $\zeta$ của $g$. Giả sử $\zeta^{p}$ không là nghiệm của $g$ thì là nghiệm của $h$, nên $g(x) \mid h(x^{p})$.
+- **Bước 3:** Mod $p$: $h(x^{p}) \equiv h(x)^{p}$, nên $g$ và $h$ có nhân tử chung mod $p$. Khi đó $x^{n} - 1$ có nghiệm bội mod $p$, vô lý vì $p \nmid n$.
+- **Bước 4:** Vậy $\zeta \mapsto \zeta^{p}$ luôn cho nghiệm của $g$. Lặp lại, mọi căn nguyên thủy đều là nghiệm của $g$, nên $g = \Phi_{n}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Hệ số của $\Phi_{n}$ không phải lúc nào cũng là $0, \pm 1$. $n = 105$ là số nhỏ nhất có hệ số khác, bằng $-2$.
+- $\Phi_{n}$ bất khả quy trên $\mathbb{Q}$, nhưng có thể tách trên $\mathbb{F}_{p}$ hay trên $\mathbb{Q}(\sqrt{d})$.

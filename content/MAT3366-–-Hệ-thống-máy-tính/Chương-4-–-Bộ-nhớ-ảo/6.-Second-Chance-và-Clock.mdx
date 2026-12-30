@@ -1,0 +1,106 @@
+---
+title: "6. Second Chance và Clock"
+author: "Trần Đăng Quang Minh"
+description: "Cải tiến FIFO bằng bit R: thuật toán Second Chance cho trang vừa dùng thêm cơ hội, và Clock với danh sách vòng và một kim."
+---
+
+**▸ SECOND CHANCE**
+
+FIFO loại cả trang đang dùng nhiều. Sửa lại: trước khi loại trang ở đầu hàng thì xem bit R.
+
+- **Bước 1:** Xét trang ở đầu hàng.
+- **Bước 2:** R = 0: trang vừa cũ vừa không dùng, **loại**.
+- **Bước 3:** R = 1: đặt R = 0, chuyển trang xuống **cuối hàng** như vừa mới nạp. Quay lại bước 1.
+
+![Trang A được thêm một cơ hội, trang B bị loại](/content/MAT3366/C4/second-chance.svg)
+
+Nếu mọi trang đều có R = 1 thì sau một vòng mọi R đều bằng 0, thuật toán thành FIFO. Vì vậy nó luôn dừng.
+
+**▸ CLOCK**
+
+Second Chance phải chuyển trang từ đầu xuống cuối danh sách liên tục. Clock làm cùng việc đó nhưng không chuyển gì cả: xếp các trang thành **vòng tròn**, dùng một **kim** chỉ vào trang cũ nhất.
+
+- **Bước 1:** Xem trang kim đang chỉ.
+- **Bước 2:** R = 1: đặt R = 0, kim đi tới trang sau. Quay lại bước 1.
+- **Bước 3:** R = 0: thay trang này bằng trang mới (R = 1), kim đi tới trang sau, dừng.
+
+![Kim đi qua A, B rồi dừng ở C](/content/MAT3366/C4/clock.svg)
+
+Trong hình, cần nạp trang Z:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kim ở</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">R</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Việc làm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">A</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đặt R = 0, đi tiếp</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">B</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đặt R = 0, đi tiếp</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">C</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thay C bằng Z, kim sang D</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ SO SÁNH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">FIFO</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Second Chance</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Clock</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Xét bit R</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Cấu trúc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hàng đợi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hàng đợi, hay phải chuyển nút</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vòng tròn, chỉ dời kim</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Trang bị loại</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cũ nhất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cũ nhất mà không dùng gần đây</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giống Second Chance</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CLOCK DÙNG CẢ BIT M**
+
+Trang có M = 1 phải ghi xuống đĩa, tốn thêm thời gian. Có thể ưu tiên loại trang chưa sửa:
+
+- **Vòng 1:** tìm trang R = 0, M = 0. Không đổi bit nào.
+- **Vòng 2:** tìm trang R = 0, M = 1. Đi qua trang nào thì đặt R = 0 cho trang đó.
+- **Vòng 3 và 4:** lặp lại hai vòng trên. Chắc chắn tìm được.
+
+**▸ ⚠️ LƯU Ý**
+
+- Thứ tự trên vòng tròn là thứ tự nạp. Trang mới nằm đúng chỗ trang bị thay, và vì kim vừa đi qua nên nó sẽ được xét cuối cùng.
+- Second Chance và Clock chọn **cùng một trang**, chỉ khác cách cài đặt.

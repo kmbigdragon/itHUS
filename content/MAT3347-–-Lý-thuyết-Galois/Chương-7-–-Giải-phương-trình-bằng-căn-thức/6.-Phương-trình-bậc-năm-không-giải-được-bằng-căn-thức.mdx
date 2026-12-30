@@ -1,0 +1,80 @@
+---
+title: "6. Phương trình bậc năm không giải được bằng căn thức"
+author: "Trần Đăng Quang Minh"
+description: "Chứng minh đa thức bậc năm cụ thể có nhóm Galois là S5 nên không giải được bằng căn thức, từng bước và ví dụ khác."
+---
+
+**▸ BỔ ĐỀ VỀ NHÓM S5**
+
+<Formula title="Bổ đề">
+
+$p$ nguyên tố. Nhóm con của $S_{p}$ chứa một chu trình độ dài $p$ và một chuyển vị thì bằng cả $S_{p}$.
+
+</Formula>
+
+- **Bước 1:** Chuyển vị $(1\,2)$. Lấy lũy thừa của chu trình rồi đánh số lại để có $c = (1\,2\,\dots\,p)$. Lũy thừa vẫn là chu trình độ dài $p$ vì $p$ nguyên tố.
+- **Bước 2:** $c^{k}(1\,2)c^{-k} = (k{+}1 \;\; k{+}2)$: có mọi chuyển vị hai số liền nhau.
+- **Bước 3:** Các chuyển vị liền nhau sinh ra $S_{p}$.
+
+**▸ TIÊU CHUẨN**
+
+<Formula title="Tiêu chuẩn đếm nghiệm thực">
+
+$f \in \mathbb{Q}[x]$ bất khả quy, bậc $p$ nguyên tố, có **đúng hai** nghiệm không thực. Khi đó nhóm Galois là $S_{p}$.
+
+</Formula>
+
+- $f$ bất khả quy nên $p$ là ước của cấp nhóm. Theo định lý Cauchy có phần tử cấp $p$, trong $S_{p}$ đó là chu trình độ dài $p$.
+- Liên hợp phức đổi chỗ hai nghiệm không thực, giữ nguyên các nghiệm thực: một chuyển vị.
+
+**▸ VÍ DỤ**
+
+$f = x^{5} - 4x + 2$.
+
+- **Bước 1:** Bất khả quy: Eisenstein với $p = 2$.
+- **Bước 2:** $f' = 5x^{4} - 4$ có đúng hai nghiệm thực $\pm\sqrt[4]{4/5}$, nên $f$ có **nhiều nhất 3** nghiệm thực.
+- **Bước 3:** $f(-2) = -22$, $f(0) = 2$, $f(1) = -1$, $f(2) = 26$. Đổi dấu 3 lần, nên có đúng 3 nghiệm thực.
+- **Bước 4:** Còn 2 nghiệm không thực. Nhóm là $S_{5}$.
+- **Bước 5:** $S_{5}$ không giải được. Vậy $x^{5} - 4x + 2 = 0$ **không giải được bằng căn thức**.
+
+![Đồ thị cắt trục hoành ba lần](/content/MAT3347/C7/bac-nam.svg)
+
+Tính gần đúng: $-1.519$, $0.508$, $1.244$, $-0.117 \pm 1.438i$. Nghiệm có thật, chỉ là không viết được bằng căn.
+
+**▸ CÁC VÍ DỤ KHÁC**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phương trình</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách chứng minh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhóm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{5} - 6x + 3 = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Eisenstein $p = 3$, 3 nghiệm thực</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$S_{5}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{5} - x - 1 = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">rút gọn mod 2 và mod 5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$S_{5}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{5} - 2 = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nghiệm viết được ngay</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cấp 20, giải được</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+$x^{5} - x - 1$ chỉ có **một** nghiệm thực, nên không dùng được tiêu chuẩn đếm nghiệm, phải dùng [rút gọn mod p](/subjects/mat3347-ly-thuyet-galois/chuong-5-truong-huu-han/3-da-thuc-bat-kha-quy-tren-truong-huu-han).
+
+**▸ ⚠️ LƯU Ý**
+
+- Tiêu chuẩn cần bậc **nguyên tố**. Bậc 4 có 2 nghiệm không thực thì nhóm có thể là $D_{4}$, như $x^{4} - 2$.
+- Có nghiệm hữu tỉ thì phải tách ra trước. $x^{5} - x = x(x - 1)(x + 1)(x^{2} + 1)$ giải được dễ dàng.

@@ -1,0 +1,150 @@
+---
+title: "4. Semaphore trong POSIX"
+author: "Trần Đăng Quang Minh"
+description: "Semaphore có tên và không tên, các hàm sem_init, sem_wait, sem_post, sem_open, dùng giữa các luồng và giữa các tiến trình."
+---
+
+**▸ HAI LOẠI**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Không tên</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Có tên</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Khai báo</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">biến `sem_t s`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">con trỏ `sem_t *s`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Tạo</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`sem_init(&s, pshared, n)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`sem_open("/ten", O_CREAT, 0600, n)`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hủy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`sem_destroy(&s)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`sem_close(s)`, `sem_unlink("/ten")`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Dùng cho</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">luồng, hoặc tiến trình có vùng nhớ chung</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tiến trình bất kỳ biết tên</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Hai thao tác chính giống nhau cho cả hai loại:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lý thuyết</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">POSIX</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`down(s)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`sem_wait(&s)`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`up(s)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`sem_post(&s)`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">thử, không chờ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`sem_trywait(&s)`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">chờ có hạn giờ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`sem_timedwait(&s, &t)`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ THAM SỐ PSHARED**
+
+`sem_init(&s, pshared, n)`:
+
+- `pshared = 0`: dùng giữa các **luồng** của một tiến trình. Đặt `s` ở biến toàn cục.
+- `pshared = 1`: dùng giữa các **tiến trình**. `s` phải nằm **trong vùng nhớ chung**.
+
+Đặt `pshared = 1` mà `s` là biến toàn cục thường thì sau `fork` mỗi tiến trình có một bản riêng, không đồng bộ được gì.
+
+**▸ DÙNG VỚI LUỒNG**
+
+```c
+sem_t mutex;
+
+sem_init(&mutex, 0, 1);         // trong main, trước khi tạo luồng
+
+sem_wait(&mutex);               // trong luồng
+count++;
+sem_post(&mutex);
+
+sem_destroy(&mutex);            // sau khi mọi luồng đã xong
+```
+
+Chương trình đầy đủ và kết quả ở bài [Semaphore](/subjects/mat3366-he-thong-may-tinh/chuong-6-tien-trinh-va-tuong-tranh/5-semaphore).
+
+**▸ DÙNG SEMAPHORE CÓ TÊN**
+
+```c
+sem_t *s = sem_open("/mat3366_sem", O_CREAT, 0600, 1);
+if (s == SEM_FAILED) { perror("sem_open"); exit(1); }
+
+sem_wait(s);
+/* miền găng */
+sem_post(s);
+
+sem_close(s);                   // tiến trình này thôi dùng
+sem_unlink("/mat3366_sem");     // xóa hẳn
+```
+
+Hai chương trình khác nhau chỉ cần dùng cùng tên là gặp nhau.
+
+**▸ MUTEX HAY SEMAPHORE**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cần gì</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dùng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chỉ khóa miền găng giữa các luồng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`pthread_mutex_t`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đếm số tài nguyên</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">semaphore khởi tạo $n$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chờ một sự kiện</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">semaphore khởi tạo 0</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Khóa giữa các tiến trình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">semaphore có tên hoặc nằm trong vùng nhớ chung</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- `sem_wait` có thể trả về −1 với `errno = EINTR` khi bị tín hiệu ngắt. Chương trình cần chắc chắn thì gọi lại trong vòng lặp.
+- Semaphore có tên vẫn còn sau khi chương trình dừng giữa chừng, với giá trị cũ. Lần sau chạy có thể bị kẹt ngay từ đầu.
+- Giá trị khởi tạo của `sem_open` bị bỏ qua nếu tên đã tồn tại.

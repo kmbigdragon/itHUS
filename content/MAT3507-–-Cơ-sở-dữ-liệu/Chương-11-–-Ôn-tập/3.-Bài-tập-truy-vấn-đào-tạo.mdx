@@ -1,0 +1,247 @@
+---
+title: "3. Bài tập truy vấn đào tạo"
+author: "Trần Đăng Quang Minh"
+description: "Cơ sở dữ liệu sinh viên, môn học, kết quả thi và tám câu truy vấn hay gặp trong đề thi, có đại số quan hệ và SQL."
+---
+
+**▸ CƠ SỞ DỮ LIỆU**
+
+![Bốn bảng, một sinh viên thi một môn nhiều lần được](/content/MAT3507/C11/luoc-do-dao-tao.svg)
+
+```sql title="daotao.sql"
+CREATE TABLE KHOA (
+    MaKhoa  CHAR(3) PRIMARY KEY,
+    TenKhoa VARCHAR(40) NOT NULL UNIQUE
+);
+CREATE TABLE SINHVIEN (
+    MaSV     CHAR(4) PRIMARY KEY,
+    HoTen    VARCHAR(40) NOT NULL,
+    NgaySinh DATE,
+    MaKhoa   CHAR(3) NOT NULL REFERENCES KHOA (MaKhoa)
+);
+CREATE TABLE MONHOC (
+    MaMH      CHAR(3) PRIMARY KEY,
+    TenMH     VARCHAR(40) NOT NULL,
+    SoTC      INT NOT NULL CHECK (SoTC > 0),
+    MonTruoc  CHAR(3) REFERENCES MONHOC (MaMH)
+);
+CREATE TABLE KETQUA (
+    MaSV   CHAR(4) REFERENCES SINHVIEN (MaSV),
+    MaMH   CHAR(3) REFERENCES MONHOC (MaMH),
+    LanThi INT CHECK (LanThi >= 1),
+    Diem   NUMERIC(3, 1) CHECK (Diem BETWEEN 0 AND 10),
+    PRIMARY KEY (MaSV, MaMH, LanThi)
+);
+
+INSERT INTO KHOA VALUES ('TOA', 'Toán Cơ Tin học'), ('LYH', 'Vật lý'), ('HOA', 'Hóa học');
+INSERT INTO SINHVIEN VALUES
+    ('SV01', 'Nguyễn Bình', '2005-03-12', 'TOA'), ('SV02', 'Trần Chi',  '2005-11-02', 'TOA'),
+    ('SV03', 'Lê Dũng',     '2004-07-25', 'TOA'), ('SV04', 'Phạm Giang', '2005-01-30', 'LYH'),
+    ('SV05', 'Hoàng Khoa',  '2004-09-18', 'LYH');
+INSERT INTO MONHOC VALUES
+    ('GT1', 'Giải tích 1', 5, NULL), ('GT2', 'Giải tích 2', 5, 'GT1'), ('LTR', 'Lập trình', 3, NULL),
+    ('CTD', 'Cấu trúc dữ liệu', 4, 'LTR'), ('CSD', 'Cơ sở dữ liệu', 4, 'CTD');
+INSERT INTO KETQUA VALUES
+    ('SV01', 'GT1', 1, 8.0), ('SV01', 'GT2', 1, 7.0), ('SV01', 'LTR', 1, 9.0), ('SV01', 'CTD', 1, 8.5), ('SV01', 'CSD', 1, 9.0),
+    ('SV02', 'GT1', 1, 3.0), ('SV02', 'GT1', 2, 6.5), ('SV02', 'LTR', 1, 9.0), ('SV02', 'CTD', 1, 7.0),
+    ('SV03', 'GT1', 1, 2.5), ('SV03', 'GT1', 2, 3.5), ('SV03', 'LTR', 1, 6.0),
+    ('SV04', 'GT1', 1, 9.5), ('SV04', 'GT2', 1, 8.0);
+```
+
+**▸ CÂU 1: THI LẠI**
+
+Sinh viên đã thi **lại** ít nhất một môn.
+
+```text
+π HoTen ( σ LanThi > 1 (KETQUA) ⋈ SINHVIEN )
+```
+
+```sql
+SELECT DISTINCT SV.HoTen
+FROM SINHVIEN SV JOIN KETQUA KQ ON SV.MaSV = KQ.MaSV
+WHERE KQ.LanThi > 1
+ORDER BY SV.HoTen;
+```
+
+```output
+  hoten
+----------
+ Lê Dũng
+ Trần Chi
+(2 rows)
+```
+
+**▸ CÂU 2: CHƯA THI MÔN NÀO**
+
+```text
+π MaSV (SINHVIEN) − π MaSV (KETQUA)
+```
+
+```sql
+SELECT MaSV, HoTen FROM SINHVIEN
+WHERE MaSV NOT IN (SELECT MaSV FROM KETQUA);
+```
+
+```output
+ masv |   hoten
+------+------------
+ SV05 | Hoàng Khoa
+(1 row)
+```
+
+`MaSV` trong KETQUA thuộc khóa chính nên không `NULL`, dùng `NOT IN` an toàn.
+
+**▸ CÂU 3: ĐẠT CẢ HAI MÔN**
+
+Sinh viên đạt (từ 4 điểm) **cả** GT1 **và** LTR.
+
+```text
+D ← σ Diem ≥ 4 (KETQUA)
+KQ ← π MaSV (σ MaMH = 'GT1' (D)) ∩ π MaSV (σ MaMH = 'LTR' (D))
+```
+
+```sql
+SELECT MaSV FROM KETQUA WHERE MaMH = 'GT1' AND Diem >= 4
+INTERSECT
+SELECT MaSV FROM KETQUA WHERE MaMH = 'LTR' AND Diem >= 4
+ORDER BY MaSV;
+```
+
+```output
+ masv
+------
+ SV01
+ SV02
+(2 rows)
+```
+
+**▸ CÂU 4: ĐẠT MỌI MÔN**
+
+```text
+π MaSV, MaMH (σ Diem ≥ 4 (KETQUA))  ÷  π MaMH (MONHOC)
+```
+
+```sql
+SELECT SV.HoTen FROM SINHVIEN SV
+WHERE NOT EXISTS (
+    SELECT * FROM MONHOC MH
+    WHERE NOT EXISTS (
+        SELECT * FROM KETQUA KQ
+        WHERE KQ.MaSV = SV.MaSV AND KQ.MaMH = MH.MaMH AND KQ.Diem >= 4
+    )
+);
+```
+
+```output
+    hoten
+-------------
+ Nguyễn Bình
+(1 row)
+```
+
+**▸ CÂU 5: ĐIỂM TRUNG BÌNH TÍCH LŨY**
+
+Mỗi môn lấy điểm **cao nhất** trong các lần thi, nhân với số tín chỉ.
+
+<Formula title="Điểm trung bình có trọng số">
+
+$$
+\overline{D} = \frac{\sum_{i} d_{i} \cdot tc_{i}}{\sum_{i} tc_{i}}
+$$
+
+</Formula>
+
+```sql
+WITH DIEMCAO AS (
+    SELECT MaSV, MaMH, MAX(Diem) AS Diem FROM KETQUA GROUP BY MaSV, MaMH
+)
+SELECT SV.HoTen, ROUND(SUM(DC.Diem * MH.SoTC) / SUM(MH.SoTC), 2) AS DiemTB, SUM(MH.SoTC) AS TongTC
+FROM DIEMCAO DC
+JOIN SINHVIEN SV ON DC.MaSV = SV.MaSV
+JOIN MONHOC MH   ON DC.MaMH = MH.MaMH
+GROUP BY SV.MaSV, SV.HoTen
+ORDER BY DiemTB DESC;
+```
+
+```output
+    hoten    | diemtb | tongtc
+-------------+--------+--------
+ Phạm Giang  |   8.75 |     10
+ Nguyễn Bình |   8.19 |     21
+ Trần Chi    |   7.29 |     12
+ Lê Dũng     |   4.44 |      8
+(4 rows)
+```
+
+**▸ CÂU 6: ĐIỂM CAO NHẤT TỪNG MÔN**
+
+```sql
+SELECT MH.TenMH, SV.HoTen, KQ.Diem
+FROM KETQUA KQ
+JOIN MONHOC MH   ON KQ.MaMH = MH.MaMH
+JOIN SINHVIEN SV ON KQ.MaSV = SV.MaSV
+WHERE KQ.Diem = (SELECT MAX(Diem) FROM KETQUA WHERE MaMH = KQ.MaMH)
+ORDER BY MH.MaMH, SV.HoTen;
+```
+
+```output
+      tenmh       |    hoten    | diem
+------------------+-------------+------
+ Cơ sở dữ liệu    | Nguyễn Bình |  9.0
+ Cấu trúc dữ liệu | Nguyễn Bình |  8.5
+ Giải tích 1      | Phạm Giang  |  9.5
+ Giải tích 2      | Phạm Giang  |  8.0
+ Lập trình        | Nguyễn Bình |  9.0
+ Lập trình        | Trần Chi    |  9.0
+(6 rows)
+```
+
+Môn Lập trình có hai người cùng cao nhất, cả hai đều hiện ra.
+
+**▸ CÂU 7: MỌI KHOA, KỂ CẢ KHOA CHƯA CÓ SINH VIÊN**
+
+```sql
+SELECT K.TenKhoa, COUNT(SV.MaSV) AS SoSV
+FROM KHOA K LEFT JOIN SINHVIEN SV ON K.MaKhoa = SV.MaKhoa
+GROUP BY K.MaKhoa, K.TenKhoa
+ORDER BY SoSV DESC;
+```
+
+```output
+     tenkhoa     | sosv
+-----------------+------
+ Toán Cơ Tin học |    3
+ Vật lý          |    2
+ Hóa học         |    0
+(3 rows)
+```
+
+**▸ CÂU 8: MỌI MÔN PHẢI HỌC TRƯỚC**
+
+Muốn học Cơ sở dữ liệu thì phải học trước những môn nào, tính cả gián tiếp.
+
+```sql
+WITH RECURSIVE TRUOC AS (
+    SELECT MonTruoc AS MaMH, 1 AS Buoc FROM MONHOC WHERE MaMH = 'CSD'
+    UNION
+    SELECT MH.MonTruoc, T.Buoc + 1
+    FROM TRUOC T JOIN MONHOC MH ON T.MaMH = MH.MaMH
+    WHERE MH.MonTruoc IS NOT NULL
+)
+SELECT T.Buoc, MH.TenMH FROM TRUOC T JOIN MONHOC MH ON T.MaMH = MH.MaMH ORDER BY T.Buoc;
+```
+
+```output
+ buoc |      tenmh
+------+------------------
+    1 | Cấu trúc dữ liệu
+    2 | Lập trình
+(2 rows)
+```
+
+Đại số quan hệ cơ bản **không** viết được câu này vì không có đệ quy.
+
+**▸ ⚠️ LƯU Ý**
+
+- Câu 5 quên lấy `MAX` theo môn thì môn thi hai lần bị cộng tín chỉ hai lần.
+- Câu 3 viết `WHERE MaMH = 'GT1' AND MaMH = 'LTR'` thì luôn rỗng.

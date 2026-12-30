@@ -1,0 +1,116 @@
+---
+title: "9. Phép toán tập hợp trong SQL"
+author: "Trần Đăng Quang Minh"
+description: "UNION, INTERSECT, EXCEPT và các bản có ALL giữ dòng trùng, điều kiện khả hợp, ví dụ và cách sắp xếp kết quả."
+---
+
+**▸ BA PHÉP TOÁN**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đại số quan hệ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">SQL</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Giữ dòng trùng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\cup$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`UNION`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`UNION ALL`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\cap$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`INTERSECT`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`INTERSECT ALL`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`EXCEPT`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`EXCEPT ALL`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Hai truy vấn phải cùng số cột, kiểu tương thích. Tên cột lấy theo truy vấn đầu.
+
+**▸ VÍ DỤ**
+
+**Mã dự án có Nghĩa tham gia, hoặc do phòng của Nghĩa quản lý:**
+
+```sql
+SELECT TG.MaDA
+FROM THAMGIA TG JOIN NHANVIEN NV ON TG.MaNV = NV.MaNV
+WHERE NV.Ten = 'Nghĩa'
+UNION
+SELECT DA.MaDA
+FROM DUAN DA JOIN NHANVIEN NV ON DA.PhongQL = NV.MaPB
+WHERE NV.Ten = 'Nghĩa'
+ORDER BY MaDA;
+```
+
+```output
+ mada
+------
+    1
+    2
+    3
+   10
+   20
+(5 rows)
+```
+
+`ORDER BY` chỉ viết **một lần** ở cuối, áp dụng cho cả kết quả.
+
+**▸ KHÁC NHAU GIỮA CÓ VÀ KHÔNG CÓ ALL**
+
+```sql
+SELECT x FROM (VALUES (1), (1), (2)) a(x) UNION     SELECT x FROM (VALUES (1), (3)) b(x) ORDER BY x;
+SELECT x FROM (VALUES (1), (1), (2)) a(x) UNION ALL SELECT x FROM (VALUES (1), (3)) b(x) ORDER BY x;
+SELECT x FROM (VALUES (1), (1), (2)) a(x) EXCEPT     SELECT x FROM (VALUES (1), (3)) b(x) ORDER BY x;
+SELECT x FROM (VALUES (1), (1), (2)) a(x) EXCEPT ALL SELECT x FROM (VALUES (1), (3)) b(x) ORDER BY x;
+```
+
+```output
+ x
+---
+ 1
+ 2
+ 3
+(3 rows)
+
+ x
+---
+ 1
+ 1
+ 1
+ 2
+ 3
+(5 rows)
+
+ x
+---
+ 2
+(1 row)
+
+ x
+---
+ 1
+ 2
+(2 rows)
+```
+
+Số 1 xuất hiện 2 lần bên trái, 1 lần bên phải: `UNION ALL` cho 3 lần, `EXCEPT ALL` cho $2 - 1 = 1$ lần, `INTERSECT ALL` cho $\min(2, 1) = 1$ lần.
+
+**▸ THAY BẰNG CÁCH KHÁC**
+
+- `INTERSECT` thay được bằng `IN` hoặc `EXISTS`.
+- `EXCEPT` thay được bằng `NOT EXISTS`, hoặc `LEFT JOIN` rồi lọc `IS NULL`.
+
+**▸ ⚠️ LƯU Ý**
+
+- Biết chắc không trùng thì dùng `UNION ALL`, nhanh hơn vì không phải tìm dòng trùng.
+- Oracle trước đây gọi `EXCEPT` là `MINUS`. SQL Server không có `INTERSECT ALL` và `EXCEPT ALL`.

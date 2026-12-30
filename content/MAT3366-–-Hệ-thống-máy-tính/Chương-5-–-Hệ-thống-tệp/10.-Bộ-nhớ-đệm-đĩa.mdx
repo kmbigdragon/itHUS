@@ -1,0 +1,84 @@
+---
+title: "10. Bộ nhớ đệm đĩa"
+author: "Trần Đăng Quang Minh"
+description: "Giữ các khối đĩa hay dùng trong bộ nhớ bằng bảng băm và danh sách LRU, ghi ngay và ghi trễ, đọc trước, các cách tăng tốc khác."
+---
+
+**▸ VÌ SAO CẦN BỘ NHỚ ĐỆM**
+
+Đọc đĩa cứng mất khoảng 10 ms, đọc bộ nhớ khoảng 100 ns: chênh nhau 100 000 lần. Giữ lại các khối vừa đọc trong bộ nhớ thì lần sau không phải đọc đĩa.
+
+<Formula title="Thời gian đọc trung bình">
+
+$$
+T = h \cdot T_{mem} + (1 - h) \cdot T_{disk}
+$$
+
+</Formula>
+
+Với tỷ lệ tìm thấy $h = 0.9$, $T_{disk} = 10$ ms: $T \approx 1$ ms, nhanh gấp 10 lần.
+
+**▸ CẤU TRÚC**
+
+![Tìm khối 13 qua bảng băm](/content/MAT3366/C5/bo-dem-dia.svg)
+
+- **Bảng băm** theo số khối: tìm nhanh xem khối có trong bộ nhớ đệm không.
+- **Danh sách LRU**: đầu là khối lâu không dùng, cuối là khối vừa dùng. Cần chỗ thì bỏ khối ở đầu.
+
+Các bước khi đọc khối $b$:
+
+- **Bước 1:** Tính $b \bmod n$, dò dãy tương ứng.
+- **Bước 2:** Có: lấy luôn, chuyển khối về cuối danh sách LRU.
+- **Bước 3:** Không: bỏ khối ở đầu danh sách (đã sửa thì ghi xuống đĩa trước), đọc khối $b$ vào.
+
+Với đĩa, LRU thật cài được vì đọc khối hiếm hơn nhiều so với truy cập bộ nhớ.
+
+**▸ KHÔNG THEO LRU MỘT CÁCH CỨNG NHẮC**
+
+- Khối inode, khối thư mục mà mất thì hỏng cả hệ thống tệp: đã sửa thì phải ghi xuống đĩa **ngay**.
+- Khối khó cần lại (khối dữ liệu đã đầy): cho lên đầu danh sách để bỏ sớm.
+
+**▸ GHI NGAY VÀ GHI TRỄ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ghi ngay (write-through)</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ghi trễ (write-back)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Khi ghi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xuống đĩa luôn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chỉ sửa trong bộ nhớ</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Tốc độ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chậm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhanh</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mất điện</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không mất gì</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mất vài chục giây cuối</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Linux dùng ghi trễ, định kỳ mới ghi các khối đã sửa xuống đĩa. Gọi `fsync(fd)` để ép ghi ngay, gọi lệnh `sync` để ghi mọi thứ.
+
+**▸ CÁC CÁCH TĂNG TỐC KHÁC**
+
+- **Đọc trước**: đang đọc khối $k$ thì đọc luôn khối $k + 1$. Có lợi khi đọc tuần tự, có hại khi đọc ngẫu nhiên.
+- **Đặt các khối gần nhau**: các khối của một tệp nằm liền nhau trên đĩa.
+- **Chia nhóm**: chia đĩa thành nhiều nhóm, inode và dữ liệu của cùng một thư mục đặt trong cùng nhóm.
+- **Chống phân mảnh**: chuyển các khối của mỗi tệp về nằm liền nhau. Chỉ có ích với ổ cứng, không cần với SSD.
+
+**▸ ⚠️ LƯU Ý**
+
+- Chép tệp vào USB xong ngay chưa chắc đã ghi xong. Phải ngắt an toàn rồi mới rút.
+- Bộ nhớ "đã dùng" trên Linux gồm cả bộ nhớ đệm đĩa. Phần này được trả lại ngay khi chương trình cần.

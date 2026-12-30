@@ -1,0 +1,92 @@
+---
+title: "6. Nửa mặt phẳng, góc phần tư và hình chữ nhật"
+author: "Trần Đăng Quang Minh"
+description: "Thác triển theo từng biến độc lập, mỗi cạnh một kiểu, ba nguồn ảnh cho góc phần tư."
+---
+
+**▸ THÁC TRIỂN TỪNG BIẾN**
+
+- Cạnh $x = 0$ chỉ liên quan biến $x$: lẻ theo $x$ nếu $u = 0$, chẵn theo $x$ nếu $u_{x} = 0$.
+- Cạnh $y = 0$ tương tự với $y$.
+- Hai phép thác triển làm lần lượt, không ảnh hưởng nhau.
+
+![Dấu ở góc đối diện bằng tích hai dấu](/content/MAT3365/C8/goc-phan-tu.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Miền</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thác triển</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Nửa mặt phẳng $x > 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">theo $x$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Góc phần tư $x, y > 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">theo $x$ và theo $y$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dải $0 < x < L$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">theo $x$, tuần hoàn</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chữ nhật</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">theo $x$ và $y$, đều tuần hoàn</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Nếu $f = f_{1}(x)f_{2}(y)$ thì $f^{*} = f_{1}^{*}(x)f_{2}^{*}(y)$, dùng nguyên lý tích.
+
+**▸ VÍ DỤ 1: GÓC PHẦN TƯ**
+
+$u_{t} = \Delta u$, $x > 0$, $y > 0$; $u = 0$ khi $x = 0$; $u_{y} = 0$ khi $y = 0$; $f = 1$ trong hình vuông $0 < x, y < 1$, ngoài ra 0. Viết $\sigma = \sqrt{4t}$.
+
+- **Theo $x$, lẻ:** $f_{1}^{*} = \chi_{[0, 1]} - \chi_{[-1, 0]}$:
+
+$$
+u_{1} = \frac{1}{2}\left[2\operatorname{erf}\frac{x}{\sigma} - \operatorname{erf}\frac{x - 1}{\sigma} - \operatorname{erf}\frac{x + 1}{\sigma}\right]
+$$
+
+- **Theo $y$, chẵn:** $f_{2}^{*} = \chi_{[-1, 1]}$:
+
+$$
+u_{2} = \frac{1}{2}\left[\operatorname{erf}\frac{y + 1}{\sigma} - \operatorname{erf}\frac{y - 1}{\sigma}\right]
+$$
+
+- $u = u_{1}(x, t)\,u_{2}(y, t)$.
+
+**▸ VÍ DỤ 2: NỬA MẶT PHẲNG**
+
+$u_{t} = \Delta u$, $x > 0$, $u(0, y, t) = 0$, $f = xe^{-y^{2}}$.
+
+- $x$ lẻ sẵn, cho $u_{1} = x$. $e^{-y^{2}}$ cho $\dfrac{1}{\sqrt{1 + 4t}}e^{-y^{2}/(1 + 4t)}$.
+- $u = \dfrac{x}{\sqrt{1 + 4t}}e^{-y^{2}/(1 + 4t)}$.
+
+**▸ VÍ DỤ 3: HÌNH CHỮ NHẬT BẰNG CHUỖI**
+
+$u_{t} = \Delta u$, $0 < x, y < \pi$; $u = 0$ khi $x = 0, \pi$; $u_{y} = 0$ khi $y = 0, \pi$; $f = \sin 2x(1 + 3\cos y)$.
+
+- Hàm riêng $\sin nx\cos my$, trị riêng $n^{2} + m^{2}$, thừa số $e^{-(n^{2} + m^{2})t}$.
+- $f = \sin 2x + 3\sin 2x\cos y$: $(n, m) = (2, 0)$ và $(2, 1)$.
+- $u = e^{-4t}\sin 2x + 3e^{-5t}\sin 2x\cos y$.
+
+<Formula title="Chuỗi hai chỉ số, hai cạnh đứng bằng 0, hai cạnh ngang cách nhiệt, hình chữ nhật cạnh a và b">
+
+$$
+u = \sum_{n=1}^{\infty}\sum_{m=0}^{\infty}A_{nm}\,e^{-K\pi^{2}\left(\frac{n^{2}}{a^{2}} + \frac{m^{2}}{b^{2}}\right)t}\sin\frac{n\pi x}{a}\cos\frac{m\pi y}{b}
+$$
+
+</Formula>
+
+$A_{nm} = \dfrac{4}{ab}\displaystyle\iint f\sin\frac{n\pi x}{a}\cos\frac{m\pi y}{b}$ khi $m \ge 1$, thay 4 bằng 2 khi $m = 0$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Mỗi cạnh xét **riêng**. Cạnh trái Dirichlet, cạnh dưới Neumann thì lẻ theo $x$, chẵn theo $y$.
+- Miền hình tròn, hình quạt góc lạ thì không thác triển kiểu này được.

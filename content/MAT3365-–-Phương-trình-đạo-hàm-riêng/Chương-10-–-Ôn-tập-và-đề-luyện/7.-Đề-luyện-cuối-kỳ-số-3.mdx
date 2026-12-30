@@ -1,0 +1,67 @@
+---
+title: "7. Đề luyện cuối kỳ số 3"
+author: "Trần Đăng Quang Minh"
+description: "Laplace ngoài hình tròn, truyền nhiệt trong hình chữ nhật biên hỗn hợp và sóng hai chiều tách thành hai bài một chiều."
+---
+
+**▸ ĐỀ BÀI**
+
+**Câu 1.** $\Delta u = 0$ khi $x^{2} + y^{2} > 4$, $u = 1 + x^{2}$ khi $x^{2} + y^{2} = 4$, $u$ bị chặn.
+
+- (a) Giải bài toán, viết kết quả theo $x, y$.
+- (b) Khi ra xa vô cùng, $u$ tiến tới đâu?
+
+**Câu 2.** $u_{t} = \Delta u$, $0 < x < 1$, $0 < y < \pi$; $u = 0$ khi $x = 0$; $u_{x} = 0$ khi $x = 1$; $u_{y} = 0$ khi $y = 0$ và $y = \pi$; $u(x, y, 0) = x\cos 2y$.
+
+**Câu 3.** $u_{tt} = \Delta u$ trong mặt phẳng, $u(x, y, 0) = 1$ khi $x > 0$, $0$ khi $x < 0$; $u_{t}(x, y, 0) = 1$ khi $y < 0$, $0$ khi $y > 0$. Tính $u(3, 2, t)$.
+
+**▸ LỜI GIẢI**
+
+**Câu 1.** Trên $r = 2$: $1 + 4\cos^{2}\theta = 3 + 2\cos 2\theta$.
+
+- Miền ngoài, bị chặn: chỉ giữ hằng số và $r^{-n}$.
+- (a) $u = 3 + 2\left(\dfrac{2}{r}\right)^{2}\cos 2\theta = 3 + \dfrac{8\cos 2\theta}{r^{2}} = 3 + \dfrac{8(x^{2} - y^{2})}{(x^{2} + y^{2})^{2}}$.
+- (b) $u \to 3$, bằng trung bình của dữ kiện trên đường tròn.
+
+**Câu 2.** Theo $y$ chỉ có $\cos 2y$, trị riêng 4. Theo $x$: $\sin\mu_{n}x$, $\mu_{n} = \dfrac{(2n + 1)\pi}{2}$.
+
+$b_{n} = 2\displaystyle\int_{0}^{1}x\sin\mu_{n}x\,dx = \frac{2\sin\mu_{n}}{\mu_{n}^{2}} = \frac{2(-1)^{n}}{\mu_{n}^{2}}$ (vì $\cos\mu_{n} = 0$).
+
+$$
+u = 2e^{-4t}\cos 2y\sum_{n=0}^{\infty}\frac{(-1)^{n}}{\mu_{n}^{2}}e^{-\mu_{n}^{2}t}\sin\mu_{n}x
+$$
+
+**Câu 3.** Tổng của hai bài một chiều với $c = 1$.
+
+- Phần vị trí, theo $x$: $\dfrac{\chi_{\{3 - t > 0\}} + 1}{2}$. Bằng $1$ khi $t < 3$, $\dfrac{1}{2}$ khi $t > 3$.
+- Phần vận tốc, theo $y$: $\dfrac{1}{2}\displaystyle\int_{2 - t}^{2 + t}\chi_{\{y < 0\}}dy$. Bằng $0$ khi $t < 2$, $\dfrac{t - 2}{2}$ khi $t > 2$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$t$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$u(3, 2, t)$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0 < t < 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$2 < t < 3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{t}{2}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$t > 3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{t - 1}{2}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Câu 1: trong mặt phẳng, điều kiện đúng là **bị chặn**. Đòi $u \to 0$ thì bài này vô nghiệm.
+- Câu 3: $u$ nhảy xuống $\dfrac{1}{2}$ lúc $t = 3$ vì dữ kiện vị trí gián đoạn.

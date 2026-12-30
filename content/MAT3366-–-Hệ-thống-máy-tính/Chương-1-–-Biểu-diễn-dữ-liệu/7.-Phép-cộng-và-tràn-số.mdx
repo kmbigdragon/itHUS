@@ -1,0 +1,183 @@
+---
+title: "7. Phép cộng và tràn số"
+author: "Trần Đăng Quang Minh"
+description: "Cộng không dấu và có dấu trong w bit, tràn dương, tràn âm, cách phát hiện tràn an toàn trong C và cách tính số đối."
+---
+
+**▸ CỘNG TRONG w BIT**
+
+Tổng của hai số $w$ bit có thể cần $w + 1$ bit. Máy bỏ bit thừa, chỉ giữ $w$ bit thấp.
+
+<Formula title="Cộng không dấu">
+
+$$
+s = (u + v) \bmod 2^{w} =
+\begin{cases}
+u + v & u + v < 2^{w} \\
+u + v - 2^{w} & u + v \ge 2^{w}
+\end{cases}
+$$
+
+</Formula>
+
+Cộng có dấu dùng **đúng các bit như trên**, chỉ đọc kết quả bằng mã bù hai:
+
+<Formula title="Cộng có dấu">
+
+$$
+s =
+\begin{cases}
+u + v - 2^{w} & u + v > TMax \\
+u + v & TMin \le u + v \le TMax \\
+u + v + 2^{w} & u + v < TMin
+\end{cases}
+$$
+
+</Formula>
+
+![Tổng thật và kết quả cộng 4 bit với số không dấu và có dấu](/content/MAT3366/C1/tran-so.svg)
+
+**▸ VÍ DỤ 4 BIT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phép cộng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bit</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Không dấu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Có dấu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`0101 + 0011`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`1000`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$5 + 3 = 8$, đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$5 + 3 \to -8$, **tràn dương**</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`1011 + 1010`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`0101`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$11 + 10 \to 5$, **tràn**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-5 + (-6) \to 5$, **tràn âm**</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`1101 + 0101`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`0010`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$13 + 5 \to 2$, **tràn**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-3 + 5 = 2$, đúng</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Cùng một dãy bit kết quả, nhưng tràn hay không còn tùy cách đọc.
+
+**▸ PHÁT HIỆN TRÀN**
+
+- **Không dấu**: tràn khi và chỉ khi `s < x`.
+- **Có dấu**: hai số cùng dấu mà tổng lại khác dấu. Hai số trái dấu thì không bao giờ tràn.
+
+```c title="add.c"
+#include <limits.h>
+#include <stdio.h>
+
+int uadd_ok(unsigned x, unsigned y) {
+    return x + y >= x;                          // tràn thì tổng nhỏ hơn x
+}
+
+int tadd_ok(int x, int y) {
+    int s = (int) ((unsigned) x + (unsigned) y);
+    int pos_over = x >= 0 && y >= 0 && s < 0;
+    int neg_over = x < 0 && y < 0 && s >= 0;
+    return !pos_over && !neg_over;
+}
+
+int main(void) {
+    printf("%u\n", UINT_MAX + 1u);
+    printf("%d %d\n", uadd_ok(UINT_MAX, 1), uadd_ok(5, 6));
+    printf("%d\n", (int) ((unsigned) INT_MAX + 1u));
+    printf("%d %d %d\n", tadd_ok(INT_MAX, 1), tadd_ok(INT_MIN, -1), tadd_ok(-5, 9));
+    return 0;
+}
+```
+```output
+0
+0 1
+-2147483648
+0 0 1
+```
+
+**▸ SỐ ĐỐI**
+
+<Formula title="Số đối trong mã bù hai">
+
+$$
+-x = \sim x + 1
+$$
+
+</Formula>
+
+Lý do: $x + {\sim}x$ là dãy toàn bit 1, tức là $-1$. Suy ra ${\sim}x + 1 = -x$.
+
+Ví dụ $w = 4$, viết bằng hệ 16:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Có dấu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số đối có dấu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Không dấu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số đối không dấu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`0`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`0` = 0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`0` = 0</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`5`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`B` = −5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`B` = 11</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`8`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`8` = −8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`8` = 8</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`D`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`3` = 3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">13</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`3` = 3</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`F`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`1` = 1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">15</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`1` = 1</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Với số không dấu $x > 0$, số đối là $2^{w} - x$: cộng lại đúng bằng $2^{w}$, tức là 0 sau khi bỏ bit thừa.
+
+**▸ ⚠️ LƯU Ý**
+
+- Trong C, tràn số **không dấu** được quy định rõ (modulo $2^{w}$). Tràn số **có dấu** là hành vi không xác định, trình biên dịch có thể bỏ luôn đoạn kiểm tra `if (x + 1 < x)`.
+- Muốn kiểm tra tràn có dấu thì cộng bằng kiểu không dấu như `tadd_ok`, hoặc dùng `__builtin_add_overflow` của GCC và Clang.
+- `TMin` có số đối là chính nó. Vì vậy `abs(INT_MIN)` không ra số dương.

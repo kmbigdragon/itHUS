@@ -1,0 +1,95 @@
+---
+title: "3. Bài toán Cauchy và định lý tồn tại duy nhất"
+author: "Trần Đăng Quang Minh"
+description: "Điều kiện ban đầu, điều kiện Lipschitz, định lý Picard Lindelöf, định lý Peano, ví dụ không duy nhất và ví dụ nghiệm bị nổ."
+---
+
+**▸ BÀI TOÁN CAUCHY**
+
+<Formula title="Bài toán giá trị ban đầu">
+
+$$
+\begin{cases} y' = f(x, y) \\ y(x_{0}) = y_{0} \end{cases}
+$$
+
+</Formula>
+
+Cấp $n$ thì cần $n$ điều kiện: $y(x_{0}), y'(x_{0}), \dots, y^{(n-1)}(x_{0})$.
+
+Ba câu hỏi: có nghiệm không? Có đúng một nghiệm không? Nghiệm xác định tới đâu?
+
+**▸ ĐIỀU KIỆN LIPSCHITZ**
+
+$f$ **Lipschitz theo $y$** trên miền $D$ nếu có $L \ge 0$:
+
+$$
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">f(x, y_{1}) - f(x, y_{2})</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">\le L\,</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">y_{1} - y_{2}</th>
+      </tr>
+    </thead>
+    <tbody>
+    </tbody>
+  </table>
+</div>
+$$
+
+**Cách kiểm tra nhanh:** $\partial f / \partial y$ tồn tại và bị chặn trên $D$ ($D$ lồi theo $y$) thì $f$ Lipschitz.
+
+**▸ ĐỊNH LÝ**
+
+<Formula title="Định lý Picard Lindelöf">
+
+$f$ liên tục trên $D = \{|x - x_{0}| \le a,\ |y - y_{0}| \le b\}$ và Lipschitz theo $y$. Đặt $M = \max_{D} |f|$. Khi đó bài toán Cauchy có **đúng một** nghiệm trên
+
+$$
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">x - x_{0}</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">\le h, \qquad h = \min\left(a, \frac{b}{M}\right</th>
+      </tr>
+    </thead>
+    <tbody>
+    </tbody>
+  </table>
+</div>
+$$
+
+</Formula>
+
+**Định lý Peano:** chỉ cần $f$ liên tục là **có** nghiệm, nhưng có thể không duy nhất.
+
+**▸ HAI VÍ DỤ CẦN NHỚ**
+
+![Bên trái mất tính duy nhất, bên phải nghiệm chạy ra vô cùng](/content/MAT2314/C1/ton-tai-duy-nhat.svg)
+
+**Không duy nhất:** $y' = 2\sqrt{|y|}$, $y(0) = 0$.
+
+- $y = 0$ là nghiệm. $y = x^{2}$ với $x \ge 0$ cũng là nghiệm.
+- Lý do: $\partial f / \partial y = 1/\sqrt{y}$ không bị chặn khi $y \to 0^{+}$.
+
+**Nổ sau thời gian hữu hạn:** $y' = y^{2}$, $y(0) = 1$.
+
+- Nghiệm $y = \dfrac{1}{1 - x}$, chỉ có với $x < 1$.
+- $f = y^{2}$ rất đẹp nhưng định lý chỉ hứa nghiệm **gần** $x_{0}$.
+
+**▸ PHƯƠNG TRÌNH TUYẾN TÍNH THÌ KHÁC**
+
+<Formula title="Tuyến tính không bị nổ">
+
+$y^{(n)} + p_{1}(x)y^{(n-1)} + \dots + p_{n}(x)y = q(x)$ với $p_{i}, q$ liên tục trên $I$ thì bài toán Cauchy có đúng một nghiệm trên **toàn bộ** $I$.
+
+</Formula>
+
+**Ví dụ:** $(x - 2)y' + y = \ln x$, $y(1) = 0$. Viết lại $y' + \dfrac{y}{x-2} = \dfrac{\ln x}{x - 2}$. Hệ số liên tục trên $(0, 2)$ chứa $x_{0} = 1$. Nghiệm có trên cả $(0, 2)$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Định lý là điều kiện **đủ**. Không Lipschitz vẫn có thể có duy nhất nghiệm: $y' = 1 + \sqrt{|y|}$ chẳng hạn.
+- Điều kiện biên như $y(0) = 0, y(\pi) = 0$ **không** phải bài toán Cauchy, có thể vô nghiệm hoặc vô số nghiệm.

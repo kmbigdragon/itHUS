@@ -1,0 +1,203 @@
+---
+title: "2. Bài tập truy vấn công ty"
+author: "Trần Đăng Quang Minh"
+description: "Mười câu truy vấn trên cơ sở dữ liệu công ty từ dễ tới khó, có lời giải SQL chạy thật và giải thích ngắn."
+---
+
+Dùng [CSDL công ty](/subjects/mat3507-co-so-du-lieu/chuong-2-mo-hinh-quan-he/4-co-so-du-lieu-cong-ty). Tự làm trước rồi mới xem.
+
+**▸ MỨC 1**
+
+**Câu 1.** Tên, lương nhân viên nữ lương trên 25000.
+
+```sql
+SELECT Ten, Luong FROM NHANVIEN WHERE GioiTinh = 'Nữ' AND Luong > 25000;
+```
+
+```output
+ ten  | luong
+------+-------
+ Hằng | 43000
+(1 row)
+```
+
+**Câu 2.** Tên nhân viên phòng "Điều hành", xếp theo tên.
+
+```sql
+SELECT NV.Ten
+FROM NHANVIEN NV JOIN PHONGBAN PB ON NV.MaPB = PB.MaPB
+WHERE PB.TenPB = 'Điều hành'
+ORDER BY NV.Ten;
+```
+
+```output
+  ten
+-------
+ Hằng
+ Quang
+ Vương
+(3 rows)
+```
+
+**Câu 3.** Mỗi dự án: tên, số người, tổng giờ.
+
+```sql
+SELECT DA.TenDA, COUNT(*) AS SoNguoi, SUM(TG.SoGio) AS TongGio
+FROM DUAN DA JOIN THAMGIA TG ON DA.MaDA = TG.MaDA
+GROUP BY DA.MaDA, DA.TenDA
+ORDER BY DA.MaDA;
+```
+
+```output
+    tenda    | songuoi | tonggio
+-------------+---------+---------
+ Sản phẩm X  |       2 |    52.5
+ Sản phẩm Y  |       3 |    37.5
+ Sản phẩm Z  |       2 |    50.0
+ Tin học hóa |       3 |    55.0
+ Tái tổ chức |       3 |    25.0
+ Phúc lợi    |       3 |    55.0
+(6 rows)
+```
+
+**▸ MỨC 2**
+
+**Câu 4.** Nhân viên **không** có thân nhân nào.
+
+```sql
+SELECT Ten FROM NHANVIEN NV
+WHERE NOT EXISTS (SELECT * FROM THANNHAN TN WHERE TN.MaNV = NV.MaNV)
+ORDER BY MaNV;
+```
+
+```output
+  ten
+-------
+ Vinh
+ Nam
+ Anh
+ Vương
+ Quang
+(5 rows)
+```
+
+**Câu 5.** Nhân viên lương cao hơn lương trung bình **của phòng mình**.
+
+```sql
+SELECT NV.Ten, NV.MaPB, NV.Luong
+FROM NHANVIEN NV
+WHERE NV.Luong > (SELECT AVG(Luong) FROM NHANVIEN WHERE MaPB = NV.MaPB)
+ORDER BY NV.MaPB, NV.Ten;
+```
+
+```output
+  ten  | mapb | luong
+-------+------+-------
+ Hằng  |    4 | 43000
+ Nam   |    5 | 38000
+ Nghĩa |    5 | 40000
+(3 rows)
+```
+
+**Câu 6.** Người làm việc ở dự án **không** thuộc phòng mình quản lý.
+
+```sql
+SELECT NV.Ten, NV.MaPB, DA.TenDA, DA.PhongQL
+FROM NHANVIEN NV
+JOIN THAMGIA TG ON NV.MaNV = TG.MaNV
+JOIN DUAN DA    ON TG.MaDA = DA.MaDA
+WHERE DA.PhongQL <> NV.MaPB
+ORDER BY NV.MaNV, DA.MaDA;
+```
+
+```output
+  ten  | mapb |    tenda    | phongql
+-------+------+-------------+---------
+ Nghĩa |    5 | Tin học hóa |       4
+ Nghĩa |    5 | Tái tổ chức |       1
+ Hằng  |    4 | Tái tổ chức |       1
+(3 rows)
+```
+
+**Câu 7.** Mọi nhân viên kèm số dự án, kể cả người có tổng giờ chưa biết.
+
+```sql
+SELECT NV.Ten, COUNT(TG.MaDA) AS SoDuAn, COALESCE(SUM(TG.SoGio), 0) AS TongGio
+FROM NHANVIEN NV LEFT JOIN THAMGIA TG ON NV.MaNV = TG.MaNV
+GROUP BY NV.MaNV, NV.Ten
+ORDER BY SoDuAn DESC, NV.Ten;
+```
+
+```output
+  ten  | soduan | tonggio
+-------+--------+---------
+ Nghĩa |      4 |    40.0
+ Anh   |      2 |    40.0
+ Hằng  |      2 |    35.0
+ Hùng  |      2 |    40.0
+ Quang |      2 |    40.0
+ Vương |      2 |    40.0
+ Nam   |      1 |    40.0
+ Vinh  |      1 |       0
+(8 rows)
+```
+
+**▸ MỨC 3**
+
+**Câu 8.** Phòng có **nhiều nhân viên nhất**.
+
+```sql
+SELECT PB.TenPB, COUNT(*) AS SoNV
+FROM PHONGBAN PB JOIN NHANVIEN NV ON PB.MaPB = NV.MaPB
+GROUP BY PB.MaPB, PB.TenPB
+HAVING COUNT(*) >= ALL (SELECT COUNT(*) FROM NHANVIEN WHERE MaPB IS NOT NULL GROUP BY MaPB);
+```
+
+```output
+   tenpb    | sonv
+------------+------
+ Nghiên cứu |    4
+(1 row)
+```
+
+**Câu 9.** Dự án mà **mọi** nhân viên phòng 4 đều tham gia.
+
+```sql
+SELECT DA.TenDA FROM DUAN DA
+WHERE NOT EXISTS (
+    SELECT * FROM NHANVIEN NV
+    WHERE NV.MaPB = 4
+      AND NOT EXISTS (SELECT * FROM THAMGIA TG WHERE TG.MaNV = NV.MaNV AND TG.MaDA = DA.MaDA)
+);
+```
+
+```output
+  tenda
+----------
+ Phúc lợi
+(1 row)
+```
+
+**Câu 10.** Các cặp nhân viên cùng làm **ít nhất hai** dự án chung.
+
+```sql
+SELECT A.MaNV AS NV1, B.MaNV AS NV2, COUNT(*) AS SoDuAnChung
+FROM THAMGIA A JOIN THAMGIA B ON A.MaDA = B.MaDA AND A.MaNV < B.MaNV
+GROUP BY A.MaNV, B.MaNV
+HAVING COUNT(*) >= 2
+ORDER BY NV1, NV2;
+```
+
+```output
+ nv1 | nv2 | soduanchung
+-----+-----+-------------
+ 103 | 105 |           2
+ 107 | 108 |           2
+(2 rows)
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Câu 8 dùng `LIMIT 1` thì sai khi có hai phòng **bằng nhau** cùng đứng đầu.
+- Câu 10 cần `A.MaNV < B.MaNV`. Dùng `<>` thì mỗi cặp ra hai lần.
+- Câu 7 dùng `COUNT(TG.MaDA)`, không dùng `COUNT(*)`: người không có dự án vẫn có một dòng.

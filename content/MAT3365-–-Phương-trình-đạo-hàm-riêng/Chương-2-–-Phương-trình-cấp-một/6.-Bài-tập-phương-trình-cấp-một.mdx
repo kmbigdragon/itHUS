@@ -1,0 +1,43 @@
+---
+title: "6. Bài tập phương trình cấp một"
+author: "Trần Đăng Quang Minh"
+description: "Tám bài về đặc trưng, đổi biến, điều kiện hoành và phương trình nửa tuyến tính, có lời giải từng bước."
+---
+
+**▸ ĐỀ BÀI**
+
+- **Bài 1:** $3u_{x} - u_{y} = 0$, $u(0, y) = e^{-y^{2}}$.
+- **Bài 2:** Nghiệm tổng quát của $xu_{x} - yu_{y} = 0$, $x > 0$. Tìm nghiệm có $u(x, x) = x^{4}$.
+- **Bài 3:** $u_{x} + u_{y} + u = e^{x + 2y}$, $u(x, 0) = 0$.
+- **Bài 4:** $u_{t} + 3u_{x} = 0$ với $x > 0$, $t > 0$, $u(x, 0) = 0$, $u(0, t) = \sin t$.
+- **Bài 5:** $(1 + x^{2})u_{x} + u_{y} = 0$, $u(x, 0) = \arctan x$.
+- **Bài 6:** Với $u_{x} + u_{y} = 1$, xét điều kiện $u(x, x) = h(x)$. Khi nào có nghiệm?
+- **Bài 7:** $xu_{x} + u_{y} = u^{2}$, $u(x, 0) = 1$. Nghiệm tồn tại tới đâu?
+- **Bài 8:** $u_{t} + xu_{x} = 0$, $u(x, 0) = \dfrac{1}{1 + x^{2}}$. Khi $t \to \infty$ thì sao?
+
+**▸ LỜI GIẢI**
+
+**Bài 1.** $\dfrac{dy}{dx} = -\dfrac{1}{3}$, $x + 3y = C$. $u = f(x + 3y)$. Thay $x = 0$: $f(3y) = e^{-y^{2}}$, $f(z) = e^{-z^{2}/9}$. Vậy $u = e^{-(x + 3y)^{2}/9}$.
+
+**Bài 2.** $\dfrac{dy}{dx} = -\dfrac{y}{x}$, $xy = C$, $u = f(xy)$. $u(x, x) = f(x^{2}) = x^{4}$, $f(z) = z^{2}$ với $z > 0$. Vậy $u = x^{2}y^{2}$ (xác định duy nhất khi $y > 0$).
+
+**Bài 3.** $\xi = x - y$, $\eta = y$: $x + 2y = \xi + 3\eta$.
+
+- $v_{\eta} + v = e^{\xi + 3\eta}$. Nghiệm riêng $\dfrac{1}{4}e^{\xi + 3\eta}$, nên $v = \dfrac{1}{4}e^{\xi + 3\eta} + g(\xi)e^{-\eta}$.
+- $\eta = 0$: $g(\xi) = -\dfrac{1}{4}e^{\xi}$.
+- $u = \dfrac{1}{4}\left(e^{x + 2y} - e^{x - 2y}\right)$.
+
+**Bài 4.** $x > 3t$: $u = 0$. $x < 3t$: $u = \sin\!\left(t - \dfrac{x}{3}\right)$. Tại $x = 3t$ hai bên cùng bằng 0 nên liên tục, nhưng gãy.
+
+**Bài 5.** $\dfrac{dx}{1 + x^{2}} = dy$, $\arctan x - y = C$, $u = f(\arctan x - y)$. $y = 0$: $f(z) = z$. Vậy $u = \arctan x - y$.
+
+**Bài 6.** $u = x + g(x - y)$. Trên $y = x$: $u = x + g(0)$. Vậy chỉ có nghiệm khi $h(x) = x + C$, và khi đó có **vô số** nghiệm (mọi $g$ có $g(0) = C$).
+
+**Bài 7.** Dọc đặc trưng: $x = se^{\tau}$, $y = \tau$, $u = \dfrac{1}{1 - \tau}$. Vậy $u = \dfrac{1}{1 - y}$, tồn tại khi $y < 1$.
+
+**Bài 8.** $x = x_{0}e^{t}$, $u = f(xe^{-t}) = \dfrac{1}{1 + x^{2}e^{-2t}}$. Khi $t \to \infty$, $u(x, t) \to 1$ tại mỗi $x$ cố định: đồ thị bị kéo giãn mãi.
+
+**▸ ⚠️ LƯU Ý**
+
+- Bài 6 là mẫu câu hỏi hay gặp: dữ kiện trên đặc trưng thì **không** duy nhất.
+- Bài 4: nhớ chia miền theo đặc trưng đi qua góc $(0, 0)$.

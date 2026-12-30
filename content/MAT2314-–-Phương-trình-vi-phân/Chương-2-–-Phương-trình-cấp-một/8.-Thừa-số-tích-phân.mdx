@@ -1,0 +1,50 @@
+---
+title: "8. Thừa số tích phân"
+author: "Trần Đăng Quang Minh"
+description: "Nhân thêm một hàm để phương trình thành toàn phần, hai trường hợp tìm được thừa số chỉ theo x hoặc chỉ theo y."
+---
+
+**▸ Ý TƯỞNG**
+
+$M\,dx + N\,dy = 0$ chưa toàn phần thì tìm $\mu(x, y) \ne 0$ để $\mu M\,dx + \mu N\,dy = 0$ là toàn phần. $\mu$ gọi là **thừa số tích phân**.
+
+<Formula title="Hai trường hợp dễ">
+
+Đặt $\Delta = M_{y} - N_{x}$.
+
+- $\dfrac{\Delta}{N}$ chỉ phụ thuộc $x$: $\quad \mu(x) = e^{\int \frac{\Delta}{N}\,dx}$.
+- $-\dfrac{\Delta}{M}$ chỉ phụ thuộc $y$: $\quad \mu(y) = e^{-\int \frac{\Delta}{M}\,dy}$.
+
+</Formula>
+
+**Vì sao:** $\mu = \mu(x)$ thì cần $\mu M_{y} = \mu' N + \mu N_{x}$, tức $\dfrac{\mu'}{\mu} = \dfrac{M_{y} - N_{x}}{N}$.
+
+**▸ VÍ DỤ 1: THEO X**
+
+$(1 - x^{2}y)\,dx + x^{2}(y - x)\,dy = 0$.
+
+- **Bước 1:** $M_{y} = -x^{2}$, $N_{x} = 2xy - 3x^{2}$, $\Delta = 2x^{2} - 2xy = -2x(y - x)$.
+- **Bước 2:** $\dfrac{\Delta}{N} = \dfrac{-2x(y - x)}{x^{2}(y - x)} = -\dfrac{2}{x}$. Chỉ có $x$.
+- **Bước 3:** $\mu = e^{-2\ln|x|} = \dfrac{1}{x^{2}}$.
+- **Bước 4:** $\left(\dfrac{1}{x^{2}} - y\right)dx + (y - x)\,dy = 0$. Kiểm tra: $-1 = -1$.
+- **Bước 5:** $F = -\dfrac{1}{x} - xy + \varphi(y)$, $\varphi' = y$. Nghiệm: $-\dfrac{1}{x} - xy + \dfrac{y^{2}}{2} = C$.
+- **Bước 6:** $x = 0$ làm $\mu$ không xác định: thay vào phương trình đầu thấy $dx = 0$ thỏa mãn, nên $x = 0$ cũng là đường tích phân.
+
+**▸ VÍ DỤ 2: THEO Y**
+
+$y\,dx + (2x - ye^{y})\,dy = 0$.
+
+- **Bước 1:** $M_{y} = 1$, $N_{x} = 2$, $\Delta = -1$.
+- **Bước 2:** $-\dfrac{\Delta}{M} = \dfrac{1}{y}$. Chỉ có $y$. $\mu = y$.
+- **Bước 3:** $y^{2}\,dx + (2xy - y^{2}e^{y})\,dy = 0$.
+- **Bước 4:** $F = xy^{2} + \varphi(y)$, $\varphi' = -y^{2}e^{y}$, $\varphi = -(y^{2} - 2y + 2)e^{y}$.
+- Nghiệm: $xy^{2} - (y^{2} - 2y + 2)e^{y} = C$. Nghiệm $y = 0$ ứng với $C = -2$.
+
+**▸ LIÊN HỆ**
+
+Phương trình tuyến tính $y' + py = q$ viết thành $(py - q)\,dx + dy = 0$: $\Delta = p$, $N = 1$, nên $\mu = e^{\int p\,dx}$. Đúng công thức ở bài trước.
+
+**▸ ⚠️ LƯU Ý**
+
+- Sai dấu ở công thức theo $y$ rất nhiều. Nhớ: chia cho $N$ thì dấu **cộng**, chia cho $M$ thì dấu **trừ**.
+- Nhân $\mu$ có thể **thêm** nghiệm $\mu = 0$ hoặc **mất** nghiệm tại chỗ $\mu$ không xác định. Kiểm tra lại.

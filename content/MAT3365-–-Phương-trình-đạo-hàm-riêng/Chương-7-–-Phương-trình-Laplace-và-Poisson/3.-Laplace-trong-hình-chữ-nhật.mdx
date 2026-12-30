@@ -1,0 +1,61 @@
+---
+title: "3. Laplace trong hình chữ nhật"
+author: "Trần Đăng Quang Minh"
+description: "Tách biến khi ba cạnh bằng 0, cộng bốn bài toán khi cả bốn cạnh khác 0, chọn sin hoặc cos theo biên."
+---
+
+**▸ MỘT CẠNH KHÁC 0**
+
+$\Delta u = 0$ trong $0 < x < a$, $0 < y < b$; $u = 0$ trên ba cạnh, $u(x, b) = f(x)$.
+
+- **Bước 1:** $u = XY$: $\dfrac{X''}{X} = -\dfrac{Y''}{Y} = -\lambda$.
+- **Bước 2:** Chiều $x$ có **hai** biên bằng 0: $X_{n} = \sin\dfrac{n\pi x}{a}$.
+- **Bước 3:** $Y'' = \lambda Y$, $Y(0) = 0$: $Y_{n} = \sinh\dfrac{n\pi y}{a}$.
+- **Bước 4:** Hệ số từ cạnh $y = b$.
+
+<Formula title="Nghiệm">
+
+$$
+u = \sum_{n=1}^{\infty}b_{n}\frac{\sinh(n\pi y/a)}{\sinh(n\pi b/a)}\sin\frac{n\pi x}{a}, \qquad b_{n} = \frac{2}{a}\int_{0}^{a}f\sin\frac{n\pi x}{a}dx
+$$
+
+</Formula>
+
+Viết sẵn $\sinh(n\pi b/a)$ ở mẫu thì $b_{n}$ chính là hệ số Fourier của $f$.
+
+**Ví dụ 1:** hình vuông cạnh $\pi$, $u(x, \pi) = x(\pi - x)$:
+
+$$
+u = \sum_{n = 1, 3, \dots}\frac{8}{\pi n^{3}}\frac{\sinh ny}{\sinh n\pi}\sin nx
+$$
+
+Tại tâm: $u \approx 0.5066$.
+
+**▸ BỐN CẠNH KHÁC 0**
+
+![Mỗi bài chỉ có một cạnh khác 0, rồi cộng lại](/content/MAT3365/C7/bon-canh.svg)
+
+- Cạnh $y = 0$ khác 0: dùng $\sinh\dfrac{n\pi(b - y)}{a}$.
+- Cạnh $x = 0$ hoặc $x = a$ khác 0: đổi vai trò, $\sin\dfrac{n\pi y}{b}$ và $\sinh$ theo $x$.
+
+**▸ BIÊN HỖN HỢP**
+
+**Ví dụ 2:** $0 < x < \pi$, $0 < y < \pi$; $u_{x} = 0$ tại $x = 0, \pi$; $u(x, 0) = 0$; $u(x, \pi) = \cos^{2}x$.
+
+- Chiều $x$ cách nhiệt: $\cos nx$, $n \ge 0$. $Y_{0} = y$, $Y_{n} = \sinh ny$.
+- $\cos^{2}x = \dfrac{1}{2} + \dfrac{1}{2}\cos 2x$: đồng nhất.
+
+$$
+u = \frac{y}{2\pi} + \frac{\sinh 2y}{2\sinh 2\pi}\cos 2x
+$$
+
+**Ví dụ 3, nửa dải:** $0 < x < \pi$, $y > 0$, $u = 0$ ở hai cạnh đứng, $u(x, 0) = \sin^{3}x$, $u$ bị chặn. Chọn $e^{-ny}$, bỏ $e^{ny}$:
+
+$$
+u = \frac{3}{4}e^{-y}\sin x - \frac{1}{4}e^{-3y}\sin 3x
+$$
+
+**▸ ⚠️ LƯU Ý**
+
+- Hàm riêng đặt ở chiều có **hai biên thuần nhất**. Chiều kia dùng $\sinh, \cosh$.
+- Dấu: $X'' = -\lambda X$ thì $Y'' = +\lambda Y$. Cả hai cùng $\sin$ là sai.

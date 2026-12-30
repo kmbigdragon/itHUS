@@ -1,0 +1,56 @@
+---
+title: "3. Cấu trúc nghiệm và ma trận cơ bản"
+author: "Trần Đăng Quang Minh"
+description: "Không gian nghiệm n chiều, Wronskian của hệ, công thức Liouville theo vết của ma trận và ma trận cơ bản."
+---
+
+**▸ KHÔNG GIAN NGHIỆM**
+
+Tập nghiệm của $\mathbf{u}' = A(t)\mathbf{u}$ là không gian vectơ $n$ chiều. Một cơ sở $\mathbf{u}_{1}, \dots, \mathbf{u}_{n}$ gọi là **hệ nghiệm cơ bản**.
+
+<Formula title="Ma trận cơ bản">
+
+$$
+X(t) = \big(\mathbf{u}_{1}(t)\ \ \mathbf{u}_{2}(t)\ \dots\ \mathbf{u}_{n}(t)\big), \qquad X' = A(t)X, \qquad \det X(t) \ne 0
+$$
+
+Nghiệm tổng quát: $\mathbf{u} = X(t)\mathbf{c}$ với $\mathbf{c}$ là vectơ hằng.
+
+</Formula>
+
+**▸ WRONSKIAN**
+
+$W(t) = \det X(t)$.
+
+<Formula title="Công thức Liouville">
+
+$$
+W(t) = W(t_{0})\,e^{\int_{t_{0}}^{t}\operatorname{tr}A(s)\,ds}
+$$
+
+</Formula>
+
+$n$ nghiệm độc lập tuyến tính khi và chỉ khi $W(t_{0}) \ne 0$ tại một điểm.
+
+**So với phương trình cấp n:** ma trận của $y'' + py' + qy = 0$ có vết $-p$, nên $W = W_{0}e^{-\int p}$. Đúng công thức Abel. Với hệ thì dấu là **cộng**.
+
+**▸ VÍ DỤ**
+
+$X = \begin{pmatrix} t & t^{2} \\ 1 & 2t \end{pmatrix}$ với $t > 0$.
+
+- **Bước 1:** $W = 2t^{2} - t^{2} = t^{2} \ne 0$.
+- **Bước 2:** $A = X'X^{-1} = \begin{pmatrix} 1 & 2t \\ 0 & 2 \end{pmatrix}\cdot\dfrac{1}{t^{2}}\begin{pmatrix} 2t & -t^{2} \\ -1 & t \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ -\frac{2}{t^{2}} & \frac{2}{t} \end{pmatrix}$.
+- **Bước 3:** Kiểm tra Liouville: $\operatorname{tr}A = \dfrac{2}{t}$, $e^{\int 2/t} = t^{2}$. Khớp.
+
+Đây là hệ của phương trình $t^{2}y'' - 2ty' + 2y = 0$, có nghiệm $t$ và $t^{2}$.
+
+**▸ HỆ KHÔNG THUẦN NHẤT**
+
+$$
+\mathbf{u} = X(t)\mathbf{c} + \mathbf{u}_{*}(t)
+$$
+
+**▸ ⚠️ LƯU Ý**
+
+- Tại một thời điểm $t_{0}$ hai vectơ $\mathbf{u}_{1}(t_{0}), \mathbf{u}_{2}(t_{0})$ phụ thuộc thì hai **nghiệm** phụ thuộc với mọi $t$. Với hai hàm vectơ bất kỳ thì không suy ra được.
+- $X$ là ma trận cơ bản, $K$ khả nghịch thì $XK$ cũng là ma trận cơ bản. $KX$ thì **không**.

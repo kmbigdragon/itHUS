@@ -1,0 +1,142 @@
+---
+title: "3. Số nguyên không dấu và mã bù hai"
+author: "Trần Đăng Quang Minh"
+description: "Công thức B2U và B2T, trọng số của từng bit, giá trị lớn nhất và nhỏ nhất, vì sao số âm được lưu bằng mã bù hai."
+---
+
+**▸ SỐ KHÔNG DẤU**
+
+Dãy $w$ bit $x_{w-1} x_{w-2} \dots x_{1} x_{0}$. Đọc như số nhị phân bình thường:
+
+<Formula title="Số không dấu">
+
+$$
+B2U(x) = \sum_{i=0}^{w-1} x_{i} \cdot 2^{i}
+$$
+
+</Formula>
+
+**▸ SỐ CÓ DẤU: MÃ BÙ HAI**
+
+Chỉ khác ở bit cao nhất: trọng số của nó mang dấu **âm**. Bit này gọi là **bit dấu**.
+
+<Formula title="Mã bù hai">
+
+$$
+B2T(x) = -x_{w-1} \cdot 2^{w-1} + \sum_{i=0}^{w-2} x_{i} \cdot 2^{i}
+$$
+
+</Formula>
+
+![Trọng số các bit của 1011 khi đọc không dấu và có dấu](/content/MAT3366/C1/trong-so-bit.svg)
+
+Ví dụ 4 bit `1011`:
+
+- Không dấu: $8 + 2 + 1 = 11$.
+- Có dấu: $-8 + 2 + 1 = -5$.
+
+Ví dụ 16 bit: `15213` là `3B 6D`, còn `-15213` là `C4 93`.
+
+**▸ GIỚI HẠN CỦA MỖI KIỂU**
+
+<Formula title="Khoảng giá trị với w bit">
+
+$$
+\begin{aligned}
+UMin &= 0, & UMax &= 2^{w} - 1 \\
+TMin &= -2^{w-1}, & TMax &= 2^{w-1} - 1
+\end{aligned}
+$$
+
+</Formula>
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$w = 8$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$w = 16$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$w = 32$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mã bit</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$UMax$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">255</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">65 535</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4 294 967 295</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`11…1`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$TMax$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">127</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">32 767</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2 147 483 647</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`01…1`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$TMin$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−128</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−32 768</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−2 147 483 648</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`10…0`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`FF`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`FFFF`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`FFFFFFFF`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`11…1`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Từ bảng rút ra hai hệ thức hay dùng:
+
+- $|TMin| = TMax + 1$: khoảng giá trị không đối xứng, số âm nhiều hơn số dương một số.
+- $UMax = 2 \cdot TMax + 1$.
+
+**▸ HAI CÁCH ĐỌC CÙNG MỘT DÃY BIT**
+
+![Vòng tròn 16 dãy bit 4 bit với giá trị không dấu và có dấu](/content/MAT3366/C1/vong-so.svg)
+
+- Mỗi dãy bit ứng với đúng một số không dấu và đúng một số có dấu.
+- Khi bit dấu bằng 0 thì hai cách đọc cho cùng một giá trị.
+- Khi bit dấu bằng 1 thì giá trị có dấu nhỏ hơn giá trị không dấu đúng $2^{w}$.
+
+**▸ GIỚI HẠN TRONG C**
+
+```c title="limits.c"
+#include <limits.h>
+#include <stdio.h>
+
+int main(void) {
+    printf("INT_MIN  = %d\n", INT_MIN);
+    printf("INT_MAX  = %d\n", INT_MAX);
+    printf("UINT_MAX = %u\n", UINT_MAX);
+    return 0;
+}
+```
+```output
+INT_MIN  = -2147483648
+INT_MAX  = 2147483647
+UINT_MAX = 4294967295
+```
+
+**▸ ĐỔI SỐ ÂM SANG MÃ BÙ HAI**
+
+Đổi $-6$ sang 8 bit:
+
+- **Bước 1:** Viết $6$ bằng 8 bit: `0000 0110`.
+- **Bước 2:** Đảo mọi bit: `1111 1001`.
+- **Bước 3:** Cộng 1: `1111 1010`.
+
+Kiểm tra: $-128 + 64 + 32 + 16 + 8 + 2 = -6$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Không tính giá trị có dấu bằng cách "bỏ bit dấu rồi thêm dấu trừ". Với `1011`, cách đó cho $-3$, còn giá trị đúng là $-5$.
+- `-TMin` không biểu diễn được trong cùng số bit. Kết quả cộng lại vẫn là `TMin`.

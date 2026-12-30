@@ -1,0 +1,75 @@
+---
+title: "1. Chương trình máy tính"
+author: "Trần Đăng Quang Minh"
+description: "Chương trình là gì, các bước từ yêu cầu tới chương trình chạy được, ngôn ngữ bậc thấp và bậc cao, biên dịch khác thông dịch thế nào."
+---
+
+**▸ CHƯƠNG TRÌNH LÀ GÌ?**
+
+**Chương trình** là một dãy lệnh viết sẵn để máy tính làm một việc. Máy làm đúng từng lệnh, theo thứ tự, không tự đoán ý.
+
+Lập trình gồm hai việc:
+
+- Nghĩ ra **các bước giải** (thuật toán).
+- Viết các bước đó bằng **ngôn ngữ lập trình**.
+
+**▸ CÁC BƯỚC LÀM RA CHƯƠNG TRÌNH**
+
+![Năm bước từ đặc tả tới kiểm thử, sai thì quay lại](/content/MAT2505/C1/cac-buoc.svg)
+
+Ví dụ với bài "đổi giây ra giờ, phút, giây":
+
+- **Bước 1:** Đặc tả: cho số giây, in ra giờ, phút, giây.
+- **Bước 2:** Phân tích: vào là một số nguyên không âm, ra là ba số nguyên, phút và giây nhỏ hơn 60.
+- **Bước 3:** Thiết kế: giờ = giây chia 3600, phần dư chia 60 được phút, phần dư nữa là giây.
+- **Bước 4:** Cài đặt: viết mã Java.
+- **Bước 5:** Kiểm thử: thử 0, 59, 60, 3600, 7385.
+
+**▸ NGÔN NGỮ BẬC THẤP VÀ BẬC CAO**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bậc thấp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bậc cao</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ví dụ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mã máy, hợp ngữ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">C, Java, Python</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Gần với</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phần cứng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cách nghĩ của người</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Viết</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dài, khó</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ngắn, dễ đọc</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chạy trên máy khác</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thường phải viết lại</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dịch lại là được</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Ngôn ngữ tự nhiên (tiếng Việt, tiếng Anh) có câu mơ hồ. Ngôn ngữ lập trình thì mỗi câu chỉ có **một** nghĩa.
+
+**▸ BIÊN DỊCH VÀ THÔNG DỊCH**
+
+![Biên dịch cả chương trình trước, thông dịch đọc tới đâu chạy tới đó](/content/MAT2505/C1/bien-dich-thong-dich.svg)
+
+Java dùng cả hai: dịch ra **bytecode**, rồi máy ảo chạy bytecode đó. Xem [Java chạy thế nào](/subjects/mat2505-lap-trinh-co-ban/chuong-1-lam-quen-voi-java/2-java-chay-the-nao).
+
+**▸ ⚠️ LƯU Ý**
+
+- Phần lớn lỗi nằm ở bước thiết kế. Nghĩ ra giấy trước rồi hãy gõ.
+- Chương trình chạy được chưa chắc đã đúng. Phải thử với dữ liệu biết trước kết quả.

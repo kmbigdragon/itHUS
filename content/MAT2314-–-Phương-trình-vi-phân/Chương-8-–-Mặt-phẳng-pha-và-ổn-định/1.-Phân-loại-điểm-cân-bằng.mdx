@@ -1,0 +1,92 @@
+---
+title: "1. Phân loại điểm cân bằng"
+author: "Trần Đăng Quang Minh"
+description: "Quỹ đạo trong mặt phẳng pha, sáu kiểu chân dung pha của hệ tuyến tính hai chiều, đọc kiểu từ trị riêng hoặc từ vết và định thức."
+---
+
+**▸ KHÁI NIỆM**
+
+Hệ **tự trị** $x' = P(x, y)$, $y' = Q(x, y)$: vế phải không có $t$.
+
+- **Mặt phẳng pha:** mặt phẳng $(x, y)$.
+- **Quỹ đạo:** đường mà điểm $(x(t), y(t))$ vẽ ra khi $t$ chạy, có mũi tên chỉ chiều.
+- **Điểm cân bằng:** nơi $P = Q = 0$. Bắt đầu ở đó thì đứng yên.
+
+Hai quỹ đạo khác nhau không cắt nhau (khi $P, Q$ khả vi liên tục).
+
+**▸ SÁU KIỂU**
+
+$\mathbf{u}' = A\mathbf{u}$ với $A$ là ma trận $2 \times 2$, $\det A \ne 0$: gốc là điểm cân bằng duy nhất.
+
+![Trị riêng quyết định hình dáng](/content/MAT2314/C8/chan-dung.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trị riêng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kiểu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">thực, trái dấu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">yên ngựa</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">thực, khác nhau, cùng âm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nút hút</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">thực, khác nhau, cùng dương</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nút đẩy</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">phức, phần thực âm / dương</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xoắn ốc hút / đẩy</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">thuần ảo</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tâm</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">kép, thiếu vectơ riêng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nút suy biến</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">kép, đủ vectơ riêng ($A = \lambda E$)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nút sao, mọi quỹ đạo là tia thẳng</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ĐỌC TỪ VẾT VÀ ĐỊNH THỨC**
+
+<Formula title="Không cần tính trị riêng">
+
+$$
+\lambda^{2} - T\lambda + D = 0, \qquad T = a + d, \quad D = ad - bc, \quad \Delta = T^{2} - 4D
+$$
+
+</Formula>
+
+![Mỗi ma trận là một điểm trên hình này](/content/MAT2314/C8/vet-dinh-thuc.svg)
+
+- $D < 0$: yên ngựa.
+- $D > 0$, $\Delta > 0$: nút. $D > 0$, $\Delta < 0$: xoắn ốc, hoặc tâm nếu $T = 0$.
+- Dấu của $T$: âm là hút, dương là đẩy.
+
+**▸ CÁCH VẼ**
+
+- **Bước 1:** Tìm trị riêng, vectơ riêng. Vẽ các đường thẳng theo vectơ riêng thực.
+- **Bước 2:** Đặt mũi tên: $\lambda < 0$ đi vào, $\lambda > 0$ đi ra.
+- **Bước 3:** Nút: gần gốc quỹ đạo tiếp xúc với hướng của $|\lambda|$ **nhỏ hơn**, ra xa thì song song với hướng của $|\lambda|$ lớn hơn.
+- **Bước 4:** Xoắn ốc và tâm: tính vectơ vận tốc tại $(1, 0)$ là $(a, c)$. $c > 0$ thì quay **ngược** chiều kim đồng hồ.
+
+**Ví dụ:** $A = \begin{pmatrix} 0 & 1 \\ -4 & 0 \end{pmatrix}$: $T = 0$, $D = 4$: tâm. $c = -4 < 0$: quay thuận chiều kim đồng hồ. Quỹ đạo $4x^{2} + y^{2} = C$.
+
+**▸ ⚠️ LƯU Ý**
+
+- $D = 0$ thì có cả một đường thẳng điểm cân bằng, không thuộc bảng trên.
+- Quỹ đạo không cho biết **tốc độ**. Muốn biết phải vẽ $x(t), y(t)$.

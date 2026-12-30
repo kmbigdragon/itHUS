@@ -1,0 +1,50 @@
+---
+title: "6. Ví dụ đa thức bậc ba"
+author: "Trần Đăng Quang Minh"
+description: "Nhóm Galois và các trường con của trường phân rã của đa thức x mũ 3 trừ 2, trường con nào chuẩn tắc và vì sao."
+---
+
+**▸ BƯỚC 1 VÀ 2: TRƯỜNG VÀ NHÓM**
+
+$f = x^{3} - 2$, $K = \mathbb{Q}(\theta, \omega)$, bậc 6, $G = \langle\rho, \tau\rangle \cong S_{3}$ với
+
+$$
+\rho: \theta \mapsto \omega\theta, \ \omega \mapsto \omega \qquad\qquad \tau: \theta \mapsto \theta, \ \omega \mapsto \omega^{2}
+$$
+
+Quan hệ: $\rho^{3} = 1$, $\tau^{2} = 1$, $\tau\rho = \rho^{2}\tau$. Kiểm tra: $\tau\rho(\theta) = \tau(\omega\theta) = \omega^{2}\theta$, và $\rho^{2}\tau(\theta) = \rho^{2}(\theta) = \omega^{2}\theta$.
+
+**▸ BƯỚC 3: NHÓM CON**
+
+$S_{3}$ có 6 nhóm con: $\{1\}$, ba nhóm cấp 2, một nhóm cấp 3, và cả nhóm.
+
+**▸ BƯỚC 4: TRƯỜNG BẤT ĐỘNG**
+
+**Nhóm $\langle\rho\rangle$, cấp 3.** Trường bất động có bậc $6/3 = 2$. $\rho(\omega) = \omega$ nên đó là $\mathbb{Q}(\omega)$.
+
+**Nhóm $\langle\tau\rangle$, cấp 2.** Trường có bậc 3. $\tau(\theta) = \theta$ nên đó là $\mathbb{Q}(\theta)$.
+
+**Nhóm $\langle\rho^{2}\tau\rangle$, cấp 2.** $\rho^{2}\tau: \theta \mapsto \omega^{2}\theta$, $\omega \mapsto \omega^{2}$. Thử $\omega\theta$:
+
+$$
+\rho^{2}\tau(\omega\theta) = \omega^{2} \cdot \omega^{2}\theta = \omega^{4}\theta = \omega\theta
+$$
+
+Đứng yên. Vậy là $\mathbb{Q}(\omega\theta)$.
+
+**Nhóm $\langle\rho\tau\rangle$, cấp 2.** $\rho\tau(\omega^{2}\theta) = \omega^{4} \cdot \omega\theta = \omega^{2}\theta$. Vậy là $\mathbb{Q}(\omega^{2}\theta)$.
+
+**▸ BƯỚC 5: SƠ ĐỒ**
+
+![Hai sơ đồ, số trên cạnh là bậc và chỉ số](/content/MAT3347/C4/dan-bac-ba.svg)
+
+**▸ CHUẨN TẮC**
+
+- $\langle\rho\rangle = A_{3}$ có chỉ số 2 nên chuẩn tắc. Vậy $\mathbb{Q}(\omega)/\mathbb{Q}$ Galois, nhóm $S_{3}/A_{3} \cong C_{2}$.
+- Ba nhóm cấp 2 liên hợp với nhau: $\rho\langle\tau\rangle\rho^{-1} = \langle\rho\tau\rho^{-1}\rangle = \langle\rho^{2}\tau\rangle$. Không chuẩn tắc, nên $\mathbb{Q}(\theta)/\mathbb{Q}$ không Galois.
+- Ba trường $\mathbb{Q}(\theta), \mathbb{Q}(\omega\theta), \mathbb{Q}(\omega^{2}\theta)$ cũng liên hợp: $\rho$ đưa trường này sang trường kia.
+
+**▸ ⚠️ LƯU Ý**
+
+- Ứng với $\mathbb{Q}(\omega\theta)$ là $\langle\rho^{2}\tau\rangle$ chứ **không** phải $\langle\rho\tau\rangle$. Luôn thay số vào kiểm tra.
+- $\mathbb{Q}(\omega) = \mathbb{Q}(\sqrt{-3})$. Biệt thức của $x^{3} - 2$ là $-108 = -3 \cdot 6^{2}$, căn của nó sinh ra đúng trường này.

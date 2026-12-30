@@ -1,0 +1,130 @@
+---
+title: "2. Phân trang"
+author: "Trần Đăng Quang Minh"
+description: "Chia bộ nhớ thành các trang bằng nhau, tách địa chỉ thành số trang và độ dời, phân mảnh trong và phân mảnh ngoài."
+---
+
+**▸ Ý TƯỞNG**
+
+Chia bộ nhớ thành các **trang** có kích thước bằng nhau, thường là 4 KB. Cấp phát theo trang, không cấp lẻ từng byte.
+
+- Trang trong bộ nhớ thật còn gọi là **khung trang** (page frame).
+- Một tiến trình nhận nhiều trang, các trang này **không cần nằm liền nhau**.
+
+**▸ TÁCH ĐỊA CHỈ**
+
+<Formula title="Số trang và độ dời với trang P byte">
+
+$$
+page = \left\lfloor \frac{A}{P} \right\rfloor, \qquad offset = A \bmod P
+$$
+
+</Formula>
+
+Với $P = 2^{k}$, chỉ cần cắt dãy bit: $k$ bit thấp là độ dời, các bit còn lại là số trang. Trang 4 KB = $2^{12}$ byte thì độ dời dài 12 bit.
+
+![Tách địa chỉ 8196 thành trang 2 và độ dời 4](/content/MAT3366/C3/chia-trang.svg)
+
+Ví dụ: địa chỉ `20500`.
+
+- **Bước 1:** $20500 / 4096 = 5.004\dots$, số trang là 5.
+- **Bước 2:** $20500 - 5 \times 4096 = 20$, độ dời là 20.
+
+**▸ HAI LOẠI PHÂN MẢNH**
+
+![Phân mảnh ngoài, dồn bộ nhớ và phân mảnh trong](/content/MAT3366/C3/phan-manh.svg)
+
+- **Phân mảnh ngoài**: tổng chỗ trống đủ nhưng nằm rải rác thành nhiều mảnh nhỏ. Gặp khi cấp phát các vùng dài ngắn khác nhau.
+- **Phân mảnh trong**: cấp nhiều hơn cần, phần thừa bên trong trang cuối bị bỏ phí.
+
+Phân trang **hết phân mảnh ngoài** nhưng có phân mảnh trong, trung bình nửa trang cho mỗi vùng.
+
+**▸ CHỌN KÍCH THƯỚC TRANG**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trang nhỏ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trang lớn</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phần thừa ở trang cuối</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ít</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhiều</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Số trang phải quản lý</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhiều, bảng lớn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ít</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đọc từ đĩa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhiều lần, mỗi lần ít</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ít lần, mỗi lần nhiều</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Với tiến trình dài trung bình $s$ byte, mỗi mục của bảng trang tốn $e$ byte, chi phí là
+
+$$
+f(P) = \frac{s \cdot e}{P} + \frac{P}{2}
+$$
+
+Lấy đạo hàm bằng 0 được kích thước tốt nhất:
+
+<Formula title="Kích thước trang tối ưu">
+
+$$
+P = \sqrt{2 \cdot s \cdot e}
+$$
+
+</Formula>
+
+Với $s = 1$ MB, $e = 8$ byte: $P = \sqrt{2 \cdot 2^{20} \cdot 2^{3}} = 2^{12}$ byte = 4 KB.
+
+**▸ SO SÁNH VỚI PHÂN ĐOẠN**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phân đoạn</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phân trang</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Kích thước</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khác nhau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bằng nhau</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Lập trình viên có thấy không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phân mảnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ngoài</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trong</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Địa chỉ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hai phần: đoạn và độ dời</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một số, máy tự tách</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Kích thước trang luôn là lũy thừa của 2 để tách bằng cách cắt bit, không phải chia.
+- Xem kích thước trang trên Linux bằng lệnh `getconf PAGESIZE`.

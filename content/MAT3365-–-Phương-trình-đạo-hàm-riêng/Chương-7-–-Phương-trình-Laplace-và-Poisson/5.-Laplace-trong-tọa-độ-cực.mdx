@@ -1,0 +1,74 @@
+---
+title: "5. Laplace trong tọa độ cực"
+author: "Trần Đăng Quang Minh"
+description: "Tách biến theo bán kính và góc, danh sách số hạng, chọn số hạng nào giữ lại theo từng miền."
+---
+
+**▸ TÁCH BIẾN**
+
+$v(r, \theta) = R(r)\Phi(\theta)$ trong $v_{rr} + \dfrac{1}{r}v_{r} + \dfrac{1}{r^{2}}v_{\theta\theta} = 0$:
+
+$$
+\frac{r^{2}R'' + rR'}{R} = -\frac{\Phi''}{\Phi} = \lambda
+$$
+
+- **Góc:** $\Phi'' + \lambda\Phi = 0$. Miền có đủ vòng: $\Phi$ chu kỳ $2\pi$, $\lambda = n^{2}$.
+- **Bán kính:** $r^{2}R'' + rR' - \lambda R = 0$: phương trình Euler, $r^{\pm\sqrt{\lambda}}$, hoặc $1, \ln r$ khi $\lambda = 0$.
+
+<Formula title="Nghiệm tổng quát trên miền đủ vòng">
+
+$$
+v = a_{0} + b_{0}\ln r + \sum_{n=1}^{\infty}\left[(a_{n}r^{n} + b_{n}r^{-n})\cos n\theta + (c_{n}r^{n} + d_{n}r^{-n})\sin n\theta\right]
+$$
+
+</Formula>
+
+**▸ GIỮ LẠI SỐ HẠNG NÀO**
+
+![Bỏ số hạng nào vô hạn trong miền](/content/MAT3365/C7/mien-cuc.svg)
+
+<Formula title="Theo miền">
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Miền</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bỏ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Còn</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$r < R$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\ln r$, $r^{-n}$ (vô hạn tại gốc)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$, $r^{n}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$r > R$, $u$ bị chặn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\ln r$, $r^{n}$ (vô hạn ở xa)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$, $r^{-n}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a < r < b$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không bỏ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đủ cả bốn</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</Formula>
+
+Miền có hai cạnh thẳng $\theta = 0$, $\theta = \alpha$: điều kiện trên hai cạnh cho bài toán Sturm Liouville trên $(0, \alpha)$, trị riêng $\left(\dfrac{n\pi}{\alpha}\right)^{2}$ hoặc $\left(\dfrac{(n + 1/2)\pi}{\alpha}\right)^{2}$.
+
+**▸ ĐỔI ĐIỀU KIỆN BIÊN**
+
+- Trên cung tròn: $\partial_{\nu}u = v_{r}$ ở mép ngoài, $-v_{r}$ ở mép trong.
+- Trên cạnh thẳng: $\partial_{\nu}u = \pm\dfrac{1}{r}v_{\theta}$. Bằng 0 thì $v_{\theta} = 0$.
+- $x = r\cos\theta$, $y = r\sin\theta$. Trên $r = 2$: $x^{2} = 4\cos^{2}\theta = 2 + 2\cos 2\theta$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Khi $\lambda = 0$ phải có $\ln r$. Trong vành khăn hay bị quên.
+- Tích phân lấy hệ số trên đủ vòng có $\dfrac{1}{\pi}$, riêng $a_{0}$ có $\dfrac{1}{2\pi}$. Trên $(0, \alpha)$ là $\dfrac{2}{\alpha}$ và $\dfrac{1}{\alpha}$.

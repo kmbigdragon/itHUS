@@ -1,0 +1,156 @@
+---
+title: "2. Phát hiện và khôi phục"
+author: "Trần Đăng Quang Minh"
+description: "Tìm chu trình trong đồ thị tài nguyên bằng DFS, phát hiện bế tắc khi mỗi loại có nhiều tài nguyên và ba cách khôi phục."
+---
+
+**▸ MỖI LOẠI CÓ MỘT TÀI NGUYÊN**
+
+Có chu trình trong đồ thị thì có bế tắc. Tìm chu trình bằng duyệt theo chiều sâu (DFS):
+
+- **Bước 1:** Chọn một đỉnh chưa thăm, đánh dấu **đang thăm**, thêm vào đường đi.
+- **Bước 2:** Đi theo từng cung ra.
+- **Bước 3:** Gặp đỉnh **đang thăm**: có chu trình, đó là đoạn cuối của đường đi.
+- **Bước 4:** Hết cung thì đánh dấu **đã xong**, lùi lại.
+- **Bước 5:** Mọi đỉnh đều xong mà không gặp chu trình thì không có bế tắc.
+
+**▸ VÍ DỤ**
+
+- A giữ R, xin S.
+- B giữ S, xin T.
+- C giữ T, xin R.
+- D giữ U, xin T.
+
+![Chu trình qua A, B, C còn D đứng ngoài](/content/MAT3366/C8/phat-hien.svg)
+
+Bắt đầu từ R: R → A → S → B → T → C → R. Gặp lại R nên có chu trình. A, B, C bế tắc. D không nằm trong chu trình nhưng chờ T nên cũng không chạy được.
+
+```c title="cycle.c"
+#include <stdio.h>
+#define V 4
+
+// đỉnh 0: A, 1: B là tiến trình; 2: R, 3: S là tài nguyên
+const char *name = "ABRS";
+int edge[V][V];
+int color[V];                                   // 0 chưa thăm, 1 đang thăm, 2 xong
+int path[V], len = 0;                           // các đỉnh đang thăm, theo thứ tự
+
+int dfs(int u) {
+    color[u] = 1;
+    path[len++] = u;
+    for (int v = 0; v < V; v++) {
+        if (!edge[u][v]) continue;
+        if (color[v] == 1) {                    // gặp lại đỉnh đang thăm
+            int i = 0;
+            while (path[i] != v) i++;
+            for (; i < len; i++) printf("%c -> ", name[path[i]]);
+            printf("%c\n", name[v]);
+            return 1;
+        }
+        if (color[v] == 0 && dfs(v)) return 1;
+    }
+    color[u] = 2;
+    len--;
+    return 0;
+}
+
+int deadlock(void) {
+    len = 0;
+    for (int u = 0; u < V; u++) color[u] = 0;
+    for (int u = 0; u < V; u++)
+        if (color[u] == 0 && dfs(u)) return 1;
+    return 0;
+}
+
+int main(void) {
+    edge[2][0] = 1;                             // R đang cấp cho A
+    edge[3][1] = 1;                             // S đang cấp cho B
+    edge[0][3] = 1;                             // A xin S
+    printf("bế tắc: %d\n", deadlock());
+    edge[1][2] = 1;                             // B xin R
+    printf("bế tắc: %d\n", deadlock());
+    return 0;
+}
+```
+```output
+bế tắc: 0
+A -> S -> B -> R -> A
+bế tắc: 1
+```
+
+**▸ MỖI LOẠI CÓ NHIỀU TÀI NGUYÊN**
+
+Dùng ma trận:
+
+- $E$: tổng số tài nguyên mỗi loại.
+- $A$: số đang rỗi.
+- $C$: ma trận đã cấp, hàng $i$ là của tiến trình $i$.
+- $R$: ma trận đang xin.
+
+<Formula title="Tổng tài nguyên không đổi">
+
+$$
+\sum_{i=1}^{n} C_{ij} + A_{j} = E_{j}
+$$
+
+</Formula>
+
+Thuật toán:
+
+- **Bước 1:** Tìm tiến trình chưa đánh dấu có hàng $R_{i} \le A$ (mọi thành phần đều nhỏ hơn hoặc bằng).
+- **Bước 2:** Có thì coi như nó chạy xong: $A = A + C_{i}$, đánh dấu, quay lại bước 1.
+- **Bước 3:** Không có thì dừng. Tiến trình nào chưa đánh dấu là bế tắc.
+
+Ví dụ $E = (4, 2, 3, 1)$, $A = (2, 1, 0, 0)$:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tiến trình</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đã cấp $C$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đang xin $R$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0 0 1 0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2 0 0 1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2 0 0 1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1 0 1 0</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0 1 2 0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2 1 0 0</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+- Tiến trình 3 xin $(2,1,0,0) \le A$. Xong, $A = (2, 2, 2, 0)$.
+- Tiến trình 2 xin $(1,0,1,0) \le A$. Xong, $A = (4, 2, 2, 1)$.
+- Tiến trình 1 xin $(2,0,0,1) \le A$. Xong.
+- Mọi tiến trình đều xong: **không bế tắc**.
+
+Nếu tiến trình 3 xin thêm một đơn vị loại 4 thì cả ba đều bị kẹt.
+
+**▸ KHI NÀO KIỂM TRA**
+
+- Mỗi lần có yêu cầu mới: phát hiện sớm, tốn CPU.
+- Mỗi $k$ phút, hoặc khi CPU rảnh bất thường: bế tắc thì ít tiến trình chạy được.
+
+**▸ BA CÁCH KHÔI PHỤC**
+
+- **Lấy lại tài nguyên**: tạm lấy của một tiến trình đưa cho tiến trình khác. Thường khó hoặc không làm được.
+- **Quay lui**: định kỳ ghi lại trạng thái tiến trình ra tệp. Khi bế tắc thì đưa một tiến trình về trạng thái cũ, trước lúc nó xin tài nguyên.
+- **Dừng tiến trình**: đơn giản nhất. Chọn tiến trình chạy lại từ đầu được mà không hại gì. Dịch lại một chương trình thì được, trừ tiền hai lần thì không.
+
+**▸ ⚠️ LƯU Ý**
+
+- Thuật toán giả thiết lạc quan: tiến trình được cấp đủ thì sẽ chạy xong và trả hết.
+- Dừng một tiến trình có thể chưa đủ. Phải chạy lại thuật toán phát hiện.

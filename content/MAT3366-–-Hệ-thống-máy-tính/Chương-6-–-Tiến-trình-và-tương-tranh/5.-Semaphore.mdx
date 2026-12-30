@@ -1,0 +1,117 @@
+---
+title: "5. Semaphore"
+author: "Trần Đăng Quang Minh"
+description: "Semaphore với hai thao tác down và up, dùng để loại trừ lẫn nhau và để đồng bộ thứ tự, cách cài đặt không phải chờ bận."
+---
+
+**▸ MẤT TÍN HIỆU ĐÁNH THỨC**
+
+Cách đơn giản: chờ thì gọi `sleep()`, xong thì gọi `wakeup(p)`. Cách này có lỗi: nếu tín hiệu đánh thức tới **trước** khi tiến trình kịp ngủ thì tín hiệu mất.
+
+![Người tiêu dùng ngủ mãi vì tín hiệu tới quá sớm](/content/MAT3366/C6/mat-tin-hieu.svg)
+
+Cần một thứ **nhớ** được số tín hiệu đã gửi.
+
+**▸ SEMAPHORE LÀ GÌ**
+
+Edsger Dijkstra đưa ra đầu những năm 1960. **Semaphore** là một số nguyên không âm, chỉ dùng qua hai thao tác:
+
+**down(s)** (còn gọi là P, wait):
+
+- $s > 0$: giảm $s$ đi 1, đi tiếp.
+- $s = 0$: đi ngủ, xếp vào hàng đợi của $s$.
+
+**up(s)** (còn gọi là V, post):
+
+- Có tiến trình đang ngủ ở $s$: đánh thức một, $s$ **vẫn bằng 0**.
+- Không có ai ngủ: tăng $s$ lên 1.
+
+Mỗi thao tác là một bước không chia được.
+
+![Semaphore khởi tạo bằng 2 qua bảy thao tác](/content/MAT3366/C6/semaphore.svg)
+
+**▸ HAI CÁCH DÙNG**
+
+**1. Loại trừ lẫn nhau.** Khởi tạo bằng 1, gọi là **mutex**.
+
+```c
+down(&mutex);
+critical_region();
+up(&mutex);
+```
+
+```c title="sem_count.c"
+#include <pthread.h>
+#include <semaphore.h>
+#include <stdio.h>
+#define LOOP 1000000
+
+sem_t mutex;
+int count = 0;
+
+void *work(void *arg) {
+    (void) arg;
+    for (int i = 0; i < LOOP; i++) {
+        sem_wait(&mutex);                       // down
+        count++;
+        sem_post(&mutex);                       // up
+    }
+    return NULL;
+}
+
+int main(void) {
+    pthread_t a, b;
+    sem_init(&mutex, 0, 1);                     // dùng giữa các luồng, giá trị đầu 1
+    pthread_create(&a, NULL, work, NULL);
+    pthread_create(&b, NULL, work, NULL);
+    pthread_join(a, NULL);
+    pthread_join(b, NULL);
+    printf("count = %d\n", count);
+    sem_destroy(&mutex);
+    return 0;
+}
+```
+```output
+count = 2000000
+```
+
+**2. Đồng bộ thứ tự.** Muốn việc B chỉ làm sau việc A: khởi tạo `s = 0`.
+
+```c
+// tiến trình 1          // tiến trình 2
+viec_A();                down(&s);
+up(&s);                  viec_B();
+```
+
+Dù tiến trình 2 chạy trước, nó cũng phải ngủ ở `down` tới khi A xong.
+
+**▸ CÀI ĐẶT**
+
+```text
+down(s):                            up(s):
+    khóa ngắn (TSL)                     khóa ngắn (TSL)
+    nếu s > 0: s = s - 1                nếu hàng đợi rỗng: s = s + 1
+    nếu s = 0: vào hàng đợi, ngủ        ngược lại: đánh thức một tiến trình
+    mở khóa                             mở khóa
+```
+
+Vẫn dùng TSL, nhưng chỉ chờ bận vài lệnh máy, không phải chờ cả miền găng.
+
+**▸ MUTEX TRONG PTHREAD**
+
+Khi chỉ cần loại trừ lẫn nhau thì dùng `pthread_mutex_t` gọn hơn:
+
+```c
+pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;
+pthread_mutex_lock(&m);
+count++;
+pthread_mutex_unlock(&m);
+```
+
+Khác nhau: mutex phải được mở bởi đúng luồng đã khóa. Semaphore thì luồng nào gọi `up` cũng được.
+
+**▸ ⚠️ LƯU Ý**
+
+- Quên `up` thì mọi tiến trình khác ngủ mãi.
+- Gọi `down` hai lần liên tiếp trên cùng mutex thì tự khóa chính mình.
+- Giá trị khởi tạo quyết định ý nghĩa: 1 là khóa, 0 là chờ sự kiện, $n$ là đếm $n$ tài nguyên.

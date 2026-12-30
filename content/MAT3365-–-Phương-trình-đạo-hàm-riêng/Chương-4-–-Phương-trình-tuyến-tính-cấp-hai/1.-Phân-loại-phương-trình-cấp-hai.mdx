@@ -1,0 +1,119 @@
+---
+title: "1. Phân loại phương trình cấp hai"
+author: "Trần Đăng Quang Minh"
+description: "Biệt thức cho biết phương trình thuộc loại hyperbolic, parabolic hay elliptic, loại có thể thay đổi theo vùng."
+---
+
+**▸ DẠNG CHUNG**
+
+$$
+Au_{xx} + Bu_{xy} + Cu_{yy} + Du_{x} + Eu_{y} + Fu = G
+$$
+
+$A, B, \dots, G$ là hàm của $x, y$. Loại của phương trình chỉ do **ba hệ số đầu** quyết định.
+
+<Formula title="Phân loại">
+
+$$
+\Delta = B^{2} - 4AC
+$$
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\Delta$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Loại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phương trình mẫu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">dương</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hyperbolic</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sóng $u_{tt} = c^{2}u_{xx}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">bằng 0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">parabolic</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhiệt $u_{t} = Ku_{xx}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">âm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">elliptic</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Laplace $u_{xx} + u_{yy} = 0$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</Formula>
+
+![Loại phương trình cho biết có mấy họ đường đặc trưng thực](/content/MAT3365/C4/ba-loai.svg)
+
+**▸ ĐƯỜNG ĐẶC TRƯNG**
+
+<Formula title="Phương trình đặc trưng">
+
+$$
+A(dy)^{2} - B\,dx\,dy + C(dx)^{2} = 0 \quad \Leftrightarrow \quad \frac{dy}{dx} = \frac{B \pm \sqrt{\Delta}}{2A}
+$$
+
+</Formula>
+
+Chú ý dấu **trừ** trước $B$.
+
+**▸ VÍ DỤ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phương trình</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\Delta$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Loại</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{xx} + 4u_{xy} + 3u_{yy} = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$16 - 12 = 4$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hyperbolic</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{xx} + 6u_{xy} + 9u_{yy} = e^{x}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$36 - 36 = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">parabolic</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{xx} + 2u_{xy} + 5u_{yy} = u$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4 - 20 = -16$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">elliptic</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{xy} = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hyperbolic</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ LOẠI ĐỔI THEO VÙNG**
+
+$yu_{xx} + u_{yy} = 0$ (phương trình Tricomi): $\Delta = -4y$.
+
+![Nửa dưới có hai họ đặc trưng, nửa trên không có](/content/MAT3365/C4/tricomi.svg)
+
+Đặc trưng khi $y < 0$: $y(dy)^{2} + (dx)^{2} = 0$, $dx = \pm\sqrt{-y}\,dy$, $x \pm \dfrac{2}{3}(-y)^{3/2} = C$.
+
+$u_{xx} + 2xu_{xy} + yu_{yy} = 0$: $\Delta = 4(x^{2} - y)$. Hyperbolic dưới parabol $y = x^{2}$, elliptic phía trên.
+
+**▸ LOẠI KHÔNG ĐỔI KHI ĐỔI BIẾN**
+
+Đổi sang $\xi, \eta$ thì $\Delta' = \Delta\cdot J^{2}$ với $J = \xi_{x}\eta_{y} - \xi_{y}\eta_{x} \ne 0$. Dấu giữ nguyên.
+
+**▸ ⚠️ LƯU Ý**
+
+- Nếu viết phương trình là $Au_{xx} + \mathbf{2}Bu_{xy} + Cu_{yy}$ thì biệt thức là $B^{2} - AC$. Xem đề dùng cách nào.
+- $\Delta$ phụ thuộc $x, y$ thì phải kết luận **theo từng vùng**.

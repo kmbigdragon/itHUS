@@ -1,0 +1,63 @@
+---
+title: "8. Năng lượng và tính duy nhất trong không gian"
+author: "Trần Đăng Quang Minh"
+description: "Năng lượng bảo toàn, năng lượng trong nón ánh sáng không tăng, chứng minh nghiệm duy nhất."
+---
+
+**▸ NĂNG LƯỢNG**
+
+<Formula title="Định nghĩa và đạo hàm">
+
+$$
+E(t) = \frac{1}{2}\iiint_{\Omega}\left(u_{t}^{2} + c^{2}|\nabla u|^{2}\right)dX, \qquad E'(t) = c^{2}\iint_{\partial\Omega}u_{t}\,\partial_{\nu}u\,dS
+$$
+
+</Formula>
+
+**Tính đạo hàm:**
+
+- **Bước 1:** $E' = \displaystyle\iiint(u_{t}u_{tt} + c^{2}\nabla u\cdot\nabla u_{t})dX$.
+- **Bước 2:** Công thức Green: $\displaystyle\iiint\nabla u\cdot\nabla u_{t} = \iint_{\partial\Omega}u_{t}\partial_{\nu}u\,dS - \iiint u_{t}\Delta u$.
+- **Bước 3:** Còn lại $\displaystyle\iiint u_{t}(u_{tt} - c^{2}\Delta u)dX = 0$ và tích phân trên biên.
+
+Biên có $u = 0$ (suy ra $u_{t} = 0$) hoặc $\partial_{\nu}u = 0$: $E' = 0$, năng lượng **bảo toàn**.
+
+**▸ DUY NHẤT TRONG MIỀN BỊ CHẶN**
+
+- **Bước 1:** $w = u_{1} - u_{2}$ có phương trình thuần nhất, dữ kiện đầu 0, biên 0.
+- **Bước 2:** $E(t) = E(0) = 0$, nên $w_{t} = 0$, $\nabla w = 0$.
+- **Bước 3:** $w$ là hằng số, bằng 0 lúc đầu, vậy $w = 0$.
+
+**▸ NÓN ÁNH SÁNG**
+
+Cố định $(P, T)$. Xét hình cầu co dần $|X - P| < c(T - t)$.
+
+<Formula title="Năng lượng trong nón không tăng theo thời gian">
+
+$$
+e(t) = \frac{1}{2}\iiint_{|X - P| < c(T - t)}\left(u_{t}^{2} + c^{2}|\nabla u|^{2}\right)dX, \qquad e'(t) \le 0
+$$
+
+</Formula>
+
+**Lý do:** $e' = c^{2}\displaystyle\iint u_{t}\partial_{\nu}u\,dS - \frac{c}{2}\iint(u_{t}^{2} + c^{2}|\nabla u|^{2})dS$. Số hạng sau do bán kính co với vận tốc $c$. Theo bất đẳng thức $2pq \le p^{2} + q^{2}$:
+
+$$
+c^{2}|u_{t}\partial_{\nu}u| \le \frac{c}{2}\left(u_{t}^{2} + c^{2}|\nabla u|^{2}\right)
+$$
+
+nên $e' \le 0$.
+
+**Hệ quả:**
+
+- Dữ kiện bằng 0 trong hình cầu $|X - P| < cT$ thì $u = 0$ trong cả nón. Tín hiệu không đi nhanh hơn $c$.
+- Bài toán Cauchy trên cả không gian có duy nhất nghiệm, **không cần** điều kiện ở vô cùng.
+
+**▸ CÓ MA SÁT**
+
+$u_{tt} + ku_{t} = c^{2}\Delta u$, $k > 0$, biên bằng 0: $E' = -k\displaystyle\iiint u_{t}^{2}dX \le 0$. Năng lượng giảm, vẫn đủ để chứng minh duy nhất: $0 \le E(t) \le E(0) = 0$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Biên khác 0 nhưng không đổi theo $t$ thì $u_{t} = 0$ trên biên, năng lượng vẫn bảo toàn.
+- Từ $E = 0$ mới có $w$ **hằng số**. Phải dùng thêm dữ kiện đầu để kết luận $w = 0$.

@@ -1,0 +1,88 @@
+---
+title: "2. Quy tắc Bayes"
+author: "Trần Đăng Quang Minh"
+description: "Xác suất tiên nghiệm, quy tắc phân biệt làm tổn thất trung bình nhỏ nhất, trường hợp tổn thất bằng nhau và tỷ số hợp lý."
+---
+
+**▸ XÁC SUẤT TIÊN NGHIỆM**
+
+$\pi_{i}$ là xác suất một đối tượng bất kỳ thuộc nhóm $i$, trước khi đo. $\sum \pi_{i} = 1$. Thường ước lượng bằng tỷ lệ của nhóm trong dữ liệu.
+
+<Formula title="Tổn thất trung bình chung">
+
+$$
+L = \sum_{i=1}^{k} \pi_{i} L_{i} = \sum_{i=1}^{k} \sum_{j=1}^{k} \pi_{i}\, r_{ij}\, P_{i}(W_{j})
+$$
+
+</Formula>
+
+**Quy tắc Bayes** là quy tắc có $L$ nhỏ nhất.
+
+**▸ LỜI GIẢI**
+
+<Formula title="Điểm phân biệt">
+
+$$
+S_{j}(u) = -\sum_{i=1}^{k} \pi_{i}\, r_{ij}\, P_{i}(u)
+$$
+
+</Formula>
+
+**Xếp $u$ vào nhóm $j$ có $S_{j}(u)$ lớn nhất.** ($P_{i}(u)$ là mật độ của nhóm $i$ tại $u$.)
+
+**Vì sao:** $L = \sum_{j} \int_{W_{j}} \left[ \sum_{i} \pi_{i}r_{ij}P_{i}(u) \right] du = \sum_{j} \int_{W_{j}} [-S_{j}(u)]\,du$. Muốn tổng nhỏ nhất thì mỗi điểm $u$ phải được giao cho miền $j$ có $-S_{j}(u)$ nhỏ nhất.
+
+**▸ TỔN THẤT BẰNG NHAU**
+
+$r_{ij} = 1$ với $i \ne j$: $S_{j}(u) = -\sum_{i \ne j}\pi_{i}P_{i}(u) = \pi_{j}P_{j}(u) - const$.
+
+<Formula title="Quy tắc Bayes khi mọi sai lầm như nhau">
+
+$$
+\text{group } j: \quad \pi_{j}P_{j}(u) = \max_{i} \pi_{i}P_{i}(u)
+$$
+
+</Formula>
+
+Đây cũng là nhóm có **xác suất hậu nghiệm** lớn nhất:
+
+$$
+P(j \mid u) = \frac{\pi_{j}P_{j}(u)}{\sum_{i} \pi_{i}P_{i}(u)}
+$$
+
+**▸ HAI NHÓM**
+
+Xếp vào nhóm 1 khi
+
+<Formula title="Tỷ số hợp lý">
+
+$$
+\frac{P_{1}(u)}{P_{2}(u)} \ge \frac{r_{21}}{r_{12}} \cdot \frac{\pi_{2}}{\pi_{1}}
+$$
+
+</Formula>
+
+![Ngưỡng dời đi khi nhóm 1 đông hơn](/content/MAT3452/C8/tien-nghiem.svg)
+
+**Ví dụ:** nhóm 1 là $N(0, 1)$, nhóm 2 là $N(3, 1)$, $\pi_{1} = 0.8$, tổn thất bằng nhau.
+
+- **Bước 1:** $\dfrac{P_{1}(u)}{P_{2}(u)} = \exp\left\{ -\dfrac{u^{2}}{2} + \dfrac{(u - 3)^{2}}{2} \right\} = \exp(4.5 - 3u)$.
+- **Bước 2:** Điều kiện: $\exp(4.5 - 3u) \ge 0.2 / 0.8 = 0.25$.
+- **Bước 3:** $4.5 - 3u \ge -1.386$, nên $u \le 1.96$.
+
+So với ngưỡng 1.5 khi hai nhóm ngang nhau, nhóm đông hơn được thêm phần.
+
+**▸ VÍ DỤ: XÉT NGHIỆM BỆNH HIẾM**
+
+Bệnh chiếm 1%. Xét nghiệm dương tính với 95% người bệnh và 5% người khỏe. Một người dương tính, có bệnh không?
+
+- $\pi_{1}P_{1}(+) = 0.01 \times 0.95 = 0.0095$.
+- $\pi_{2}P_{2}(+) = 0.99 \times 0.05 = 0.0495$.
+- Xác suất có bệnh: $0.0095 / 0.059 = 16\%$.
+
+Tổn thất bằng nhau thì xếp vào nhóm **khỏe**. Nhưng bỏ sót bệnh nguy hiểm hơn: với $r_{12} = 10$, $r_{21} = 1$ (nhóm 1 là bệnh) thì $10 \times 0.0095 = 0.095 > 0.0495$, xếp vào nhóm **bệnh** để khám tiếp.
+
+**▸ ⚠️ LƯU Ý**
+
+- Bỏ qua $\pi_{i}$ là coi các nhóm đông như nhau. Kết quả sai hẳn khi có nhóm rất hiếm.
+- Quy tắc Bayes với mọi $\pi_{i} > 0$ là chấp nhận được.

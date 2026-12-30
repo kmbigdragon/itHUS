@@ -1,0 +1,116 @@
+---
+title: "1. Mô hình nhân tố"
+author: "Trần Đăng Quang Minh"
+description: "Mô hình nhân tố trực giao, hệ số tải, phần chung và phần riêng, liên hệ giữa ma trận hiệp phương sai và ma trận hệ số tải."
+---
+
+**▸ Ý TƯỞNG**
+
+Có những thứ không đo trực tiếp được: khả năng toán, sự hài lòng, sức khỏe chung. Ta chỉ đo được các biểu hiện của chúng: điểm từng môn, câu trả lời từng câu hỏi.
+
+**Phân tích nhân tố** giả thiết các biến quan sát tương quan với nhau vì cùng chịu ảnh hưởng của vài **nhân tố ẩn**.
+
+![Hai nhân tố ẩn sinh ra năm biến quan sát](/content/MAT3452/C6/mo-hinh.svg)
+
+**▸ MÔ HÌNH**
+
+<Formula title="Mô hình nhân tố trực giao">
+
+$$
+X - \mu = L F + \varepsilon
+$$
+
+</Formula>
+
+Viết ra từng dòng: $X_{i} - \mu_{i} = l_{i1}F_{1} + \dots + l_{im}F_{m} + \varepsilon_{i}$.
+
+- $F = (F_{1}, \dots, F_{m})^T$: **nhân tố chung**, không quan sát được, $m < n$.
+- $L = (l_{ij})$ cỡ $n \times m$: **ma trận hệ số tải**.
+- $\varepsilon_{i}$: **nhân tố riêng** của biến thứ $i$.
+
+Giả thiết:
+
+$$
+E F = 0, \quad D(F) = I, \quad E\varepsilon = 0, \quad D(\varepsilon) = \Psi = diag(\psi_{1}, \dots, \psi_{n}), \quad cov(\varepsilon, F) = 0
+$$
+
+**▸ HỆ QUẢ**
+
+<Formula title="Cấu trúc hiệp phương sai">
+
+$$
+\Sigma = L L^T + \Psi, \qquad cov(X, F) = L
+$$
+
+</Formula>
+
+Theo từng phần tử:
+
+- $\sigma_{ii} = l_{i1}^{2} + \dots + l_{im}^{2} + \psi_{i} = h_{i}^{2} + \psi_{i}$.
+- $\sigma_{ik} = l_{i1}l_{k1} + \dots + l_{im}l_{km}$ với $i \ne k$.
+- $l_{ij} = cov(X_{i}, F_{j})$.
+
+$h_{i}^{2}$ gọi là **phần chung**, $\psi_{i}$ gọi là **phần riêng** của biến thứ $i$.
+
+**Chứng minh:** $\Sigma = E(LF + \varepsilon)(LF + \varepsilon)^T = L\,E(FF^T)L^T + E(\varepsilon\varepsilon^T) = LL^T + \Psi$, các số hạng chéo bằng 0.
+
+**▸ VÍ DỤ**
+
+$$
+\Sigma = \begin{pmatrix} 19 & 30 & 2 & 12 \\ 30 & 57 & 5 & 23 \\ 2 & 5 & 38 & 47 \\ 12 & 23 & 47 & 68 \end{pmatrix}
+= \begin{pmatrix} 4 & 1 \\ 7 & 2 \\ -1 & 6 \\ 1 & 8 \end{pmatrix}
+\begin{pmatrix} 4 & 7 & -1 & 1 \\ 1 & 2 & 6 & 8 \end{pmatrix}
++ \begin{pmatrix} 2 & & & \\ & 4 & & \\ & & 1 & \\ & & & 3 \end{pmatrix}
+$$
+
+- $h_{1}^{2} = 4^{2} + 1^{2} = 17$, $\psi_{1} = 2$, và $17 + 2 = 19 = \sigma_{11}$.
+- $\sigma_{12} = 4 \cdot 7 + 1 \cdot 2 = 30$, đúng.
+- Phần chung của bốn biến: 17, 53, 37, 65.
+
+Thay cho 10 số trong $\Sigma$, mô hình dùng 8 hệ số tải và 4 phần riêng. Lợi ích rõ hơn khi có nhiều biến: 12 biến với 2 nhân tố chỉ cần 36 số thay cho 78 số.
+
+**▸ KHÁC GÌ THÀNH PHẦN CHÍNH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thành phần chính</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phân tích nhân tố</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hướng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$Y$ là tổ hợp của $X$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$X$ là tổ hợp của $F$ cộng sai số</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Mục đích</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giữ nhiều phương sai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giải thích **tương quan**</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mô hình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có, kiểm tra được</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Lời giải</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">duy nhất (trừ dấu)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">quay được</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ HAI KIỂU PHÂN TÍCH**
+
+- **Thăm dò**: chưa biết có mấy nhân tố, để dữ liệu gợi ý.
+- **Khẳng định**: đã có giả thuyết nhân tố nào ảnh hưởng biến nào, kiểm tra xem dữ liệu có hợp không.
+
+**▸ ⚠️ LƯU Ý**
+
+- Không phải $\Sigma$ nào cũng viết được dạng $LL^T + \Psi$ với $m$ nhỏ. Có khi tìm ra $\psi_{i} < 0$, vô lý.
+- $\Psi$ là ma trận **đường chéo**. Phần dư ngoài đường chéo không thuộc $\Psi$.

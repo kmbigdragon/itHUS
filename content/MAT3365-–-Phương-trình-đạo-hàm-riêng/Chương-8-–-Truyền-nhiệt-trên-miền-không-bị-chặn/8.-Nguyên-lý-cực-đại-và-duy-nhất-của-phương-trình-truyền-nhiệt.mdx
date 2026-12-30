@@ -1,0 +1,58 @@
+---
+title: "8. Nguyên lý cực đại và duy nhất của phương trình truyền nhiệt"
+author: "Trần Đăng Quang Minh"
+description: "Nhiệt độ lớn nhất nằm ở lúc đầu hoặc ở biên, chứng minh duy nhất bằng hai cách."
+---
+
+**▸ NGUYÊN LÝ CỰC ĐẠI**
+
+<Formula title="Trên thanh hữu hạn">
+
+$u_{t} = Ku_{xx}$ trong $0 < x < L$, $0 < t \le T$, $u$ liên tục trên hình chữ nhật đóng. Khi đó $u$ đạt lớn nhất và nhỏ nhất trên **biên parabolic**: đáy $t = 0$ và hai cạnh $x = 0$, $x = L$.
+
+</Formula>
+
+![Cạnh trên không thuộc biên parabolic](/content/MAT3365/C8/bien-parabolic.svg)
+
+**Ý nghĩa:** không có nguồn thì bên trong không thể nóng hơn mọi giá trị ban đầu và ở hai đầu.
+
+**Ví dụ:** $0 \le f \le 5$, hai đầu giữ ở 0 và 2 độ. Khi đó $0 \le u \le 5$ với mọi $x, t$.
+
+**▸ CHỨNG MINH**
+
+- **Bước 1:** Gọi $M$ là giá trị lớn nhất của $u$ trên biên parabolic. Với $\varepsilon > 0$ đặt $v = u + \varepsilon x^{2}$. Khi đó $v_{t} - Kv_{xx} = -2K\varepsilon < 0$.
+- **Bước 2:** Nếu $v$ đạt lớn nhất tại điểm không thuộc biên parabolic thì tại đó $v_{xx} \le 0$ và $v_{t} \ge 0$, nên $v_{t} - Kv_{xx} \ge 0$. Mâu thuẫn.
+- **Bước 3:** Vậy $u \le v \le M + \varepsilon L^{2}$. Cho $\varepsilon \to 0$: $u \le M$.
+- **Bước 4:** Áp dụng cho $-u$ để có nhỏ nhất.
+
+**▸ DUY NHẤT: CÁCH 1**
+
+Hiệu hai nghiệm bằng 0 trên biên parabolic, theo nguyên lý cực đại thì bằng 0 khắp nơi.
+
+**▸ DUY NHẤT: CÁCH 2, TÍCH PHÂN NĂNG LƯỢNG**
+
+<Formula title="Tích phân năng lượng cho nhiệt">
+
+$$
+I(t) = \int_{0}^{L}w^{2}(x, t)\,dx, \qquad I'(t) = 2K\left[ww_{x}\right]_{0}^{L} - 2K\int_{0}^{L}w_{x}^{2}\,dx
+$$
+
+</Formula>
+
+**Bài mẫu:** $u_{t} = 2u_{xx} - 4u$, $0 < x < 1$, $u(0, t) = u_{x}(1, t) = 0$, cho $u(x, 0)$.
+
+- **Bước 1:** $w = u_{1} - u_{2}$ thỏa $w_{t} = 2w_{xx} - 4w$, cùng biên, $w(x, 0) = 0$.
+- **Bước 2:** $I' = 2\displaystyle\int_{0}^{1}ww_{t} = 4\int_{0}^{1}ww_{xx} - 8\int_{0}^{1}w^{2} = 4[ww_{x}]_{0}^{1} - 4\int_{0}^{1}w_{x}^{2} - 8\int_{0}^{1}w^{2}$.
+- **Bước 3:** $w(0, t) = 0$ và $w_{x}(1, t) = 0$ nên $[ww_{x}]_{0}^{1} = 0$. Vậy $I' \le 0$.
+- **Bước 4:** $0 \le I(t) \le I(0) = 0$, nên $I = 0$, $w = 0$.
+
+Cách này dùng được cho Neumann và biên hỗn hợp, và cho miền nhiều chiều: thay $\displaystyle\int w_{x}^{2}$ bằng $\displaystyle\iint|\nabla w|^{2}$.
+
+**▸ TRÊN CẢ TRỤC**
+
+Phải hạn chế nghiệm **không tăng quá nhanh** ở vô cùng, ví dụ chỉ xét nghiệm bị chặn. Không có điều kiện này thì không duy nhất.
+
+**▸ ⚠️ LƯU Ý**
+
+- Năng lượng của nhiệt là $\displaystyle\int w^{2}$, của sóng là $\displaystyle\int(w_{t}^{2} + c^{2}w_{x}^{2})$. Đừng lẫn.
+- Nguyên lý cực đại dạng này cần phương trình thuần nhất. Có nguồn dương thì bên trong có thể nóng hơn.

@@ -1,0 +1,87 @@
+---
+title: "4. Thuật toán nhà băng một loại tài nguyên"
+author: "Trần Đăng Quang Minh"
+description: "Trạng thái an toàn và không an toàn, thuật toán nhà băng của Dijkstra với một loại tài nguyên, xét từng yêu cầu cấp phát."
+---
+
+**▸ CÂU CHUYỆN NHÀ BĂNG**
+
+Ông chủ nhà băng cho nhiều khách vay. Mỗi khách nói trước **hạn mức**: số tiền nhiều nhất sẽ cần. Khách vay dần từng ít một. Vay đủ hạn mức thì làm xong việc và trả lại **toàn bộ**.
+
+Nhà băng không đủ tiền cho mọi khách vay hết hạn mức cùng lúc. Trước mỗi lần cho vay phải nghĩ: cho xong thì còn cách nào để mọi khách đều xong việc không?
+
+- Khách là tiến trình, tiền là tài nguyên, ông chủ là hệ điều hành.
+
+**▸ TRẠNG THÁI AN TOÀN**
+
+**An toàn**: có một thứ tự chạy mà mọi tiến trình đều xong, **kể cả khi** tất cả cùng xin hết hạn mức ngay.
+
+![Bế tắc nằm trong vùng không an toàn](/content/MAT3366/C8/trang-thai-an-toan.svg)
+
+**▸ KIỂM TRA AN TOÀN**
+
+- **Bước 1:** Tìm tiến trình có $need_{i} = max_{i} - alloc_{i} \le free$.
+- **Bước 2:** Coi như nó chạy xong: $free = free + alloc_{i}$.
+- **Bước 3:** Lặp lại. Mọi tiến trình đều xong thì an toàn. Kẹt giữa chừng thì không an toàn.
+
+**▸ VÍ DỤ: TỔNG 10 ĐƠN VỊ**
+
+![Hàng trên an toàn, hàng dưới không an toàn](/content/MAT3366/C8/nha-bang-mot.svg)
+
+**Ban đầu:** A giữ 3 cần 9, B giữ 2 cần 4, C giữ 2 cần 7. Rỗi 3.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ai chạy được</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Rỗi sau khi xong</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">B cần thêm $4 - 2 = 2 \le 3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3 + 2 = 5$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">C cần thêm $7 - 2 = 5 \le 5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$5 + 2 = 7$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">A cần thêm $9 - 3 = 6 \le 7$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$7 + 3 = 10$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Thứ tự B → C → A. **An toàn.**
+
+**A xin thêm 1:** nếu cấp thì A giữ 4, rỗi 2.
+
+- B cần thêm 2: được. Xong, rỗi $2 + 2 = 4$.
+- A cần thêm 5, C cần thêm 5: chỉ có 4. **Kẹt.**
+
+Trạng thái mới **không an toàn** nên không cấp, dù đang rỗi 3 đơn vị.
+
+**▸ THUẬT TOÁN NHÀ BĂNG**
+
+Khi tiến trình $i$ xin $k$ đơn vị:
+
+- **Bước 1:** $k > need_{i}$: báo lỗi, xin quá hạn mức đã khai.
+- **Bước 2:** $k > free$: chờ.
+- **Bước 3:** Giả vờ cấp, kiểm tra trạng thái mới.
+- **Bước 4:** An toàn thì cấp thật. Không an toàn thì trả lại như cũ, bắt chờ.
+
+**▸ CHỌN TIẾN TRÌNH NÀO TRƯỚC**
+
+Nếu có nhiều tiến trình cùng đủ điều kiện ở bước tìm thì chọn ai cũng được. Tiến trình xong chỉ làm $free$ **tăng**, nên không làm mất cơ hội của ai.
+
+**▸ ⚠️ LƯU Ý**
+
+- Không an toàn **không có nghĩa** là đang bế tắc. Tiến trình có thể trả bớt giữa chừng hoặc không xin hết hạn mức.
+- Khác nhau với phát hiện bế tắc: phát hiện dùng số đang xin **bây giờ**, nhà băng dùng số có thể xin **nhiều nhất**.

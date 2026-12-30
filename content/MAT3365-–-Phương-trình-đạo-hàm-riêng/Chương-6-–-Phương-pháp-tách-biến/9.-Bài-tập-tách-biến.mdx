@@ -1,0 +1,61 @@
+---
+title: "9. Bài tập tách biến"
+author: "Trần Đăng Quang Minh"
+description: "Tám bài về dây rung, thanh nóng, nguồn ngoài, khử biên và số hạng ma sát, có lời giải."
+---
+
+**▸ ĐỀ BÀI**
+
+- **Bài 1:** $u_{tt} = u_{xx}$ trên $(0, 1)$, hai đầu cố định, $f = \sin\pi x$, $g = \sin^{3}\pi x$.
+- **Bài 2:** $u_{tt} = u_{xx}$ trên $(0, 1)$, hai đầu tự do, $f = 0$, $g = \cos^{2}\pi x$.
+- **Bài 3:** $u_{t} = u_{xx}$ trên $(0, \pi)$, hai đầu bằng 0, $f = x(\pi - x)$. Ước lượng $u\!\left(\dfrac{\pi}{2}, 1\right)$.
+- **Bài 4:** $u_{t} = u_{xx} + t(1 + \cos x)$ trên $(0, \pi)$, hai đầu cách nhiệt, $f = 0$.
+- **Bài 5:** $u_{t} = u_{xx} + 2$ trên $(0, 1)$, hai đầu bằng 0, $f = 0$.
+- **Bài 6:** $u_{t} = u_{xx}$ trên $(0, 1)$, $u_{x}(0, t) = 0$, $u_{x}(1, t) = 1$, $f = 0$.
+- **Bài 7:** $u_{tt} = u_{xx}$ trên $(0, \pi)$, $u(0, t) = 0$, $u(\pi, t) = \pi$, $f = x + \sin 2x$, $g = \sin x$.
+- **Bài 8:** $u_{tt} = u_{xx}$ trên $(0, \pi)$, $u(0, t) = u_{x}(\pi, t) = 0$, $f = \sin\dfrac{x}{2}$, $g = \sin\dfrac{3x}{2}$. Tìm chu kỳ.
+
+**▸ LỜI GIẢI**
+
+**Bài 1.** $\sin^{3}\pi x = \dfrac{3\sin\pi x - \sin 3\pi x}{4}$. $\pi b_{1} = \dfrac{3}{4}$, $3\pi b_{3} = -\dfrac{1}{4}$.
+
+$$
+u = \left(\cos\pi t + \frac{3}{4\pi}\sin\pi t\right)\sin\pi x - \frac{1}{12\pi}\sin 3\pi t\,\sin 3\pi x
+$$
+
+**Bài 2.** $\cos^{2}\pi x = \dfrac{1}{2} + \dfrac{1}{2}\cos 2\pi x$. $b_{0} = \dfrac{1}{2}$, $2\pi b_{2} = \dfrac{1}{2}$.
+
+$$
+u = \frac{t}{2} + \frac{1}{4\pi}\sin 2\pi t\,\cos 2\pi x
+$$
+
+Dây trôi lên mãi vì vận tốc trung bình ban đầu khác 0.
+
+**Bài 3.** $u = \dfrac{8}{\pi}\displaystyle\sum_{n = 1, 3, \dots}\dfrac{e^{-n^{2}t}}{n^{3}}\sin nx$. Tại $x = \dfrac{\pi}{2}$, $t = 1$: $\dfrac{8}{\pi}e^{-1} \approx 0.937$. Số hạng sau cỡ $\dfrac{8}{27\pi}e^{-9} \approx 10^{-5}$, bỏ qua.
+
+**Bài 4.** $T_{0}' = t$, $T_{1}' + T_{1} = t$. $u = \dfrac{t^{2}}{2} + (t - 1 + e^{-t})\cos x$.
+
+**Bài 5.** $w = x(1 - x)$, $v(x, 0) = -x(1 - x)$.
+
+$$
+u = x(1 - x) - \sum_{n = 1, 3, \dots}\frac{8}{n^{3}\pi^{3}}e^{-n^{2}\pi^{2}t}\sin n\pi x
+$$
+
+**Bài 6.** $w = \dfrac{x^{2}}{2}$. $v_{t} = v_{xx} + 1$, $v(x, 0) = -\dfrac{x^{2}}{2}$, biên cách nhiệt.
+
+- $T_{0}' = 1$, $T_{0}(0) = -\dfrac{1}{6}$. $T_{n}(0) = -\displaystyle\int_{0}^{1}x^{2}\cos n\pi x\,dx = -\dfrac{2(-1)^{n}}{n^{2}\pi^{2}}$.
+
+$$
+u = t + \frac{x^{2}}{2} - \frac{1}{6} - \sum_{n=1}^{\infty}\frac{2(-1)^{n}}{n^{2}\pi^{2}}e^{-n^{2}\pi^{2}t}\cos n\pi x
+$$
+
+Nhiệt bơm vào đều ở đầu $x = 1$ nên nhiệt độ trung bình bằng đúng $t$.
+
+**Bài 7.** $w = x$. $v(x, 0) = \sin 2x$, $v_{t}(x, 0) = \sin x$. $u = x + \cos 2t\sin 2x + \sin t\sin x$.
+
+**Bài 8.** $X_{n} = \sin\left(n + \dfrac{1}{2}\right)x$. $u = \cos\dfrac{t}{2}\sin\dfrac{x}{2} + \dfrac{2}{3}\sin\dfrac{3t}{2}\sin\dfrac{3x}{2}$. Chu kỳ $4\pi = \dfrac{4L}{c}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Bài 6: hai đầu Neumann không cân bằng thì **không** có trạng thái dừng, $u$ tăng mãi.
+- Trước khi tính tích phân, nhìn xem $f$ có sẵn là hàm riêng không.

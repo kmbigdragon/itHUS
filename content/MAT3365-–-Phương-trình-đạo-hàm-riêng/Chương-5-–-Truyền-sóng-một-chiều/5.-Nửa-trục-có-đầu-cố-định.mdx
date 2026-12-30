@@ -1,0 +1,86 @@
+---
+title: "5. Nửa trục có đầu cố định"
+author: "Trần Đăng Quang Minh"
+description: "Thác triển lẻ dữ kiện ban đầu để đưa về cả trục, sóng dội lại bị lật ngược, công thức khi x nhỏ hơn ct."
+---
+
+**▸ Ý TƯỞNG**
+
+$u_{tt} = c^{2}u_{xx}$, $x > 0$, $u(0, t) = 0$. Công thức D'Alembert cần $f(x - ct)$, mà $x - ct$ có thể âm, ở đó chưa có $f$. Ta **tự thêm** dữ kiện cho $x < 0$ sao cho điều kiện biên tự đúng.
+
+Nếu $f^{*}, g^{*}$ là hàm **lẻ** thì $u(0, t) = \dfrac{f^{*}(-ct) + f^{*}(ct)}{2} + \dfrac{1}{2c}\displaystyle\int_{-ct}^{ct}g^{*} = 0$.
+
+<Formula title="Đầu cố định: thác triển lẻ">
+
+$$
+f^{*}(x) = \begin{cases} f(x), & x > 0 \\ -f(-x), & x < 0 \end{cases}
+$$
+
+tương tự cho $g^{*}$, rồi dùng D'Alembert. Viết theo $f, g$ ban đầu:
+
+- $x > ct$: như trên cả trục.
+- $0 < x < ct$:
+
+$$
+u = \frac{f(x + ct) - f(ct - x)}{2} + \frac{1}{2c}\int_{ct - x}^{ct + x}g(s)\,ds
+$$
+
+</Formula>
+
+![Sóng lùi tới đầu dây rồi quay lại, lật xuống dưới](/content/MAT3365/C5/dau-co-dinh.svg)
+
+**▸ CÁC BƯỚC**
+
+- **Bước 1:** Thác triển lẻ $f$, $g$. Vẽ đồ thị $f^{*}$, $g^{*}$.
+- **Bước 2:** Tính $\displaystyle\int_{0}^{x}g^{*}$ (là hàm **chẵn**).
+- **Bước 3:** Viết sóng tiến $F$, sóng lùi $G$.
+- **Bước 4:** Dời $F$ sang phải $ct$, $G$ sang trái $ct$, cộng lại, chỉ giữ $x > 0$.
+
+**▸ VÍ DỤ**
+
+$u_{tt} = 4u_{xx}$, $u(0, t) = 0$, $u(x, 0) = 1 - x^{2}$ khi $0 < x < 1$, $0$ khi $x > 1$, $u_{t}(x, 0) = 0$.
+
+- **Bước 1:** $f^{*}(x) = 1 - x^{2}$ khi $0 < x < 1$, $-(1 - x^{2})$ khi $-1 < x < 0$, ngoài ra 0.
+- **Bước 3:** $F = G = \dfrac{f^{*}}{2}$.
+- **Bước 4:**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thời điểm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khoảng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$u(x, t)$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$t = \dfrac{1}{2}$, $ct = 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0 < x < 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-\dfrac{1}{2}[1 - (x - 1)^{2}]$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1 < x < 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{1}{2}[1 - (x - 1)^{2}]$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$t = 1$, $ct = 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1 < x < 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-\dfrac{1}{2}[1 - (x - 2)^{2}]$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2 < x < 3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{1}{2}[1 - (x - 2)^{2}]$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Từ $t = \dfrac{1}{2}$ trở đi, dây có một phần nhô lên đi trước và một phần lõm xuống đi sau, cùng chạy sang phải với vận tốc 2.
+
+**▸ ⚠️ LƯU Ý**
+
+- Không thác triển mà cứ thay $x - ct$ âm vào $f$ là **sai**, dù công thức nhìn vẫn đẹp.
+- Khi $0 < x < ct$, cận dưới của tích phân là $ct - x$ (số dương).

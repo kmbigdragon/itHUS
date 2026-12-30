@@ -1,0 +1,97 @@
+---
+title: "9. Dao động và cộng hưởng"
+author: "Trần Đăng Quang Minh"
+description: "Lò xo có ma sát, bốn chế độ dao động, lực tuần hoàn từ ngoài, cộng hưởng và mạch điện RLC có cùng phương trình."
+---
+
+**▸ PHƯƠNG TRÌNH LÒ XO**
+
+Vật khối lượng $m$, độ cứng $k$, ma sát $c$, lực ngoài $F(t)$:
+
+$$
+mx'' + cx' + kx = F(t)
+$$
+
+Chia cho $m$, đặt $\omega_{0} = \sqrt{k/m}$, $\gamma = \dfrac{c}{2m}$:
+
+<Formula title="Dạng chuẩn">
+
+$$
+x'' + 2\gamma x' + \omega_{0}^{2}x = f(t), \qquad \lambda = -\gamma \pm \sqrt{\gamma^{2} - \omega_{0}^{2}}
+$$
+
+</Formula>
+
+**▸ KHÔNG CÓ LỰC NGOÀI**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chế độ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Điều kiện</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghiệm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Điều hòa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\gamma = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$A\cos(\omega_{0}t - \varphi)$, dao động mãi</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Tắt dần</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0 < \gamma < \omega_{0}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$Ae^{-\gamma t}\cos(\omega t - \varphi)$, $\omega = \sqrt{\omega_{0}^{2} - \gamma^{2}}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tới hạn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\gamma = \omega_{0}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(C_{1} + C_{2}t)e^{-\gamma t}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Quá cản</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\gamma > \omega_{0}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tổng hai hàm mũ giảm</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+![Cùng lò xo, bốn mức ma sát](/content/MAT2314/C4/dao-dong.svg)
+
+Cửa tự đóng và giảm xóc xe được chỉnh gần mức **tới hạn**: về vị trí cũ nhanh mà không rung.
+
+**▸ CỘNG HƯỞNG**
+
+$x'' + \omega_{0}^{2}x = \sin\omega t$, bắt đầu từ trạng thái nghỉ.
+
+- $\omega \ne \omega_{0}$: nghiệm riêng $\dfrac{\sin\omega t}{\omega_{0}^{2} - \omega^{2}}$, bị chặn.
+- $\omega = \omega_{0}$: nghiệm riêng $-\dfrac{t\cos\omega_{0}t}{2\omega_{0}}$, biên độ **tăng mãi**.
+
+![Chỉ đổi tần số từ 1,6 thành 2 là kết quả khác hẳn](/content/MAT2314/C4/cong-huong.svg)
+
+**Có ma sát:** biên độ khi ổn định là
+
+<Formula title="Biên độ dao động cưỡng bức">
+
+$$
+A(\omega) = \frac{1}{\sqrt{(\omega_{0}^{2} - \omega^{2})^{2} + 4\gamma^{2}\omega^{2}}}
+$$
+
+lớn nhất tại $\omega = \sqrt{\omega_{0}^{2} - 2\gamma^{2}}$ nếu $2\gamma^{2} < \omega_{0}^{2}$.
+
+</Formula>
+
+**▸ MẠCH RLC**
+
+$$
+Lq'' + Rq' + \frac{q}{C} = E(t)
+$$
+
+Cùng phương trình: $L$ như khối lượng, $R$ như ma sát, $1/C$ như độ cứng. Chọn tần số radio chính là chỉnh $C$ để cộng hưởng.
+
+**▸ ⚠️ LƯU Ý**
+
+- Thực tế luôn có ma sát nên biên độ không tăng vô hạn, nhưng có thể đủ lớn để làm gãy vật.
+- $\gamma = \dfrac{c}{2m}$ có số **2**. Quên là sai điều kiện tới hạn.

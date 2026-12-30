@@ -1,0 +1,67 @@
+---
+title: "9. Bài tập truyền sóng trong không gian"
+author: "Trần Đăng Quang Minh"
+description: "Chín bài về sóng phẳng, đối xứng cầu, Kirchhoff, chỏm cầu, hạ chiều và Duhamel, có lời giải."
+---
+
+**▸ ĐỀ BÀI**
+
+- **Bài 1:** $u_{tt} = 4\Delta u$, $\varphi = x + y^{2}$, $\psi = z^{2}$.
+- **Bài 2:** $u_{tt} = \Delta u$, $\varphi = 0$, $\psi = \sin(2x - y + 2z)$.
+- **Bài 3:** $u_{tt} = 9\Delta u$, $\varphi = 0$, $\psi = 1$ trong hình cầu tâm $O$ bán kính 2, $0$ ngoài. Tính $u(6, 0, 8, t)$. Lớn nhất bao nhiêu, lúc nào?
+- **Bài 4:** $u_{tt} = \Delta u$, $\varphi = 0$, $\psi = 1$ khi $z > 0$, $-1$ khi $z < 0$. Tính $u$ tại điểm có $z > 0$.
+- **Bài 5:** $u_{tt} = 4\Delta u$, $\varphi = 0$, $\psi = 2\chi_{B} - \chi_{\{z < 0\}}$, $B$ là hình cầu tâm $(0, 0, -4)$ bán kính 1. Tính $u(0, 0, 10, t)$.
+- **Bài 6:** $u_{tt} = \Delta u$, $\varphi = 0$, $\psi = \dfrac{1}{1 + r^{2}}$ trong không gian.
+- **Bài 7:** $c = 1$, $\varphi = 0$, $\psi = 1$ khi cách $O$ dưới 2, $0$ ngoài. So sánh $u(O, t)$ trong hai chiều và ba chiều lúc $t = 1$ và $t = 2.5$.
+- **Bài 8:** $u_{tt} = \Delta u + xe^{-t}$, dữ kiện đầu bằng 0.
+- **Bài 9:** $c = 3$, dữ kiện khác 0 trong khối hộp $0 \le x \le 1$, $0 \le y \le 2$, $0 \le z \le 3$, $P = (3, 4, 4)$. Khi nào $P$ bắt đầu dao động, khi nào chắc chắn đã yên?
+
+**▸ LỜI GIẢI**
+
+**Bài 1.** $R = 2t$. $t\overline{\varphi} = t(x + y^{2}) + \dfrac{4t^{3}}{3}$. $u = x + y^{2} + 4t^{2} + tz^{2} + \dfrac{4t^{3}}{3}$.
+
+**Bài 2.** $k = 3$: $u = \dfrac{1}{3}\sin 3t\sin(2x - y + 2z)$.
+
+**Bài 3.** $d = 10$: $u = \dfrac{4 - (3t - 10)^{2}}{120}$ khi $\dfrac{8}{3} < t < 4$, ngoài ra 0. Lớn nhất $\dfrac{1}{30}$ lúc $t = \dfrac{10}{3}$.
+
+**Bài 4.** Chỉ phụ thuộc $z$: $u = \dfrac{1}{2}\displaystyle\int_{z - t}^{z + t}\operatorname{sign}(q)dq$. Bằng $t$ khi $t \le z$, bằng $z$ khi $t > z$.
+
+**Bài 5.** $d = 14$, $\ell = 10$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$t$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$u(0, 0, 10, t)$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$t \le 5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$5 < t \le 6.5$ hoặc $t \ge 7.5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{5 - t}{2}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$6.5 < t < 7.5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{5 - t}{2} + \dfrac{1 - (2t - 14)^{2}}{56}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Bài 6.** Đối xứng cầu: $u = \dfrac{1}{2r}\displaystyle\int_{r - t}^{r + t}\frac{s\,ds}{1 + s^{2}} = \frac{1}{4r}\ln\frac{1 + (r + t)^{2}}{1 + (r - t)^{2}}$. Tại tâm: $u = \dfrac{t}{1 + t^{2}}$.
+
+**Bài 7.** $t = 1$: cả hai bằng 1. $t = 2.5$: hai chiều $2.5 - \sqrt{6.25 - 4} = 2.5 - 1.5 = 1$, ba chiều bằng 0.
+
+**Bài 8.** $w = xe^{-s}t$. $u = x\displaystyle\int_{0}^{t}(t - s)e^{-s}ds = x(t - 1 + e^{-t})$.
+
+**Bài 9.** Gần nhất $(1, 2, 3)$: $\sqrt{4 + 4 + 1} = 3$, $t = 1$. Xa nhất $(0, 0, 0)$: $\sqrt{9 + 16 + 16} = \sqrt{41}$, $t = \dfrac{\sqrt{41}}{3} \approx 2.13$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Bài 7: hai chiều lúc $t = 2.5$ vẫn còn bằng 1, dù sóng đã qua từ lúc $t = 2$.
+- Bài 5: phần nửa không gian lớn dần không giới hạn vì vùng có vận tốc đầu là vô hạn.

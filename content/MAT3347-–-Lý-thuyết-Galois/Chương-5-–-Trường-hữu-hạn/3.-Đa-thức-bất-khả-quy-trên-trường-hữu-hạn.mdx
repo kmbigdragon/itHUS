@@ -1,0 +1,84 @@
+---
+title: "3. Đa thức bất khả quy trên trường hữu hạn"
+author: "Trần Đăng Quang Minh"
+description: "Phân tích đa thức x mũ q mũ n trừ x, đếm số đa thức bất khả quy bằng hàm Mobius và tìm nhóm Galois bằng rút gọn mod p."
+---
+
+**▸ TÍCH CỦA MỌI ĐA THỨC BẤT KHẢ QUY**
+
+<Formula title="Định lý">
+
+$x^{q^{n}} - x$ bằng tích mọi đa thức bất khả quy hệ số đầu bằng 1 trên $\mathbb{F}_{q}$ có bậc là **ước của** $n$, mỗi đa thức đúng một lần.
+
+</Formula>
+
+Vì $f$ bất khả quy bậc $d$ có nghiệm trong $\mathbb{F}_{q^{n}}$ khi và chỉ khi $\mathbb{F}_{q^{d}} \subseteq \mathbb{F}_{q^{n}}$, tức $d \mid n$.
+
+**▸ ĐẾM**
+
+Gọi $N_{d}$ là số đa thức bất khả quy bậc $d$. So sánh bậc hai vế: $q^{n} = \sum_{d \mid n} d N_{d}$. Đảo ngược bằng hàm Möbius:
+
+<Formula title="Số đa thức bất khả quy bậc n">
+
+$$
+N_{n} = \frac{1}{n}\sum_{d \mid n} \mu(d)\, q^{n/d}
+$$
+
+</Formula>
+
+$\mu(1) = 1$. $\mu(d) = (-1)^{k}$ nếu $d$ là tích $k$ số nguyên tố khác nhau. $\mu(d) = 0$ nếu $d$ chia hết cho bình phương một số nguyên tố.
+
+**Ví dụ** $q = 2$, $n = 4$: $\frac{1}{4}(2^{4} - 2^{2}) = 3$. ($\mu(4) = 0$.)
+
+```python title="dem_bat_kha_quy.py"
+from itertools import product
+from sympy import Poly, divisors, mobius, symbols
+
+x = symbols("x")
+
+
+def count(q, n):
+    """Số đa thức bất khả quy, hệ số đầu bằng 1, bậc n trên F_q."""
+    return sum(mobius(d) * q ** (n // d) for d in divisors(n)) // n
+
+
+for n in range(1, 5):
+    found = []
+    for c in product((0, 1), repeat=n):
+        f = Poly((1,) + c, x, modulus=2)
+        if f.is_irreducible:
+            found.append("".join(map(str, (1,) + c)))
+    print(f"bậc {n}: {len(found)} đa thức (công thức: {count(2, n)})", *found)
+print("trên F_2, bậc 8:", count(2, 8), "  trên F_3, bậc 4:", count(3, 4))
+```
+```output
+bậc 1: 2 đa thức (công thức: 2) 10 11
+bậc 2: 1 đa thức (công thức: 1) 111
+bậc 3: 2 đa thức (công thức: 2) 1011 1101
+bậc 4: 3 đa thức (công thức: 3) 10011 11001 11111
+trên F_2, bậc 8: 30   trên F_3, bậc 4: 18
+```
+
+Dãy 0, 1 là các hệ số: `10011` là $x^{4} + x + 1$.
+
+$N_{n} > 0$ với mọi $n$, nên bậc nào cũng có đa thức bất khả quy.
+
+**▸ RÚT GỌN MOD P ĐỂ TÌM NHÓM GALOIS**
+
+<Formula title="Định lý Dedekind">
+
+$f \in \mathbb{Z}[x]$ hệ số đầu bằng 1. Nếu $f \bmod p$ không có nhân tử lặp và tách thành các nhân tử bất khả quy bậc $d_{1}, \dots, d_{r}$, thì nhóm Galois của $f$ trên $\mathbb{Q}$ chứa một hoán vị là tích các chu trình độ dài $d_{1}, \dots, d_{r}$.
+
+</Formula>
+
+**Ví dụ:** $f = x^{5} - x - 1$.
+
+- **Bước 1:** Mod 5: bất khả quy. Nhóm có chu trình độ dài 5, và $f$ bất khả quy trên $\mathbb{Q}$.
+- **Bước 2:** Mod 2: $(x^{2} + x + 1)(x^{3} + x^{2} + 1)$. Nhóm có phần tử dạng (chu trình 2)(chu trình 3).
+- **Bước 3:** Lập phương phần tử đó: chu trình 3 mất, còn lại một **chuyển vị**.
+- **Bước 4:** Chu trình 5 và chuyển vị sinh ra $S_{5}$. Vậy nhóm là $S_{5}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Dedekind chỉ cho biết nhóm **chứa** gì. Thử nhiều $p$ mà không thấy một dạng nào đó thì chỉ là dấu hiệu, chưa phải chứng minh.
+- Phải bỏ các $p$ là ước của biệt thức, vì khi đó có nhân tử lặp.

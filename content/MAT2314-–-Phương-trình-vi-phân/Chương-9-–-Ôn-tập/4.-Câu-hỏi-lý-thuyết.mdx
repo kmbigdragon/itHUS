@@ -1,0 +1,102 @@
+---
+title: "4. Câu hỏi lý thuyết"
+author: "Trần Đăng Quang Minh"
+description: "Mười bốn câu đúng sai có phản ví dụ và năm câu chứng minh ngắn hay gặp trong đề thi môn phương trình vi phân."
+---
+
+**▸ ĐÚNG HAY SAI**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phát biểu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trả lời</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$f$ liên tục thì bài toán Cauchy $y' = f(x, y)$ có đúng một nghiệm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Sai.** $y' = 2\sqrt{\lvert y\rvert}$, $y(0) = 0$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$f$ khả vi liên tục trên cả mặt phẳng thì nghiệm có trên cả trục số</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Sai.** $y' = y^{2}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phương trình tuyến tính có hệ số liên tục trên $\mathbb{R}$ thì nghiệm có trên cả $\mathbb{R}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Đúng**</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Tổng hai nghiệm của phương trình không thuần nhất là nghiệm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Sai.** Hiệu là nghiệm của phương trình thuần nhất</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hai hàm có $W = 0$ trên $I$ thì phụ thuộc tuyến tính</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Sai.** $t^{2}$ và $t\lvert t\rvert$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hai **nghiệm** của (H) có $W = 0$ tại một điểm thì phụ thuộc tuyến tính</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Đúng**</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Nghiệm khác 0 của $y'' + py' + qy = 0$ có thể có $y(x_{0}) = y'(x_{0}) = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Sai.** Tính duy nhất cho $y = 0$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$y = x^{2}$ có thể là nghiệm của (H) có hệ số liên tục quanh 0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Sai.** $y(0) = y'(0) = 0$ nhưng $y \ne 0$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mọi hàm liên tục đều có biến đổi Laplace</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Sai.** $e^{t^{2}}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$e^{A + B} = e^{A}e^{B}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Sai** nói chung. Đúng khi $AB = BA$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\det e^{A} = e^{\operatorname{tr}A}$, nên $e^{A}$ luôn khả nghịch</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Đúng**</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Trị riêng bội thì nghiệm phải có $te^{\lambda t}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Sai.** Đủ vectơ riêng thì không cần</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mọi trị riêng có phần thực âm thì mọi nghiệm về 0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Đúng** với $A$ hằng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Tuyến tính hóa ra tâm thì hệ phi tuyến là tâm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Sai.** $x' = -y - x^{3}$, $y' = x - y^{3}$ là xoắn ốc hút</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CHỨNG MINH NGẮN**
+
+**1.** Hiệu hai nghiệm của $y' + p(x)y = q(x)$ với $p \ge 1$ dần về 0 khi $x \to +\infty$.
+
+$z = y_{1} - y_{2}$ thỏa $z' + pz = 0$, $|z(x)| = |z(x_{0})|e^{-\int_{x_{0}}^{x}p} \le |z(x_{0})|e^{-(x - x_{0})} \to 0$.
+
+**2.** Hai nghiệm của (H) có cực trị tại cùng điểm $x_{0}$ thì phụ thuộc tuyến tính.
+
+$y_{1}'(x_{0}) = y_{2}'(x_{0}) = 0$ nên $W(x_{0}) = 0$.
+
+**3.** Hai nghiệm của (H) cùng bằng 0 tại $x_{0}$ thì tỉ lệ với nhau.
+
+$W(x_{0}) = 0$ do dòng đầu bằng 0.
+
+**4.** $A$ có $A^{2} = E$ thì $e^{tA} = \cosh t\,E + \sinh t\,A$.
+
+Trong chuỗi, lũy thừa chẵn của $A$ là $E$, lũy thừa lẻ là $A$. Gom lại được khai triển của $\cosh$ và $\sinh$.
+
+**5.** $A$ phản đối xứng ($A^{T} = -A$) thì mọi nghiệm của $\mathbf{u}' = A\mathbf{u}$ có độ dài không đổi.
+
+$\dfrac{d}{dt}|\mathbf{u}|^{2} = 2\mathbf{u}^{T}\mathbf{u}' = 2\mathbf{u}^{T}A\mathbf{u}$. Số $\mathbf{u}^{T}A\mathbf{u}$ bằng chuyển vị của nó, tức bằng $-\mathbf{u}^{T}A\mathbf{u}$, nên bằng 0.
+
+**▸ ⚠️ LƯU Ý**
+
+- Phần lớn câu lý thuyết dùng **tính duy nhất** của bài toán Cauchy. Bí thì nghĩ tới nó trước.

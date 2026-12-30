@@ -1,0 +1,72 @@
+---
+title: "6. Hình tròn và công thức Poisson"
+author: "Trần Đăng Quang Minh"
+description: "Chuỗi nghiệm trong hình tròn, cộng chuỗi thành công thức tích phân, ví dụ nửa trên 1 nửa dưới 0."
+---
+
+**▸ CHUỖI NGHIỆM**
+
+<Formula title="Dirichlet trong hình tròn">
+
+$\Delta u = 0$ khi $r < R$, $u = f(\theta)$ khi $r = R$:
+
+$$
+u = a_{0} + \sum_{n=1}^{\infty}\left(\frac{r}{R}\right)^{n}(a_{n}\cos n\theta + b_{n}\sin n\theta)
+$$
+
+$a_{0}, a_{n}, b_{n}$ là hệ số Fourier của $f$.
+
+</Formula>
+
+**Ví dụ 1:** $R = 2$, $u = x^{2}$ trên biên.
+
+- $f = 4\cos^{2}\theta = 2 + 2\cos 2\theta$.
+- $u = 2 + 2\left(\dfrac{r}{2}\right)^{2}\cos 2\theta = 2 + \dfrac{x^{2} - y^{2}}{2}$.
+- Thử: trên biên $y^{2} = 4 - x^{2}$, $u = 2 + \dfrac{2x^{2} - 4}{2} = x^{2}$.
+
+**▸ CÔNG THỨC POISSON**
+
+Thay tích phân của hệ số vào chuỗi, đổi thứ tự, dùng tổng cấp số nhân $1 + 2\displaystyle\sum_{n \ge 1}\rho^{n}\cos n\alpha = \frac{1 - \rho^{2}}{1 - 2\rho\cos\alpha + \rho^{2}}$:
+
+<Formula title="Công thức Poisson trong hình tròn">
+
+$$
+u(r, \theta) = \frac{1}{2\pi}\int_{0}^{2\pi}\frac{R^{2} - r^{2}}{R^{2} - 2Rr\cos(\theta - \varphi) + r^{2}}\,f(\varphi)\,d\varphi
+$$
+
+</Formula>
+
+![Nhân Poisson là trọng số để lấy trung bình dữ kiện trên biên](/content/MAT3365/C7/nhan-poisson.svg)
+
+- Mẫu số là bình phương khoảng cách từ $(r, \theta)$ tới điểm biên $\varphi$.
+- $r = 0$: trọng số đều, ra tính chất giá trị trung bình.
+
+**▸ VÍ DỤ 2**
+
+$R = 1$, $f = 1$ khi $0 < \theta < \pi$, $f = 0$ khi $\pi < \theta < 2\pi$.
+
+- $a_{0} = \dfrac{1}{2}$, $a_{n} = 0$, $b_{n} = \dfrac{1 - (-1)^{n}}{n\pi}$.
+- $u = \dfrac{1}{2} + \dfrac{2}{\pi}\displaystyle\sum_{n = 1, 3, \dots}\frac{r^{n}\sin n\theta}{n}$. Chuỗi này cộng được:
+
+$$
+u = \frac{1}{2} + \frac{1}{\pi}\arctan\frac{2r\sin\theta}{1 - r^{2}}
+$$
+
+Trên trục $Ox$: $u = \dfrac{1}{2}$. Tại $(0, 0.5)$: $\dfrac{1}{2} + \dfrac{1}{\pi}\arctan\dfrac{4}{3} \approx 0.795$.
+
+**▸ NEUMANN TRONG HÌNH TRÒN**
+
+$\partial_{\nu}u = u_{r} = g(\theta)$ khi $r = R$. Cần $\displaystyle\int_{0}^{2\pi}g\,d\theta = 0$.
+
+$$
+u = a_{0} + \sum_{n=1}^{\infty}\frac{R}{n}\left(\frac{r}{R}\right)^{n}(\alpha_{n}\cos n\theta + \beta_{n}\sin n\theta)
+$$
+
+với $\alpha_{n}, \beta_{n}$ là hệ số Fourier của $g$, $a_{0}$ tùy ý.
+
+**Ví dụ 3:** $R = 1$, $g = \cos\theta + 3\sin 2\theta$: $u = a_{0} + r\cos\theta + \dfrac{3}{2}r^{2}\sin 2\theta = a_{0} + x + 3xy$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Nhớ chia $R^{n}$. Làm với $R = 1$ quen rồi, gặp $R = 2$ hay quên.
+- Dữ kiện là đa thức của $x, y$ thì đồng nhất hệ số, đừng tính tích phân.

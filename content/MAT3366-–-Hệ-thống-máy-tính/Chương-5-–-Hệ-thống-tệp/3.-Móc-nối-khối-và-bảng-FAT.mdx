@@ -1,0 +1,162 @@
+---
+title: "3. Móc nối khối và bảng FAT"
+author: "Trần Đăng Quang Minh"
+description: "Cấp phát liên tục, móc nối khối và bảng FAT để ghi lại các khối của một tệp, tính kích thước tối đa của phân vùng FAT."
+---
+
+**▸ BÀI TOÁN**
+
+Một tệp gồm nhiều khối. Phải ghi lại: khối thứ $i$ của tệp nằm ở đâu trên đĩa?
+
+**▸ CÁCH 1: CẤP PHÁT LIÊN TỤC**
+
+Đặt các khối của tệp nằm liền nhau. Chỉ cần nhớ khối đầu và số khối.
+
+- Ưu điểm: rất nhanh, tính ngay được vị trí mọi khối.
+- Nhược điểm: xóa tệp để lại lỗ trống, tệp mới lớn hơn không chui vừa. Phải biết trước kích thước tệp.
+- Hợp với CD, DVD vì ghi một lần rồi không sửa.
+
+**▸ CÁCH 2: MÓC NỐI KHỐI**
+
+Đầu mỗi khối ghi số của khối tiếp theo.
+
+![Hai tệp dùng cách móc nối khối](/content/MAT3366/C5/moc-noi-khoi.svg)
+
+- Ưu điểm: không có phân mảnh ngoài, thư mục chỉ cần ghi khối đầu.
+- Nhược điểm 1: đọc ngẫu nhiên rất chậm. Tới khối thứ $n$ phải đọc $n - 1$ khối trước.
+- Nhược điểm 2: phần dữ liệu trong khối không còn là lũy thừa của 2 vì mất chỗ cho con trỏ.
+
+**▸ CÁCH 3: BẢNG FAT**
+
+Lấy hết con trỏ ra khỏi các khối, đặt vào một bảng trong bộ nhớ: **FAT** (File Allocation Table).
+
+![Bảng FAT của ba tệp](/content/MAT3366/C5/fat.svg)
+
+Đọc tệp `anh.jpg`:
+
+- **Bước 1:** Thư mục cho biết khối đầu là 1.
+- **Bước 2:** `FAT[1] = 3`, khối sau là 3.
+- **Bước 3:** `FAT[3] = 4`, rồi `FAT[4] = 7`.
+- **Bước 4:** `FAT[7]` là dấu hết tệp. Vậy tệp gồm 1, 3, 4, 7.
+
+```c title="fat.c"
+#include <stdio.h>
+
+int fat[] = {0xFFF7, 3, 9, 4, 7, 6, 0xFFFF, 0xFFFF, 5, 0xFFFF, 0};
+
+void chain(const char *name, int block) {
+    printf("%-9s", name);
+    while (block != 0xFFFF) {                   // 0xFFFF: khối cuối
+        printf(" %d", block);
+        block = fat[block];
+    }
+    printf("\n");
+}
+
+int main(void) {
+    chain("baitap.c", 2);
+    chain("anh.jpg", 1);
+    chain("slide.pdf", 8);
+    return 0;
+}
+```
+```output
+baitap.c  2 9
+anh.jpg   1 3 4 7
+slide.pdf 8 5 6
+```
+
+Đọc ngẫu nhiên vẫn phải dò theo dãy, nhưng dò **trong bộ nhớ** nên nhanh.
+
+**▸ KÍCH THƯỚC BẢNG FAT**
+
+<Formula title="Kích thước bảng FAT">
+
+$$
+S_{FAT} = \frac{S_{disk}}{S_{block}} \times S_{entry}
+$$
+
+</Formula>
+
+Đĩa 200 GB, khối 1 KB, mỗi mục 4 byte: $200 \times 2^{20}$ mục, bảng dài 800 MB. Cả bảng phải nằm trong bộ nhớ, đây là nhược điểm chính của FAT.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Loại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số bit của một mục</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số khối tối đa</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Với khối 32 KB</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">FAT12</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">12</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2^{12}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">128 MB</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">FAT16</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">16</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2^{16}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2 GB</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">FAT32</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">28 bit dùng thật</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2^{28}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8 TB theo lý thuyết</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+FAT16 với khối 16 KB thì tối đa $2^{16} \times 2^{14} = 2^{30}$ byte = 1 GB.
+
+**▸ SO SÁNH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Liên tục</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Móc nối</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">FAT</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đọc tuần tự</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">rất nhanh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đọc ngẫu nhiên</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">rất nhanh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">rất chậm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khá</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phân mảnh ngoài</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Bộ nhớ tốn thêm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cả bảng FAT</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- FAT32 không chứa được tệp từ 4 GB trở lên, vì kích thước tệp ghi bằng 32 bit.
+- Thẻ nhớ và USB vẫn hay dùng FAT32 hoặc exFAT vì hệ điều hành nào cũng đọc được.

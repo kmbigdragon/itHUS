@@ -1,0 +1,67 @@
+---
+title: "1. Dạng chuẩn 1"
+author: "Trần Đăng Quang Minh"
+description: "Các dạng chuẩn dùng để làm gì, quan hệ giữa bốn dạng, dạng chuẩn 1 và cách đưa thuộc tính đa trị về dạng chuẩn 1."
+---
+
+**▸ DẠNG CHUẨN LÀ GÌ**
+
+**Dạng chuẩn** là tiêu chuẩn cho biết một bảng dư thừa tới mức nào. **Chuẩn hóa** là tách bảng để đạt dạng chuẩn cao hơn.
+
+![Mỗi dạng chuẩn thêm một điều kiện](/content/MAT3507/C10/long-nhau.svg)
+
+Tách phải đảm bảo:
+
+- **Không mất thông tin:** kết lại được đúng bảng cũ. Bắt buộc.
+- **Bảo toàn phụ thuộc hàm:** kiểm tra được mọi phụ thuộc hàm mà không phải kết bảng. Nên có.
+
+**▸ DẠNG CHUẨN 1**
+
+<Formula title="Dạng chuẩn 1 (1NF)">
+
+Mọi thuộc tính chỉ chứa giá trị **đơn, không chia nhỏ**. Không có danh sách, không có bảng lồng trong ô.
+
+</Formula>
+
+![Cột CacTruSo vi phạm dạng chuẩn 1](/content/MAT3507/C10/dang-chuan-1.svg)
+
+**Ba cách sửa:**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhận xét</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tách bảng riêng (khóa cũ + thuộc tính đa trị)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**tốt nhất**</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Lặp dòng, thêm TruSo vào khóa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dư thừa TenPB</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thêm cột TruSo1, TruSo2, TruSo3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhiều `NULL`, khó tìm, giới hạn số lượng</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BẢNG LỒNG**
+
+NHANVIEN(MaNV, Ten, DUAN(MaDA, SoGio)): mỗi nhân viên chứa một bảng con. Tách:
+
+- NHANVIEN(<u>MaNV</u>, Ten)
+- THAMGIA(<u>MaNV, MaDA</u>, SoGio)
+
+Khóa của bảng tách ra = khóa của bảng ngoài + khóa bộ phận của bảng lồng.
+
+**▸ ⚠️ LƯU Ý**
+
+- "Đơn" tùy vào cách dùng. Họ tên để một cột là được nếu không bao giờ cần tách họ và tên.
+- Mô hình quan hệ định nghĩa mỗi ô một giá trị, nên theo lý thuyết mọi quan hệ đều đã ở 1NF.

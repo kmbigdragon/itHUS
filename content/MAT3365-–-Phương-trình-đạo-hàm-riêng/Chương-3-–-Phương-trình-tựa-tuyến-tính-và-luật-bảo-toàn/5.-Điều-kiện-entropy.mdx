@@ -1,0 +1,74 @@
+---
+title: "5. Điều kiện entropy"
+author: "Trần Đăng Quang Minh"
+description: "Nhiều nghiệm gián đoạn cùng thỏa Rankine Hugoniot, điều kiện Lax chọn ra nghiệm đúng, bảng giải bài toán Riemann."
+---
+
+**▸ HAI NGHIỆM CHO CÙNG MỘT BÀI**
+
+Burgers, $u(x, 0) = 0$ khi $x < 0$, $1$ khi $x > 0$. Có ít nhất hai "nghiệm":
+
+- **Sóng giãn:** $u = \dfrac{x}{t}$ khi $0 < x < t$.
+- **Sốc:** $u = 0$ khi $x < \dfrac{t}{2}$, $1$ khi $x > \dfrac{t}{2}$. Thỏa Rankine Hugoniot: $\sigma' = \dfrac{1}{2}$.
+
+![Bên phải, đặc trưng đi ra từ đường sốc](/content/MAT3365/C3/entropy.svg)
+
+**▸ CHỌN NGHIỆM ĐÚNG**
+
+Thông tin phải đi từ dữ kiện ban đầu tới, không tự sinh ra ở sốc.
+
+<Formula title="Điều kiện Lax">
+
+Sốc được chấp nhận khi đặc trưng hai bên cùng đi **vào** nó:
+
+$$
+f'(u_{-}) > \sigma' > f'(u_{+})
+$$
+
+Với $f$ lồi (Burgers): $u_{-} > u_{+}$. Với $q$ lõm (dòng xe): $\rho_{-} < \rho_{+}$.
+
+</Formula>
+
+Sốc ở ví dụ trên có $f'(u_{-}) = 0 < \dfrac{1}{2} < 1 = f'(u_{+})$: ngược chiều, bị loại. Nghiệm đúng là sóng giãn.
+
+**▸ BÀI TOÁN RIEMANN**
+
+Dữ kiện $u_{-}$ khi $x < x_{0}$, $u_{+}$ khi $x > x_{0}$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">So sánh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đặc trưng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghiệm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$f'(u_{-}) < f'(u_{+})$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xòe ra</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sóng giãn, $f'(u) = \dfrac{x - x_{0}}{t}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$f'(u_{-}) > f'(u_{+})$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chụm lại</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sốc, vận tốc Rankine Hugoniot</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Bảng này dùng khi $f$ lồi hẳn hoặc lõm hẳn.
+
+**▸ NHÌN TỪ DÒNG XE**
+
+- Phía trước **đông** hơn ($\rho_{-} < \rho_{+}$): xe phanh gấp, có sốc.
+- Phía trước **thưa** hơn ($\rho_{-} > \rho_{+}$): xe tăng tốc dần, sóng giãn.
+
+Nghiệm "sốc" cho đèn xanh nghĩa là cả hàng xe đứng im mãi dù phía trước trống: đúng bảo toàn nhưng vô lý.
+
+**▸ ⚠️ LƯU Ý**
+
+- Rankine Hugoniot là điều kiện **cần**, chưa đủ. Luôn kiểm tra thêm Lax.
+- Thấy chỗ nhảy đừng vội vẽ sốc. So sánh hai vận tốc trước.

@@ -1,0 +1,52 @@
+---
+title: "3. Dạng chuẩn 3"
+author: "Trần Đăng Quang Minh"
+description: "Không có thuộc tính không khóa phụ thuộc bắc cầu vào khóa, hai cách phát biểu, cách tách và ví dụ nhân viên phòng ban."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Dạng chuẩn 3 (3NF)">
+
+Với mọi phụ thuộc hàm **không hiển nhiên** $X \to A$ của $R$, ít nhất một điều đúng:
+
+- $X$ là siêu khóa, hoặc
+- $A$ là thuộc tính khóa.
+
+</Formula>
+
+Cách phát biểu khác: đạt 2NF và không có thuộc tính không khóa nào **phụ thuộc bắc cầu** vào khóa.
+
+**▸ VÍ DỤ 1**
+
+NHANVIEN_PHONGBAN(<u>MaNV</u>, Ten, Luong, MaPB, TenPB, TrPhong), $MaPB \to TenPB, TrPhong$.
+
+- Khóa có một thuộc tính nên đạt 2NF.
+- $MaPB \to TenPB$: MaPB không là siêu khóa, TenPB không là thuộc tính khóa. **Không đạt 3NF.**
+
+![Tách phần đi vòng ra bảng riêng](/content/MAT3507/C10/dang-chuan-3.svg)
+
+**▸ CÁCH TÁCH**
+
+- **Bước 1:** Tìm $X \to A$ vi phạm.
+- **Bước 2:** Tách $(X, A)$ ra bảng riêng, khóa là $X$. Gộp mọi thuộc tính mà $X$ xác định.
+- **Bước 3:** Bảng cũ bỏ $A$, **giữ** $X$ làm khóa ngoại.
+
+**▸ VÍ DỤ 2: LÔ ĐẤT (TIẾP)**
+
+$R_{1}(A, B, C, D, E)$, khóa $A$, $BC$, có $D \to E$.
+
+- $D$ không là phần của khóa nào nên đạt 2NF.
+- $D$ không là siêu khóa, $E$ không khóa: **không đạt 3NF.**
+- Tách: $R_{11}(\underline{A}, B, C, D)$ và $R_{12}(\underline{D}, E)$.
+
+Kết quả cuối: $R_{11}(A, B, C, D)$, $R_{12}(D, E)$, $R_{2}(B, F)$.
+
+**▸ NHỚ NHANH**
+
+Mỗi thuộc tính không khóa phải phụ thuộc vào **khóa** (1NF có khóa), vào **cả khóa** (2NF), và **chỉ vào khóa** (3NF).
+
+**▸ ⚠️ LƯU Ý**
+
+- `LuongNam = Luong * 12` là phụ thuộc hàm $Luong \to LuongNam$, vi phạm 3NF. Cột suy dẫn không nên lưu.
+- Mã bưu điện xác định thành phố: $Zip \to ThanhPho$. Đúng lý thuyết thì phải tách, thực tế nhiều nơi chấp nhận để lại vì ít đổi.

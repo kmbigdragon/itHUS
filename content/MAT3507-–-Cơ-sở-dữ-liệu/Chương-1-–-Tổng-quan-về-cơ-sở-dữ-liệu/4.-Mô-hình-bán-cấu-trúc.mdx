@@ -1,0 +1,117 @@
+---
+title: "4. Mô hình bán cấu trúc"
+author: "Trần Đăng Quang Minh"
+description: "Dữ liệu tự mô tả bằng thẻ, tài liệu XML và JSON là cây, so sánh với mô hình quan hệ, ví dụ danh sách phim."
+---
+
+**▸ Ý TƯỞNG**
+
+Trong mô hình quan hệ, lược đồ có trước, mọi dòng cùng cấu trúc. Trong mô hình **bán cấu trúc**, tên trường đi kèm ngay trong dữ liệu, mỗi phần tử có thể có trường khác nhau.
+
+**▸ XML**
+
+```html
+<Phims>
+  <Phim ten="Cuốn theo chiều gió">
+    <nam>1939</nam>
+    <dodai>231</dodai>
+    <theloai>chính kịch</theloai>
+  </Phim>
+  <Phim ten="Star Wars">
+    <nam>1977</nam>
+    <dodai>124</dodai>
+    <theloai>viễn tưởng</theloai>
+  </Phim>
+</Phims>
+```
+
+![Mỗi thẻ là một nút, giá trị nằm ở lá](/content/MAT3507/C1/cay-xml.svg)
+
+Quy tắc: mỗi thẻ mở phải có thẻ đóng, lồng nhau đúng thứ tự, chỉ có một thẻ gốc.
+
+**▸ JSON**
+
+```json
+[
+  { "ten": "Cuốn theo chiều gió", "nam": 1939, "dodai": 231, "theloai": "chính kịch" },
+  { "ten": "Star Wars", "nam": 1977, "dodai": 124, "theloai": "viễn tưởng",
+    "dienvien": ["Carrie Fisher", "Harrison Ford"] }
+]
+```
+
+Phim thứ hai có thêm `dienvien`. Trong bảng quan hệ phải thêm bảng khác.
+
+**▸ CÙNG DỮ LIỆU TRONG BẢNG**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">ten</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">nam</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">dodai</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">theloai</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cuốn theo chiều gió</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1939</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">231</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chính kịch</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Star Wars</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1977</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">124</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">viễn tưởng</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ SO SÁNH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Quan hệ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bán cấu trúc</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Lược đồ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có trước, chặt</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">linh hoạt, tự mô tả</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Cấu trúc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bảng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cây</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Truy vấn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">SQL, tối ưu tốt</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đi theo đường dẫn</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Kích thước</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gọn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dài vì lặp tên thẻ</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hợp với</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nghiệp vụ, dữ liệu ổn định</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trao đổi, cấu hình, dữ liệu hay đổi</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Nhiều hệ quan hệ lưu được cả JSON trong một cột (PostgreSQL có kiểu `jsonb`), nên không nhất thiết phải chọn một trong hai.
+- Linh hoạt cũng có nghĩa là hệ quản trị ít kiểm tra giúp. Sai tên trường thì không ai báo.

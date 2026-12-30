@@ -1,0 +1,157 @@
+---
+title: "7. Phong cách viết chương trình"
+author: "Trần Đăng Quang Minh"
+description: "Bảy quy tắc trình bày mã dễ đọc: đặt tên, canh lề, khoảng trống, dòng trống, ngắt dòng, rút gọn điều kiện và trả về giá trị."
+---
+
+**▸ BẢY QUY TẮC**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Quy tắc</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nên</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Không nên</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1. Đặt tên có nghĩa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`totalPrice`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`tp`, `a1`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2. Canh lề theo khối</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lùi 4 dấu cách mỗi mức</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">viết sát lề</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3. Khoảng trống quanh toán tử</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`a + b * c`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`a+b*c`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4. Dòng trống giữa các phần</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tách phương thức, tách ý</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dính liền</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5. Ngắt dòng dài</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dưới 100 ký tự</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cuộn ngang</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">6. Rút gọn điều kiện</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`return a || b;`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`if ... return true else return false`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">7. Trả về thay vì in</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`return score >= 9;`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">in thẳng trong phương thức</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ RÚT GỌN ĐIỀU KIỆN**
+
+Đoạn dài dòng:
+
+```java
+if (score >= 9) {
+    return true;
+} else {
+    return false;
+}
+```
+
+Biểu thức `score >= 9` đã là `true` hoặc `false`:
+
+```java
+return score >= 9;
+```
+
+**▸ KHÔNG LẶP LẠI ĐIỀU KIỆN**
+
+```java title="Style.java"
+public class Style {
+    /** Điểm A là từ 9 trở lên. */
+    static boolean isGradeA(double score) {
+        return score >= 9;
+    }
+
+    static char grade(double score) {
+        if (score >= 9) {
+            return 'A';
+        }
+        if (score >= 8) {
+            return 'B';
+        }
+        if (score >= 6.5) {
+            return 'C';
+        }
+        return 'D';
+    }
+
+    public static void main(String[] args) {
+        double[] scores = {9.5, 8, 7.2, 5};
+        for (double s : scores) {
+            System.out.println(s + " -> " + grade(s) + ", đạt A: " + isGradeA(s));
+        }
+    }
+}
+```
+```output
+9.5 -> A, đạt A: true
+8.0 -> B, đạt A: false
+7.2 -> C, đạt A: false
+5.0 -> D, đạt A: false
+```
+
+Tới dòng `score >= 8` thì chắc chắn `score < 9`, không cần viết `score >= 8 && score < 9`.
+
+**▸ KIỂU ĐẶT TÊN TRONG JAVA**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Loại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kiểu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Lớp, interface</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chữ hoa đầu mỗi từ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`BankAccount`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Biến, phương thức</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chữ thường đầu tiên</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`accountNumber`, `getArea`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hằng số</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hoa hết, gạch dưới</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`MAX_VALUE`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Gói</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thường hết</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`parenttools`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Phương thức trả về `boolean` hay bắt đầu bằng `is`, `has`: `isEmpty`, `hasNext`.
+
+**▸ ⚠️ LƯU Ý**
+
+- Không cần ghi kiểu vào tên: `intAge` thừa, `age` là đủ.
+- Chú thích nên nói **vì sao**, không nói lại câu lệnh đang làm gì.
+- Một phương thức nên làm **một** việc, dài quá một màn hình thì tách.

@@ -1,0 +1,55 @@
+---
+title: "8. Biến thiên hằng số"
+author: "Trần Đăng Quang Minh"
+description: "Tìm nghiệm riêng cho mọi vế phải khi đã biết hệ nghiệm cơ bản, hệ phương trình của hai hàm phụ và ba ví dụ."
+---
+
+**▸ Ý TƯỞNG**
+
+Thay hằng số bằng hàm: $y = C_{1}(x)y_{1} + C_{2}(x)y_{2}$. Có hai hàm mà chỉ một phương trình, nên được tự đặt thêm điều kiện $C_{1}'y_{1} + C_{2}'y_{2} = 0$ cho dễ tính.
+
+<Formula title="Hệ của hai hàm phụ">
+
+Hệ số của $y''$ là **1**, vế phải là $f$:
+
+$$
+\begin{cases} C_{1}'y_{1} + C_{2}'y_{2} = 0 \\ C_{1}'y_{1}' + C_{2}'y_{2}' = f \end{cases}
+\quad \Longrightarrow \quad
+C_{1}' = -\frac{y_{2}f}{W}, \quad C_{2}' = \frac{y_{1}f}{W}
+$$
+
+</Formula>
+
+Dùng được cho cả hệ số **không hằng**, miễn đã có $y_{1}, y_{2}$.
+
+**▸ VÍ DỤ 1**
+
+$4y'' + 36y = \dfrac{1}{\sin 3x}$.
+
+- **Bước 1:** Chia 4: $y'' + 9y = \dfrac{1}{4\sin 3x}$.
+- **Bước 2:** $y_{1} = \cos 3x$, $y_{2} = \sin 3x$, $W = 3$.
+- **Bước 3:** $C_{1}' = -\dfrac{\sin 3x}{3}\cdot\dfrac{1}{4\sin 3x} = -\dfrac{1}{12}$, $C_{1} = -\dfrac{x}{12}$.
+- **Bước 4:** $C_{2}' = \dfrac{\cos 3x}{12\sin 3x}$, $C_{2} = \dfrac{1}{36}\ln|\sin 3x|$.
+- $y = A\cos 3x + B\sin 3x - \dfrac{x\cos 3x}{12} + \dfrac{\sin 3x\,\ln|\sin 3x|}{36}$.
+
+**▸ VÍ DỤ 2**
+
+$y'' + y = \tan x$, $|x| < \dfrac{\pi}{2}$.
+
+- **Bước 1:** $y_{1} = \cos x$, $y_{2} = \sin x$, $W = 1$.
+- **Bước 2:** $C_{1}' = -\dfrac{\sin^{2}x}{\cos x} = \cos x - \dfrac{1}{\cos x}$, $C_{1} = \sin x - \ln\left(\dfrac{1}{\cos x} + \tan x\right)$.
+- **Bước 3:** $C_{2}' = \sin x$, $C_{2} = -\cos x$.
+- **Bước 4:** Hai hạng tử $\sin x\cos x$ khử nhau: $y_{*} = -\cos x\,\ln\left(\dfrac{1}{\cos x} + \tan x\right)$.
+
+**▸ VÍ DỤ 3**
+
+$y'' - 2y' + y = \dfrac{e^{x}}{x}$, $x > 0$.
+
+- **Bước 1:** $y_{1} = e^{x}$, $y_{2} = xe^{x}$, $W = e^{2x}$.
+- **Bước 2:** $C_{1}' = -1$, $C_{1} = -x$. $C_{2}' = \dfrac{1}{x}$, $C_{2} = \ln x$.
+- **Bước 3:** $y_{*} = -xe^{x} + xe^{x}\ln x$. Hạng tử $-xe^{x}$ gộp được vào $y_{h}$, còn $y_{*} = xe^{x}\ln x$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Quên chia cho hệ số của $y''$: sai cả bài. Ví dụ 1 mà lấy $f = \dfrac{1}{\sin 3x}$ thì kết quả gấp 4 lần.
+- Nhớ dấu **trừ** ở $C_{1}'$.

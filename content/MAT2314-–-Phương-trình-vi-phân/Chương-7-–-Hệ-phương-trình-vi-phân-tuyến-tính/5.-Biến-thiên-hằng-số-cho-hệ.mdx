@@ -1,0 +1,52 @@
+---
+title: "5. Biến thiên hằng số cho hệ"
+author: "Trần Đăng Quang Minh"
+description: "Công thức nghiệm riêng của hệ không thuần nhất qua ma trận cơ bản hoặc ma trận tiến hóa và ví dụ có điều kiện đầu."
+---
+
+**▸ CÔNG THỨC**
+
+Tìm $\mathbf{u} = X(t)\mathbf{c}(t)$. Thay vào: $X'\mathbf{c} + X\mathbf{c}' = AX\mathbf{c} + \mathbf{f}$, mà $X' = AX$ nên $X\mathbf{c}' = \mathbf{f}$.
+
+<Formula title="Biến thiên hằng số">
+
+$$
+\mathbf{c}'(t) = X^{-1}(t)\mathbf{f}(t)
+$$
+
+$$
+\mathbf{u}(t) = U(t, t_{0})\mathbf{u}_{0} + \int_{t_{0}}^{t}U(t, s)\mathbf{f}(s)\,ds
+$$
+
+</Formula>
+
+Hạng tử đầu: ảnh hưởng của trạng thái đầu. Hạng tử sau: cộng dồn ảnh hưởng của lực ở mọi thời điểm $s$ đã qua.
+
+**▸ VÍ DỤ 1**
+
+$\mathbf{u}' = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\mathbf{u} + \begin{pmatrix} 0 \\ e^{t} \end{pmatrix}$, $\mathbf{u}(0) = 0$.
+
+- **Bước 1:** $U(t, s)\mathbf{f}(s) = e^{s}\begin{pmatrix} \sinh(t - s) \\ \cosh(t - s) \end{pmatrix} = \dfrac{1}{2}\begin{pmatrix} e^{t} - e^{2s - t} \\ e^{t} + e^{2s - t} \end{pmatrix}$.
+- **Bước 2:** Tích phân từ 0 tới $t$: $\displaystyle\int_{0}^{t}e^{2s - t}\,ds = \frac{e^{t} - e^{-t}}{2}$.
+- **Bước 3:** $x = \dfrac{te^{t}}{2} - \dfrac{e^{t} - e^{-t}}{4}$, $y = \dfrac{te^{t}}{2} + \dfrac{e^{t} - e^{-t}}{4}$.
+
+Trùng kết quả của phương pháp khử.
+
+**▸ VÍ DỤ 2: ĐOÁN NGHIỆM RIÊNG**
+
+Hệ số hằng và $\mathbf{f} = e^{\mu t}\mathbf{b}$, $\mu$ **không** là trị riêng: thử $\mathbf{u}_{*} = e^{\mu t}\mathbf{v}$.
+
+$$
+\mu\mathbf{v} = A\mathbf{v} + \mathbf{b} \quad \Longrightarrow \quad (\mu E - A)\mathbf{v} = \mathbf{b}
+$$
+
+$A = \begin{pmatrix} 1 & 1 \\ 4 & -2 \end{pmatrix}$, $\mathbf{f} = e^{-t}\begin{pmatrix} 0 \\ 5 \end{pmatrix}$:
+
+- **Bước 1:** $\begin{pmatrix} -2 & -1 \\ -4 & 1 \end{pmatrix}\mathbf{v} = \begin{pmatrix} 0 \\ 5 \end{pmatrix}$.
+- **Bước 2:** Dòng một: $v_{2} = -2v_{1}$. Dòng hai: $-4v_{1} - 2v_{1} = 5$, $v_{1} = -\dfrac{5}{6}$, $v_{2} = \dfrac{5}{3}$.
+- $\mathbf{u}_{*} = e^{-t}\begin{pmatrix} -5/6 \\ 5/3 \end{pmatrix}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Trong tích phân, $\mathbf{f}$ lấy tại $s$, không phải tại $t$.
+- $\mu$ trùng trị riêng thì phải thử $e^{\mu t}(t\mathbf{v} + \mathbf{w})$, cần **cả hai** vectơ. Lúc này dùng biến thiên hằng số an toàn hơn.

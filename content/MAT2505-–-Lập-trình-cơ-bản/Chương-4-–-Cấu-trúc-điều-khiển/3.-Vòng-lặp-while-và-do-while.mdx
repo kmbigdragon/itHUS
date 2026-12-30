@@ -1,0 +1,132 @@
+---
+title: "3. Vòng lặp while và do while"
+author: "Trần Đăng Quang Minh"
+description: "Lặp khi điều kiện còn đúng, so sánh while với do while, tính lãi kép, tổng chữ số và yêu cầu nhập lại cho tới khi đúng."
+---
+
+**▸ BA LOẠI VÒNG LẶP**
+
+![Thứ tự kiểm tra điều kiện và chạy thân của ba loại vòng lặp](/content/MAT2505/C4/vong-lap.svg)
+
+**▸ WHILE**
+
+<Formula title="Vòng lặp while">
+
+`while (điều_kiện) { thân }`
+
+</Formula>
+
+Kiểm tra trước, đúng thì chạy thân rồi quay lại kiểm tra. Dùng khi **chưa biết** lặp bao nhiêu lần.
+
+```java title="WhileDemo.java"
+public class WhileDemo {
+    public static void main(String[] args) {
+        // tính lãi: gửi 100, lãi 7% một năm, bao lâu thì gấp đôi
+        double money = 100;
+        int year = 0;
+        while (money < 200) {
+            money *= 1.07;
+            year++;
+        }
+        System.out.printf("Sau %d năm có %.2f%n", year, money);
+
+        // tổng các chữ số
+        int n = 9875, sum = 0;
+        while (n > 0) {
+            sum += n % 10;
+            n /= 10;
+        }
+        System.out.println("Tổng chữ số: " + sum);
+    }
+}
+```
+```output
+Sau 11 năm có 210.49
+Tổng chữ số: 29
+```
+
+Theo dõi phần tính tổng chữ số:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lượt</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`n` lúc đầu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`n % 10`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`sum`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`n / 10`</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9875</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">987</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">987</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">12</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">98</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">98</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">20</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">29</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+`n = 0` thì dừng.
+
+**▸ DO WHILE**
+
+Chạy thân trước, kiểm tra sau. Thân luôn chạy **ít nhất một lần**. Hay dùng để bắt nhập lại:
+
+```java title="DoWhile.java"
+import java.util.Scanner;
+
+public class DoWhile {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        int n;
+        do {
+            System.out.print("Nhập số từ 1 đến 10: ");
+            n = input.nextInt();
+        } while (n < 1 || n > 10);
+        System.out.println("Đã nhận " + n);
+    }
+}
+```
+```output
+Nhập số từ 1 đến 10: 15
+Nhập số từ 1 đến 10: 0
+Nhập số từ 1 đến 10: 7
+Đã nhận 7
+```
+
+**▸ VIẾT MỘT VÒNG LẶP**
+
+- **Bước 1:** Khởi tạo các biến trước vòng lặp.
+- **Bước 2:** Viết điều kiện để **tiếp tục**, không phải điều kiện để dừng.
+- **Bước 3:** Trong thân phải có lệnh làm điều kiện tiến dần tới sai.
+
+**▸ ⚠️ LƯU Ý**
+
+- Quên cập nhật biến thì **lặp vô hạn**. Bấm Ctrl + C để dừng.
+- `while (n > 0);` có dấu `;` cũng lặp vô hạn, vì thân rỗng.
+- Lặp đúng $n$ lần bằng `do while` đếm từ 1: điều kiện là `i <= n` sau khi `i++`. Viết `i < n` thì chỉ được $n - 1$ lần.

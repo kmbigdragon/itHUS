@@ -1,0 +1,55 @@
+---
+title: "7. Ngoài hình tròn và hình vành khăn"
+author: "Trần Đăng Quang Minh"
+description: "Miền ngoài cần điều kiện ở vô cùng, vành khăn cần giải hệ hai ẩn cho mỗi n."
+---
+
+**▸ NGOÀI HÌNH TRÒN**
+
+<Formula title="Dirichlet ngoài hình tròn, nghiệm bị chặn">
+
+$$
+u = a_{0} + \sum_{n=1}^{\infty}\left(\frac{R}{r}\right)^{n}(a_{n}\cos n\theta + b_{n}\sin n\theta), \qquad r > R
+$$
+
+</Formula>
+
+**Ví dụ 1:** $r > 2$, $u = 3 + \sin\theta$ khi $r = 2$: $u = 3 + \dfrac{2}{r}\sin\theta$. Khi $r \to \infty$, $u \to 3$: trung bình trên biên.
+
+Không yêu cầu bị chặn thì thêm $C\ln\dfrac{r}{2}$, $C\left(r - \dfrac{4}{r}\right)\sin\theta$, ... đều được: **vô số nghiệm**.
+
+**Neumann ở ngoài:** pháp tuyến ngoài của miền hướng **vào** gốc, $\partial_{\nu}u = -u_{r}$.
+
+**Ví dụ 2:** $r > 1$, $\partial_{\nu}u = \cos\theta$ khi $r = 1$, $u$ bị chặn: $u = a_{0} + \dfrac{b}{r}\cos\theta$, $-u_{r} = b\cos\theta$, $b = 1$. $u = a_{0} + \dfrac{\cos\theta}{r}$.
+
+**▸ VÀNH KHĂN**
+
+Mỗi $n$ có hai ẩn, hai biên cho hai phương trình.
+
+**Ví dụ 3:** $1 < r < 2$, $u = 0$ khi $r = 1$, $u = 1 + \sin\theta$ khi $r = 2$.
+
+- **$n = 0$:** $a_{0} + b_{0}\ln r$: $a_{0} = 0$, $b_{0}\ln 2 = 1$.
+- **$n = 1$:** $\left(cr + \dfrac{d}{r}\right)\sin\theta$: $c + d = 0$, $2c + \dfrac{d}{2} = 1$. $c = \dfrac{2}{3}$, $d = -\dfrac{2}{3}$.
+- Các số hạng khác bằng 0.
+
+$$
+u = \frac{\ln r}{\ln 2} + \frac{2}{3}\left(r - \frac{1}{r}\right)\sin\theta
+$$
+
+**Ví dụ 4, một biên Neumann:** $1 < r < 2$, $u = \cos\theta$ khi $r = 1$, $u_{r} = 0$ khi $r = 2$.
+
+- $\left(cr + \dfrac{d}{r}\right)\cos\theta$: $c + d = 1$, $c - \dfrac{d}{4} = 0$. $c = \dfrac{1}{5}$, $d = \dfrac{4}{5}$.
+- $n = 0$: $b_{0} = 0$, $a_{0} = 0$.
+- $u = \dfrac{1}{5}\left(r + \dfrac{4}{r}\right)\cos\theta$.
+
+**▸ MẸO**
+
+Ẩn $r^{n}, r^{-n}$ có thể thay bằng tổ hợp đã khớp một biên:
+
+- $\left(\dfrac{r}{a}\right)^{n} - \left(\dfrac{a}{r}\right)^{n}$ bằng 0 khi $r = a$.
+- $\left(\dfrac{r}{a}\right)^{n} + \left(\dfrac{a}{r}\right)^{n}$ có đạo hàm bằng 0 khi $r = a$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Neumann cả hai mép vành khăn: phải kiểm tra điều kiện tương thích, với độ dài cung là $r\,d\theta$, nhớ thừa số $r$.
+- Miền ngoài trong mặt phẳng: yêu cầu "bị chặn", không yêu cầu "tiến về 0" (thường không có nghiệm).

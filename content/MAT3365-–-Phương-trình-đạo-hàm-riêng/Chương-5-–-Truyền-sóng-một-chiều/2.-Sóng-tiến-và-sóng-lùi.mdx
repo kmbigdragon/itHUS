@@ -1,0 +1,45 @@
+---
+title: "2. Sóng tiến và sóng lùi"
+author: "Trần Đăng Quang Minh"
+description: "Đổi biến theo đặc trưng để thấy mọi nghiệm là tổng của một sóng chạy phải và một sóng chạy trái."
+---
+
+**▸ NGHIỆM TỔNG QUÁT**
+
+$u_{tt} - c^{2}u_{xx} = 0$: đặc trưng $x - ct = C$ và $x + ct = C$.
+
+- **Bước 1:** $\xi = x - ct$, $\eta = x + ct$.
+- **Bước 2:** $u_{tt} = c^{2}(v_{\xi\xi} - 2v_{\xi\eta} + v_{\eta\eta})$, $u_{xx} = v_{\xi\xi} + 2v_{\xi\eta} + v_{\eta\eta}$.
+- **Bước 3:** Trừ: $-4c^{2}v_{\xi\eta} = 0$. Vậy $v = F(\xi) + G(\eta)$.
+
+<Formula title="Sóng tiến cộng sóng lùi">
+
+$$
+u(x, t) = F(x - ct) + G(x + ct)
+$$
+
+- $F(x - ct)$: **sóng tiến**, dáng $F$ trượt sang phải với vận tốc $c$.
+- $G(x + ct)$: **sóng lùi**, dáng $G$ trượt sang trái với vận tốc $c$.
+
+</Formula>
+
+**▸ THẢ DÂY ĐANG NGHỈ**
+
+$u(x, 0) = f$, $u_{t}(x, 0) = 0$: $F = G = \dfrac{f}{2}$. Dáng ban đầu tách làm hai nửa, mỗi nửa chạy một phía.
+
+![Hai nửa chồng lên nhau lúc đầu, tách hẳn khi t = 1](/content/MAT3365/C5/tien-lui.svg)
+
+**Ví dụ:** $f(x) = 1 - |x|$ khi $|x| < 1$, ngoài ra 0, $c = 1$. Tại $t = \dfrac{1}{2}$:
+
+- $x = 0$: $\dfrac{1}{2}f\!\left(-\dfrac{1}{2}\right) + \dfrac{1}{2}f\!\left(\dfrac{1}{2}\right) = \dfrac{1}{4} + \dfrac{1}{4} = \dfrac{1}{2}$.
+- $x = \dfrac{1}{2}$: $\dfrac{1}{2}f(0) + \dfrac{1}{2}f(1) = \dfrac{1}{2}$.
+- $x = \dfrac{5}{4}$: $\dfrac{1}{2}f\!\left(\dfrac{3}{4}\right) + 0 = \dfrac{1}{8}$.
+
+**▸ CHỖ GÃY CHẠY THEO ĐẶC TRƯNG**
+
+$f$ gãy tại $-1, 0, 1$. Nghiệm gãy dọc các đường $x \pm t = -1$, $x \pm t = 0$, $x \pm t = 1$. Phương trình truyền sóng **không** làm trơn dữ kiện.
+
+**▸ ⚠️ LƯU Ý**
+
+- $F$, $G$ sai khác nhau hằng số: $F + a$ và $G - a$ cho cùng một $u$.
+- Viết nghiệm $f(x - ct) + f(x + ct)$ mà quên chia 2 là sai ngay tại $t = 0$.

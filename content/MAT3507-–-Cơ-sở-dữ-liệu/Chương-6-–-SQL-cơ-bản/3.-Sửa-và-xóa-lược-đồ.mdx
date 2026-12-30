@@ -1,0 +1,147 @@
+---
+title: "3. Sửa và xóa lược đồ"
+author: "Trần Đăng Quang Minh"
+description: "Lệnh ALTER TABLE thêm, bỏ, sửa cột và ràng buộc, lệnh DROP, TRUNCATE và khác nhau giữa các hệ quản trị."
+---
+
+**▸ SỬA BẢNG**
+
+```sql
+ALTER TABLE NHANVIEN ADD COLUMN Email VARCHAR(50);
+ALTER TABLE NHANVIEN ALTER COLUMN Email SET DEFAULT 'chua co';
+ALTER TABLE NHANVIEN ALTER COLUMN DiaChi TYPE VARCHAR(100);
+ALTER TABLE NHANVIEN RENAME COLUMN Email TO ThuDienTu;
+ALTER TABLE NHANVIEN ADD CONSTRAINT nv_tuoi CHECK (NgaySinh > '1940-01-01');
+ALTER TABLE NHANVIEN DROP CONSTRAINT nv_tuoi;
+ALTER TABLE NHANVIEN DROP COLUMN ThuDienTu;
+SELECT column_name, data_type FROM information_schema.columns
+WHERE table_name = 'nhanvien' ORDER BY ordinal_position;
+```
+
+```output
+ column_name |     data_type
+-------------+-------------------
+ manv        | character
+ ho          | character varying
+ ten         | character varying
+ ngaysinh    | date
+ gioitinh    | character
+ diachi      | character varying
+ luong       | integer
+ magsat      | character
+ mapb        | integer
+(9 rows)
+```
+
+**Thêm cột `NOT NULL`** vào bảng đã có dữ liệu thì phải kèm `DEFAULT`, vì các dòng cũ cần có giá trị.
+
+**Thêm ràng buộc** thì dữ liệu đang có phải thỏa mãn, nếu không lệnh bị từ chối:
+
+```sql
+ALTER TABLE NHANVIEN ADD CONSTRAINT nv_luong CHECK (Luong >= 30000);
+```
+
+```output
+ERROR:  check constraint "nv_luong" of relation "nhanvien" is violated by some row
+```
+
+**▸ XÓA BẢNG**
+
+```sql
+DROP TABLE PHONGBAN;
+```
+
+```output
+ERROR:  cannot drop table phongban because other objects depend on it
+DETAIL:  constraint nhanvien_mapb_fkey on table nhanvien depends on table phongban
+constraint truso_phong_mapb_fkey on table truso_phong depends on table phongban
+constraint duan_phongql_fkey on table duan depends on table phongban
+HINT:  Use DROP ... CASCADE to drop the dependent objects too.
+```
+
+PHONGBAN đang được trỏ tới nên không xóa được. Thêm `CASCADE` thì xóa bảng và **bỏ các ràng buộc khóa ngoại** trỏ tới nó (dữ liệu ở bảng kia vẫn còn):
+
+```sql
+DROP TABLE PHONGBAN CASCADE;
+SELECT count(*) FROM NHANVIEN;
+```
+
+```output
+NOTICE:  drop cascades to 3 other objects
+DETAIL:  drop cascades to constraint nhanvien_mapb_fkey on table nhanvien
+drop cascades to constraint truso_phong_mapb_fkey on table truso_phong
+drop cascades to constraint duan_phongql_fkey on table duan
+ count
+-------
+     8
+(1 row)
+```
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lệnh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Xóa gì</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`DELETE FROM b`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dữ liệu, từng dòng, có `WHERE`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`TRUNCATE b`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mọi dữ liệu, nhanh</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`DROP TABLE b`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cả dữ liệu lẫn cấu trúc</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`DROP SCHEMA s CASCADE`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mọi thứ trong schema</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`DROP DATABASE d`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cả CSDL</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+`DROP TABLE IF EXISTS b;` không báo lỗi khi bảng không có.
+
+**▸ KHÁC NHAU GIỮA CÁC HỆ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Việc</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">PostgreSQL</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">MySQL</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">SQL Server</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đổi kiểu cột</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`ALTER COLUMN c TYPE k`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`MODIFY COLUMN c k`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`ALTER COLUMN c k`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Thêm cột</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`ADD COLUMN c k`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`ADD COLUMN c k`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`ADD c k`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- `DROP` và `TRUNCATE` không hỏi lại. Kiểm tra kỹ đang ở CSDL nào trước khi chạy.
+- `DROP DATABASE` **không** có tùy chọn `CASCADE` hay `RESTRICT`. Hai từ đó dùng cho `DROP TABLE` và `DROP SCHEMA`.

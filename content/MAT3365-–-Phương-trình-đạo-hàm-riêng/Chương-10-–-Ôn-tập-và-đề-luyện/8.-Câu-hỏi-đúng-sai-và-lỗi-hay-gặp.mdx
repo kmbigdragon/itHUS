@@ -1,0 +1,136 @@
+---
+title: "8. Câu hỏi đúng sai và lỗi hay gặp"
+author: "Trần Đăng Quang Minh"
+description: "Mười bốn câu lý thuyết có giải thích, bảng lỗi mất điểm và cách tự kiểm tra đáp số."
+---
+
+**▸ ĐÚNG HAY SAI**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phát biểu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trả lời</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1. Bài toán Cauchy cho phương trình cấp một luôn có đúng một nghiệm.</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Sai.** Cần điều kiện hoành, và chỉ bảo đảm gần đường cho dữ kiện.</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2. $u_{t} + uu_{x} = 0$ với dữ kiện trơn thì nghiệm trơn mãi.</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Sai.** Đặc trưng có thể cắt nhau, tạo sốc.</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3. Nghiệm gián đoạn thỏa Rankine Hugoniot là duy nhất.</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Sai.** Cần thêm điều kiện entropy.</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4. Đổi biến không làm thay đổi loại của phương trình cấp hai.</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Đúng**, nếu định thức Jacobi khác 0.</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5. Phương trình truyền sóng làm trơn dữ kiện.</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Sai.** Chỗ gãy truyền đi theo đặc trưng. Truyền nhiệt mới làm trơn.</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">6. Dây dài $L$ hai đầu cố định dao động tuần hoàn chu kỳ $\dfrac{2L}{c}$.</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Đúng.**</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">7. Thanh cách nhiệt hai đầu nguội dần về 0.</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Sai.** Về nhiệt độ trung bình.</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">8. Bài toán Neumann của Laplace có nghiệm thì có vô số nghiệm.</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Đúng.** Cộng hằng số tùy ý.</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">9. Hàm điều hòa khác hằng số không đạt lớn nhất ở bên trong miền liên thông.</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Đúng.** Nguyên lý cực đại mạnh.</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">10. Phương trình truyền sóng cũng có nguyên lý cực đại.</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Sai.** $\sin x\sin t$ bằng 0 lúc đầu và ở hai đầu, bên trong lên tới 1.</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">11. Nhiệt truyền với vận tốc hữu hạn theo phương trình truyền nhiệt.</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Sai.** Dữ kiện không âm, khác 0 đâu đó thì $u > 0$ khắp nơi ngay sau đó.</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">12. Trong mặt phẳng, sóng đi qua rồi thì tắt hẳn.</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Sai.** Chỉ đúng trong không gian ba chiều.</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">13. Tích hai nghiệm một chiều là nghiệm hai chiều với truyền nhiệt.</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Đúng.** Với truyền sóng thì sai.</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">14. Biết $u(x, T)$ thì tìm lại được $u(x, 0)$ một cách ổn định.</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Đúng với sóng, sai với nhiệt.**</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ LỖI HAY MẤT ĐIỂM**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lỗi</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sửa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Viết ngay chuỗi nghiệm, không dẫn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Nêu bài toán trị riêng, nêu $X_{n}$, $\lambda_{n}$, rồi mới viết chuỗi</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Bỏ số hạng $n = 0$ với biên Neumann</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Kiểm tra $\lambda = 0$ riêng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dùng công thức cả trục cho nửa trục</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Viết rõ thác triển lẻ hay chẵn</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đổi biên khác 0 rồi quên đổi điều kiện đầu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Viết lại cả bốn thứ: phương trình, hai biên, điều kiện đầu</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Quên $r$ trong $ds = r\,d\theta$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Nhớ khi tính điều kiện tương thích</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Sai dấu pháp tuyến trên cung trong</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\partial_{\nu}u = -u_{r}$ ở bán kính nhỏ</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Lẫn $c$ và $c^{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{tt} = 4u_{xx}$ thì $c = 2$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Quên điều kiện entropy khi chọn sốc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chỉ có sốc khi đặc trưng chạy vào nhau</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ TỰ KIỂM TRA**
+
+- **Bước 1:** Thay $t = 0$, có ra dữ kiện đầu không?
+- **Bước 2:** Thay biên, có đúng không?
+- **Bước 3:** Đạo hàm thử vào phương trình.
+- **Bước 4:** Nghiệm chia khoảng: hai công thức có bằng nhau tại điểm nối không (trừ chỗ sốc)?
+- **Bước 5:** Cho $t \to \infty$, kết quả có hợp lý không?
+
+**▸ ⚠️ LƯU Ý**
+
+- Viết thêm một dòng "thử lại" ở cuối bài. Vừa tự bắt lỗi, vừa được điểm.
+- Hệ số bằng 0 thì nói rõ "các hệ số khác bằng 0", không để trống.

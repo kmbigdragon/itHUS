@@ -1,0 +1,92 @@
+---
+title: "1. Trường phân rã của một đa thức"
+author: "Trần Đăng Quang Minh"
+description: "Trường nhỏ nhất chứa đủ các nghiệm của một đa thức, cách dựng, bậc không quá n giai thừa và ví dụ tính bậc cụ thể."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+**Trường phân rã** của $f \in F[x]$ trên $F$ là trường $K \supseteq F$ sao cho:
+
+- $f = c(x - \alpha_{1}) \cdots (x - \alpha_{n})$ trong $K[x]$.
+- $K = F(\alpha_{1}, \dots, \alpha_{n})$: không thừa gì ngoài các nghiệm.
+
+**▸ CÁCH DỰNG**
+
+- **Bước 1:** Thêm một nghiệm $\alpha_{1}$ của $f$ (định lý Kronecker).
+- **Bước 2:** Chia $f$ cho $x - \alpha_{1}$, được đa thức bậc $n - 1$.
+- **Bước 3:** Lặp lại với đa thức đó.
+
+Mỗi bước bậc không quá $n, n - 1, \dots$, nên
+
+<Formula title="Bậc của trường phân rã">
+
+$$
+[K : F] \le n!
+$$
+
+</Formula>
+
+**▸ VÍ DỤ 1: BẬC BA**
+
+$f = x^{3} - 2$ trên $\mathbb{Q}$. Ba nghiệm $\theta, \omega\theta, \omega^{2}\theta$ với $\theta = \sqrt[3]{2}$, $\omega = \dfrac{-1 + i\sqrt{3}}{2}$.
+
+![Ba nghiệm là đỉnh tam giác đều, trường phân rã có bậc 6](/content/MAT3347/C3/truong-phan-ra.svg)
+
+- **Bước 1:** $[\mathbb{Q}(\theta) : \mathbb{Q}] = 3$. Trường này gồm toàn số thực nên không chứa $\omega\theta$.
+- **Bước 2:** $K = \mathbb{Q}(\theta, \omega)$, $\omega$ là nghiệm của $x^{2} + x + 1$, nên $[K : \mathbb{Q}(\theta)] = 2$.
+- **Bước 3:** $[K : \mathbb{Q}] = 6 = 3!$.
+
+**▸ VÍ DỤ 2: MỘT NGHIỆM LÀ ĐỦ**
+
+$f = x^{4} - 10x^{2} + 1$ có nghiệm $\pm\sqrt{2} \pm \sqrt{3}$. Trường phân rã là $\mathbb{Q}(\sqrt{2}, \sqrt{3})$, bậc 4. Thêm một nghiệm là có đủ bốn nghiệm.
+
+**▸ VÍ DỤ 3: ĐA THỨC TÁCH ĐƯỢC**
+
+$(x^{2} - 2)(x^{2} - 3)$ cũng có trường phân rã $\mathbb{Q}(\sqrt{2}, \sqrt{3})$. Hai đa thức khác nhau có thể có cùng trường phân rã.
+
+**▸ BẢNG VÍ DỤ TRÊN Q**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$f$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trường phân rã</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bậc</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{2} + 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(i)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{4} + 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\sqrt{2}, i)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{3} - 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\sqrt[3]{2}, \omega)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{4} - 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\sqrt[4]{2}, i)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{3} - 3x + 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\alpha)$, $\alpha$ là một nghiệm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Trường phân rã phụ thuộc trường gốc: của $x^{2} + 1$ trên $\mathbb{R}$ là $\mathbb{C}$.
+- Bậc của trường phân rã là ước của $n!$, không phải lúc nào cũng bằng $n!$.

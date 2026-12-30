@@ -1,0 +1,81 @@
+---
+title: "6. Đề luyện cuối kỳ số 2"
+author: "Trần Đăng Quang Minh"
+description: "Poisson với Neumann trong hình chữ nhật, truyền nhiệt ba chiều dữ kiện tách biến, sóng có nguồn bật trong một khoảng thời gian."
+---
+
+**▸ ĐỀ BÀI**
+
+**Câu 1.** $\Delta u = 2$ khi $0 < x < \pi$, $0 < y < 1$; $u_{x} = 0$ khi $x = 0$ và $x = \pi$; $u_{y}(x, 0) = \cos x$; $u_{y}(x, 1) = C$.
+
+- (a) Tìm $C$ để bài toán có nghiệm.
+- (b) Chứng minh hai nghiệm sai khác nhau một hằng số.
+- (c) Giải bài toán.
+
+**Câu 2.** $u_{t} = 2\Delta u$ trong $\mathbb{R}^{3}$, $u(x, y, z, 0) = e^{-x^{2}}y^{2}\chi_{[0, \infty)}(z)$. Tìm nghiệm tường minh.
+
+**Câu 3.** $u_{tt} = \Delta u + f$ trong $\mathbb{R}^{3}$, dữ kiện đầu bằng 0, $f = 1$ khi $r \le 1$ và $0 < t < 1$, $0$ ở chỗ khác. $P$ cách $O$ là 5. Tính $u(P, t)$.
+
+**▸ LỜI GIẢI**
+
+**Câu 1.**
+
+- (a) $\displaystyle\iint 2\,dA = 2\pi$. Trên biên: $-\displaystyle\int_{0}^{\pi}\cos x\,dx + C\pi = C\pi$. Vậy $C = 2$.
+- (b) $w$ là hiệu hai nghiệm: $\Delta w = 0$, $\partial_{\nu}w = 0$. $\displaystyle\iint|\nabla w|^{2} = \oint w\,\partial_{\nu}w\,ds - \iint w\Delta w = 0$, nên $\nabla w = 0$, $w$ là hằng số.
+- (c) $p = y^{2}$ có $\Delta p = 2$, $p_{x} = 0$. $w = u - y^{2}$: $\Delta w = 0$, $w_{y}(x, 0) = \cos x$, $w_{y}(x, 1) = 0$. Thử $w = B\cosh(1 - y)\cos x$: $w_{y}(x, 0) = -B\sinh 1\cos x$, $B = -\dfrac{1}{\sinh 1}$.
+
+$$
+u = a_{0} + y^{2} - \frac{\cosh(1 - y)}{\sinh 1}\cos x
+$$
+
+**Câu 2.** $K = 2$, ba thừa số:
+
+- $e^{-x^{2}}$ cho $\dfrac{1}{\sqrt{1 + 8t}}e^{-x^{2}/(1 + 8t)}$;
+- $y^{2}$ cho $y^{2} + 4t$;
+- $\chi_{[0, \infty)}(z)$ cho $\dfrac{1}{2}\left(1 + \operatorname{erf}\dfrac{z}{\sqrt{8t}}\right)$.
+
+$$
+u = \frac{y^{2} + 4t}{2\sqrt{1 + 8t}}\,e^{-\frac{x^{2}}{1 + 8t}}\left(1 + \operatorname{erf}\frac{z}{\sqrt{8t}}\right)
+$$
+
+**Câu 3.** Với $0 < s < 1$: $w(P, \tau; s) = \dfrac{1 - (\tau - 5)^{2}}{20}$ khi $4 < \tau < 6$, ngoài ra 0. Đổi biến $\tau = t - s$:
+
+$$
+u = \int_{0}^{1}w(P, t - s; s)ds = \int_{t - 1}^{t}w(P, \tau)d\tau \quad (t > 1)
+$$
+
+Đặt $q = t - 5$:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$t$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$u(P, t)$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$t \le 4$ hoặc $t \ge 7$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$4 < t \le 5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{1}{20}\left(\dfrac{2}{3} + q - \dfrac{q^{3}}{3}\right)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$5 < t \le 6$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{1}{20}\left(\dfrac{2}{3} + q - q^{2}\right)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$6 < t < 7$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{1}{20}\left(\dfrac{2}{3} - (q - 1) + \dfrac{(q - 1)^{3}}{3}\right)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Câu 1(a): pháp tuyến ngoài trên $y = 0$ là $-u_{y}$.
+- Câu 3: nguồn bật 1 đơn vị thời gian, vùng nguồn dày 2, tín hiệu kéo dài $2 + 1 = 3$ đơn vị, từ $t = 4$ tới $t = 7$.

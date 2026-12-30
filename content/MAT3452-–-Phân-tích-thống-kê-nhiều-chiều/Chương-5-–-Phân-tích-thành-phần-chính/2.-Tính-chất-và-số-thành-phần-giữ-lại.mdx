@@ -1,0 +1,98 @@
+---
+title: "2. Tính chất và số thành phần giữ lại"
+author: "Trần Đăng Quang Minh"
+description: "Tổng phương sai không đổi, tỷ lệ phương sai giải thích được, tương quan giữa thành phần chính và biến gốc, dự báo biến gốc."
+---
+
+**▸ TỔNG PHƯƠNG SAI KHÔNG ĐỔI**
+
+<Formula title="Tổng phương sai">
+
+$$
+\sum_{i=1}^{n} D(X_{i}) = tr(\Sigma) = \sum_{i=1}^{n} \lambda_{i} = \sum_{i=1}^{n} D(Y_{i})
+$$
+
+</Formula>
+
+Xoay trục không làm mất thông tin, chỉ phân bố lại.
+
+<Formula title="Tỷ lệ phương sai của thành phần thứ k">
+
+$$
+\frac{\lambda_{k}}{\lambda_{1} + \lambda_{2} + \dots + \lambda_{n}}
+$$
+
+</Formula>
+
+Với ví dụ bài trước: tổng là 8, các tỷ lệ là $5.83/8 = 73\%$, $25\%$, $2\%$. Hai thành phần đầu giữ 98%, bỏ $Y_{3}$ gần như không mất gì.
+
+**▸ TƯƠNG QUAN VỚI BIẾN GỐC**
+
+<Formula title="Hệ số tương quan giữa thành phần chính và biến gốc">
+
+$$
+cov(Y_{i}, X_{j}) = \lambda_{i} e_{ij}, \qquad \rho_{Y_{i}, X_{j}} = \frac{e_{ij}\sqrt{\lambda_{i}}}{\sqrt{\sigma_{jj}}}
+$$
+
+</Formula>
+
+Lý do: $X_{j} = u^TX$ với $u$ là vectơ có 1 ở vị trí $j$. $cov(e_{i}^TX, u^TX) = e_{i}^T\Sigma u = \lambda_{i}e_{i}^Tu = \lambda_{i}e_{ij}$.
+
+Trong ví dụ:
+
+- $\rho_{Y_{1}, X_{1}} = 0.383\sqrt{5.83}/\sqrt{1} = 0.925$.
+- $\rho_{Y_{1}, X_{2}} = -0.924\sqrt{5.83}/\sqrt{5} = -0.998$.
+- $\rho_{Y_{1}, X_{3}} = 0$.
+
+Dùng cả hệ số $e_{ij}$ và tương quan để hiểu ý nghĩa của thành phần. $Y_{1}$ ở đây chủ yếu là $X_{2}$ đổi dấu.
+
+**▸ CHỌN SỐ THÀNH PHẦN**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Quy tắc</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tỷ lệ cộng dồn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giữ đủ để đạt 80% đến 90%</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đồ thị giá trị riêng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giữ tới trước chỗ đường gấp khúc nằm ngang</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Giá trị riêng lớn hơn trung bình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">với dữ liệu chuẩn hóa là $\lambda_{i} > 1$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+![Đồ thị giá trị riêng và tỷ lệ cộng dồn của dữ liệu kẹo](/content/MAT3452/C5/chon-so.svg)
+
+**▸ DỰ BÁO BIẾN GỐC**
+
+Từ $Y = P^TX$ suy ra $X = PY$, tức $X_{j} = \sum_{i=1}^{n} e_{ij}Y_{i}$. Chỉ giữ $p$ thành phần đầu:
+
+<Formula title="Dự báo biến gốc từ p thành phần chính">
+
+$$
+\hat{X}_{j} = \sum_{i=1}^{p} e_{ij} Y_{i}, \qquad
+\frac{\sum_{j} D(X_{j} - \hat{X}_{j})}{\sum_{j} D(X_{j})} = \frac{\lambda_{p+1} + \dots + \lambda_{n}}{\lambda_{1} + \dots + \lambda_{n}}
+$$
+
+</Formula>
+
+Đây là cách dự báo bậc nhất tốt nhất chỉ dùng $p$ biến. Trong ví dụ với $p = 2$: sai số chỉ còn $0.17/8 = 2\%$ tổng phương sai.
+
+Viết cho $X_{1}$: $\hat{X}_{1} = 0.383Y_{1}$, phần bỏ đi là $0.924Y_{3}$ có phương sai $0.854 \times 0.172 = 0.146$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Tỷ lệ phương sai chỉ nói về **toàn bộ** các biến. Một biến riêng lẻ vẫn có thể bị mất gần hết thông tin.
+- Thành phần cuối có $\lambda \approx 0$ cho biết các biến gần như thỏa một hệ thức tuyến tính.

@@ -1,0 +1,88 @@
+---
+title: "3. Nạp chồng và ghi đè"
+author: "Trần Đăng Quang Minh"
+description: "Phân biệt nạp chồng cùng tên khác tham số với ghi đè phương thức của lớp cha hoặc interface, cách Java chọn phương thức."
+---
+
+**▸ HAI KHÁI NIỆM DỄ NHẦM**
+
+![Nạp chồng trong một lớp, ghi đè giữa lớp cha và lớp con](/content/MAT2505/C8/nap-chong-ghi-de.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nạp chồng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ghi đè</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ở đâu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thường trong cùng một lớp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lớp con viết lại của lớp cha, interface</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Tham số</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**khác**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**giống**</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Kiểu trả về</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tùy ý</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giống, hoặc là kiểu con</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chọn khi nào</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lúc dịch</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lúc chạy</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ NẠP CHỒNG**
+
+```java title="Overload.java"
+public class Overload {
+    static int max(int a, int b) {
+        System.out.print("max(int, int): ");
+        return a > b ? a : b;
+    }
+
+    static double max(double a, double b) {
+        System.out.print("max(double, double): ");
+        return a > b ? a : b;
+    }
+
+    static int max(int a, int b, int c) {
+        System.out.print("max(int, int, int): ");
+        return Math.max(a, Math.max(b, c));
+    }
+
+    public static void main(String[] args) {
+        System.out.println(max(3, 5));
+        System.out.println(max(3, 5.5));
+        System.out.println(max(3, 9, 5));
+    }
+}
+```
+```output
+max(int, int): 5
+max(double, double): 5.5
+max(int, int, int): 9
+```
+
+`max(3, 5.5)` không khớp `(int, int)`. Java tự đổi 3 thành 3.0 rồi dùng bản `(double, double)`.
+
+Trong thư viện: `Math.abs` có 4 bản cho `int`, `long`, `float`, `double`. `println` cũng có nhiều bản.
+
+**▸ GHI ĐÈ**
+
+`Rectangle` và `Circle` viết phần thân của `getArea` khai báo trong `Shape`. Khi gọi `s.getArea()`, Java xem **đối tượng thật** là gì để chọn bản nào. Chi tiết ở [Đa hình](/subjects/mat2505-lap-trinh-co-ban/chuong-9-ke-thua/3-da-hinh).
+
+**▸ ⚠️ LƯU Ý**
+
+- Chỉ khác kiểu trả về thì **không** phải nạp chồng, mà là lỗi dịch.
+- Định ghi đè nhưng viết sai kiểu tham số thì thành nạp chồng, chương trình chạy sai mà không báo. Luôn viết `@Override`.

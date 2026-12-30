@@ -1,0 +1,104 @@
+---
+title: "8. WSClock"
+author: "Trần Đăng Quang Minh"
+description: "Tập làm việc của tiến trình, thuật toán WSClock kết hợp tập làm việc với Clock, và bảng so sánh mọi thuật toán thay trang."
+---
+
+**▸ TẬP LÀM VIỆC**
+
+**Tập làm việc** (working set) $w(k, t)$ là tập các trang được dùng trong $k$ lần truy cập gần nhất tính tới thời điểm $t$.
+
+- Tập làm việc nằm hết trong bộ nhớ: ít lỗi trang.
+- Bộ nhớ nhỏ hơn tập làm việc: lỗi trang liên tục, gọi là **thrashing**.
+
+Đếm $k$ lần truy cập thì khó. Thực tế dùng thời gian: tập làm việc là các trang được dùng trong $\tau$ đơn vị thời gian chạy gần nhất của tiến trình.
+
+**▸ WSCLOCK**
+
+Xếp các trang thành vòng tròn như Clock. Mỗi trang giữ thêm **thời điểm dùng gần nhất**. Khi có lỗi trang, xét trang kim đang chỉ:
+
+- **Trường hợp 1:** R = 1. Trang vừa được dùng. Ghi thời điểm hiện tại vào trang, đặt R = 0, kim đi tiếp.
+- **Trường hợp 2:** R = 0, tuổi $> \tau$, M = 0. Trang ngoài tập làm việc và không cần ghi lại. **Thay** trang này.
+- **Trường hợp 3:** R = 0, tuổi $> \tau$, M = 1. Đặt lịch ghi trang xuống đĩa, kim đi tiếp tìm trang khác.
+- **Trường hợp 4:** R = 0, tuổi $\le \tau$. Trang còn trong tập làm việc, kim đi tiếp.
+
+<Formula title="Tuổi của trang">
+
+$$
+age = t_{now} - t_{last}
+$$
+
+</Formula>
+
+**▸ VÍ DỤ**
+
+Thời điểm hiện tại 2204, $\tau = 100$. Kim đang chỉ trang có thời điểm 2014, R = 1.
+
+![Kim bỏ qua trang R = 1 rồi thay trang có tuổi 991](/content/MAT3366/C4/wsclock.svg)
+
+- **Bước 1:** Trang 2014, R = 1: ghi lại thời điểm 2204, đặt R = 0, đi tiếp.
+- **Bước 2:** Trang 1213, R = 0: tuổi là $2204 - 1213 = 991 > 100$. Trang này M = 0 nên thay luôn.
+- **Bước 3:** Trang mới có thời điểm 2204, R = 1. Kim sang trang kế.
+
+**▸ ĐI HẾT MỘT VÒNG MÀ CHƯA CHỌN ĐƯỢC**
+
+- Đã đặt lịch ghi ít nhất một trang: đi tiếp, thế nào cũng gặp trang vừa ghi xong.
+- Chưa đặt lịch ghi trang nào: mọi trang đều trong tập làm việc. Lấy một trang chưa sửa bất kỳ, không có thì lấy trang ở kim.
+
+**▸ BẢNG SO SÁNH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thuật toán</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhận xét</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tối ưu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không cài đặt được, dùng để so sánh</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">NRU</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đơn giản, thô</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">FIFO</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có thể loại trang quan trọng, có nghịch lý Belady</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Second Chance</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tốt hơn FIFO nhiều</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Clock</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">như Second Chance, cài đặt gọn, dùng được</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">LRU</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">rất tốt nhưng khó cài đúng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Aging</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gần giống LRU, hiệu quả</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Tập làm việc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tốt nhưng tốn thời gian duyệt</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">WSClock</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tốt và hiệu quả</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Hai thuật toán đáng dùng nhất là **Aging** và **WSClock**.
+
+**▸ ⚠️ LƯU Ý**
+
+- Chọn $\tau$ quá nhỏ thì loại nhầm trang đang cần, quá lớn thì giữ nhiều trang thừa.
+- Khi máy thrashing, đổi thuật toán không cứu được. Phải bớt số tiến trình hoặc thêm bộ nhớ.

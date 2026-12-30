@@ -1,0 +1,162 @@
+---
+title: "3. So sánh mẫu cặp"
+author: "Trần Đăng Quang Minh"
+description: "Kiểm định trước và sau trên cùng đối tượng bằng cách lấy hiệu, thống kê T bình phương cho mẫu cặp và lỗi thường gặp."
+---
+
+**▸ KHI NÀO LÀ MẪU CẶP**
+
+Cùng một đối tượng được đo hai lần (trước và sau, tay trái và tay phải, hai phòng thí nghiệm). Hai lần đo **không độc lập**, nên không dùng được cách của [hai mẫu độc lập](/subjects/mat3452-phan-tich-thong-ke-nhieu-chieu/chuong-4-so-sanh-vecto-trung-binh/2-so-sanh-hai-mau-doc-lap).
+
+**▸ Ý TƯỞNG**
+
+Lấy hiệu $D_{j} = X_{j}^{(2)} - X_{j}^{(1)}$ cho từng đối tượng. Khi đó chỉ còn **một** mẫu, và $H_{0}: \mu_{1} = \mu_{2}$ thành $H_{0}: \delta = 0$.
+
+<Formula title="Kiểm định mẫu cặp">
+
+$$
+T^{2} = n\,\bar{D}^T S_{d}^{-1} \bar{D} > \frac{p(n - 1)}{n - p}\, F_{p,\,n-p}(\alpha)
+$$
+
+</Formula>
+
+$S_{d}$ là hiệp phương sai mẫu của các hiệu, chia cho $n - 1$.
+
+**▸ VÍ DỤ**
+
+Bảy học sinh thi hai môn trước và sau một khóa học:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Học sinh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sau</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hiệu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(62, 55)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(66, 57)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(4, 2)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(70, 60)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(73, 66)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(3, 6)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(58, 52)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(63, 53)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(5, 1)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(75, 68)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(77, 70)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(2, 2)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(66, 61)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(72, 62)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(6, 1)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(72, 59)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(74, 64)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(2, 5)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(60, 57)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(65, 58)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(5, 1)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+- **Bước 1:** $\bar{D} = \left(\dfrac{27}{7}, \dfrac{18}{7}\right)^T = (3.857, 2.571)^T$.
+- **Bước 2:** $S_{d} = \begin{pmatrix} 2.476 & -2.238 \\ -2.238 & 4.286 \end{pmatrix}$, $\det S_{d} = 5.603$.
+- **Bước 3:** $\bar{D}^TS_{d}^{-1}\bar{D} = \dfrac{4.286 \cdot 3.857^{2} + 2 \cdot 2.238 \cdot 3.857 \cdot 2.571 + 2.476 \cdot 2.571^{2}}{5.603} = 22.23$.
+- **Bước 4:** $T^{2} = 7 \times 22.23 = 155.6$.
+- **Bước 5:** Ngưỡng $\dfrac{2 \cdot 6}{5} F_{2,5}(0.05) = 2.4 \times 5.786 = 13.89$.
+- **Kết luận:** bác bỏ $H_{0}$. Điểm sau khóa học khác trước.
+
+```python title="t2_cap.py"
+import numpy as np
+from scipy import stats
+
+truoc = np.array([[62, 55], [70, 60], [58, 52], [75, 68], [66, 61], [72, 59], [60, 57]], float)
+sau = np.array([[66, 57], [73, 66], [63, 53], [77, 70], [72, 62], [74, 64], [65, 58]], float)
+D = sau - truoc
+n, p = D.shape
+tb, S = D.mean(axis=0), np.cov(D.T)
+T2 = n * tb @ np.linalg.inv(S) @ tb
+nguong = p * (n - 1) / (n - p) * stats.f.isf(0.05, p, n - p)
+print("trung bình hiệu:", tb.round(4), "\nSd =\n", S.round(4))
+print("T2 =", T2.round(3), " ngưỡng =", nguong.round(3))
+```
+```output
+trung bình hiệu: [3.8571 2.5714] 
+Sd =
+ [[ 2.4762 -2.2381]
+ [-2.2381  4.2857]]
+T2 = 155.575  ngưỡng = 13.887
+```
+
+![Mỗi mũi tên là một học sinh, bên phải là các vectơ hiệu](/content/MAT3452/C4/mau-cap.svg)
+
+Điểm $(0, 0)$ (không đổi) nằm ngoài elip tin cậy của trung bình hiệu.
+
+**▸ VÌ SAO LẤY HIỆU TỐT HƠN**
+
+Học sinh giỏi thì cả trước lẫn sau đều cao. Sự khác nhau **giữa các học sinh** rất lớn, che mất tác dụng của khóa học. Lấy hiệu bỏ đi phần này, chỉ còn mức thay đổi của từng người.
+
+**▸ BA CÔNG THỨC CẠNH NHAU**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bài toán</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$T^{2}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hệ số trước $F$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bậc tự do của $F$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Một mẫu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n(\bar{X} - \mu_{0})^TS^{-1}(\bar{X} - \mu_{0})$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{p(n-1)}{n-p}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p,\ n - p$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Mẫu cặp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n\bar{D}^TS_{d}^{-1}\bar{D}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{p(n-1)}{n-p}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p,\ n - p$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hai mẫu độc lập</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$d^T\left[\left(\frac{1}{n_{1}} + \frac{1}{n_{2}}\right)S\right]^{-1}d$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{p(n_{1}+n_{2}-2)}{n_{1}+n_{2}-p-1}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p,\ n_{1}+n_{2}-p-1$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Hệ số $\dfrac{p(n-1)}{n-p}$ rất hay bị quên ở mẫu cặp. So thẳng $T^{2}$ với $F$ là sai.
+- $n$ là số **cặp**, không phải tổng số lần đo.
+- Không có nhóm đối chứng thì khác nhau chưa chắc do khóa học: học sinh có thể tiến bộ theo thời gian.

@@ -1,0 +1,124 @@
+---
+title: "2. Đọc và ghi tệp văn bản"
+author: "Trần Đăng Quang Minh"
+description: "Ghi tệp bằng PrintWriter, đọc từng dòng bằng BufferedReader, tự đóng tệp, ghi nối vào cuối và chép tệp qua bộ đệm."
+---
+
+**▸ GHI RỒI ĐỌC LẠI**
+
+```java title="WriteRead.java"
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
+
+public class WriteRead {
+    public static void main(String[] args) throws IOException {
+        try (PrintWriter out = new PrintWriter(new FileWriter("poem.txt"))) {
+            out.println("Dòng thứ nhất");
+            out.println("Dòng thứ hai");
+            out.printf("%d + %d = %d%n", 2, 3, 2 + 3);
+        }       // tự đóng tệp ở đây
+
+        try (BufferedReader in = new BufferedReader(new FileReader("poem.txt"))) {
+            String line;
+            int n = 0;
+            while ((line = in.readLine()) != null) {
+                System.out.println(++n + ": " + line);
+            }
+        }
+    }
+}
+```
+```output
+1: Dòng thứ nhất
+2: Dòng thứ hai
+3: 2 + 3 = 5
+```
+
+- **Ghi**: `PrintWriter` có `print`, `println`, `printf` như `System.out`.
+- **Đọc**: lặp `readLine()` tới khi được `null`.
+- `try (...)` tự đóng tệp.
+
+**▸ GHI ĐÈ HAY GHI NỐI?**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Viết</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tệp đã có sẵn thì</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`new FileWriter("a.txt")`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**xóa** nội dung cũ</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`new FileWriter("a.txt", true)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ghi tiếp vào cuối</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CHÉP TỆP BẤT KỲ**
+
+Ảnh, nhạc không phải văn bản nên dùng luồng byte. Đọc từng khối cho nhanh:
+
+![Mỗi lần đọc nhiều nhất 1024 byte, ghi đúng số byte vừa đọc](/content/MAT2505/C11/chep-tep.svg)
+
+```java title="CopyFile.java"
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+
+public class CopyFile {
+    public static void main(String[] args) {
+        try (FileInputStream in = new FileInputStream(args[0]);
+             FileOutputStream out = new FileOutputStream(args[1])) {
+            byte[] buffer = new byte[1024];
+            int n, total = 0;
+            while ((n = in.read(buffer)) != -1) {
+                out.write(buffer, 0, n);
+                total += n;
+            }
+            System.out.println("Đã chép " + total + " byte");
+        } catch (IOException e) {
+            System.out.println("Không chép được: " + e.getMessage());
+        }
+    }
+}
+```
+
+```bash
+java CopyFile data.txt copy.txt
+```
+
+```output
+Đã chép 24 byte
+```
+
+Tệp nguồn không tồn tại:
+
+```output
+Không chép được: none.txt (The system cannot find the file specified)
+```
+
+**▸ CÁCH NGẮN VỚI LỚP FILES**
+
+```java
+List<String> lines = Files.readAllLines(Path.of("poem.txt"));
+Files.writeString(Path.of("a.txt"), "Xin chào\n");
+Files.copy(Path.of("a.txt"), Path.of("b.txt"));
+```
+
+Lớp `Files` trong gói `java.nio.file`. `readAllLines` đọc cả tệp vào bộ nhớ nên không dùng cho tệp rất lớn.
+
+**▸ ⚠️ LƯU Ý**
+
+- Phải ghi `out.write(buffer, 0, n)`, không phải `out.write(buffer)`: lần cuối `buffer` còn dữ liệu cũ.
+- Từ Java 18 tệp văn bản mặc định là UTF-8. Bản cũ hơn trên Windows thì phải ghi rõ, không thì hỏng dấu tiếng Việt.
+- Đường dẫn tương đối tính từ thư mục đang **chạy** chương trình, không phải thư mục chứa mã.

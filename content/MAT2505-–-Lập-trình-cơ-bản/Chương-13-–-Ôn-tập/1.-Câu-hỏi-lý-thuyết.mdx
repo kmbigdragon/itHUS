@@ -1,0 +1,40 @@
+---
+title: "1. Câu hỏi lý thuyết"
+author: "Trần Đăng Quang Minh"
+description: "Câu hỏi ngắn kèm trả lời về biến, kiểu dữ liệu, phương thức, mảng, lớp, interface, kế thừa, ngoại lệ và vào ra trong Java."
+---
+
+**▸ CƠ BẢN**
+
+- **Java là ngôn ngữ biên dịch hay thông dịch?** Cả hai. `javac` dịch ra bytecode, JVM thông dịch và dịch tiếp những đoạn chạy nhiều ra mã máy.
+- **JDK khác JRE thế nào?** JDK có thêm trình dịch và công cụ để phát triển.
+- **`==` khác `equals`?** `==` so giá trị của biến, với đối tượng là so địa chỉ. `equals` so nội dung, nếu lớp có viết lại.
+- **`i++` khác `++i`?** Giá trị của biểu thức là giá trị cũ, và giá trị mới.
+- **Vì sao `float x = 0.5;` lỗi?** `0.5` là `double`, không tự đổi sang `float`.
+- **`while` khác `do while`?** `do while` chạy thân ít nhất một lần.
+
+**▸ PHƯƠNG THỨC VÀ MẢNG**
+
+- **Java truyền tham số kiểu gì?** Luôn chép giá trị. Với mảng và đối tượng, giá trị được chép là địa chỉ.
+- **Mảng có đổi độ dài được không?** Không. Phải tạo mảng mới hoặc dùng `ArrayList`.
+- **Đệ quy cần gì để dừng?** Trường hợp cơ sở, và dữ liệu nhỏ dần sau mỗi lời gọi.
+
+**▸ LỚP VÀ ĐỐI TƯỢNG**
+
+- **`static` nghĩa là gì?** Thuộc về lớp, không thuộc đối tượng nào.
+- **Không ghi quyền truy cập thì là gì?** Dùng được trong cùng gói.
+- **Interface khác lớp thế nào?** Interface nói phải có phương thức nào, không có thuộc tính riêng của đối tượng, không tạo đối tượng được.
+- **Nạp chồng khác ghi đè?** Nạp chồng: khác tham số, chọn lúc dịch. Ghi đè: cùng tham số ở lớp con, chọn lúc chạy.
+- **Lớp con có kế thừa thành phần `private` không?** Có trong đối tượng nhưng không truy cập trực tiếp được.
+
+**▸ NGOẠI LỆ VÀ VÀO RA**
+
+- **Ngoại lệ checked khác unchecked?** Checked thì trình dịch bắt phải `catch` hoặc `throws`.
+- **`finally` có luôn chạy không?** Có, trừ khi chương trình bị kết thúc hẳn, ví dụ `System.exit`.
+- **`throw` khác `throws`?** `throw` ném ngay một ngoại lệ, `throws` khai báo ở đầu phương thức.
+- **Khi nào dùng luồng byte?** Khi dữ liệu không phải văn bản.
+- **Truy cập ngẫu nhiên cần điều kiện gì?** Các bản ghi dài bằng nhau.
+
+**▸ ⚠️ LƯU Ý**
+
+- Trả lời lý thuyết nên kèm một ví dụ ngắn vài dòng mã.

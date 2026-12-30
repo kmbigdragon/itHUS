@@ -1,0 +1,110 @@
+---
+title: "5. Gói"
+author: "Trần Đăng Quang Minh"
+description: "Chia lớp vào các gói, quan hệ giữa gói và thư mục, từ khóa package và import, dịch và chạy chương trình có nhiều gói."
+---
+
+**▸ GÓI LÀ GÌ**
+
+**Gói** (package) nhóm các lớp liên quan, giống như thư mục chứa tệp.
+
+- Tránh trùng tên: hai gói khác nhau có thể cùng có lớp `Date`.
+- Điều khiển quyền truy cập trong gói.
+
+![Tên gói trùng với tên thư mục](/content/MAT2505/C7/goi.svg)
+
+**▸ VÍ DỤ**
+
+```java title="BabyFood.java"
+package parenttools;
+
+public class BabyFood {
+    private final String name;
+
+    public BabyFood(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
+}
+```
+```java title="Baby.java"
+package parenttools;
+
+public class Baby {
+    private final String name;
+
+    public Baby(String name) {
+        this.name = name;
+    }
+
+    public void feed(BabyFood food) {      // cùng gói nên không cần import
+        System.out.println(name + " ăn " + food.getName());
+    }
+}
+```
+```java title="Parent.java"
+package adult;
+
+import parenttools.Baby;
+import parenttools.BabyFood;
+
+public class Parent {
+    public static void main(String[] args) {
+        Baby baby = new Baby("Bi");
+        baby.feed(new BabyFood("cháo"));
+    }
+}
+```
+
+Dịch và chạy từ **thư mục gốc**, bên ngoài hai thư mục gói:
+
+```bash
+javac parenttools/*.java adult/*.java
+java adult.Parent
+```
+
+```output
+Bi ăn cháo
+```
+
+- `package parenttools;` là dòng lệnh **đầu tiên** của tệp.
+- `Baby` dùng `BabyFood` không cần `import`, vì cùng gói.
+- `Parent` ở gói khác nên phải `import`. Lớp và phương thức được gọi phải là `public`.
+
+**▸ IMPORT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Viết</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`import java.util.Scanner;`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một lớp</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`import java.util.*;`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mọi lớp trong gói, **không** gồm gói con</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`java.util.Scanner s = ...`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tên đầy đủ, không cần `import`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Gói `java.lang` (`String`, `Math`, `System`, `Integer`) luôn được nhập sẵn.
+
+**▸ ⚠️ LƯU Ý**
+
+- Chạy bằng tên đầy đủ `adult.Parent`, không phải `Parent`.
+- Tên gói viết thường, không trùng từ khóa. `package` là từ khóa nên không đặt gói tên như vậy được.
+- Dự án thật đặt tên theo tên miền viết ngược: `vn.edu.hus.math`.

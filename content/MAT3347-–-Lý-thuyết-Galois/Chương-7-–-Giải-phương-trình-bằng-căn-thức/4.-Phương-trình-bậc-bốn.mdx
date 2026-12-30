@@ -1,0 +1,68 @@
+---
+title: "4. Phương trình bậc bốn"
+author: "Trần Đăng Quang Minh"
+description: "Tách thành tích hai tam thức bậc hai, giải thức bậc ba, ví dụ giải đầy đủ và ý nghĩa của giải thức theo nhóm."
+---
+
+**▸ ĐƯA VỀ DẠNG THIẾU**
+
+$x^{4} + ax^{3} + \dots$, đặt $x = y - \dfrac{a}{4}$, được $y^{4} + py^{2} + qy + r = 0$.
+
+**▸ TÁCH THÀNH HAI TAM THỨC**
+
+Tìm $a, b, c$ sao cho
+
+$$
+y^{4} + py^{2} + qy + r = (y^{2} + ay + b)(y^{2} - ay + c)
+$$
+
+- **Bước 1:** So sánh hệ số: $b + c - a^{2} = p$, $a(c - b) = q$, $bc = r$.
+- **Bước 2:** Với $a \ne 0$: $b + c = p + a^{2}$, $c - b = \dfrac{q}{a}$.
+- **Bước 3:** $4bc = (b + c)^{2} - (c - b)^{2} = 4r$. Đặt $t = a^{2}$, nhân với $t$:
+
+<Formula title="Giải thức bậc ba theo t">
+
+$$
+t^{3} + 2pt^{2} + (p^{2} - 4r)t - q^{2} = 0
+$$
+
+</Formula>
+
+- **Bước 4:** Tìm **một** nghiệm $t \ne 0$, lấy $a = \sqrt{t}$, tính $b, c$.
+- **Bước 5:** Giải hai phương trình bậc hai.
+
+**▸ VÍ DỤ**
+
+$y^{4} - 2y^{2} + 8y - 3 = 0$: $p = -2$, $q = 8$, $r = -3$.
+
+- **Bước 1:** Giải thức: $t^{3} - 4t^{2} + 16t - 64 = (t - 4)(t^{2} + 16)$.
+- **Bước 2:** $t = 4$, $a = 2$. $b + c = 2$, $c - b = 4$, nên $b = -1$, $c = 3$.
+- **Bước 3:** $(y^{2} + 2y - 1)(y^{2} - 2y + 3) = 0$.
+- **Bước 4:** $y = -1 \pm \sqrt{2}$ và $y = 1 \pm i\sqrt{2}$.
+
+**▸ Ý NGHĨA THEO NHÓM**
+
+Gọi bốn nghiệm là $\alpha_{1}, \dots, \alpha_{4}$. Có đúng **ba** cách chia thành hai cặp, nên ba số
+
+$$
+\alpha_{1}\alpha_{2} + \alpha_{3}\alpha_{4}, \qquad \alpha_{1}\alpha_{3} + \alpha_{2}\alpha_{4}, \qquad \alpha_{1}\alpha_{4} + \alpha_{2}\alpha_{3}
+$$
+
+bị $S_{4}$ hoán vị cho nhau. Chúng là nghiệm của một đa thức bậc ba có hệ số trong $F$:
+
+<Formula title="Giải thức bậc ba của dạng thiếu">
+
+$$
+r(y) = y^{3} - py^{2} - 4ry + (4pr - q^{2})
+$$
+
+</Formula>
+
+Hai giải thức liên hệ bởi $y = b + c = p + t$. Ví dụ trên: $t = 4$ ứng với $y = 2$.
+
+Những hoán vị giữ nguyên cả ba số tạo thành $V_{4}$. Đây chính là chuỗi $S_{4} \supset A_{4} \supset V_{4} \supset \{1\}$: giải bậc ba trước, rồi chỉ còn các căn bậc hai.
+
+**▸ ⚠️ LƯU Ý**
+
+- $q = 0$ thì là phương trình trùng phương, đặt $z = y^{2}$ cho nhanh.
+- Lấy nghiệm $t$ nào cũng ra cùng bốn nghiệm $y$, chỉ khác cách ghép cặp.

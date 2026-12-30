@@ -1,0 +1,61 @@
+---
+title: "5. Phương trình không thuần nhất"
+author: "Trần Đăng Quang Minh"
+description: "Khai triển nguồn theo hàm riêng rồi giải từng phương trình vi phân theo thời gian, hiện tượng cộng hưởng."
+---
+
+**▸ Ý TƯỞNG**
+
+Biên thuần nhất, phương trình có nguồn $F(x, t)$. Hàm riêng vẫn dùng được, chỉ có phần $T_{n}$ thay đổi.
+
+<Formula title="Phương pháp khai triển">
+
+Viết $F(x, t) = \sum F_{n}(t)X_{n}(x)$, tìm $u = \sum T_{n}(t)X_{n}(x)$:
+
+$$
+T_{n}'' + c^{2}\lambda_{n}T_{n} = F_{n}(t), \qquad T_{n}' + K\lambda_{n}T_{n} = F_{n}(t)
+$$
+
+(cho sóng, và cho nhiệt).
+
+</Formula>
+
+**▸ CÁC BƯỚC**
+
+- **Bước 1:** Từ biên, chọn hàm riêng $X_{n}$.
+- **Bước 2:** Khai triển $F$, $f$, $g$ theo $X_{n}$ ($t$ coi như tham số).
+- **Bước 3:** Lập và giải phương trình vi phân cho từng $T_{n}$ với điều kiện đầu.
+- **Bước 4:** Cộng lại.
+
+**▸ VÍ DỤ 1: NHIỆT**
+
+$u_{t} = u_{xx} + \sin x$, $0 < x < \pi$, hai đầu bằng 0, $u(x, 0) = \sin 2x$.
+
+- $T_{1}' + T_{1} = 1$, $T_{1}(0) = 0$: $T_{1} = 1 - e^{-t}$.
+- $T_{2}' + 4T_{2} = 0$, $T_{2}(0) = 1$: $T_{2} = e^{-4t}$.
+- $u = (1 - e^{-t})\sin x + e^{-4t}\sin 2x$. Khi $t \to \infty$: $u \to \sin x$, nghiệm của $u_{xx} + \sin x = 0$.
+
+**▸ VÍ DỤ 2: SÓNG VÀ CỘNG HƯỞNG**
+
+$u_{tt} = u_{xx} + \sin x\sin\omega t$, $0 < x < \pi$, hai đầu cố định, đang nghỉ.
+
+- $T_{1}'' + T_{1} = \sin\omega t$, $T_{1}(0) = T_{1}'(0) = 0$.
+- $\omega \ne 1$: $T_{1} = \dfrac{\sin\omega t - \omega\sin t}{1 - \omega^{2}}$, bị chặn.
+- $\omega = 1$: $T_{1} = \dfrac{\sin t - t\cos t}{2}$, lớn mãi.
+
+![Lực đúng tần số riêng thì biên độ tăng không ngừng](/content/MAT3365/C6/cong-huong.svg)
+
+**▸ CÔNG THỨC CHUNG**
+
+Phần do nguồn, với sóng và với nhiệt:
+
+$$
+T_{n} = \frac{1}{c\sqrt{\lambda_{n}}}\int_{0}^{t}\sin\left[c\sqrt{\lambda_{n}}(t - s)\right]F_{n}(s)ds, \qquad T_{n} = \int_{0}^{t}e^{-K\lambda_{n}(t - s)}F_{n}(s)ds
+$$
+
+Đây chính là nguyên lý Duhamel áp dụng cho từng $T_{n}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Không được thử $u = XT$ khi phương trình có nguồn: không tách được. Phải khai triển.
+- Khai triển $F$ theo **đúng** hàm riêng của biên. Biên $\sin$ mà nguồn là hằng số 1 thì phải viết $1 = \sum\dfrac{2(1 - (-1)^{n})}{n\pi}\sin nx$ (trên $(0, \pi)$).

@@ -1,0 +1,54 @@
+---
+title: "9. Nguồn ngoài và nguyên lý Duhamel"
+author: "Trần Đăng Quang Minh"
+description: "Phương trình truyền sóng có lực tác động, đổi nguồn thành vận tốc đầu tại từng thời điểm, tích phân trên tam giác đặc trưng."
+---
+
+**▸ BÀI TOÁN**
+
+$u_{tt} = c^{2}u_{xx} + F(x, t)$, $u(x, 0) = u_{t}(x, 0) = 0$.
+
+Lực $F(x, s)$ trong thời gian $ds$ tạo thêm vận tốc $F(x, s)ds$ lúc $s$. Từ đó dây tự truyền sóng.
+
+<Formula title="Duhamel cho sóng">
+
+Với mỗi $s$, giải $w_{tt} = c^{2}w_{xx}$, $w(x, 0; s) = 0$, $w_{t}(x, 0; s) = F(x, s)$. Khi đó
+
+$$
+u(x, t) = \int_{0}^{t}w(x, t - s; s)\,ds = \frac{1}{2c}\int_{0}^{t}\int_{x - c(t - s)}^{x + c(t - s)}F(y, s)\,dy\,ds
+$$
+
+</Formula>
+
+![Nguồn ở mọi điểm trong tam giác đều góp phần](/content/MAT3365/C5/tam-giac.svg)
+
+Có đủ $f, g, F$ thì cộng ba phần:
+
+$$
+u = \frac{f(x - ct) + f(x + ct)}{2} + \frac{1}{2c}\int_{x - ct}^{x + ct}g + \frac{1}{2c}\iint_{\Delta}F
+$$
+
+**▸ VÍ DỤ 1**
+
+$u_{tt} = u_{xx} + xt$, dữ kiện đầu bằng 0.
+
+- $\displaystyle\int_{x - (t - s)}^{x + (t - s)}ys\,dy = 2xs(t - s)$.
+- $u = \dfrac{1}{2}\displaystyle\int_{0}^{t}2xs(t - s)ds = x\left(\dfrac{t^{3}}{2} - \dfrac{t^{3}}{3}\right) = \dfrac{xt^{3}}{6}$.
+
+**▸ VÍ DỤ 2**
+
+$u_{tt} = u_{xx} + \cos x$.
+
+- $\displaystyle\int_{x - (t - s)}^{x + (t - s)}\cos y\,dy = 2\cos x\sin(t - s)$.
+- $u = \cos x\displaystyle\int_{0}^{t}\sin(t - s)ds = \cos x(1 - \cos t)$.
+
+**Cách nhanh:** đoán nghiệm riêng không phụ thuộc $t$: $p'' = -\cos x$, $p = \cos x$. Rồi trừ đi để còn bài thuần nhất với $f = -\cos x$.
+
+**▸ NỬA TRỤC, ĐOẠN**
+
+Có biên thì thác triển cả $F$ theo $x$, cùng kiểu với $f, g$. Rồi dùng công thức trên.
+
+**▸ ⚠️ LƯU Ý**
+
+- Tại độ cao $s$, nửa bề rộng tam giác là $c(t - s)$, không phải $cs$.
+- Nguồn đi vào **vận tốc** đầu của $w$, không phải vị trí đầu.

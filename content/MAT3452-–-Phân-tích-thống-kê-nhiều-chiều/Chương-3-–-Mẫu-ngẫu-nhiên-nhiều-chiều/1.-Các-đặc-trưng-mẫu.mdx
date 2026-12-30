@@ -1,0 +1,145 @@
+---
+title: "1. Các đặc trưng mẫu"
+author: "Trần Đăng Quang Minh"
+description: "Vectơ trung bình mẫu, ma trận hiệp phương sai mẫu, ma trận tương quan mẫu và ước lượng không chệch, tính trên dữ liệu 38 thanh kẹo."
+---
+
+**▸ MẪU**
+
+Quan sát $N$ đối tượng, mỗi đối tượng đo $n$ biến. Xếp thành ma trận, mỗi **hàng** là một đối tượng:
+
+$$
+\mathbf{X} = \begin{pmatrix} x_{11} & \cdots & x_{1n} \\ x_{21} & \cdots & x_{2n} \\ \vdots & & \vdots \\ x_{N1} & \cdots & x_{Nn} \end{pmatrix}
+$$
+
+**Mẫu ngẫu nhiên**: các hàng độc lập và có cùng phân phối.
+
+**▸ ĐẶC TRƯNG MẪU**
+
+<Formula title="Trung bình và hiệp phương sai mẫu">
+
+$$
+\bar{X} = \frac{1}{N}\sum_{i=1}^{N} X_{i}, \qquad
+S = \frac{1}{N}\sum_{i=1}^{N} (X_{i} - \bar{X})(X_{i} - \bar{X})^T
+$$
+
+</Formula>
+
+Tương quan mẫu: $r_{jk} = \dfrac{s_{jk}}{\sqrt{s_{jj}}\sqrt{s_{kk}}}$.
+
+**▸ KHÔNG CHỆCH**
+
+- $E\bar{X} = \mu$ và $D(\bar{X}) = \dfrac{1}{N}\Sigma$.
+- $E S = \dfrac{N - 1}{N}\Sigma$, nên $S$ hơi nhỏ hơn $\Sigma$. Sửa lại:
+
+<Formula title="Hiệp phương sai mẫu không chệch">
+
+$$
+S^{*} = \frac{N}{N - 1} S = \frac{1}{N - 1}\sum_{i=1}^{N} (X_{i} - \bar{X})(X_{i} - \bar{X})^T
+$$
+
+</Formula>
+
+Hầu hết phần mềm (`cov` trong R, `np.cov` trong Python) tính sẵn $S^{*}$.
+
+![Trung bình mẫu tập trung quanh trung bình thật hơn từng quan sát](/content/MAT3452/C3/trung-binh-mau.svg)
+
+**▸ TÍNH TAY**
+
+Ba quan sát $(4, 1)$, $(-1, 3)$, $(3, 5)$.
+
+- **Bước 1:** $\bar{X} = (2, 3)^T$.
+- **Bước 2:** Độ lệch: $(2, -2)$, $(-3, 0)$, $(1, 2)$.
+- **Bước 3:** Tổng bình phương và tích: $4 + 9 + 1 = 14$; $4 + 0 + 4 = 8$; $-4 + 0 + 2 = -2$.
+- **Bước 4:** $S = \dfrac{1}{3}\begin{pmatrix} 14 & -2 \\ -2 & 8 \end{pmatrix}$, $S^{*} = \dfrac{1}{2}\begin{pmatrix} 14 & -2 \\ -2 & 8 \end{pmatrix} = \begin{pmatrix} 7 & -1 \\ -1 & 4 \end{pmatrix}$.
+- **Bước 5:** $r_{12} = -1 / \sqrt{28} = -0.189$. Dùng $S$ hay $S^{*}$ đều ra như nhau.
+
+**▸ DỮ LIỆU KẸO**
+
+38 loại kẹo với 6 số đo: calo, chất béo, chất béo bão hòa, tinh bột, đường (gam), muối (mg). Lưu đoạn sau thành tệp `candy.csv`, nhiều bài sau sẽ dùng lại.
+
+```text title="candy.csv"
+name,calories,fat,satfat,carbs,sugar,sodium
+100 Grand,190,8,5,30,22,90
+3 Musketeers,240,7,5,42,36,90
+5th Avenue,260,12,5,38,29,120
+Almond Joy,220,13,8,26,20,50
+Andes Mints,200,13,11,22,20,20
+Baby Ruth,275,13,7,39,32,138
+Butterfinger,270,11,6,43,29,135
+Cadbury Dairy Milk,260,15,9,28,28,0
+Charleston Chew,230,6,5,43,30,30
+Dove Smooth Milk Choc.,220,13,8,24,22,25
+Goobers,200,13,5,20,17,15
+Heath Toffee,210,13,7,24,23,135
+Hershey's bar,210,13,8,26,24,35
+Hershey's Skor,200,12,7,25,24,130
+Junior Mints,220,4,3,45,42,35
+Kit Kat,207,10,7,26,20,22
+M&M's peanut,250,13,5,30,25,25
+M&M's plain,230,9,6,34,31,35
+Milk Duds,230,8,5,38,27,135
+Milky Way,240,9,7,37,31,75
+Mounds,240,13,10,29,21,55
+Mr Goodbar,250,16,7,25,22,50
+Nestle Crunch,220,11,7,30,24,60
+Oh Henry!,280,17,7,36,32,65
+Payday,240,13,3,27,21,120
+Raisinets,190,8,5,32,28,15
+Reese's Fast Break,260,12,5,35,30,190
+Reese's Nutrageous,260,16,5,28,22,100
+Reese's Peanut Butter cups,210,13,5,24,21,150
+Reese's Pieces,200,9,8,25,21,55
+Reese's Sticks,220,13,5,23,17,130
+Rolo,220,10,7,33,29,80
+Snickers,230,11,4,32,27,115
+Symphony,223,13,8,24,23,42
+Twix,250,12,7,33,24,100
+Whatchamacalit,237,11,8,30,23,144
+Whoppers,190,7,7,31,24,100
+Zero Candy Bar,200,7,5,34,29,105
+```
+
+```python title="dac_trung.py"
+import numpy as np
+import pandas as pd
+
+keo = pd.read_csv("candy.csv")
+X = keo[["calories", "fat", "satfat", "carbs", "sugar", "sodium"]].to_numpy(float)
+N, n = X.shape
+tb = X.mean(axis=0)
+D = X - tb
+S = D.T @ D / (N - 1)                           # hiệp phương sai mẫu, không chệch
+s = np.sqrt(np.diag(S))
+R = S / np.outer(s, s)                          # tương quan mẫu
+print("N =", N, " n =", n)
+print("trung bình:", tb.round(2))
+print("độ lệch chuẩn:", s.round(2))
+print("ma trận tương quan:")
+print(pd.DataFrame(R.round(2), keo.columns[1:], keo.columns[1:]))
+```
+```output
+N = 38  n = 6
+trung bình: [228.47  11.24   6.37  30.82  25.53  79.37]
+độ lệch chuẩn: [24.91  2.94  1.76  6.49  5.27 48.37]
+ma trận tương quan:
+          calories   fat  satfat  carbs  sugar  sodium
+calories      1.00  0.45   -0.05   0.45   0.37    0.24
+fat           0.45  1.00    0.36  -0.55  -0.48    0.02
+satfat       -0.05  0.36    1.00  -0.40  -0.33   -0.32
+carbs         0.45 -0.55   -0.40   1.00   0.87    0.20
+sugar         0.37 -0.48   -0.33   0.87   1.00    0.05
+sodium        0.24  0.02   -0.32   0.20   0.05    1.00
+```
+
+Đọc kết quả:
+
+- Đường và tinh bột tương quan 0.87: kẹo nhiều đường thì nhiều tinh bột.
+- Chất béo tương quan âm với đường: kẹo có hạt và bơ thì ít ngọt hơn.
+- Muối gần như không liên quan tới chất béo và đường.
+
+**▸ ⚠️ LƯU Ý**
+
+- $N$ là số **quan sát**, $n$ là số **biến**. Chia cho $N - 1$, không phải $n - 1$.
+- $S$ khả nghịch chỉ khi $N > n$.
+- Trong các bài sau, nếu không nói gì thêm thì $S$ là bản chia cho $N - 1$.

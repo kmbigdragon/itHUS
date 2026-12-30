@@ -1,0 +1,74 @@
+---
+title: "1. Vectơ ngẫu nhiên"
+author: "Trần Đăng Quang Minh"
+description: "Hàm phân phối, vectơ trung bình, ma trận hiệp phương sai và ma trận tương quan của vectơ ngẫu nhiên, độc lập và không tương quan."
+---
+
+**▸ VECTƠ NGẪU NHIÊN**
+
+$X = (X_{1}, \dots, X_{n})^T$ với mỗi thành phần là một biến ngẫu nhiên.
+
+- **Hàm phân phối đồng thời**: $F(x) = P(X_{1} < x_{1}, \dots, X_{n} < x_{n})$.
+- **Mật độ** $f(x)$: $P(X \in A) = \int_{A} f(x)\,dx$.
+- **Phân phối riêng** của $X_{1}$: lấy tích phân $f$ theo các biến còn lại.
+
+**▸ TRUNG BÌNH VÀ HIỆP PHƯƠNG SAI**
+
+<Formula title="Vectơ trung bình và ma trận hiệp phương sai">
+
+$$
+\mu = E X = \begin{pmatrix} E X_{1} \\ \vdots \\ E X_{n} \end{pmatrix}, \qquad
+\Sigma = E (X - \mu)(X - \mu)^T = (\sigma_{ij})
+$$
+
+</Formula>
+
+- $\sigma_{ii} = D(X_{i})$: phương sai của $X_{i}$, nằm trên đường chéo.
+- $\sigma_{ij} = cov(X_{i}, X_{j}) = E X_{i} X_{j} - \mu_{i}\mu_{j}$.
+- $\Sigma$ đối xứng và xác định không âm.
+
+**▸ MA TRẬN TƯƠNG QUAN**
+
+<Formula title="Hệ số tương quan">
+
+$$
+\rho_{ij} = \frac{\sigma_{ij}}{\sqrt{\sigma_{ii}}\sqrt{\sigma_{jj}}}, \qquad
+\rho = V^{-1/2}\, \Sigma\, V^{-1/2}, \quad V = diag(\sigma_{11}, \dots, \sigma_{nn})
+$$
+
+</Formula>
+
+Hiệp phương sai phụ thuộc đơn vị đo, tương quan thì không và luôn nằm trong $[-1, 1]$.
+
+![Đám mây điểm khi tương quan âm, bằng không và dương](/content/MAT3452/C2/hiep-phuong-sai.svg)
+
+Ví dụ $\Sigma = \begin{pmatrix} 4 & 1 & 2 \\ 1 & 9 & -3 \\ 2 & -3 & 25 \end{pmatrix}$:
+
+- $\rho_{12} = 1 / (2 \cdot 3) = 0.167$.
+- $\rho_{13} = 2 / (2 \cdot 5) = 0.2$.
+- $\rho_{23} = -3 / (3 \cdot 5) = -0.2$.
+
+**▸ ĐỘC LẬP VÀ KHÔNG TƯƠNG QUAN**
+
+- $X_{i}$, $X_{j}$ độc lập thì $\sigma_{ij} = 0$.
+- $\sigma_{ij} = 0$ thì **chưa chắc** độc lập.
+
+Phản ví dụ: $X \sim N(0, 1)$, $Y = X^{2}$. Ta có $cov(X, Y) = E X^{3} - E X \cdot E X^{2} = 0$, nhưng $Y$ hoàn toàn do $X$ quyết định.
+
+Riêng với phân phối chuẩn nhiều chiều, hai điều này tương đương.
+
+**▸ CHIA KHỐI**
+
+Khi tách $X$ thành hai phần $X^{(1)}$ và $X^{(2)}$:
+
+$$
+\mu = \begin{pmatrix} \mu^{(1)} \\ \mu^{(2)} \end{pmatrix}, \qquad
+\Sigma = \begin{pmatrix} \Sigma_{11} & \Sigma_{12} \\ \Sigma_{21} & \Sigma_{22} \end{pmatrix}, \qquad \Sigma_{21} = \Sigma_{12}^T
+$$
+
+$\Sigma_{12}$ chứa hiệp phương sai giữa hai phần. Cách chia này dùng nhiều trong hồi quy.
+
+**▸ ⚠️ LƯU Ý**
+
+- $\sigma_{12}$ là **hiệp phương sai**, $\rho_{12}$ mới là hệ số tương quan. Hai ký hiệu này hay bị dùng lẫn.
+- $\sigma_{ii}$ là phương sai, không phải độ lệch chuẩn.

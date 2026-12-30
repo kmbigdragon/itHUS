@@ -1,0 +1,135 @@
+---
+title: "6. Nhiều biến phụ thuộc"
+author: "Trần Đăng Quang Minh"
+description: "Hồi quy khi có nhiều biến phụ thuộc cùng lúc, ước lượng ma trận hệ số, ma trận hiệp phương sai của sai số và ví dụ tính tay."
+---
+
+**▸ MÔ HÌNH**
+
+Có $m$ biến phụ thuộc $Y_{1}, \dots, Y_{m}$, cùng dùng các biến $x_{1}, \dots, x_{k}$.
+
+<Formula title="Hồi quy nhiều biến phụ thuộc">
+
+$$
+\underset{N \times m}{Y} = \underset{N \times (k+1)}{X}\;\underset{(k+1) \times m}{\beta} + \underset{N \times m}{\varepsilon}, \qquad cov(\varepsilon_{(i)}, \varepsilon_{(j)}) = \sigma_{ij}I
+$$
+
+</Formula>
+
+- Cột $i$ của $\beta$ là hệ số của biến phụ thuộc thứ $i$.
+- Sai số của **cùng** một đối tượng ở các biến khác nhau thì tương quan, của các đối tượng khác nhau thì không.
+
+**▸ ƯỚC LƯỢNG**
+
+<Formula title="Ước lượng ma trận hệ số và hiệp phương sai">
+
+$$
+\hat{\beta} = (X^TX)^{-1}X^TY, \qquad \hat{\Sigma} = \frac{\hat{\varepsilon}^T\hat{\varepsilon}}{N - k - 1}
+$$
+
+</Formula>
+
+Công thức giống hệt một biến phụ thuộc. Mỗi cột của $\hat{\beta}$ bằng đúng kết quả khi làm hồi quy riêng cho biến đó.
+
+**▸ VÍ DỤ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">0</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">1</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">2</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">3</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">4</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$y_{1}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$y_{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+- **Bước 1:** $X^TX = \begin{pmatrix} 5 & 10 \\ 10 & 30 \end{pmatrix}$, $(X^TX)^{-1} = \begin{pmatrix} 0.6 & -0.2 \\ -0.2 & 0.1 \end{pmatrix}$.
+- **Bước 2:** $X^Ty_{1} = (25, 70)^T$, $X^Ty_{2} = (5, 20)^T$.
+- **Bước 3:** $\hat{\beta}_{(1)} = (0.6 \cdot 25 - 0.2 \cdot 70,\ -0.2 \cdot 25 + 0.1 \cdot 70)^T = (1, 2)^T$.
+- **Bước 4:** $\hat{\beta}_{(2)} = (0.6 \cdot 5 - 0.2 \cdot 20,\ -0.2 \cdot 5 + 0.1 \cdot 20)^T = (-1, 1)^T$.
+- **Bước 5:** $\hat{y}_{1} = 1 + 2x$, $\hat{y}_{2} = -1 + x$.
+
+![Hai đường hồi quy trên cùng một biến độc lập](/content/MAT3452/C7/nhieu-bien.svg)
+
+- **Bước 6:** Phần dư: $\hat{\varepsilon}_{(1)} = (0, 1, -2, 1, 0)^T$, $\hat{\varepsilon}_{(2)} = (0, -1, 1, 1, -1)^T$.
+- **Bước 7:** $\hat{\varepsilon}^T\hat{\varepsilon} = \begin{pmatrix} 6 & -2 \\ -2 & 4 \end{pmatrix}$, chia cho $5 - 1 - 1 = 3$.
+
+```python title="nhieu_bien.py"
+import numpy as np
+
+X = np.column_stack([np.ones(5), [0, 1, 2, 3, 4]])
+Y = np.array([[1, -1], [4, -1], [3, 2], [8, 3], [9, 2]], float)
+B = np.linalg.solve(X.T @ X, X.T @ Y)
+E = Y - X @ B
+print("B =\n", B.round(4) + 0)
+print("Y dự báo =\n", (X @ B).round(4) + 0)
+print("phần dư =\n", E.round(4) + 0)
+print("Y^T Y =\n", Y.T @ Y)
+print("tổng hai phần =\n", ((X @ B).T @ (X @ B) + E.T @ E).round(4))
+print("Sigma =\n", (E.T @ E / (5 - 1 - 1)).round(4))
+```
+```output
+B =
+ [[ 1. -1.]
+ [ 2.  1.]]
+Y dự báo =
+ [[ 1. -1.]
+ [ 3.  0.]
+ [ 5.  1.]
+ [ 7.  2.]
+ [ 9.  3.]]
+phần dư =
+ [[ 0.  0.]
+ [ 1. -1.]
+ [-2.  1.]
+ [ 1.  1.]
+ [ 0. -1.]]
+Y^T Y =
+ [[171.  43.]
+ [ 43.  19.]]
+tổng hai phần =
+ [[171.  43.]
+ [ 43.  19.]]
+Sigma =
+ [[ 2.     -0.6667]
+ [-0.6667  1.3333]]
+```
+
+Kiểm tra: $Y^TY = \hat{Y}^T\hat{Y} + \hat{\varepsilon}^T\hat{\varepsilon}$, bản nhiều chiều của phép tách tổng bình phương.
+
+**▸ VẬY LÀM CHUNG CÓ LỢI GÌ**
+
+Hệ số thì giống nhau, nhưng làm chung mới có $\hat{\sigma}_{12}$, cần cho:
+
+- **Miền dự báo chung** cho cả hai biến: hình elip thay vì hình chữ nhật.
+- **Kiểm định chung**: biến $x_{j}$ có ảnh hưởng tới bất kỳ biến phụ thuộc nào không. Dùng tỷ số $\Lambda = \dfrac{|\hat{\varepsilon}^T\hat{\varepsilon}|}{|\hat{\varepsilon}_{0}^T\hat{\varepsilon}_{0}|}$, với $\hat{\varepsilon}_{0}$ là phần dư khi bỏ $x_{j}$.
+
+Trong R: `lm(cbind(y1, y2) ~ x)`.
+
+**▸ ⚠️ LƯU Ý**
+
+- Mọi biến phụ thuộc phải dùng **cùng** bộ biến độc lập. Khác bộ thì làm chung sẽ cho hệ số khác, cần phương pháp khác.
+- Tương quan của **phần dư** khác với tương quan của $y_{1}, y_{2}$. Ở đây phần dư tương quan âm dù $y_{1}$ và $y_{2}$ cùng tăng.

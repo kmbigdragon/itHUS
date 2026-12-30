@@ -1,0 +1,65 @@
+---
+title: "10. Giải gần đúng bằng sai phân"
+author: "Trần Đăng Quang Minh"
+description: "Chia lưới, công thức tiến theo thời gian, điều kiện ổn định và chương trình so sánh với công thức đúng."
+---
+
+**▸ CHIA LƯỚI**
+
+Bước không gian $\Delta x$, bước thời gian $\Delta t$. $u_{i}^{n}$ là giá trị gần đúng tại $x = i\Delta x$, $t = n\Delta t$.
+
+<Formula title="Công thức tiến">
+
+$$
+u_{i}^{n+1} = u_{i}^{n} + r\left(u_{i+1}^{n} - 2u_{i}^{n} + u_{i-1}^{n}\right), \qquad r = \frac{K\Delta t}{(\Delta x)^{2}}
+$$
+
+Ổn định khi $r \le \dfrac{1}{2}$.
+
+</Formula>
+
+**Vì sao $\dfrac{1}{2}$:** viết lại $u_{i}^{n+1} = ru_{i+1}^{n} + (1 - 2r)u_{i}^{n} + ru_{i-1}^{n}$. Khi $r \le \dfrac{1}{2}$, đây là trung bình có trọng số không âm, giống nguyên lý cực đại. Khi $r > \dfrac{1}{2}$, trọng số giữa âm, sai số đổi dấu và lớn dần.
+
+**▸ CHƯƠNG TRÌNH**
+
+Dữ kiện $f = \chi_{[-1, 1]}$, $K = 1$, so sánh với công thức có $\operatorname{erf}$ tại $t = 0.25$:
+
+```python title="nhiet_sai_phan.py"
+import numpy as np
+from math import erf, sqrt
+
+# u_t = u_xx trên trục, u(x, 0) = 1 khi |x| < 1; so với công thức có erf
+def chay(r, T=0.25, dx=0.05):
+    dt = r * dx * dx
+    x = np.arange(-6, 6 + dx / 2, dx)
+    u = np.where(np.abs(x) < 1 - 1e-9, 1.0, 0.0)
+    u[np.isclose(np.abs(x), 1)] = 0.5
+    for _ in range(round(T / dt)):
+        u[1:-1] += r * (u[2:] - 2 * u[1:-1] + u[:-2])
+    dung = np.array([(erf((a + 1) / sqrt(4 * T)) - erf((a - 1) / sqrt(4 * T))) / 2 for a in x])
+    return np.abs(u - dung).max()
+
+for r in (0.25, 0.5, 0.55):
+    print(f"r = dt/dx^2 = {r}: sai số lớn nhất {chay(r):.2e}")
+```
+
+```output
+r = dt/dx^2 = 0.25: sai số lớn nhất 2.16e-04
+r = dt/dx^2 = 0.5: sai số lớn nhất 8.66e-04
+r = dt/dx^2 = 0.55: sai số lớn nhất 1.44e+11
+```
+
+$r$ chỉ quá một chút là kết quả hỏng hoàn toàn.
+
+**▸ CHO SÓNG**
+
+$$
+u_{i}^{n+1} = 2u_{i}^{n} - u_{i}^{n-1} + q^{2}\left(u_{i+1}^{n} - 2u_{i}^{n} + u_{i-1}^{n}\right), \qquad q = \frac{c\Delta t}{\Delta x} \le 1
+$$
+
+$q \le 1$ nghĩa là miền phụ thuộc của lưới phải chứa miền phụ thuộc thật.
+
+**▸ ⚠️ LƯU Ý**
+
+- Giảm $\Delta x$ đi một nửa thì $\Delta t$ phải giảm **bốn** lần (với nhiệt).
+- Ổn định rồi vẫn còn sai số, chỉ là nó không tự phóng to.

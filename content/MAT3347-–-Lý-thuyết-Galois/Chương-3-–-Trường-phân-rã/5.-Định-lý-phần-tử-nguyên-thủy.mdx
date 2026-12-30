@@ -1,0 +1,44 @@
+---
+title: "5. Định lý phần tử nguyên thủy"
+author: "Trần Đăng Quang Minh"
+description: "Mở rộng hữu hạn tách được luôn sinh bởi một phần tử, cách tìm phần tử đó và ví dụ với hai căn bậc hai."
+---
+
+**▸ ĐỊNH LÝ**
+
+<Formula title="Định lý phần tử nguyên thủy">
+
+$E/F$ hữu hạn và tách được thì có $\gamma \in E$ sao cho $E = F(\gamma)$.
+
+</Formula>
+
+$\gamma$ gọi là **phần tử nguyên thủy**.
+
+**▸ CÁCH TÌM**
+
+Với $E = F(\alpha, \beta)$, $F$ vô hạn. Gọi $\alpha_{i}$ là các nghiệm của $m_{\alpha}$, $\beta_{j}$ là các nghiệm của $m_{\beta}$.
+
+- **Bước 1:** Chọn $c \in F$ sao cho $\alpha + c\beta \ne \alpha_{i} + c\beta_{j}$ với mọi $i$ và mọi $\beta_{j} \ne \beta$. Chỉ phải tránh hữu hạn giá trị $\dfrac{\alpha_{i} - \alpha}{\beta - \beta_{j}}$.
+- **Bước 2:** Đặt $\gamma = \alpha + c\beta$.
+- **Bước 3:** $\beta$ là nghiệm chung **duy nhất** của $m_{\beta}(x)$ và $m_{\alpha}(\gamma - cx)$. Hai đa thức này có hệ số trong $F(\gamma)$, nên $\gcd$ của chúng là $x - \beta$ cũng vậy.
+- **Bước 4:** $\beta \in F(\gamma)$, rồi $\alpha = \gamma - c\beta \in F(\gamma)$.
+
+$F$ hữu hạn thì $E$ hữu hạn, nhóm nhân $E^{*}$ xyclic, lấy $\gamma$ là phần tử sinh.
+
+**▸ VÍ DỤ**
+
+$\mathbb{Q}(\sqrt{2}, \sqrt{3})$: thử $c = 1$. Các giá trị phải tránh: $\dfrac{\pm\sqrt{2} - \sqrt{2}}{2\sqrt{3}}$ gồm $0$ và $-\sqrt{2}/\sqrt{3}$. $c = 1$ được, $\gamma = \sqrt{2} + \sqrt{3}$.
+
+Viết lại các căn theo $\gamma$:
+
+- $\gamma^{3} = 11\sqrt{2} + 9\sqrt{3}$.
+- $\sqrt{2} = \dfrac{\gamma^{3} - 9\gamma}{2}$, $\sqrt{3} = \dfrac{11\gamma - \gamma^{3}}{2}$.
+
+**▸ KHI NÀO KHÔNG CÓ**
+
+$F = \mathbb{F}_{p}(s^{p}, t^{p})$, $E = \mathbb{F}_{p}(s, t)$, bậc $p^{2}$. Mọi $\gamma \in E$ có $\gamma^{p} \in F$, nên $[F(\gamma) : F] \le p$. Không có phần tử nguyên thủy, vì mở rộng này không tách được.
+
+**▸ ⚠️ LƯU Ý**
+
+- Phần tử nguyên thủy có rất nhiều: hầu hết $c$ đều dùng được.
+- Hệ quả: mở rộng hữu hạn tách được chỉ có **hữu hạn** trường trung gian.

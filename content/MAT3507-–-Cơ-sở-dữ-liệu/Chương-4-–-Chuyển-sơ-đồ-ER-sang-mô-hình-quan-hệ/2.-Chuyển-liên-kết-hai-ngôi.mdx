@@ -1,0 +1,88 @@
+---
+title: "2. Chuyển liên kết hai ngôi"
+author: "Trần Đăng Quang Minh"
+description: "Cách chuyển liên kết một một, một nhiều, nhiều nhiều và liên kết đệ quy thành khóa ngoại hoặc bảng mới, kèm lý do."
+---
+
+**▸ BA TRƯỜNG HỢP**
+
+![Khóa ngoại đặt ở đâu](/content/MAT3507/C4/lien-ket.svg)
+
+**▸ MỘT NHIỀU**
+
+Thêm khóa chính của phía **1** vào bảng phía **N** làm khóa ngoại.
+
+- LAMVIEC: thêm `MaPB` vào NHANVIEN.
+- PHUTRACH: thêm `PhongQL` vào DUAN.
+- GIAMSAT (đệ quy): thêm `MaGSat` vào NHANVIEN, trỏ lại NHANVIEN.
+
+Vì sao không đặt ở phía 1? Một phòng có nhiều nhân viên, một ô không chứa được danh sách.
+
+**▸ MỘT MỘT**
+
+Có ba cách:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khi nào dùng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Khóa ngoại ở một phía</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thường dùng, chọn phía tham gia **toàn phần**</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Gộp hai bảng thành một</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cả hai phía tham gia toàn phần</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bảng riêng cho liên kết</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cả hai phía ít tham gia</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+QUANLY: đặt `TrPhong` trong PHONGBAN, vì phòng nào cũng có trưởng phòng. Đặt ở NHANVIEN thì hầu hết dòng là `NULL`.
+
+Thêm `UNIQUE` cho khóa ngoại để đảm bảo đúng 1 : 1:
+
+```sql
+ALTER TABLE PHONGBAN ADD UNIQUE (TrPhong);
+UPDATE PHONGBAN SET TrPhong = '101' WHERE MaPB = 4;
+```
+
+```output
+ERROR:  duplicate key value violates unique constraint "phongban_trphong_key"
+DETAIL:  Key (trphong)=(101) already exists.
+```
+
+Không có `UNIQUE` thì một người làm trưởng hai phòng vẫn lọt, liên kết thành 1 : N.
+
+**Bảng riêng:** ví dụ SINHVIEN thực hiện KHOALUAN, mỗi người tối đa một khóa luận, mỗi khóa luận một người. THUCHIEN(<u>MaSV</u>, MaKL) với `MaKL` là `UNIQUE`. Khóa chính chỉ là **một** trong hai cột, không phải cả cặp.
+
+**▸ NHIỀU NHIỀU**
+
+Tạo **bảng mới**, gồm khóa chính của cả hai phía. Khóa chính của bảng mới là cả hai.
+
+- THAMGIA(<u>MaNV, MaDA</u>, SoGio).
+
+Không có cách nào khác: đặt khóa ngoại ở phía nào cũng cần chứa danh sách.
+
+**▸ THUỘC TÍNH CỦA LIÊN KẾT**
+
+Đi theo khóa ngoại: `NgNhanChuc` nằm cùng `TrPhong` trong PHONGBAN, `SoGio` nằm trong THAMGIA.
+
+**▸ THAM GIA TOÀN PHẦN**
+
+- Phía N tham gia toàn phần: khóa ngoại khai báo `NOT NULL`.
+- Phía 1 hoặc M, N tham gia toàn phần (dự án nào cũng có người làm): không khai báo được bằng khóa ngoại, phải dùng trigger.
+
+**▸ ⚠️ LƯU Ý**
+
+- Nếu cùng một cặp gặp nhau **nhiều lần** thì khóa của bảng M : N phải thêm thuộc tính. Sinh viên học lại một môn: DANGKY(<u>MaSV, MaMon, HocKy</u>, Diem).
+- 1 : N mà nhiều `NULL` cũng có thể dùng bảng riêng, khóa chính là khóa phía N.

@@ -1,0 +1,182 @@
+---
+title: "5. Kho hàng bằng tiến trình"
+author: "Trần Đăng Quang Minh"
+description: "Chương trình nhà sản xuất và người tiêu dùng bằng hai tiến trình, đặt kho và ba semaphore trong vùng nhớ chung."
+---
+
+**▸ THIẾT KẾ**
+
+Hai tiến trình không dùng chung biến, nên mọi thứ dùng chung phải để trong vùng nhớ chung:
+
+- kho `buf` và hai chỉ số `in`, `out`;
+- **cả ba semaphore** `mutex`, `empty`, `full`.
+
+Gom tất cả vào một `struct` cho gọn.
+
+![Cha tạo vùng nhớ chung rồi tạo hai con](/content/MAT3366/C7/kho-tien-trinh.svg)
+
+**▸ CÁC BƯỚC CỦA CHƯƠNG TRÌNH**
+
+- **Bước 1:** Cha tạo vùng nhớ chung bằng `mmap` với `MAP_SHARED | MAP_ANONYMOUS`.
+- **Bước 2:** Cha khởi tạo ba semaphore với `pshared = 1`, đặt `in = out = 0`.
+- **Bước 3:** Cha `fork` hai lần: một con chạy `producer`, một con chạy `consumer`.
+- **Bước 4:** Cha gọi `wait` hai lần.
+
+**▸ CHƯƠNG TRÌNH**
+
+```c title="pc_process.c"
+#include <semaphore.h>
+#include <stdio.h>
+#include <sys/mman.h>
+#include <sys/wait.h>
+#include <unistd.h>
+
+#define N 3                                     // số ngăn trong kho
+#define ITEMS 8
+
+typedef struct {
+    sem_t mutex, empty, full;
+    int buf[N], in, out;
+} Store;
+
+void producer(Store *st) {
+    for (int item = 1; item <= ITEMS; item++) {
+        sem_wait(&st->empty);                   // cần một ngăn rỗng
+        sem_wait(&st->mutex);
+        st->buf[st->in] = item;
+        st->in = (st->in + 1) % N;
+        sem_post(&st->mutex);
+        sem_post(&st->full);                    // thêm một ngăn có hàng
+    }
+}
+
+void consumer(Store *st) {
+    int sum = 0;
+    for (int k = 0; k < ITEMS; k++) {
+        sem_wait(&st->full);                    // cần một ngăn có hàng
+        sem_wait(&st->mutex);
+        int item = st->buf[st->out];
+        st->out = (st->out + 1) % N;
+        sem_post(&st->mutex);
+        sem_post(&st->empty);                   // thêm một ngăn rỗng
+        printf("lấy %d\n", item);
+        sum += item;
+    }
+    printf("tổng = %d\n", sum);
+}
+
+int main(void) {
+    // vùng nhớ chung không cần tên vì các con đều sinh ra từ cùng một cha
+    Store *st = mmap(NULL, sizeof *st, PROT_READ | PROT_WRITE,
+                     MAP_SHARED | MAP_ANONYMOUS, -1, 0);
+    sem_init(&st->mutex, 1, 1);                 // tham số 1: dùng giữa các tiến trình
+    sem_init(&st->empty, 1, N);
+    sem_init(&st->full, 1, 0);
+    st->in = st->out = 0;
+
+    if (fork() == 0) { producer(st); return 0; }
+    if (fork() == 0) { consumer(st); return 0; }
+    wait(NULL);
+    wait(NULL);
+    printf("cả hai con đã xong\n");
+    return 0;
+}
+```
+```output
+lấy 1
+lấy 2
+lấy 3
+lấy 4
+lấy 5
+lấy 6
+lấy 7
+lấy 8
+tổng = 36
+cả hai con đã xong
+```
+
+```bash
+gcc pc_process.c -o pc_process -pthread
+```
+
+Kho chỉ có 3 ngăn nhưng 8 món đi qua đầy đủ, đúng thứ tự. Tổng $1 + 2 + \dots + 8 = 36$.
+
+**▸ ĐI TỪNG BƯỚC LÚC ĐẦU**
+
+Giả sử nhà sản xuất chạy trước:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Việc</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`empty`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`full`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`in`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`out`</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Khởi tạo</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đặt món 1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đặt món 2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đặt món 3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Nhà sản xuất ngủ ở `empty`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Lấy món 1, đánh thức nhà sản xuất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đặt món 4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ THỬ SỬA CHƯƠNG TRÌNH**
+
+- Bỏ `sem_wait(&st->empty)`: nhà sản xuất ghi đè lên món chưa lấy.
+- Đổi `pshared` thành 0: chuẩn không bảo đảm chạy đúng giữa các tiến trình.
+- Đổi thứ tự hai `sem_wait` trong `producer`: có lúc bế tắc.
+
+**▸ ⚠️ LƯU Ý**
+
+- Gọi `mmap` **trước** `fork`. Gọi sau thì mỗi tiến trình có một vùng riêng.
+- Con phải `return` hoặc `exit` sau khi xong việc, nếu không nó chạy tiếp phần của cha và `fork` thêm.

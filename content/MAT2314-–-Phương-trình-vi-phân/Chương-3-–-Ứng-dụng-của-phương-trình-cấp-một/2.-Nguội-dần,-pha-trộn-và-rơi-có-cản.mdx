@@ -1,0 +1,67 @@
+---
+title: "2. Nguội dần, pha trộn và rơi có cản"
+author: "Trần Đăng Quang Minh"
+description: "Định luật nguội Newton, bài toán bể trộn, vật rơi có lực cản, cách lập phương trình từ tốc độ vào trừ tốc độ ra."
+---
+
+**▸ CÁCH LẬP PHƯƠNG TRÌNH**
+
+<Formula title="Nguyên tắc cân bằng">
+
+Tốc độ thay đổi của $y$ = tốc độ vào trừ tốc độ ra:
+
+$$
+y'(t) = v_{in}(t) - v_{out}(t)
+$$
+
+</Formula>
+
+Ba bài dưới đây đều ra $y' = a - by$, nghiệm $y = \dfrac{a}{b} + Ce^{-bt}$. Khi $t \to \infty$: $y \to \dfrac{a}{b}$.
+
+**▸ NGUỘI DẦN**
+
+Tốc độ nguội tỉ lệ với **độ chênh** so với môi trường: $T' = -k(T - T_{m})$.
+
+$$
+T(t) = T_{m} + (T_{0} - T_{m})e^{-kt}
+$$
+
+**Ví dụ:** cà phê 90 độ, phòng 25 độ, sau 10 phút còn 60 độ. Khi nào còn 40 độ?
+
+- **Bước 1:** $T = 25 + 65e^{-kt}$.
+- **Bước 2:** $60 = 25 + 65e^{-10k}$, $k = \dfrac{1}{10}\ln\dfrac{65}{35} \approx 0.0619$.
+- **Bước 3:** $40 = 25 + 65e^{-kt}$, $t = \dfrac{1}{k}\ln\dfrac{65}{15} \approx 23.7$ phút.
+
+![Nhiệt độ tiến dần về nhiệt độ phòng](/content/MAT2314/C3/nguoi-dan.svg)
+
+**▸ BỂ TRỘN**
+
+Bể 100 lít nước sạch. Nước muối 20 g/lít chảy vào 5 lít/phút, khuấy đều, chảy ra 5 lít/phút.
+
+![Lượng muối tiến về 2000 gam](/content/MAT2314/C3/be-tron.svg)
+
+- **Bước 1:** Vào: $5 \cdot 20 = 100$ g/phút.
+- **Bước 2:** Ra: nồng độ $\dfrac{y}{100}$ nhân 5 lít/phút, là $\dfrac{y}{20}$ g/phút.
+- **Bước 3:** $y' = 100 - \dfrac{y}{20}$, $y(0) = 0$.
+- **Bước 4:** $y = 2000\left(1 - e^{-t/20}\right)$.
+
+Chảy vào khác chảy ra thì thể tích đổi. Vào 5, ra 3 lít/phút: thể tích $100 + 2t$, phương trình $y' = 100 - \dfrac{3y}{100 + 2t}$, giải theo dạng tuyến tính.
+
+**▸ VẬT RƠI CÓ LỰC CẢN**
+
+Lực cản tỉ lệ với vận tốc: $mv' = mg - kv$, $v(0) = 0$.
+
+<Formula title="Vận tốc giới hạn">
+
+$$
+v(t) = \frac{mg}{k}\left(1 - e^{-kt/m}\right) \;\to\; \frac{mg}{k}
+$$
+
+</Formula>
+
+**Ví dụ:** người và dù 80 kg, $k = 16$ kg/s, $g = 9.8$: vận tốc giới hạn $\dfrac{80 \cdot 9.8}{16} = 49$ m/s.
+
+**▸ ⚠️ LƯU Ý**
+
+- Nồng độ ra là nồng độ **trong bể** lúc đó, không phải nồng độ của dòng vào.
+- Kiểm tra bằng giới hạn: bể trộn cuối cùng phải có nồng độ bằng dòng vào, $2000/100 = 20$ g/lít. Đúng.

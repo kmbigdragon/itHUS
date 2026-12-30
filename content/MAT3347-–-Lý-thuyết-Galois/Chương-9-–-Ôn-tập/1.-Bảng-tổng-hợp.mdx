@@ -1,0 +1,194 @@
+---
+title: "1. Bảng tổng hợp"
+author: "Trần Đăng Quang Minh"
+description: "Các công thức, tiêu chuẩn và cách làm chính của lý thuyết Galois gom lại trong vài bảng để ôn nhanh trước khi thi."
+---
+
+**▸ BẤT KHẢ QUY**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tình huống</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách làm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">bậc 2, 3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">kiểm tra nghiệm</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">hệ số chia hết cho $p$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Eisenstein</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Phi_{p}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thay $x$ bằng $x + 1$ rồi Eisenstein</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">bậc 4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không có nghiệm, rồi thử tích hai tam thức hệ số nguyên</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">khác</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">rút gọn mod $p$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ MỞ RỘNG TRƯỜNG**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khái niệm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Công thức</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">bậc của mở rộng đơn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$[F(\alpha) : F] = \deg m_{\alpha}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">nhân bậc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$[K : F] = [K : L][L : F]$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">trường phân rã</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$[K : F]$ là ước của $n!$ nếu $f$ tách được</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">nghiệm bội</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\gcd(f, f') \ne 1$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ TƯƠNG ỨNG GALOIS**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phía trường</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phía nhóm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$E$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$H = Gal(K/E)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$K$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{1\}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$F$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$G$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$[K : E]$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\lvert H \rvert$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$[E : F]$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$[G : H]$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$E_{1} \cap E_{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhóm sinh bởi $H_{1}, H_{2}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$E_{1}E_{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$H_{1} \cap H_{2}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$E/F$ Galois</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$H \trianglelefteq G$, $Gal(E/F) \cong G/H$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CÁC NHÓM GALOIS HAY GẶP**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đa thức trên $\mathbb{Q}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trường phân rã</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhóm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{2} - d$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\sqrt{d})$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$C_{2}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$(x^{2} - 2)(x^{2} - 3)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\sqrt{2}, \sqrt{3})$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$V_{4}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{3} - 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\sqrt[3]{2}, \omega)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$S_{3}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{3} - 3x + 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(2\cos 40^{\circ})$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$C_{3}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{4} - 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\sqrt[4]{2}, i)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$D_{4}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Phi_{n}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\zeta_{n})$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(\mathbb{Z}/n)^{*}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{p} - a$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\zeta_{p}, \sqrt[p]{a})$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cấp $p(p - 1)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{5} - 4x + 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bậc 120</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$S_{5}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Dòng $x^{p} - a$: $p$ nguyên tố, $a$ hữu tỉ và không là lũy thừa bậc $p$ của số hữu tỉ.
+
+**▸ TRƯỜNG HỮU HẠN**
+
+- $|\mathbb{F}_{q}| = p^{n}$, duy nhất. Là trường phân rã của $x^{q} - x$.
+- $\mathbb{F}_{q}^{*} \cong C_{q - 1}$.
+- $\mathbb{F}_{p^{m}} \subseteq \mathbb{F}_{p^{n}}$ khi và chỉ khi $m \mid n$.
+- $Gal(\mathbb{F}_{p^{n}}/\mathbb{F}_{p}) = \langle a \mapsto a^{p} \rangle \cong C_{n}$.
+
+**▸ CĂN THỨC VÀ DỰNG HÌNH**
+
+- Giải được bằng căn thức khi và chỉ khi nhóm Galois giải được (đặc số 0).
+- $S_{n}$ giải được khi và chỉ khi $n \le 4$.
+- Số dựng được có bậc là lũy thừa của 2.
+- Đa giác đều $n$ cạnh dựng được khi và chỉ khi $\varphi(n)$ là lũy thừa của 2.
+
+**▸ ⚠️ LƯU Ý**
+
+- Luôn đối chiếu **ba con số**: bậc của trường, cấp của nhóm, số khả năng của các phần tử sinh. Ba số phải khớp.

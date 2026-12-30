@@ -1,0 +1,231 @@
+---
+title: "1. Bảng tổng hợp"
+author: "Trần Đăng Quang Minh"
+description: "Toàn bộ quy tắc chuyển sơ đồ ER, đối chiếu đại số quan hệ với SQL, thuật toán phụ thuộc hàm và điều kiện các dạng chuẩn."
+---
+
+**▸ TỪ SƠ ĐỒ ER SANG BẢNG**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trong sơ đồ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thành</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thực thể mạnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một bảng, khóa giữ nguyên</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Thực thể yếu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một bảng, khóa = khóa của chủ + khóa bộ phận</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thuộc tính phức hợp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chỉ lấy các phần nhỏ</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Thuộc tính đa trị</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bảng riêng, khóa = khóa cũ + thuộc tính đó</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thuộc tính suy dẫn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không lưu</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Liên kết 1 : 1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khóa ngoại ở phía tham gia toàn phần, thêm `UNIQUE`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Liên kết 1 : N</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khóa ngoại ở phía N</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Liên kết M : N</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bảng riêng, khóa gồm khóa hai bên</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Liên kết ba ngôi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bảng riêng, chứa khóa ba bên</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ĐẠI SỐ QUAN HỆ VÀ SQL**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phép toán</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đại số</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">SQL</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chọn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sigma_{P}(r)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`WHERE P`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chiếu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\pi_{A, B}(r)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`SELECT DISTINCT A, B`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đổi tên</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\rho_{s}(r)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`r AS s`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hội, giao, hiệu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\cup, \cap, -$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`UNION`, `INTERSECT`, `EXCEPT`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tích</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$r \times s$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`CROSS JOIN`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Kết</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$r \bowtie_{P} s$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`JOIN s ON P`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Kết ngoài</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trái, phải, đủ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`LEFT`, `RIGHT`, `FULL JOIN`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chia</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$r \div s$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`NOT EXISTS` lồng hai lần, hoặc đếm</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Gom nhóm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hàm tập hợp theo nhóm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`GROUP BY`, `HAVING`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ GẶP CHỮ NÀY THÌ DÙNG GÌ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trong đề</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩ tới</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">"chưa từng", "không có"</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hiệu, `NOT EXISTS`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">"tất cả", "mọi"</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phép chia</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">"mỗi"</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`GROUP BY`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">"cả A và B" (hai dòng)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giao, hoặc tự kết</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">"nhiều nhất", "cao nhất"</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`>= ALL`, hoặc so với `MAX`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">"kể cả không có"</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">kết ngoài</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">"có ít nhất 2"</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`HAVING COUNT(*) >= 2`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ PHỤ THUỘC HÀM**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Việc</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách làm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$X \to Y$ có đúng không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$Y \subseteq X^{+}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$X$ có là siêu khóa không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$X^{+}$ đủ mọi thuộc tính</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tìm mọi khóa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bắt đầu từ nhóm N, thêm dần nhóm L</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Phủ tối thiểu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tách vế phải, bớt vế trái, bỏ phụ thuộc thừa</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tách hai bảng không mất tin</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phần chung xác định một trong hai bên</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ DẠNG CHUẨN**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dạng chuẩn</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Không được có</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1NF</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ô chứa nhiều giá trị</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2NF</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một phần của khóa xác định thuộc tính không khóa</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3NF</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$X$ không là siêu khóa mà xác định thuộc tính không khóa ngoài $X$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">BCNF</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$X$ không là siêu khóa mà xác định thuộc tính nào đó ngoài $X$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- `SELECT` trong SQL **không** tự bỏ dòng trùng, phép chiếu thì có.
+- Trước khi kết luận dạng chuẩn phải tìm **mọi** khóa.

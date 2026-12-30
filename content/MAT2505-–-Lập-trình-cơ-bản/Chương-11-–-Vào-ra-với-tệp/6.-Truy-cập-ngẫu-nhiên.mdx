@@ -1,0 +1,148 @@
+---
+title: "6. Truy cập ngẫu nhiên"
+author: "Trần Đăng Quang Minh"
+description: "Đọc và sửa thẳng một bản ghi trong tệp bằng RandomAccessFile, bản ghi cùng độ dài, cách tính vị trí và phương thức seek."
+---
+
+**▸ Ý TƯỞNG**
+
+Tệp tuần tự phải đọc từ đầu. Nếu mọi bản ghi **dài bằng nhau** thì tính được vị trí của bản ghi thứ $k$ và nhảy thẳng tới.
+
+<Formula title="Vị trí của bản ghi thứ k, đánh số từ 1">
+
+$$
+(k - 1) \times size
+$$
+
+</Formula>
+
+![Tệp có 5 bản ghi, mỗi bản ghi 32 byte](/content/MAT2505/C11/truy-cap-ngau-nhien.svg)
+
+**▸ THIẾT KẾ BẢN GHI**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phần</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kiểu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số byte</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">số tài khoản</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`int`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">tên, 10 ký tự</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10 `char`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">20</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">số dư</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`double`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">**Tổng**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**32**</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Tên ngắn thì thêm dấu cách, tên dài thì cắt bớt, để luôn đủ 10 ký tự.
+
+```java title="RandomFile.java"
+import java.io.IOException;
+import java.io.RandomAccessFile;
+
+public class RandomFile {
+    static final int NAME = 10;                          // số ký tự của tên
+    static final int SIZE = 4 + 2 * NAME + 8;            // int + tên + double = 32 byte
+
+    static void write(RandomAccessFile f, int id, String name, double balance) throws IOException {
+        f.seek((long) (id - 1) * SIZE);                  // nhảy tới bản ghi
+        f.writeInt(id);
+        f.writeChars(String.format("%-" + NAME + "s", name).substring(0, NAME));
+        f.writeDouble(balance);
+    }
+
+    static String read(RandomAccessFile f, int id) throws IOException {
+        f.seek((long) (id - 1) * SIZE);
+        int number = f.readInt();
+        StringBuilder name = new StringBuilder();
+        for (int i = 0; i < NAME; i++) {
+            name.append(f.readChar());
+        }
+        return number + " | " + name + " | " + f.readDouble();
+    }
+
+    public static void main(String[] args) throws IOException {
+        try (RandomAccessFile f = new RandomAccessFile("clients.dat", "rw")) {
+            f.setLength(5 * SIZE);                       // chỗ cho 5 bản ghi
+            write(f, 4, "Dung", 40.5);
+            write(f, 2, "Bình", 20);
+            System.out.println("độ dài tệp: " + f.length() + " byte");
+            System.out.println(read(f, 4));
+            System.out.println(read(f, 2));
+            write(f, 2, "Bình", 99);                     // sửa tại chỗ
+            System.out.println(read(f, 2));
+            System.out.println("bản ghi 3 trống: số " + read(f, 3).charAt(0));
+        }
+    }
+}
+```
+```output
+độ dài tệp: 160 byte
+4 | Dung       | 40.5
+2 | Bình       | 20.0
+2 | Bình       | 99.0
+bản ghi 3 trống: số 0
+```
+
+- `seek(p)`: đưa con trỏ tới byte thứ `p`.
+- Mỗi lần đọc hay ghi, con trỏ tự dịch tới.
+- Bản ghi 3 chưa ghi: số tài khoản là 0, dùng để nhận ra ô trống.
+
+**▸ SO SÁNH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tuần tự</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ngẫu nhiên</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tới bản ghi $k$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đọc qua $k - 1$ bản ghi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhảy thẳng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Sửa một bản ghi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ghi lại cả tệp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ghi đè tại chỗ</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chỗ trống</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không phí</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phí ở tên ngắn, ô chưa dùng</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Các hệ quản trị cơ sở dữ liệu cũng lưu dữ liệu theo cách này, rồi thêm chỉ mục để tìm nhanh.
+
+**▸ ⚠️ LƯU Ý**
+
+- Đọc phải **đúng thứ tự và kiểu** như lúc ghi: `readInt`, 10 lần `readChar`, `readDouble`.
+- Mở `"rw"` để đọc và ghi, `"r"` chỉ để đọc.
+- Không kiểm tra `k` thì `seek` có thể nhảy quá cuối tệp, ghi vào đó làm tệp dài ra.

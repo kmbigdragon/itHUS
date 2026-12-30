@@ -1,0 +1,50 @@
+---
+title: "11. Bài tập truyền nhiệt không bị chặn"
+author: "Trần Đăng Quang Minh"
+description: "Chín bài dùng bảng Poisson, nguyên lý tích, thác triển, Duhamel và nguyên lý cực đại, có lời giải."
+---
+
+**▸ ĐỀ BÀI**
+
+- **Bài 1:** $u_{t} = 3u_{xx}$ trên cả trục, $f = 2x^{2} - x + e^{-x}$.
+- **Bài 2:** $u_{t} = u_{xx}$ trên cả trục, $f = \cos^{2}x + xe^{-x^{2}}$.
+- **Bài 3:** $u_{t} = \Delta u$ trong mặt phẳng, $f = y^{2}e^{-x^{2}}$.
+- **Bài 4:** $u_{t} = u_{xx}$, $x > 0$, $u_{x}(0, t) = 0$, $f = \chi_{[1, 2]}$.
+- **Bài 5:** $u_{t} = Ku_{xx}$, $x > 0$, $u(0, t) = 3$, $f = 1$.
+- **Bài 6:** $u_{t} = u_{xx} + u$ trên cả trục, $f = \sin 2x$.
+- **Bài 7:** $u_{t} = u_{xx} + x$ trên cả trục, $f = x^{2}$.
+- **Bài 8:** $u_{t} = \Delta u$, $x > 0$, $-\infty < y < \infty$, $u(0, y, t) = 0$, $f = \chi_{[0, 1]}(x)\cos y$.
+- **Bài 9:** $\Delta u = 0$ khi $y > 0$, $u(x, 0) = 1$ khi $x > 0$, $0$ khi $x < 0$, $u$ bị chặn.
+
+**▸ LỜI GIẢI**
+
+**Bài 1.** $u = 2(x^{2} + 6t) - x + e^{-x + 3t} = 2x^{2} + 12t - x + e^{-x + 3t}$.
+
+**Bài 2.** $u = \dfrac{1 + e^{-4t}\cos 2x}{2} + \dfrac{x}{(1 + 4t)^{3/2}}e^{-x^{2}/(1 + 4t)}$.
+
+**Bài 3.** $u = \dfrac{y^{2} + 2t}{\sqrt{1 + 4t}}e^{-x^{2}/(1 + 4t)}$.
+
+**Bài 4.** Chẵn: $f^{*} = \chi_{[1, 2]} + \chi_{[-2, -1]}$, $\sigma = \sqrt{4t}$.
+
+$$
+u = \frac{1}{2}\left[\operatorname{erf}\frac{2 - x}{\sigma} - \operatorname{erf}\frac{1 - x}{\sigma} + \operatorname{erf}\frac{2 + x}{\sigma} - \operatorname{erf}\frac{1 + x}{\sigma}\right]
+$$
+
+**Bài 5.** $v = u - 3$, $v(x, 0) = -2$: $u = 3 - 2\operatorname{erf}\dfrac{x}{\sqrt{4Kt}}$.
+
+**Bài 6.** $u = e^{t}v$, $v_{t} = v_{xx}$: $u = e^{t}e^{-4t}\sin 2x = e^{-3t}\sin 2x$.
+
+**Bài 7.** $f$ cho $x^{2} + 2t$. Nguồn: $w = x$, $\displaystyle\int_{0}^{t}x\,ds = xt$. $u = x^{2} + 2t + xt$.
+
+**Bài 8.** Lẻ theo $x$, $\sigma = \sqrt{4t}$:
+
+$$
+u = \frac{e^{-t}\cos y}{2}\left[2\operatorname{erf}\frac{x}{\sigma} - \operatorname{erf}\frac{x - 1}{\sigma} - \operatorname{erf}\frac{x + 1}{\sigma}\right]
+$$
+
+**Bài 9.** $u = \dfrac{y}{\pi}\displaystyle\int_{0}^{\infty}\frac{ds}{(x - s)^{2} + y^{2}} = \frac{1}{2} + \frac{1}{\pi}\arctan\frac{x}{y}$, tức $1 - \dfrac{\theta}{\pi}$ trong tọa độ cực.
+
+**▸ ⚠️ LƯU Ý**
+
+- Bài 6: $e^{t}$ thắng khi tần số thấp. Với $f = \sin\dfrac{x}{2}$ thì $u = e^{3t/4}\sin\dfrac{x}{2}$ **tăng** mãi.
+- Bài 3: nhân $y^{2} + 2t$ chứ không phải $y^{2}$.

@@ -1,0 +1,115 @@
+---
+title: "3. Lớp File"
+author: "Trần Đăng Quang Minh"
+description: "Hỏi thông tin tệp và thư mục, tạo thư mục, đổi tên, liệt kê nội dung và phân biệt đường dẫn tương đối với tuyệt đối."
+---
+
+**▸ FILE LÀ ĐƯỜNG DẪN**
+
+`new File("data.txt")` chỉ giữ **đường dẫn**. Không tạo tệp, không mở tệp, tệp có thể không tồn tại.
+
+```java title="FileInfo.java"
+import java.io.File;
+
+public class FileInfo {
+    public static void main(String[] args) {
+        File f = new File("data.txt");
+        System.out.println("tồn tại: " + f.exists());
+        System.out.println("là tệp: " + f.isFile() + ", là thư mục: " + f.isDirectory());
+        System.out.println("kích thước: " + f.length() + " byte");
+        System.out.println("đọc được: " + f.canRead());
+
+        File dir = new File("box");
+        System.out.println("tạo thư mục: " + dir.mkdir());
+        System.out.println("đổi tên: " + new File("notes.tmp").renameTo(new File("box/notes.txt")));
+        for (String name : dir.list()) {
+            System.out.println("  trong box: " + name);
+        }
+        System.out.println(new File("missing.txt").exists());
+    }
+}
+```
+```output
+tồn tại: true
+là tệp: true, là thư mục: false
+kích thước: 24 byte
+đọc được: true
+tạo thư mục: true
+đổi tên: true
+  trong box: notes.txt
+false
+```
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phương thức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trả về</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`exists()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có tồn tại không</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`isFile()`, `isDirectory()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">là tệp, là thư mục</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`length()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số byte</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`lastModified()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thời điểm sửa cuối, tính bằng mili giây từ 1/1/1970</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`getName()`, `getParent()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tên, thư mục chứa</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`getAbsolutePath()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đường dẫn đầy đủ</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`list()`, `listFiles()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nội dung thư mục</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`mkdir()`, `mkdirs()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tạo thư mục</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`delete()`, `renameTo(...)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xóa, đổi tên</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+`data.txt` có 23 ký tự, tính cả 3 dấu xuống dòng, nhưng dài 24 byte: chữ `ì` chiếm 2 byte trong UTF-8.
+
+**▸ DUYỆT CẢ THƯ MỤC CON**
+
+Thư mục chứa thư mục, rất hợp với đệ quy:
+
+```java
+static long size(File f) {
+    if (f.isFile()) {
+        return f.length();
+    }
+    long total = 0;
+    for (File child : f.listFiles()) {
+        total += size(child);
+    }
+    return total;
+}
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- `mkdir`, `delete`, `renameTo` thất bại thì trả về `false`, **không** ném ngoại lệ. Phải kiểm tra.
+- `list()` trả về `null` nếu đường dẫn không phải thư mục.
+- Dấu `\` trong chuỗi phải viết hai lần: `"C:\\data\\a.txt"`. Viết `"C:/data/a.txt"` cũng chạy trên Windows.

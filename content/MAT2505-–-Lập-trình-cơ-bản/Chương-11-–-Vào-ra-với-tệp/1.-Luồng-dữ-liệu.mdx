@@ -1,0 +1,119 @@
+---
+title: "1. Luồng dữ liệu"
+author: "Trần Đăng Quang Minh"
+description: "Luồng vào, luồng ra, luồng byte và luồng ký tự, ba luồng chuẩn của System, bọc các luồng vào nhau và đọc dòng bằng BufferedReader."
+---
+
+**▸ LUỒNG**
+
+**Luồng** (stream) là dãy dữ liệu chảy giữa chương trình và bên ngoài. Luồng **vào** để đọc, luồng **ra** để ghi.
+
+![Bàn phím, tệp, mạng đều được đọc ghi qua luồng](/content/MAT2505/C11/luong.svg)
+
+**▸ BYTE VÀ KÝ TỰ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Luồng byte</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Luồng ký tự</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đơn vị</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">byte</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ký tự</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Lớp gốc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`InputStream`, `OutputStream`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Reader`, `Writer`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Với tệp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`FileInputStream`, `FileOutputStream`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`FileReader`, `FileWriter`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Dùng cho</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ảnh, nhạc, tệp nén, mọi thứ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">văn bản</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BA LUỒNG CHUẨN**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Luồng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mặc định</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đổi bằng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`System.in`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bàn phím</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`System.setIn(...)`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`System.out`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">màn hình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`System.setOut(...)`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`System.err`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">màn hình, dành cho báo lỗi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`System.setErr(...)`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Chạy `java X > ket_qua.txt` thì chỉ `System.out` vào tệp, thông báo lỗi vẫn hiện ra màn hình.
+
+**▸ BỌC LUỒNG**
+
+![Mỗi lớp bọc thêm một khả năng cho lớp bên trong](/content/MAT2505/C11/boc-luong.svg)
+
+```java title="ReadChars.java"
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
+public class ReadChars {
+    public static void main(String[] args) throws IOException {
+        BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
+        System.out.print("Tên: ");
+        String name = in.readLine();
+        System.out.print("Năm sinh: ");
+        int year = Integer.parseInt(in.readLine());
+        System.out.println(name + " sinh năm " + year);
+        System.err.println("(dòng này ra luồng lỗi)");
+    }
+}
+```
+```output
+Tên: An
+Năm sinh: 2006
+An sinh năm 2006
+(dòng này ra luồng lỗi)
+```
+
+- `System.in` chỉ đọc được byte.
+- `InputStreamReader` đổi byte thành ký tự.
+- `BufferedReader` có bộ đệm và có `readLine()`.
+
+So với `Scanner`: `BufferedReader` nhanh hơn, nhưng chỉ đọc ra chuỗi, phải tự đổi sang số.
+
+**▸ ⚠️ LƯU Ý**
+
+- `read()` trả về `int`, bằng −1 khi hết dữ liệu. `readLine()` hết dữ liệu thì trả về `null`.
+- Mở luồng nào phải **đóng** luồng đó. Quên đóng tệp đang ghi thì có thể mất phần cuối.

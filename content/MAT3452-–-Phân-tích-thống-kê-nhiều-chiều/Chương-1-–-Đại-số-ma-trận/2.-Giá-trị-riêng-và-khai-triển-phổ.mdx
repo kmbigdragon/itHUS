@@ -1,0 +1,103 @@
+---
+title: "2. Giá trị riêng và khai triển phổ"
+author: "Trần Đăng Quang Minh"
+description: "Tìm giá trị riêng, vectơ riêng của ma trận đối xứng, khai triển phổ, căn bậc hai ma trận và ý nghĩa hình học."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+$\lambda$ là **giá trị riêng** của $A$ nếu có vectơ $e \ne 0$ để
+
+$$
+A e = \lambda e
+$$
+
+$e$ gọi là **vectơ riêng**. Nhân với $A$ chỉ làm $e$ dài ra hoặc ngắn lại, không đổi phương.
+
+<Formula title="Phương trình tìm giá trị riêng">
+
+$$
+|A - \lambda I| = 0
+$$
+
+</Formula>
+
+![Ma trận đối xứng biến đường tròn thành elip theo hai hướng riêng](/content/MAT3452/C1/vecto-rieng.svg)
+
+**▸ MA TRẬN ĐỐI XỨNG**
+
+Mọi ma trận đối xứng thực $n \times n$ đều có:
+
+- $n$ giá trị riêng **thực** $\lambda_{1} \ge \lambda_{2} \ge \dots \ge \lambda_{n}$;
+- $n$ vectơ riêng $e_{1}, \dots, e_{n}$ đơn vị và **đôi một vuông góc**.
+
+<Formula title="Khai triển phổ">
+
+$$
+A = \sum_{i=1}^{n} \lambda_{i}\, e_{i} e_{i}^T = P \Lambda P^T, \qquad P = (e_{1}, \dots, e_{n}), \quad \Lambda = diag(\lambda_{1}, \dots, \lambda_{n})
+$$
+
+</Formula>
+
+**▸ VÍ DỤ LÀM TAY**
+
+$$
+A = \begin{pmatrix} 1 & -2 & 0 \\ -2 & 5 & 0 \\ 0 & 0 & 2 \end{pmatrix}
+$$
+
+- **Bước 1:** $|A - \lambda I| = (2 - \lambda)\left[(1 - \lambda)(5 - \lambda) - 4\right] = (2 - \lambda)(\lambda^{2} - 6\lambda + 1)$.
+- **Bước 2:** $\lambda^{2} - 6\lambda + 1 = 0$, tức $(\lambda - 3)^{2} = 8$, nên $\lambda = 3 \pm 2\sqrt{2}$.
+- **Bước 3:** Xếp giảm dần: $\lambda_{1} = 5.83$, $\lambda_{2} = 2$, $\lambda_{3} = 0.17$.
+- **Bước 4:** Với $\lambda_{1}$: dòng đầu cho $(1 - 5.83)x_{1} - 2x_{2} = 0$, nên $x_{2} = -2.414 x_{1}$, $x_{3} = 0$. Chọn $(1, -2.414, 0)^T$.
+- **Bước 5:** Chia cho độ dài $\sqrt{1 + 5.828} = 2.613$: $e_{1} = (0.383, -0.924, 0)^T$.
+- **Bước 6:** Tương tự $e_{2} = (0, 0, 1)^T$, $e_{3} = (0.924, 0.383, 0)^T$.
+
+```python title="pho.py"
+import numpy as np
+
+A = np.array([[1, -2, 0], [-2, 5, 0], [0, 0, 2]])
+lam, E = np.linalg.eigh(A)              # eigh: dùng cho ma trận đối xứng, giá trị riêng tăng dần
+lam, E = lam[::-1], E[:, ::-1]          # xếp lại giảm dần
+E = E * np.sign(E[np.abs(E).argmax(axis=0), range(3)])  # chọn dấu cho dễ nhìn
+print("giá trị riêng:", lam.round(3))
+print("vectơ riêng (theo cột):")
+print(E.round(3))
+print("E^T E = I:", np.allclose(E.T @ E, np.eye(3)))
+print("tổng lam_i e_i e_i^T:")
+print(sum(l * np.outer(e, e) for l, e in zip(lam, E.T)).round(3))
+```
+```output
+giá trị riêng: [5.828 2.    0.172]
+vectơ riêng (theo cột):
+[[-0.383  0.     0.924]
+ [ 0.924  0.     0.383]
+ [ 0.     1.     0.   ]]
+E^T E = I: True
+tổng lam_i e_i e_i^T:
+[[ 1. -2.  0.]
+ [-2.  5.  0.]
+ [ 0.  0.  2.]]
+```
+
+Vectơ riêng $e$ và $-e$ đều đúng, nên máy có thể cho dấu ngược với bài làm tay.
+
+**▸ DÙNG KHAI TRIỂN PHỔ ĐỂ LÀM GÌ**
+
+<Formula title="Nghịch đảo và căn bậc hai">
+
+$$
+A^{-1} = \sum_{i=1}^{n} \frac{1}{\lambda_{i}} e_{i} e_{i}^T, \qquad A^{1/2} = \sum_{i=1}^{n} \sqrt{\lambda_{i}}\, e_{i} e_{i}^T
+$$
+
+</Formula>
+
+- $A^{1/2} A^{1/2} = A$.
+- $A^{-1/2} = \sum \lambda_{i}^{-1/2} e_{i} e_{i}^T$, dùng để chuẩn hóa vectơ ngẫu nhiên.
+- $\det A = \prod \lambda_{i}$, $tr(A) = \sum \lambda_{i}$.
+
+Kiểm tra với ví dụ: $tr(A) = 1 + 5 + 2 = 8$ và $5.83 + 2 + 0.17 = 8$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Phải chia cho độ dài để có vectơ riêng **đơn vị**. Quên bước này thì phương sai của thành phần chính ở [Chương 5](/subjects/mat3452-phan-tich-thong-ke-nhieu-chieu/chuong-5-phan-tich-thanh-phan-chinh) sẽ sai.
+- Hai giá trị riêng bằng nhau thì vectơ riêng không duy nhất, chọn hai vectơ vuông góc bất kỳ trong mặt phẳng riêng.

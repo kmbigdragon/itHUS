@@ -1,0 +1,57 @@
+---
+title: "6. Nửa trục có đầu tự do"
+author: "Trần Đăng Quang Minh"
+description: "Thác triển chẵn khi đạo hàm ở biên bằng 0, so sánh với đầu cố định, điều kiện biên khác 0."
+---
+
+**▸ THÁC TRIỂN CHẴN**
+
+$u_{x}(0, t) = 0$. Hàm **chẵn** có tiếp tuyến ngang tại 0 nên điều kiện biên tự đúng.
+
+<Formula title="Đầu tự do: thác triển chẵn">
+
+$$
+f^{*}(x) = \begin{cases} f(x), & x > 0 \\ f(-x), & x < 0 \end{cases}
+$$
+
+tương tự cho $g^{*}$. Khi $0 < x < ct$:
+
+$$
+u = \frac{f(x + ct) + f(ct - x)}{2} + \frac{1}{2c}\left[\int_{0}^{x + ct}g\,ds + \int_{0}^{ct - x}g\,ds\right]
+$$
+
+</Formula>
+
+![Sóng dội lại cùng chiều, đầu dây nhô cao lúc sóng chạm](/content/MAT3365/C5/dau-tu-do.svg)
+
+**▸ SO SÁNH HAI ĐẦU DÂY**
+
+$u_{tt} = 4u_{xx}$, $f = 0$, $g = 1$ trên $(1, 2)$, ngoài ra 0. Tính $u\!\left(\dfrac{1}{2}, 1\right)$: $ct = 2 > x$.
+
+- **Cố định:** $\dfrac{1}{4}\displaystyle\int_{1.5}^{2.5}g = \dfrac{1}{4}\cdot\dfrac{1}{2} = \dfrac{1}{8}$.
+- **Tự do:** $\dfrac{1}{4}\left[\displaystyle\int_{0}^{2.5}g + \int_{0}^{1.5}g\right] = \dfrac{1}{4}\left(1 + \dfrac{1}{2}\right) = \dfrac{3}{8}$.
+
+Khi $t$ lớn, tại $x$ cố định: đầu cố định cho $u \to 0$, đầu tự do cho $u \to \dfrac{1}{4}\cdot 2 = \dfrac{1}{2}$.
+
+Hai bài giống hệt nhau cho tới lúc sóng chạm đầu dây: $x < 2t$ và $x + 2t > 1$ cùng xảy ra mới khác.
+
+**▸ ĐẦU DÂY BỊ LẮC**
+
+$u(0, t) = h(t)$ thay cho 0, dữ kiện đầu bằng 0: chỉ có sóng tiến, $u = F(x - ct)$ với $F(-ct) = h(t)$.
+
+<Formula title="Đầu dây chuyển động">
+
+$$
+u(x, t) = \begin{cases} h\!\left(t - \dfrac{x}{c}\right), & x < ct \\ 0, & x > ct \end{cases}
+$$
+
+</Formula>
+
+Có thêm $f, g$ thì cộng với nghiệm của bài đầu cố định.
+
+**Ví dụ:** $c = 2$, $h = \sin t$: $u = \sin\!\left(t - \dfrac{x}{2}\right)$ khi $x < 2t$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Cố định là **lẻ**, tự do là **chẵn**. Thác triển cả $f$ lẫn $g$ theo cùng một kiểu.
+- $\displaystyle\int_{0}^{x}g^{*}$ với $g^{*}$ chẵn là hàm **lẻ**. Đây là chỗ hay vẽ sai.

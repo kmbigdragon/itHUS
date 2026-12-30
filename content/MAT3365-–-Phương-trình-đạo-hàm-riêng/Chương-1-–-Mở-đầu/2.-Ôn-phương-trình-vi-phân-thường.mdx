@@ -1,0 +1,86 @@
+---
+title: "2. Ôn phương trình vi phân thường"
+author: "Trần Đăng Quang Minh"
+description: "Các công thức giải phương trình cấp một, cấp hai hệ số hằng, Euler và nguyên lý Duhamel cho phương trình vi phân."
+---
+
+**▸ CẤP MỘT**
+
+<Formula title="Tuyến tính">
+
+$$
+T' + pT = f(t) \;\Rightarrow\; T(t) = e^{-pt}T(0) + \int_{0}^{t}e^{-p(t - s)}f(s)\,ds
+$$
+
+</Formula>
+
+**Tách biến:** $u' = u^{2}$, $u(0) = C$: $-\dfrac{1}{u} = t - \dfrac{1}{C}$, nên $u = \dfrac{C}{1 - Ct}$.
+
+**▸ CẤP HAI HỆ SỐ HẰNG**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phương trình</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghiệm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$X'' + \omega^{2}X = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$A\cos\omega x + B\sin\omega x$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$X'' - \omega^{2}X = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$A\cosh\omega x + B\sinh\omega x$ hoặc $Ae^{\omega x} + Be^{-\omega x}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$X'' = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$A + Bx$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Nhắc lại: $\cosh x = \dfrac{e^{x} + e^{-x}}{2}$, $\sinh x = \dfrac{e^{x} - e^{-x}}{2}$, $\cosh' = \sinh$, $\sinh' = \cosh$.
+
+**Mẹo chọn dạng:** biết $X(L) = 0$ thì viết $X = B\sinh\omega(L - x)$. Biết $X'(L) = 0$ thì viết $X = A\cosh\omega(L - x)$. Đỡ phải giải hệ.
+
+**▸ PHƯƠNG TRÌNH EULER**
+
+$r^{2}R'' + rR' - m^{2}R = 0$: thử $R = r^{k}$ được $k = \pm m$.
+
+- $m \ne 0$: $R = Ar^{m} + Br^{-m}$.
+- $m = 0$: $R = A + B\ln r$.
+
+Gặp lại ở chương 7, khi giải Laplace trong hình tròn.
+
+**▸ NGUYÊN LÝ DUHAMEL**
+
+Phương trình có vế phải, điều kiện đầu bằng 0, đổi được về phương trình thuần nhất.
+
+<Formula title="Duhamel cho cấp hai">
+
+$T'' + \omega^{2}T = f(t)$, $T(0) = T'(0) = 0$. Với mỗi $s$, giải $w'' + \omega^{2}w = 0$, $w(0) = 0$, $w'(0) = f(s)$ được $w = \dfrac{f(s)}{\omega}\sin\omega t$. Khi đó
+
+$$
+T(t) = \int_{0}^{t}w(t - s; s)\,ds = \frac{1}{\omega}\int_{0}^{t}\sin\omega(t - s)\,f(s)\,ds
+$$
+
+</Formula>
+
+**Cách hiểu:** lực $f$ trong khoảng $ds$ tạo thêm một chút vận tốc $f(s)ds$ tại lúc $s$. Từ đó vật tự dao động thêm thời gian $t - s$. Cộng mọi lúc $s$ lại.
+
+**Ví dụ:** $T'' + T = \sin t$, $T(0) = T'(0) = 0$:
+
+$$
+T = \int_{0}^{t}\sin(t - s)\sin s\,ds = \frac{\sin t - t\cos t}{2}
+$$
+
+Biên độ tăng mãi: cộng hưởng.
+
+**▸ ⚠️ LƯU Ý**
+
+- Với phương trình cấp **hai**, $f(s)$ đặt vào **vận tốc** đầu. Với cấp **một**, $f(s)$ đặt vào **giá trị** đầu.
+- Trong $w(t - s; s)$, thời gian đã trôi là $t - s$, không phải $t$.

@@ -3,11 +3,18 @@
 // Mã các môn đã hoàn thành: thêm hoặc bớt mã ở đây để bật/tắt tích xanh.
 export const COMPLETED_SUBJECTS = [
   "MAT1202",
+  "MAT2314",
   "MAT2404",
   "MAT2407",
+  "MAT2505",
   "MAT3323",
+  "MAT3347",
+  "MAT3365",
+  "MAT3366",
   "MAT3409",
+  "MAT3452",
   "MAT3500",
+  "MAT3507",
   "MAT3533",
   "MAT3562",
   "MAT3565",

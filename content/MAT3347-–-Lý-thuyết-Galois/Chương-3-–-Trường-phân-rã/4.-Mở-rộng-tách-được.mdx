@@ -1,0 +1,51 @@
+---
+title: "4. Mở rộng tách được"
+author: "Trần Đăng Quang Minh"
+description: "Nghiệm bội và đạo hàm, đa thức tách được, trường hoàn hảo và ví dụ đa thức bất khả quy có nghiệm bội ở đặc số p."
+---
+
+**▸ NGHIỆM BỘI VÀ ĐẠO HÀM**
+
+Đạo hàm hình thức: $(x^{n})' = nx^{n-1}$, dùng được trên mọi trường.
+
+<Formula title="Kiểm tra nghiệm bội">
+
+$f$ có nghiệm bội (trong một mở rộng nào đó) khi và chỉ khi $\gcd(f, f') \ne 1$.
+
+</Formula>
+
+Vì $f = (x - a)^{2}g$ thì $f' = 2(x - a)g + (x - a)^{2}g'$ cũng có nghiệm $a$.
+
+**Ví dụ:** $f = x^{3} - 3x + 2$, $f' = 3x^{2} - 3$. $\gcd = x - 1$, nên 1 là nghiệm bội: $f = (x - 1)^{2}(x + 2)$.
+
+**▸ TÁCH ĐƯỢC**
+
+- Đa thức **tách được**: không có nghiệm bội trong trường phân rã.
+- $\alpha$ tách được trên $F$: đa thức tối tiểu của nó tách được.
+- $E/F$ tách được: mọi phần tử của $E$ tách được.
+
+<Formula title="Đa thức bất khả quy">
+
+$f$ bất khả quy thì: $f$ tách được khi và chỉ khi $f' \ne 0$.
+
+</Formula>
+
+Vì $\gcd(f, f')$ là ước của $f$ nên bằng 1 hoặc $f$. Bằng $f$ thì $f \mid f'$, mà bậc của $f'$ nhỏ hơn, nên $f' = 0$.
+
+**▸ ĐẶC SỐ 0: LUÔN TÁCH ĐƯỢC**
+
+$f$ bậc $n \ge 1$ thì $f'$ có hệ số đầu $n a_{n} \ne 0$. Vậy ở đặc số 0, **mọi** mở rộng đại số đều tách được.
+
+**▸ ĐẶC SỐ P**
+
+$f' = 0$ khi mọi số mũ chia hết cho $p$: $f = g(x^{p})$.
+
+- Trên $\mathbb{F}_{p}$: $g(x^{p}) = h(x)^{p}$, không bất khả quy. Nên mở rộng đại số của **trường hữu hạn** luôn tách được.
+- Trên $\mathbb{F}_{p}(t)$: $x^{p} - t$ bất khả quy, nhưng nếu $s^{p} = t$ thì $x^{p} - t = (x - s)^{p}$: một nghiệm bội $p$. **Không** tách được.
+
+Trường mà mọi mở rộng đại số đều tách được gọi là **trường hoàn hảo**: trường đặc số 0, trường hữu hạn, trường đóng đại số.
+
+**▸ ⚠️ LƯU Ý**
+
+- Làm việc trên $\mathbb{Q}$ hoặc trường hữu hạn thì không phải lo về tính tách được.
+- Đa thức **không** bất khả quy có thể có nghiệm bội ở mọi đặc số, như $(x - 1)^{2}$.

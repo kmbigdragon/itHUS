@@ -1,0 +1,47 @@
+---
+title: "1. Giảm cấp"
+author: "Trần Đăng Quang Minh"
+description: "Hai loại phương trình cấp hai đưa được về cấp một: thiếu y thì đặt p bằng y phẩy, thiếu x thì coi p là hàm của y."
+---
+
+**▸ TRƯỜNG HỢP THIẾU Y**
+
+<Formula title="Phương trình F(x, y', y'') = 0">
+
+Đặt $p(x) = y'$ thì $y'' = p'$: được phương trình **cấp một** của $p$ theo $x$.
+
+</Formula>
+
+**Ví dụ:** $xy'' - y' = x^{2}$, $x > 0$.
+
+- **Bước 1:** $p = y'$: $xp' - p = x^{2}$, tức $p' - \dfrac{p}{x} = x$.
+- **Bước 2:** $\mu = \dfrac{1}{x}$: $\left(\dfrac{p}{x}\right)' = 1$, $p = x^{2} + C_{1}x$.
+- **Bước 3:** $y = \dfrac{x^{3}}{3} + C_{1}\dfrac{x^{2}}{2} + C_{2}$. Viết gọn $C_{1}/2$ thành $C_{1}$: $y = \dfrac{x^{3}}{3} + C_{1}x^{2} + C_{2}$.
+
+**▸ TRƯỜNG HỢP THIẾU X**
+
+<Formula title="Phương trình F(y, y', y'') = 0">
+
+Coi $p = y'$ là hàm của $y$:
+
+$$
+y'' = \frac{dp}{dx} = \frac{dp}{dy}\cdot\frac{dy}{dx} = p\frac{dp}{dy}
+$$
+
+</Formula>
+
+**Ví dụ:** $yy'' = (y')^{2}$.
+
+- **Bước 1:** $yp\dfrac{dp}{dy} = p^{2}$.
+- **Bước 2:** $p \ne 0$: $\dfrac{dp}{p} = \dfrac{dy}{y}$, $p = C_{1}y$.
+- **Bước 3:** $y' = C_{1}y$, $y = C_{2}e^{C_{1}x}$.
+- **Bước 4:** $p = 0$: $y = C$, ứng với $C_{1} = 0$.
+
+**▸ CON LẮC**
+
+$x'' = -\sin x$ thiếu $t$: $p\,\dfrac{dp}{dx} = -\sin x$, nên $\dfrac{p^{2}}{2} - \cos x = E$. Đây là **bảo toàn năng lượng**. Đường mức của nó vẽ ở chương 8.
+
+**▸ ⚠️ LƯU Ý**
+
+- Trường hợp thiếu $x$, viết $y'' = p'$ rồi để nguyên là sai: $p'$ ở đây là đạo hàm theo $x$, phải đổi sang $p\,\dfrac{dp}{dy}$.
+- Thiếu cả $x$ và $y$ thì dùng cách thứ nhất, dễ hơn.

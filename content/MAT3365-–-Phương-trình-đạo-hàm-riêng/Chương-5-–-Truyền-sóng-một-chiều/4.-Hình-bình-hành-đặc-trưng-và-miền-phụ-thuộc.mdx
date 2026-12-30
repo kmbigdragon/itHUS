@@ -1,0 +1,57 @@
+---
+title: "4. Hình bình hành đặc trưng và miền phụ thuộc"
+author: "Trần Đăng Quang Minh"
+description: "Quan hệ giữa bốn đỉnh hình bình hành đặc trưng, nghiệm tại một điểm phụ thuộc dữ kiện nào và dữ kiện ảnh hưởng tới đâu."
+---
+
+**▸ ĐẲNG THỨC HÌNH BÌNH HÀNH**
+
+![Bốn cạnh nằm trên bốn đường đặc trưng](/content/MAT3365/C5/hinh-binh-hanh.svg)
+
+<Formula title="Đẳng thức hình bình hành">
+
+$M, N, P, Q$ là bốn đỉnh liên tiếp của hình bình hành có cạnh trên các đường đặc trưng:
+
+$$
+u(M) + u(P) = u(N) + u(Q)
+$$
+
+</Formula>
+
+**Vì sao:** $F$ bằng nhau ở hai đỉnh cùng đường $x - ct = C$, $G$ bằng nhau ở hai đỉnh cùng đường $x + ct = C$. Cộng hai đỉnh đối diện thì đủ cả hai $F$ và hai $G$.
+
+**Dùng để:** tính $u$ ở đỉnh thứ tư khi biết ba đỉnh. Rất tiện cho dây có đầu.
+
+**▸ MIỀN PHỤ THUỘC**
+
+$u(x_{0}, t_{0})$ chỉ dùng $f$ tại hai điểm $x_{0} \pm ct_{0}$ và $g$ trên đoạn nối chúng.
+
+![Tam giác đặc trưng và vùng ảnh hưởng](/content/MAT3365/C5/mien-phu-thuoc.svg)
+
+<Formula title="Hai khái niệm ngược nhau">
+
+- **Miền phụ thuộc** của $(x_{0}, t_{0})$: đoạn $[x_{0} - ct_{0}, x_{0} + ct_{0}]$.
+- **Miền ảnh hưởng** của đoạn $[a, b]$: các điểm có $a - ct \le x \le b + ct$.
+
+</Formula>
+
+**▸ KHI NÀO ĐIỂM BẮT ĐẦU DAO ĐỘNG**
+
+Dữ kiện chỉ khác 0 trên $[2, 3]$, $c = 2$, quan sát tại $x = 10$.
+
+- Bắt đầu lệch khi sóng tiến từ $x = 3$ tới: $t = \dfrac{10 - 3}{2} = 3.5$.
+- Sóng từ $x = 2$ tới lúc $t = \dfrac{10 - 2}{2} = 4$.
+- Sau $t = 4$: nếu $g = 0$ thì $u = 0$ trở lại. Nếu $g \ne 0$ thì $u$ đứng yên ở $\dfrac{1}{4}\displaystyle\int_{2}^{3}g\,ds$.
+
+**▸ BÀI TOÁN GOURSAT CHO SÓNG**
+
+$c = 1$, biết $u$ trên hai đường $x = t$ và $x = -t$: $u(s, s) = \alpha(s)$, $u(-s, s) = \beta(s)$, $s \ge 0$, $\alpha(0) = \beta(0)$. Dựng hình bình hành có một đỉnh ở gốc:
+
+$$
+u(x, t) = \alpha\!\left(\frac{x + t}{2}\right) + \beta\!\left(\frac{t - x}{2}\right) - \alpha(0), \qquad t > |x|
+$$
+
+**▸ ⚠️ LƯU Ý**
+
+- Đẳng thức chỉ đúng cho phương trình **thuần nhất**. Có nguồn thì phải thêm tích phân của nguồn trên hình bình hành.
+- Cả hình bình hành phải nằm trong miền đang xét, không vượt qua đầu dây.

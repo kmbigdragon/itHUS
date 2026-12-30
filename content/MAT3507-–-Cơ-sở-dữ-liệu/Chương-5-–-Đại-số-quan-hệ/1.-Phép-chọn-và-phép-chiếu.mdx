@@ -1,0 +1,90 @@
+---
+title: "1. Phép chọn và phép chiếu"
+author: "Trần Đăng Quang Minh"
+description: "Phép chọn lấy dòng, phép chiếu lấy cột, tính chất, cách viết biểu thức nhiều bước và ví dụ trên cơ sở dữ liệu công ty."
+---
+
+**▸ ĐẠI SỐ QUAN HỆ LÀ GÌ**
+
+Tập các phép toán nhận vào **quan hệ**, trả ra **quan hệ**. Vì vậy ghép các phép nối tiếp nhau được. Đây là nền của SQL.
+
+![Kết quả tính từ cùng một quan hệ r](/content/MAT3507/C5/chon-chieu.svg)
+
+**▸ PHÉP CHỌN**
+
+<Formula title="Phép chọn">
+
+$$
+\sigma_{P}(r) = \{t \in r : P(t)\}
+$$
+
+</Formula>
+
+Điều kiện $P$ dùng $=, \ne, <, \le, >, \ge$ và $\land, \lor, \neg$.
+
+- Số cột giữ nguyên, số dòng không tăng.
+- Giao hoán: $\sigma_{P}(\sigma_{Q}(r)) = \sigma_{Q}(\sigma_{P}(r)) = \sigma_{P \land Q}(r)$.
+
+**▸ PHÉP CHIẾU**
+
+<Formula title="Phép chiếu">
+
+$$
+\pi_{A_{1}, \dots, A_{k}}(r) = \{t[A_{1}, \dots, A_{k}] : t \in r\}
+$$
+
+</Formula>
+
+- Kết quả là tập hợp nên **bỏ dòng trùng**.
+- $\pi_{X}(\pi_{Y}(r)) = \pi_{X}(r)$, chỉ có nghĩa khi $X \subseteq Y$.
+
+Phép chiếu mở rộng cho phép tính toán: $\pi_{Ten,\ Luong \cdot 12}(NHANVIEN)$.
+
+**▸ VÍ DỤ TRÊN CSDL CÔNG TY**
+
+**Nhân viên phòng 4 có lương từ 25000 tới 40000:**
+
+$$
+\sigma_{MaPB = 4 \,\land\, Luong \ge 25000 \,\land\, Luong \le 40000}(NHANVIEN)
+$$
+
+```sql
+SELECT * FROM NHANVIEN WHERE MaPB = 4 AND Luong >= 25000 AND Luong <= 40000;
+```
+
+```output
+ manv | ho  |  ten  |  ngaysinh  | gioitinh |         diachi         | luong | magsat | mapb
+------+-----+-------+------------+----------+------------------------+-------+--------+------
+ 107  | Bùi | Vương | 1988-01-19 | Nữ       | 33 Nguyễn Trãi, Quận 1 | 25000 | 106    |    4
+ 108  | Hồ  | Quang | 1989-03-29 | Nam      | 98 Trần Phú, Quận 5    | 25000 | 106    |    4
+(2 rows)
+```
+
+**Tên và lương nhân viên phòng 5:** $\pi_{Ten, Luong}(\sigma_{MaPB = 5}(NHANVIEN))$
+
+```sql
+SELECT DISTINCT Ten, Luong FROM NHANVIEN WHERE MaPB = 5;
+```
+
+```output
+  ten  | luong
+-------+-------
+ Anh   | 25000
+ Hùng  | 30000
+ Nam   | 38000
+ Nghĩa | 40000
+(4 rows)
+```
+
+**▸ VIẾT NHIỀU BƯỚC**
+
+Dùng phép gán $\leftarrow$ cho dễ đọc:
+
+$$
+NV5 \leftarrow \sigma_{MaPB = 5}(NHANVIEN), \qquad KQ \leftarrow \pi_{Ten, Luong}(NV5)
+$$
+
+**▸ ⚠️ LƯU Ý**
+
+- Chiếu rồi mới chọn thì cột dùng trong điều kiện có thể đã mất. $\sigma_{MaPB = 5}(\pi_{Ten}(NHANVIEN))$ là sai.
+- SQL không tự bỏ trùng, phải thêm `DISTINCT`. Đại số quan hệ thì luôn bỏ.

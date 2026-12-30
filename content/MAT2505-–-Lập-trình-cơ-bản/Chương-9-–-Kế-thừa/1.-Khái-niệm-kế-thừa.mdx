@@ -1,0 +1,85 @@
+---
+title: "1. Khái niệm kế thừa"
+author: "Trần Đăng Quang Minh"
+description: "Lớp con dùng lại mã của lớp cha bằng extends, gọi hàm dựng của lớp cha bằng super, và những gì được kế thừa."
+---
+
+**▸ Ý TƯỞNG**
+
+Tài khoản tiết kiệm và tài khoản thanh toán đều có số tài khoản, số dư, nộp, rút. Viết phần chung một lần trong **lớp cha**, mỗi **lớp con** chỉ viết phần riêng.
+
+<Formula title="Khai báo lớp con">
+
+`class LớpCon extends LớpCha { phần thêm hoặc viết lại }`
+
+</Formula>
+
+![Hai lớp con của BankAccount, dấu − là private, dấu + là public](/content/MAT2505/C9/cay-ke-thua.svg)
+
+Đọc là "**là một**": tài khoản tiết kiệm **là một** tài khoản. Câu này nghe vô lý thì không nên dùng kế thừa.
+
+**▸ LỚP CON CÓ THỂ**
+
+- **Dùng luôn** phương thức của lớp cha: `savings.deposit(100)`.
+- **Thêm** thuộc tính, phương thức mới: `addInterest()`.
+- **Viết lại** (ghi đè) phương thức của lớp cha: `CheckingAccount.deposit`.
+
+**▸ TỪ KHÓA SUPER**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Viết</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`super(a, b);`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gọi hàm dựng của lớp cha, phải là **lệnh đầu tiên**</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`super.deposit(x);`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gọi bản của lớp cha</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Không viết `super(...)` thì Java tự thêm `super()`. Lớp cha không có hàm dựng không tham số thì lỗi dịch.
+
+**▸ NHỮNG GÌ KHÔNG DÙNG ĐƯỢC**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Của lớp cha</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lớp con</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`public`, `protected`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dùng được</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`private`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có trong đối tượng, nhưng **không truy cập trực tiếp** được, phải qua phương thức</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">hàm dựng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không kế thừa, chỉ gọi bằng `super(...)`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+`SavingsAccount` không viết được `balance = ...`, phải dùng `deposit` và `getBalance`.
+
+**▸ ⚠️ LƯU Ý**
+
+- Mỗi lớp chỉ có **một** lớp cha. Interface thì cài đặt được nhiều.
+- Không ghi `extends` thì lớp cha là `Object`.
+- "**Có một**" thì không kế thừa mà dùng thuộc tính: ô tô **có một** động cơ.

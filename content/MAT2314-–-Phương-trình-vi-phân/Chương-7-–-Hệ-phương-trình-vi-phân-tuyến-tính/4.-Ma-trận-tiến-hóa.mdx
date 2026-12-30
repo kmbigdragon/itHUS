@@ -1,0 +1,47 @@
+---
+title: "4. Ma trận tiến hóa"
+author: "Trần Đăng Quang Minh"
+description: "Ma trận đưa trạng thái từ thời điểm s tới thời điểm t, các tính chất và ví dụ tính bằng ma trận cơ bản."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Ma trận tiến hóa">
+
+$$
+U(t, s) = X(t)X^{-1}(s), \qquad \mathbf{u}(t) = U(t, s)\mathbf{u}(s)
+$$
+
+</Formula>
+
+Biết trạng thái ở thời điểm $s$, nhân với $U(t, s)$ ra trạng thái ở thời điểm $t$.
+
+![Ghép hai chặng thành một](/content/MAT2314/C7/tien-hoa.svg)
+
+**▸ TÍNH CHẤT**
+
+- $U(t, t) = E$.
+- $U(t, r) = U(t, s)U(s, r)$.
+- $U(t, s)^{-1} = U(s, t)$.
+- $\dfrac{\partial}{\partial t}U(t, s) = A(t)U(t, s)$, $\quad\dfrac{\partial}{\partial s}U(t, s) = -U(t, s)A(s)$.
+- **Không phụ thuộc** cách chọn $X$: thay $X$ bằng $XK$ thì $XKK^{-1}X^{-1}(s)$ như cũ.
+
+**▸ VÍ DỤ**
+
+$\mathbf{u}' = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\mathbf{u}$.
+
+- **Bước 1:** $x'' = x$, hai nghiệm $\begin{pmatrix} \cosh t \\ \sinh t \end{pmatrix}$, $\begin{pmatrix} \sinh t \\ \cosh t \end{pmatrix}$.
+- **Bước 2:** $X = \begin{pmatrix} \cosh t & \sinh t \\ \sinh t & \cosh t \end{pmatrix}$, $\det X = 1$.
+- **Bước 3:** $X^{-1}(s) = \begin{pmatrix} \cosh s & -\sinh s \\ -\sinh s & \cosh s \end{pmatrix}$.
+- **Bước 4:** Nhân, dùng công thức cộng:
+
+$$
+U(t, s) = \begin{pmatrix} \cosh(t - s) & \sinh(t - s) \\ \sinh(t - s) & \cosh(t - s) \end{pmatrix}
+$$
+
+Hệ số hằng thì $U$ chỉ phụ thuộc **hiệu** $t - s$: $U(t, s) = e^{(t - s)A}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Thứ tự nhân quan trọng: $U(t, s)U(s, r)$, không đảo.
+- $A$ phụ thuộc $t$ thì nói chung $U(t, s) \ne e^{\int_{s}^{t}A}$. Công thức đó đúng khi $A(t)$ giao hoán với tích phân của nó.

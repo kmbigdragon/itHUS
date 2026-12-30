@@ -1,0 +1,142 @@
+---
+title: "1. Cửa sổ và thành phần"
+author: "Trần Đăng Quang Minh"
+description: "Thư viện AWT và Swing, cây lớp các thành phần, tạo cửa sổ JFrame đầu tiên với nhãn, ô nhập và nút bấm."
+---
+
+**▸ AWT VÀ SWING**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">AWT</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Swing</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Gói</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`java.awt`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`javax.swing`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Vẽ bằng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thành phần của hệ điều hành</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tự vẽ bằng Java</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Trên các máy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hình dáng khác nhau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giống nhau</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Tên lớp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Button`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`JButton`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Swing dùng lại nhiều phần của AWT: màu, phông chữ, sự kiện, cách sắp xếp.
+
+![Các thành phần hay dùng và lớp cha của chúng](/content/MAT2505/C12/cay-lop.svg)
+
+**▸ CÁC THÀNH PHẦN**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lớp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dùng làm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`JFrame`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cửa sổ</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`JPanel`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khung chứa, để nhóm các thành phần</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`JLabel`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhãn chữ, hình</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`JTextField`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ô nhập một dòng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`JTextArea`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ô nhập nhiều dòng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`JButton`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nút bấm</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`JCheckBox`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ô đánh dấu, chọn được nhiều</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`JRadioButton`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chọn một trong nhóm</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`JComboBox`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">danh sách xổ xuống</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`JList`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">danh sách nhiều dòng</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CỬA SỔ ĐẦU TIÊN**
+
+```java title="FirstWindow.java"
+import java.awt.FlowLayout;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
+
+public class FirstWindow {
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            JFrame frame = new JFrame("Cửa sổ đầu tiên");
+            frame.setLayout(new FlowLayout());
+            frame.add(new JLabel("Tên:"));
+            frame.add(new JTextField(12));
+            frame.add(new JButton("Chào"));
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            frame.pack();
+            frame.setVisible(true);
+        });
+    }
+}
+```
+
+![Cửa sổ gồm nhãn, ô nhập và nút bấm](/content/MAT2505/C12/cua-so.svg)
+
+- **Bước 1:** Tạo `JFrame` với tiêu đề.
+- **Bước 2:** Chọn cách sắp xếp.
+- **Bước 3:** Thêm các thành phần bằng `add`.
+- **Bước 4:** `EXIT_ON_CLOSE` để đóng cửa sổ thì chương trình dừng.
+- **Bước 5:** `pack()` co cửa sổ vừa khít, `setVisible(true)` hiện lên.
+
+`SwingUtilities.invokeLater` đưa việc tạo giao diện vào **luồng sự kiện** của Swing. Mọi việc với giao diện phải làm trong luồng này.
+
+**▸ ⚠️ LƯU Ý**
+
+- Quên `setVisible(true)` thì không thấy gì.
+- `setVisible` gọi **sau** khi đã thêm các thành phần.
+- Thiếu `EXIT_ON_CLOSE` thì đóng cửa sổ xong chương trình vẫn chạy ngầm.

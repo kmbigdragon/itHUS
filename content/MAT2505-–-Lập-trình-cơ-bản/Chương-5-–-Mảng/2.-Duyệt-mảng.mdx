@@ -1,0 +1,117 @@
+---
+title: "2. Duyệt mảng"
+author: "Trần Đăng Quang Minh"
+description: "Duyệt mảng bằng for và for each, tính tổng, tìm lớn nhất cùng vị trí, đếm theo điều kiện và đảo ngược mảng tại chỗ."
+---
+
+**▸ HAI CÁCH DUYỆT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`for`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`for each`</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`for (int i = 0; i < a.length; i++)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`for (int x : a)`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">có chỉ số</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không có chỉ số</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">sửa được `a[i]`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gán `x` không đổi mảng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">đi ngược, nhảy bước được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">luôn từ đầu tới cuối</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+```java title="Traverse.java"
+public class Traverse {
+    public static void main(String[] args) {
+        double[] score = {7.5, 9, 6, 8.5, 9.5, 5};
+
+        double sum = 0, max = score[0];
+        int posMax = 0, pass = 0;
+        for (int i = 0; i < score.length; i++) {
+            sum += score[i];
+            if (score[i] > max) {
+                max = score[i];
+                posMax = i;
+            }
+            if (score[i] >= 7) {
+                pass++;
+            }
+        }
+        System.out.printf("Trung bình %.2f%n", sum / score.length);
+        System.out.println("Lớn nhất " + max + " ở vị trí " + posMax);
+        System.out.println("Số bạn từ 7 trở lên: " + pass);
+
+        for (double s : score) {           // chỉ đọc, không cần chỉ số
+            System.out.print(s + " ");
+        }
+        System.out.println();
+    }
+}
+```
+```output
+Trung bình 7.58
+Lớn nhất 9.5 ở vị trí 4
+Số bạn từ 7 trở lên: 4
+7.5 9.0 6.0 8.5 9.5 5.0 
+```
+
+**▸ TÌM LỚN NHẤT TỪNG BƯỚC**
+
+- **Bước 1:** Coi phần tử đầu tiên là lớn nhất.
+- **Bước 2:** Xét từng phần tử, lớn hơn thì cập nhật `max` và vị trí.
+- **Bước 3:** Hết mảng, `max` là kết quả.
+
+![Giá trị của max và posMax sau từng lượt](/content/MAT2505/C5/tim-max.svg)
+
+**▸ ĐẢO NGƯỢC**
+
+![Đổi chỗ hai đầu rồi đi dần vào giữa](/content/MAT2505/C5/dao-nguoc.svg)
+
+```java title="Reverse.java"
+import java.util.Arrays;
+
+public class Reverse {
+    static void reverse(int[] a) {
+        for (int i = 0, j = a.length - 1; i < j; i++, j--) {
+            int t = a[i];
+            a[i] = a[j];
+            a[j] = t;
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] a = {1, 2, 3, 4, 5};
+        reverse(a);
+        System.out.println(Arrays.toString(a));
+    }
+}
+```
+```output
+[5, 4, 3, 2, 1]
+```
+
+Vòng `for` có hai biến: `i` tăng, `j` giảm, gặp nhau thì dừng.
+
+**▸ IN MẢNG**
+
+`System.out.println(a)` in ra kiểu như `[I@1b6d3586`, không phải nội dung. Dùng `Arrays.toString(a)`, với mảng hai chiều là `Arrays.deepToString(a)`.
+
+**▸ ⚠️ LƯU Ý**
+
+- Mảng rỗng thì `score[0]` lỗi, và trung bình bị chia cho 0. Kiểm tra `a.length == 0` trước.
+- Chia trung bình: `sum` phải là `double`, nếu là `int` thì mất phần lẻ.

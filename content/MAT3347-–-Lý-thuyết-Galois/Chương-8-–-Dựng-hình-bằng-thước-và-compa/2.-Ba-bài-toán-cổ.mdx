@@ -1,0 +1,47 @@
+---
+title: "2. Ba bài toán cổ"
+author: "Trần Đăng Quang Minh"
+description: "Vì sao không thể gấp đôi khối lập phương, chia ba góc bất kỳ và cầu phương hình tròn bằng thước và compa."
+---
+
+**▸ TÓM TẮT**
+
+![Bậc của số cần dựng quyết định tất cả](/content/MAT3347/C8/bai-toan-co.svg)
+
+**▸ GẤP ĐÔI KHỐI LẬP PHƯƠNG**
+
+Dựng cạnh khối lập phương có thể tích gấp đôi khối cạnh 1.
+
+- **Bước 1:** Cạnh mới $a$ thỏa mãn $a^{3} = 2$, $a = \sqrt[3]{2}$.
+- **Bước 2:** $x^{3} - 2$ bất khả quy, nên $[\mathbb{Q}(a) : \mathbb{Q}] = 3$.
+- **Bước 3:** 3 không là lũy thừa của 2. **Không dựng được.**
+
+**▸ CHIA BA GÓC**
+
+Chỉ cần chỉ ra **một** góc không chia ba được: góc $60^{\circ}$.
+
+- **Bước 1:** Dựng góc $20^{\circ}$ tương đương với dựng $\cos 20^{\circ}$.
+- **Bước 2:** $\cos 3t = 4\cos^{3}t - 3\cos t$. Với $t = 20^{\circ}$: $4c^{3} - 3c = \dfrac{1}{2}$.
+- **Bước 3:** Đặt $y = 2c$: $y^{3} - 3y - 1 = 0$. Không có nghiệm $\pm 1$ nên bất khả quy.
+- **Bước 4:** $\cos 20^{\circ}$ có bậc 3. **Không dựng được.**
+
+Có những góc vẫn chia ba được, ví dụ $90^{\circ}$, vì $30^{\circ}$ dựng được. Điều không thể là một cách làm chung cho **mọi** góc.
+
+<Formula title="Tiêu chuẩn chia ba góc">
+
+Góc $\alpha$ (đã cho $\cos\alpha$) chia ba được khi và chỉ khi $4x^{3} - 3x - \cos\alpha$ tách được trên $\mathbb{Q}(\cos\alpha)$.
+
+</Formula>
+
+**▸ CẦU PHƯƠNG HÌNH TRÒN**
+
+Dựng hình vuông có diện tích bằng hình tròn bán kính 1.
+
+- **Bước 1:** Cạnh $a$ thỏa mãn $a^{2} = \pi$.
+- **Bước 2:** $a$ dựng được thì $a$ đại số, nên $\pi = a^{2}$ đại số.
+- **Bước 3:** $\pi$ siêu việt (định lý Lindemann, công nhận). **Không dựng được.**
+
+**▸ ⚠️ LƯU Ý**
+
+- Chứng minh không dựng được là chứng minh **không có cách nào**, không phải "chưa ai tìm ra".
+- Hai bài đầu chỉ cần công thức nhân bậc ở chương 2, chưa cần nhóm Galois.

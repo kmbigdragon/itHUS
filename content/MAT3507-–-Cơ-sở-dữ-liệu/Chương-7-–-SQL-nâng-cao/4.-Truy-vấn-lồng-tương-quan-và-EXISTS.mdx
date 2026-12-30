@@ -1,0 +1,124 @@
+---
+title: "4. Truy vấn lồng tương quan và EXISTS"
+author: "Trần Đăng Quang Minh"
+description: "Truy vấn con dùng cột của truy vấn ngoài, cách chạy cho từng dòng, EXISTS và NOT EXISTS, so sánh với IN và JOIN."
+---
+
+**▸ HAI LOẠI TRUY VẤN LỒNG**
+
+- **Phân cấp:** truy vấn trong không dùng gì của truy vấn ngoài. Chạy **một lần**.
+- **Tương quan:** truy vấn trong dùng cột của truy vấn ngoài. Về ý nghĩa là chạy lại **cho từng dòng** của truy vấn ngoài.
+
+![Tìm người có lương cao hơn trung bình phòng mình](/content/MAT3507/C7/tuong-quan.svg)
+
+```sql
+SELECT Ten, MaPB, Luong
+FROM NHANVIEN NV
+WHERE Luong > (SELECT AVG(Luong) FROM NHANVIEN WHERE MaPB = NV.MaPB);
+```
+
+```output
+  ten  | mapb | luong
+-------+------+-------
+ Nghĩa |    5 | 40000
+ Hằng  |    4 | 43000
+ Nam   |    5 | 38000
+(3 rows)
+```
+
+`NV.MaPB` là của dòng đang xét ở ngoài. Dòng của Nam: so với trung bình phòng 5. Dòng của Hằng: so với trung bình phòng 4.
+
+**▸ EXISTS**
+
+`EXISTS (truy vấn)` đúng khi truy vấn trả về **ít nhất một dòng**. Không quan tâm dòng đó chứa gì, nên thường viết `SELECT *` hoặc `SELECT 1`.
+
+**Nhân viên có thân nhân trùng giới tính với mình:**
+
+```sql
+SELECT NV.Ten FROM NHANVIEN NV
+WHERE EXISTS (
+    SELECT * FROM THANNHAN TN
+    WHERE TN.MaNV = NV.MaNV AND TN.GioiTinh = NV.GioiTinh
+);
+```
+
+```output
+  ten
+-------
+ Nghĩa
+ Hùng
+(2 rows)
+```
+
+**Nhân viên không có thân nhân:**
+
+```sql
+SELECT Ten FROM NHANVIEN NV
+WHERE NOT EXISTS (SELECT * FROM THANNHAN TN WHERE TN.MaNV = NV.MaNV);
+```
+
+```output
+  ten
+-------
+ Nam
+ Vinh
+ Quang
+ Anh
+ Vương
+(5 rows)
+```
+
+**Trưởng phòng có ít nhất một thân nhân:**
+
+```sql
+SELECT Ten FROM NHANVIEN NV
+WHERE EXISTS (SELECT * FROM PHONGBAN PB WHERE PB.TrPhong = NV.MaNV)
+  AND EXISTS (SELECT * FROM THANNHAN TN WHERE TN.MaNV = NV.MaNV);
+```
+
+```output
+  ten
+-------
+ Nghĩa
+ Hằng
+(2 rows)
+```
+
+**▸ BA CÁCH CHO CÙNG CÂU HỎI**
+
+```sql
+SELECT DISTINCT NV.Ten FROM NHANVIEN NV JOIN THAMGIA TG ON NV.MaNV = TG.MaNV WHERE TG.MaDA = 20;
+SELECT Ten FROM NHANVIEN WHERE MaNV IN (SELECT MaNV FROM THAMGIA WHERE MaDA = 20);
+SELECT Ten FROM NHANVIEN NV WHERE EXISTS (SELECT 1 FROM THAMGIA TG WHERE TG.MaNV = NV.MaNV AND MaDA = 20);
+```
+
+```output
+  ten
+-------
+ Hằng
+ Nghĩa
+ Vinh
+(3 rows)
+
+  ten
+-------
+ Vinh
+ Nghĩa
+ Hằng
+(3 rows)
+
+  ten
+-------
+ Vinh
+ Nghĩa
+ Hằng
+(3 rows)
+```
+
+- Cần cột của cả hai bảng: dùng `JOIN`.
+- Chỉ cần biết "có hay không": dùng `EXISTS` hoặc `IN`, không lo dòng lặp.
+
+**▸ ⚠️ LƯU Ý**
+
+- Quên điều kiện tương quan trong `EXISTS` thì điều kiện đúng cho **mọi** dòng hoặc sai cho mọi dòng.
+- Cột không ghi tên bảng thì được hiểu theo truy vấn **trong** trước. Trong `WHERE MaPB = NV.MaPB`, `MaPB` là của bảng bên trong.

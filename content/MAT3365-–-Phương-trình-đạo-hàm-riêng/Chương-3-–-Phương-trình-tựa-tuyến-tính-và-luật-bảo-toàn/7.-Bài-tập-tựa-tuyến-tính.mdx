@@ -1,0 +1,46 @@
+---
+title: "7. Bài tập tựa tuyến tính"
+author: "Trần Đăng Quang Minh"
+description: "Bảy bài về thời điểm gãy, sóng giãn, sốc, dòng xe và nghiệm ẩn, có lời giải."
+---
+
+**▸ ĐỀ BÀI**
+
+- **Bài 1:** Burgers, $u(x, 0) = e^{-x^{2}}$. Tìm thời điểm nghiệm bắt đầu gãy.
+- **Bài 2:** Burgers, $u(x, 0) = 3$ khi $x < 0$, $1$ khi $x > 0$.
+- **Bài 3:** Burgers, $u(x, 0) = -1$ khi $x < 0$, $2$ khi $x > 0$.
+- **Bài 4:** Dòng xe $q = \rho(1 - \rho)$, $\rho = 0.5$ khi $x < 0$, $0.9$ khi $x > 0$.
+- **Bài 5:** $u_{t} + u^{2}u_{x} = 0$, $u(x, 0) = 0$ khi $x < 0$, $1$ khi $x > 0$. Đổi chỗ hai giá trị thì sao?
+- **Bài 6:** $u_{t} + uu_{x} = -u$, $u(x, 0) = -2x$. Nghiệm tồn tại tới đâu?
+- **Bài 7:** $u_{t} + uu_{x} = 0$, $u(x, 0) = x$ khi $x > 0$, $0$ khi $x < 0$.
+
+**▸ LỜI GIẢI**
+
+**Bài 1.** $f' = -2xe^{-x^{2}}$ nhỏ nhất tại $x = \dfrac{1}{\sqrt{2}}$, bằng $-\sqrt{2}\,e^{-1/2}$. $t^{*} = \dfrac{e^{1/2}}{\sqrt{2}} \approx 1.17$.
+
+**Bài 2.** $3 > 1$: sốc, $\sigma' = 2$. $u = 3$ khi $x < 2t$, $1$ khi $x > 2t$. Lax: $3 > 2 > 1$, đạt.
+
+**Bài 3.** $-1 < 2$: sóng giãn.
+
+$$
+u = \begin{cases} -1, & x < -t \\ x/t, & -t < x < 2t \\ 2, & x > 2t \end{cases}
+$$
+
+**Bài 4.** Vận tốc đặc trưng: trái $0$, phải $-0.8$. Chụm lại: sốc, $\sigma' = 1 - 0.5 - 0.9 = -0.4$. $\rho = 0.5$ khi $x < -0.4t$, $0.9$ khi $x > -0.4t$.
+
+**Bài 5.** $f = \dfrac{u^{3}}{3}$, $f' = u^{2}$.
+
+- 0 rồi 1: xòe, $u^{2} = \dfrac{x}{t}$, $u = \sqrt{\dfrac{x}{t}}$ khi $0 < x < t$.
+- 1 rồi 0: sốc, $\sigma' = \dfrac{1/3}{1} = \dfrac{1}{3}$.
+
+**Bài 6.** Dọc đặc trưng $u = -2se^{-t}$, $x = s - 2s(1 - e^{-t}) = s(2e^{-t} - 1)$.
+
+- $u = \dfrac{-2xe^{-t}}{2e^{-t} - 1} = \dfrac{-2x}{2 - e^{t}}$.
+- Tồn tại khi $t < \ln 2$. Lúc $t = \ln 2$ mọi đặc trưng cùng về $x = 0$.
+
+**Bài 7.** $x = s + st$ với $s > 0$. $u = \dfrac{x}{1 + t}$ khi $x > 0$, $0$ khi $x < 0$. Dữ kiện không giảm nên không bao giờ gãy.
+
+**▸ ⚠️ LƯU Ý**
+
+- Bài 6: có vế phải thì $u$ **thay đổi** dọc đặc trưng, đặc trưng không còn thẳng.
+- Trình bày: luôn vẽ mặt phẳng $(x, t)$ trước, ghi giá trị $u$ vào từng vùng.

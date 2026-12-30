@@ -1,0 +1,260 @@
+---
+title: "12. Sai số khi tính với số thực"
+author: "Trần Đăng Quang Minh"
+description: "Quy tắc làm tròn về số chẵn, vì sao phép cộng và nhân số thực không kết hợp, so sánh hai số thực đúng cách, ép kiểu int và float."
+---
+
+**▸ PHÉP TÍNH DẤU CHẤM ĐỘNG**
+
+Máy tính như sau: tính kết quả **chính xác** trước, rồi **làm tròn** về số biểu diễn được gần nhất.
+
+<Formula title="Phép cộng và nhân dấu chấm động">
+
+$$
+x +_{f} y = Round(x + y), \qquad x \times_{f} y = Round(x \times y)
+$$
+
+</Formula>
+
+**▸ LÀM TRÒN VỀ SỐ CHẴN**
+
+Mặc định là làm tròn về số gần nhất. Khi đứng **đúng giữa** hai số thì chọn số có chữ số cuối **chẵn**.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">1.40</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">1.60</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">1.50</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">2.50</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">−1.50</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Về 0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Xuống</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−2</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Lên</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Gần nhất, chẵn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−2</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+```c title="round_even.c"
+#include <math.h>
+#include <stdio.h>
+
+int main(void) {
+    double a[] = {1.4, 1.6, 1.5, 2.5, 3.5, -1.5};
+    for (int i = 0; i < 6; i++) printf("%.1f -> %.0f\n", a[i], nearbyint(a[i]));
+    return 0;
+}
+```
+```output
+1.4 -> 1
+1.6 -> 2
+1.5 -> 2
+2.5 -> 2
+3.5 -> 4
+-1.5 -> -2
+```
+
+Lý do chọn số chẵn: nếu luôn làm tròn .5 lên thì tổng của nhiều số bị lệch lên. Chọn số chẵn thì một nửa lên, một nửa xuống.
+
+Trong hệ 2, số "chẵn" là số có bit cuối bằng 0, "đúng giữa" là phần bị bỏ có dạng $100\dots_{2}$. Làm tròn tới $1/4$:
+
+![Bốn ví dụ làm tròn số nhị phân tới hai chữ số sau dấu chấm](/content/MAT3366/C1/lam-tron.svg)
+
+**▸ CÁC TÍNH CHẤT BỊ MẤT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tính chất</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số nguyên trong máy</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số thực trong máy</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x + y = y + x$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đúng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$(x + y) + z = x + (y + z)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**sai**</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(x \cdot y) \cdot z = x \cdot (y \cdot z)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**sai**</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$x \cdot (y + z) = x \cdot y + x \cdot z$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**sai**</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{2} \ge 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**sai** (tràn)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đúng (trừ NaN)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+```c title="why.c"
+#include <stdio.h>
+
+int main(void) {
+    float x = (3.14 + 1e20) - 1e20;
+    float y = 3.14 + (1e20 - 1e20);
+    printf("x = %.2f, y = %.2f\n", x, y);
+
+    float a = 0.1;
+    printf("0.1 + 0.1 == 0.2? %s\n", a + a == 0.2 ? "Yes" : "No");
+
+    unsigned int u = 1;
+    int v = -1;
+    printf("1 > -1? %s\n", u > v ? "Yes" : "No");
+    return 0;
+}
+```
+```output
+x = 0.00, y = 3.14
+0.1 + 0.1 == 0.2? No
+1 > -1? No
+```
+
+Giải thích từng dòng:
+
+- `3.14 + 1e20` làm tròn thành `1e20` vì 3.14 quá nhỏ. Trừ đi `1e20` còn 0.
+- `a` là `0.1` làm tròn về `float`, còn `0.2` là hằng `double`. Hai số này khác nhau.
+- `-1` bị đổi thành số không dấu, xem [Ép kiểu giữa có dấu và không dấu](/subjects/mat3366-he-thong-may-tinh/chuong-1-bieu-dien-du-lieu/4-ep-kieu-giua-co-dau-va-khong-dau).
+
+**▸ 0.1 TRONG FLOAT VÀ TRONG NỬA ĐỘ CHÍNH XÁC**
+
+$0.1 = 1.1001\,1001\,1001\dots_{2} \times 2^{-4}$. Làm tròn khác nhau tùy số bit phần lẻ:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kiểu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phần định trị sau làm tròn</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">So với 0.1</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">16 bit (10 bit phần lẻ)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.1001100110_{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhỏ hơn 0.1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">32 bit (23 bit phần lẻ)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.10011001100110011001101_{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lớn hơn 0.1</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ SO SÁNH SỐ THỰC**
+
+```c title="float_err.c"
+#include <math.h>
+#include <stdio.h>
+
+int main(void) {
+    double s = 0;
+    for (int i = 0; i < 10; i++) s += 0.1;
+    printf("s = %.17f, s == 1: %d\n", s, s == 1.0);
+    printf("|s - 1| < 1e-9: %d\n", fabs(s - 1.0) < 1e-9);
+
+    float f = 16777217;                         // 2^24 + 1
+    printf("%.0f\n", f);
+
+    printf("%g %g\n", (1e200 * 1e200) * 1e-200, 1e200 * (1e200 * 1e-200));
+    return 0;
+}
+```
+```output
+s = 0.99999999999999989, s == 1: 0
+|s - 1| < 1e-9: 1
+16777216
+inf 1e+200
+```
+
+- Cộng 0.1 mười lần không ra đúng 1. Hãy so sánh `fabs(a - b) < eps`.
+- `16777217` = $2^{24} + 1$ cần 25 bit, `float` chỉ có 24 bit nên mất số 1.
+- `1e200 * 1e200` tràn thành vô cực. Đổi thứ tự nhân thì không tràn.
+
+**▸ ÉP KIỂU TRONG C**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ép kiểu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chuyện gì xảy ra</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`int` sang `float`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có thể làm tròn, vì `float` chỉ có 24 bit chính xác</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`int` sang `double`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giữ đúng, vì `double` có 53 bit</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`double` sang `float`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có thể làm tròn hoặc thành vô cực</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`float`, `double` sang `int`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bỏ phần lẻ (làm tròn về 0); ngoài khoảng của `int` hoặc NaN là hành vi không xác định</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Không dùng `==` với kết quả tính toán số thực.
+- Khi cộng nhiều số, cộng các số nhỏ trước để bớt mất chữ số.
+- Năm 1996, tên lửa Ariane 5 nổ sau khi phóng khoảng 37 giây vì đổi một số thực 64 bit sang số nguyên 16 bit bị tràn.

@@ -1,0 +1,80 @@
+---
+title: "6. Tìm khóa của lược đồ"
+author: "Trần Đăng Quang Minh"
+description: "Cách tìm một khóa và tìm mọi khóa bằng phân loại thuộc tính theo vế trái, vế phải, ví dụ từng bước và bài tập."
+---
+
+**▸ TÌM MỘT KHÓA**
+
+- **Bước 1:** $K$ = mọi thuộc tính.
+- **Bước 2:** Thử bỏ từng thuộc tính. Bao đóng của phần còn lại vẫn đủ thì bỏ hẳn.
+- **Bước 3:** Thử hết mọi thuộc tính, còn lại là một khóa.
+
+**Ví dụ:** $R(ABCDEFG)$, $F = \{B \to A,\ D \to C,\ D \to BE,\ DF \to G\}$.
+
+- Bỏ $A$: $(BCDEFG)^{+}$ đủ. Bỏ $B$: $(CDEFG)^{+}$ đủ, vì $D \to B \to A$.
+- Bỏ $C$, bỏ $E$: đủ. Bỏ $D$: $(FG)^{+} = FG$, thiếu, giữ $D$.
+- Bỏ $F$: $(DG)^{+}$ thiếu $F$, giữ $F$. Bỏ $G$: $(DF)^{+}$ đủ.
+- Khóa: $DF$.
+
+Cách này nhanh nhưng chỉ ra **một** khóa.
+
+**▸ TÌM MỌI KHÓA**
+
+Chia thuộc tính thành ba nhóm:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhóm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đặc điểm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trong khóa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">N</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không xuất hiện ở vế phải nào</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**luôn** có</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">D</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chỉ ở vế phải, không ở vế trái</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**không bao giờ** có</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">L</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ở cả hai vế</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có thể có</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+- **Bước 1:** Tính $N^{+}$. Đủ mọi thuộc tính thì $N$ là khóa **duy nhất**.
+- **Bước 2:** Chưa đủ thì thêm 1 thuộc tính của L, rồi 2, rồi 3...
+- **Bước 3:** Tập nào có bao đóng đủ thì là khóa, trừ khi nó **chứa** một khóa đã tìm được.
+
+**▸ VÍ DỤ**
+
+$R(ABCDEF)$, $F = \{AE \to C,\ CF \to A,\ BD \to F,\ AF \to E\}$.
+
+![Bắt đầu từ BD, thêm dần](/content/MAT3507/C9/tim-khoa.svg)
+
+- $(ABD)^{+}$: $BD \to F$, $AF \to E$, $AE \to C$. Đủ.
+- $(BCD)^{+}$: $BD \to F$, $CF \to A$, $AF \to E$. Đủ.
+- Hai khóa: $ABD$ và $BCD$.
+
+**▸ ĐẾM SIÊU KHÓA**
+
+Siêu khóa là tập chứa một khóa. Chứa $ABD$: $2^{3} = 8$ tập. Chứa $BCD$: 8 tập. Chứa cả hai, tức $ABCD$: $2^{2} = 4$ tập.
+
+$$
+8 + 8 - 4 = 12
+$$
+
+**▸ ⚠️ LƯU Ý**
+
+- Thuộc tính **không xuất hiện** trong $F$ thuộc nhóm N, phải có trong mọi khóa. Rất hay bị quên.
+- **Thuộc tính khóa** là thuộc tính nằm trong **ít nhất một** khóa. Vì vậy phải tìm mọi khóa mới biết thuộc tính nào là không khóa. Ở ví dụ trên: A, B, C, D là thuộc tính khóa, E, F thì không.
