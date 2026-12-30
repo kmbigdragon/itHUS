@@ -1,0 +1,110 @@
+---
+title: "1. Bài toán phân biệt và tổn thất"
+author: "Trần Đăng Quang Minh"
+description: "Xếp một đối tượng mới vào một trong nhiều nhóm đã biết, miền phân biệt, hàm tổn thất và so sánh các quy tắc phân biệt."
+---
+
+**▸ BÀI TOÁN**
+
+Có $k$ nhóm đã biết với phân phối $P_{1}, \dots, P_{k}$. Đo một đối tượng mới được vectơ $U$. Đối tượng này thuộc nhóm nào?
+
+Ví dụ: chẩn đoán bệnh từ kết quả xét nghiệm, lọc thư rác, xét cho vay.
+
+**▸ QUY TẮC PHÂN BIỆT**
+
+Chia không gian các giá trị của $U$ thành $k$ miền rời nhau $W_{1}, \dots, W_{k}$. **Quy tắc $\delta$**: $U$ rơi vào $W_{i}$ thì xếp vào nhóm $i$.
+
+Tổng quát hơn là quy tắc **ngẫu nhiên**: với $U$ quan sát được, xếp vào nhóm $i$ với xác suất $\lambda_{i}(U)$, $\sum \lambda_{i}(U) = 1$. Quy tắc $\delta$ là trường hợp các $\lambda_{i}$ chỉ bằng 0 hoặc 1.
+
+![Hai nhóm một chiều và ngưỡng chia hai miền](/content/MAT3452/C8/hai-mien.svg)
+
+**▸ TỔN THẤT**
+
+Xếp nhầm người bệnh thành người khỏe nguy hiểm hơn chiều ngược lại. Gọi $r_{ij}$ là tổn thất khi đối tượng của nhóm $i$ bị xếp vào nhóm $j$, $r_{ii} = 0$.
+
+<Formula title="Tổn thất trung bình khi đối tượng thuộc nhóm i">
+
+$$
+L_{i} = \sum_{j=1}^{k} r_{ij}\, P_{i}(W_{j})
+$$
+
+</Formula>
+
+$P_{i}(W_{j})$ là xác suất đối tượng nhóm $i$ rơi vào miền $W_{j}$.
+
+**▸ TÍNH VỚI HÌNH TRÊN**
+
+Nhóm 1 là $N(0, 1)$, nhóm 2 là $N(3, 1)$, ngưỡng $c$: $u \le c$ thì xếp vào nhóm 1.
+
+- **Bước 1:** $P_{1}(W_{2}) = P(Z > c)$, $P_{2}(W_{1}) = P(Z < c - 3)$.
+- **Bước 2:** $c = 1.5$: cả hai bằng $P(Z > 1.5) = 0.067$.
+- **Bước 3:** $c = 1$: $P_{1}(W_{2}) = 0.159$, $P_{2}(W_{1}) = P(Z < -2) = 0.023$.
+
+Giảm loại sai này thì loại sai kia tăng. Nếu $r_{12} = 1$, $r_{21} = 5$:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ngưỡng $c$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$L_{1}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$L_{2}$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1 \times 0.067 = 0.067$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$5 \times 0.067 = 0.334$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1.0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.159$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$5 \times 0.023 = 0.114$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ SO SÁNH CÁC QUY TẮC**
+
+- Quy tắc $\delta$ **tốt hơn** $\delta^{*}$ nếu $L_{i}^{\delta} \le L_{i}^{\delta^{*}}$ với mọi $i$, và có ít nhất một $i$ nhỏ hơn hẳn.
+- Quy tắc **chấp nhận được**: không có quy tắc nào tốt hơn nó.
+
+Hai ngưỡng trong bảng không so sánh được với nhau: cái này nhỏ hơn ở $L_{1}$, cái kia nhỏ hơn ở $L_{2}$. Muốn chọn một, cần thêm tiêu chuẩn. Đó là [Quy tắc Bayes](/subjects/mat3452-phan-tich-thong-ke-nhieu-chieu/chuong-8-phan-biet/2-quy-tac-bayes).
+
+**▸ PHÂN BIỆT VÀ PHÂN CỤM**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phân biệt</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phân cụm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Số nhóm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">biết trước</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chưa biết</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Dữ liệu có nhãn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Kết quả</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">quy tắc cho đối tượng mới</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chia nhóm dữ liệu đang có</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- $r_{ij}$: chỉ số đầu là nhóm **thật**, chỉ số sau là nhóm **được xếp**. Có sách viết ngược lại.
+- Các miền $W_{i}$ phải phủ kín không gian và không chồng nhau.

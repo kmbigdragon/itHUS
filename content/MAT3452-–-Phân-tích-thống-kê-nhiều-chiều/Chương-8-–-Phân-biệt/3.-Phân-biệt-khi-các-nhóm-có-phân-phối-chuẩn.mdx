@@ -1,0 +1,128 @@
+---
+title: "3. Phân biệt khi các nhóm có phân phối chuẩn"
+author: "Trần Đăng Quang Minh"
+description: "Hàm phân biệt tuyến tính khi các nhóm chuẩn có cùng hiệp phương sai, ví dụ hai nhóm tính tay và trường hợp hiệp phương sai khác nhau."
+---
+
+**▸ HÀM PHÂN BIỆT TUYẾN TÍNH**
+
+Nhóm $i$ có phân phối $N(\mu_{i}, \Sigma)$, **cùng** $\Sigma$, tổn thất bằng nhau. Lấy logarit của $\pi_{i}P_{i}(u)$ và bỏ các số hạng không phụ thuộc $i$:
+
+<Formula title="Điểm phân biệt tuyến tính">
+
+$$
+\bar{S}_{i}(u) = \mu_{i}^T\Sigma^{-1}u - \frac{1}{2}\mu_{i}^T\Sigma^{-1}\mu_{i} + \ln \pi_{i}
+$$
+
+</Formula>
+
+Xếp $u$ vào nhóm có $\bar{S}_{i}(u)$ lớn nhất. Hàm này **bậc nhất** theo $u$, nên ranh giới giữa hai nhóm là đường thẳng (mặt phẳng).
+
+**Vì sao mất số hạng bậc hai:** $-\frac{1}{2}(u - \mu_{i})^T\Sigma^{-1}(u - \mu_{i})$ có $-\frac{1}{2}u^T\Sigma^{-1}u$ giống nhau ở mọi nhóm, vì cùng $\Sigma$.
+
+**▸ DÙNG VỚI DỮ LIỆU**
+
+Thay $\mu_{i}$ bằng $\bar{X}_{i}$, $\Sigma$ bằng hiệp phương sai gộp
+
+$$
+S = \frac{(n_{1} - 1)S_{1} + \dots + (n_{k} - 1)S_{k}}{n_{1} + \dots + n_{k} - k}, \qquad \pi_{i} = \frac{n_{i}}{n_{1} + \dots + n_{k}}
+$$
+
+**▸ HAI NHÓM**
+
+Đặt $a = S^{-1}(\bar{X}_{1} - \bar{X}_{2})$. Xếp vào nhóm 1 khi
+
+$$
+a^Tu \ge \frac{1}{2}a^T(\bar{X}_{1} + \bar{X}_{2}) + \ln\frac{\pi_{2}}{\pi_{1}}
+$$
+
+$a$ cũng là hướng làm cho hai nhóm tách xa nhất so với độ phân tán bên trong nhóm. Đây là hàm phân biệt của **Fisher**, tìm ra mà không cần giả thiết chuẩn.
+
+**▸ VÍ DỤ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhóm A</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">(2,3)</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">(3,5)</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">(4,4)</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">(3,3)</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">(5,5)</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">(4,6)</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">(5,3)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Nhóm B</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(6,2)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(7,4)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(8,3)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(6,1)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(9,4)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(8,1)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(5,2)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+- **Bước 1:** $\bar{X}_{A} = (3.714, 4.143)^T$, $\bar{X}_{B} = (7, 2.429)^T$.
+- **Bước 2:** $S = \begin{pmatrix} 1.619 & 0.607 \\ 0.607 & 1.548 \end{pmatrix}$, $\det S = 2.137$.
+- **Bước 3:** $a = S^{-1}(-3.286,\ 1.714)^T = (-2.867,\ 2.232)^T$.
+- **Bước 4:** Ngưỡng $m = \dfrac{1}{2}a^T(10.714,\ 6.571)^T = -8.022$.
+- **Bước 5:** Điểm mới $(5.5, 4)$: $a^Tu = -15.77 + 8.93 = -6.84 \ge -8.022$, xếp vào nhóm A.
+
+```python title="hai_nhom.py"
+import numpy as np
+
+A = np.array([[2, 3], [3, 5], [4, 4], [3, 3], [5, 5], [4, 6], [5, 3]], float)
+B = np.array([[6, 2], [7, 4], [8, 3], [6, 1], [9, 4], [8, 1], [5, 2]], float)
+ma, mb = A.mean(axis=0), B.mean(axis=0)
+S = ((len(A) - 1) * np.cov(A.T) + (len(B) - 1) * np.cov(B.T)) / (len(A) + len(B) - 2)
+a = np.linalg.solve(S, ma - mb)                     # hướng phân biệt
+m = a @ (ma + mb) / 2                               # ngưỡng khi hai nhóm ngang nhau
+print("trung bình:", ma.round(3), mb.round(3), "\nS =\n", S.round(4))
+print("a =", a.round(4), " ngưỡng m =", m.round(4))
+print("nhóm A:", (A @ a - m).round(2))
+print("nhóm B:", (B @ a - m).round(2))
+print("xếp sai:", (A @ a < m).sum(), "của A,", (B @ a >= m).sum(), "của B")
+```
+```output
+trung bình: [3.714 4.143] [7.    2.429] 
+S =
+ [[1.619  0.6071]
+ [0.6071 1.5476]]
+a = [-2.8665  2.2322]  ngưỡng m = -8.0218
+nhóm A: [ 8.99 10.58  5.48  6.12  4.85  9.95  0.39]
+nhóm B: [ -4.71  -3.11  -8.21  -6.95  -8.85 -12.68  -1.85]
+xếp sai: 0 của A, 0 của B
+```
+
+![Đường thẳng phân biệt hai nhóm và một điểm mới](/content/MAT3452/C8/hai-nhom.svg)
+
+**▸ HIỆP PHƯƠNG SAI KHÁC NHAU**
+
+Mỗi nhóm có $\Sigma_{i}$ riêng thì số hạng bậc hai không mất:
+
+<Formula title="Điểm phân biệt bậc hai">
+
+$$
+S_{i}(u) = -\frac{1}{2}\ln|\Sigma_{i}| - \frac{1}{2}(u - \mu_{i})^T\Sigma_{i}^{-1}(u - \mu_{i}) + \ln\pi_{i}
+$$
+
+</Formula>
+
+Ranh giới là đường cong bậc hai. Cần nhiều dữ liệu hơn vì phải ước lượng nhiều tham số hơn.
+
+**▸ ĐÁNH GIÁ QUY TẮC**
+
+- **Tỷ lệ sai trên chính dữ liệu đã dùng**: dễ tính nhưng **lạc quan quá**. Ví dụ trên sai 0 trong 14.
+- **Bỏ ra từng quan sát**: lần lượt bỏ một quan sát, lập quy tắc từ phần còn lại, xếp quan sát bị bỏ. Đáng tin hơn. Ví dụ trên sai 1 trong 14.
+
+**▸ ⚠️ LƯU Ý**
+
+- Dấu của $\ln(\pi_{2}/\pi_{1})$: nhóm 1 đông hơn thì ngưỡng **giảm**, dễ được xếp vào nhóm 1 hơn.
+- Phải dùng $S$ **gộp trong nhóm**, không phải hiệp phương sai của toàn bộ dữ liệu trộn lại.

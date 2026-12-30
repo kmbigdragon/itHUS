@@ -1,0 +1,60 @@
+---
+title: "5. Phân phối có điều kiện"
+author: "Trần Đăng Quang Minh"
+description: "Trung bình và phương sai có điều kiện của phân phối chuẩn nhiều chiều, liên hệ với đường hồi quy và ví dụ tính tay."
+---
+
+**▸ CÔNG THỨC**
+
+Tách $X \sim N(\mu, \Sigma)$ thành hai phần. Biết $X^{(2)} = x_{2}$ thì $X^{(1)}$ có phân phối chuẩn với:
+
+<Formula title="Trung bình và hiệp phương sai có điều kiện">
+
+$$
+\begin{aligned}
+E(X^{(1)} \mid x_{2}) &= \mu_{1} + \Sigma_{12}\Sigma_{22}^{-1}(x_{2} - \mu_{2}) \\
+D(X^{(1)} \mid x_{2}) &= \Sigma_{11} - \Sigma_{12}\Sigma_{22}^{-1}\Sigma_{21}
+\end{aligned}
+$$
+
+</Formula>
+
+- Trung bình là hàm **bậc nhất** của $x_{2}$.
+- Phương sai **không phụ thuộc** $x_{2}$, và nhỏ hơn hoặc bằng $\Sigma_{11}$.
+
+**▸ HAI BIẾN**
+
+$$
+E(X_{1} \mid x_{2}) = \mu_{1} + \rho\frac{\sigma_{1}}{\sigma_{2}}(x_{2} - \mu_{2}), \qquad D(X_{1} \mid x_{2}) = \sigma_{1}^{2}(1 - \rho^{2})
+$$
+
+![Biết X₂ thì phân phối của X₁ dời đi và hẹp lại](/content/MAT3452/C2/co-dieu-kien.svg)
+
+Với $\rho = 0.8$ và hai biến chuẩn hóa: biết $x_{2} = 1.5$ thì $X_{1} \sim N(1.2, 0.36)$. Khi chưa biết gì thì $X_{1} \sim N(0, 1)$.
+
+**▸ VÌ SAO CÓ CÔNG THỨC NÀY**
+
+- **Bước 1:** Đặt $U = X^{(1)} - \Sigma_{12}\Sigma_{22}^{-1}X^{(2)}$.
+- **Bước 2:** $cov(U, X^{(2)}) = \Sigma_{12} - \Sigma_{12}\Sigma_{22}^{-1}\Sigma_{22} = 0$, nên $U$ **độc lập** với $X^{(2)}$.
+- **Bước 3:** Vì độc lập, biết $X^{(2)} = x_{2}$ không làm đổi phân phối của $U$.
+- **Bước 4:** $X^{(1)} = U + \Sigma_{12}\Sigma_{22}^{-1}x_{2}$. Lấy trung bình và phương sai của $U$ là xong.
+
+**▸ VÍ DỤ BA BIẾN**
+
+$\mu = (1, 2, 0)^T$, $\Sigma = \begin{pmatrix} 4 & 2 & 1 \\ 2 & 5 & 2 \\ 1 & 2 & 3 \end{pmatrix}$. Tìm phân phối của $X_{1}$ khi $X_{2} = 3$, $X_{3} = 1$.
+
+- **Bước 1:** $\Sigma_{12} = (2, 1)$, $\Sigma_{22} = \begin{pmatrix} 5 & 2 \\ 2 & 3 \end{pmatrix}$, $\Sigma_{22}^{-1} = \dfrac{1}{11}\begin{pmatrix} 3 & -2 \\ -2 & 5 \end{pmatrix}$.
+- **Bước 2:** $\Sigma_{12}\Sigma_{22}^{-1} = \dfrac{1}{11}(6 - 2,\ -4 + 5) = \left(\dfrac{4}{11}, \dfrac{1}{11}\right)$.
+- **Bước 3:** Trung bình: $1 + \dfrac{4}{11}(3 - 2) + \dfrac{1}{11}(1 - 0) = \dfrac{16}{11} \approx 1.455$.
+- **Bước 4:** Phương sai: $4 - \left(\dfrac{4}{11} \cdot 2 + \dfrac{1}{11} \cdot 1\right) = 4 - \dfrac{9}{11} = \dfrac{35}{11} \approx 3.182$.
+
+Vậy $X_{1} \mid (3, 1) \sim N(1.455, 3.182)$.
+
+**▸ LIÊN HỆ VỚI HỒI QUY**
+
+$\Sigma_{12}\Sigma_{22}^{-1}$ chính là các hệ số hồi quy của $X^{(1)}$ theo $X^{(2)}$. Xem [Hồi quy theo biến ngẫu nhiên](/subjects/mat3452-phan-tich-thong-ke-nhieu-chieu/chuong-7-hoi-quy-boi/7-hoi-quy-theo-bien-ngau-nhien).
+
+**▸ ⚠️ LƯU Ý**
+
+- Phải dùng $\Sigma_{22}^{-1}$ của cả khối, không chia riêng từng phần tử.
+- Biết thêm biến thì phương sai có điều kiện chỉ giảm hoặc giữ nguyên, không bao giờ tăng.

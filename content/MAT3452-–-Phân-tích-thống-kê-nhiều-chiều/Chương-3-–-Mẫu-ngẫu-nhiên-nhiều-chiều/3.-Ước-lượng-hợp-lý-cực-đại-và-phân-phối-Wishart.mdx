@@ -1,0 +1,67 @@
+---
+title: "3. Ước lượng hợp lý cực đại và phân phối Wishart"
+author: "Trần Đăng Quang Minh"
+description: "Hàm hợp lý của mẫu chuẩn nhiều chiều, ước lượng hợp lý cực đại, phân phối của trung bình mẫu và phân phối Wishart."
+---
+
+**▸ HÀM HỢP LÝ**
+
+Mẫu $X_{1}, \dots, X_{N}$ độc lập từ $N(\mu, \Sigma)$. Mật độ đồng thời:
+
+$$
+L(\mu, \Sigma) = \frac{1}{(2\pi)^{Nn/2}\,|\Sigma|^{N/2}} \exp\left\{ -\frac{1}{2}\sum_{i=1}^{N}(X_{i} - \mu)^T\Sigma^{-1}(X_{i} - \mu) \right\}
+$$
+
+**Ước lượng hợp lý cực đại**: chọn $\mu, \Sigma$ để $L$ lớn nhất, tức là để dữ liệu đã thấy có khả năng xảy ra nhất.
+
+<Formula title="Ước lượng hợp lý cực đại">
+
+$$
+\hat{\mu} = \bar{X}, \qquad \hat{\Sigma} = S = \frac{1}{N}\sum_{i=1}^{N}(X_{i} - \bar{X})(X_{i} - \bar{X})^T
+$$
+
+</Formula>
+
+**▸ CÁC BƯỚC CHỨNG MINH**
+
+- **Bước 1:** Tách tổng: $\sum (X_{i} - \mu)^T\Sigma^{-1}(X_{i} - \mu) = tr(\Sigma^{-1} N S) + N(\bar{X} - \mu)^T\Sigma^{-1}(\bar{X} - \mu)$.
+- **Bước 2:** Số hạng sau không âm và bằng 0 khi $\mu = \bar{X}$. Vậy $\hat{\mu} = \bar{X}$ với mọi $\Sigma$.
+- **Bước 3:** Còn lại phải làm nhỏ nhất $\ln|\Sigma| + tr(\Sigma^{-1}S)$.
+- **Bước 4:** Gọi $\eta_{i}$ là các giá trị riêng của $\Sigma^{-1/2}S\Sigma^{-1/2}$. Biểu thức bằng $\ln|S| + \sum(\eta_{i} - \ln\eta_{i})$.
+- **Bước 5:** $\eta - \ln\eta$ nhỏ nhất khi $\eta = 1$. Mọi $\eta_{i} = 1$ nghĩa là $\Sigma = S$.
+
+**▸ ƯỚC LƯỢNG CỦA HÀM THAM SỐ**
+
+Ước lượng hợp lý cực đại của $h(\theta)$ là $h(\hat{\theta})$. Ví dụ $\sqrt{\sigma_{ii}}$ được ước lượng bằng $\sqrt{s_{ii}}$, $\mu^T\Sigma^{-1}\mu$ bằng $\bar{X}^TS^{-1}\bar{X}$.
+
+**▸ PHÂN PHỐI WISHART**
+
+Trong một chiều, $\sum (X_{i} - \bar{X})^{2}/\sigma^{2} \sim \chi^{2}_{N-1}$. Bản nhiều chiều là phân phối **Wishart**.
+
+Nếu $Z_{1}, \dots, Z_{m}$ độc lập $N(0, \Sigma)$ thì $\sum Z_{i}Z_{i}^T$ có phân phối Wishart $m$ bậc tự do, ký hiệu $W_{m}(\Sigma)$.
+
+<Formula title="Phân phối của các đặc trưng mẫu">
+
+$$
+\bar{X} \sim N\left(\mu, \tfrac{1}{N}\Sigma\right), \qquad N S \sim W_{N-1}(\Sigma), \qquad \bar{X} \text{ and } S \text{ independent}
+$$
+
+</Formula>
+
+Hai tính chất của Wishart:
+
+- $A_{1} \sim W_{m_{1}}(\Sigma)$, $A_{2} \sim W_{m_{2}}(\Sigma)$ độc lập thì $A_{1} + A_{2} \sim W_{m_{1} + m_{2}}(\Sigma)$.
+- $A \sim W_{m}(\Sigma)$ thì $CAC^T \sim W_{m}(C\Sigma C^T)$.
+
+**▸ MẪU LỚN**
+
+Không cần giả thiết chuẩn, chỉ cần $N$ lớn so với $n$:
+
+- **Luật số lớn**: $\bar{X} \to \mu$, $S \to \Sigma$.
+- **Định lý giới hạn trung tâm**: $\sqrt{N}(\bar{X} - \mu)$ xấp xỉ $N(0, \Sigma)$.
+- Suy ra $N(\bar{X} - \mu)^TS^{-1}(\bar{X} - \mu)$ xấp xỉ $\chi^{2}_{n}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Ước lượng hợp lý cực đại của $\Sigma$ chia cho $N$, nên **chệch**. Bản không chệch chia cho $N - 1$.
+- Bậc tự do của Wishart là $N - 1$: mất một bậc vì đã dùng $\bar{X}$ thay cho $\mu$.

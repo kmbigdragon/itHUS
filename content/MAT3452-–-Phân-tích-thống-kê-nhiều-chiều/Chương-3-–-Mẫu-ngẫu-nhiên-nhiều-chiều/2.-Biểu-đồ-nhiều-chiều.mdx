@@ -1,0 +1,100 @@
+---
+title: "2. Biểu đồ nhiều chiều"
+author: "Trần Đăng Quang Minh"
+description: "Ma trận tán xạ, biểu đồ bong bóng và cách đọc nhanh quan hệ giữa nhiều biến trước khi phân tích."
+---
+
+**▸ VÌ SAO PHẢI VẼ TRƯỚC**
+
+Hệ số tương quan chỉ đo quan hệ **đường thẳng**. Vẽ ra mới thấy đường cong, nhóm riêng, điểm lạ. Bước này làm trước mọi phép tính.
+
+**▸ MA TRẬN TÁN XẠ**
+
+Vẽ mọi cặp biến thành một bảng. Ô ở hàng $i$, cột $j$ là biểu đồ của biến $i$ theo biến $j$.
+
+![Bốn biến của dữ liệu kẹo, nửa trên ghi hệ số tương quan](/content/MAT3452/C3/ma-tran-tan-xa.svg)
+
+Đọc hình:
+
+- `sugar` và `carbs` nằm gần một đường thẳng, $r = 0.87$.
+- `fat` và `carbs` dốc xuống nhưng phân tán, $r = -0.55$.
+- Có một điểm nằm riêng ở cột `fat`: Junior Mints, chỉ 4 g béo.
+
+**▸ BIỂU ĐỒ BONG BÓNG**
+
+Vẽ được **bốn biến** trên một mặt phẳng: hai biến là tọa độ, biến thứ ba là cỡ, biến thứ tư là màu.
+
+![Vị trí, độ cao (cỡ) và nhiệt độ (màu) của các thành phố](/content/MAT3452/C3/bong-bong.svg)
+
+- Càng lên bắc càng lạnh: vĩ độ là yếu tố chính.
+- Cùng vĩ độ, thành phố ven biển phía tây ấm hơn trong đất liền (Seattle so với Minneapolis).
+- Ảnh hưởng của độ cao khó thấy bằng mắt: Denver cao 1 600 m, 42 °F, vẫn ngang các nơi cùng vĩ độ. Phải đưa vào mô hình cùng với vĩ độ và kinh độ mới tách ra được.
+
+Các nhận xét này gợi ý mô hình hồi quy theo vĩ độ, kinh độ, độ cao ở [Chương 7](/subjects/mat3452-phan-tich-thong-ke-nhieu-chieu/chuong-7-hoi-quy-boi/8-chon-bien-trong-hoi-quy).
+
+**▸ CÁC BIỂU ĐỒ KHÁC**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Biểu đồ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dùng khi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hộp cho từng biến</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">so sánh nhóm, tìm điểm lạ</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đường mức</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một biến phụ thuộc vào vị trí trên mặt phẳng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bản đồ nhiệt của ma trận tương quan</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có nhiều hơn 8 biến</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Tọa độ song song</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xem từng đối tượng qua nhiều biến</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ VẼ BẰNG PHẦN MỀM**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Việc</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">R</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Python</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ma trận tán xạ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`pairs(X)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`pandas.plotting.scatter_matrix(X)`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Tương quan</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`cor(X)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`X.corr()`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bong bóng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`symbols(x, y, circles = z)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`plt.scatter(x, y, s=z, c=t)`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Bong bóng: để **diện tích** tỷ lệ với giá trị, không phải bán kính. Bán kính gấp đôi thì nhìn to gấp bốn.
+- Điểm lạ khi nhìn từng cặp chưa chắc lạ khi nhìn chung, và ngược lại. Cần khoảng cách Mahalanobis ở bài [Nhận dạng phân phối chuẩn](/subjects/mat3452-phan-tich-thong-ke-nhieu-chieu/chuong-3-mau-ngau-nhien-nhieu-chieu/4-nhan-dang-phan-phoi-chuan).

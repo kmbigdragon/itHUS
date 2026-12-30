@@ -1,0 +1,146 @@
+---
+title: "4. Ví dụ với dữ liệu kẹo"
+author: "Trần Đăng Quang Minh"
+description: "Phân tích thành phần chính trên 38 loại kẹo với sáu biến dinh dưỡng, đọc hệ số, đặt tên thành phần và vẽ biểu đồ điểm."
+---
+
+**▸ DỮ LIỆU**
+
+38 loại kẹo, 6 biến, tệp `candy.csv` ở bài [Các đặc trưng mẫu](/subjects/mat3452-phan-tich-thong-ke-nhieu-chieu/chuong-3-mau-ngau-nhien-nhieu-chieu/1-cac-dac-trung-mau). Các biến khác đơn vị nên chuẩn hóa.
+
+```python title="pca_keo.py"
+import numpy as np
+import pandas as pd
+
+keo = pd.read_csv("candy.csv")
+X = keo.iloc[:, 1:].to_numpy(float)
+ten = keo.columns[1:]
+R = np.corrcoef(X.T)                                # làm việc trên dữ liệu chuẩn hóa
+lam, E = np.linalg.eigh(R)
+lam, E = lam[::-1], E[:, ::-1]
+E = E * np.sign(E[np.abs(E).argmax(axis=0), range(len(lam))])
+print("giá trị riêng:", lam.round(3))
+print("tỷ lệ:        ", (lam / lam.sum()).round(3))
+print("cộng dồn:     ", (lam.cumsum() / lam.sum()).round(3))
+print(pd.DataFrame(E[:, :3].round(3), ten, ["Y1", "Y2", "Y3"]))
+
+L = E * np.sqrt(lam)                                # tương quan giữa Z_j và Y_i
+print("phần của mỗi biến được giải thích bởi 2 thành phần đầu:")
+print((L[:, :2] ** 2).sum(axis=1).round(3))
+
+Z = (X - X.mean(axis=0)) / X.std(axis=0, ddof=1)
+Y = Z @ E
+for i in Y[:, 0].argsort()[[0, 1, -2, -1]]:
+    print(f"{keo.name[i]:16s} Y1 = {Y[i, 0]:6.2f}  Y2 = {Y[i, 1]:6.2f}")
+```
+```output
+giá trị riêng: [2.657 1.529 1.087 0.544 0.156 0.029]
+tỷ lệ:         [0.443 0.255 0.181 0.091 0.026 0.005]
+cộng dồn:      [0.443 0.698 0.879 0.969 0.995 1.   ]
+             Y1     Y2     Y3
+calories  0.219  0.718 -0.206
+fat      -0.371  0.609 -0.016
+satfat   -0.375  0.102 -0.523
+carbs     0.584  0.060 -0.195
+sugar     0.545  0.023 -0.332
+sodium    0.188  0.315  0.732
+phần của mỗi biến được giải thích bởi 2 thành phần đầu:
+[0.915 0.932 0.39  0.911 0.791 0.246]
+Andes Mints      Y1 =  -3.06  Y2 =  -0.68
+Goobers          Y1 =  -2.29  Y2 =  -1.09
+3 Musketeers     Y1 =   3.06  Y2 =  -0.41
+Junior Mints     Y1 =   4.36  Y2 =  -2.03
+```
+
+**▸ CHỌN SỐ THÀNH PHẦN**
+
+- Ba giá trị riêng lớn hơn 1: 2.657, 1.529, 1.087.
+- Hai thành phần đầu giữ 69.8%, ba thành phần đầu giữ 87.9%.
+
+Giữ **ba** thành phần để phân tích, dùng **hai** thành phần để vẽ.
+
+**▸ ĐỌC HỆ SỐ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thành phần</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hệ số lớn</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ý nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$Y_{1}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">carbs 0.58, sugar 0.55; fat −0.37, satfat −0.38</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhiều đường bột đối lập với nhiều béo</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$Y_{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">calories 0.72, fat 0.61</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giàu năng lượng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$Y_{3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sodium 0.73, satfat −0.52</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mặn, ít béo bão hòa</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+![Vị trí 38 loại kẹo và hướng của sáu biến](/content/MAT3452/C5/diem-keo.svg)
+
+Đọc hình:
+
+- **Bên phải** (Junior Mints, 3 Musketeers): nhiều đường, ít béo.
+- **Bên trái** (Andes Mints, Goobers): nhiều béo, ít đường.
+- **Phía trên** (Oh Henry!, Butterfinger): nhiều calo.
+- Mũi tên `carbs` và `sugar` gần trùng nhau: hai biến này mang thông tin gần như nhau.
+- Mũi tên `fat` và `calories` tạo góc nhọn: tương quan dương 0.45.
+
+**▸ BIẾN NÀO ĐƯỢC GIỮ TỐT**
+
+Tổng $\sum_{i \le 2} \lambda_{i} e_{ij}^{2}$ cho biết phần phương sai của biến $j$ còn lại khi chỉ giữ hai thành phần:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Biến</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">calories</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">fat</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">satfat</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">carbs</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">sugar</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">sodium</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phần giữ được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.915</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.932</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.390</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.911</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.791</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.246</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+`sodium` và `satfat` bị mất nhiều. Vì vậy không kết luận gì về muối từ hình hai chiều, phải xem thêm $Y_{3}$.
+
+**▸ TÍNH ĐIỂM CỦA MỘT LOẠI KẸO**
+
+Junior Mints: $(220, 4, 3, 45, 42, 35)$.
+
+- **Bước 1:** Chuẩn hóa: $z = (-0.34, -2.47, -1.91, 2.19, 3.12, -0.92)$.
+- **Bước 2:** $Y_{1} = 0.219(-0.34) - 0.371(-2.47) - 0.375(-1.91) + 0.584(2.19) + 0.545(3.12) + 0.188(-0.92) = 4.36$, đúng như máy tính.
+
+**▸ ⚠️ LƯU Ý**
+
+- Đặt tên cho thành phần chính là việc **diễn giải**, người khác có thể đặt tên khác.
+- Thành phần chính tìm hướng phương sai lớn, không tìm cách tách nhóm. Muốn tách nhóm đã biết thì dùng [phân biệt](/subjects/mat3452-phan-tich-thong-ke-nhieu-chieu/chuong-8-phan-biet/3-phan-biet-khi-cac-nhom-co-phan-phoi-chuan).

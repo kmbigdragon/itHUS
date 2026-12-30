@@ -1,0 +1,100 @@
+---
+title: "1. Thành phần chính là gì"
+author: "Trần Đăng Quang Minh"
+description: "Ý tưởng của phân tích thành phần chính, định nghĩa bằng bài toán cực đại phương sai và lời giải qua giá trị riêng, vectơ riêng."
+---
+
+**▸ BÀI TOÁN**
+
+Có $n$ biến tương quan với nhau. Muốn thay bằng **ít biến mới hơn** mà vẫn giữ gần hết thông tin.
+
+Coi "thông tin" là **phương sai**: biến nào thay đổi nhiều thì phân biệt được các đối tượng nhiều.
+
+![Trục mới theo hướng trải dài nhất của dữ liệu](/content/MAT3452/C5/xoay-truc.svg)
+
+Dữ liệu trong hình có hai biến, nhưng gần như chỉ thay đổi theo một hướng. Chỉ giữ $Y_{1}$ thì vẫn còn 92% phương sai.
+
+**▸ ĐỊNH NGHĨA**
+
+$X$ có hiệp phương sai $\Sigma$. Xét các tổ hợp $Y_{i} = a_{i}^TX$ với $D(Y_{i}) = a_{i}^T\Sigma a_{i}$.
+
+- **Thành phần chính thứ nhất**: $a_{1}^TX$ có phương sai lớn nhất với $a_{1}^Ta_{1} = 1$.
+- **Thành phần chính thứ hai**: $a_{2}^TX$ có phương sai lớn nhất với $a_{2}^Ta_{2} = 1$ và $cov(a_{1}^TX, a_{2}^TX) = 0$.
+- Tiếp tục như vậy: thành phần thứ $i$ không tương quan với mọi thành phần trước.
+
+**▸ LỜI GIẢI**
+
+<Formula title="Thành phần chính">
+
+$$
+Y_{i} = e_{i}^TX = e_{i1}X_{1} + \dots + e_{in}X_{n}, \qquad D(Y_{i}) = \lambda_{i}, \qquad cov(Y_{i}, Y_{j}) = 0 \;\; (i \ne j)
+$$
+
+</Formula>
+
+với $\lambda_{1} \ge \dots \ge \lambda_{n} \ge 0$ là các giá trị riêng của $\Sigma$, $e_{i}$ là vectơ riêng **đơn vị** tương ứng.
+
+**Vì sao:**
+
+- **Bước 1:** $\max a^T\Sigma a / a^Ta = \lambda_{1}$ tại $a = e_{1}$ (bài [Dạng toàn phương và cực trị](/subjects/mat3452-phan-tich-thong-ke-nhieu-chieu/chuong-1-dai-so-ma-tran/3-dang-toan-phuong-va-cuc-tri)).
+- **Bước 2:** $cov(e_{1}^TX, a^TX) = e_{1}^T\Sigma a = \lambda_{1}e_{1}^Ta$. Bằng 0 khi $a \perp e_{1}$.
+- **Bước 3:** $\max a^T\Sigma a / a^Ta$ với $a \perp e_{1}$ là $\lambda_{2}$ tại $a = e_{2}$.
+
+**▸ VÍ DỤ**
+
+$$
+\Sigma = \begin{pmatrix} 1 & -2 & 0 \\ -2 & 5 & 0 \\ 0 & 0 & 2 \end{pmatrix}
+$$
+
+Đã tính ở bài [Giá trị riêng và khai triển phổ](/subjects/mat3452-phan-tich-thong-ke-nhieu-chieu/chuong-1-dai-so-ma-tran/2-gia-tri-rieng-va-khai-trien-pho):
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$i$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\lambda_{i}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thành phần chính</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5.83</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$Y_{1} = 0.383X_{1} - 0.924X_{2}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.00</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$Y_{2} = X_{3}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.17</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$Y_{3} = 0.924X_{1} + 0.383X_{2}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Kiểm tra phương sai của $Y_{1}$:
+
+$$
+D(Y_{1}) = 0.383^{2} \cdot 1 + 0.924^{2} \cdot 5 - 2 \cdot 0.383 \cdot 0.924 \cdot (-2) = 0.147 + 4.269 + 1.416 = 5.83
+$$
+
+$X_{3}$ không tương quan với hai biến kia nên tự nó là một thành phần chính.
+
+**▸ CÁC BƯỚC LÀM**
+
+- **Bước 1:** Tính $\Sigma$ (hoặc $S$ từ mẫu).
+- **Bước 2:** Tìm giá trị riêng, xếp giảm dần.
+- **Bước 3:** Tìm vectơ riêng, chia cho độ dài.
+- **Bước 4:** Viết $Y_{i} = e_{i}^TX$.
+- **Bước 5:** Chọn số thành phần giữ lại.
+
+**▸ ⚠️ LƯU Ý**
+
+- Không cần giả thiết phân phối chuẩn.
+- Vectơ riêng chưa chuẩn hóa thì $D(Y_{i}) \ne \lambda_{i}$.
+- Dấu của $Y_{i}$ tùy ý: đổi $e_{i}$ thành $-e_{i}$ vẫn đúng.

@@ -1,0 +1,211 @@
+---
+title: "Lời nói đầu"
+author: "Trần Đăng Quang Minh"
+description: "Môn Phân tích thống kê nhiều chiều học những gì, thứ tự các chương, kiến thức cần biết trước, công cụ tính toán và bảng ký hiệu."
+---
+
+**▸ MÔN HỌC NÀY VỀ CÁI GÌ?**
+
+Thống kê cơ bản xét từng biến một. Thực tế mỗi đối tượng có nhiều số đo, và các số đo này **liên quan** tới nhau. Môn này xử lý nhiều biến **cùng lúc**.
+
+Các câu hỏi trả lời được sau môn học:
+
+- Hai nhóm có khác nhau không khi xét cả năm chỉ số cùng lúc?
+- Sáu biến có thể rút còn hai mà ít mất thông tin không?
+- Đằng sau nhiều câu trả lời khảo sát có mấy yếu tố chung?
+- Dự báo một đại lượng từ nhiều đại lượng khác thế nào, sai số bao nhiêu?
+- Một đối tượng mới thuộc nhóm nào?
+- Dữ liệu tự chia thành mấy cụm?
+
+**▸ NỘI DUNG**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phần</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chương</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nội dung</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Nền tảng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đại số ma trận</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Vectơ ngẫu nhiên, phân phối chuẩn nhiều chiều</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mẫu, ước lượng, nhận dạng phân phối chuẩn</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">So sánh và giảm chiều</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">So sánh vectơ trung bình</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thành phần chính</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Nhân tố</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dự báo và chia nhóm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hồi quy bội</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phân biệt</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phân cụm</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Ôn tập</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bảng công thức, bài tập</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+![Thứ tự học các chương và chương nào cần chương nào](/content/MAT3452/C0/lo-trinh.svg)
+
+**▸ CẦN BIẾT TRƯỚC**
+
+- Đại số tuyến tính: nhân ma trận, định thức, giá trị riêng. Chương 1 có nhắc lại.
+- Xác suất: kỳ vọng, phương sai, phân phối chuẩn.
+- Thống kê: khoảng tin cậy, kiểm định giả thuyết, p-value.
+
+**▸ CÔNG CỤ**
+
+Các chương trình trong bài viết bằng Python, kết quả in bên dưới là kết quả chạy thật.
+
+```bash
+pip install numpy scipy pandas
+python hoi_quy.py
+```
+
+Hai tệp dữ liệu `candy.csv` và `cities.csv` có đủ trong bài, chép ra lưu cùng thư mục là chạy được.
+
+Học trên lớp hay dùng **R**. Bảng hàm tương ứng:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Việc</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">R</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Giá trị riêng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`eigen(S)`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hiệp phương sai, tương quan</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`cov(X)`, `cor(X)`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tạo số chuẩn nhiều chiều</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`mvtnorm::rmvnorm(n, mean, sigma)`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Mahalanobis</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`mahalanobis(X, colMeans(X), cov(X))`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">So sánh trung bình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`ICSNP::HotellingsT2(X, Y)`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Thành phần chính</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`princomp(X, cor = TRUE)`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Nhân tố</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`factanal(X, factors = 2)`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hồi quy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`lm(y ~ x1 + x2)`, `step`, `predict`, `confint`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phân biệt</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`MASS::lda(nhom ~ ., data)`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Phân cụm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`hclust(dist(X))`, `kmeans(X, 3)`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CÁCH HỌC**
+
+- Làm tay ví dụ $2 \times 2$ trước, rồi mới xem chương trình.
+- Với mỗi phương pháp, nhớ ba điều: **giả thiết** gì, **tính** cái gì, **kết luận** thế nào.
+- Luôn vẽ dữ liệu trước khi tính.
+
+**▸ KÝ HIỆU**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ký hiệu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ý nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^T$, $A^T$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chuyển vị</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mu$, $\Sigma$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vectơ trung bình, ma trận hiệp phương sai của tổng thể</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\bar{X}$, $S$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trung bình mẫu, hiệp phương sai mẫu</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$D(X)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phương sai</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\rho$, $R$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ma trận tương quan của tổng thể, của mẫu</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\lambda_{i}$, $e_{i}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giá trị riêng, vectơ riêng đơn vị</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$N(\mu, \Sigma)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phân phối chuẩn nhiều chiều</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\chi^{2}_{n}(\alpha)$, $t_{n}(\alpha)$, $F_{m,n}(\alpha)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giá trị bị vượt quá với xác suất $\alpha$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

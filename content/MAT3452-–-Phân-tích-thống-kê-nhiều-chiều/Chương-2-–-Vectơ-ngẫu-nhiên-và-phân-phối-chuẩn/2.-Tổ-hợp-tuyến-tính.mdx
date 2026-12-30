@@ -1,0 +1,79 @@
+---
+title: "2. Tổ hợp tuyến tính"
+author: "Trần Đăng Quang Minh"
+description: "Kỳ vọng, phương sai và hiệp phương sai của tổ hợp tuyến tính các biến ngẫu nhiên, ví dụ tính từng bước với hai vectơ hệ số."
+---
+
+**▸ MỘT TỔ HỢP**
+
+$c^TX = c_{1}X_{1} + \dots + c_{n}X_{n}$ là một biến ngẫu nhiên một chiều.
+
+<Formula title="Trung bình và phương sai của tổ hợp tuyến tính">
+
+$$
+E(c^TX) = c^T\mu, \qquad D(c^TX) = c^T\Sigma c, \qquad cov(c^TX, d^TX) = c^T\Sigma d
+$$
+
+</Formula>
+
+Trường hợp hai biến: $D(aX_{1} + bX_{2}) = a^{2}\sigma_{11} + 2ab\,\sigma_{12} + b^{2}\sigma_{22}$.
+
+**▸ NHIỀU TỔ HỢP CÙNG LÚC**
+
+Với ma trận hằng $C$ cỡ $q \times n$ và vectơ hằng $b$:
+
+$$
+E(CX + b) = C\mu + b, \qquad D(CX + b) = C \Sigma C^T
+$$
+
+**▸ VÍ DỤ**
+
+$X$ có mật độ
+
+$$
+f(x_{1}, x_{2}) = \frac{1}{\sqrt{3}\,\pi} \exp\left\{ -\frac{2}{3}\left(x_{1}^{2} - x_{1}x_{2} + x_{2}^{2}\right) \right\}
+$$
+
+**Tìm $\Sigma$.** Mật độ chuẩn hai chiều với $\mu = 0$ có số mũ $-\frac{1}{2}x^T\Sigma^{-1}x$.
+
+- **Bước 1:** $\dfrac{1}{2}x^T\Sigma^{-1}x = \dfrac{2}{3}(x_{1}^{2} - x_{1}x_{2} + x_{2}^{2})$, nên $\Sigma^{-1} = \dfrac{4}{3}\begin{pmatrix} 1 & -\frac{1}{2} \\ -\frac{1}{2} & 1 \end{pmatrix}$.
+- **Bước 2:** Nghịch đảo: $\Sigma = \dfrac{3}{4} \cdot \dfrac{1}{3/4}\begin{pmatrix} 1 & \frac{1}{2} \\ \frac{1}{2} & 1 \end{pmatrix} = \begin{pmatrix} 1 & \frac{1}{2} \\ \frac{1}{2} & 1 \end{pmatrix}$.
+- **Bước 3:** Kiểm tra hệ số: $\dfrac{1}{2\pi\sqrt{|\Sigma|}} = \dfrac{1}{2\pi\sqrt{3/4}} = \dfrac{1}{\sqrt{3}\,\pi}$, đúng.
+
+**Tính với $c = (1, 2)^T$ và $d = (2, 3)^T$.**
+
+- **Bước 4:** $\Sigma c = (1 + 1,\ 0.5 + 2)^T = (2, 2.5)^T$.
+- **Bước 5:** $D(c^TX) = 1 \cdot 2 + 2 \cdot 2.5 = 7$.
+- **Bước 6:** $\Sigma d = (2 + 1.5,\ 1 + 3)^T = (3.5, 4)^T$.
+- **Bước 7:** $D(d^TX) = 7 + 12 = 19$, $cov(c^TX, d^TX) = 1 \cdot 3.5 + 2 \cdot 4 = 11.5$.
+
+```python title="to_hop.py"
+import numpy as np
+
+mu = np.array([0, 0])
+S = np.array([[1, 0.5], [0.5, 1]])
+c, d = np.array([1, 2]), np.array([2, 3])
+print("E(c^T X) =", c @ mu, " D(c^T X) =", c @ S @ c)
+print("E(d^T X) =", d @ mu, " D(d^T X) =", d @ S @ d)
+print("cov(c^T X, d^T X) =", c @ S @ d)
+print("tương quan =", (c @ S @ d / np.sqrt((c @ S @ c) * (d @ S @ d))).round(4))
+```
+```output
+E(c^T X) = 0  D(c^T X) = 7.0
+E(d^T X) = 0  D(d^T X) = 19.0
+cov(c^T X, d^T X) = 11.5
+tương quan = 0.9972
+```
+
+Hai tổ hợp gần như cùng hướng nên tương quan rất cao.
+
+**▸ CHUẨN HÓA**
+
+$Z = V^{-1/2}(X - \mu)$, tức $Z_{i} = (X_{i} - \mu_{i}) / \sqrt{\sigma_{ii}}$. Khi đó $E Z = 0$ và $D(Z) = \rho$.
+
+Còn $\Sigma^{-1/2}(X - \mu)$ thì có hiệp phương sai $I$: các thành phần vừa có phương sai 1 vừa không tương quan.
+
+**▸ ⚠️ LƯU Ý**
+
+- $D(X_{1} - X_{2}) = \sigma_{11} + \sigma_{22} - 2\sigma_{12}$. Dấu trừ không làm phương sai bị trừ.
+- Với $C$ cỡ $q \times n$ phải viết $C\Sigma C^T$. Với vectơ cột $c$ phải viết $c^T\Sigma c$.

@@ -1,0 +1,230 @@
+---
+title: "1. Bảng công thức"
+author: "Trần Đăng Quang Minh"
+description: "Toàn bộ công thức cần nhớ của môn phân tích thống kê nhiều chiều, xếp theo từng chủ đề để tra nhanh khi làm bài."
+---
+
+**▸ MA TRẬN**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nội dung</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Công thức</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Khai triển phổ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$A = \sum \lambda_{i}e_{i}e_{i}^T$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Nghịch đảo $2 \times 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Vết và định thức</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$tr A = \sum\lambda_{i}$, $\det A = \prod\lambda_{i}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Cực đại</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\max \dfrac{(x^Td)^{2}}{x^TBx} = d^TB^{-1}d$, $\max\dfrac{x^TBx}{x^Tx} = \lambda_{1}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ VECTƠ NGẪU NHIÊN VÀ PHÂN PHỐI CHUẨN**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nội dung</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Công thức</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tổ hợp tuyến tính</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$E(c^TX) = c^T\mu$, $D(c^TX) = c^T\Sigma c$, $cov(c^TX, d^TX) = c^T\Sigma d$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Tương quan</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\rho_{ij} = \sigma_{ij}/\sqrt{\sigma_{ii}\sigma_{jj}}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mật độ chuẩn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(2\pi)^{-n/2}\lvert\Sigma\rvert^{-1/2}\exp\{-\frac{1}{2}(x - \mu)^T\Sigma^{-1}(x - \mu)\}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Elip</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(X - \mu)^T\Sigma^{-1}(X - \mu) \sim \chi^{2}_{n}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Có điều kiện</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mu_{1} + \Sigma_{12}\Sigma_{22}^{-1}(x_{2} - \mu_{2})$ và $\Sigma_{11} - \Sigma_{12}\Sigma_{22}^{-1}\Sigma_{21}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ MẪU VÀ KIỂM ĐỊNH TRUNG BÌNH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nội dung</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Công thức</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phân phối của $\bar{X}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$N(\mu, \Sigma/N)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Mahalanobis</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$d_{i}^{2} = (X_{i} - \bar{X})^TS^{-1}(X_{i} - \bar{X})$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Một mẫu, mẫu cặp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$T^{2} = n(\bar{X} - \mu_{0})^TS^{-1}(\bar{X} - \mu_{0}) > \dfrac{p(n-1)}{n-p}F_{p,n-p}(\alpha)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hai mẫu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$T^{2} = d^T\left[\left(\frac{1}{n_{1}} + \frac{1}{n_{2}}\right)S\right]^{-1}d > \dfrac{p(n_{1}+n_{2}-2)}{n_{1}+n_{2}-p-1}F_{p,\,n_{1}+n_{2}-p-1}(\alpha)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ THÀNH PHẦN CHÍNH VÀ NHÂN TỐ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nội dung</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Công thức</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thành phần chính</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$Y_{i} = e_{i}^TX$, $D(Y_{i}) = \lambda_{i}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Tỷ lệ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\lambda_{k}/\sum\lambda_{i}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tương quan với biến gốc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$e_{ij}\sqrt{\lambda_{i}}/\sqrt{\sigma_{jj}}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Mô hình nhân tố</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$X - \mu = LF + \varepsilon$, $\Sigma = LL^T + \Psi$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ước lượng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$l_{ij} = \sqrt{\lambda_{j}}e_{ji}$, $\psi_{i} = \sigma_{ii} - \sum_{j} l_{ij}^{2}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ HỒI QUY**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nội dung</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Công thức</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hệ số</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\hat{\beta} = (X^TX)^{-1}X^TY$, $D(\hat{\beta}) = \sigma^{2}(X^TX)^{-1}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Phương sai sai số</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\hat{\sigma}^{2} = \hat{\varepsilon}^T\hat{\varepsilon}/(N - k - 1)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Kiểm định mô hình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$F = \dfrac{R^{2}(N - k - 1)}{k(1 - R^{2})}$ với $F_{k,\,N-k-1}(\alpha)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Dự báo một quan sát</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x_{0}^T\hat{\beta} \pm t\,\hat{\sigma}\sqrt{1 + x_{0}^T(X^TX)^{-1}x_{0}}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Theo biến ngẫu nhiên</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\beta = \Sigma_{XX}^{-1}\sigma_{XY}$, $MSE = \sigma_{YY} - \sigma_{XY}^T\beta$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ PHÂN BIỆT VÀ PHÂN CỤM**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nội dung</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Công thức</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bayes</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhóm có $\pi_{i}P_{i}(u)$ lớn nhất</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chuẩn, cùng $\Sigma$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mu_{i}^T\Sigma^{-1}u - \frac{1}{2}\mu_{i}^T\Sigma^{-1}\mu_{i} + \ln\pi_{i}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Kết nối đơn, đầy đủ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\min$, $\max$ của hai khoảng cách</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">K trung bình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tâm cụm rồi xếp lại, lặp tới khi không đổi</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ GIÁ TRỊ TRA BẢNG HAY GẶP (5%)**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Giá trị</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\chi^{2}_{1}, \chi^{2}_{2}, \chi^{2}_{3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3.841; 5.991; 7.815</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$t_{9}(0.025)$, $t_{\infty}(0.025)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.262; 1.960</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$F_{2,9}$, $F_{2,18}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4.256; 3.555</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

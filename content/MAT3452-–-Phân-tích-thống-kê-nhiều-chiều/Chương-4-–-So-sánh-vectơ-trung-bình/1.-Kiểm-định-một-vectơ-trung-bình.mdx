@@ -1,0 +1,99 @@
+---
+title: "1. Kiểm định một vectơ trung bình"
+author: "Trần Đăng Quang Minh"
+description: "Thống kê T bình phương của Hotelling cho một mẫu, miền tin cậy hình elip cho vectơ trung bình và ví dụ tính tay với hai biến."
+---
+
+**▸ BÀI TOÁN**
+
+Mẫu $X_{1}, \dots, X_{n}$ từ $N_{p}(\mu, \Sigma)$, $\Sigma$ chưa biết. Kiểm định $H_{0}: \mu = \mu_{0}$.
+
+Trong một chiều dùng $t = \dfrac{\bar{x} - \mu_{0}}{s/\sqrt{n}}$, tức $t^{2} = n(\bar{x} - \mu_{0})(s^{2})^{-1}(\bar{x} - \mu_{0})$. Thay số bằng vectơ và ma trận:
+
+<Formula title="Thống kê T bình phương của Hotelling">
+
+$$
+T^{2} = n(\bar{X} - \mu_{0})^TS^{-1}(\bar{X} - \mu_{0})
+$$
+
+</Formula>
+
+$S$ là hiệp phương sai mẫu chia cho $n - 1$.
+
+<Formula title="Quy tắc bác bỏ">
+
+$$
+T^{2} > \frac{p(n - 1)}{n - p}\, F_{p,\,n-p}(\alpha)
+$$
+
+</Formula>
+
+**▸ VÌ SAO KHÔNG KIỂM ĐỊNH TỪNG BIẾN**
+
+- Làm $p$ kiểm định riêng ở mức 5% thì xác suất sai ít nhất một lần lớn hơn 5% nhiều. Với $p = 10$ biến độc lập: $1 - 0.95^{10} = 40\%$.
+- Từng biến lệch ít, nhưng lệch **cùng nhau** theo hướng hiếm gặp thì chỉ $T^{2}$ mới phát hiện.
+
+**▸ VÍ DỤ**
+
+Sáu quan sát hai biến: $(6, 9), (10, 6), (8, 3), (7, 7), (9, 5), (8, 6)$. Kiểm định $\mu_{0} = (9, 5)^T$.
+
+- **Bước 1:** $\bar{X} = (8, 6)^T$.
+- **Bước 2:** $S = \begin{pmatrix} 2 & -1.6 \\ -1.6 & 4 \end{pmatrix}$, $\det S = 8 - 2.56 = 5.44$.
+- **Bước 3:** $S^{-1} = \dfrac{1}{5.44}\begin{pmatrix} 4 & 1.6 \\ 1.6 & 2 \end{pmatrix}$.
+- **Bước 4:** $\bar{X} - \mu_{0} = (-1, 1)^T$. Dạng toàn phương: $\dfrac{4 - 2 \cdot 1.6 + 2}{5.44} = \dfrac{2.8}{5.44} = 0.5147$.
+- **Bước 5:** $T^{2} = 6 \times 0.5147 = 3.088$.
+- **Bước 6:** Ngưỡng $\dfrac{2 \cdot 5}{4} F_{2,4}(0.05) = 2.5 \times 6.944 = 17.36$.
+- **Kết luận:** $3.088 < 17.36$, chưa đủ cơ sở bác bỏ $H_{0}$.
+
+```python title="t2_mot_mau.py"
+import numpy as np
+from scipy import stats
+
+X = np.array([[6, 9], [10, 6], [8, 3], [7, 7], [9, 5], [8, 6]], float)
+mu0 = np.array([9, 5])
+n, p = X.shape
+tb, S = X.mean(axis=0), np.cov(X.T)
+T2 = n * (tb - mu0) @ np.linalg.inv(S) @ (tb - mu0)
+nguong = p * (n - 1) / (n - p) * stats.f.isf(0.05, p, n - p)
+print("trung bình:", tb, "\nS =\n", S)
+print("T2 =", T2.round(4), " ngưỡng =", nguong.round(4))
+print("p-value =", stats.f.sf(T2 * (n - p) / (p * (n - 1)), p, n - p).round(4))
+```
+```output
+trung bình: [8. 6.] 
+S =
+ [[ 2.  -1.6]
+ [-1.6  4. ]]
+T2 = 3.0882  ngưỡng = 17.3607
+p-value = 0.3821
+```
+
+**▸ MIỀN TIN CẬY**
+
+<Formula title="Miền tin cậy cho vectơ trung bình">
+
+$$
+\left\{ \mu : \; n(\bar{X} - \mu)^TS^{-1}(\bar{X} - \mu) \le \frac{p(n - 1)}{n - p} F_{p,\,n-p}(\alpha) \right\}
+$$
+
+</Formula>
+
+Đây là một elip tâm $\bar{X}$. $\mu_{0}$ nằm trong elip khi và chỉ khi không bác bỏ $H_{0}$.
+
+![Elip tin cậy 95% và giá trị cần kiểm định](/content/MAT3452/C4/mien-tin-cay.svg)
+
+**▸ KHOẢNG TIN CẬY ĐỒNG THỜI**
+
+Muốn có khoảng cho từng thành phần mà **cùng đúng** với xác suất ít nhất $1 - \alpha$:
+
+- Theo $T^{2}$: $\bar{x}_{i} \pm \sqrt{\dfrac{p(n-1)}{n-p}F_{p,n-p}(\alpha)}\sqrt{\dfrac{s_{ii}}{n}}$. Đúng cho mọi tổ hợp tuyến tính.
+- Theo Bonferroni: $\bar{x}_{i} \pm t_{n-1}\left(\dfrac{\alpha}{2p}\right)\sqrt{\dfrac{s_{ii}}{n}}$. Thường ngắn hơn khi chỉ cần $p$ khoảng.
+
+**▸ MẪU LỚN**
+
+Khi $n$ lớn, ngưỡng gần bằng $\chi^{2}_{p}(\alpha)$, và không cần giả thiết chuẩn.
+
+**▸ ⚠️ LƯU Ý**
+
+- Phải có $n > p$, nếu không $S$ không khả nghịch.
+- Đừng quên hệ số $\dfrac{p(n-1)}{n-p}$ trước $F$. Bỏ hệ số này thì ngưỡng nhỏ đi nhiều, dễ bác bỏ nhầm.

@@ -1,0 +1,186 @@
+---
+title: "1. Mô hình và bình phương tối thiểu"
+author: "Trần Đăng Quang Minh"
+description: "Mô hình hồi quy bội dạng ma trận, ước lượng bình phương tối thiểu, ý nghĩa hình học và ví dụ 12 công ty tính tay từng bước."
+---
+
+**▸ BÀI TOÁN**
+
+Dự báo $Y$ từ nhiều biến $x_{1}, \dots, x_{k}$: doanh thu theo số nhân viên và chi phí quảng cáo, nhiệt độ theo vĩ độ và độ cao.
+
+![Các bước xây dựng một mô hình hồi quy](/content/MAT3452/C7/quy-trinh.svg)
+
+**▸ MÔ HÌNH**
+
+$$
+Y_{i} = \beta_{0} + \beta_{1}x_{i1} + \dots + \beta_{k}x_{ik} + \varepsilon_{i}, \qquad i = 1, \dots, N
+$$
+
+<Formula title="Dạng ma trận">
+
+$$
+Y = X\beta + \varepsilon, \qquad E\varepsilon = 0, \quad D(\varepsilon) = \sigma^{2}I
+$$
+
+</Formula>
+
+$X$ cỡ $N \times (k + 1)$, cột đầu toàn số 1. Mô hình **tuyến tính theo** $\beta$: có thể dùng $x^{2}$, $\ln x$ làm cột của $X$.
+
+**▸ ƯỚC LƯỢNG**
+
+Chọn $\hat{\beta}$ để tổng bình phương sai số $(Y - X\beta)^T(Y - X\beta)$ nhỏ nhất. Đạo hàm bằng 0 cho $X^TX\hat{\beta} = X^TY$.
+
+<Formula title="Ước lượng bình phương tối thiểu">
+
+$$
+\hat{\beta} = (X^TX)^{-1}X^TY
+$$
+
+</Formula>
+
+- **Giá trị dự báo**: $\hat{Y} = X\hat{\beta} = HY$, với $H = X(X^TX)^{-1}X^T$.
+- **Phần dư**: $\hat{\varepsilon} = Y - \hat{Y} = (I - H)Y$.
+
+![Giá trị dự báo là hình chiếu vuông góc của Y](/content/MAT3452/C7/phep-chieu.svg)
+
+$H$ là ma trận chiếu: $H^T = H$, $HH = H$. Phần dư vuông góc với mọi cột của $X$. Cột đầu toàn số 1 nên **tổng phần dư bằng 0**.
+
+**▸ VÍ DỤ: 12 CÔNG TY**
+
+$y$ là doanh thu, $x_{1}$ số nhân viên bán hàng, $x_{2}$ chi phí quảng cáo.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Công ty</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">1</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">2</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">3</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">4</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">5</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">6</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">7</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">8</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">9</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">10</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">11</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">12</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x_{1}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">18</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">25</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">19</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">24</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">15</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">26</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">25</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">16</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">17</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">23</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">22</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">15</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$x_{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">11</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">16</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">17</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">14</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">12</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">12</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">12</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">14</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">15</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$y$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">127</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">149</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">106</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">163</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">102</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">180</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">161</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">128</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">139</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">144</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">159</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">138</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+- **Bước 1:** Tính
+
+$$
+X^TX = \begin{pmatrix} 12 & 245 & 146 \\ 245 & 5195 & 3055 \\ 146 & 3055 & 1900 \end{pmatrix}, \qquad X^TY = \begin{pmatrix} 1696 \\ 35463 \\ 21409 \end{pmatrix}
+$$
+
+- **Bước 2:** Giải hệ $X^TX\hat{\beta} = X^TY$: $\hat{\beta} = (32.277,\ 2.506,\ 4.759)^T$.
+- **Bước 3:** Mô hình: $\hat{y} = 32.28 + 2.51x_{1} + 4.76x_{2}$.
+- **Bước 4:** Công ty 1: $\hat{y}_{1} = 32.28 + 2.506 \cdot 18 + 4.759 \cdot 10 = 124.97$, phần dư $127 - 124.97 = 2.03$.
+
+```python title="hoi_quy.py"
+import numpy as np
+from scipy import stats
+
+x1 = [18, 25, 19, 24, 15, 26, 25, 16, 17, 23, 22, 15]
+x2 = [10, 11, 6, 16, 7, 17, 14, 12, 12, 12, 14, 15]
+y = np.array([127, 149, 106, 163, 102, 180, 161, 128, 139, 144, 159, 138.0])
+X = np.column_stack([np.ones(12), x1, x2])
+N, k = len(y), 2
+
+print("X^T X =\n", X.T @ X)
+print("X^T y =", X.T @ y)
+G = np.linalg.inv(X.T @ X)
+b = G @ X.T @ y
+e = y - X @ b
+s2 = e @ e / (N - k - 1)
+R2 = 1 - e @ e / ((y - y.mean()) ** 2).sum()
+F = R2 * (N - k - 1) / (k * (1 - R2))
+print("b =", b.round(4), " s =", np.sqrt(s2).round(4))
+print("R2 =", R2.round(4), " F =", F.round(2), " ngưỡng F =", stats.f.isf(0.05, k, N - k - 1).round(3))
+
+se = np.sqrt(s2 * np.diag(G))
+t = stats.t.isf(0.025, N - k - 1)
+for j in range(k + 1):
+    print(f"b{j}: se = {se[j]:.4f}, t = {b[j] / se[j]:.3f}, khoảng 95%: "
+          f"({b[j] - t * se[j]:.3f}; {b[j] + t * se[j]:.3f})")
+
+x0 = np.array([1, 20, 12])                          # dự báo cho công ty mới
+h0 = x0 @ G @ x0
+d1, d2 = t * np.sqrt(s2 * h0), t * np.sqrt(s2 * (1 + h0))
+print("dự báo:", (x0 @ b).round(2), " x0^T G x0 =", h0.round(4))
+print(f"giá trị trung bình: +- {d1:.2f}, một công ty: +- {d2:.2f}")
+```
+```output
+X^T X =
+ [[  12.  245.  146.]
+ [ 245. 5195. 3055.]
+ [ 146. 3055. 1900.]]
+X^T y = [ 1696. 35463. 21409.]
+b = [32.2773  2.5057  4.7587]  s = 4.0032
+R2 = 0.9757  F = 180.35  ngưỡng F = 4.256
+b0: se = 6.2531, t = 5.162, khoảng 95%: (18.132; 46.423)
+b1: se = 0.3286, t = 7.626, khoảng 95%: (1.762; 3.249)
+b2: se = 0.4104, t = 11.596, khoảng 95%: (3.830; 5.687)
+dự báo: 139.5  x0^T G x0 = 0.0842
+giá trị trung bình: +- 2.63, một công ty: +- 9.43
+```
+
+![Giá trị thật so với dự báo, và phần dư](/content/MAT3452/C7/muoi-hai-cong-ty.svg)
+
+**Đọc hệ số:** giữ nguyên quảng cáo, thêm một nhân viên thì doanh thu tăng trung bình 2.51 đơn vị.
+
+**▸ ⚠️ LƯU Ý**
+
+- Phải nói "giữ nguyên các biến khác". Bỏ bớt $x_{2}$ thì hệ số của $x_{1}$ thay đổi.
+- $X^TX$ không khả nghịch khi có cột là tổ hợp của các cột khác. Gần như vậy gọi là **đa cộng tuyến**: hệ số dao động rất mạnh.

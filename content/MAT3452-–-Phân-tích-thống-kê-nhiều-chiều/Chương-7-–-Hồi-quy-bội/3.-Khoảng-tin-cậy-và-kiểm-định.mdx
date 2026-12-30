@@ -1,0 +1,118 @@
+---
+title: "3. Khoảng tin cậy và kiểm định"
+author: "Trần Đăng Quang Minh"
+description: "Kiểm định cả mô hình bằng F, kiểm định từng hệ số bằng t, khoảng tin cậy đồng thời và so sánh hai mô hình lồng nhau."
+---
+
+**▸ KIỂM ĐỊNH CẢ MÔ HÌNH**
+
+$H_{0}: \beta_{1} = \dots = \beta_{k} = 0$ (không biến nào có tác dụng).
+
+<Formula title="Kiểm định F">
+
+$$
+F = \frac{R^{2}(N - k - 1)}{k(1 - R^{2})} > F_{k,\,N-k-1}(\alpha) \;\Rightarrow\; \text{reject } H_{0}
+$$
+
+</Formula>
+
+12 công ty: $F = \dfrac{0.97566 \times 9}{2 \times 0.02434} = 180.35 > F_{2,9}(0.05) = 4.256$. Mô hình có ý nghĩa.
+
+**▸ KIỂM ĐỊNH TỪNG HỆ SỐ**
+
+<Formula title="Kiểm định và khoảng tin cậy cho một hệ số">
+
+$$
+t_{j} = \frac{\hat{\beta}_{j}}{se(\hat{\beta}_{j})} \sim t_{N-k-1}, \qquad \hat{\beta}_{j} \pm t_{N-k-1}(\alpha/2)\, se(\hat{\beta}_{j})
+$$
+
+</Formula>
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ước lượng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$se$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$t$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khoảng 95%</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\beta_{0}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">32.277</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6.253</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5.16</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(18.13; 46.42)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\beta_{1}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.506</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.329</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7.63</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(1.76; 3.25)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\beta_{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4.759</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.410</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">11.60</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(3.83; 5.69)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Mọi $|t| > t_{9}(0.025) = 2.262$: cả ba hệ số đều khác 0.
+
+**▸ MIỀN TIN CẬY CHO CẢ VECTƠ**
+
+<Formula title="Miền tin cậy đồng thời">
+
+$$
+(\beta - \hat{\beta})^TX^TX(\beta - \hat{\beta}) \le (k + 1)\,\hat{\sigma}^{2}\,F_{k+1,\,N-k-1}(\alpha)
+$$
+
+</Formula>
+
+Khoảng đồng thời đơn giản hơn (Bonferroni): thay $\alpha/2$ bằng $\dfrac{\alpha}{2(k + 1)}$.
+
+$$
+\hat{\beta}_{j} \pm t_{N-k-1}\left( \frac{\alpha}{2(k + 1)} \right) se(\hat{\beta}_{j})
+$$
+
+Với 12 công ty: $t_{9}(0.05/6) = 2.933$ thay cho 2.262.
+
+![Ba cách lập miền tin cậy cho hai hệ số](/content/MAT3452/C7/mien-tin-cay.svg)
+
+Elip nghiêng vì $\hat{\beta}_{1}$ và $\hat{\beta}_{2}$ tương quan âm: ước lượng cái này cao thì cái kia thấp.
+
+**▸ SO SÁNH HAI MÔ HÌNH LỒNG NHAU**
+
+Mô hình nhỏ có $q$ biến, mô hình lớn có $k$ biến và chứa các biến của mô hình nhỏ. $H_{0}$: $k - q$ biến thêm vào không có tác dụng.
+
+<Formula title="Kiểm định F cho nhóm biến">
+
+$$
+F = \frac{(SSE_{q} - SSE_{k})/(k - q)}{SSE_{k}/(N - k - 1)} > F_{k-q,\,N-k-1}(\alpha)
+$$
+
+</Formula>
+
+Khi $k - q = 1$ thì $F = t^{2}$.
+
+**▸ TRƯỜNG HỢP NGƯỢC LẠI**
+
+Sáu quan sát với $x_{1} = (10, 5, 7, 19, 11, 8)$, $x_{2} = (2, 3, 3, 6, 7, 9)$, $y = (15, 9, 3, 25, 7, 13)$:
+
+- $\hat{\beta} = (-0.465,\ 1.276,\ -0.059)^T$, $\hat{\sigma} = 5.812$, $R^{2} = 0.655$.
+- $F = \dfrac{0.655 \times 3}{2 \times 0.345} = 2.85 < F_{2,3}(0.05) = 9.55$.
+
+$R^{2} = 0.655$ trông không nhỏ, nhưng **chưa** đủ cơ sở nói mô hình có ý nghĩa: chỉ có 6 quan sát cho 3 hệ số.
+
+**▸ ⚠️ LƯU Ý**
+
+- $F$ lớn hơn ngưỡng thì **bác bỏ** $H_{0}$, tức là mô hình **có** ý nghĩa. Hay bị kết luận ngược.
+- $F$ có ý nghĩa mà mọi $t$ đều không: dấu hiệu của đa cộng tuyến.

@@ -1,0 +1,125 @@
+---
+title: "3. Quay nhân tố và đọc kết quả"
+author: "Trần Đăng Quang Minh"
+description: "Vì sao nhân tố quay được, quay varimax để hệ số tải dễ đọc, đặt tên nhân tố và tính điểm nhân tố cho từng đối tượng."
+---
+
+**▸ VÌ SAO QUAY ĐƯỢC**
+
+Với $T$ là ma trận trực giao ($TT^T = I$):
+
+$$
+LF = (LT)(T^TF) = L^{*}F^{*}, \qquad L^{*}L^{*T} = LTT^TL^T = LL^T
+$$
+
+$L^{*}$ và $L$ cho **cùng** ma trận $\Sigma$, cùng phần chung, cùng phần dư. Dữ liệu không phân biệt được hai bộ. Ta được chọn bộ nào **dễ đọc nhất**.
+
+**▸ THẾ NÀO LÀ DỄ ĐỌC**
+
+Mỗi biến chỉ có hệ số lớn ở **một** nhân tố và gần 0 ở các nhân tố khác.
+
+![Các biến trước và sau khi quay trục](/content/MAT3452/C6/quay.svg)
+
+**Varimax**: tìm phép quay làm cho các $l_{ij}^{2}$ trong mỗi cột **chênh nhau** nhiều nhất, tức là số nào lớn thì rất lớn, số nào nhỏ thì gần 0.
+
+<Formula title="Tiêu chuẩn varimax">
+
+$$
+V = \frac{1}{n}\sum_{j=1}^{m} \left[ \sum_{i=1}^{n} \tilde{l}_{ij}^{\,4} - \frac{1}{n}\left( \sum_{i=1}^{n} \tilde{l}_{ij}^{\,2} \right)^{2} \right], \qquad \tilde{l}_{ij} = \frac{l^{*}_{ij}}{h_{i}}
+$$
+
+</Formula>
+
+Với hai nhân tố, phép quay chỉ có một góc $\varphi$: $T = \begin{pmatrix} \cos\varphi & \sin\varphi \\ -\sin\varphi & \cos\varphi \end{pmatrix}$.
+
+**▸ ĐỌC KẾT QUẢ**
+
+Tiếp ví dụ khảo sát món ăn:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Biến</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$F_{1}$ trước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$F_{2}$ trước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$F_{1}^{*}$ sau</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$F_{2}^{*}$ sau</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$h^{2}$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Vị ngon</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.560</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.816</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.020</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**0.989**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.979</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đáng tiền</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.777</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−0.524</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**0.937**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−0.011</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.879</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mùi thơm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.645</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.748</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.129</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**0.979**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.976</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Dễ ăn vặt</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.939</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−0.105</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**0.842**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.428</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.893</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Năng lượng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.798</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−0.543</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**0.965**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−0.016</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.932</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+- Trước khi quay: cả năm biến đều có hệ số lớn ở $F_{1}$, khó gọi tên.
+- Sau khi quay: $F_{1}^{*}$ gồm đáng tiền, năng lượng, dễ ăn vặt, gọi là **dinh dưỡng**. $F_{2}^{*}$ gồm vị ngon, mùi thơm, gọi là **hương vị**.
+- $h^{2}$ không đổi, ví dụ dễ ăn vặt: $0.842^{2} + 0.428^{2} = 0.892$.
+
+**▸ ĐIỂM NHÂN TỐ**
+
+Muốn biết giá trị $F$ của từng đối tượng. Có $L$, $\Psi$ rồi thì:
+
+<Formula title="Điểm nhân tố theo hồi quy">
+
+$$
+\hat{f} = L^T(LL^T + \Psi)^{-1}(x - \mu)
+$$
+
+</Formula>
+
+Điểm nhân tố dùng tiếp cho phân cụm, hồi quy, hoặc vẽ đồ thị như điểm thành phần chính.
+
+**▸ LÀM TRONG THỰC TẾ**
+
+- **Bước 1:** Phân tích bằng thành phần chính, chọn vài giá trị $m$.
+- **Bước 2:** Quay varimax, xem có gọi tên được không.
+- **Bước 3:** Làm lại bằng hợp lý cực đại, so sánh.
+- **Bước 4:** Mẫu lớn thì chia đôi, làm riêng từng nửa xem có ra giống nhau không.
+
+**▸ ⚠️ LƯU Ý**
+
+- Quay xong, tỷ lệ phương sai của **từng** nhân tố thay đổi, chỉ **tổng** là giữ nguyên.
+- Tên nhân tố là do người phân tích đặt. Không gọi tên được thì có thể đã chọn sai $m$.
+- Quay xiên (`promax`) cho phép các nhân tố tương quan với nhau, dễ đọc hơn nữa nhưng công thức $\Sigma = LL^T + \Psi$ phải sửa lại.

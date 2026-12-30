@@ -1,0 +1,161 @@
+---
+title: "4. Khảo sát phần dư"
+author: "Trần Đăng Quang Minh"
+description: "Kiểm tra giả thiết của mô hình qua đồ thị phần dư, phần dư chuẩn hóa, đòn bẩy, tự tương quan và phương sai thay đổi."
+---
+
+**▸ CÁC GIẢ THIẾT CẦN KIỂM TRA**
+
+- **1.** Quan hệ tuyến tính, $E\varepsilon = 0$.
+- **2.** Phương sai không đổi.
+- **3.** Các sai số không tương quan.
+- **4.** Sai số có phân phối chuẩn.
+
+**▸ NHÌN ĐỒ THỊ PHẦN DƯ**
+
+Vẽ $\hat{\varepsilon}_{i}$ theo $\hat{y}_{i}$, theo từng $x_{j}$, và theo thứ tự thời gian.
+
+![Phần dư tốt và ba dạng có vấn đề](/content/MAT3452/C7/bon-dang-phan-du.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dạng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ý nghĩa</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách sửa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dải ngang quanh 0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tốt</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Cong hình chữ U</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thiếu số hạng bậc hai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thêm $x^{2}$ hoặc đổi biến</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Loe ra</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phương sai thay đổi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lấy $\ln y$ hoặc $\sqrt{y}$, bình phương tối thiểu có trọng số</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Lượn sóng theo thời gian</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tự tương quan</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thêm biến trễ, mô hình chuỗi thời gian</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ PHẦN DƯ CHUẨN HÓA VÀ ĐÒN BẨY**
+
+Phần dư không có cùng phương sai: $D(\hat{\varepsilon}_{i}) = \sigma^{2}(1 - h_{ii})$, với $h_{ii}$ là phần tử đường chéo của $H$, gọi là **đòn bẩy**.
+
+<Formula title="Phần dư chuẩn hóa">
+
+$$
+r_{i} = \frac{\hat{\varepsilon}_{i}}{\hat{\sigma}\sqrt{1 - h_{ii}}}
+$$
+
+</Formula>
+
+- $|r_{i}| > 2$: quan sát lạ theo $y$.
+- $h_{ii} > \dfrac{2(k + 1)}{N}$: quan sát nằm xa theo $x$, ảnh hưởng mạnh tới mô hình.
+- $\sum h_{ii} = k + 1$.
+
+```python title="phan_du.py"
+import numpy as np
+from scipy import stats
+
+x1 = [18, 25, 19, 24, 15, 26, 25, 16, 17, 23, 22, 15]
+x2 = [10, 11, 6, 16, 7, 17, 14, 12, 12, 12, 14, 15]
+y = np.array([127, 149, 106, 163, 102, 180, 161, 128, 139, 144, 159, 138.0])
+X = np.column_stack([np.ones(12), x1, x2])
+H = X @ np.linalg.inv(X.T @ X) @ X.T                # ma trận chiếu
+e = y - H @ y
+s2 = e @ e / (12 - 3)
+r = e / np.sqrt(s2 * (1 - np.diag(H)))              # phần dư chuẩn hóa
+print("tổng phần dư:", abs(e.sum().round(8)), " vết của H:", np.trace(H).round(4))
+print("e =", e.round(2))
+print("h =", np.diag(H).round(2))
+print("r =", r.round(2))
+print("Shapiro p =", stats.shapiro(e).pvalue.round(4))
+print("Durbin-Watson =", ((np.diff(e) ** 2).sum() / (e @ e)).round(3))
+
+a = np.column_stack([np.ones(12), H @ y])           # Breusch-Pagan: hồi quy e^2 theo y dự báo
+u = e ** 2
+v = u - a @ np.linalg.lstsq(a, u, rcond=None)[0]
+LM = 12 * (1 - v @ v / ((u - u.mean()) ** 2).sum())
+print("Breusch-Pagan =", LM.round(3), " p =", stats.chi2.sf(LM, 1).round(3))
+```
+```output
+tổng phần dư: 0.0  vết của H: 3.0
+e = [ 2.03  1.73 -2.44 -5.55 -1.17  1.68 -0.54 -1.47  7.02 -3.01  4.97 -3.24]
+h = [0.13 0.28 0.43 0.21 0.34 0.32 0.19 0.21 0.16 0.13 0.11 0.49]
+r = [ 0.54  0.51 -0.8  -1.56 -0.36  0.51 -0.15 -0.41  1.91 -0.81  1.32 -1.13]
+Shapiro p = 0.7998
+Durbin-Watson = 2.527
+Breusch-Pagan = 0.23  p = 0.632
+```
+
+Đọc kết quả của 12 công ty:
+
+- Mọi $|r_{i}| < 2$, lớn nhất là công ty 9 với 1.91.
+- Ngưỡng đòn bẩy $2 \cdot 3/12 = 0.5$. Công ty 12 có $h = 0.49$, sát ngưỡng: nhân viên ít mà quảng cáo nhiều, khác các công ty còn lại.
+- Shapiro – Wilk $p = 0.80$: chưa thấy lệch chuẩn.
+
+**▸ BA KIỂM ĐỊNH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kiểm định</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kiểm tra gì</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$H_{0}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trong R</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Shapiro – Wilk</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phân phối chuẩn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phần dư chuẩn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`shapiro.test`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Durbin – Watson</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tự tương quan</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không tự tương quan</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`durbinWatsonTest`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Breusch – Pagan</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phương sai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phương sai không đổi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`ncvTest`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<Formula title="Thống kê Durbin – Watson">
+
+$$
+d = \frac{\sum_{i=2}^{N} (\hat{\varepsilon}_{i} - \hat{\varepsilon}_{i-1})^{2}}{\sum_{i=1}^{N} \hat{\varepsilon}_{i}^{2}} \approx 2(1 - r)
+$$
+
+</Formula>
+
+$d$ gần 2: không tự tương quan. $d$ gần 0: tương quan dương. $d$ gần 4: tương quan âm.
+
+Ở đây $d = 2.53$ và Breusch – Pagan $p = 0.63$: không thấy vấn đề. Các công ty không xếp theo thời gian nên $d$ chỉ để tham khảo.
+
+**▸ ⚠️ LƯU Ý**
+
+- Không kiểm tra "trung bình phần dư bằng 0": nó **luôn** bằng 0 khi mô hình có hệ số tự do.
+- Không tự ý bỏ quan sát lạ. Xem lại có ghi nhầm không, rồi báo cáo cả hai kết quả có và không có quan sát đó.

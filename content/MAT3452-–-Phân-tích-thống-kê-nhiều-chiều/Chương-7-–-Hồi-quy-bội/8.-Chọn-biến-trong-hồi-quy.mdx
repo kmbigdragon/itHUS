@@ -1,0 +1,243 @@
+---
+title: "8. Chọn biến trong hồi quy"
+author: "Trần Đăng Quang Minh"
+description: "Xây dựng mô hình nhiệt độ của 58 thành phố theo vĩ độ, kinh độ, độ cao, so sánh mô hình bằng R bình phương hiệu chỉnh và AIC."
+---
+
+**▸ BÀI TOÁN**
+
+Có nhiều biến có thể đưa vào mô hình. Ít quá thì thiếu, nhiều quá thì hệ số dao động và dự báo kém. Cần tiêu chuẩn để chọn.
+
+<Formula title="Tiêu chuẩn AIC">
+
+$$
+AIC = N \ln\left( \frac{SSE}{N} \right) + 2(k + 1)
+$$
+
+</Formula>
+
+Số hạng đầu nhỏ khi khớp tốt, số hạng sau phạt khi thêm biến. **Chọn mô hình có AIC nhỏ nhất.**
+
+**▸ BA CÁCH TÌM**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Làm thế nào</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thêm dần</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bắt đầu rỗng, mỗi bước thêm biến làm AIC giảm nhiều nhất</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Bớt dần</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bắt đầu đủ biến, mỗi bước bỏ biến làm AIC giảm nhiều nhất</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hai chiều</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sau mỗi lần thêm, xem có bỏ được biến nào không</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Trong R: `step(m, direction = "both")`.
+
+**▸ VÍ DỤ: NHIỆT ĐỘ THÁNG 1**
+
+58 thành phố ở Mỹ: nhiệt độ cao nhất trung bình (°F), vĩ độ Bắc, kinh độ Tây, độ cao (feet). Lưu thành `cities.csv`:
+
+```text title="cities.csv"
+temp,lat,long,alt,city
+61,30,88,5,Mobile
+30,58,134,50,Juneau
+51,34,92,286,Little Rock
+55,37,122,65,San Francisco
+37,41,72,40,New Haven
+44,38,77,25,Washington DC
+74,24,81,5,Key West
+52,33,84,1050,Atlanta
+36,43,116,2704,Boise
+37,39,86,710,Indianapolis
+27,42,90,620,Dubuque
+44,38,85,450,Louisville
+32,43,70,25,Portland ME
+37,42,71,21,Boston
+23,46,84,650,Sault Ste Marie
+40,38,90,455,St Louis
+32,41,95,1040,Omaha
+43,39,74,10,Atlantic City
+31,42,73,20,Albany
+51,35,80,720,Charlotte
+20,46,100,1674,Bismarck
+35,41,81,660,Cleveland
+44,45,122,77,Portland OR
+40,39,75,100,Philadelphia
+34,44,103,3230,Rapid City
+50,35,101,3685,Amarillo
+37,40,111,4390,Salt Lake City
+50,36,76,10,Norfolk
+31,47,117,1890,Spokane
+59,32,86,160,Montgomery
+64,33,112,1090,Phoenix
+65,34,118,340,Los Angeles
+42,39,104,5280,Denver
+41,39,75,135,Wilmington
+67,30,81,20,Jacksonville
+76,25,80,10,Miami
+79,21,157,21,Honolulu
+33,41,87,595,Chicago
+29,41,93,805,Des Moines
+42,37,97,1290,Wichita
+64,29,90,5,New Orleans
+44,39,76,20,Baltimore
+33,42,83,585,Detroit
+22,44,93,815,Minneapolis
+29,46,112,4155,Helena
+32,43,71,290,Concord
+46,35,106,4945,Albuquerque
+40,40,73,55,New York
+52,35,78,365,Raleigh
+41,39,84,550,Cincinnati
+46,35,97,1195,Oklahoma City
+39,40,76,365,Harrisburg
+61,32,79,9,Charleston SC
+49,36,86,450,Nashville
+61,29,94,5,Galveston
+25,44,73,110,Burlington
+44,47,122,10,Seattle
+26,43,89,860,Madison
+```
+
+Độ cao chia cho 1000 để hệ số dễ đọc. Thử thêm một số hạng cong theo kinh độ `long2`.
+
+```python title="nhiet_do.py"
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+np.set_printoptions(suppress=True)
+tp = pd.read_csv("cities.csv")
+y = tp.temp.to_numpy(float)
+N = len(y)
+
+
+def khop(cot):
+    X = np.column_stack([np.ones(N)] + [bien[c] for c in cot])
+    b, *_ = np.linalg.lstsq(X, y, rcond=None)
+    e = y - X @ b
+    k = len(cot)
+    s2 = e @ e / (N - k - 1)
+    se = np.sqrt(s2 * np.diag(np.linalg.inv(X.T @ X)))
+    R2 = 1 - e @ e / ((y - y.mean()) ** 2).sum()
+    aic = N * np.log(e @ e / N) + 2 * (k + 1)
+    return b, se, s2, R2, 1 - (1 - R2) * (N - 1) / (N - k - 1), aic, e
+
+
+bien = {"lat": tp.lat, "long": tp.long, "alt": tp.alt / 1000}
+bien["long2"] = (tp.long - 95) ** 2 / 100           # đường cong theo kinh độ
+for cot in (["lat"], ["lat", "long"], ["lat", "long", "alt"], ["lat", "long", "alt", "long2"]):
+    b, se, s2, R2, R2a, aic, e = khop(cot)
+    print(" + ".join(cot))
+    print("   b =", b.round(3), " t =", (b / se).round(2))
+    print(f"   s = {np.sqrt(s2):.3f}, R2 = {R2:.3f}, R2 hiệu chỉnh = {R2a:.3f}, AIC = {aic:.1f}")
+for i in np.abs(e).argsort()[::-1][:3]:
+    print(f"phần dư lớn: {tp.city[i]:14s} {e[i]:6.2f}")
+```
+```output
+lat
+   b = [118.63   -1.955]  t = [ 22.26 -14.27]
+   s = 6.548, R2 = 0.784, R2 hiệu chỉnh = 0.780, AIC = 219.9
+lat + long
+   b = [104.579  -1.987   0.166]  t = [ 17.45 -16.17   3.87]
+   s = 5.857, R2 = 0.830, R2 hiệu chỉnh = 0.824, AIC = 208.0
+lat + long + alt
+   b = [99.669 -1.931  0.214 -1.933]  t = [ 17.42 -16.86   5.08  -3.28]
+   s = 5.398, R2 = 0.859, R2 hiệu chỉnh = 0.851, AIC = 199.4
+lat + long + alt + long2
+   b = [99.024 -1.934  0.225 -2.031 -0.055]  t = [ 16.1  -16.68   4.01  -3.01  -0.3 ]
+   s = 5.444, R2 = 0.859, R2 hiệu chỉnh = 0.848, AIC = 201.3
+phần dư lớn: Juneau          13.84
+phần dư lớn: Honolulu       -12.68
+phần dư lớn: Minneapolis    -11.26
+```
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mô hình</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$s$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$R^{2}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$R^{2}_{adj}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">AIC</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">lat</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6.548</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.784</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.780</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">219.9</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">lat + long</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5.857</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.830</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.824</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">208.0</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**lat + long + alt**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**5.398**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.859</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**0.851**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**199.4**</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">lat + long + alt + long2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5.444</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.859</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.848</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">201.3</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Thêm `long2`: $R^{2}$ không giảm, nhưng $R^{2}_{adj}$ giảm, AIC tăng, $|t| = 0.3$. **Bỏ biến này.**
+
+**▸ ĐỌC MÔ HÌNH ĐÃ CHỌN**
+
+$$
+\hat{T} = 99.67 - 1.931\,lat + 0.214\,long - 1.933\,alt
+$$
+
+- Lên bắc 1 độ: lạnh hơn khoảng 1.9 °F.
+- Sang tây 1 độ: ấm hơn khoảng 0.2 °F (khí hậu ven Thái Bình Dương).
+- Cao thêm 1000 feet: lạnh hơn khoảng 1.9 °F.
+
+![Nhiệt độ thật so với dự báo của mô hình ba biến](/content/MAT3452/C7/nhiet-do.svg)
+
+Ba thành phố lệch nhiều nhất: Juneau (Alaska), Honolulu (Hawaii), Minneapolis. Hai thành phố đầu nằm rất xa lục địa: mô hình tuyến tính không hợp với chúng.
+
+**▸ ĐA CỘNG TUYẾN**
+
+Kiểm tra bằng hệ số phóng đại phương sai:
+
+$$
+VIF_{j} = \frac{1}{1 - R_{j}^{2}}
+$$
+
+với $R_{j}^{2}$ là hệ số xác định khi hồi quy $x_{j}$ theo các biến còn lại. $VIF > 10$ là có vấn đề: bỏ bớt biến hoặc thay bằng thành phần chính.
+
+**▸ ⚠️ LƯU Ý**
+
+- Không chọn mô hình theo $R^{2}$: mô hình nhiều biến nhất luôn thắng.
+- Sau khi chọn biến bằng dữ liệu, các p-value không còn đúng nghĩa nữa. Nên kiểm tra lại trên dữ liệu mới.
+- Có quan hệ thống kê chưa có nghĩa là nguyên nhân.

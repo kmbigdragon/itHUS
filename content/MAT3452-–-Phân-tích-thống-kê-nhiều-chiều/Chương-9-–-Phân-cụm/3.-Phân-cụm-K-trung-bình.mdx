@@ -1,0 +1,206 @@
+---
+title: "3. Phân cụm K trung bình"
+author: "Trần Đăng Quang Minh"
+description: "Thuật toán K trung bình với số cụm cho trước, ví dụ bốn điểm tính từng vòng, chọn K và cách tránh kết quả xấu."
+---
+
+**▸ THUẬT TOÁN**
+
+Cho trước số cụm $K$.
+
+- **Bước 1:** Chia tạm các đối tượng thành $K$ cụm (hoặc chọn $K$ tâm ban đầu).
+- **Bước 2:** Tính **tâm** của mỗi cụm (trung bình các điểm trong cụm).
+- **Bước 3:** Xếp mỗi đối tượng vào cụm có tâm **gần nhất**.
+- **Bước 4:** Có đối tượng đổi cụm thì quay lại bước 2. Không ai đổi thì dừng.
+
+<Formula title="Đại lượng được làm nhỏ dần">
+
+$$
+W = \sum_{k=1}^{K} \sum_{i \in C_{k}} |x_{i} - \bar{x}_{k}|^{2}
+$$
+
+</Formula>
+
+Cả hai bước 2 và 3 đều làm $W$ giảm hoặc giữ nguyên. Số cách chia là hữu hạn nên thuật toán chắc chắn dừng.
+
+**▸ VÍ DỤ**
+
+$A(5, 3)$, $B(-1, 1)$, $C(1, -2)$, $D(-3, -2)$, $K = 2$. Bắt đầu với $(AB)$ và $(CD)$.
+
+**Vòng 1.** Tâm: $\left(\dfrac{5 - 1}{2}, \dfrac{3 + 1}{2}\right) = (2, 2)$ và $\left(\dfrac{1 - 3}{2}, \dfrac{-2 - 2}{2}\right) = (-1, -2)$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Điểm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bình phương khoảng cách tới $(2, 2)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tới $(-1, -2)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Gần cụm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">A</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$9 + 1 = 10$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$36 + 25 = 61$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">B</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$9 + 1 = 10$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0 + 9 = 9$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**2**</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">C</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1 + 16 = 17$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4 + 0 = 4$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">D</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$25 + 16 = 41$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4 + 0 = 4$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+B chuyển sang cụm 2.
+
+**Vòng 2.** Tâm: $(5, 3)$ và $\left(\dfrac{-1 + 1 - 3}{3}, \dfrac{1 - 2 - 2}{3}\right) = (-1, -1)$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Điểm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tới $(5, 3)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tới $(-1, -1)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Gần cụm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">A</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">52</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">B</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">40</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">C</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">41</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">D</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">89</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Không ai đổi cụm, dừng. Kết quả: $(A)$ và $(BCD)$, $W = 0 + 4 + 5 + 5 = 14$.
+
+![Hai vòng của thuật toán, B đổi cụm ở vòng 1](/content/MAT3452/C9/k-trung-binh.svg)
+
+```python title="k_trung_binh.py"
+import numpy as np
+
+ten = "ABCD"
+P = np.array([[5, 3], [-1, 1], [1, -2], [-3, -2]], float)
+
+
+def chay(nhan):
+    for vong in range(1, 10):
+        tam = np.array([P[nhan == k].mean(axis=0) for k in (0, 1)])
+        d2 = ((P[:, None] - tam) ** 2).sum(axis=2)
+        print(f"vòng {vong}: tâm {tam.tolist()}")
+        for t, h in zip(ten, d2): print(f"   {t}: {h.round(2)}")
+        moi = d2.argmin(axis=1)
+        if (moi == nhan).all(): break
+        nhan = moi
+    W = ((P - tam[nhan]) ** 2).sum()
+    print("kết quả:", ["".join(t for t, k in zip(ten, nhan) if k == c) for c in (0, 1)], " tổng bình phương:", W.round(3))
+
+
+chay(np.array([0, 0, 1, 1]))
+```
+```output
+vòng 1: tâm [[2.0, 2.0], [-1.0, -2.0]]
+   A: [10. 61.]
+   B: [10.  9.]
+   C: [17.  4.]
+   D: [41.  4.]
+vòng 2: tâm [[5.0, 3.0], [-1.0, -1.0]]
+   A: [ 0. 52.]
+   B: [40.  4.]
+   C: [41.  5.]
+   D: [89.  5.]
+kết quả: ['A', 'BCD']  tổng bình phương: 14.0
+```
+
+**▸ CHỌN K**
+
+- Vẽ $W$ theo $K$, chọn chỗ đường bắt đầu phẳng ra.
+- Hệ số bóng: so khoảng cách trung bình trong cụm $a$ với khoảng cách trung bình tới cụm gần nhất $b$, $\dfrac{b - a}{\max(a, b)}$. Càng gần 1 càng tốt.
+- Dùng cây phân cấp trước để đoán $K$.
+
+**▸ KẾT QUẢ PHỤ THUỘC ĐIỂM BẮT ĐẦU**
+
+Thuật toán chỉ tìm được cách chia tốt **ở gần** chỗ bắt đầu. Cách khắc phục: chạy nhiều lần với điểm bắt đầu khác nhau, giữ lần có $W$ nhỏ nhất. Trong R: `kmeans(X, 3, nstart = 25)`.
+
+**▸ SO VỚI PHÂN CẤP**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phân cấp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">K trung bình</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cho trước số cụm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đổi cụm được không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dữ liệu lớn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chậm, cần cả ma trận khoảng cách</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhanh</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Kết quả</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cây</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một cách chia</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Môn [Học máy](/subjects/mat3533-hoc-may) có thêm phần K-means và mô hình hỗn hợp Gauss.
+
+**▸ ⚠️ LƯU Ý**
+
+- Chuẩn hóa dữ liệu trước khi chạy.
+- Thuật toán luôn trả về $K$ cụm, kể cả khi dữ liệu không có cụm nào. Phải tự xem kết quả có ý nghĩa không.
+- Cụm hình dài, hoặc cỡ rất khác nhau thì K trung bình chia không tốt.

@@ -1,0 +1,121 @@
+---
+title: "2. So sánh hai mẫu độc lập"
+author: "Trần Đăng Quang Minh"
+description: "Kiểm định hai vectơ trung bình bằng nhau với hiệp phương sai gộp, ngưỡng theo phân phối F và ví dụ từng bước."
+---
+
+**▸ BÀI TOÁN**
+
+Hai nhóm độc lập: $n_{1}$ quan sát từ $N_{p}(\mu_{1}, \Sigma)$, $n_{2}$ quan sát từ $N_{p}(\mu_{2}, \Sigma)$. **Cùng** ma trận hiệp phương sai. Kiểm định $H_{0}: \mu_{1} = \mu_{2}$.
+
+**▸ CÔNG THỨC**
+
+<Formula title="Hiệp phương sai gộp">
+
+$$
+S = \frac{(n_{1} - 1)S_{1} + (n_{2} - 1)S_{2}}{n_{1} + n_{2} - 2}
+$$
+
+</Formula>
+
+<Formula title="Thống kê và quy tắc bác bỏ">
+
+$$
+\begin{aligned}
+T^{2} &= (\bar{X}_{1} - \bar{X}_{2})^T \left[ \left( \frac{1}{n_{1}} + \frac{1}{n_{2}} \right) S \right]^{-1} (\bar{X}_{1} - \bar{X}_{2}) \\
+T^{2} &> \frac{(n_{1} + n_{2} - 2)\,p}{n_{1} + n_{2} - p - 1}\, F_{p,\; n_{1} + n_{2} - p - 1}(\alpha)
+\end{aligned}
+$$
+
+</Formula>
+
+Nếu $S_{1}, S_{2}$ là bản chia cho $n_{i}$ (không trừ 1) thì tử số viết là $n_{1}S_{1} + n_{2}S_{2}$. Hai cách cho cùng kết quả.
+
+**▸ VÍ DỤ**
+
+Đo hai chỉ số của hai nhóm:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhóm 1</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">(7, 5)</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">(8, 6)</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">(6, 6)</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">(9, 7)</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">(7, 7)</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">(8, 5)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Nhóm 2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(6, 7)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(5, 8)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(7, 9)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(5, 7)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(6, 8)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+- **Bước 1:** $\bar{X}_{1} = (7.5, 6)^T$, $\bar{X}_{2} = (5.8, 7.8)^T$, hiệu $d = (1.7, -1.8)^T$.
+- **Bước 2:** $S = \begin{pmatrix} 0.9222 & 0.3111 \\ 0.3111 & 0.7556 \end{pmatrix}$.
+- **Bước 3:** $\dfrac{1}{n_{1}} + \dfrac{1}{n_{2}} = \dfrac{1}{6} + \dfrac{1}{5} = 0.3667$.
+- **Bước 4:** $d^TS^{-1}d = \dfrac{0.7556 \cdot 1.7^{2} + 2 \cdot 0.3111 \cdot 1.7 \cdot 1.8 + 0.9222 \cdot 1.8^{2}}{0.6} = 11.793$.
+- **Bước 5:** $T^{2} = 11.793 / 0.3667 = 32.16$.
+- **Bước 6:** Ngưỡng $\dfrac{9 \cdot 2}{8} F_{2,8}(0.05) = 2.25 \times 4.459 = 10.03$.
+- **Kết luận:** bác bỏ $H_{0}$, hai nhóm có trung bình khác nhau.
+
+```python title="t2_hai_mau.py"
+import numpy as np
+from scipy import stats
+
+A = np.array([[7, 5], [8, 6], [6, 6], [9, 7], [7, 7], [8, 5]], float)
+B = np.array([[6, 7], [5, 8], [7, 9], [5, 7], [6, 8]], float)
+n1, n2, p = len(A), len(B), A.shape[1]
+d = A.mean(axis=0) - B.mean(axis=0)
+S = ((n1 - 1) * np.cov(A.T) + (n2 - 1) * np.cov(B.T)) / (n1 + n2 - 2)       # S gộp
+T2 = d @ np.linalg.inv((1 / n1 + 1 / n2) * S) @ d
+nguong = (n1 + n2 - 2) * p / (n1 + n2 - p - 1) * stats.f.isf(0.05, p, n1 + n2 - p - 1)
+print("hiệu trung bình:", d.round(4), "\nS gộp =\n", S.round(4))
+print("T2 =", T2.round(4), " ngưỡng =", nguong.round(4))
+for j in range(p):
+    t = d[j] / np.sqrt((1 / n1 + 1 / n2) * S[j, j])
+    print(f"biến {j + 1}: t = {t:.3f}, p = {2 * stats.t.sf(abs(t), n1 + n2 - 2):.4f}")
+```
+```output
+hiệu trung bình: [ 1.7 -1.8] 
+S gộp =
+ [[0.9222 0.3111]
+ [0.3111 0.7556]]
+T2 = 32.1616  ngưỡng = 10.0327
+biến 1: t = 2.923, p = 0.0169
+biến 2: t = -3.420, p = 0.0076
+```
+
+![Hai nhóm tách rõ khi nhìn cả hai biến](/content/MAT3452/C4/hai-mau.svg)
+
+Hai chỉ số cùng tăng trong mỗi nhóm, nhưng nhóm 1 lại có chỉ số 1 cao hơn và chỉ số 2 thấp hơn. Lệch ngược chiều với tương quan nên $T^{2}$ rất lớn, lớn hơn nhiều so với từng $t^{2}$ ($2.923^{2} = 8.5$ và $3.42^{2} = 11.7$).
+
+**▸ KHI HAI HIỆP PHƯƠNG SAI KHÁC NHAU**
+
+Mẫu lớn thì dùng
+
+$$
+T^{2} = d^T\left( \frac{1}{n_{1}}S_{1} + \frac{1}{n_{2}}S_{2} \right)^{-1} d \; \approx \; \chi^{2}_{p}
+$$
+
+Mẫu nhỏ thì khó hơn, dùng phần mềm (ví dụ `hotelling.test` trong R).
+
+**▸ NHIỀU HƠN HAI NHÓM**
+
+Mở rộng của phân tích phương sai: MANOVA. Tách tổng bình phương toàn phần thành phần **giữa các nhóm** $B$ và phần **trong nhóm** $W$, dùng thống kê Wilks $\Lambda^{*} = \dfrac{|W|}{|B + W|}$. $\Lambda^{*}$ nhỏ thì bác bỏ.
+
+**▸ ⚠️ LƯU Ý**
+
+- Bác bỏ $H_{0}$ chỉ cho biết hai vectơ khác nhau, chưa cho biết khác ở biến nào. Xem thêm khoảng tin cậy đồng thời cho từng biến.
+- Kiểm tra xem $S_{1}$ và $S_{2}$ có gần nhau không trước khi gộp.

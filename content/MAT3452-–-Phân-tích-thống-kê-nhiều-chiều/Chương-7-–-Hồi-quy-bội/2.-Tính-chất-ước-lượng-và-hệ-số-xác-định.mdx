@@ -1,0 +1,80 @@
+---
+title: "2. Tính chất ước lượng và hệ số xác định"
+author: "Trần Đăng Quang Minh"
+description: "Ước lượng không chệch, hiệp phương sai của hệ số, ước lượng phương sai sai số, hệ số xác định R bình phương và bản hiệu chỉnh."
+---
+
+**▸ TÍNH CHẤT CỦA ƯỚC LƯỢNG**
+
+<Formula title="Trung bình và hiệp phương sai">
+
+$$
+E\hat{\beta} = \beta, \qquad D(\hat{\beta}) = \sigma^{2}(X^TX)^{-1}, \qquad D(\hat{\varepsilon}) = \sigma^{2}(I - H), \qquad cov(\hat{\beta}, \hat{\varepsilon}) = 0
+$$
+
+</Formula>
+
+**Định lý Gauss – Markov:** trong mọi ước lượng tuyến tính không chệch của $c^T\beta$, $c^T\hat{\beta}$ có phương sai nhỏ nhất.
+
+**▸ PHƯƠNG SAI CỦA SAI SỐ**
+
+<Formula title="Ước lượng không chệch của phương sai">
+
+$$
+\hat{\sigma}^{2} = \frac{\hat{\varepsilon}^T\hat{\varepsilon}}{N - k - 1}
+$$
+
+</Formula>
+
+Chia cho $N - k - 1$ vì đã ước lượng $k + 1$ hệ số.
+
+Nếu thêm giả thiết $\varepsilon \sim N(0, \sigma^{2}I)$:
+
+- $\hat{\beta} \sim N(\beta, \sigma^{2}(X^TX)^{-1})$.
+- $\hat{\varepsilon}^T\hat{\varepsilon} / \sigma^{2} \sim \chi^{2}_{N-k-1}$, độc lập với $\hat{\beta}$.
+
+**▸ TÁCH TỔNG BÌNH PHƯƠNG**
+
+$$
+\underbrace{\sum (y_{i} - \bar{y})^{2}}_{SST} = \underbrace{\sum (\hat{y}_{i} - \bar{y})^{2}}_{SSR} + \underbrace{\sum \hat{\varepsilon}_{i}^{2}}_{SSE}
+$$
+
+<Formula title="Hệ số xác định">
+
+$$
+R^{2} = \frac{SSR}{SST} = 1 - \frac{SSE}{SST} = \frac{\sum \hat{y}_{i}^{2} - N\bar{y}^{2}}{\sum y_{i}^{2} - N\bar{y}^{2}}
+$$
+
+</Formula>
+
+$R^{2}$ là phần biến động của $y$ được mô hình giải thích, nằm trong $[0, 1]$.
+
+**▸ VỚI 12 CÔNG TY**
+
+- **Bước 1:** $SSE = 144.23$, $\hat{\sigma}^{2} = 144.23 / 9 = 16.03$, $\hat{\sigma} = 4.003$.
+- **Bước 2:** $\bar{y} = 141.33$, $SST = 5924.67$.
+- **Bước 3:** $R^{2} = 1 - 144.23 / 5924.67 = 0.9757$.
+
+Mô hình giải thích được 97.6% biến động của doanh thu.
+
+Sai số chuẩn của $\hat{\beta}_{1}$: $\hat{\sigma}\sqrt{[(X^TX)^{-1}]_{11}} = 4.003 \times \sqrt{0.00674} = 0.329$.
+
+**▸ R BÌNH PHƯƠNG HIỆU CHỈNH**
+
+Thêm biến nào vào $R^{2}$ cũng **tăng hoặc giữ nguyên**, kể cả biến vô nghĩa. Vì vậy khi so sánh mô hình có số biến khác nhau, dùng:
+
+<Formula title="Hệ số xác định hiệu chỉnh">
+
+$$
+R^{2}_{adj} = 1 - (1 - R^{2})\frac{N - 1}{N - k - 1}
+$$
+
+</Formula>
+
+Với 12 công ty: $1 - 0.0243 \times 11/9 = 0.970$.
+
+**▸ ⚠️ LƯU Ý**
+
+- $R^{2}$ cao chưa có nghĩa là mô hình đúng. Phải xem đồ thị phần dư.
+- $R^{2}$ thấp chưa có nghĩa là mô hình vô ích: vẫn có thể có biến ảnh hưởng rõ rệt.
+- Mô hình không có hệ số tự do thì công thức $R^{2}$ trên không dùng được.

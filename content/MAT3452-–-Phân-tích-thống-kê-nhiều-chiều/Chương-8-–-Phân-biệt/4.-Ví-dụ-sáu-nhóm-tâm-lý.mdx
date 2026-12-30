@@ -1,0 +1,150 @@
+---
+title: "4. Ví dụ sáu nhóm tâm lý"
+author: "Trần Đăng Quang Minh"
+description: "Áp dụng hàm phân biệt tuyến tính cho sáu nhóm người với ba điểm trắc nghiệm, tính hệ số, xếp nhóm một người mới và xác suất hậu nghiệm."
+---
+
+**▸ DỮ LIỆU**
+
+256 người thuộc sáu nhóm, mỗi người có ba điểm trắc nghiệm tâm lý.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhóm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tên</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n_{i}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\bar{x}_{1}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\bar{x}_{2}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\bar{x}_{3}$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bất an</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">114</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.9298</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.6670</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.7281</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Rối loạn nặng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">33</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3.0303</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.2424</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5455</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Lệch lạc nhân cách</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">32</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3.8125</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.8438</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.8125</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hoang tưởng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">17</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4.7059</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.5882</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.1176</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thay đổi cá tính</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.4000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.2000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.0000</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bình thường</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">55</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.6000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.1455</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.2182</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Hiệp phương sai gộp:
+
+$$
+S = \begin{pmatrix} 2.3008 & 0.2516 & 0.4742 \\ 0.2516 & 0.6075 & 0.0358 \\ 0.4742 & 0.0358 & 0.5951 \end{pmatrix}
+$$
+
+**▸ CÁC BƯỚC**
+
+- **Bước 1:** Nghịch đảo:
+
+$$
+S^{-1} = \begin{pmatrix} 0.5433 & -0.2002 & -0.4208 \\ -0.2002 & 1.7257 & 0.0557 \\ -0.4208 & 0.0557 & 2.0124 \end{pmatrix}
+$$
+
+- **Bước 2:** Xác suất tiên nghiệm $\pi_{1} = 114/256 = 0.445$, …, $\pi_{6} = 55/256 = 0.215$.
+- **Bước 3:** Hệ số của nhóm 1: $\bar{X}_{1}^TS^{-1} = (0.952,\ 2.331,\ 0.325)$.
+- **Bước 4:** Hằng số của nhóm 1: $-\frac{1}{2}(0.952 \cdot 2.9298 + 2.331 \cdot 1.667 + 0.325 \cdot 0.7281) + \ln 0.445 = -3.455 - 0.809 = -4.264$.
+- **Bước 5:** Làm tương tự cho năm nhóm kia.
+
+```python title="phan_biet.py"
+import numpy as np
+
+n = np.array([114, 33, 32, 17, 5, 55])
+M = np.array([[2.9298, 1.6670, 0.7281], [3.0303, 1.2424, 0.5455], [3.8125, 1.8438, 0.8125],
+              [4.7059, 1.5882, 1.1176], [1.4000, 0.2000, 0.0000], [0.6000, 0.1455, 0.2182]])
+S = np.array([[2.3008, 0.2516, 0.4742], [0.2516, 0.6075, 0.0358], [0.4742, 0.0358, 0.5951]])
+pi = n / n.sum()
+A = M @ np.linalg.inv(S)                            # hàng i: mu_i^T S^-1
+c = -0.5 * (A * M).sum(axis=1) + np.log(pi)
+print("hệ số của hàm phân biệt | hằng số")
+print(np.c_[A, c].round(3))
+
+u = np.array([0.8201, 1.6, 0.68])
+d = A @ u + c
+p = np.exp(d - d.max())
+print("điểm:", d.round(3))
+print("xác suất hậu nghiệm:", (p / p.sum()).round(3))
+print("xếp vào nhóm", d.argmax() + 1)
+```
+```output
+hệ số của hàm phân biệt | hằng số
+[[ 0.952  2.331  0.325 -4.264]
+ [ 1.168  1.568 -0.108 -4.763]
+ [ 1.36   2.464  0.133 -6.998]
+ [ 1.768  1.861  0.357 -8.55 ]
+ [ 0.721  0.065 -0.578 -4.447]
+ [ 0.205  0.143  0.195 -1.631]]
+điểm: [ 0.467 -1.37  -1.849 -3.879 -4.145 -1.101]
+xác suất hậu nghiệm: [0.671 0.107 0.066 0.009 0.007 0.14 ]
+xếp vào nhóm 1
+```
+
+**▸ XẾP MỘT NGƯỜI MỚI**
+
+$u = (0.8201,\ 1.6,\ 0.68)^T$.
+
+- Nhóm 1: $0.952 \cdot 0.8201 + 2.331 \cdot 1.6 + 0.325 \cdot 0.68 - 4.264 = 0.467$.
+- Nhóm 6: $0.205 \cdot 0.8201 + 0.143 \cdot 1.6 + 0.195 \cdot 0.68 - 1.631 = -1.101$.
+- Các nhóm khác đều nhỏ hơn $-1.3$.
+
+Điểm lớn nhất là nhóm 1: xếp vào nhóm **bất an**.
+
+![Xác suất người này thuộc từng nhóm](/content/MAT3452/C8/sau-nhom.svg)
+
+Xác suất hậu nghiệm $P(i \mid u) = \dfrac{e^{\bar{S}_{i}(u)}}{\sum_{j} e^{\bar{S}_{j}(u)}}$. Nhóm 1 được 67%, nhóm 6 được 14%: kết luận khá rõ nhưng không chắc chắn.
+
+**▸ NHẬN XÉT**
+
+- Điểm $x_{2} = 1.6$ cao, trong khi nhóm bình thường trung bình chỉ 0.15. Hệ số của $x_{2}$ ở nhóm 1 lớn (2.331) nên yếu tố này quyết định.
+- Nhóm 5 chỉ có 5 người: trung bình của nhóm này ước lượng rất kém, và $\ln\pi_{5}$ rất âm nên hầu như không ai được xếp vào.
+
+**▸ ⚠️ LƯU Ý**
+
+- Kết quả thống kê chỉ hỗ trợ, không thay cho chẩn đoán của người có chuyên môn.
+- Nếu lấy mẫu mỗi nhóm một số người định trước thì $n_{i}/n$ **không phải** xác suất tiên nghiệm. Phải lấy $\pi_{i}$ từ nguồn khác.
