@@ -1,0 +1,54 @@
+---
+title: "2. Đưa về tách biến"
+author: "Trần Đăng Quang Minh"
+description: "Phương trình có vế phải là hàm của ax cộng by cộng c, đặt ẩn phụ để tách biến, hai ví dụ và nghiệm hằng của ẩn phụ."
+---
+
+**▸ DẠNG**
+
+<Formula title="Đặt ẩn phụ">
+
+$$
+y' = f(ax + by + c), \quad b \ne 0
+$$
+
+Đặt $z = ax + by + c$ thì $z' = a + b f(z)$: tách biến.
+
+</Formula>
+
+**▸ CÁC BƯỚC**
+
+- **Bước 1:** $z = ax + by + c$, $z' = a + by'$.
+- **Bước 2:** Thay $y' = f(z)$: $\dfrac{dz}{a + bf(z)} = dx$.
+- **Bước 3:** Tích phân, thay lại $z$.
+- **Bước 4:** Xét $a + bf(z) = 0$: cho nghiệm $ax + by + c = z_{0}$.
+
+**▸ VÍ DỤ 1**
+
+$y' = (x + y)^{2}$.
+
+- **Bước 1:** $z = x + y$, $z' = 1 + z^{2}$.
+- **Bước 2:** $\dfrac{dz}{1 + z^{2}} = dx$, $\arctan z = x + C$.
+- **Bước 3:** $z = \tan(x + C)$, nên $y = \tan(x + C) - x$.
+- **Bước 4:** $1 + z^{2} > 0$: không mất nghiệm.
+
+**▸ VÍ DỤ 2**
+
+$y' = e^{2x + y}$.
+
+- **Bước 1:** Cách nhanh: $e^{-y}\,dy = e^{2x}\,dx$.
+- **Bước 2:** $-e^{-y} = \dfrac{e^{2x}}{2} - C$.
+- **Bước 3:** $y = -\ln\left(C - \dfrac{e^{2x}}{2}\right)$, xác định khi $e^{2x} < 2C$.
+
+**▸ VÍ DỤ 3: CÓ NGHIỆM HẰNG CỦA Z**
+
+$y' = x - y$.
+
+- **Bước 1:** $z = x - y$, $z' = 1 - z$.
+- **Bước 2:** $z \ne 1$: $-\ln|1 - z| = x + C_{1}$, nên $z = 1 - Ce^{-x}$.
+- **Bước 3:** $y = x - 1 + Ce^{-x}$.
+- **Bước 4:** $z = 1$ cho $y = x - 1$, ứng với $C = 0$. Đã có trong họ.
+
+**▸ ⚠️ LƯU Ý**
+
+- Quên hệ số $b$ khi tính $z'$ là lỗi hay gặp nhất: $z' = a + b y'$, không phải $a + y'$.

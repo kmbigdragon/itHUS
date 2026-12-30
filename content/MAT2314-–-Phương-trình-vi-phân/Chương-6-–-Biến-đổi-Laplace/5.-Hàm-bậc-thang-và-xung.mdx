@@ -1,0 +1,72 @@
+---
+title: "5. Hàm bậc thang và xung"
+author: "Trần Đăng Quang Minh"
+description: "Hàm Heaviside để viết vế phải nhiều khúc, định lý dịch theo t, xung Dirac và ba ví dụ có vế phải bật tắt."
+---
+
+**▸ HÀM BẬC THANG**
+
+<Formula title="Hàm Heaviside">
+
+$$
+u(t - a) = \begin{cases} 0, & t < a \\ 1, & t \ge a \end{cases}, \qquad \mathcal{L}\{u(t - a)\} = \frac{e^{-as}}{s}
+$$
+
+</Formula>
+
+![Bật, tắt và dịch bằng hàm bậc thang](/content/MAT2314/C6/bac-thang.svg)
+
+**Viết hàm nhiều khúc:** $f = f_{1}$ trên $[0, a)$, $f = f_{2}$ từ $a$ trở đi:
+
+$$
+f = f_{1} + u(t - a)(f_{2} - f_{1})
+$$
+
+**▸ ĐỊNH LÝ DỊCH**
+
+<Formula title="Dịch theo thời gian">
+
+$$
+\mathcal{L}\{u(t - a)f(t - a)\} = e^{-as}F(s)
+$$
+
+Chiều ngược: gặp $e^{-as}$ thì tìm hàm gốc của phần còn lại, **thay $t$ bằng $t - a$**, nhân $u(t - a)$.
+
+</Formula>
+
+**Ví dụ:** $\mathcal{L}\{u(t - 2)t^{2}\}$. Viết $t^{2} = (t - 2)^{2} + 4(t - 2) + 4$, nên bằng $e^{-2s}\left(\dfrac{2}{s^{3}} + \dfrac{4}{s^{2}} + \dfrac{4}{s}\right)$.
+
+**▸ VÍ DỤ 1: BẬT RỒI TẮT**
+
+$y' + y = u(t - 1) - u(t - 3)$, $y(0) = 0$.
+
+- **Bước 1:** $(s + 1)Y = \dfrac{e^{-s} - e^{-3s}}{s}$.
+- **Bước 2:** $\dfrac{1}{s(s + 1)} = \dfrac{1}{s} - \dfrac{1}{s + 1}$, hàm gốc $g(t) = 1 - e^{-t}$.
+- **Bước 3:** $y = u(t - 1)g(t - 1) - u(t - 3)g(t - 3)$.
+- **Bước 4:** Viết theo khúc: $0$ khi $t < 1$; $1 - e^{-(t - 1)}$ khi $1 \le t < 3$; $(1 - e^{-2})e^{-(t - 3)}$ khi $t \ge 3$.
+
+![Nghiệm liên tục nhưng gãy ở t = 1 và t = 3](/content/MAT2314/C6/xung.svg)
+
+**▸ XUNG DIRAC**
+
+$\delta(t - a)$ là một cú đập rất mạnh, rất ngắn tại $t = a$, tổng tác động bằng 1.
+
+<Formula title="Biến đổi của xung">
+
+$$
+\int_{0}^{\infty}f(t)\delta(t - a)\,dt = f(a), \qquad \mathcal{L}\{\delta(t - a)\} = e^{-as}
+$$
+
+</Formula>
+
+**Ví dụ 2:** $y'' + 4y = \delta(t - \pi)$, $y(0) = y'(0) = 0$.
+
+- $Y = \dfrac{e^{-\pi s}}{s^{2} + 4}$.
+- $y = \dfrac{1}{2}u(t - \pi)\sin 2(t - \pi) = \dfrac{1}{2}u(t - \pi)\sin 2t$.
+
+Lò xo đứng yên tới lúc $t = \pi$ thì bị gõ, sau đó dao động mãi.
+
+**▸ ⚠️ LƯU Ý**
+
+- Phải viết hàm theo $(t - a)$ rồi mới dùng định lý dịch. $\mathcal{L}\{u(t - 2)t^{2}\}$ **không** bằng $e^{-2s}\dfrac{2}{s^{3}}$.
+- Đừng quên $u(t - a)$ trong đáp số: thiếu thì nghiệm sai với $t < a$.

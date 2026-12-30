@@ -1,0 +1,69 @@
+---
+title: "5. Phương trình tuyến tính"
+author: "Trần Đăng Quang Minh"
+description: "Phương trình y phẩy cộng p y bằng q, nhân thừa số e mũ tích phân p, phương pháp biến thiên hằng số và ví dụ."
+---
+
+**▸ DẠNG**
+
+<Formula title="Phương trình tuyến tính cấp một">
+
+$$
+y' + p(x)y = q(x)
+$$
+
+$$
+y = \frac{1}{\mu(x)}\left(\int \mu(x)q(x)\,dx + C\right), \qquad \mu(x) = e^{\int p(x)\,dx}
+$$
+
+</Formula>
+
+**▸ VÌ SAO NHÂN VỚI THỪA SỐ ĐÓ**
+
+$\mu' = p\mu$, nên $\mu y' + \mu p y = (\mu y)'$. Vế trái thành đạo hàm của **một** biểu thức.
+
+**▸ CÁC BƯỚC**
+
+- **Bước 1:** Đưa hệ số của $y'$ về 1.
+- **Bước 2:** Tính $\mu = e^{\int p}$, không cần hằng số.
+- **Bước 3:** Viết $(\mu y)' = \mu q$, tích phân, cộng $C$.
+- **Bước 4:** Chia cho $\mu$.
+
+**▸ VÍ DỤ 1**
+
+$y' - \dfrac{4}{x}y = x^{5}e^{x}$, $x > 0$.
+
+- **Bước 1:** $\mu = e^{-4\ln x} = x^{-4}$.
+- **Bước 2:** $(x^{-4}y)' = xe^{x}$.
+- **Bước 3:** $x^{-4}y = (x - 1)e^{x} + C$.
+- **Bước 4:** $y = x^{4}(x - 1)e^{x} + Cx^{4}$.
+
+**▸ VÍ DỤ 2: CÓ ĐIỀU KIỆN ĐẦU**
+
+$y' + y = x^{2}$, $y(0) = 1$.
+
+- **Bước 1:** $\mu = e^{x}$, $(e^{x}y)' = x^{2}e^{x}$.
+- **Bước 2:** $e^{x}y = (x^{2} - 2x + 2)e^{x} + C$, nên $y = x^{2} - 2x + 2 + Ce^{-x}$.
+- **Bước 3:** $y(0) = 2 + C = 1$, $C = -1$.
+
+**▸ CÁCH KHÁC: BIẾN THIÊN HẰNG SỐ**
+
+- **Bước 1:** Giải phương trình thuần nhất $y' + py = 0$: $y_{h} = Ce^{-\int p}$.
+- **Bước 2:** Coi $C = C(x)$, thay vào phương trình đầy đủ: $C'(x)e^{-\int p} = q$.
+- **Bước 3:** $C(x) = \displaystyle\int qe^{\int p}\,dx + K$.
+
+Kết quả giống hệt. Cách này mở rộng được cho cấp cao và cho hệ.
+
+**▸ CẤU TRÚC NGHIỆM**
+
+$$
+y = y_{h} + y_{*}, \qquad y_{h} = Ce^{-\int p\,dx}
+$$
+
+$y_{h}$ là nghiệm phương trình thuần nhất, $y_{*}$ là một nghiệm riêng.
+
+**▸ ⚠️ LƯU Ý**
+
+- Quên đưa hệ số của $y'$ về 1 thì $p$ sai. $xy' + 2y = x$ có $p = 2/x$, không phải 2.
+- $e^{-4\ln x} = x^{-4}$, **không** phải $-4x$.
+- Có khi phải coi $x$ là hàm của $y$: $y' = \dfrac{1}{x + y}$ không tuyến tính theo $y$, nhưng $\dfrac{dx}{dy} = x + y$ thì tuyến tính theo $x$.

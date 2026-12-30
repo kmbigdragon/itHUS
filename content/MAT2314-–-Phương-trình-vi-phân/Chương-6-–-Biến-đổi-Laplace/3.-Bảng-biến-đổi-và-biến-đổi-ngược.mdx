@@ -1,0 +1,121 @@
+---
+title: "3. Bảng biến đổi và biến đổi ngược"
+author: "Trần Đăng Quang Minh"
+description: "Bảng các cặp hay dùng, cách tách phân thức đơn giản, nghiệm bội, bậc hai không phân tích được và bốn ví dụ tìm hàm gốc."
+---
+
+**▸ BẢNG**
+
+<Formula title="Các cặp hay dùng">
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$f(t)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$F(s)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$f(t)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$F(s)$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{1}{s}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$e^{at}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{1}{s - a}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$t^{n}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{n!}{s^{n+1}}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$t^{n}e^{at}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{n!}{(s - a)^{n+1}}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sin bt$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{b}{s^{2} + b^{2}}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$e^{at}\sin bt$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{b}{(s - a)^{2} + b^{2}}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\cos bt$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{s}{s^{2} + b^{2}}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$e^{at}\cos bt$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{s - a}{(s - a)^{2} + b^{2}}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$t\sin bt$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{2bs}{(s^{2} + b^{2})^{2}}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$t\cos bt$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{s^{2} - b^{2}}{(s^{2} + b^{2})^{2}}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sinh bt$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{b}{s^{2} - b^{2}}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\cosh bt$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{s}{s^{2} - b^{2}}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sqrt{t}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{\sqrt{\pi}}{2s^{3/2}}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{1}{\sqrt{t}}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sqrt{\frac{\pi}{s}}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</Formula>
+
+**▸ TÁCH PHÂN THỨC**
+
+Bậc tử nhỏ hơn bậc mẫu.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trong mẫu có</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Viết thành</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(s - a)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{A}{s - a}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$(s - a)^{m}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{A_{1}}{s - a} + \dots + \frac{A_{m}}{(s - a)^{m}}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(s - a)^{2} + b^{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{A(s - a) + Bb}{(s - a)^{2} + b^{2}}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Mẹo che:** nghiệm đơn $s = a$ thì $A$ bằng giá trị của phần còn lại tại $s = a$, khi che nhân tử $(s - a)$ đi.
+
+**▸ VÍ DỤ**
+
+**1.** $\dfrac{s + 3}{(s + 1)(s + 2)}$.
+
+- Che $s + 1$, thay $s = -1$: $\dfrac{2}{1} = 2$. Che $s + 2$, thay $s = -2$: $\dfrac{1}{-1} = -1$.
+- $\dfrac{2}{s + 1} - \dfrac{1}{s + 2}$, hàm gốc $2e^{-t} - e^{-2t}$.
+
+**2.** $\dfrac{2s + 3}{s^{2} + 2s + 5}$.
+
+- **Bước 1:** Mẫu $= (s + 1)^{2} + 4$.
+- **Bước 2:** Tử viết theo $s + 1$: $2s + 3 = 2(s + 1) + 1 = 2(s + 1) + \frac{1}{2}\cdot 2$.
+- **Bước 3:** Hàm gốc $e^{-t}\left(2\cos 2t + \frac{1}{2}\sin 2t\right)$.
+
+**3.** $\dfrac{1}{s(s^{2} + 1)} = \dfrac{1}{s} - \dfrac{s}{s^{2} + 1}$. Hàm gốc $1 - \cos t$.
+
+**4.** $\dfrac{1}{(s - 1)^{3}}$. Hàm gốc $\dfrac{t^{2}e^{t}}{2}$, vì $\mathcal{L}\{t^{2}e^{t}\} = \dfrac{2}{(s - 1)^{3}}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Mẫu là $(s + 1)^{2} + 4$ thì tử phải viết theo $(s + 1)$. Để nguyên $s$ là sai.
+- Với $\sin$, tử phải có đúng số $b$. Thiếu thì nhân chia thêm.

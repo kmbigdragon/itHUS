@@ -1,0 +1,52 @@
+---
+title: "2. Bài tập cấp hai và cấp cao"
+author: "Trần Đăng Quang Minh"
+description: "Tám bài trộn hệ số bất định, biến thiên hằng số, Euler Cauchy, giảm cấp và bài toán giá trị đầu, có lời giải."
+---
+
+**Bài 1.** $y'' - 4y' + 3y = 6x - 5$.
+
+- $\lambda = 1, 3$. $y_{*} = ax + b$: $3a = 6$, $-4a + 3b = -5$: $a = 2$, $b = 1$.
+- $y = C_{1}e^{x} + C_{2}e^{3x} + 2x + 1$.
+
+**Bài 2.** $y'' + 4y' + 4y = e^{-2x}$, $y(0) = 1$, $y'(0) = 0$.
+
+- $\lambda = -2$ kép, trùng bội 2: $y_{*} = ax^{2}e^{-2x}$, $2a = 1$.
+- $y = \left(C_{1} + C_{2}x + \dfrac{x^{2}}{2}\right)e^{-2x}$. $C_{1} = 1$, $C_{2} - 2C_{1} = 0$, $C_{2} = 2$.
+- $y = \left(1 + 2x + \dfrac{x^{2}}{2}\right)e^{-2x}$.
+
+**Bài 3.** $y'' + y = 2\cos x + x$.
+
+- Tách: với $2\cos x$ trùng, $y_{*1} = x\sin x$. Với $x$: $y_{*2} = x$.
+- $y = C_{1}\cos x + C_{2}\sin x + x\sin x + x$.
+
+**Bài 4.** $y'' + y = \dfrac{1}{\cos x}$, $|x| < \dfrac{\pi}{2}$.
+
+- $W = 1$: $C_{1}' = -\tan x$, $C_{1} = \ln\cos x$; $C_{2}' = 1$, $C_{2} = x$.
+- $y = C_{1}\cos x + C_{2}\sin x + \cos x\,\ln\cos x + x\sin x$.
+
+**Bài 5.** $x^{2}y'' - 2y = x^{2}$, $x > 0$.
+
+- $m^{2} - m - 2 = 0$: $m = 2, -1$. $x = e^{t}$: $\ddot{y} - \dot{y} - 2y = e^{2t}$, trùng: $y_{*} = \dfrac{te^{2t}}{3}$.
+- $y = C_{1}x^{2} + \dfrac{C_{2}}{x} + \dfrac{x^{2}\ln x}{3}$.
+
+**Bài 6.** $y''' - y' = 2x$.
+
+- $\lambda = 0, 1, -1$. Vế phải ứng với số 0, trùng nghiệm đơn: $y_{*} = x(ax + b)$. $-2ax - b = 2x$: $a = -1$, $b = 0$.
+- $y = C_{1} + C_{2}e^{x} + C_{3}e^{-x} - x^{2}$.
+
+**Bài 7.** $y'' = 2yy'$, $y(0) = 0$, $y'(0) = 1$.
+
+- Thiếu $x$: $p\,\dfrac{dp}{dy} = 2yp$, $p = y^{2} + C$. $y = 0$ thì $p = 1$: $C = 1$.
+- $y' = y^{2} + 1$, $\arctan y = x$, $y = \tan x$.
+
+**Bài 8.** $xy'' - (x + 1)y' + y = 0$, $x > 0$, biết một nghiệm $y_{1} = e^{x}$.
+
+- $p = -1 - \dfrac{1}{x}$, $e^{-\int p} = xe^{x}$.
+- $y_{2} = e^{x}\displaystyle\int\frac{xe^{x}}{e^{2x}}\,dx = e^{x}\int xe^{-x}\,dx = -(x + 1)$.
+- $y = C_{1}e^{x} + C_{2}(x + 1)$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Bài 7 thay điều kiện đầu **ngay** khi có $p$ thì tích phân sau dễ hơn hẳn.
+- Bài 3: đừng gộp hai vế phải vào một dạng đoán.

@@ -1,0 +1,53 @@
+---
+title: "1. Phương trình tách biến"
+author: "Trần Đăng Quang Minh"
+description: "Đưa x về một vế, y về một vế rồi tích phân, xử lý nghiệm bị mất khi chia và ba ví dụ giải từng bước."
+---
+
+**▸ DẠNG**
+
+<Formula title="Phương trình tách biến">
+
+$$
+f(x)\,dx = g(y)\,dy \quad \Longrightarrow \quad \int f(x)\,dx = \int g(y)\,dy + C
+$$
+
+</Formula>
+
+Dạng $y' = a(x)b(y)$ cũng là tách biến: $\dfrac{dy}{b(y)} = a(x)\,dx$ khi $b(y) \ne 0$.
+
+**▸ CÁC BƯỚC**
+
+- **Bước 1:** Viết $y' = \dfrac{dy}{dx}$, đưa $x$ về một vế, $y$ về một vế.
+- **Bước 2:** Ghi lại điều kiện khi chia: chia cho $b(y)$ thì $b(y) \ne 0$.
+- **Bước 3:** Tích phân hai vế, cộng $C$ vào **một** vế.
+- **Bước 4:** Xét riêng $b(y) = 0$: có thể là nghiệm.
+
+**▸ VÍ DỤ 1**
+
+$x^{2}\,dx - y\,dy = 0$.
+
+Tích phân: $\dfrac{x^{3}}{3} - \dfrac{y^{2}}{2} = C$.
+
+**▸ VÍ DỤ 2**
+
+$x(1 + y^{2})\,dx + y(1 + x^{2})\,dy = 0$.
+
+- **Bước 1:** Chia cho $(1 + x^{2})(1 + y^{2})$, luôn dương nên không mất nghiệm: $\dfrac{x\,dx}{1 + x^{2}} + \dfrac{y\,dy}{1 + y^{2}} = 0$.
+- **Bước 2:** Tích phân: $\frac{1}{2}\ln(1 + x^{2}) + \frac{1}{2}\ln(1 + y^{2}) = C_{1}$.
+- **Bước 3:** $(1 + x^{2})(1 + y^{2}) = C$, với $C = e^{2C_{1}} \ge 1$.
+
+**▸ VÍ DỤ 3: NGHIỆM BỊ MẤT**
+
+$y' = xy^{2}$.
+
+- **Bước 1:** $y \ne 0$: $\dfrac{dy}{y^{2}} = x\,dx$.
+- **Bước 2:** $-\dfrac{1}{y} = \dfrac{x^{2}}{2} - C$, nên $y = \dfrac{1}{C - x^{2}/2}$.
+- **Bước 3:** Xét $y = 0$: thay vào thấy $0 = 0$, là nghiệm.
+
+![Đường đỏ không nằm trong họ nghiệm](/content/MAT2314/C2/nghiem-mat.svg)
+
+**▸ ⚠️ LƯU Ý**
+
+- $\displaystyle\int \frac{dy}{y} = \ln|y|$, có **trị tuyệt đối**. $\ln|y| = x + C_{1}$ cho $y = \pm e^{C_{1}}e^{x}$, viết gọn $y = Ce^{x}$. Lúc này $C = 0$ lấy lại nghiệm $y = 0$.
+- Điều kiện đầu cho giá trị làm $b(y) = 0$ thì nghiệm chính là hằng số đó.

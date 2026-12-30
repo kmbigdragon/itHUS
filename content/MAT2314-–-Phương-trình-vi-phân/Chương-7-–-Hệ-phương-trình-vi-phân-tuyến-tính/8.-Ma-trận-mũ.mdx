@@ -1,0 +1,118 @@
+---
+title: "8. Ma trận mũ"
+author: "Trần Đăng Quang Minh"
+description: "Định nghĩa e mũ tA bằng chuỗi, tính chất, liên hệ với nghiệm của hệ, tính khi chéo hóa được và khi có khối Jordan."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Ma trận mũ">
+
+$$
+e^{tA} = E + tA + \frac{t^{2}A^{2}}{2!} + \frac{t^{3}A^{3}}{3!} + \dots
+$$
+
+Chuỗi hội tụ với mọi $A$, mọi $t$. Nghiệm của $\mathbf{u}' = A\mathbf{u}$, $\mathbf{u}(0) = \mathbf{u}_{0}$ là $\mathbf{u}(t) = e^{tA}\mathbf{u}_{0}$.
+
+</Formula>
+
+**▸ TÍNH CHẤT**
+
+- $\dfrac{d}{dt}e^{tA} = Ae^{tA}$.
+- $e^{(t + s)A} = e^{tA}e^{sA}$, $\left(e^{tA}\right)^{-1} = e^{-tA}$.
+- $\det e^{tA} = e^{t\operatorname{tr}A}$.
+- $e^{A + B} = e^{A}e^{B}$ khi $AB = BA$.
+- $X$ là ma trận cơ bản bất kỳ thì $e^{tA} = X(t)X^{-1}(0)$.
+
+**▸ CÁCH 1: CHÉO HÓA**
+
+$A = PDP^{-1}$, $D$ chéo:
+
+$$
+e^{tA} = P\begin{pmatrix} e^{\lambda_{1}t} & & \\ & \ddots & \\ & & e^{\lambda_{n}t} \end{pmatrix}P^{-1}
+$$
+
+**Ví dụ:** $A = \begin{pmatrix} 1 & 1 \\ 4 & -2 \end{pmatrix}$, $\lambda = 2, -3$.
+
+- **Bước 1:** $P = \begin{pmatrix} 1 & 1 \\ 1 & -4 \end{pmatrix}$, $P^{-1} = \dfrac{1}{5}\begin{pmatrix} 4 & 1 \\ 1 & -1 \end{pmatrix}$.
+- **Bước 2:** Nhân ba ma trận:
+
+$$
+e^{tA} = \frac{1}{5}\begin{pmatrix} 4e^{2t} + e^{-3t} & e^{2t} - e^{-3t} \\ 4e^{2t} - 4e^{-3t} & e^{2t} + 4e^{-3t} \end{pmatrix}
+$$
+
+- **Bước 3:** Kiểm tra: $t = 0$ được $E$.
+
+**▸ CÁCH 2: TÁCH PHẦN LŨY LINH**
+
+$A = \lambda E + N$, $N^{k} = 0$. $\lambda E$ giao hoán với $N$ nên chuỗi **dừng**:
+
+$$
+e^{tA} = e^{\lambda t}\left(E + tN + \dots + \frac{t^{k-1}N^{k-1}}{(k-1)!}\right)
+$$
+
+**Ví dụ:** khối Jordan cấp ba:
+
+$$
+A = \begin{pmatrix} 2 & 1 & 0 \\ 0 & 2 & 1 \\ 0 & 0 & 2 \end{pmatrix} \quad\Longrightarrow\quad e^{tA} = e^{2t}\begin{pmatrix} 1 & t & \frac{t^{2}}{2} \\ 0 & 1 & t \\ 0 & 0 & 1 \end{pmatrix}
+$$
+
+**▸ CHƯƠNG TRÌNH**
+
+```python title="mu_ma_tran.py"
+import numpy as np
+from scipy.linalg import expm
+
+
+def mu(A, t, n=60):
+    """Cộng chuỗi E + tA + (tA)^2/2! + ..."""
+    S = so_hang = np.eye(len(A))
+    for k in range(1, n):
+        so_hang = so_hang @ (t * A) / k
+        S = S + so_hang
+    return S
+
+
+A = np.array([[1.0, 1], [4, -2]])
+t = 0.5
+a, b = np.exp(2 * t), np.exp(-3 * t)
+cong_thuc = np.array([[4 * a + b, a - b], [4 * a - 4 * b, a + 4 * b]]) / 5
+print("công thức:\n", cong_thuc.round(6))
+print("chuỗi    :\n", mu(A, t).round(6))
+print("scipy    :\n", expm(t * A).round(6))
+
+B = np.array([[-4.0, 10, 5], [-2, 5, 2], [-1, 2, 2]])
+print("(B - E)^2 =\n", (B - np.eye(3)) @ (B - np.eye(3)))
+print("sai lệch e^(tB) với e^t (E + t(B - E)):", np.abs(expm(t * B) - np.exp(t) * (np.eye(3) + t * (B - np.eye(3)))).max().round(12))
+
+J, K = np.array([[0.0, 1], [0, 0]]), np.array([[0.0, 0], [1, 0]])
+print("e^(J+K) khác e^J e^K:\n", expm(J + K).round(4), "\n", (expm(J) @ expm(K)).round(4))
+```
+```output
+công thức:
+ [[2.219251 0.49903 ]
+ [1.996121 0.72216 ]]
+chuỗi    :
+ [[2.219251 0.49903 ]
+ [1.996121 0.72216 ]]
+scipy    :
+ [[2.219251 0.49903 ]
+ [1.996121 0.72216 ]]
+(B - E)^2 =
+ [[0. 0. 0.]
+ [0. 0. 0.]
+ [0. 0. 0.]]
+sai lệch e^(tB) với e^t (E + t(B - E)): 0.0
+e^(J+K) khác e^J e^K:
+ [[1.5431 1.1752]
+ [1.1752 1.5431]] 
+ [[2. 1.]
+ [1. 1.]]
+```
+
+Hai ma trận cuối: $JK \ne KJ$ và $e^{J + K} \ne e^{J}e^{K}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- $e^{tA}$ **không** phải lấy $e$ mũ từng phần tử của ma trận.
+- Tính xong luôn thử $t = 0$ (phải ra $E$) và đạo hàm tại 0 (phải ra $A$).

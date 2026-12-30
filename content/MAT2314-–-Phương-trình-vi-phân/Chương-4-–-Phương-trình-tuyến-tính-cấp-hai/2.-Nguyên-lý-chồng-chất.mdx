@@ -1,0 +1,49 @@
+---
+title: "2. Nguyên lý chồng chất"
+author: "Trần Đăng Quang Minh"
+description: "Phương trình tuyến tính cấp hai thuần nhất và không thuần nhất, tổ hợp tuyến tính của nghiệm là nghiệm và số chiều không gian nghiệm."
+---
+
+**▸ DẠNG**
+
+<Formula title="Phương trình tuyến tính cấp hai">
+
+$$
+y'' + p(x)y' + q(x)y = f(x)
+$$
+
+$f = 0$: **thuần nhất**, ký hiệu (H). $f \ne 0$: **không thuần nhất**, ký hiệu (N).
+
+</Formula>
+
+$p, q, f$ liên tục trên khoảng $I$. Khi đó với mọi $x_{0} \in I$ và mọi $a, b$, bài toán $y(x_{0}) = a$, $y'(x_{0}) = b$ có đúng một nghiệm trên cả $I$.
+
+Đặt $L[y] = y'' + py' + qy$. $L$ là **toán tử tuyến tính**: $L[C_{1}y_{1} + C_{2}y_{2}] = C_{1}L[y_{1}] + C_{2}L[y_{2}]$.
+
+**▸ BA TÍNH CHẤT**
+
+<Formula title="Nguyên lý chồng chất">
+
+- $y_{1}, y_{2}$ là nghiệm của (H) thì $C_{1}y_{1} + C_{2}y_{2}$ là nghiệm của (H).
+- $y_{1}, y_{2}$ là nghiệm của (N) thì $y_{1} - y_{2}$ là nghiệm của **(H)**.
+- $L[y_{1}] = f_{1}$, $L[y_{2}] = f_{2}$ thì $L[y_{1} + y_{2}] = f_{1} + f_{2}$.
+
+</Formula>
+
+**▸ KHÔNG GIAN NGHIỆM**
+
+Tập nghiệm của (H) là không gian vectơ **hai chiều**.
+
+- **Bước 1:** Lấy $y_{1}$ với $y_{1}(x_{0}) = 1, y_{1}'(x_{0}) = 0$ và $y_{2}$ với $y_{2}(x_{0}) = 0, y_{2}'(x_{0}) = 1$.
+- **Bước 2:** $y$ là nghiệm bất kỳ. Xét $z = y(x_{0})y_{1} + y'(x_{0})y_{2}$.
+- **Bước 3:** $z$ và $y$ cùng điều kiện đầu, theo tính duy nhất thì $y = z$.
+- **Bước 4:** $y_{1}, y_{2}$ độc lập tuyến tính, nên là một cơ sở.
+
+Vậy chỉ cần tìm **hai** nghiệm độc lập là có hết nghiệm của (H).
+
+**Ví dụ:** $y'' - y = 0$. $e^{x}$ và $e^{-x}$ là nghiệm, không tỉ lệ với nhau. Nghiệm tổng quát $C_{1}e^{x} + C_{2}e^{-x}$. Cặp $\cosh x, \sinh x$ cũng là một cơ sở.
+
+**▸ ⚠️ LƯU Ý**
+
+- Chồng chất **không** đúng cho phương trình phi tuyến. $y' = y^{2}$ có nghiệm $-1/x$, nhưng $-2/x$ không phải nghiệm.
+- Tổng hai nghiệm của (N) không phải nghiệm của (N): cho vế phải $2f$.

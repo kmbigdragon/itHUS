@@ -1,0 +1,59 @@
+---
+title: "3. Phương trình thuần nhất"
+author: "Trần Đăng Quang Minh"
+description: "Vế phải chỉ phụ thuộc tỉ số y trên x, đặt y bằng ux, ví dụ họ đường tròn qua gốc và cách nhận ra dạng này."
+---
+
+**▸ DẠNG**
+
+<Formula title="Phương trình thuần nhất">
+
+$$
+y' = f\left(\frac{y}{x}\right)
+$$
+
+Đặt $y = ux$ thì $y' = u + xu'$, được
+
+$$
+x\frac{du}{dx} = f(u) - u
+$$
+
+</Formula>
+
+**Nhận ra:** thay $x, y$ bằng $tx, ty$ mà vế phải không đổi. Với $M\,dx + N\,dy = 0$: $M$ và $N$ là đa thức mà mọi hạng tử **cùng bậc**.
+
+**▸ VÍ DỤ 1**
+
+$y' = 1 + \dfrac{y}{x}$, $x > 0$.
+
+- **Bước 1:** $y = ux$: $u + xu' = 1 + u$, nên $u' = \dfrac{1}{x}$.
+- **Bước 2:** $u = \ln x + C$.
+- **Bước 3:** $y = x(\ln x + C)$.
+
+**▸ VÍ DỤ 2**
+
+$(x^{2} + 2xy - y^{2})\,dx + (y^{2} + 2xy - x^{2})\,dy = 0$.
+
+- **Bước 1:** Mọi hạng tử bậc 2. Đặt $y = ux$, $dy = u\,dx + x\,du$, chia cho $x^{2}$:
+
+$$
+(1 + 2u - u^{2})\,dx + (u^{2} + 2u - 1)(u\,dx + x\,du) = 0
+$$
+
+- **Bước 2:** Gộp $dx$: $1 + 2u - u^{2} + u^{3} + 2u^{2} - u = u^{3} + u^{2} + u + 1 = (u + 1)(u^{2} + 1)$.
+- **Bước 3:** Tách biến khi $u \ne -1$:
+
+$$
+\frac{dx}{x} = \frac{1 - 2u - u^{2}}{(u + 1)(u^{2} + 1)}\,du = \left(\frac{1}{u + 1} - \frac{2u}{u^{2} + 1}\right)du
+$$
+
+- **Bước 4:** $\ln|x| = \ln|u + 1| - \ln(u^{2} + 1) + C_{1}$, nên $x(u^{2} + 1) = C(u + 1)$.
+- **Bước 5:** Thay $u = y/x$: $x^{2} + y^{2} = C(x + y)$.
+- **Bước 6:** $u = -1$, tức $y = -x$: thay vào thấy đúng, là nghiệm.
+
+![Các đường tròn đi qua gốc và đường thẳng bị mất](/content/MAT2314/C2/thuan-nhat.svg)
+
+**▸ ⚠️ LƯU Ý**
+
+- Chia cho $f(u) - u$ có thể mất nghiệm $u = u_{0}$, tức $y = u_{0}x$.
+- Có số hạng tự do như $y' = \dfrac{x + y + 1}{x - y}$ thì **chưa** thuần nhất. Xem bài sau.

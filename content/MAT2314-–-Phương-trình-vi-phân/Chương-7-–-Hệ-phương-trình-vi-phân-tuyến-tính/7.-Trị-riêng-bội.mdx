@@ -1,0 +1,55 @@
+---
+title: "7. Trị riêng bội"
+author: "Trần Đăng Quang Minh"
+description: "Khi thiếu vectơ riêng thì dùng vectơ riêng suy rộng, tìm nghiệm có thêm t nhân e mũ lambda t, ví dụ bậc hai và bậc ba."
+---
+
+**▸ KHI NÀO THIẾU**
+
+$\lambda$ là nghiệm bội $m$ của đa thức đặc trưng nhưng $(A - \lambda E)\mathbf{v} = 0$ có ít hơn $m$ nghiệm độc lập.
+
+<Formula title="Vectơ riêng suy rộng">
+
+$\mathbf{v}$ thỏa $(A - \lambda E)^{m}\mathbf{v} = 0$ cho nghiệm
+
+$$
+\mathbf{u}(t) = e^{\lambda t}\left(\mathbf{v} + t(A - \lambda E)\mathbf{v} + \dots + \frac{t^{m-1}}{(m-1)!}(A - \lambda E)^{m-1}\mathbf{v}\right)
+$$
+
+</Formula>
+
+Không gian các $\mathbf{v}$ như vậy có đúng $m$ chiều, nên luôn đủ nghiệm.
+
+**▸ VÍ DỤ 1**
+
+$A = \begin{pmatrix} 3 & -1 \\ 1 & 1 \end{pmatrix}$.
+
+- **Bước 1:** $\lambda^{2} - 4\lambda + 4 = 0$: $\lambda = 2$ bội 2.
+- **Bước 2:** $N = A - 2E = \begin{pmatrix} 1 & -1 \\ 1 & -1 \end{pmatrix}$. Chỉ có một vectơ riêng $(1, 1)$.
+- **Bước 3:** $N^{2} = 0$, nên mọi vectơ đều dùng được. Chọn $\mathbf{w} = (1, 0)$: $N\mathbf{w} = (1, 1)$.
+- **Bước 4:** Hai nghiệm:
+
+$$
+\mathbf{u}_{1} = e^{2t}\begin{pmatrix} 1 \\ 1 \end{pmatrix}, \qquad \mathbf{u}_{2} = e^{2t}\begin{pmatrix} 1 + t \\ t \end{pmatrix}
+$$
+
+**▸ VÍ DỤ 2: BỘI BA**
+
+$A = \begin{pmatrix} -4 & 10 & 5 \\ -2 & 5 & 2 \\ -1 & 2 & 2 \end{pmatrix}$.
+
+- **Bước 1:** $\det(A - \lambda E) = -(\lambda - 1)^{3}$.
+- **Bước 2:** $N = A - E = \begin{pmatrix} -5 & 10 & 5 \\ -2 & 4 & 2 \\ -1 & 2 & 1 \end{pmatrix}$, $N^{2} = 0$.
+- **Bước 3:** Với mọi $\mathbf{v}$, $e^{t}(\mathbf{v} + tN\mathbf{v})$ là nghiệm. Lấy $\mathbf{v}$ là ba vectơ đơn vị: ba **cột** của
+
+$$
+e^{t}(E + tN) = e^{t}\begin{pmatrix} 1 - 5t & 10t & 5t \\ -2t & 1 + 4t & 2t \\ -t & 2t & 1 + t \end{pmatrix}
+$$
+
+**▸ CÁCH KHÁC: HỆ SỐ BẤT ĐỊNH**
+
+Thử thẳng $\mathbf{u} = e^{\lambda t}(\mathbf{a} + \mathbf{b}t)$, thay vào hệ: $(A - \lambda E)\mathbf{b} = 0$, $(A - \lambda E)\mathbf{a} = \mathbf{b}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Nghiệm thứ hai **không** phải $te^{\lambda t}\mathbf{v}$. Thiếu $\mathbf{w}$ thì thay vào không thỏa.
+- Bội 3 không có nghĩa là phải có $t^{2}$. Số mũ của $t$ dừng khi $N^{k} = 0$.

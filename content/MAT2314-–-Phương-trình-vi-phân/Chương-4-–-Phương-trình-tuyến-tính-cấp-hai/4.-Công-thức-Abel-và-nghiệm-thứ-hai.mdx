@@ -1,0 +1,76 @@
+---
+title: "4. Công thức Abel và nghiệm thứ hai"
+author: "Trần Đăng Quang Minh"
+description: "Wronskian tính được từ hệ số p mà không cần nghiệm, dùng để tìm nghiệm thứ hai khi đã biết một nghiệm, ví dụ Legendre."
+---
+
+**▸ CÔNG THỨC ABEL**
+
+<Formula title="Công thức Abel">
+
+$$
+W' = -p(x)W \quad \Longrightarrow \quad W(x) = W(x_{0})\,e^{-\int_{x_{0}}^{x} p(s)\,ds}
+$$
+
+</Formula>
+
+**Chứng minh:** $W' = y_{1}y_{2}'' - y_{2}y_{1}'' = y_{1}(-py_{2}' - qy_{2}) - y_{2}(-py_{1}' - qy_{1}) = -pW$.
+
+Hàm mũ không bao giờ bằng 0, nên $W$ hoặc luôn bằng 0 hoặc luôn khác 0.
+
+**▸ TÌM NGHIỆM THỨ HAI**
+
+Biết nghiệm $y_{1} \ne 0$. Từ $\left(\dfrac{y_{2}}{y_{1}}\right)' = \dfrac{W}{y_{1}^{2}}$:
+
+<Formula title="Công thức Liouville">
+
+$$
+y_{2} = y_{1}\int \frac{e^{-\int p\,dx}}{y_{1}^{2}}\,dx
+$$
+
+</Formula>
+
+Cách tương đương: đặt $y = y_{1}u$, thay vào thì được phương trình cấp một của $u'$.
+
+**▸ VÍ DỤ**
+
+$(1 - x^{2})y'' - 2xy' + 2y = 0$ trên $(-1, 1)$. Thấy $y_{1} = x$ là nghiệm.
+
+- **Bước 1:** Chia cho $1 - x^{2}$: $p = \dfrac{-2x}{1 - x^{2}}$.
+- **Bước 2:** $-\displaystyle\int p\,dx = -\ln(1 - x^{2})$, nên $e^{-\int p} = \dfrac{1}{1 - x^{2}}$.
+- **Bước 3:** $y_{2} = x\displaystyle\int \frac{dx}{x^{2}(1 - x^{2})} = x\int\left(\frac{1}{x^{2}} + \frac{1}{1 - x^{2}}\right)dx$.
+- **Bước 4:** $y_{2} = x\left(-\dfrac{1}{x} + \dfrac{1}{2}\ln\dfrac{1 + x}{1 - x}\right) = \dfrac{x}{2}\ln\dfrac{1 + x}{1 - x} - 1$.
+
+Nghiệm tổng quát: $y = C_{1}x + C_{2}\left(\dfrac{x}{2}\ln\dfrac{1 + x}{1 - x} - 1\right)$.
+
+**▸ ĐOÁN NGHIỆM THỨ NHẤT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Điều kiện trên hệ số</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghiệm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1 + p + q = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$e^{x}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$1 - p + q = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$e^{-x}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$p + xq = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Đưa hệ số của $y''$ về 1 **trước khi** đọc $p$.
+- Không cần hằng số ở cả hai tích phân: chỉ cần **một** nghiệm $y_{2}$.

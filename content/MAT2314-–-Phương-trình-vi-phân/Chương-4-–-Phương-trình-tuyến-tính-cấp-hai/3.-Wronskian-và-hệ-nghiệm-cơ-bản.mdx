@@ -1,0 +1,49 @@
+---
+title: "3. Wronskian và hệ nghiệm cơ bản"
+author: "Trần Đăng Quang Minh"
+description: "Định thức Wronsky, kiểm tra độc lập tuyến tính của hai nghiệm, vì sao phải là nghiệm của phương trình và phản ví dụ."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Định thức Wronsky">
+
+$$
+W(x) = \begin{vmatrix} y_{1} & y_{2} \\ y_{1}' & y_{2}' \end{vmatrix} = y_{1}y_{2}' - y_{2}y_{1}'
+$$
+
+</Formula>
+
+**▸ ĐỊNH LÝ**
+
+$y_{1}, y_{2}$ là hai **nghiệm** của (H) trên $I$. Các điều sau tương đương:
+
+- $y_{1}, y_{2}$ độc lập tuyến tính.
+- $W(x) \ne 0$ với **mọi** $x \in I$.
+- $W(x_{0}) \ne 0$ tại **một** điểm $x_{0} \in I$.
+
+Hai nghiệm độc lập gọi là **hệ nghiệm cơ bản**.
+
+**Chứng minh ý khó:** giả sử $W(x_{0}) = 0$.
+
+- **Bước 1:** Hệ $C_{1}y_{1}(x_{0}) + C_{2}y_{2}(x_{0}) = 0$, $C_{1}y_{1}'(x_{0}) + C_{2}y_{2}'(x_{0}) = 0$ có nghiệm $(C_{1}, C_{2}) \ne (0, 0)$.
+- **Bước 2:** $y = C_{1}y_{1} + C_{2}y_{2}$ là nghiệm của (H), có $y(x_{0}) = y'(x_{0}) = 0$.
+- **Bước 3:** Hàm 0 cũng vậy. Theo tính duy nhất $y = 0$ trên $I$, nên $y_{1}, y_{2}$ phụ thuộc tuyến tính.
+
+**▸ VÍ DỤ**
+
+- $e^{ax}, e^{bx}$: $W = (b - a)e^{(a + b)x} \ne 0$ khi $a \ne b$.
+- $e^{ax}, xe^{ax}$: $W = e^{2ax}$.
+- $\cos bx, \sin bx$: $W = b$.
+
+**▸ PHẢI LÀ NGHIỆM**
+
+Với hai hàm **bất kỳ**, $W = 0$ không suy ra được phụ thuộc tuyến tính.
+
+![Hai hàm t bình phương và t nhân trị tuyệt đối t](/content/MAT2314/C4/wronskian.svg)
+
+Chiều đúng cho mọi hàm khả vi: $W(x_{0}) \ne 0$ tại một điểm thì hai hàm độc lập tuyến tính.
+
+**▸ ⚠️ LƯU Ý**
+
+- $W$ của hai nghiệm chỉ có hai khả năng: luôn bằng 0 hoặc không bao giờ bằng 0. Tính ra $W = x$ trên khoảng chứa 0 thì hai hàm đó không cùng là nghiệm của một phương trình (H) có hệ số liên tục ở đó.

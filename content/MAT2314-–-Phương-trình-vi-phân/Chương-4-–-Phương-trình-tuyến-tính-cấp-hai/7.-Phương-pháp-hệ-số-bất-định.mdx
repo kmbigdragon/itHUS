@@ -1,0 +1,113 @@
+---
+title: "7. Phương pháp hệ số bất định"
+author: "Trần Đăng Quang Minh"
+description: "Đoán dạng nghiệm riêng khi vế phải là đa thức nhân mũ nhân sin cos, số mũ k khi trùng nghiệm đặc trưng, bốn ví dụ đầy đủ."
+---
+
+**▸ DÙNG KHI NÀO**
+
+Hệ số **hằng**, vế phải là $e^{\alpha x}\big(P(x)\cos\beta x + Q(x)\sin\beta x\big)$ với $P, Q$ là đa thức.
+
+<Formula title="Dạng của nghiệm riêng">
+
+$n = \max(\deg P, \deg Q)$, $k$ là số lần $\alpha + i\beta$ là nghiệm đặc trưng ($k = 0, 1, 2$):
+
+$$
+y_{*} = x^{k}e^{\alpha x}\big(R_{n}(x)\cos\beta x + S_{n}(x)\sin\beta x\big)
+$$
+
+$R_{n}, S_{n}$ là đa thức bậc $n$ đủ mọi hệ số. $\beta = 0$ thì chỉ còn $x^{k}e^{\alpha x}R_{n}(x)$.
+
+</Formula>
+
+![Vị trí của α + iβ so với các nghiệm đặc trưng](/content/MAT2314/C4/so-mu-k.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Vế phải</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số cần xét</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dạng khi $k = 0$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{2} + 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$ax^{2} + bx + c$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$3e^{2x}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$ae^{2x}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$xe^{-x}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(ax + b)e^{-x}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sin 3x$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3i$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a\cos 3x + b\sin 3x$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$e^{x}\cos 2x$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1 + 2i$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$e^{x}(a\cos 2x + b\sin 2x)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ MẸO TÍNH NHANH**
+
+$P(\lambda) = \lambda^{2} + b\lambda + c$ là đa thức đặc trưng. Đặt $y = e^{\alpha x}u$ thì
+
+$$
+u'' + P'(\alpha)u' + P(\alpha)u = g(x)
+$$
+
+với $g(x)$ là vế phải đã bỏ $e^{\alpha x}$. Chỉ còn đa thức, dễ tính hơn nhiều.
+
+**▸ VÍ DỤ 1: KHÔNG TRÙNG**
+
+$y'' - 3y' + 2y = e^{3x}(x^{2} + 1)$.
+
+- **Bước 1:** $\lambda = 1, 2$. Số 3 không trùng: $k = 0$.
+- **Bước 2:** $P(3) = 2$, $P'(3) = 3$: $u'' + 3u' + 2u = x^{2} + 1$, $u = ax^{2} + bx + c$.
+- **Bước 3:** So hệ số: $2a = 1$; $6a + 2b = 0$; $2a + 3b + 2c = 1$.
+- **Bước 4:** $a = \frac{1}{2}$, $b = -\frac{3}{2}$, $c = \frac{9}{4}$.
+- $y = C_{1}e^{x} + C_{2}e^{2x} + e^{3x}\left(\dfrac{x^{2}}{2} - \dfrac{3x}{2} + \dfrac{9}{4}\right)$.
+
+**▸ VÍ DỤ 2: TRÙNG NGHIỆM ĐƠN**
+
+$y'' - 3y' + 2y = e^{2x}(x^{2} - 2)$.
+
+- **Bước 1:** Số 2 là nghiệm đơn: $k = 1$.
+- **Bước 2:** $P(2) = 0$, $P'(2) = 1$: $u'' + u' = x^{2} - 2$.
+- **Bước 3:** $u = x(ax^{2} + bx + c)$: $3a = 1$; $6a + 2b = 0$; $2b + c = -2$. Được $a = \frac{1}{3}$, $b = -1$, $c = 0$.
+- $y = C_{1}e^{x} + C_{2}e^{2x} + e^{2x}\left(\dfrac{x^{3}}{3} - x^{2}\right)$.
+
+**▸ VÍ DỤ 3: TRÙNG VỚI SIN COS**
+
+$y'' + 4y = \sin 2x$.
+
+- **Bước 1:** $\lambda = \pm 2i$, số $2i$ trùng: $k = 1$. $y_{*} = x(a\cos 2x + b\sin 2x)$.
+- **Bước 2:** $y_{*}'' + 4y_{*} = -4a\sin 2x + 4b\cos 2x$.
+- **Bước 3:** $a = -\frac{1}{4}$, $b = 0$. $y_{*} = -\dfrac{x\cos 2x}{4}$.
+
+**▸ VÍ DỤ 4**
+
+$y'' - 2y' + 5y = e^{x}\cos 2x$.
+
+- $\lambda = 1 \pm 2i$, trùng: $k = 1$. $P(1) = 4$, $P'(1) = 0$: $u'' + 4u = \cos 2x$.
+- $u = x(a\cos 2x + b\sin 2x)$, $u'' + 4u = -4a\sin 2x + 4b\cos 2x$: $a = 0$, $b = \frac{1}{4}$.
+- $y_{*} = \dfrac{x e^{x}\sin 2x}{4}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Vế phải chỉ có $\sin$ vẫn phải viết **cả** $\cos$ và $\sin$.
+- Đa thức bậc 2 phải viết **đủ** $ax^{2} + bx + c$, kể cả khi vế phải chỉ có $x^{2}$.
+- $\tan x$, $\dfrac{1}{x}$, $\ln x$ ở vế phải: **không** dùng được cách này.

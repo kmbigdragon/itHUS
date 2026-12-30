@@ -1,0 +1,50 @@
+---
+title: "2. Phương pháp khử"
+author: "Trần Đăng Quang Minh"
+description: "Đưa hệ hai phương trình về một phương trình cấp hai, giải rồi thay ngược, ví dụ thuần nhất và không thuần nhất."
+---
+
+**▸ CÁC BƯỚC**
+
+$$
+\begin{cases} x' = ax + by + f \\ y' = cx + dy + g \end{cases}
+$$
+
+- **Bước 1:** Từ phương trình một rút $y$ theo $x, x'$ ($b \ne 0$).
+- **Bước 2:** Đạo hàm phương trình một, thay $y'$ và $y$: được phương trình **cấp hai** của $x$.
+- **Bước 3:** Giải $x$, có hai hằng số.
+- **Bước 4:** Thay vào bước 1 ra $y$. **Không** thêm hằng số mới.
+
+<Formula title="Kết quả khi thuần nhất">
+
+$$
+x'' - (a + d)x' + (ad - bc)x = 0
+$$
+
+Hệ số là **vết** và **định thức** của ma trận.
+
+</Formula>
+
+**▸ VÍ DỤ 1**
+
+$x' = 2x + y$, $y' = x + 2y$.
+
+- **Bước 1:** $y = x' - 2x$.
+- **Bước 2:** Vết 4, định thức 3: $x'' - 4x' + 3x = 0$, $\lambda = 1, 3$.
+- **Bước 3:** $x = C_{1}e^{3t} + C_{2}e^{t}$.
+- **Bước 4:** $y = 3C_{1}e^{3t} + C_{2}e^{t} - 2C_{1}e^{3t} - 2C_{2}e^{t} = C_{1}e^{3t} - C_{2}e^{t}$.
+
+**▸ VÍ DỤ 2: KHÔNG THUẦN NHẤT**
+
+$x' = y$, $y' = x + e^{t}$, $x(0) = y(0) = 0$.
+
+- **Bước 1:** $x'' = y' = x + e^{t}$, tức $x'' - x = e^{t}$.
+- **Bước 2:** $x = C_{1}e^{t} + C_{2}e^{-t} + \dfrac{te^{t}}{2}$ (trùng nghiệm đơn).
+- **Bước 3:** $y = x' = C_{1}e^{t} - C_{2}e^{-t} + \dfrac{(t + 1)e^{t}}{2}$.
+- **Bước 4:** $C_{1} + C_{2} = 0$, $C_{1} - C_{2} + \dfrac{1}{2} = 0$: $C_{1} = -\dfrac{1}{4}$, $C_{2} = \dfrac{1}{4}$.
+- $x = \dfrac{te^{t}}{2} - \dfrac{e^{t} - e^{-t}}{4}$, $y = \dfrac{te^{t}}{2} + \dfrac{e^{t} - e^{-t}}{4}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Giải $y$ bằng cách tích phân $y' = cx + dy$ sẽ sinh thêm hằng số thừa. Luôn rút $y$ từ phương trình đã có.
+- Phương pháp này gọn cho hệ $2 \times 2$. Hệ lớn hơn nên dùng trị riêng.

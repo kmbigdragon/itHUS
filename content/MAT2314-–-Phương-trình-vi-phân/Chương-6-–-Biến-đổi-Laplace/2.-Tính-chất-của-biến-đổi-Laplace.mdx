@@ -1,0 +1,96 @@
+---
+title: "2. Tính chất của biến đổi Laplace"
+author: "Trần Đăng Quang Minh"
+description: "Tuyến tính, dịch theo s, biến đổi của đạo hàm, nhân với t, đổi thang thời gian, tích phân, mỗi tính chất có ví dụ."
+---
+
+**▸ BẢNG TÍNH CHẤT**
+
+$F(s) = \mathcal{L}\{f\}$, $G(s) = \mathcal{L}\{g\}$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tên</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trong miền t</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trong miền s</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tuyến tính</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$af + bg$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$aF + bG$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Dịch theo s</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$e^{ct}f(t)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$F(s - c)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đạo hàm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$f'$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$sF - f(0)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đạo hàm cấp hai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$f''$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$s^{2}F - sf(0) - f'(0)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Nhân với t</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$tf(t)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-F'(s)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đổi thang, $c > 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$f(ct)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{1}{c}F\left(\frac{s}{c}\right)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tích phân</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\int_{0}^{t}f(u)\,du$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{F(s)}{s}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Dịch theo t, $a > 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u(t - a)f(t - a)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$e^{-as}F(s)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<Formula title="Đạo hàm cấp n">
+
+$$
+\mathcal{L}\{f^{(n)}\} = s^{n}F(s) - s^{n-1}f(0) - s^{n-2}f'(0) - \dots - f^{(n-1)}(0)
+$$
+
+</Formula>
+
+**▸ CHỨNG MINH CÔNG THỨC ĐẠO HÀM**
+
+Tích phân từng phần:
+
+$$
+\int_{0}^{\infty}e^{-st}f'(t)\,dt = \left[e^{-st}f(t)\right]_{0}^{\infty} + s\int_{0}^{\infty}e^{-st}f(t)\,dt = -f(0) + sF(s)
+$$
+
+Áp dụng hai lần cho $f''$: $s(sF - f(0)) - f'(0)$.
+
+**▸ VÍ DỤ**
+
+**1. Dịch theo s:** $\mathcal{L}\{\cos bt\} = \dfrac{s}{s^{2} + b^{2}}$ nên $\mathcal{L}\{e^{-at}\cos bt\} = \dfrac{s + a}{(s + a)^{2} + b^{2}}$.
+
+**2. Nhân với t:** $\mathcal{L}\{t\sin at\} = -\dfrac{d}{ds}\dfrac{a}{s^{2} + a^{2}} = \dfrac{2as}{(s^{2} + a^{2})^{2}}$.
+
+**3. Lũy thừa:** nhân $t$ liên tiếp vào 1: $\mathcal{L}\{t^{n}\} = \dfrac{n!}{s^{n+1}}$.
+
+**4. Dùng đạo hàm:** $f = \sin at$, $f'' = -a^{2}f$, $f(0) = 0, f'(0) = a$. $s^{2}F - a = -a^{2}F$, nên $F = \dfrac{a}{s^{2} + a^{2}}$. Không phải tính tích phân.
+
+**▸ ⚠️ LƯU Ý**
+
+- Nhân $e^{ct}$ thì thay $s$ bằng $s - c$ ở **mọi chỗ**, kể cả trên tử.
+- Công thức đạo hàm dùng $f(0)$. Bài cho điều kiện ở $t = 1$ thì phải đổi biến trước.

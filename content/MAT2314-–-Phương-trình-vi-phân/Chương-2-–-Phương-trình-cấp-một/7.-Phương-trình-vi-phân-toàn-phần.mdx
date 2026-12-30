@@ -1,0 +1,87 @@
+---
+title: "7. Phương trình vi phân toàn phần"
+author: "Trần Đăng Quang Minh"
+description: "Vế trái là vi phân của một hàm hai biến, điều kiện My bằng Nx, hai cách tìm hàm đó và ví dụ từng bước."
+---
+
+**▸ DẠNG**
+
+$$
+M(x, y)\,dx + N(x, y)\,dy = 0
+$$
+
+Là **toàn phần** nếu có $F(x, y)$ với $F_{x} = M$, $F_{y} = N$. Khi đó $dF = 0$ và nghiệm là $F(x, y) = C$.
+
+<Formula title="Điều kiện">
+
+$M, N$ có đạo hàm riêng liên tục trên miền **đơn liên** (không có lỗ). Phương trình là toàn phần khi và chỉ khi
+
+$$
+\frac{\partial M}{\partial y} = \frac{\partial N}{\partial x}
+$$
+
+</Formula>
+
+Lý do chiều thuận: $M_{y} = F_{xy} = F_{yx} = N_{x}$.
+
+**▸ CÁC BƯỚC**
+
+- **Bước 1:** Kiểm tra $M_{y} = N_{x}$.
+- **Bước 2:** $F = \displaystyle\int M\,dx + \varphi(y)$, coi $y$ là hằng số.
+- **Bước 3:** Cho $F_{y} = N$, tìm $\varphi'(y)$. Kết quả **không được** còn $x$.
+- **Bước 4:** Tích phân ra $\varphi$, viết $F = C$.
+
+**▸ VÍ DỤ**
+
+$(3x^{2} + 2xy)\,dx + (x^{2} + y^{2})\,dy = 0$.
+
+- **Bước 1:** $M_{y} = 2x$, $N_{x} = 2x$. Toàn phần.
+- **Bước 2:** $F = x^{3} + x^{2}y + \varphi(y)$.
+- **Bước 3:** $F_{y} = x^{2} + \varphi'(y) = x^{2} + y^{2}$, nên $\varphi' = y^{2}$.
+- **Bước 4:** $\varphi = \dfrac{y^{3}}{3}$. Nghiệm: $x^{3} + x^{2}y + \dfrac{y^{3}}{3} = C$.
+
+![Mỗi nghiệm là một đường mức](/content/MAT2314/C2/toan-phan.svg)
+
+**▸ CÁCH KHÁC: TÍCH PHÂN ĐƯỜNG**
+
+$$
+F(x, y) = \int_{x_{0}}^{x} M(s, y_{0})\,ds + \int_{y_{0}}^{y} N(x, s)\,ds
+$$
+
+Với $(x_{0}, y_{0}) = (0, 0)$: $\displaystyle\int_{0}^{x}3s^{2}\,ds + \int_{0}^{y}(x^{2} + s^{2})\,ds = x^{3} + x^{2}y + \frac{y^{3}}{3}$. Giống trên.
+
+**▸ CÁCH NHÌN NHANH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Biểu thức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Là vi phân của</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$y\,dx + x\,dy$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$xy$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{x\,dy - y\,dx}{x^{2}}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{y}{x}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{x\,dx + y\,dy}{x^{2} + y^{2}}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{1}{2}\ln(x^{2} + y^{2})$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{x\,dy - y\,dx}{x^{2} + y^{2}}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\arctan\dfrac{y}{x}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Nghiệm là $F(x, y) = C$, không phải $F(x, y)$.
+- Bước 3 mà $\varphi'$ còn chứa $x$: tính sai, hoặc phương trình không toàn phần.

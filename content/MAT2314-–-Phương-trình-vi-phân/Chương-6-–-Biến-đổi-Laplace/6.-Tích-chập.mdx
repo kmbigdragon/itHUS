@@ -1,0 +1,54 @@
+---
+title: "6. Tích chập"
+author: "Trần Đăng Quang Minh"
+description: "Định nghĩa tích chập, định lý tích chập, dùng để tìm hàm gốc của một tích, giải phương trình tích phân và công thức nghiệm tổng quát."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Tích chập">
+
+$$
+(f * g)(t) = \int_{0}^{t}f(u)g(t - u)\,du, \qquad \mathcal{L}\{f * g\} = F(s)G(s)
+$$
+
+</Formula>
+
+![Diện tích phần chung thay đổi khi t tăng](/content/MAT2314/C6/tich-chap.svg)
+
+Tích chập giao hoán: $f * g = g * f$. Có tính kết hợp và phân phối với phép cộng.
+
+**▸ VÍ DỤ 1: HÀM GỐC CỦA MỘT TÍCH**
+
+$\dfrac{1}{(s^{2} + 1)^{2}}$.
+
+- **Bước 1:** Là $\dfrac{1}{s^{2} + 1}\cdot\dfrac{1}{s^{2} + 1}$, nên hàm gốc là $\sin t * \sin t$.
+- **Bước 2:** $\displaystyle\int_{0}^{t}\sin u\,\sin(t - u)\,du = \frac{1}{2}\int_{0}^{t}\big(\cos(2u - t) - \cos t\big)du$.
+- **Bước 3:** $= \dfrac{1}{2}(\sin t - t\cos t)$.
+
+**▸ VÍ DỤ 2: PHƯƠNG TRÌNH TÍCH PHÂN**
+
+$y(t) = t + \displaystyle\int_{0}^{t}\sin(t - u)\,y(u)\,du$.
+
+- **Bước 1:** $Y = \dfrac{1}{s^{2}} + \dfrac{Y}{s^{2} + 1}$.
+- **Bước 2:** $Y\cdot\dfrac{s^{2}}{s^{2} + 1} = \dfrac{1}{s^{2}}$, $Y = \dfrac{1}{s^{2}} + \dfrac{1}{s^{4}}$.
+- **Bước 3:** $y = t + \dfrac{t^{3}}{6}$.
+
+**▸ CÔNG THỨC NGHIỆM**
+
+$ay'' + by' + cy = f(t)$, $y(0) = y'(0) = 0$. Đặt $H(s) = \dfrac{1}{as^{2} + bs + c}$, hàm gốc $h(t)$ là **đáp ứng xung**.
+
+<Formula title="Nghiệm qua đáp ứng xung">
+
+$$
+y(t) = (h * f)(t) = \int_{0}^{t}h(t - u)f(u)\,du
+$$
+
+</Formula>
+
+**Ví dụ 3:** $y'' + 4y = f(t)$: $h(t) = \dfrac{\sin 2t}{2}$, nên $y = \dfrac{1}{2}\displaystyle\int_{0}^{t}\sin 2(t - u)f(u)\,du$. Đúng với **mọi** $f$. Với $f = 1$: $y = \dfrac{1 - \cos 2t}{4}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- $f * g$ không phải $fg$. $1 * 1 = \displaystyle\int_{0}^{t}du = t$, không phải 1.
+- Cận trên là $t$, và một trong hai hàm phải nhận $t - u$.

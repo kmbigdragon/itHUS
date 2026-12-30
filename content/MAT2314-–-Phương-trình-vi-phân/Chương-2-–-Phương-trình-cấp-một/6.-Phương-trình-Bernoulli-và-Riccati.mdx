@@ -1,0 +1,76 @@
+---
+title: "6. Phương trình Bernoulli và Riccati"
+author: "Trần Đăng Quang Minh"
+description: "Đặt z bằng y mũ một trừ alpha để đưa Bernoulli về tuyến tính, giải Riccati khi biết một nghiệm riêng, có ví dụ."
+---
+
+**▸ BERNOULLI**
+
+<Formula title="Phương trình Bernoulli">
+
+$$
+y' + p(x)y = q(x)y^{\alpha}, \qquad \alpha \ne 0, 1
+$$
+
+Đặt $z = y^{1 - \alpha}$, được phương trình tuyến tính
+
+$$
+z' + (1 - \alpha)p(x)z = (1 - \alpha)q(x)
+$$
+
+</Formula>
+
+$\alpha = 0$: đã tuyến tính. $\alpha = 1$: tách biến.
+
+**Các bước:**
+
+- **Bước 1:** Chia hai vế cho $y^{\alpha}$.
+- **Bước 2:** $z = y^{1 - \alpha}$, $z' = (1 - \alpha)y^{-\alpha}y'$.
+- **Bước 3:** Giải tuyến tính theo $z$, đổi lại $y$.
+- **Bước 4:** $\alpha > 0$ thì $y = 0$ cũng là nghiệm.
+
+**▸ VÍ DỤ 1**
+
+$x^{2}y' + y^{2} = xy$, $x > 0$.
+
+- **Bước 1:** Đưa về chuẩn: $y' - \dfrac{y}{x} = -\dfrac{y^{2}}{x^{2}}$. $\alpha = 2$.
+- **Bước 2:** $z = \dfrac{1}{y}$: $z' + \dfrac{z}{x} = \dfrac{1}{x^{2}}$.
+- **Bước 3:** $\mu = x$: $(xz)' = \dfrac{1}{x}$, $xz = \ln x + C$.
+- **Bước 4:** $y = \dfrac{x}{\ln x + C}$, và $y = 0$.
+
+**▸ VÍ DỤ 2**
+
+$y' + y = xy^{2}$.
+
+- **Bước 1:** $z = 1/y$: $z' - z = -x$.
+- **Bước 2:** $\mu = e^{-x}$: $(e^{-x}z)' = -xe^{-x}$, $e^{-x}z = (x + 1)e^{-x} + C$.
+- **Bước 3:** $z = x + 1 + Ce^{x}$, $y = \dfrac{1}{x + 1 + Ce^{x}}$, và $y = 0$.
+
+**▸ RICCATI**
+
+<Formula title="Phương trình Riccati">
+
+$$
+y' = a(x) + b(x)y + c(x)y^{2}
+$$
+
+Biết một nghiệm riêng $y_{1}$, đặt $y = y_{1} + \dfrac{1}{z}$ thì được phương trình **tuyến tính** theo $z$:
+
+$$
+z' + \big(b + 2cy_{1}\big)z = -c
+$$
+
+</Formula>
+
+Nói chung không có công thức tìm $y_{1}$, phải đoán (thử hằng số, $ax + b$, $k/x$).
+
+**Ví dụ:** $y' = 1 + (y - x)^{2}$.
+
+- **Bước 1:** Đoán $y_{1} = x$: $1 = 1 + 0$. Đúng.
+- **Bước 2:** $y = x + \dfrac{1}{z}$: $1 - \dfrac{z'}{z^{2}} = 1 + \dfrac{1}{z^{2}}$, nên $z' = -1$.
+- **Bước 3:** $z = C - x$, $y = x + \dfrac{1}{C - x}$, và $y = x$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Nhớ nhân hệ số $(1 - \alpha)$ vào **cả** $p$ và $q$.
+- $\alpha$ có thể âm hoặc phân số. $\alpha < 0$ thì $y = 0$ không phải nghiệm.

@@ -1,0 +1,67 @@
+---
+title: "3. Hệ phi tuyến và tuyến tính hóa"
+author: "Trần Đăng Quang Minh"
+description: "Tìm điểm cân bằng, ma trận Jacobi, định lý tuyến tính hóa, hàm Lyapunov và ví dụ con lắc có ma sát."
+---
+
+**▸ TUYẾN TÍNH HÓA**
+
+Gần điểm cân bằng $(x_{0}, y_{0})$, hệ phi tuyến gần giống hệ tuyến tính với ma trận **Jacobi**.
+
+<Formula title="Ma trận Jacobi">
+
+$$
+J = \begin{pmatrix} P_{x} & P_{y} \\ Q_{x} & Q_{y} \end{pmatrix}\Bigg|_{(x_{0}, y_{0})}
+$$
+
+- Mọi trị riêng của $J$ có phần thực âm: ổn định **tiệm cận**.
+- Có trị riêng phần thực dương: **không ổn định**.
+- Phần thực lớn nhất bằng 0: **không kết luận được**.
+
+</Formula>
+
+**▸ CÁC BƯỚC**
+
+- **Bước 1:** Giải $P = Q = 0$.
+- **Bước 2:** Tính $J$ tại từng điểm.
+- **Bước 3:** Dùng vết, định thức để phân loại.
+- **Bước 4:** Vẽ từng vùng rồi nối lại.
+
+**▸ CON LẮC**
+
+$x'' + \gamma x' + \sin x = 0$, $x$ là góc lệch, $y = x'$:
+
+$$
+x' = y, \qquad y' = -\sin x - \gamma y
+$$
+
+- **Bước 1:** Cân bằng: $y = 0$, $\sin x = 0$, tức $(k\pi, 0)$.
+- **Bước 2:** $J = \begin{pmatrix} 0 & 1 \\ -\cos x & -\gamma \end{pmatrix}$.
+- **Bước 3:** $k$ chẵn (buông xuống): $D = 1$, $T = -\gamma$. Với $0 < \gamma < 2$: xoắn ốc hút.
+- **Bước 4:** $k$ lẻ (dựng ngược): $D = -1$: yên ngựa.
+
+![Không ma sát thì quay hoặc lắc mãi, có ma sát thì dừng](/content/MAT2314/C8/con-lac.svg)
+
+Không ma sát ($\gamma = 0$): $J$ tại gốc có $\lambda = \pm i$, tuyến tính hóa **không** kết luận được. Dùng năng lượng $E = \dfrac{y^{2}}{2} + 1 - \cos x$: $E' = 0$, quỹ đạo là đường mức, khép kín quanh gốc. Vậy ổn định, không tiệm cận.
+
+**▸ HÀM LYAPUNOV**
+
+<Formula title="Phương pháp Lyapunov">
+
+$V(x, y)$ khả vi liên tục, $V = 0$ tại điểm cân bằng và $V > 0$ ở xung quanh. Tính dọc theo quỹ đạo
+
+$$
+\dot{V} = V_{x}P + V_{y}Q
+$$
+
+- $\dot{V} \le 0$: ổn định.
+- $\dot{V} < 0$ (trừ điểm cân bằng): ổn định tiệm cận.
+
+</Formula>
+
+**Ví dụ:** $x' = -x^{3}$, $y' = -y^{3}$. $J = 0$ nên không kết luận được. $V = x^{2} + y^{2}$: $\dot{V} = -2x^{4} - 2y^{4} < 0$. Ổn định tiệm cận.
+
+**▸ ⚠️ LƯU Ý**
+
+- Tuyến tính hóa ra **tâm** thì hệ phi tuyến có thể là tâm, xoắn ốc hút hoặc xoắn ốc đẩy.
+- Kết luận chỉ đúng **gần** điểm cân bằng.

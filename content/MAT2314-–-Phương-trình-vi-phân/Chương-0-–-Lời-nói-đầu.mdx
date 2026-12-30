@@ -1,0 +1,134 @@
+---
+title: "Lời nói đầu"
+author: "Trần Đăng Quang Minh"
+description: "Môn Phương trình vi phân học cách giải và đọc dáng nghiệm của phương trình chứa đạo hàm: gồm những phần nào, đọc theo thứ tự nào."
+---
+
+**▸ MÔN NÀY HỌC GÌ**
+
+Nhiều quy luật tự nhiên nói về **tốc độ thay đổi**: vận tốc, tốc độ nguội, tốc độ sinh sản. Viết ra được phương trình có đạo hàm. Môn này trả lời ba câu:
+
+- Phương trình có nghiệm không, có mấy nghiệm?
+- Giải ra công thức thế nào?
+- Không giải được thì nghiệm có dáng ra sao khi thời gian trôi?
+
+![Các chương và quan hệ giữa chúng](/content/MAT2314/C0/lo-trinh.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chương</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nội dung</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Khái niệm, trường hướng, tồn tại và duy nhất</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phương trình cấp một</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ứng dụng của cấp một</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phương trình tuyến tính cấp hai</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phương trình tuyến tính cấp cao</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Biến đổi Laplace</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hệ phương trình tuyến tính</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mặt phẳng pha và ổn định</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ôn tập</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CẦN BIẾT TRƯỚC**
+
+- **Giải tích:** đạo hàm, tích phân, tích phân từng phần, tách phân thức. Yếu tích phân thì môn này rất khó, nên ôn trước.
+- **Đại số tuyến tính:** định thức, trị riêng, vectơ riêng. Dùng từ chương 7.
+
+**▸ CÁCH HỌC**
+
+- Chương 2: tập **nhận dạng** trước, giải sau. Bài 11 có sơ đồ nhận dạng.
+- Luôn **thử lại** nghiệm bằng cách đạo hàm rồi thay vào.
+- Các đoạn chương trình viết bằng Python, dùng `sympy`, `numpy`, `scipy`.
+
+**▸ KÝ HIỆU**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ký hiệu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$y', y'', y^{(n)}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đạo hàm của $y$ theo $x$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dot{y}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đạo hàm theo $t$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$C, C_{1}, C_{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hằng số tùy ý</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mu$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thừa số tích phân</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$W$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">định thức Wronsky</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$y_{h}, y_{*}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nghiệm thuần nhất, nghiệm riêng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathcal{L}\{f\}, F(s)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">biến đổi Laplace</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbf{u}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vectơ hàm</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$E$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ma trận đơn vị</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\operatorname{tr}A$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vết của ma trận</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Trong bài, số thập phân viết bằng dấu chấm khi nằm trong công thức, ví dụ $0.6$.

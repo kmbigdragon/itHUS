@@ -1,0 +1,47 @@
+---
+title: "3. Quỹ đạo trực giao"
+author: "Trần Đăng Quang Minh"
+description: "Tìm họ đường cong cắt vuông góc mọi đường của một họ cho trước, quy trình ba bước, ví dụ parabol và đường tròn."
+---
+
+**▸ BÀI TOÁN**
+
+Cho họ đường cong $\Phi(x, y, C) = 0$. Tìm họ đường **cắt vuông góc** mọi đường của họ đó.
+
+Ứng dụng: đường sức và đường đẳng thế trong điện trường, dòng nhiệt và đường đẳng nhiệt.
+
+**▸ CÁC BƯỚC**
+
+- **Bước 1:** Đạo hàm và **khử** $C$, được $y' = f(x, y)$.
+- **Bước 2:** Hai đường vuông góc thì tích hệ số góc bằng $-1$. Thay $y'$ bằng $-\dfrac{1}{y'}$.
+- **Bước 3:** Giải phương trình mới.
+
+<Formula title="Phương trình của họ trực giao">
+
+$$
+y' = -\frac{1}{f(x, y)}
+$$
+
+</Formula>
+
+**▸ VÍ DỤ 1**
+
+Họ parabol $y = Cx^{2}$.
+
+- **Bước 1:** $y' = 2Cx$, $C = \dfrac{y}{x^{2}}$, nên $y' = \dfrac{2y}{x}$.
+- **Bước 2:** $y' = -\dfrac{x}{2y}$.
+- **Bước 3:** $2y\,dy = -x\,dx$, được $x^{2} + 2y^{2} = K$: họ elip.
+
+![Parabol và elip luôn cắt nhau vuông góc](/content/MAT2314/C3/truc-giao.svg)
+
+**▸ VÍ DỤ 2**
+
+Họ đường tròn qua gốc, tâm trên trục hoành: $x^{2} + y^{2} = Cx$.
+
+- **Bước 1:** $2x + 2yy' = C = \dfrac{x^{2} + y^{2}}{x}$, nên $y' = \dfrac{y^{2} - x^{2}}{2xy}$.
+- **Bước 2:** $y' = \dfrac{2xy}{x^{2} - y^{2}}$: thuần nhất.
+- **Bước 3:** Đổi vai trò $x, y$ thì đây chính là phương trình ban đầu. Nghiệm: $x^{2} + y^{2} = Ky$, đường tròn qua gốc, tâm trên trục tung.
+
+**▸ ⚠️ LƯU Ý**
+
+- Phải **khử hết** $C$ trước khi đổi $y'$. Còn $C$ mà đổi luôn là sai.

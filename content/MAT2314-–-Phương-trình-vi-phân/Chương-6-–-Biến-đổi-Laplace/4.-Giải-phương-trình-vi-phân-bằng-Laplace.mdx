@@ -1,0 +1,80 @@
+---
+title: "4. Giải phương trình vi phân bằng Laplace"
+author: "Trần Đăng Quang Minh"
+description: "Bốn bước giải bài toán giá trị đầu, ví dụ cấp một, cấp hai, giải hệ hai phương trình và chương trình kiểm tra."
+---
+
+**▸ CÁC BƯỚC**
+
+- **Bước 1:** Lấy Laplace hai vế, thay điều kiện đầu.
+- **Bước 2:** Giải ra $Y(s)$.
+- **Bước 3:** Tách phân thức.
+- **Bước 4:** Tra bảng ngược ra $y(t)$.
+
+**▸ VÍ DỤ 1**
+
+$y' + y = e^{2t}$, $y(0) = 1$.
+
+- **Bước 1:** $sY - 1 + Y = \dfrac{1}{s - 2}$.
+- **Bước 2:** $Y = \dfrac{1}{s + 1} + \dfrac{1}{(s + 1)(s - 2)}$.
+- **Bước 3:** $\dfrac{1}{(s + 1)(s - 2)} = \dfrac{1}{3}\left(\dfrac{1}{s - 2} - \dfrac{1}{s + 1}\right)$.
+- **Bước 4:** $y = \dfrac{1}{3}e^{2t} + \dfrac{2}{3}e^{-t}$.
+
+**▸ VÍ DỤ 2**
+
+$y'' - 2y' - 3y = 3te^{2t}$, $y(0) = 1$, $y'(0) = 1$.
+
+- **Bước 1:** $(s^{2}Y - s - 1) - 2(sY - 1) - 3Y = \dfrac{3}{(s - 2)^{2}}$.
+- **Bước 2:** $(s^{2} - 2s - 3)Y = s - 1 + \dfrac{3}{(s - 2)^{2}}$, mẫu $(s - 3)(s + 1)$.
+- **Bước 3:** Tách phân thức:
+
+$$
+Y = \frac{5/4}{s - 3} + \frac{5/12}{s + 1} - \frac{2/3}{s - 2} - \frac{1}{(s - 2)^{2}}
+$$
+
+- **Bước 4:** $y = \dfrac{5}{4}e^{3t} + \dfrac{5}{12}e^{-t} - \dfrac{2}{3}e^{2t} - te^{2t}$.
+
+**Thử nhanh:** $y(0) = \dfrac{5}{4} + \dfrac{5}{12} - \dfrac{2}{3} = 1$. $y'(0) = \dfrac{15}{4} - \dfrac{5}{12} - \dfrac{4}{3} - 1 = 1$.
+
+```python title="laplace.py"
+from sympy import symbols, exp, laplace_transform, inverse_laplace_transform, solve, apart, simplify
+
+t, s = symbols("t s", positive=True)
+Y = symbols("Y")
+
+# y'' - 2y' - 3y = 3t e^(2t),  y(0) = 1, y'(0) = 1
+y0, y1 = 1, 1
+F = laplace_transform(3 * t * exp(2 * t), t, s, noconds=True)
+pt = (s**2 * Y - s * y0 - y1) - 2 * (s * Y - y0) - 3 * Y - F
+Ys = apart(simplify(solve(pt, Y)[0]), s)
+print("L[3t e^(2t)] =", F)
+print("Y(s) =", Ys)
+y = simplify(inverse_laplace_transform(Ys, s, t))
+print("y(t) =", y.expand())
+print("thử lại:", simplify(y.diff(t, 2) - 2 * y.diff(t) - 3 * y - 3 * t * exp(2 * t)), y.subs(t, 0), y.diff(t).subs(t, 0))
+```
+```output
+L[3t e^(2t)] = 3/(s - 2)**2
+Y(s) = 5/(12*(s + 1)) - 2/(3*(s - 2)) - 1/(s - 2)**2 + 5/(4*(s - 3))
+y(t) = -t*exp(2*t) + 5*exp(3*t)/4 - 2*exp(2*t)/3 + 5*exp(-t)/12
+thử lại: 0 1 1
+```
+
+**▸ VÍ DỤ 3: HỆ PHƯƠNG TRÌNH**
+
+$x' = x - 5y$, $y' = x - 3y$, $x(0) = y(0) = 1$.
+
+- **Bước 1:** $(s - 1)X + 5Y = 1$, $-X + (s + 3)Y = 1$.
+- **Bước 2:** Định thức $(s - 1)(s + 3) + 5 = s^{2} + 2s + 2 = (s + 1)^{2} + 1$.
+- **Bước 3:** Quy tắc Cramer:
+
+$$
+X = \frac{(s + 3) - 5}{(s + 1)^{2} + 1} = \frac{(s + 1) - 3}{(s + 1)^{2} + 1}, \qquad Y = \frac{(s - 1) + 1}{(s + 1)^{2} + 1} = \frac{(s + 1) - 1}{(s + 1)^{2} + 1}
+$$
+
+- **Bước 4:** $x = e^{-t}(\cos t - 3\sin t)$, $y = e^{-t}(\cos t - \sin t)$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Dấu của điều kiện đầu: $-2y'$ thành $-2(sY - y(0)) = -2sY + 2y(0)$.
+- Ra kết quả thì thử lại $y(0)$ và $y'(0)$. Mất vài giây mà bắt được phần lớn lỗi.

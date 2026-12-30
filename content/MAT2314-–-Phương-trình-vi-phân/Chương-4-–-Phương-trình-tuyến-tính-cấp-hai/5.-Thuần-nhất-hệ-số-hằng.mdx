@@ -1,0 +1,51 @@
+---
+title: "5. Thuần nhất hệ số hằng"
+author: "Trần Đăng Quang Minh"
+description: "Phương trình đặc trưng, ba trường hợp nghiệm thực khác nhau, nghiệm kép, nghiệm phức và ví dụ có điều kiện đầu."
+---
+
+**▸ PHƯƠNG TRÌNH ĐẶC TRƯNG**
+
+$ay'' + by' + cy = 0$ với $a, b, c$ là hằng số, $a \ne 0$. Thử $y = e^{\lambda x}$:
+
+$$
+(a\lambda^{2} + b\lambda + c)e^{\lambda x} = 0 \iff a\lambda^{2} + b\lambda + c = 0
+$$
+
+<Formula title="Ba trường hợp">
+
+$$
+\begin{aligned}
+\Delta > 0:\quad & y = C_{1}e^{\lambda_{1}x} + C_{2}e^{\lambda_{2}x} \\
+\Delta = 0:\quad & y = (C_{1} + C_{2}x)e^{\lambda x} \\
+\Delta < 0:\quad & y = e^{\alpha x}(C_{1}\cos\beta x + C_{2}\sin\beta x), \quad \lambda = \alpha \pm i\beta
+\end{aligned}
+$$
+
+</Formula>
+
+![Dáng nghiệm trong ba trường hợp](/content/MAT2314/C4/ba-truong-hop.svg)
+
+**Vì sao nghiệm kép có thêm $x$:** $e^{\lambda_{2}x} - e^{\lambda_{1}x}$ chia cho $\lambda_{2} - \lambda_{1}$ vẫn là nghiệm. Cho $\lambda_{2} \to \lambda_{1}$ được $xe^{\lambda_{1}x}$.
+
+**Vì sao có cos và sin:** công thức Euler $e^{(\alpha + i\beta)x} = e^{\alpha x}(\cos\beta x + i\sin\beta x)$. Phần thực và phần ảo của nghiệm phức đều là nghiệm thực.
+
+**▸ VÍ DỤ**
+
+**1.** $y'' - 3y' + 2y = 0$. $\lambda = 1, 2$. $y = C_{1}e^{x} + C_{2}e^{2x}$.
+
+**2.** $y'' - 6y' + 9y = 0$. $\lambda = 3$ kép. $y = (C_{1} + C_{2}x)e^{3x}$.
+
+**3.** $y'' + 2y' + 5y = 0$, $y(0) = 1$, $y'(0) = 1$.
+
+- **Bước 1:** $\lambda^{2} + 2\lambda + 5 = 0$: $\lambda = -1 \pm 2i$.
+- **Bước 2:** $y = e^{-x}(C_{1}\cos 2x + C_{2}\sin 2x)$.
+- **Bước 3:** $y(0) = C_{1} = 1$.
+- **Bước 4:** $y'(0) = -C_{1} + 2C_{2} = 1$, $C_{2} = 1$.
+- $y = e^{-x}(\cos 2x + \sin 2x)$.
+
+**▸ ⚠️ LƯU Ý**
+
+- $\beta$ là phần ảo, **không** kèm $i$, và thường lấy dương.
+- $y'' + 4y = 0$ có $\lambda = \pm 2i$: $\alpha = 0$, $\beta = 2$. Viết $e^{2x}$ là sai.
+- Tính $y'(0)$ phải đạo hàm **tích** $e^{\alpha x}(\dots)$.

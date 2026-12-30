@@ -1,0 +1,78 @@
+---
+title: "2. Hệ số hằng cấp n"
+author: "Trần Đăng Quang Minh"
+description: "Nghiệm đặc trưng đơn, bội, phức và phức bội, quy tắc viết nghiệm tổng quát và năm ví dụ từ cấp ba tới cấp bốn."
+---
+
+**▸ QUY TẮC**
+
+$y^{(n)} + a_{1}y^{(n-1)} + \dots + a_{n}y = 0$. Đa thức đặc trưng $P(\lambda) = \lambda^{n} + a_{1}\lambda^{n-1} + \dots + a_{n}$.
+
+<Formula title="Mỗi nghiệm đặc trưng cho gì">
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghiệm của $P$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Các nghiệm độc lập</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\lambda$ thực, bội $m$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$e^{\lambda x}, xe^{\lambda x}, \dots, x^{m-1}e^{\lambda x}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\alpha \pm i\beta$, bội $m$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{j}e^{\alpha x}\cos\beta x,\ x^{j}e^{\alpha x}\sin\beta x$ với $j = 0, \dots, m - 1$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</Formula>
+
+Tổng số nghiệm luôn đúng bằng $n$.
+
+**▸ VÍ DỤ**
+
+**1.** $y''' - 2y'' - y' + 2y = 0$.
+
+- $P = \lambda^{3} - 2\lambda^{2} - \lambda + 2 = (\lambda - 1)(\lambda + 1)(\lambda - 2)$.
+- $y = C_{1}e^{x} + C_{2}e^{-x} + C_{3}e^{2x}$.
+
+**2.** $y''' - 3y'' + 3y' - y = 0$.
+
+- $P = (\lambda - 1)^{3}$, bội 3.
+- $y = (C_{1} + C_{2}x + C_{3}x^{2})e^{x}$.
+
+**3.** $y^{(4)} + 4y = 0$.
+
+- $\lambda^{4} + 4 = (\lambda^{2} + 2)^{2} - 4\lambda^{2} = (\lambda^{2} - 2\lambda + 2)(\lambda^{2} + 2\lambda + 2)$.
+- $\lambda = 1 \pm i$ và $-1 \pm i$.
+
+![Hai cặp nghiệm phức cho bốn hàm](/content/MAT2314/C5/bon-nghiem.svg)
+
+- $y = e^{x}(C_{1}\cos x + C_{2}\sin x) + e^{-x}(C_{3}\cos x + C_{4}\sin x)$.
+
+**4.** $y^{(4)} + 2y'' + y = 0$.
+
+- $P = (\lambda^{2} + 1)^{2}$: $\pm i$ bội 2.
+- $y = (C_{1} + C_{2}x)\cos x + (C_{3} + C_{4}x)\sin x$.
+
+**5.** $y''' + y' = 0$.
+
+- $\lambda(\lambda^{2} + 1) = 0$: $0, \pm i$. $y = C_{1} + C_{2}\cos x + C_{3}\sin x$.
+
+**▸ CÁCH PHÂN TÍCH ĐA THỨC**
+
+- **Bước 1:** Thử ước của hệ số tự do: $\pm 1, \pm 2, \dots$
+- **Bước 2:** Tìm được $\lambda_{0}$ thì chia cho $(\lambda - \lambda_{0})$ bằng sơ đồ Horner.
+- **Bước 3:** Lặp tới bậc 2.
+- Chỉ có bậc chẵn thì đặt $\mu = \lambda^{2}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- $\lambda = 0$ cho nghiệm $e^{0x} = 1$, không phải bỏ đi.
+- Đếm lại số hằng số: cấp 4 phải có đúng 4.

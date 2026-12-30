@@ -1,0 +1,64 @@
+---
+title: "10. Phương trình Lagrange và Clairaut"
+author: "Trần Đăng Quang Minh"
+description: "Phương trình y bằng x nhân phi của y phẩy cộng psi của y phẩy, lấy vi phân đưa về tuyến tính theo x, nghiệm kỳ dị là đường bao."
+---
+
+**▸ LAGRANGE**
+
+<Formula title="Phương trình Lagrange">
+
+$$
+y = x\,\varphi(y') + \psi(y')
+$$
+
+Đặt $p = y'$, lấy vi phân hai vế, thay $dy = p\,dx$:
+
+$$
+\big(\varphi(p) - p\big)\,dx + \big(x\varphi'(p) + \psi'(p)\big)\,dp = 0
+$$
+
+</Formula>
+
+Khi $\varphi(p) \ne p$: chia cho $(\varphi(p) - p)\,dp$, được phương trình **tuyến tính** của $x$ theo $p$. Khi $\varphi(p_{0}) = p_{0}$: $y = p_{0}x + \psi(p_{0})$ là nghiệm.
+
+**Ví dụ:** $y = 2xy' - y'^{2}$.
+
+- **Bước 1:** $y = 2xp - p^{2}$. Vi phân: $p\,dx = 2p\,dx + 2x\,dp - 2p\,dp$.
+- **Bước 2:** $p\,dx + (2x - 2p)\,dp = 0$. Với $p \ne 0$: $\dfrac{dx}{dp} + \dfrac{2}{p}x = 2$.
+- **Bước 3:** $\mu = p^{2}$: $(p^{2}x)' = 2p^{2}$, $x = \dfrac{2p}{3} + \dfrac{C}{p^{2}}$.
+- **Bước 4:** $y = 2xp - p^{2} = \dfrac{p^{2}}{3} + \dfrac{2C}{p}$.
+- **Bước 5:** $p = 0$: $y = 0$, là nghiệm.
+
+**▸ CLAIRAUT**
+
+Là Lagrange với $\varphi(p) = p$.
+
+<Formula title="Phương trình Clairaut">
+
+$$
+y = xy' + \psi(y')
+$$
+
+- Nghiệm tổng quát: $y = Cx + \psi(C)$, họ đường thẳng.
+- Nghiệm kỳ dị: $x = -\psi'(p)$, $y = xp + \psi(p)$, là **đường bao** của họ đó.
+
+</Formula>
+
+**Vì sao:** vi phân $y = xp + \psi(p)$: $p\,dx = p\,dx + (x + \psi'(p))\,dp$, nên $(x + \psi'(p))\,dp = 0$. Hoặc $dp = 0$, tức $p = C$. Hoặc $x = -\psi'(p)$.
+
+**Ví dụ:** $y = xy' - y'^{2}$.
+
+- **Bước 1:** Nghiệm tổng quát: $y = Cx - C^{2}$.
+- **Bước 2:** $\psi(p) = -p^{2}$, $x = 2p$, nên $p = \dfrac{x}{2}$.
+- **Bước 3:** $y = x \cdot \dfrac{x}{2} - \dfrac{x^{2}}{4} = \dfrac{x^{2}}{4}$.
+
+![Parabol tiếp xúc với mọi đường thẳng của họ](/content/MAT2314/C2/clairaut.svg)
+
+Tại mỗi điểm của parabol có hai nghiệm đi qua: parabol và một tiếp tuyến. Tính **duy nhất** bị mất ở đó.
+
+**▸ ⚠️ LƯU Ý**
+
+- Clairaut: chỉ cần **thay** $y'$ bằng $C$. Không cần giải.
+- Đừng quên nghiệm kỳ dị, thường được tính điểm riêng.
+- Khi vi phân $x\varphi(p)$ phải ra **hai** hạng tử: $\varphi(p)\,dx + x\varphi'(p)\,dp$.

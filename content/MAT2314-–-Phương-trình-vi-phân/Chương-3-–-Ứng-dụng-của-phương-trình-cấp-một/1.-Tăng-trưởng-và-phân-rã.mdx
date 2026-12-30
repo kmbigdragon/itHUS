@@ -1,0 +1,57 @@
+---
+title: "1. Tăng trưởng và phân rã"
+author: "Trần Đăng Quang Minh"
+description: "Mô hình mũ, chu kỳ bán rã, xác định tuổi bằng carbon 14, mô hình logistic có sức chứa và cách giải từng bước."
+---
+
+**▸ MÔ HÌNH MŨ**
+
+Tốc độ thay đổi **tỉ lệ với** lượng đang có:
+
+<Formula title="Tăng trưởng và phân rã mũ">
+
+$$
+P' = kP \quad \Longrightarrow \quad P(t) = P_{0}e^{kt}
+$$
+
+$k > 0$: tăng. $k < 0$: phân rã.
+
+</Formula>
+
+**Chu kỳ bán rã** (thời gian còn một nửa): $T = \dfrac{\ln 2}{|k|}$. **Thời gian gấp đôi** cũng tính y như vậy với $k > 0$.
+
+**Ví dụ:** carbon 14 có chu kỳ bán rã 5730 năm. Mẫu gỗ còn 30% lượng ban đầu. Tuổi của mẫu?
+
+- **Bước 1:** $k = -\dfrac{\ln 2}{5730} \approx -0.000121$.
+- **Bước 2:** $0.3 = e^{kt}$, nên $t = \dfrac{\ln 0.3}{k} = 5730 \cdot \dfrac{\ln(1/0.3)}{\ln 2}$.
+- **Bước 3:** $t \approx 9950$ năm.
+
+**▸ MÔ HÌNH LOGISTIC**
+
+Thức ăn có hạn thì số lượng không tăng mãi. $K$ là **sức chứa**.
+
+<Formula title="Phương trình logistic">
+
+$$
+P' = rP\left(1 - \frac{P}{K}\right) \quad \Longrightarrow \quad P(t) = \frac{K}{1 + Ae^{-rt}}, \qquad A = \frac{K - P_{0}}{P_{0}}
+$$
+
+</Formula>
+
+**Giải:**
+
+- **Bước 1:** Tách biến: $\dfrac{dP}{P(1 - P/K)} = r\,dt$.
+- **Bước 2:** Phân tích: $\dfrac{1}{P(1 - P/K)} = \dfrac{1}{P} + \dfrac{1}{K - P}$.
+- **Bước 3:** $\ln\left|\dfrac{P}{K - P}\right| = rt + C$, rút $P$.
+- **Bước 4:** Hai nghiệm hằng: $P = 0$ và $P = K$.
+
+![Ba kiểu đường cong với r = 0,6 và K = 1000](/content/MAT2314/C3/logistic.svg)
+
+**Tăng nhanh nhất** khi $P = K/2$: $P'$ là hàm bậc hai của $P$, lớn nhất ở giữa hai nghiệm 0 và $K$.
+
+Với $K = 1000$, $P_{0} = 100$, $r = 0.6$: $A = 9$, đạt 500 khi $9e^{-0.6t} = 1$, $t = \dfrac{\ln 9}{0.6} \approx 3.66$ năm.
+
+**▸ ⚠️ LƯU Ý**
+
+- Đơn vị của $k$ là 1/thời gian. $t$ tính bằng năm thì $k$ cũng theo năm.
+- $P_{0} > K$ thì $A < 0$, công thức vẫn đúng, $P$ **giảm** về $K$.
