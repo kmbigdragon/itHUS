@@ -1,0 +1,51 @@
+---
+title: "10. Năng lượng và tính duy nhất của sóng"
+author: "Trần Đăng Quang Minh"
+description: "Động năng cộng thế năng không đổi, dùng tích phân năng lượng chứng minh bài toán có nhiều nhất một nghiệm."
+---
+
+**▸ TÍCH PHÂN NĂNG LƯỢNG**
+
+<Formula title="Năng lượng của dây">
+
+$$
+E(t) = \frac{1}{2}\int_{0}^{L}\left(u_{t}^{2} + c^{2}u_{x}^{2}\right)dx
+$$
+
+Hai đầu cố định hoặc tự do, không có nguồn: $E(t) = E(0)$.
+
+</Formula>
+
+**Chứng minh:**
+
+- **Bước 1:** $E' = \displaystyle\int_{0}^{L}(u_{t}u_{tt} + c^{2}u_{x}u_{xt})dx$.
+- **Bước 2:** Thay $u_{tt} = c^{2}u_{xx}$: $E' = c^{2}\displaystyle\int_{0}^{L}(u_{t}u_{xx} + u_{x}u_{xt})dx = c^{2}\int_{0}^{L}(u_{t}u_{x})_{x}dx$.
+- **Bước 3:** $E' = c^{2}\left[u_{t}u_{x}\right]_{x=0}^{x=L}$.
+- **Bước 4:** Đầu cố định: $u = 0$ với mọi $t$ nên $u_{t} = 0$. Đầu tự do: $u_{x} = 0$. Cả hai trường hợp $E' = 0$.
+
+![Động năng và thế năng đổi qua lại, tổng giữ nguyên](/content/MAT3365/C5/nang-luong.svg)
+
+**▸ CHỨNG MINH DUY NHẤT**
+
+Đề hay hỏi: "chứng minh bài toán có nhiều nhất một nghiệm".
+
+- **Bước 1:** Giả sử có hai nghiệm $u_{1}, u_{2}$. Đặt $w = u_{1} - u_{2}$.
+- **Bước 2:** $w$ thỏa phương trình **thuần nhất**, biên bằng 0, dữ kiện đầu bằng 0.
+- **Bước 3:** $E_{w}(0) = 0$ và $E_{w}(t) = E_{w}(0)$, nên $E_{w}(t) = 0$.
+- **Bước 4:** Tích phân của hàm không âm, liên tục bằng 0 nên $w_{t} = w_{x} = 0$. $w$ là hằng số.
+- **Bước 5:** $w(x, 0) = 0$ nên $w = 0$. Vậy $u_{1} = u_{2}$.
+
+**▸ CÓ MA SÁT**
+
+$u_{tt} + ku_{t} = c^{2}u_{xx}$, $k > 0$: làm tương tự được
+
+$$
+E'(t) = -k\int_{0}^{L}u_{t}^{2}\,dx \le 0
+$$
+
+Năng lượng giảm. Vẫn đủ để chứng minh duy nhất, vì $0 \le E_{w}(t) \le E_{w}(0) = 0$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Phải lập hiệu hai nghiệm trước. Nguồn và biên khác 0 đều triệt tiêu khi trừ.
+- Kết thúc phải dùng $w(x, 0) = 0$. Chỉ có $w_{t} = w_{x} = 0$ mới suy ra $w$ là hằng số.

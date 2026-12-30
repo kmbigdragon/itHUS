@@ -1,0 +1,47 @@
+---
+title: "10. Bài tập Laplace và Poisson"
+author: "Trần Đăng Quang Minh"
+description: "Tám bài trong chữ nhật, hình tròn, miền ngoài, hình quạt và bài Neumann có điều kiện tương thích."
+---
+
+**▸ ĐỀ BÀI**
+
+- **Bài 1:** $\Delta u = 0$ khi $r < 3$, $u = 2 + \sin\theta$ khi $r = 3$. Tìm $u$ ở tâm, giá trị lớn nhất, nhỏ nhất, rồi tìm $u$.
+- **Bài 2:** $\Delta u = 0$ khi $0 < x < \pi$, $0 < y < 1$; $u(x, 0) = \sin x$, ba cạnh kia bằng 0.
+- **Bài 3:** $\Delta u = 0$ khi $r < 2$, $\partial_{\nu}u = xy + C$ khi $r = 2$.
+- **Bài 4:** $\Delta u = 1$ khi $-\pi < x, y < \pi$; $u_{x} = 0$ khi $x = \pm\pi$; $u_{y}(x, -\pi) = x$, $u_{y}(x, \pi) = C$.
+- **Bài 5:** $\Delta u = 0$ khi $r > 1$, $u = y^{2}$ khi $r = 1$, $u$ bị chặn.
+- **Bài 6:** $\Delta u = 0$ khi $1 < r < 2$, $0 < \theta < \dfrac{\pi}{2}$; $u = 0$ trên hai cạnh thẳng và khi $r = 1$; $u = \sin 2\theta$ khi $r = 2$.
+- **Bài 7:** $\Delta u = xy$ khi $r < 1$, $u = 0$ khi $r = 1$.
+- **Bài 8:** Tìm mọi hàm điều hòa chỉ phụ thuộc $r$ trong mặt phẳng và trong không gian.
+
+**▸ LỜI GIẢI**
+
+**Bài 1.** Tâm: 2. Lớn nhất 3, nhỏ nhất 1 (trên biên). $u = 2 + \dfrac{r}{3}\sin\theta = 2 + \dfrac{y}{3}$.
+
+**Bài 2.** $u = \dfrac{\sinh(1 - y)}{\sinh 1}\sin x$.
+
+**Bài 3.** Trên $r = 2$: $xy = 4\sin\theta\cos\theta = 2\sin 2\theta$, tích phân bằng 0 nên $C = 0$. $u = a_{0} + cr^{2}\sin 2\theta$, $u_{r}(2) = 4c\sin 2\theta$, $c = \dfrac{1}{2}$. $u = a_{0} + xy$.
+
+**Bài 4.** Tương thích: $4\pi^{2} = \displaystyle\int_{-\pi}^{\pi}C\,dx - \int_{-\pi}^{\pi}x\,dx = 2\pi C$, $C = 2\pi$.
+
+- $p = \dfrac{y^{2}}{2}$. $w = u - p$: $\Delta w = 0$, $w_{y}(x, -\pi) = x + \pi$, $w_{y}(x, \pi) = \pi$.
+- $w = a_{0} + b_{0}y + \displaystyle\sum B_{k}\cosh\frac{k(\pi - y)}{2}\cos\frac{k(x + \pi)}{2}$. $b_{0} = \pi$.
+- $x + \pi = \pi + \displaystyle\sum\frac{4((-1)^{k} - 1)}{\pi k^{2}}\cos\frac{k(x + \pi)}{2}$, $-\dfrac{k}{2}\sinh(k\pi)B_{k} = \dfrac{4((-1)^{k} - 1)}{\pi k^{2}}$.
+
+$$
+u = a_{0} + \pi y + \frac{y^{2}}{2} + \frac{16}{\pi}\sum_{k = 1, 3, \dots}\frac{\cosh\frac{k(\pi - y)}{2}}{k^{3}\sinh k\pi}\cos\frac{k(x + \pi)}{2}
+$$
+
+**Bài 5.** $y^{2} = \sin^{2}\theta = \dfrac{1 - \cos 2\theta}{2}$. $u = \dfrac{1}{2} - \dfrac{\cos 2\theta}{2r^{2}} = \dfrac{1}{2} - \dfrac{x^{2} - y^{2}}{2(x^{2} + y^{2})^{2}}$.
+
+**Bài 6.** $u = c(r^{2} - r^{-2})\sin 2\theta$, $c\left(4 - \dfrac{1}{4}\right) = 1$, $c = \dfrac{4}{15}$. $u = \dfrac{4}{15}\left(r^{2} - \dfrac{1}{r^{2}}\right)\sin 2\theta$.
+
+**Bài 7.** $xy = \dfrac{r^{2}\sin 2\theta}{2}$. $p = \dfrac{r^{4}\sin 2\theta}{2(16 - 4)} = \dfrac{r^{4}\sin 2\theta}{24}$. $u = \dfrac{(r^{4} - r^{2})\sin 2\theta}{24} = \dfrac{xy(x^{2} + y^{2} - 1)}{12}$.
+
+**Bài 8.** Mặt phẳng: $R'' + \dfrac{R'}{r} = 0$, $(rR')' = 0$, $R = A + B\ln r$. Không gian: $R'' + \dfrac{2R'}{r} = 0$, $(r^{2}R')' = 0$, $R = A + \dfrac{B}{r}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Bài 4: hệ số của chuỗi mang dấu **cộng**. Tự thử: tại $y = -\pi$, $w_{y}$ phải ra $x + \pi$.
+- Bài 1: hỏi giá trị ở tâm hay lớn nhất thì không cần giải.

@@ -1,0 +1,56 @@
+---
+title: "2. Đường đặc trưng"
+author: "Trần Đăng Quang Minh"
+description: "Cách tìm đường đặc trưng của phương trình tuyến tính thuần nhất và viết nghiệm tổng quát, ba ví dụ có hình."
+---
+
+**▸ Ý TƯỞNG**
+
+$a(x, y)u_{x} + b(x, y)u_{y} = 0$ nói rằng: đạo hàm của $u$ theo hướng $(a, b)$ bằng 0. Đi theo hướng $(a, b)$ thì $u$ không đổi.
+
+<Formula title="Đường đặc trưng">
+
+$$
+\frac{dx}{a(x, y)} = \frac{dy}{b(x, y)}
+$$
+
+Giải ra $\varphi(x, y) = C$. Nghiệm tổng quát là $u = f(\varphi(x, y))$ với $f$ là hàm khả vi tùy ý.
+
+</Formula>
+
+**▸ CÁC BƯỚC**
+
+- **Bước 1:** Đọc $a$, $b$. Viết $\dfrac{dy}{dx} = \dfrac{b}{a}$ (hoặc $\dfrac{dx}{dy} = \dfrac{a}{b}$ khi $a$ có thể bằng 0).
+- **Bước 2:** Giải phương trình vi phân, đưa về dạng $\varphi(x, y) = C$.
+- **Bước 3:** Viết $u = f(\varphi)$.
+- **Bước 4:** Thử lại.
+
+**▸ BA VÍ DỤ**
+
+![Đường thẳng, đường mũ, đường tròn](/content/MAT3365/C2/dac-trung.svg)
+
+**1.** $2u_{x} + 3u_{y} = 0$.
+
+- $\dfrac{dy}{dx} = \dfrac{3}{2}$, $3x - 2y = C$.
+- $u = f(3x - 2y)$. Thử: $2\cdot 3f' + 3\cdot(-2)f' = 0$.
+
+**2.** $u_{x} + yu_{y} = 0$.
+
+- $\dfrac{dy}{dx} = y$, $y = Ce^{x}$, $ye^{-x} = C$.
+- $u = f(ye^{-x})$. Thử: $-ye^{-x}f' + y\cdot e^{-x}f' = 0$.
+
+**3.** $yu_{x} - xu_{y} = 0$.
+
+- $\dfrac{dy}{dx} = -\dfrac{x}{y}$, $x^{2} + y^{2} = C$.
+- $u = f(x^{2} + y^{2})$: hàm chỉ phụ thuộc khoảng cách tới gốc.
+
+**▸ TÌM NGHIỆM CỤ THỂ**
+
+Ví dụ 2 với $u(0, y) = y^{3}$: thay $x = 0$ được $f(y) = y^{3}$. Vậy $u = (ye^{-x})^{3} = y^{3}e^{-3x}$.
+
+Ví dụ 3 với $u(x, 0) = e^{x}$: thay $y = 0$ được $f(x^{2}) = e^{x}$ với **mọi** $x$. Tại $x = 1$ và $x = -1$ vế trái bằng nhau, vế phải khác nhau: **vô nghiệm**. Đường tròn cắt trục $Ox$ hai lần nên hai dữ kiện mâu thuẫn.
+
+**▸ ⚠️ LƯU Ý**
+
+- $\varphi$ không duy nhất: $3x - 2y$ và $6x - 4y$ đều được, vì $f$ tùy ý.
+- Nếu chọn hướng $(a, b)$ thì hệ số góc là $\dfrac{b}{a}$, không phải $\dfrac{a}{b}$.

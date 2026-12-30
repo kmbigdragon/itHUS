@@ -1,0 +1,59 @@
+---
+title: "6. Sóng giãn gặp sốc"
+author: "Trần Đăng Quang Minh"
+description: "Dữ kiện là một khối hữu hạn, sóng giãn đuổi kịp sốc rồi làm sốc yếu dần, tìm đường sốc bằng phương trình vi phân."
+---
+
+**▸ BÀI TOÁN**
+
+Burgers, $u(x, 0) = 1$ khi $0 < x < 1$, ngoài ra bằng 0.
+
+- Tại $x = 0$: từ 0 lên 1, đặc trưng xòe: **sóng giãn** $u = \dfrac{x}{t}$, $0 < x < t$.
+- Tại $x = 1$: từ 1 xuống 0, đặc trưng chụm: **sốc** $\sigma = 1 + \dfrac{t}{2}$.
+
+![Sau lúc gặp nhau, sốc chậm dần và thấp dần](/content/MAT3365/C3/gap-nhau.svg)
+
+**▸ GIAI ĐOẠN 1**
+
+Mép phải của quạt là $x = t$, vận tốc 1. Sốc có vận tốc $\dfrac{1}{2}$. Gặp nhau khi $t = 1 + \dfrac{t}{2}$: $t = 2$, $x = 2$.
+
+Với $0 \le t \le 2$, ngoài hai khoảng dưới đây $u = 0$:
+
+$$
+u = \begin{cases} x/t, & 0 < x < t \\ 1, & t < x < 1 + t/2 \end{cases}
+$$
+
+**▸ GIAI ĐOẠN 2**
+
+$t > 2$: ngay bên trái sốc không còn là 1 mà là $\dfrac{\sigma}{t}$.
+
+- **Bước 1:** Rankine Hugoniot: $\sigma' = \dfrac{1}{2}\left(\dfrac{\sigma}{t} + 0\right) = \dfrac{\sigma}{2t}$.
+- **Bước 2:** $\dfrac{d\sigma}{\sigma} = \dfrac{dt}{2t}$, $\sigma = C\sqrt{t}$.
+- **Bước 3:** $\sigma(2) = 2$: $C = \sqrt{2}$, $\sigma = \sqrt{2t}$.
+
+Với $t > 2$, ngoài khoảng dưới đây $u = 0$:
+
+$$
+u = \frac{x}{t}, \qquad 0 < x < \sqrt{2t}
+$$
+
+**▸ KIỂM TRA BẰNG BẢO TOÀN**
+
+Tổng lượng $\displaystyle\int u\,dx$ lúc đầu bằng 1. Lúc $t > 2$: $\displaystyle\int_{0}^{\sqrt{2t}}\dfrac{x}{t}dx = \dfrac{2t}{2t} = 1$. Đúng.
+
+Có thể dùng luôn điều này để tìm $\sigma$, khỏi giải phương trình vi phân: $\dfrac{\sigma^{2}}{2t} = 1$.
+
+Độ cao của sốc $\dfrac{\sqrt{2t}}{t} = \sqrt{\dfrac{2}{t}} \to 0$: sốc tắt dần.
+
+**▸ HAI SỐC NHẬP LÀM MỘT**
+
+$u(x, 0) = 2$ khi $x < 0$; $1$ khi $0 < x < 1$; $0$ khi $x > 1$.
+
+- Sốc trái: vận tốc $\dfrac{3}{2}$, $x = \dfrac{3t}{2}$. Sốc phải: vận tốc $\dfrac{1}{2}$, $x = 1 + \dfrac{t}{2}$.
+- Gặp nhau: $\dfrac{3t}{2} = 1 + \dfrac{t}{2}$, $t = 1$, $x = \dfrac{3}{2}$.
+- Sau đó một sốc từ 2 xuống 0, vận tốc 1: $x = \dfrac{3}{2} + (t - 1) = t + \dfrac{1}{2}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Sau khi quạt chạm sốc, vận tốc sốc **thay đổi**, đường sốc cong. Kéo dài đường thẳng cũ là sai.
+- Giai đoạn 2 phải lấy điều kiện đầu ở lúc gặp nhau, không phải lúc $t = 0$.

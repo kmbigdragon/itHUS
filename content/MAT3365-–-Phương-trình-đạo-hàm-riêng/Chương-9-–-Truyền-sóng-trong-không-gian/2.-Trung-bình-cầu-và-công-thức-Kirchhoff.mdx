@@ -1,0 +1,80 @@
+---
+title: "2. Trung bình cầu và công thức Kirchhoff"
+author: "Trần Đăng Quang Minh"
+description: "Lấy trung bình trên mặt cầu để đưa về một chiều, công thức nghiệm và ví dụ với dữ kiện đa thức."
+---
+
+**▸ TRUNG BÌNH CẦU**
+
+Cố định điểm $P$. Gọi $M(r, t)$ là trung bình của $u(\cdot, t)$ trên mặt cầu tâm $P$ bán kính $r$:
+
+$$
+M(r, t) = \frac{1}{4\pi r^{2}}\iint_{|X - P| = r}u(X, t)\,dS
+$$
+
+- **Bước 1:** Lấy trung bình hai vế của phương trình: $M_{tt} = c^{2}\left(M_{rr} + \dfrac{2}{r}M_{r}\right)$. Đây đúng là trường hợp đối xứng cầu.
+- **Bước 2:** $rM$ thỏa phương trình sóng một chiều. Dùng công thức ở bài trước.
+- **Bước 3:** Cho $r \to 0$, $M(0, t) = u(P, t)$.
+
+<Formula title="Công thức Kirchhoff">
+
+$$
+u(P, t) = \frac{\partial}{\partial t}\left[\frac{1}{4\pi c^{2}t}\iint_{|X - P| = ct}\varphi\,dS\right] + \frac{1}{4\pi c^{2}t}\iint_{|X - P| = ct}\psi\,dS
+$$
+
+Viết gọn: $u = \dfrac{\partial}{\partial t}\left(t\,\overline{\varphi}\right) + t\,\overline{\psi}$, trong đó gạch ngang là trung bình trên mặt cầu bán kính $ct$.
+
+</Formula>
+
+![Chỉ phần mặt cầu nằm trong vùng có dữ kiện là đóng góp](/content/MAT3365/C9/kirchhoff.svg)
+
+**▸ TRUNG BÌNH CỦA ĐA THỨC**
+
+Trên mặt cầu tâm $P = (x, y, z)$ bán kính $R$:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hàm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trung bình</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$, $x$, $xy$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$, $x$, $xy$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{2} + \dfrac{R^{2}}{3}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{2} + y^{2} + z^{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{2} + y^{2} + z^{2} + R^{2}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hàm điều hòa bất kỳ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chính nó</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Lý do dòng hai: đặt điểm trên mặt cầu là $x + \xi$. $\xi$ có trung bình 0, còn $\xi^{2}, \eta^{2}, \zeta^{2}$ có trung bình bằng nhau và tổng là $R^{2}$.
+
+**▸ VÍ DỤ**
+
+$u_{tt} = 4\Delta u$, $\varphi = x^{2} + y^{2}$, $\psi = z^{2} + xy$.
+
+- $R = 2t$. $\overline{\varphi} = x^{2} + y^{2} + \dfrac{8t^{2}}{3}$, $\overline{\psi} = z^{2} + \dfrac{4t^{2}}{3} + xy$.
+- $\dfrac{\partial}{\partial t}(t\overline{\varphi}) = x^{2} + y^{2} + 8t^{2}$.
+- $u = x^{2} + y^{2} + 8t^{2} + t(z^{2} + xy) + \dfrac{4t^{3}}{3}$.
+
+Thử: $u_{tt} = 16 + 8t$, $4\Delta u = 4(4 + 2t)$. Đúng.
+
+**▸ ⚠️ LƯU Ý**
+
+- Tích phân trên **mặt** cầu, không phải trong khối cầu.
+- Hệ số là $\dfrac{1}{4\pi c^{2}t}$, không phải $\dfrac{1}{4\pi c^{2}t^{2}}$. Trung bình có $t^{2}$, nhân thêm $t$ còn $t$.
+- Phần $\varphi$ phải tính tích phân **trước** rồi mới đạo hàm theo $t$.

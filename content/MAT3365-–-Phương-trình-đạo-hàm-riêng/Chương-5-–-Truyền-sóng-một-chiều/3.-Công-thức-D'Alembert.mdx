@@ -1,0 +1,83 @@
+---
+title: "3. Công thức D'Alembert"
+author: "Trần Đăng Quang Minh"
+description: "Công thức nghiệm trên cả trục với vị trí đầu và vận tốc đầu bất kỳ, xác định sóng tiến sóng lùi từ hai dữ kiện."
+---
+
+**▸ CHỨNG MINH**
+
+$u = F(x - ct) + G(x + ct)$, $u(x, 0) = f$, $u_{t}(x, 0) = g$.
+
+- **Bước 1:** $F + G = f$ và $-cF' + cG' = g$.
+- **Bước 2:** Tích phân: $-F + G = \dfrac{1}{c}\displaystyle\int_{0}^{x}g(s)ds + C$.
+- **Bước 3:** Giải:
+
+$$
+F(x) = \frac{f(x)}{2} - \frac{1}{2c}\int_{0}^{x}g(s)\,ds, \qquad G(x) = \frac{f(x)}{2} + \frac{1}{2c}\int_{0}^{x}g(s)\,ds
+$$
+
+(hằng số $C$ triệt tiêu khi cộng, nên bỏ).
+
+<Formula title="D'Alembert">
+
+$$
+u(x, t) = \frac{f(x - ct) + f(x + ct)}{2} + \frac{1}{2c}\int_{x - ct}^{x + ct}g(s)\,ds
+$$
+
+</Formula>
+
+**▸ VÍ DỤ 1**
+
+$u_{tt} = 4u_{xx}$, $u(x, 0) = \sin x$, $u_{t}(x, 0) = \cos x$.
+
+- $c = 2$. $\dfrac{\sin(x - 2t) + \sin(x + 2t)}{2} = \sin x\cos 2t$.
+- $\dfrac{1}{4}\left[\sin(x + 2t) - \sin(x - 2t)\right] = \dfrac{1}{2}\cos x\sin 2t$.
+- $u = \sin x\cos 2t + \dfrac{1}{2}\cos x\sin 2t$.
+
+**▸ VÍ DỤ 2: GÕ DÂY**
+
+$c = 1$, $f = 0$, $g = 1$ trên $(-1, 1)$, ngoài ra 0. $u(x, t) = \dfrac{1}{2}\cdot$ (độ dài phần chung của $(x - t, x + t)$ và $(-1, 1)$).
+
+![Sóng tiến và sóng lùi không về 0 ở xa, nhưng tổng thì có](/content/MAT3365/C5/van-toc.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Vùng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$u$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\lvert x\rvert + t < 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$t$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\lvert x\rvert < t - 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\lvert t - 1\rvert < \lvert x\rvert < t + 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{1 + t - \lvert x\rvert}{2}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\lvert x\rvert > t + 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Sau khi sóng đi qua, dây **ở lại** độ cao $\dfrac{1}{2c}\displaystyle\int g = 1$, không trở về 0.
+
+**▸ KHÔNG CẦN $f$ TRƠN**
+
+Công thức vẫn dùng được khi $f$ gãy hoặc nhảy. Khi đó $u$ gọi là **nghiệm suy rộng**: không có đủ đạo hàm trên vài đường đặc trưng.
+
+Muốn $u$ có đủ đạo hàm cấp hai liên tục: $f$ khả vi liên tục cấp 2, $g$ khả vi liên tục cấp 1.
+
+**▸ ⚠️ LƯU Ý**
+
+- Hệ số trước tích phân là $\dfrac{1}{2c}$. Quên $c$ là lỗi phổ biến nhất.
+- Đề cho $u_{tt} = 4u_{xx}$ thì $c = 2$, không phải $4$.

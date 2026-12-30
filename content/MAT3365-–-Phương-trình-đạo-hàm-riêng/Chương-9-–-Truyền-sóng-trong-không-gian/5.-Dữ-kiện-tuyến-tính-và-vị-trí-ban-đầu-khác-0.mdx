@@ -1,0 +1,70 @@
+---
+title: "5. Dữ kiện tuyến tính và vị trí ban đầu khác 0"
+author: "Trần Đăng Quang Minh"
+description: "Dùng trọng tâm chỏm cầu khi vận tốc đầu là hàm bậc nhất, đạo hàm theo thời gian khi vị trí đầu khác 0."
+---
+
+**▸ HÀM BẬC NHẤT: DÙNG TRỌNG TÂM**
+
+<Formula title="Tích phân hàm bậc nhất trên mặt">
+
+Nếu $\psi = \alpha x + \beta y + \gamma z + \delta$ trên phần mặt $\Sigma$ có diện tích $S$ và trọng tâm $G$ thì
+
+$$
+\iint_{\Sigma}\psi\,dS = S\cdot\psi(G)
+$$
+
+Trọng tâm chỏm cầu cao $h$ nằm trên trục, cách tâm mặt cầu $R - \dfrac{h}{2}$.
+
+</Formula>
+
+Lý do: trên mặt cầu, hai lát cùng bề dày theo trục có diện tích bằng nhau, nên trọng tâm ở **giữa** đỉnh chỏm và mặt đáy.
+
+**▸ VÍ DỤ 1**
+
+$u_{tt} = \Delta u$, $\varphi = 0$, $\psi = x$ trong hình cầu $B$ tâm $O$ bán kính 1, $0$ ngoài. Tính $u$ tại $P = (3, 0, 0)$.
+
+- $R = t$, $d = 3$. $h = \dfrac{1 - (t - 3)^{2}}{6}$ khi $2 < t < 4$.
+- $S = 2\pi th$, $\dfrac{S}{4\pi t} = \dfrac{h}{2}$.
+- Chỏm hướng từ $P$ về $O$, trọng tâm có hoành độ $x_{G} = 3 - \left(t - \dfrac{h}{2}\right) = 3 - t + \dfrac{h}{2}$.
+- $u = \dfrac{h}{2}\left(3 - t + \dfrac{h}{2}\right)$.
+
+Tại $t = 3$: $h = \dfrac{1}{6}$, $u = \dfrac{1}{144}$. Lúc đầu mặt cầu quét nửa bên phải nên $u > 0$, lúc sau $u < 0$.
+
+**▸ VÍ DỤ 2: NỬA KHÔNG GIAN**
+
+$\psi = z$ khi $z > 0$, $0$ khi $z < 0$, $P = (0, 0, -\ell)$. Dữ kiện chỉ phụ thuộc $z$ nên dùng ngay một chiều:
+
+$$
+u = \frac{1}{2c}\int_{0}^{ct - \ell}z\,dz = \frac{(ct - \ell)^{2}}{4c} \quad \text{ khi } ct > \ell
+$$
+
+Kiểm bằng trọng tâm: $h = ct - \ell$, $z_{G} = \dfrac{h}{2}$, $\dfrac{S}{4\pi c^{2}t} = \dfrac{h}{2c}$, nhân lại được $\dfrac{h^{2}}{4c}$. Khớp.
+
+**▸ VỊ TRÍ BAN ĐẦU KHÁC 0**
+
+- **Bước 1:** Tính $I(t) = \dfrac{1}{4\pi c^{2}t}\displaystyle\iint\varphi\,dS$ như thể $\varphi$ là vận tốc đầu.
+- **Bước 2:** Đạo hàm: $u = I'(t)$.
+
+**Ví dụ 3:** $\varphi = 1$ trong hình cầu bán kính $a$, $P$ cách tâm $d > a$:
+
+$$
+I = \frac{a^{2} - (ct - d)^{2}}{4cd}, \qquad u = I' = \frac{d - ct}{2d} \quad \text{ khi } |ct - d| < a
+$$
+
+**▸ DẠNG KHÔNG CÒN ĐẠO HÀM THEO T**
+
+<Formula title="Công thức Kirchhoff, dạng khai triển">
+
+$$
+u(P, t) = \frac{1}{4\pi c^{2}t^{2}}\iint_{|X - P| = ct}\left[\varphi(X) + \nabla\varphi(X)\cdot(X - P) + t\psi(X)\right]dS
+$$
+
+</Formula>
+
+Dùng khi $\varphi$ trơn. Trong công thức có $\nabla\varphi$, nên nghiệm có thể **kém trơn hơn** dữ kiện một bậc. Điều này không xảy ra trong một chiều.
+
+**▸ ⚠️ LƯU Ý**
+
+- Trọng tâm của **mặt** chỏm, không phải của khối chỏm.
+- $\varphi$ gián đoạn thì không dùng được dạng khai triển. Phải tính $I(t)$ rồi đạo hàm.

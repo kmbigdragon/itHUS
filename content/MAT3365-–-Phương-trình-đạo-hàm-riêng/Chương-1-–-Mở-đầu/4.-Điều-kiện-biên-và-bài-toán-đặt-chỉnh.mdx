@@ -1,0 +1,126 @@
+---
+title: "4. Điều kiện biên và bài toán đặt chỉnh"
+author: "Trần Đăng Quang Minh"
+description: "Các loại điều kiện ban đầu và điều kiện biên, ý nghĩa vật lý của chúng, thế nào là bài toán đặt chỉnh và ví dụ Hadamard."
+---
+
+**▸ CẦN THÊM ĐIỀU KIỆN GÌ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phương trình</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Điều kiện ban đầu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Điều kiện biên</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sóng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vị trí $u(x, 0)$ **và** vận tốc $u_{t}(x, 0)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tại mọi đầu dây</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Nhiệt</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u(x, 0)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tại mọi đầu thanh</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Laplace</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trên toàn bộ biên</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Có bao nhiêu đạo hàm theo $t$ thì cần bấy nhiêu điều kiện ban đầu.
+
+**▸ BA LOẠI ĐIỀU KIỆN BIÊN**
+
+![Ba cách đối xử với đầu dây](/content/MAT3365/C1/dieu-kien-bien.svg)
+
+<Formula title="Dirichlet, Neumann, Robin">
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tên</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cho biết</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Với dây</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Với thanh nóng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dirichlet</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đầu dây cố định</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giữ nhiệt độ cho trước</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Neumann</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\partial_{\nu}u$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đầu dây tự do</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cách nhiệt (nếu bằng 0)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Robin</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\partial_{\nu}u + ku$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">buộc lò xo</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trao đổi nhiệt với bên ngoài</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</Formula>
+
+$\nu$ là pháp tuyến **ngoài**. Trên đoạn $(0, L)$: tại $x = L$, $\partial_{\nu}u = u_{x}$; tại $x = 0$, $\partial_{\nu}u = -u_{x}$.
+
+**▸ BÀI TOÁN ĐẶT CHỈNH**
+
+Theo Hadamard, bài toán **đặt chỉnh** khi đủ ba điều:
+
+- Có nghiệm.
+- Chỉ có một nghiệm.
+- Dữ kiện thay đổi ít thì nghiệm thay đổi ít.
+
+**▸ VÍ DỤ HADAMARD**
+
+Laplace với dữ kiện kiểu Cauchy: $u_{xx} + u_{yy} = 0$, $u(x, 0) = 0$, $u_{y}(x, 0) = \dfrac{\sin nx}{n}$.
+
+- Nghiệm: $u = \dfrac{\sin nx\,\sinh ny}{n^{2}}$. Kiểm tra: $u_{xx} = -n^{2}u$, $u_{yy} = n^{2}u$, $u_{y}(x, 0) = \dfrac{\sin nx}{n}$.
+- Khi $n \to \infty$, dữ kiện tiến về 0. Nhưng tại $y = 1$, $\dfrac{\sinh n}{n^{2}} \to \infty$.
+
+Sai số rất nhỏ ở dữ kiện làm nghiệm sai rất lớn. Vì vậy với Laplace phải cho dữ kiện trên **toàn bộ biên**, không cho hai điều kiện trên một cạnh.
+
+**▸ VIẾT BÀI TOÁN TỪ LỜI VĂN**
+
+"Thanh dài $\pi$, hệ số dẫn nhiệt 2, hai đầu cách nhiệt, nhiệt độ đầu $\sin x$":
+
+$$
+\begin{cases}
+u_{t} = 2u_{xx}, & 0 < x < \pi,\; t > 0 \\
+u_{x}(0, t) = u_{x}(\pi, t) = 0, & t > 0 \\
+u(x, 0) = \sin x, & 0 \le x \le \pi
+\end{cases}
+$$
+
+"Dây dài 2, tốc độ truyền sóng 1, hai đầu tự do, bắt đầu từ $x - 1$, đang nghỉ":
+
+$$
+\begin{cases}
+u_{tt} = u_{xx}, & 0 < x < 2,\; t > 0 \\
+u_{x}(0, t) = u_{x}(2, t) = 0, & t > 0 \\
+u(x, 0) = x - 1, \quad u_{t}(x, 0) = 0, & 0 \le x \le 2
+\end{cases}
+$$
+
+**▸ ⚠️ LƯU Ý**
+
+- "Đang nghỉ" nghĩa là $u_{t}(x, 0) = 0$, vẫn phải **viết ra**.
+- "Cách nhiệt" là $u_{x} = 0$, không phải $u = 0$.
+- Tốc độ truyền sóng 2 thì hệ số trong phương trình là $4$.

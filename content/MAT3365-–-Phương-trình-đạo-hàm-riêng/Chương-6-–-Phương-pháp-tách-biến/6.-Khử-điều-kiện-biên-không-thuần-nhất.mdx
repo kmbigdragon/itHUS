@@ -1,0 +1,87 @@
+---
+title: "6. Khử điều kiện biên không thuần nhất"
+author: "Trần Đăng Quang Minh"
+description: "Trừ đi một hàm đơn giản khớp với biên để biên mới bằng 0, bảng chọn hàm cho bốn kiểu biên."
+---
+
+**▸ PHƯƠNG PHÁP**
+
+Biên khác 0 thì không dùng hàm riêng được. Tìm $w(x, t)$ **khớp biên**, đặt $v = u - w$: $v$ có biên bằng 0.
+
+<Formula title="Chọn hàm khớp biên">
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Biên cho</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$w(x, t)$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u(0) = A$, $u(L) = B$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$A + \dfrac{(B - A)x}{L}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{x}(0) = A$, $u_{x}(L) = B$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$Ax + \dfrac{(B - A)x^{2}}{2L}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u(0) = A$, $u_{x}(L) = B$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$A + Bx$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{x}(0) = A$, $u(L) = B$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$B + A(x - L)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+$A, B$ có thể phụ thuộc $t$.
+
+</Formula>
+
+Sau đó phương trình và điều kiện đầu **đều thay đổi**:
+
+- Nhiệt: $v_{t} = Kv_{xx} + F - w_{t} + Kw_{xx}$, $v(x, 0) = f - w(x, 0)$.
+- Sóng: $v_{tt} = c^{2}v_{xx} + F - w_{tt} + c^{2}w_{xx}$, $v(x, 0) = f - w(x, 0)$, $v_{t}(x, 0) = g - w_{t}(x, 0)$.
+
+**▸ VÍ DỤ 1: BIÊN KHÔNG ĐỔI**
+
+$u_{t} = u_{xx}$, $0 < x < 1$, $u(0, t) = 1$, $u(1, t) = 3$, $u(x, 0) = 1$.
+
+- **Bước 1:** $w = 1 + 2x$. $w_{t} = 0$, $w_{xx} = 0$.
+- **Bước 2:** $v_{t} = v_{xx}$, biên 0, $v(x, 0) = 1 - (1 + 2x) = -2x$.
+- **Bước 3:** $b_{n} = 2\displaystyle\int_{0}^{1}(-2x)\sin n\pi x\,dx = \dfrac{4(-1)^{n}}{n\pi}$.
+
+$$
+u = 1 + 2x + \sum_{n=1}^{\infty}\frac{4(-1)^{n}}{n\pi}e^{-n^{2}\pi^{2}t}\sin n\pi x
+$$
+
+![Phần v tắt dần, còn lại trạng thái dừng là đường thẳng](/content/MAT3365/C6/khu-bien.svg)
+
+**▸ VÍ DỤ 2: BIÊN THAY ĐỔI THEO THỜI GIAN**
+
+$u_{t} = u_{xx}$, $0 < x < \pi$, $u(0, t) = 0$, $u(\pi, t) = t$, $u(x, 0) = 0$.
+
+- **Bước 1:** $w = \dfrac{xt}{\pi}$, $w_{t} = \dfrac{x}{\pi}$.
+- **Bước 2:** $v_{t} = v_{xx} - \dfrac{x}{\pi}$, $v(x, 0) = 0$.
+- **Bước 3:** $\dfrac{x}{\pi} = \displaystyle\sum\dfrac{2(-1)^{n+1}}{n\pi}\sin nx$. $T_{n}' + n^{2}T_{n} = \dfrac{2(-1)^{n}}{n\pi}$, $T_{n}(0) = 0$.
+- **Bước 4:** $T_{n} = \dfrac{2(-1)^{n}}{\pi n^{3}}(1 - e^{-n^{2}t})$.
+
+$$
+u = \frac{xt}{\pi} + \sum_{n=1}^{\infty}\frac{2(-1)^{n}}{\pi n^{3}}\left(1 - e^{-n^{2}t}\right)\sin nx
+$$
+
+**▸ MẸO: TRẠNG THÁI DỪNG**
+
+Nguồn và biên không phụ thuộc $t$ thì chọn $w(x)$ thỏa luôn $Kw'' + F = 0$ và biên. Khi đó $v$ thuần nhất hoàn toàn, không phải khai triển nguồn.
+
+**Ví dụ:** $u_{t} = u_{xx} + 2$, $u = 0$ ở $x = 0, 1$: $w = x(1 - x)$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Đổi sang $v$ phải sửa **cả ba**: phương trình, biên, điều kiện đầu. Hay quên $-w_{t}$ và $f - w(x, 0)$.
+- Hai đầu Neumann với $A \ne B$: $w_{xx} \ne 0$, phương trình của $v$ có thêm nguồn $K\dfrac{B - A}{L}$.

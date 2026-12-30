@@ -1,0 +1,99 @@
+---
+title: "3. Tính tích phân Poisson"
+author: "Trần Đăng Quang Minh"
+description: "Bốn loại dữ kiện tính được tường minh là khối hộp, mũ bậc hai, sin cos và đa thức, kèm bảng kết quả."
+---
+
+**▸ HÀM LỖI**
+
+$\operatorname{erf}(x) = \dfrac{2}{\sqrt{\pi}}\displaystyle\int_{0}^{x}e^{-s^{2}}ds$: hàm **lẻ**, $\operatorname{erf}(\infty) = 1$, $\operatorname{erf}(0) = 0$.
+
+**▸ BẢNG KẾT QUẢ**
+
+<Formula title="Nghiệm trên cả trục theo dữ kiện đầu">
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$f(x)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$u(x, t)$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\chi_{[a, b]}(x)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{1}{2}\left[\operatorname{erf}\dfrac{b - x}{\sqrt{4Kt}} - \operatorname{erf}\dfrac{a - x}{\sqrt{4Kt}}\right]$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$e^{-ax^{2}}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{1}{\sqrt{1 + 4aKt}}\exp\left(-\dfrac{ax^{2}}{1 + 4aKt}\right)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$e^{-ax^{2} + bx}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{1}{\sqrt{1 + 4aKt}}\exp\left(\dfrac{-ax^{2} + bx + b^{2}Kt}{1 + 4aKt}\right)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$e^{ax}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$e^{ax + a^{2}Kt}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sin ax$, $\cos ax$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$e^{-a^{2}Kt}\sin ax$, $e^{-a^{2}Kt}\cos ax$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$, $x$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$, $x$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{2} + 2Kt$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{3} + 6Kxt$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</Formula>
+
+**▸ CÁCH TÍNH TỪNG LOẠI**
+
+**Khối hộp.** $u = \dfrac{1}{\sqrt{\pi}}\displaystyle\int e^{-z^{2}}\chi_{[a,b]}(x + 2\sqrt{Kt}z)dz$. Điều kiện $a \le x + 2\sqrt{Kt}z \le b$ cho cận $\dfrac{a - x}{\sqrt{4Kt}}$ tới $\dfrac{b - x}{\sqrt{4Kt}}$.
+
+![Khối vuông vức thành quả chuông](/content/MAT3365/C8/hop-nhiet.svg)
+
+**Mũ bậc hai.** Gộp số mũ rồi viết thành bình phương:
+
+- **Bước 1:** Với $f = e^{-ay^{2}}$, số mũ là $-\dfrac{(x - y)^{2} + 4aKty^{2}}{4Kt}$.
+- **Bước 2:** Đặt $m = 1 + 4aKt$: $(x - y)^{2} + 4aKty^{2} = m\left(y - \dfrac{x}{m}\right)^{2} + \dfrac{4aKt\,x^{2}}{m}$.
+- **Bước 3:** $\displaystyle\int e^{-m(y - x/m)^{2}/(4Kt)}dy = \sqrt{\dfrac{4\pi Kt}{m}}$. Còn lại $\dfrac{1}{\sqrt{m}}e^{-ax^{2}/m}$.
+
+**Sin, cos.** $\sin a(x + 2\sqrt{Kt}z) = \sin ax\cos(2a\sqrt{Kt}z) + \cos ax\sin(2a\sqrt{Kt}z)$. Phần $\sin$ theo $z$ lẻ nên mất. $\dfrac{1}{\sqrt{\pi}}\displaystyle\int e^{-z^{2}}\cos(2\beta z)dz = e^{-\beta^{2}}$.
+
+**Đa thức.** Khai triển $(x + 2\sqrt{Kt}z)^{n}$, dùng $\dfrac{1}{\sqrt{\pi}}\displaystyle\int z^{2}e^{-z^{2}}dz = \dfrac{1}{2}$, lũy thừa lẻ cho 0. Với $x^{2}$: $x^{2} + 4Kt\cdot\dfrac{1}{2} = x^{2} + 2Kt$.
+
+**▸ MẸO ĐẠO HÀM**
+
+$u$ là nghiệm với dữ kiện $f$ thì $u_{x}$ là nghiệm với dữ kiện $f'$.
+
+**Ví dụ:** $f = xe^{-x^{2}} = -\dfrac{1}{2}(e^{-x^{2}})'$, $K = 1$:
+
+$$
+u = -\frac{1}{2}\frac{\partial}{\partial x}\left[\frac{e^{-x^{2}/(1 + 4t)}}{\sqrt{1 + 4t}}\right] = \frac{x}{(1 + 4t)^{3/2}}e^{-x^{2}/(1 + 4t)}
+$$
+
+**▸ VÍ DỤ TỔNG HỢP**
+
+$u_{t} = 4u_{xx}$, $f = \sin^{2}x + e^{-x}$.
+
+- $\sin^{2}x = \dfrac{1 - \cos 2x}{2}$ cho $\dfrac{1 - e^{-16t}\cos 2x}{2}$.
+- $e^{-x}$ cho $e^{-x + 4t}$.
+- $u = \dfrac{1 - e^{-16t}\cos 2x}{2} + e^{-x + 4t}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Có thể thử lại nhanh: cho $t = 0$ phải ra $f$, rồi kiểm tra $u_{t} = Ku_{xx}$.
+- $\sin^{2}x$ phải hạ bậc trước. Viết $e^{-Kt}\sin^{2}x$ là sai.

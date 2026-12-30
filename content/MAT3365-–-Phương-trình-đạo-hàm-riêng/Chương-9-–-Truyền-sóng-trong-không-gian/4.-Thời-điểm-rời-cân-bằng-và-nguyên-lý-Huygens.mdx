@@ -1,0 +1,76 @@
+---
+title: "4. Thời điểm rời cân bằng và nguyên lý Huygens"
+author: "Trần Đăng Quang Minh"
+description: "Sóng tới lúc nào và tắt lúc nào, khoảng cách gần nhất và xa nhất, so sánh một, hai, ba chiều."
+---
+
+**▸ LÚC TỚI VÀ LÚC TẮT**
+
+Dữ kiện chỉ khác 0 trong vùng bị chặn $D$, $P$ nằm ngoài. Gọi $d_{1}$ và $d_{2}$ là khoảng cách gần nhất và xa nhất từ $P$ tới $D$.
+
+<Formula title="Nguyên lý Huygens trong không gian">
+
+Mặt cầu bán kính $ct$ chỉ cắt $D$ khi $d_{1} \le ct \le d_{2}$. Do đó $u(P, t) = 0$ khi $t < \dfrac{d_{1}}{c}$ và khi $t > \dfrac{d_{2}}{c}$.
+
+</Formula>
+
+Nhờ vậy ta nghe được từng tiếng nói tách rời, không bị ngân kéo dài.
+
+![Ba chiều tắt hẳn, hai chiều còn đuôi](/content/MAT3365/C9/huygens.svg)
+
+**▸ CÁC BƯỚC TÌM THỜI ĐIỂM RỜI CÂN BẰNG**
+
+- **Bước 1:** Xác định vùng có dữ kiện khác 0.
+- **Bước 2:** Tính khoảng cách **ngắn nhất** từ $P$ tới vùng đó.
+- **Bước 3:** Chia cho $c$.
+
+**▸ VÍ DỤ**
+
+**1.** $c = 2$, $D$ là hình lập phương $[-1, 1]^{3}$, $\psi = 1$ trong $D$, $P = (5, 0, 0)$.
+
+- Gần nhất: điểm $(1, 0, 0)$, $d_{1} = 4$, tới lúc $t = 2$.
+- Xa nhất: đỉnh $(-1, 1, 1)$, $d_{2} = \sqrt{36 + 1 + 1} = \sqrt{38}$, tắt lúc $t = \dfrac{\sqrt{38}}{2} \approx 3.08$.
+
+**2.** Cùng hình lập phương, $P = (4, 5, 1)$. Điểm gần nhất là $(1, 1, 1)$ (kẹp từng tọa độ vào $[-1, 1]$). $d_{1} = \sqrt{9 + 16} = 5$, tới lúc $t = \dfrac{5}{2}$.
+
+**3.** Hai hình cầu bán kính 1, tâm $A$ cách $P$ là 4, tâm $B$ cách $P$ là 9, $c = 1$. $P$ dao động lúc $3 < t < 5$, **yên** lúc $5 < t < 8$, dao động lại lúc $8 < t < 10$.
+
+**▸ SO SÁNH THEO SỐ CHIỀU**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Một chiều</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hai chiều</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ba chiều</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tích phân $\psi$ trên</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đoạn $[x - ct, x + ct]$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cả hình tròn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mặt cầu</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Dữ kiện $\varphi$ sau khi sóng qua</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hết hẳn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">còn đuôi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hết hẳn</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dữ kiện $\psi$ sau khi sóng qua</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">còn hằng số</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">còn đuôi giảm dần</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hết hẳn</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Thời điểm rời cân bằng tính theo khoảng cách tới **vùng** $D$, không phải tới tâm.
+- $\psi$ đổi dấu thì hai phần có thể khử nhau, khi đó $u(P, t) = 0$ dù mặt cầu cắt $D$. Nêu công thức diện tích để chắc.

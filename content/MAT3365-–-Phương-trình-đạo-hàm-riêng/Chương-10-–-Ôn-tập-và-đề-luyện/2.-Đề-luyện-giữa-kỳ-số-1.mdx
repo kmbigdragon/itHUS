@@ -1,0 +1,81 @@
+---
+title: "2. Đề luyện giữa kỳ số 1"
+author: "Trần Đăng Quang Minh"
+description: "Ba câu về sóng giãn với ba mức dữ kiện, dạng chính tắc parabolic và dây hai đầu cố định, có lời giải."
+---
+
+**▸ ĐỀ BÀI**
+
+**Câu 1.** $u_{t} + (2 + u)u_{x} = 0$, $t > 0$, với $u(x, 0) = -1$ khi $x < 0$, $0$ khi $0 < x < 2$, $1$ khi $x > 2$.
+
+- (a) Vẽ đặc trưng, chỉ ra vùng chân không.
+- (b) Tìm $u(x, t)$.
+
+**Câu 2.** $u_{xx} + 4u_{xy} + 4u_{yy} + u_{x} + 2u_{y} = 2$.
+
+- (a) Xác định loại, đưa về dạng chính tắc.
+- (b) Tìm nghiệm tổng quát.
+- (c) Tìm hai nghiệm thỏa mãn $u(x, 3x) = 2x$.
+
+**Câu 3.** Dây dài $\pi$, vận tốc truyền sóng 2, hai đầu cố định, vị trí đầu $2\sin x - \sin 3x$, vận tốc đầu $\sin 2x\cos x$. Lập bài toán và giải.
+
+**▸ LỜI GIẢI**
+
+**Câu 1.** Vận tốc đặc trưng $2 + u$: bằng 1, 2, 3 trên ba khoảng. Vận tốc tăng dần nên đặc trưng tách ra, có hai vùng chân không xuất phát từ $x = 0$ và $x = 2$.
+
+- Vùng thứ nhất $t < x < 2t$: $2 + u = \dfrac{x}{t}$.
+- Vùng thứ hai $2 + 2t < x < 2 + 3t$: $2 + u = \dfrac{x - 2}{t}$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khoảng của $x$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$u(x, t)$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x < t$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$t < x < 2t$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{x}{t} - 2$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2t < x < 2 + 2t$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$2 + 2t < x < 2 + 3t$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{x - 2}{t} - 2$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x > 2 + 3t$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Câu 2.** $a = 1$, $b = 2$, $c = 4$, $D = 4 - 4 = 0$: parabolic.
+
+- (a) $(dy - 2dx)^{2} = 0$, $\xi = y - 2x$, chọn $\eta = x$. Khi đó $\partial_{x} + 2\partial_{y} = \partial_{\eta}$. Phương trình thành $u_{\eta\eta} + u_{\eta} = 2$.
+- (b) $u = 2\eta + A(\xi) + B(\xi)e^{-\eta} = 2x + A(y - 2x) + B(y - 2x)e^{-x}$.
+- (c) Trên $y = 3x$: $\xi = x$, cần $A(x) + B(x)e^{-x} = 0$. Chọn $B = 0$: $u = 2x$. Chọn $B = 1$, $A(s) = -e^{-s}$: $u = 2x - e^{2x - y} + e^{-x}$.
+
+**Câu 3.** $u_{tt} = 4u_{xx}$, $0 < x < \pi$, $u(0, t) = u(\pi, t) = 0$, $u(x, 0) = 2\sin x - \sin 3x$, $u_{t}(x, 0) = \sin 2x\cos x$.
+
+- $\sin 2x\cos x = \dfrac{\sin 3x + \sin x}{2}$.
+- $u = \displaystyle\sum(A_{n}\cos 2nt + B_{n}\sin 2nt)\sin nx$, $2nB_{n}$ là hệ số của vận tốc.
+- $A_{1} = 2$, $A_{3} = -1$, $2B_{1} = \dfrac{1}{2}$, $6B_{3} = \dfrac{1}{2}$.
+
+$$
+u = \left(2\cos 2t + \frac{1}{4}\sin 2t\right)\sin x + \left(-\cos 6t + \frac{1}{12}\sin 6t\right)\sin 3x
+$$
+
+**▸ ⚠️ LƯU Ý**
+
+- Câu 1: hai vùng chân không **không** chạm nhau vì mép phải vùng một và mép trái vùng hai cùng vận tốc 2.
+- Câu 3: dữ kiện đã là tổng hữu hạn các $\sin nx$. Đừng tính tích phân.

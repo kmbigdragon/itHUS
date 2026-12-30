@@ -1,0 +1,60 @@
+---
+title: "4. Bài toán Neumann và điều kiện tương thích"
+author: "Trần Đăng Quang Minh"
+description: "Cho đạo hàm pháp tuyến trên cả biên, khi nào có nghiệm, giải phương trình Poisson trong hình vuông."
+---
+
+**▸ ĐIỀU KIỆN TƯƠNG THÍCH**
+
+<Formula title="Điều kiện cần để có nghiệm">
+
+$\Delta u = f$ trong $D$, $\partial_{\nu}u = g$ trên $\partial D$:
+
+$$
+\iint_{D}f\,dx\,dy = \oint_{\partial D}g\,ds
+$$
+
+Có nghiệm thì nghiệm **không duy nhất**, sai khác hằng số.
+
+</Formula>
+
+Đó là định lý Gauss: $\displaystyle\iint_{D}\Delta u = \oint_{\partial D}\partial_{\nu}u\,ds$. Nghĩa là lượng sinh ra bên trong phải bằng lượng đi qua biên thì mới giữ được trạng thái ổn định.
+
+![Cộng dòng qua bốn cạnh rồi so với nguồn bên trong](/content/MAT3365/C7/tuong-thich.svg)
+
+**▸ BÀI MẪU**
+
+$\Delta u = 1$ trong $D = \{|x| < 1, 0 < y < 2\}$; $\partial_{\nu}u = 0$ khi $|x| = 1$; $\partial_{\nu}u = 2x + 1$ khi $y = 0$; $\partial_{\nu}u = C$ khi $y = 2$.
+
+**Tìm $C$:** $\displaystyle\iint_{D}1 = 4$. $\displaystyle\oint g = \int_{-1}^{1}(2x + 1)dx + \int_{-1}^{1}C\,dx = 2 + 2C$. Vậy $C = 1$.
+
+**Giải:**
+
+- **Bước 1, dời về gốc:** $v(x, y) = u(x - 1, y)$ trên $0 < x < 2$. Biên dưới thành $2(x - 1) + 1 = 2x - 1$.
+- **Bước 2, chuỗi:** chiều $x$ cách nhiệt: $v = Y_{0}(y) + \displaystyle\sum_{n \ge 1}Y_{n}(y)\cos\frac{n\pi x}{2}$.
+- **Bước 3, phương trình:** $Y_{0}'' = 1$, $Y_{n}'' - \left(\dfrac{n\pi}{2}\right)^{2}Y_{n} = 0$.
+- **Bước 4, biên:** tại $y = 0$, $\partial_{\nu} = -\partial_{y}$. Khai triển $2x - 1 = 1 + \displaystyle\sum\frac{8((-1)^{n} - 1)}{n^{2}\pi^{2}}\cos\frac{n\pi x}{2}$. Vậy
+
+$$
+Y_{0}'(0) = -1, \quad Y_{0}'(2) = 1, \quad Y_{n}'(0) = \frac{8(1 - (-1)^{n})}{n^{2}\pi^{2}}, \quad Y_{n}'(2) = 0
+$$
+
+- **Bước 5:** $Y_{0} = \dfrac{y^{2}}{2} - y + a_{0}$, thỏa luôn $Y_{0}'(2) = 1$ (nhờ $C = 1$).
+- $Y_{n} = B_{n}\cosh\dfrac{n\pi(2 - y)}{2}$ (đã có $Y_{n}'(2) = 0$). $Y_{n}'(0) = -\dfrac{n\pi}{2}B_{n}\sinh n\pi$, nên $B_{n} = \dfrac{16((-1)^{n} - 1)}{n^{3}\pi^{3}\sinh n\pi}$.
+- **Bước 6, trả về $x$:**
+
+$$
+u = a_{0} - y + \frac{y^{2}}{2} + \sum_{n=1}^{\infty}\frac{16((-1)^{n} - 1)}{n^{3}\pi^{3}\sinh n\pi}\cosh\frac{n\pi(2 - y)}{2}\cos\frac{n\pi(x + 1)}{2}
+$$
+
+với $a_{0}$ tùy ý.
+
+**▸ MẸO KHỬ NGUỒN**
+
+$\Delta u = 1$: trừ đi $p = \dfrac{y^{2}}{2}$ hoặc $\dfrac{x^{2}}{2}$. Chọn cái **không phá** hai biên thuần nhất: ở đây $p = \dfrac{y^{2}}{2}$ vì $p_{x} = 0$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Pháp tuyến ngoài ở cạnh dưới hướng **xuống**: $\partial_{\nu}u = -u_{y}$. Sai dấu ở đây hỏng cả bài.
+- $C$ sai thì $Y_{0}$ không thỏa được cả hai biên. Dùng điều này để kiểm tra $C$.
+- Đáp số phải có hằng số $a_{0}$ tùy ý.

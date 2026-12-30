@@ -1,0 +1,98 @@
+---
+title: "1. Bài toán Sturm Liouville"
+author: "Trần Đăng Quang Minh"
+description: "Tìm các số lambda để phương trình X hai phẩy cộng lambda X bằng 0 có nghiệm khác 0 thỏa điều kiện biên, bốn bảng cần thuộc."
+---
+
+**▸ BÀI TOÁN XUẤT HIỆN TỪ ĐÂU**
+
+Thử nghiệm dạng $u(x, t) = X(x)T(t)$ vào $u_{tt} = c^{2}u_{xx}$:
+
+$$
+XT'' = c^{2}X''T \;\Rightarrow\; \frac{T''}{c^{2}T} = \frac{X''}{X} = -\lambda
+$$
+
+Vế trái chỉ phụ thuộc $t$, vế phải chỉ phụ thuộc $x$, nên cùng bằng một **hằng số**. Điều kiện biên dồn hết vào $X$.
+
+<Formula title="Bài toán Sturm Liouville">
+
+Tìm $\lambda$ để $X'' + \lambda X = 0$ trên $(0, L)$ có nghiệm $X \ne 0$ thỏa điều kiện biên. $\lambda$ gọi là **trị riêng**, $X$ là **hàm riêng**.
+
+</Formula>
+
+**▸ GIẢI MẪU: HAI ĐẦU BẰNG 0**
+
+$X(0) = X(L) = 0$.
+
+- **$\lambda < 0$**, $\lambda = -\omega^{2}$: $X = A\cosh\omega x + B\sinh\omega x$. $X(0) = 0$ cho $A = 0$. $X(L) = B\sinh\omega L = 0$ cho $B = 0$. Loại.
+- **$\lambda = 0$**: $X = A + Bx$, cho $A = B = 0$. Loại.
+- **$\lambda > 0$**, $\lambda = \omega^{2}$: $X = B\sin\omega x$, $\sin\omega L = 0$, $\omega = \dfrac{n\pi}{L}$, $n = 1, 2, \dots$
+
+**▸ BỐN BẢNG CẦN THUỘC**
+
+<Formula title="Trị riêng và hàm riêng">
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Biên</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\lambda_{n}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$X_{n}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n$ từ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$X(0) = X(L) = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\left(\dfrac{n\pi}{L}\right)^{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sin\dfrac{n\pi x}{L}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$X'(0) = X'(L) = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\left(\dfrac{n\pi}{L}\right)^{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\cos\dfrac{n\pi x}{L}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**0**</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$X(0) = X'(L) = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\left(\dfrac{(n + 1/2)\pi}{L}\right)^{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sin\dfrac{(n + 1/2)\pi x}{L}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$X'(0) = X(L) = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\left(\dfrac{(n + 1/2)\pi}{L}\right)^{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\cos\dfrac{(n + 1/2)\pi x}{L}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</Formula>
+
+![Nhìn hai đầu đồ thị là nhận ra điều kiện biên](/content/MAT3365/C6/ham-rieng.svg)
+
+**Trên đường tròn** ($\Phi$ chu kỳ $2\pi$): $\lambda = n^{2}$, hàm riêng $1$, $\cos n\theta$, $\sin n\theta$.
+
+**▸ TRỰC GIAO**
+
+<Formula title="Tính chất dùng để lấy hệ số">
+
+$$
+\int_{0}^{L}X_{m}X_{n}\,dx = 0 \;(m \ne n), \qquad \int_{0}^{L}X_{n}^{2}\,dx = \frac{L}{2}
+$$
+
+riêng $X_{0} = 1$ thì tích phân bằng $L$.
+
+</Formula>
+
+**Vì sao trực giao:** $(\lambda_{m} - \lambda_{n})\displaystyle\int X_{m}X_{n} = \int(X_{m}X_{n}'' - X_{m}''X_{n}) = [X_{m}X_{n}' - X_{m}'X_{n}]_{0}^{L} = 0$ với cả bốn kiểu biên.
+
+**▸ ⚠️ LƯU Ý**
+
+- Kiểu hai đầu $X' = 0$ có $\lambda_{0} = 0$ với $X_{0} = 1$. Quên số hạng này là mất nhiệt độ trung bình.
+- Kiểu hỗn hợp có $n + \dfrac{1}{2}$, không phải $n$.
+- Khi làm bài phải **dẫn** từ $u = XT$ tới bài toán này rồi mới viết chuỗi.

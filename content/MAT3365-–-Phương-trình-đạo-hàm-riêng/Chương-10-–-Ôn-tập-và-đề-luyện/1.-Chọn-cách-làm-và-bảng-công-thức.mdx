@@ -1,0 +1,171 @@
+---
+title: "1. Chọn cách làm và bảng công thức"
+author: "Trần Đăng Quang Minh"
+description: "Nhìn phương trình, miền và điều kiện biên để chọn cách giải, bảng công thức của cả môn trên một trang."
+---
+
+**▸ CHỌN CÁCH LÀM**
+
+- **Bước 1:** Phương trình cấp mấy, loại nào?
+- **Bước 2:** Miền là cả trục, nửa trục, đoạn, hình tròn hay cả không gian?
+- **Bước 3:** Biên cho $u$ hay cho đạo hàm? Có bằng 0 không?
+- **Bước 4:** Có nguồn ngoài không?
+
+![Từ đề bài tới cách giải](/content/MAT3365/C10/chon-cach-lam.svg)
+
+**▸ CẤP MỘT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dạng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách làm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$au_{x} + bu_{y} = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{dy}{dx} = \dfrac{b}{a}$ cho $\xi(x, y) = C$, $u = F(\xi)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$au_{x} + bu_{y} = c(x, y, u)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Trên đặc trưng giải $\dfrac{du}{dx} = \dfrac{c}{a}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{t} + a(u)u_{x} = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u$ không đổi trên $x = x_{0} + a(u_{0}(x_{0}))t$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Vùng chân không từ $x_{0}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a(u) = \dfrac{x - x_{0}}{t}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sốc của $u_{t} + q(u)_{x} = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$s' = \dfrac{q(u_{-}) - q(u_{+})}{u_{-} - u_{+}}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CẤP HAI**
+
+$au_{xx} + 2bu_{xy} + cu_{yy} + \dots = 0$, $D = b^{2} - ac$, đặc trưng $a(dy)^{2} - 2b\,dxdy + c(dx)^{2} = 0$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$D$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Loại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Biến mới</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dạng chính tắc</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$> 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hyperbolic</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hai họ đặc trưng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{\xi\eta} = \dots$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$= 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">parabolic</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một họ, và một biến tùy ý</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{\eta\eta} = \dots$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$< 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">elliptic</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phần thực, phần ảo</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{\xi\xi} + u_{\eta\eta} = \dots$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CẢ TRỤC, CẢ KHÔNG GIAN**
+
+<Formula title="Các công thức nghiệm">
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phương trình</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghiệm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{tt} = c^{2}u_{xx}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{\varphi(x - ct) + \varphi(x + ct)}{2} + \dfrac{1}{2c}\displaystyle\int_{x - ct}^{x + ct}\psi$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{tt} = c^{2}\Delta u$, $\mathbb{R}^{3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\partial_{t}(t\overline{\varphi}) + t\overline{\psi}$, trung bình trên mặt cầu bán kính $ct$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{t} = K\Delta u$, $\mathbb{R}^{n}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{1}{(4\pi Kt)^{n/2}}\displaystyle\int e^{-\lvert X - Y\rvert^{2}/(4Kt)}f(Y)dY$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Delta u = 0$, $y > 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{y}{\pi}\displaystyle\int\frac{f(s)ds}{(x - s)^{2} + y^{2}}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</Formula>
+
+**▸ HÀM RIÊNG TRÊN ĐOẠN**
+
+$X'' + \lambda X = 0$ trên $(0, L)$:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Biên tại $0$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Biên tại $L$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$X_{n}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\sqrt{\lambda_{n}}$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$X = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$X = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sin$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{n\pi}{L}$, $n \ge 1$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$X' = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$X' = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\cos$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{n\pi}{L}$, $n \ge 0$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$X = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$X' = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sin$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{(2n + 1)\pi}{2L}$, $n \ge 0$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$X' = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$X = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\cos$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{(2n + 1)\pi}{2L}$, $n \ge 0$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Thừa số theo $t$: nhiệt $e^{-K\lambda_{n}t}$, sóng $A_{n}\cos c\sqrt{\lambda_{n}}t + B_{n}\sin c\sqrt{\lambda_{n}}t$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Thác triển: $u = 0$ thì **lẻ**, $u_{x} = 0$ thì **chẵn**.
+- Neumann cho Laplace, Poisson: kiểm tra điều kiện tương thích trước, nghiệm sai khác hằng số.

@@ -1,0 +1,98 @@
+---
+title: "1. Biến đổi Fourier"
+author: "Trần Đăng Quang Minh"
+description: "Định nghĩa, công thức ngược, đổi đạo hàm thành phép nhân, bảng các cặp cần dùng cho truyền nhiệt và Laplace."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+Trên đoạn dùng chuỗi, trên cả trục dùng tích phân.
+
+<Formula title="Biến đổi Fourier và công thức ngược">
+
+$$
+\hat{f}(\xi) = \int_{-\infty}^{\infty}f(x)e^{-ix\xi}\,dx, \qquad f(x) = \frac{1}{2\pi}\int_{-\infty}^{\infty}\hat{f}(\xi)e^{ix\xi}\,d\xi
+$$
+
+</Formula>
+
+**▸ TÍNH CHẤT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hàm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Biến đổi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$f'(x)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$i\xi\hat{f}(\xi)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$f''(x)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-\xi^{2}\hat{f}(\xi)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$f(x - a)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$e^{-ia\xi}\hat{f}(\xi)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$xf(x)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$i\hat{f}'(\xi)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$f * g = \displaystyle\int f(x - y)g(y)dy$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\hat{f}(\xi)\hat{g}(\xi)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Điều quan trọng nhất: **đạo hàm thành phép nhân**. Phương trình đạo hàm riêng theo $x, t$ thành phương trình vi phân thường theo $t$, với $\xi$ là tham số.
+
+**▸ BẢNG**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$f(x)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\hat{f}(\xi)$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$e^{-ax^{2}}$, $a > 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sqrt{\dfrac{\pi}{a}}\,e^{-\xi^{2}/(4a)}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$e^{-a\lvert x\rvert}$, $a > 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{2a}{a^{2} + \xi^{2}}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{a}{\pi(x^{2} + a^{2})}$, $a > 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$e^{-a\lvert\xi\rvert}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\chi_{[-a, a]}(x)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{2\sin a\xi}{\xi}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Chứng minh dòng đầu:** $f = e^{-ax^{2}}$ có $f' = -2axf$. Biến đổi hai vế: $i\xi\hat{f} = -2ai\hat{f}'$, tức $\hat{f}' = -\dfrac{\xi}{2a}\hat{f}$. Giải: $\hat{f} = \hat{f}(0)e^{-\xi^{2}/(4a)}$, với $\hat{f}(0) = \displaystyle\int e^{-ax^{2}}dx = \sqrt{\dfrac{\pi}{a}}$.
+
+**▸ BA BƯỚC GIẢI**
+
+- **Bước 1:** Biến đổi phương trình và điều kiện đầu theo $x$.
+- **Bước 2:** Giải phương trình vi phân thường.
+- **Bước 3:** Nhận ra $\hat{u}$ là **tích** $\hat{f}\cdot\hat{g}$, suy ra $u = f * g$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Có nhiều quy ước đặt hệ số $\dfrac{1}{2\pi}$. Dùng một quy ước từ đầu tới cuối.
+- Cần $f$ giảm đủ nhanh ở vô cùng. Với $f = x^{2}$ phải dùng công thức cuối, không biến đổi trực tiếp.

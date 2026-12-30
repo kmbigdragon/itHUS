@@ -1,0 +1,137 @@
+---
+title: "3. Tính bằng diện tích chỏm cầu"
+author: "Trần Đăng Quang Minh"
+description: "Vận tốc đầu bằng hằng số trên hình cầu hoặc nửa không gian thì nghiệm là diện tích phần mặt cầu chia cho một hệ số."
+---
+
+**▸ Ý TƯỞNG**
+
+$\varphi = 0$, $\psi = 1$ trong $D$, $0$ ngoài $D$. Khi đó
+
+$$
+u(P, t) = \frac{S}{4\pi c^{2}t}
+$$
+
+với $S$ là diện tích phần mặt cầu tâm $P$ bán kính $R = ct$ nằm trong $D$.
+
+**▸ DIỆN TÍCH**
+
+<Formula title="Chỏm cầu">
+
+Chỏm cao $h$ trên mặt cầu bán kính $R$ có diện tích $S = 2\pi Rh$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$D$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$S$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Nửa không gian, $P$ ở ngoài, cách mặt phẳng $\ell$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2\pi R(R - \ell)$ khi $R > \ell$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Nửa không gian, $P$ ở trong, cách mặt phẳng $\ell$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4\pi R^{2}$ khi $R < \ell$, $2\pi R(R + \ell)$ khi $R > \ell$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hình cầu bán kính $a$, $P$ cách tâm $d > a$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{\pi R\left(a^{2} - (R - d)^{2}\right)}{d}$ khi $\lvert R - d\rvert < a$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</Formula>
+
+![Chiều cao chỏm tính từ mặt phẳng chứa đường tròn giao](/content/MAT3365/C9/chom-cau.svg)
+
+**Dòng cuối tính thế nào:** đường tròn giao nằm trên mặt phẳng cách $P$ một đoạn $m$. Pythagore hai lần: $R^{2} - m^{2} = a^{2} - (d - m)^{2}$, suy ra $m = \dfrac{d^{2} + R^{2} - a^{2}}{2d}$. Vậy $h = R - m = \dfrac{a^{2} - (R - d)^{2}}{2d}$.
+
+<Formula title="Nghiệm khi vận tốc đầu bằng 1 trong hình cầu bán kính a">
+
+$$
+u(P, t) = \frac{a^{2} - (ct - d)^{2}}{4cd} \quad \text{ khi } |ct - d| < a, \qquad u = 0 \text{ khi } |ct - d| \ge a
+$$
+
+</Formula>
+
+Trùng với kết quả của trường hợp đối xứng cầu.
+
+**▸ VÍ DỤ 1**
+
+$u_{tt} = 4\Delta u$, $\psi = 1$ trong hình cầu tâm $O$ bán kính 1, $P$ cách $O$ là 3.
+
+- $c = 2$, $a = 1$, $d = 3$: $u = \dfrac{1 - (2t - 3)^{2}}{24}$ khi $1 < t < 2$, ngoài ra 0.
+- Lớn nhất lúc $t = \dfrac{3}{2}$, bằng $\dfrac{1}{24}$.
+
+Kiểm tra bằng cách lấy một triệu điểm ngẫu nhiên trên mặt cầu:
+
+```python title="kirchhoff.py"
+import numpy as np
+
+rng = np.random.default_rng(0)
+c, a, d = 2.0, 1.0, 3.0     # vận tốc, bán kính vùng có vận tốc đầu 1, khoảng cách tới tâm
+
+def cong_thuc(t):
+    R = c * t
+    return (a * a - (R - d) ** 2) / (4 * c * d) if abs(R - d) < a else 0.0
+
+def ngau_nhien(t, n=1_000_000):
+    v = rng.normal(size=(n, 3))
+    v /= np.linalg.norm(v, axis=1)[:, None]          # điểm đều trên mặt cầu đơn vị
+    p = np.array([d, 0, 0]) + c * t * v
+    return t * np.mean((p * p).sum(axis=1) < a * a)  # t nhân trung bình của psi
+
+for t in (0.9, 1.2, 1.5, 1.8, 2.1):
+    print(f"t = {t}: công thức {cong_thuc(t):.5f}, lấy điểm ngẫu nhiên {ngau_nhien(t):.5f}")
+```
+
+```output
+t = 0.9: công thức 0.00000, lấy điểm ngẫu nhiên 0.00000
+t = 1.2: công thức 0.02667, lấy điểm ngẫu nhiên 0.02651
+t = 1.5: công thức 0.04167, lấy điểm ngẫu nhiên 0.04150
+t = 1.8: công thức 0.02667, lấy điểm ngẫu nhiên 0.02657
+t = 2.1: công thức 0.00000, lấy điểm ngẫu nhiên 0.00000
+```
+
+**▸ VÍ DỤ 2: GHÉP NHIỀU VÙNG**
+
+$u_{tt} = 4\Delta u$, $\varphi = 0$, $\psi = 2\chi_{D_{1}} - \chi_{D_{2}}$. $D_{1}$ gồm hai hình cầu bán kính 1, tâm $(3, 0, -3)$ và $(0, 3, -3)$. $D_{2}$ là nửa không gian $z < 0$. Tính $u$ tại $(0, 0, 100)$.
+
+- **Bước 1:** Phần $D_{2}$: $\ell = 100$. $\dfrac{2\pi\cdot 2t(2t - 100)}{16\pi t} = \dfrac{t - 50}{2}$ khi $t > 50$.
+- **Bước 2:** Phần $D_{1}$: $d = \sqrt{3^{2} + 103^{2}} \approx 103.04$, như nhau với hai hình cầu. Hai hình cầu không giao nhau vì hai tâm cách $\sqrt{18} > 2$. Đóng góp $2\cdot 2\cdot\dfrac{1 - (2t - d)^{2}}{8d} = \dfrac{1 - (2t - d)^{2}}{2d}$ khi $|2t - d| < 1$.
+- **Bước 3:** Ghép lại:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$t$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$u(0, 0, 100, t)$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2t \le 100$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$100 < 2t \le d - 1$ hoặc $2t \ge d + 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{50 - t}{2}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$d - 1 < 2t < d + 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{50 - t}{2} + \dfrac{1 - (2t - d)^{2}}{2d}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Công thức hình cầu trên dành cho $P$ ở **ngoài**. $P$ ở trong: $u = t$ khi $ct < a - d$, sau đó mới dùng công thức chỏm tới lúc $ct = a + d$.
+- Cộng, trừ các vùng nhờ tính tuyến tính. Đừng tính diện tích của hình phức tạp một lần.

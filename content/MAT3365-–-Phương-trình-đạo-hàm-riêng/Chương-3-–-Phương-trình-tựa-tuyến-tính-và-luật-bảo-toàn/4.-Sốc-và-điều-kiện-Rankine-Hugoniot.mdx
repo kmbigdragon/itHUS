@@ -1,0 +1,85 @@
+---
+title: "4. Sốc và điều kiện Rankine Hugoniot"
+author: "Trần Đăng Quang Minh"
+description: "Đặc trưng cắt nhau thì nghiệm phải nhảy, vận tốc của chỗ nhảy tính từ bảo toàn, bài toán đèn đỏ và Burgers."
+---
+
+**▸ KHI ĐẶC TRƯNG CẮT NHAU**
+
+Tại chỗ cắt, $u$ phải nhận hai giá trị cùng lúc. Nghiệm trơn không còn. Ta chấp nhận nghiệm **gián đoạn** dọc một đường $x = \sigma(t)$, gọi là **đường sốc**, nhưng vẫn giữ bảo toàn.
+
+![Lượng vào trừ lượng ra bằng lượng tăng thêm khi sốc dịch chuyển](/content/MAT3365/C3/rankine-hugoniot.svg)
+
+<Formula title="Điều kiện Rankine Hugoniot">
+
+Với $u_{t} + (f(u))_{x} = 0$, $u_{-}$, $u_{+}$ là giá trị ngay bên trái, bên phải sốc:
+
+$$
+\sigma'(t) = \frac{f(u_{+}) - f(u_{-})}{u_{+} - u_{-}}
+$$
+
+- Burgers $f = \dfrac{u^{2}}{2}$: $\sigma' = \dfrac{u_{-} + u_{+}}{2}$.
+- Dòng xe $q = \rho(1 - \rho)$: $\sigma' = 1 - \rho_{-} - \rho_{+}$.
+
+</Formula>
+
+**▸ VÍ DỤ BURGERS**
+
+$u_{t} + \left(\dfrac{u^{2}}{2}\right)_{x} = 0$, $u(x, 0) = 2$ khi $x < 1$, $0$ khi $x > 1$.
+
+- **Bước 1:** Đặc trưng trái $x = s + 2t$, phải $x = s$ đứng yên. Trái đuổi kịp phải ngay từ $t = 0$. Vùng $1 < x < 1 + 2t$ có **hai** đặc trưng đi qua: vùng sốc.
+- **Bước 2:** $\sigma' = \dfrac{2 + 0}{2} = 1$, $\sigma(0) = 1$, nên $\sigma = 1 + t$.
+- **Bước 3:** $u = 2$ khi $x < 1 + t$, $u = 0$ khi $x > 1 + t$.
+
+![Đường sốc chạy với vận tốc trung bình của hai bên](/content/MAT3365/C3/burgers-soc.svg)
+
+**▸ VÍ DỤ ĐOÀN XE GẶP ĐÈN ĐỎ**
+
+Xe đi đều với $\rho = \dfrac{1}{4}$, phía trước $x > 0$ đang kẹt cứng $\rho = 1$.
+
+- $\sigma' = 1 - \dfrac{1}{4} - 1 = -\dfrac{1}{4}$: đuôi hàng xe lùi với vận tốc $\dfrac{1}{4}$.
+- $\rho = \dfrac{1}{4}$ khi $x < -\dfrac{t}{4}$, $\rho = 1$ khi $x > -\dfrac{t}{4}$.
+
+![Đuôi hàng xe dài thêm, trong khi xe vẫn đi tới](/content/MAT3365/C3/den-do.svg)
+
+**▸ PHẢI VIẾT ĐÚNG DẠNG BẢO TOÀN**
+
+$u_{t} + uu_{x} = 0$ nhân với $2u$ thành $(u^{2})_{t} + \left(\dfrac{2u^{3}}{3}\right)_{x} = 0$. Với nghiệm trơn hai cái như nhau. Với sốc từ 2 xuống 0, cái sau cho $\sigma' = \dfrac{2\cdot 8/3}{4} = \dfrac{4}{3} \ne 1$.
+
+Vậy phải biết **đại lượng nào** được bảo toàn. Đề không nói gì thì hiểu $u$ được bảo toàn.
+
+**▸ TÍNH BẰNG MÁY**
+
+Chia trục thành ô nhỏ, mỗi ô giữ tổng lượng $u$. Mỗi bước cộng phần vào, trừ phần ra. Chương trình giữ đúng bảo toàn nên sốc tự đứng đúng chỗ (dữ kiện là khối $u = 1$ trên $(0, 1)$, xem bài 6):
+
+```python title="godunov.py"
+import numpy as np
+
+# u_t + (u^2/2)_x = 0, u = 1 trên (0, 1), ngoài ra u = 0
+dx, dt = 0.01, 0.008
+x = np.arange(-1, 5, dx) + dx / 2
+u = np.where((x > 0) & (x < 1), 1.0, 0.0)
+
+f = lambda u: u * u / 2
+t = 0
+for moc in (1, 2, 5):
+    while t < moc - 1e-9:
+        # u >= 0 nên lượng qua mép trái của ô lấy theo ô bên trái
+        flux = f(np.concatenate(([0], u)))
+        u = u - dt / dx * (flux[1:] - flux[:-1])
+        t += dt
+    soc = x[np.where(u > u.max() / 2)[0][-1]]
+    dung = 1 + t / 2 if t <= 2 + 1e-9 else np.sqrt(2 * t)
+    print(f"t = {moc}: sốc ở {soc:.2f}, công thức {dung:.2f}, tổng u = {u.sum() * dx:.4f}")
+```
+
+```output
+t = 1: sốc ở 1.50, công thức 1.50, tổng u = 1.0000
+t = 2: sốc ở 2.00, công thức 2.00, tổng u = 1.0000
+t = 5: sốc ở 3.15, công thức 3.16, tổng u = 1.0000
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Vận tốc sốc **không** phải $f'(u)$ mà là hệ số góc của **dây cung** nối hai điểm trên đồ thị $f$.
+- Đường sốc xuất phát từ đúng điểm mà đặc trưng bắt đầu cắt nhau, không nhất thiết từ $t = 0$.

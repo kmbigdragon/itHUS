@@ -1,0 +1,54 @@
+---
+title: "3. Đề luyện giữa kỳ số 2"
+author: "Trần Đăng Quang Minh"
+description: "Ba câu về hai sốc nhập lại, dây nửa vô hạn đầu tự do và thanh cách nhiệt, có lời giải."
+---
+
+**▸ ĐỀ BÀI**
+
+**Câu 1.** $u_{t} + uu_{x} = 0$, $t > 0$, với $u(x, 0) = 3$ khi $x < 0$, $1$ khi $0 < x < 2$, $0$ khi $x > 2$.
+
+- (a) Tìm các đường sốc lúc đầu.
+- (b) Khi nào hai sốc gặp nhau? Tìm nghiệm sau đó.
+
+**Câu 2.** $u_{tt} = 9u_{xx}$, $x > 0$, $u_{x}(0, t) = 0$, $u_{t}(x, 0) = 0$, $u(x, 0) = 1$ khi $1 < x < 2$, $0$ ở chỗ khác.
+
+- (a) Thác triển, viết sóng tiến, sóng lùi.
+- (b) Tính $u(0, t)$ và $u(4, t)$.
+
+**Câu 3.** Thanh dài $\pi$, hệ số 3, hai đầu cách nhiệt, nhiệt độ đầu $\sin x$. Lập bài toán, giải, và tìm nhiệt độ sau thời gian rất dài.
+
+**▸ LỜI GIẢI**
+
+**Câu 1.** $q = \dfrac{u^{2}}{2}$, vận tốc sốc là $\dfrac{u_{-} + u_{+}}{2}$.
+
+- (a) Sốc thứ nhất: vận tốc 2, $x = 2t$. Sốc thứ hai: vận tốc $\dfrac{1}{2}$, $x = 2 + \dfrac{t}{2}$. Cả hai có $u_{-} > u_{+}$ nên thỏa điều kiện entropy.
+- (b) $2t = 2 + \dfrac{t}{2}$ cho $t = \dfrac{4}{3}$, $x = \dfrac{8}{3}$. Sau đó chỉ còn 3 bên trái, 0 bên phải, vận tốc $\dfrac{3}{2}$:
+
+$$
+x = \frac{8}{3} + \frac{3}{2}\left(t - \frac{4}{3}\right) = \frac{3t}{2} + \frac{2}{3}
+$$
+
+$t < \dfrac{4}{3}$: $u = 3$, $1$, $0$ trên ba khoảng chia bởi $2t$ và $2 + \dfrac{t}{2}$. $t > \dfrac{4}{3}$: $u = 3$ khi $x < \dfrac{3t}{2} + \dfrac{2}{3}$, $0$ khi $x$ lớn hơn.
+
+**Câu 2.** Đầu tự do, thác triển **chẵn**: $f^{*} = 1$ trên $(1, 2)$ và $(-2, -1)$.
+
+- (a) Sóng tiến và sóng lùi: $F = G = \dfrac{f^{*}}{2}$. $u = \dfrac{f^{*}(x - 3t) + f^{*}(x + 3t)}{2}$.
+- (b) $u(0, t) = f^{*}(3t)$: bằng 1 khi $\dfrac{1}{3} < t < \dfrac{2}{3}$, ngoài ra 0.
+- $u(4, t) = \dfrac{1}{2}f^{*}(4 - 3t)$: bằng $\dfrac{1}{2}$ khi $\dfrac{2}{3} < t < 1$ (sóng đi thẳng) và khi $\dfrac{5}{3} < t < 2$ (sóng dội, **cùng dấu**), ngoài ra 0.
+
+**Câu 3.** $u_{t} = 3u_{xx}$, $u_{x}(0, t) = u_{x}(\pi, t) = 0$, $u(x, 0) = \sin x$.
+
+- $u = \dfrac{a_{0}}{2} + \displaystyle\sum a_{n}e^{-3n^{2}t}\cos nx$, $a_{n} = \dfrac{2}{\pi}\int_{0}^{\pi}\sin x\cos nx\,dx$.
+- $a_{0} = \dfrac{4}{\pi}$, $a_{1} = 0$, $a_{n} = -\dfrac{4}{\pi(n^{2} - 1)}$ với $n$ chẵn, $0$ với $n$ lẻ.
+
+$$
+u = \frac{2}{\pi} - \frac{4}{\pi}\sum_{k=1}^{\infty}\frac{e^{-12k^{2}t}\cos 2kx}{4k^{2} - 1}
+$$
+
+Khi $t \to \infty$: $u \to \dfrac{2}{\pi}$, là nhiệt độ trung bình lúc đầu.
+
+**▸ ⚠️ LƯU Ý**
+
+- Câu 3: $n = 1$ phải tính riêng vì công thức chung có $n^{2} - 1$ ở mẫu.
+- Hai đầu cách nhiệt thì nhiệt không mất đi. Đáp số tiến về 0 là sai.

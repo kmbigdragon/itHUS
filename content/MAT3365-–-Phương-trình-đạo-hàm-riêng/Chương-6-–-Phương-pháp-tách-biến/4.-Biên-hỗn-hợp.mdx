@@ -1,0 +1,50 @@
+---
+title: "4. Biên hỗn hợp"
+author: "Trần Đăng Quang Minh"
+description: "Một đầu cố định hoặc giữ lạnh, một đầu tự do hoặc cách nhiệt, hàm riêng có chỉ số nửa nguyên."
+---
+
+**▸ HÀM RIÊNG**
+
+$X(0) = 0$, $X'(L) = 0$: $X = B\sin\omega x$, $\cos\omega L = 0$, $\omega L = \dfrac{\pi}{2} + n\pi$.
+
+<Formula title="Khai triển theo sin nửa nguyên">
+
+$$
+f(x) = \sum_{n=0}^{\infty}b_{n}\sin\frac{(n + 1/2)\pi x}{L}, \qquad b_{n} = \frac{2}{L}\int_{0}^{L}f(x)\sin\frac{(n + 1/2)\pi x}{L}dx
+$$
+
+</Formula>
+
+Đổi hai đầu cho nhau thì $\sin$ thành $\cos$.
+
+**Giá trị hay dùng**, với $\omega = \dfrac{(n + 1/2)\pi}{L}$: $\sin\omega L = (-1)^{n}$, $\cos\omega L = 0$.
+
+**▸ VÍ DỤ 1**
+
+$u_{t} = u_{xx}$, $0 < x < 1$, $u(0, t) = 0$, $u_{x}(1, t) = 0$, $u(x, 0) = x$.
+
+- **Bước 1:** $\omega_{n} = \left(n + \dfrac{1}{2}\right)\pi$, $X_{n} = \sin\omega_{n}x$.
+- **Bước 2:** $b_{n} = 2\displaystyle\int_{0}^{1}x\sin\omega_{n}x\,dx = 2\left[-\dfrac{x\cos\omega_{n}x}{\omega_{n}} + \dfrac{\sin\omega_{n}x}{\omega_{n}^{2}}\right]_{0}^{1} = \dfrac{2(-1)^{n}}{\omega_{n}^{2}}$.
+
+$$
+u = \sum_{n=0}^{\infty}\frac{2(-1)^{n}}{(n + 1/2)^{2}\pi^{2}}\,e^{-(n + 1/2)^{2}\pi^{2}t}\sin\left(n + \frac{1}{2}\right)\pi x
+$$
+
+**▸ VÍ DỤ 2: HÌNH CHỮ NHẬT**
+
+$u_{t} = u_{xx} + u_{yy}$, $0 < x < 2$, $-1 < y < 1$; $u_{x} = 0$ tại $x = 0$, $u = 0$ tại $x = 2$, $u_{y} = 0$ tại $y = \pm 1$; $u(x, y, 0) = x$.
+
+- **Bước 1:** Dữ kiện không phụ thuộc $y$, biên theo $y$ cách nhiệt. Vậy $u$ không phụ thuộc $y$. Còn bài một chiều.
+- **Bước 2:** $\omega_{n} = \dfrac{(n + 1/2)\pi}{2}$, $X_{n} = \cos\omega_{n}x$, $a_{n} = \displaystyle\int_{0}^{2}x\cos\omega_{n}x\,dx = \dfrac{2(-1)^{n}}{\omega_{n}} - \dfrac{1}{\omega_{n}^{2}}$.
+
+$$
+u = \sum_{n=0}^{\infty}\left[\frac{2(-1)^{n}}{\omega_{n}} - \frac{1}{\omega_{n}^{2}}\right]e^{-\omega_{n}^{2}t}\cos\omega_{n}x
+$$
+
+Nếu dữ kiện phụ thuộc cả $y$ thì dùng chuỗi hai chỉ số với $\cos\omega_{n}x\,\cos\dfrac{m\pi(y + 1)}{2}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- $n$ bắt đầu từ **0**, và số hạng $n = 0$ không phải hằng số.
+- Miền theo $y$ là $(-1, 1)$: hàm riêng là $\cos\dfrac{m\pi(y + 1)}{2}$, phải dời về gốc.

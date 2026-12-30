@@ -1,0 +1,59 @@
+---
+title: "5. Phương trình nửa tuyến tính"
+author: "Trần Đăng Quang Minh"
+description: "Vế phải phụ thuộc phi tuyến vào u, nghiệm có thể vô hạn sau một quãng dù dữ kiện rất đẹp."
+---
+
+**▸ DẠNG**
+
+$$
+a(x, y)u_{x} + b(x, y)u_{y} = f(x, y, u)
+$$
+
+Đặc trưng **không** phụ thuộc $u$, nên vẫn tìm được như trước. Chỉ khác là dọc đặc trưng, $u$ thỏa một phương trình vi phân **phi tuyến**.
+
+<Formula title="Hệ đặc trưng">
+
+$$
+\frac{dx}{d\tau} = a, \qquad \frac{dy}{d\tau} = b, \qquad \frac{du}{d\tau} = f(x, y, u)
+$$
+
+</Formula>
+
+**▸ VÍ DỤ BÙNG NỔ**
+
+$u_{x} + u_{y} = u^{2}$, $u(x, 0) = x$.
+
+- **Bước 1:** $\Gamma$: $x = s$, $y = 0$, $u = s$. Hướng $(1, 1)$ không song song trục $Ox$.
+- **Bước 2:** $x = s + \tau$, $y = \tau$. $u' = u^{2}$, $u(0) = s$ cho $u = \dfrac{s}{1 - s\tau}$.
+- **Bước 3:** $\tau = y$, $s = x - y$.
+
+$$
+u = \frac{x - y}{1 - y(x - y)}
+$$
+
+![Đặc trưng xuất phát ở x lớn bùng nổ rất sớm](/content/MAT3365/C2/bung-no.svg)
+
+Nghiệm tồn tại khi đi từ $y = 0$ mà mẫu chưa bằng 0. Với $s = x - y > 0$, nó vô hạn tại $y = \dfrac{1}{s}$.
+
+**▸ VÍ DỤ 2**
+
+$u_{t} + u_{x} = -u^{2}$, $u(x, 0) = f(x) \ge 0$.
+
+- Dọc $x = s + t$: $u' = -u^{2}$, $u = \dfrac{f(s)}{1 + tf(s)}$.
+- $u = \dfrac{f(x - t)}{1 + tf(x - t)}$: tồn tại với mọi $t \ge 0$, giảm dần về 0.
+
+Cùng một bậc hai, đổi dấu là đổi hẳn số phận.
+
+**▸ VÍ DỤ 3**
+
+$u_{x} + 2xu_{y} = e^{-u}$, $u(0, y) = 0$.
+
+- Đặc trưng: $\dfrac{dy}{dx} = 2x$, $y - x^{2} = s$.
+- $\dfrac{du}{dx} = e^{-u}$, $e^{u} = x + 1$ (vì $u = 0$ khi $x = 0$).
+- $u = \ln(1 + x)$, chỉ có nghĩa khi $x > -1$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Phải nêu **miền** của nghiệm: phần liên thông chứa $\Gamma$ mà mẫu khác 0.
+- Nghiệm bùng nổ không phải do đặc trưng cắt nhau. Đặc trưng ở đây là các đường song song.

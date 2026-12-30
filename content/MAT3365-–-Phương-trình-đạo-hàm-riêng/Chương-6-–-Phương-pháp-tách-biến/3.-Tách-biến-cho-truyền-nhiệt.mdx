@@ -1,0 +1,67 @@
+---
+title: "3. Tách biến cho truyền nhiệt"
+author: "Trần Đăng Quang Minh"
+description: "Mô hình thanh nóng, chuỗi nghiệm có thừa số mũ giảm, so sánh hai đầu cách nhiệt và hai đầu giữ lạnh."
+---
+
+**▸ MÔ HÌNH**
+
+Nhiệt chảy từ nơi nóng sang nơi lạnh, dòng nhiệt tỉ lệ với $-u_{x}$. Trên một đoạn nhỏ, nhiệt vào trừ nhiệt ra làm đổi nhiệt độ:
+
+<Formula title="Phương trình truyền nhiệt">
+
+$$
+u_{t} = Ku_{xx}, \qquad K > 0
+$$
+
+</Formula>
+
+**Đọc phương trình:** chỗ $u$ thấp hơn trung bình xung quanh ($u_{xx} > 0$) thì ấm lên, chỗ cao hơn thì nguội đi.
+
+**▸ CHUỖI NGHIỆM**
+
+Tách $u = XT$: $\dfrac{T'}{KT} = \dfrac{X''}{X} = -\lambda$, nên $T_{n} = a_{n}e^{-K\lambda_{n}t}$.
+
+<Formula title="Hai kiểu biên thường gặp">
+
+Hai đầu giữ 0 độ:
+
+$$
+u = \sum_{n=1}^{\infty}a_{n}e^{-K(n\pi/L)^{2}t}\sin\frac{n\pi x}{L}
+$$
+
+Hai đầu cách nhiệt:
+
+$$
+u = a_{0} + \sum_{n=1}^{\infty}a_{n}e^{-K(n\pi/L)^{2}t}\cos\frac{n\pi x}{L}
+$$
+
+</Formula>
+
+**▸ VÍ DỤ**
+
+Thanh dài $\pi$, $K = 2$, hai đầu cách nhiệt, nhiệt độ đầu $\sin x$.
+
+- **Bước 1:** $X_{n} = \cos nx$, $\lambda_{n} = n^{2}$, $n \ge 0$.
+- **Bước 2:** $a_{0} = \dfrac{1}{\pi}\displaystyle\int_{0}^{\pi}\sin x\,dx = \dfrac{2}{\pi}$.
+- **Bước 3:** $a_{n} = \dfrac{2}{\pi}\displaystyle\int_{0}^{\pi}\sin x\cos nx\,dx$, bằng 0 khi $n$ lẻ, bằng $\dfrac{4}{\pi(1 - n^{2})}$ khi $n$ chẵn.
+
+$$
+u = \frac{2}{\pi} + \frac{4}{\pi}\sum_{k=1}^{\infty}\frac{e^{-8k^{2}t}\cos 2kx}{1 - 4k^{2}}
+$$
+
+Nếu hai đầu giữ 0 độ thì chỉ một số hạng: $u = e^{-2t}\sin x$.
+
+![Cách nhiệt: nhiệt san đều. Giữ lạnh: nhiệt thoát hết ra ngoài](/content/MAT3365/C6/hai-kieu-bien.svg)
+
+**▸ ĐỌC KẾT QUẢ**
+
+- Số hạng $n$ lớn tắt rất nhanh ($e^{-Kn^{2}\cdots t}$). Sau một lúc chỉ còn số hạng đầu.
+- Cách nhiệt: $u \to a_{0}$, nhiệt độ **trung bình** ban đầu. Tổng nhiệt không đổi.
+- Giữ lạnh: $u \to 0$.
+- $\sin x$ ban đầu không thỏa $u_{x} = 0$ ở hai đầu, nhưng với $t > 0$ thì thỏa ngay.
+
+**▸ ⚠️ LƯU Ý**
+
+- Số mũ là $-K\lambda_{n}t$ với $\lambda_{n}$ đã **bình phương**.
+- Nhiệt độ cuối của thanh cách nhiệt là trung bình của $f$, không phải $f$ ở giữa thanh.

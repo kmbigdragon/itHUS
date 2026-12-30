@@ -1,0 +1,66 @@
+---
+title: "3. Đổi biến theo đặc trưng"
+author: "Trần Đăng Quang Minh"
+description: "Phương trình tuyến tính đầy đủ có số hạng cu và vế phải, đổi biến để đưa về phương trình vi phân thường theo một biến."
+---
+
+**▸ PHƯƠNG PHÁP**
+
+$a u_{x} + b u_{y} + cu = f$. Chọn biến mới sao cho một biến đứng yên trên đặc trưng.
+
+<Formula title="Đổi biến">
+
+Đặt $\xi = \varphi(x, y)$ (đặc trưng là $\varphi = C$), $\eta$ là hàm bất kỳ độc lập với $\xi$, ví dụ $\eta = x$ hoặc $\eta = y$. Với $u(x, y) = v(\xi, \eta)$:
+
+$$
+au_{x} + bu_{y} = (a\eta_{x} + b\eta_{y})\,v_{\eta}
+$$
+
+</Formula>
+
+Số hạng $v_{\xi}$ mất vì $a\xi_{x} + b\xi_{y} = 0$. Còn lại là phương trình vi phân thường theo $\eta$, với $\xi$ là tham số.
+
+**▸ CÁC BƯỚC**
+
+- **Bước 1:** Tìm đặc trưng $\varphi = C$, đặt $\xi = \varphi$.
+- **Bước 2:** Chọn $\eta$ đơn giản, kiểm tra $\xi_{x}\eta_{y} - \xi_{y}\eta_{x} \ne 0$.
+- **Bước 3:** Viết phương trình theo $v$, $\eta$. Đổi hết $x, y$ sang $\xi, \eta$.
+- **Bước 4:** Giải, "hằng số" là hàm của $\xi$.
+- **Bước 5:** Trả về $x, y$.
+
+**▸ VÍ DỤ 1**
+
+$2u_{x} + u_{y} + 3u = 0$, $u(x, 0) = x^{2}$.
+
+- **Bước 1:** $\dfrac{dy}{dx} = \dfrac{1}{2}$, $\xi = x - 2y$.
+- **Bước 2:** $\eta = y$. Định thức: $1\cdot 1 - (-2)\cdot 0 = 1$.
+- **Bước 3:** $v_{\eta} + 3v = 0$.
+- **Bước 4:** $v = g(\xi)e^{-3\eta}$.
+- **Bước 5:** $u = g(x - 2y)e^{-3y}$. Thay $y = 0$: $g(x) = x^{2}$.
+
+$$
+u = (x - 2y)^{2}e^{-3y}
+$$
+
+Thử: $2u_{x} + u_{y} = 4(x - 2y)e^{-3y} - 4(x - 2y)e^{-3y} - 3u = -3u$.
+
+**▸ VÍ DỤ 2**
+
+$xu_{x} + yu_{y} = u + x^{2}$, $x > 0$.
+
+- $\dfrac{dy}{dx} = \dfrac{y}{x}$, $\xi = \dfrac{y}{x}$, $\eta = x$.
+- $\eta v_{\eta} = v + \eta^{2}$, tức $v_{\eta} - \dfrac{v}{\eta} = \eta$. Nhân $\dfrac{1}{\eta}$: $\left(\dfrac{v}{\eta}\right)_{\eta} = 1$.
+- $v = \eta^{2} + \eta g(\xi)$. Vậy $u = x^{2} + x\,g\!\left(\dfrac{y}{x}\right)$.
+
+**▸ VÍ DỤ 3**
+
+$yu_{x} + e^{x}u_{y} = yx^{2}u$, $y > 0$.
+
+- $\dfrac{dy}{dx} = \dfrac{e^{x}}{y}$, $y\,dy = e^{x}dx$, $\xi = \dfrac{y^{2}}{2} - e^{x}$.
+- $\eta = x$: $yv_{\eta} = y\eta^{2}v$, $v = g(\xi)e^{\eta^{3}/3}$.
+- $u = e^{x^{3}/3}\,g\!\left(\dfrac{y^{2}}{2} - e^{x}\right)$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Sau đổi biến, trong phương trình không còn chữ $x, y$ nào.
+- Hàm tùy ý $g(\xi)$ xuất hiện khi tích phân theo $\eta$. Viết $+C$ là sai.

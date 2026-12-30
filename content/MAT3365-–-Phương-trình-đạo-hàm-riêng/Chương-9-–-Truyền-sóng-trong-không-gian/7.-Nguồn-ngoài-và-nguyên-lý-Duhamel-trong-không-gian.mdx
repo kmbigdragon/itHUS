@@ -1,0 +1,61 @@
+---
+title: "7. Nguồn ngoài và nguyên lý Duhamel trong không gian"
+author: "Trần Đăng Quang Minh"
+description: "Mỗi thời điểm nguồn thành một vận tốc đầu, thế vị trễ và bài toán nguồn co dần."
+---
+
+**▸ CÔNG THỨC**
+
+$u_{tt} = c^{2}\Delta u + f(X, t)$, $u(X, 0) = u_{t}(X, 0) = 0$.
+
+<Formula title="Duhamel cho sóng">
+
+Với mỗi $s$, giải $w_{tt} = c^{2}\Delta w$, $w(X, 0; s) = 0$, $w_{t}(X, 0; s) = f(X, s)$. Khi đó
+
+$$
+u(X, t) = \int_{0}^{t}w(X, t - s; s)\,ds
+$$
+
+</Formula>
+
+$f$ vào vai **vận tốc** đầu, khác với truyền nhiệt.
+
+Ghép với Kirchhoff được công thức **thế vị trễ**:
+
+$$
+u(P, t) = \frac{1}{4\pi c^{2}}\iiint_{|Y - P| < ct}\frac{f\left(Y, t - |Y - P|/c\right)}{|Y - P|}\,dY
+$$
+
+Cái nghe thấy lúc $t$ là cái nguồn phát ra lúc $t - \dfrac{|Y - P|}{c}$.
+
+**▸ VÍ DỤ ĐƠN GIẢN**
+
+- $f = x^{2}$: $w = t\left(x^{2} + \dfrac{c^{2}t^{2}}{3}\right)$, $u = \displaystyle\int_{0}^{t}\left(qx^{2} + \frac{c^{2}q^{3}}{3}\right)dq = \frac{x^{2}t^{2}}{2} + \frac{c^{2}t^{4}}{12}$.
+- $f = tx$: $w = sxt$, $u = x\displaystyle\int_{0}^{t}s(t - s)ds = \frac{xt^{3}}{6}$.
+
+**▸ VÍ DỤ: NGUỒN CO DẦN**
+
+$u_{tt} = 4\Delta u + f$, $f = 1$ khi $r \le 1 - 2t$, $0$ ở chỗ khác. Tính $u$ tại $P$ cách tâm 10.
+
+- **Bước 1:** Cố định $s < \dfrac{1}{2}$. Vận tốc đầu bằng 1 trong hình cầu bán kính $a = 1 - 2s$. Bài chỏm cầu với $c = 2$, $d = 10$:
+
+$$
+w(P, \tau; s) = \frac{(1 - 2s)^{2} - (2\tau - 10)^{2}}{80} \quad \text{ khi } |2\tau - 10| < 1 - 2s
+$$
+
+- **Bước 2:** Thay $\tau = t - s$. Điều kiện thành $|2t - 10 - 2s| < 1 - 2s$, tức $2t < 11$ và $s < \dfrac{2t - 9}{4}$.
+- **Bước 3:** Tử số phân tích thành $(11 - 2t)(2t - 9 - 4s)$.
+- **Bước 4:** Khi $\dfrac{9}{2} < t < \dfrac{11}{2}$:
+
+$$
+u = \frac{11 - 2t}{80}\int_{0}^{(2t - 9)/4}(2t - 9 - 4s)\,ds = \frac{(11 - 2t)(2t - 9)^{2}}{640}
+$$
+
+Ngoài khoảng đó $u = 0$.
+
+![Nguồn co lại rồi tắt, tín hiệu ở xa kéo dài một đơn vị thời gian](/content/MAT3365/C9/nguon-co.svg)
+
+**▸ ⚠️ LƯU Ý**
+
+- Tìm **miền của $s$** trước khi tích phân. Đây là bước dễ sai nhất.
+- Kiểm tra cận trên $\dfrac{2t - 9}{4} \le \dfrac{1}{2}$: đúng vì $t \le \dfrac{11}{2}$.

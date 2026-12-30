@@ -1,0 +1,67 @@
+---
+title: "5. Nửa trục và đoạn"
+author: "Trần Đăng Quang Minh"
+description: "Thác triển lẻ hoặc chẵn rồi dùng công thức Poisson, nguồn ảnh, biên khác 0 và đoạn hữu hạn."
+---
+
+**▸ NỬA TRỤC**
+
+$u_{t} = Ku_{xx}$, $x > 0$, $u(x, 0) = f(x)$. Nghiệm trên cả trục giữ tính lẻ, chẵn của dữ kiện, nên thác triển giống phần sóng.
+
+<Formula title="Hai công thức">
+
+$u(0, t) = 0$, thác triển **lẻ**:
+
+$$
+u = \frac{1}{\sqrt{4\pi Kt}}\int_{0}^{\infty}\left[e^{-\frac{(x - y)^{2}}{4Kt}} - e^{-\frac{(x + y)^{2}}{4Kt}}\right]f(y)\,dy
+$$
+
+$u_{x}(0, t) = 0$, thác triển **chẵn**: đổi dấu trừ thành dấu cộng.
+
+</Formula>
+
+![Nguồn ảnh ở vị trí đối xứng, trái dấu hoặc cùng dấu](/content/MAT3365/C8/nguon-anh.svg)
+
+**▸ VÍ DỤ**
+
+**1.** $u(0, t) = 0$, $f = 1$: thác triển lẻ là hàm dấu.
+
+$$
+u = \frac{1}{2}\left[1 + \operatorname{erf}\frac{x}{\sqrt{4Kt}}\right] - \frac{1}{2}\left[1 - \operatorname{erf}\frac{x}{\sqrt{4Kt}}\right] = \operatorname{erf}\frac{x}{\sqrt{4Kt}}
+$$
+
+**2.** $u(0, t) = 0$, $f = xe^{-x^{2}}$: biểu thức đã lẻ sẵn, dùng luôn kết quả cả trục.
+
+**3.** $u_{x}(0, t) = 0$, $f = \chi_{[0, 1]}$: thác triển chẵn là $\chi_{[-1, 1]}$.
+
+$$
+u = \frac{1}{2}\left[\operatorname{erf}\frac{x + 1}{\sqrt{4Kt}} - \operatorname{erf}\frac{x - 1}{\sqrt{4Kt}}\right]
+$$
+
+**▸ BIÊN KHÁC 0**
+
+$u(0, t) = A$ không đổi: đặt $v = u - A$, $v(0, t) = 0$, $v(x, 0) = f - A$.
+
+**Ví dụ 4:** thanh rất dài ở 0 độ, từ lúc $t = 0$ giữ đầu $x = 0$ ở 100 độ. $v(x, 0) = -100$:
+
+$$
+u = 100\left(1 - \operatorname{erf}\frac{x}{\sqrt{4Kt}}\right)
+$$
+
+Chỗ đạt 50 độ: $\operatorname{erf}\dfrac{x}{\sqrt{4Kt}} = \dfrac{1}{2}$, $x \approx 0.477\sqrt{4Kt}$. Muốn sâu gấp đôi phải chờ **gấp bốn** thời gian.
+
+**▸ ĐOẠN HỮU HẠN**
+
+Thác triển tuần hoàn theo đúng bảng bốn kiểu biên ở chương 5, rồi dùng công thức Poisson.
+
+**Ví dụ 5:** $v_{t} = 2v_{xx}$, $0 < x < 1$, $v(0, t) = 0$, $v_{x}(1, t) = 0$, $f = \sin\dfrac{\pi x}{2}$.
+
+- Thác triển cần: chẵn tại $x = 1$, lẻ tại $x = 0$, chu kỳ 4. $\sin\dfrac{\pi x}{2}$ trên cả trục có đủ cả ba tính chất: $\sin\dfrac{\pi(2 - x)}{2} = \sin\dfrac{\pi x}{2}$, là hàm lẻ, chu kỳ 4.
+- Vậy $f^{*} = \sin\dfrac{\pi x}{2}$, bảng cho $v = e^{-2\cdot\pi^{2}t/4}\sin\dfrac{\pi x}{2} = e^{-\pi^{2}t/2}\sin\dfrac{\pi x}{2}$.
+
+Dùng chuỗi hay dùng thác triển đều ra một nghiệm. $t$ nhỏ thì thác triển tiện, $t$ lớn thì chuỗi tiện.
+
+**▸ ⚠️ LƯU Ý**
+
+- Phải **nói rõ** đã thác triển kiểu gì trước khi viết công thức. Đây là chỗ hay bị trừ điểm.
+- $f(0) \ne 0$ mà biên bằng 0 vẫn được: nghiệm nhảy tại góc $(0, 0)$ nhưng trơn khi $t > 0$.

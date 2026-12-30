@@ -1,0 +1,132 @@
+---
+title: "Lời nói đầu"
+author: "Trần Đăng Quang Minh"
+description: "Môn Phương trình đạo hàm riêng học gì, các chương nối với nhau thế nào, cần ôn gì trước, giữa kỳ và cuối kỳ tập trung vào đâu."
+---
+
+**▸ MÔN NÀY HỌC GÌ**
+
+Nhiệt độ của một thanh sắt phụ thuộc cả vị trí $x$ lẫn thời gian $t$. Quy luật của nó là phương trình có đạo hàm theo $x$ và theo $t$: **phương trình đạo hàm riêng**. Môn này xoay quanh ba hiện tượng:
+
+- **Truyền sóng:** dây đàn, âm thanh.
+- **Truyền nhiệt:** nóng lan sang lạnh.
+- **Trạng thái cân bằng:** nhiệt độ khi mọi thứ đã ổn định (phương trình Laplace).
+
+![Các chương và quan hệ giữa chúng](/content/MAT3365/C0/lo-trinh.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chương</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nội dung</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Khái niệm, ôn phương trình vi phân, chuỗi Fourier</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phương trình cấp một, đường đặc trưng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phương trình tựa tuyến tính, dòng xe, sốc</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phương trình cấp hai: phân loại, dạng chính tắc</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Truyền sóng một chiều</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phương pháp tách biến</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phương trình Laplace và Poisson</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Truyền nhiệt trên miền không bị chặn</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Truyền sóng trong không gian</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ôn tập giữa kỳ, cuối kỳ</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CẦN BIẾT TRƯỚC**
+
+- **Phương trình vi phân:** cấp một tuyến tính, cấp hai hệ số hằng. Bài 2 chương 1 nhắc lại đủ dùng.
+- **Giải tích nhiều biến:** đạo hàm hàm hợp, tích phân hai lớp, tích phân mặt.
+- **Chuỗi Fourier:** tính hệ số bằng tích phân từng phần.
+
+**▸ CÁCH HỌC**
+
+- **Vẽ hình trước, tính sau.** Đường đặc trưng, sóng tiến, sóng lùi đều nhìn thấy được.
+- Mỗi bài toán có ba phần: **phương trình**, **điều kiện ban đầu**, **điều kiện biên**. Viết đủ ba phần rồi mới giải.
+- Làm xong thì **thử lại**: thay vào phương trình, rồi thay vào từng điều kiện.
+
+**▸ KÝ HIỆU**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ký hiệu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{x}, u_{xx}, u_{xy}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đạo hàm riêng của $u$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Delta u$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{xx} + u_{yy}$, trong không gian thêm $u_{zz}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\partial_{\nu}u$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đạo hàm theo pháp tuyến ngoài của biên</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$c$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vận tốc truyền sóng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$K$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hệ số dẫn nhiệt</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\chi_{D}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hàm bằng 1 trên $D$, bằng 0 ở ngoài</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\operatorname{erf}(x)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{2}{\sqrt{\pi}}\displaystyle\int_{0}^{x}e^{-s^{2}}ds$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$f^{*}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hàm $f$ sau khi thác triển</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Phương trình truyền sóng viết $u_{tt} = c^{2}u_{xx}$, có **bình phương**. Phương trình truyền nhiệt viết $u_{t} = Ku_{xx}$, không bình phương.
+- Số thập phân trong công thức viết bằng dấu chấm, ví dụ $0.5$.

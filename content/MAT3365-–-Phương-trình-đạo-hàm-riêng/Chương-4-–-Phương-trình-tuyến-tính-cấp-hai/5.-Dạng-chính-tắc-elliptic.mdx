@@ -1,0 +1,124 @@
+---
+title: "5. Dạng chính tắc elliptic"
+author: "Trần Đăng Quang Minh"
+description: "Đặc trưng phức, lấy phần thực và phần ảo làm biến mới, phương trình có phần chính là Laplace."
+---
+
+**▸ PHƯƠNG PHÁP**
+
+$\Delta < 0$: $\dfrac{dy}{dx} = \dfrac{B \pm i\sqrt{-\Delta}}{2A}$. Giải một phương trình được $\varphi + i\psi = C$.
+
+<Formula title="Dạng chính tắc">
+
+Đặt $\xi = \operatorname{Re}$, $\eta = \operatorname{Im}$ của tích phân phức:
+
+$$
+v_{\xi\xi} + v_{\eta\eta} = \Phi(\xi, \eta, v, v_{\xi}, v_{\eta})
+$$
+
+</Formula>
+
+Lấy nghiệm dấu cộng hay dấu trừ đều được, chỉ khác dấu của $\eta$.
+
+**▸ VÍ DỤ 1**
+
+$2u_{xx} + 2u_{xy} + u_{yy} + u_{x} + u_{y} = u$.
+
+- **Bước 1:** $\Delta = 4 - 8 = -4$. $\dfrac{dy}{dx} = \dfrac{2 + 2i}{4} = \dfrac{1 + i}{2}$.
+- **Bước 2:** $y - \dfrac{x}{2} - i\dfrac{x}{2} = C$. Đặt $\xi = y - \dfrac{x}{2}$, $\eta = \dfrac{x}{2}$.
+- **Bước 3:** $u_{x} = -\dfrac{1}{2}v_{\xi} + \dfrac{1}{2}v_{\eta}$, $u_{y} = v_{\xi}$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hệ số</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$v_{\xi}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$v_{\eta}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$v_{\xi\xi}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$v_{\xi\eta}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$v_{\eta\eta}$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{x}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1/2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1/2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{y}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{xx}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1/4$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1/2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1/4$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{xy}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1/2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1/2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{yy}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">**Tổng**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**1/2**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**1/2**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**1/2**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**0**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**1/2**</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+- **Bước 4:** Nhân 2: $v_{\xi\xi} + v_{\eta\eta} + v_{\xi} + v_{\eta} = 2v$.
+
+**▸ VÍ DỤ 2: HỆ SỐ THAY ĐỔI**
+
+$u_{xx} + 2y\sin x\,u_{xy} + y^{2}u_{yy} + y\cos x\,u_{y} = 0$, $|x| < \dfrac{\pi}{2}$, $y > 0$.
+
+- **Bước 1:** $\Delta = 4y^{2}\sin^{2}x - 4y^{2} = -4y^{2}\cos^{2}x < 0$.
+- **Bước 2:** $\dfrac{dy}{dx} = y(\sin x + i\cos x)$. Tách biến: $\ln y + \cos x - i\sin x = C$.
+- **Bước 3:** $\xi = \ln y + \cos x$, $\eta = \sin x$.
+- **Bước 4:** $\xi_{x} = -\sin x$, $\xi_{y} = \dfrac{1}{y}$, $\eta_{x} = \cos x$, $\eta_{y} = 0$.
+- $v_{\xi\xi}$: $\sin^{2}x - 2\sin^{2}x + 1 = \cos^{2}x$. $v_{\eta\eta}$: $\cos^{2}x$. $v_{\xi\eta}$: $-2\sin x\cos x + 2\sin x\cos x = 0$.
+- $v_{\xi}$: $\xi_{xx} + y^{2}\xi_{yy} + y\cos x\,\xi_{y} = -\cos x - 1 + \cos x = -1$. $v_{\eta}$: $\eta_{xx} = -\sin x$.
+- **Bước 5:** Với $\cos^{2}x = 1 - \eta^{2}$:
+
+$$
+(1 - \eta^{2})(v_{\xi\xi} + v_{\eta\eta}) - v_{\xi} - \eta v_{\eta} = 0
+$$
+
+**▸ ⚠️ LƯU Ý**
+
+- Phương trình elliptic **không** có nghiệm tổng quát dạng hai hàm thực tùy ý như hyperbolic. Đề thường chỉ yêu cầu đưa về dạng chính tắc.
+- $\xi_{yy} = -\dfrac{1}{y^{2}}$ ở ví dụ 2 rất dễ quên.

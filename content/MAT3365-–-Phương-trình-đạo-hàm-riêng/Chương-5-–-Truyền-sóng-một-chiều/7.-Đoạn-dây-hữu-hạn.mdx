@@ -1,0 +1,108 @@
+---
+title: "7. Đoạn dây hữu hạn"
+author: "Trần Đăng Quang Minh"
+description: "Thác triển qua cả hai đầu dây thành hàm tuần hoàn, bốn kiểu biên và chu kỳ dao động theo thời gian."
+---
+
+**▸ THÁC TRIỂN QUA HAI ĐẦU**
+
+Mỗi đầu dây là một tấm gương. Đầu cố định lật dấu, đầu tự do giữ dấu. Phản xạ liên tiếp qua hai gương ra hàm **tuần hoàn**.
+
+![Phần tô vàng là đoạn dây thật](/content/MAT3365/C5/bon-kieu.svg)
+
+<Formula title="Bốn kiểu biên">
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đầu $x = 0$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đầu $x = L$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thác triển</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chu kỳ theo $x$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">cố định</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cố định</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lẻ tại $0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2L$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">tự do</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tự do</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chẵn tại $0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2L$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">cố định</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tự do</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chẵn tại $L$, rồi lẻ tại $0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4L$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">tự do</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cố định</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lẻ tại $L$, rồi chẵn tại $0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4L$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</Formula>
+
+Sau đó dùng D'Alembert với $f^{*}, g^{*}$.
+
+**▸ CÁC BƯỚC CHO KIỂU HỖN HỢP**
+
+- **Bước 1:** Từ $(0, L)$ sang $(L, 2L)$ theo đầu $L$: tự do thì $f^{*}(x) = f(2L - x)$, cố định thì $-f(2L - x)$.
+- **Bước 2:** Từ $(0, 2L)$ sang $(-2L, 0)$ theo đầu $0$: cố định thì lẻ, tự do thì chẵn.
+- **Bước 3:** Lặp lại với chu kỳ $4L$.
+
+**▸ CHU KỲ THEO THỜI GIAN**
+
+$f^{*}$ chu kỳ $P$ thì tăng $t$ thêm $\dfrac{P}{c}$, dáng dây trở về như cũ.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Biên</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chu kỳ theo $t$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">hai đầu cố định</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{2L}{c}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">hai đầu tự do, $\displaystyle\int_{0}^{L}g = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{2L}{c}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">một cố định, một tự do</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{4L}{c}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+- Hai đầu tự do mà $\displaystyle\int_{0}^{L}g \ne 0$: cả dây trôi dần, $u$ có phần $\dfrac{t}{L}\displaystyle\int_{0}^{L}g$. Không tuần hoàn.
+- Kiểu hỗn hợp: sau $\dfrac{2L}{c}$ dây ở đúng vị trí **đối dấu**, $u\!\left(x, t + \dfrac{2L}{c}\right) = -u(x, t)$. Phải thêm một lần nữa mới trở lại.
+
+**▸ VÍ DỤ**
+
+$u_{tt} = u_{xx}$, $0 < x < 2$, hai đầu tự do, $f = x - 1$, $g = 0$. Tính $u(x, 1)$, $u(x, 2)$.
+
+- $f^{*}(x) = |x| - 1$ trên $(-2, 2)$, chu kỳ 4.
+- $u(x, 1) = \dfrac{f^{*}(x - 1) + f^{*}(x + 1)}{2}$. Với $0 < x < 1$: $\dfrac{(-x) + x}{2} = 0$. Với $1 < x < 2$: $\dfrac{(x - 2) + (2 - x)}{2} = 0$.
+- Lúc $t = 1$ cả dây nằm ngang ở vị trí cân bằng.
+- $u(x, 2) = \dfrac{f^{*}(x - 2) + f^{*}(x + 2)}{2} = 1 - x$: đối dấu dáng đầu.
+
+**▸ ⚠️ LƯU Ý**
+
+- Kiểu hỗn hợp có chu kỳ $4L$, không phải $2L$. Nhầm chỗ này thì hình vẽ từ lần dội thứ hai trở đi sai hết.
+- "Chẵn tại $L$" nghĩa là đối xứng qua đường $x = L$, khác với chẵn quanh gốc.

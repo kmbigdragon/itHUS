@@ -1,0 +1,45 @@
+---
+title: "11. Bài tập truyền sóng một chiều"
+author: "Trần Đăng Quang Minh"
+description: "Tám bài về D'Alembert, hình bình hành, thác triển, nguồn ngoài và năng lượng, có lời giải."
+---
+
+**▸ ĐỀ BÀI**
+
+- **Bài 1:** $u_{tt} = 9u_{xx}$ trên cả trục, $u(x, 0) = 0$, $u_{t}(x, 0) = xe^{-x^{2}}$.
+- **Bài 2:** $u_{tt} = u_{xx}$, $t > |x|$, $u(s, s) = s^{2}$, $u(-s, s) = s$ với $s \ge 0$.
+- **Bài 3:** $u_{tt} = 4u_{xx}$, $x > 0$, $u(0, t) = 0$, $u(x, 0) = 0$, $u_{t}(x, 0) = 1$. Tìm $u$.
+- **Bài 4:** Như bài 3 nhưng $u_{x}(0, t) = 0$.
+- **Bài 5:** $u_{tt} = u_{xx}$ trên $(0, 1)$, $u(0, t) = 0$, $u_{x}(1, t) = 0$, $u(x, 0) = x$, $u_{t}(x, 0) = 0$. Tính $u\!\left(\dfrac{1}{2}, \dfrac{3}{4}\right)$ và $u\!\left(\dfrac{1}{2}, 2\right)$.
+- **Bài 6:** $u_{tt} = c^{2}u_{xx} + e^{-t}$ trên cả trục, dữ kiện đầu bằng 0.
+- **Bài 7:** $u_{tt} = u_{xx}$, $x > 0$, $u(0, t) = t^{2}$, $u(x, 0) = x^{2}$, $u_{t}(x, 0) = 0$.
+- **Bài 8:** Chứng minh $u_{tt} = u_{xx} - u$ trên $(0, L)$, hai đầu cố định, có nhiều nhất một nghiệm khi cho $u(x, 0)$, $u_{t}(x, 0)$.
+
+**▸ LỜI GIẢI**
+
+**Bài 1.** $\dfrac{1}{6}\displaystyle\int_{x - 3t}^{x + 3t}se^{-s^{2}}ds = \dfrac{1}{12}\left[e^{-(x - 3t)^{2}} - e^{-(x + 3t)^{2}}\right]$.
+
+**Bài 2.** $u = \left(\dfrac{x + t}{2}\right)^{2} + \dfrac{t - x}{2}$.
+
+**Bài 3.** $x > 2t$: $\dfrac{1}{4}\cdot 4t = t$. $x < 2t$: $\dfrac{1}{4}\displaystyle\int_{2t - x}^{2t + x}ds = \dfrac{x}{2}$. Sóng tới đâu dây dừng ở đó.
+
+**Bài 4.** $x > 2t$: $t$. $x < 2t$: $\dfrac{1}{4}[(x + 2t) + (2t - x)] = t$. Vậy $u = t$: cả dây tịnh tiến.
+
+**Bài 5.** $f^{*}$: $x$ trên $(0, 1)$, $2 - x$ trên $(1, 2)$, lẻ, chu kỳ 4.
+
+- $u\!\left(\dfrac{1}{2}, \dfrac{3}{4}\right) = \dfrac{1}{2}\left[f^{*}\!\left(-\dfrac{1}{4}\right) + f^{*}\!\left(\dfrac{5}{4}\right)\right] = \dfrac{1}{2}\left(-\dfrac{1}{4} + \dfrac{3}{4}\right) = \dfrac{1}{4}$.
+- $u\!\left(\dfrac{1}{2}, 2\right) = \dfrac{1}{2}\left[f^{*}\!\left(-\dfrac{3}{2}\right) + f^{*}\!\left(\dfrac{5}{2}\right)\right] = \dfrac{1}{2}\left(-\dfrac{1}{2} - \dfrac{1}{2}\right) = -\dfrac{1}{2}$, đúng bằng $-f\!\left(\dfrac{1}{2}\right)$.
+
+**Bài 6.** Không phụ thuộc $x$: $u'' = e^{-t}$, $u = e^{-t} - 1 + t$.
+
+**Bài 7.** $u = x^{2} + t^{2}$: thử $u_{tt} = 2 = u_{xx}$, biên $t^{2}$, đầu $x^{2}$, $u_{t}(x, 0) = 0$. Đủ cả. Theo tính duy nhất, đó là nghiệm. (Làm bằng công thức: $x < t$: $\dfrac{(x + t)^{2} - (t - x)^{2}}{2} + (t - x)^{2} = 2xt + (t - x)^{2} = x^{2} + t^{2}$.)
+
+**Bài 8.** $E = \dfrac{1}{2}\displaystyle\int_{0}^{L}(w_{t}^{2} + w_{x}^{2} + w^{2})dx$.
+
+- $E' = \displaystyle\int(w_{t}w_{tt} + w_{x}w_{xt} + ww_{t}) = \int[w_{t}(w_{xx} - w) + w_{x}w_{xt} + ww_{t}] = [w_{t}w_{x}]_{0}^{L} = 0$.
+- $E(0) = 0$ nên $E(t) = 0$, suy ra $w = 0$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Bài 8: chọn năng lượng sao cho số hạng thừa triệt tiêu. Có $-u$ ở vế phải thì thêm $\dfrac{1}{2}u^{2}$.
+- Bài 3 và 4: cùng dữ kiện, khác đầu dây, kết quả khác hẳn.

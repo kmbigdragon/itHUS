@@ -1,0 +1,73 @@
+---
+title: "2. Tách biến cho dây rung"
+author: "Trần Đăng Quang Minh"
+description: "Sáu bước từ tách biến tới chuỗi nghiệm, ví dụ dây hai đầu cố định, dây gảy ở giữa và dây hai đầu tự do."
+---
+
+**▸ CÁC BƯỚC**
+
+- **Bước 1:** Kiểm tra phương trình và **biên** thuần nhất.
+- **Bước 2:** Thay $u = X(x)T(t)$, tách ra hai phương trình.
+- **Bước 3:** Giải Sturm Liouville được $\lambda_{n}, X_{n}$.
+- **Bước 4:** Giải $T_{n}'' + c^{2}\lambda_{n}T_{n} = 0$.
+- **Bước 5:** Cộng lại: $u = \sum T_{n}(t)X_{n}(x)$.
+- **Bước 6:** Thay $t = 0$, tìm hệ số từ $f$ và $g$.
+
+<Formula title="Hai đầu cố định">
+
+$$
+u = \sum_{n=1}^{\infty}\left(a_{n}\cos\frac{n\pi ct}{L} + b_{n}\sin\frac{n\pi ct}{L}\right)\sin\frac{n\pi x}{L}
+$$
+
+$$
+a_{n} = \frac{2}{L}\int_{0}^{L}f\sin\frac{n\pi x}{L}dx, \qquad b_{n} = \frac{2}{n\pi c}\int_{0}^{L}g\sin\frac{n\pi x}{L}dx
+$$
+
+</Formula>
+
+**▸ VÍ DỤ 1**
+
+$u_{tt} = 4u_{xx}$, $0 < x < \pi$, hai đầu cố định, $f = -3\sin^{2}x$, $g = \sin x\cos 2x$.
+
+- **Bước 3, 4:** $X_{n} = \sin nx$, $T_{n} = a_{n}\cos 2nt + b_{n}\sin 2nt$.
+- **Bước 6, $f$:** phải tính tích phân, vì $\sin^{2}x$ không phải tổng các $\sin nx$ trên $(0, \pi)$:
+
+$$
+a_{n} = \frac{2}{\pi}\int_{0}^{\pi}\frac{-3(1 - \cos 2x)}{2}\sin nx\,dx = \frac{24}{\pi n(n^{2} - 4)}
+$$
+
+với $n$ lẻ, còn $n$ chẵn thì $a_{n} = 0$.
+
+- **Bước 6, $g$:** $\sin x\cos 2x = \dfrac{\sin 3x - \sin x}{2}$, đồng nhất: $2b_{1} = -\dfrac{1}{2}$, $6b_{3} = \dfrac{1}{2}$.
+
+$$
+u = \sum_{n = 1, 3, 5, \dots}\frac{24\cos 2nt\,\sin nx}{\pi n(n^{2} - 4)} - \frac{1}{4}\sin 2t\sin x + \frac{1}{12}\sin 6t\sin 3x
+$$
+
+**▸ VÍ DỤ 2: GẢY Ở GIỮA**
+
+$c = 1$, $L = \pi$, $f = x$ khi $x < \dfrac{\pi}{2}$, $\pi - x$ khi $x > \dfrac{\pi}{2}$, $g = 0$.
+
+$$
+u = \frac{4}{\pi}\sum_{k=0}^{\infty}\frac{(-1)^{k}}{(2k + 1)^{2}}\cos(2k + 1)t\,\sin(2k + 1)x
+$$
+
+![Đỉnh bị cắt phẳng dần rồi lật xuống, đúng như trượt hai đồ thị](/content/MAT3365/C6/day-gay.svg)
+
+Chỉ có $n$ lẻ vì dáng đối xứng qua điểm giữa. Số hạng $n = 1$ là **âm cơ bản**, tần số $\dfrac{c}{2L}$. Các số hạng sau là **họa âm**.
+
+**▸ VÍ DỤ 3: HAI ĐẦU TỰ DO**
+
+$u_{tt} = u_{xx}$, $0 < x < 2$, $u_{x} = 0$ ở hai đầu, $f = x - 1$, $g = 0$.
+
+- $X_{n} = \cos\dfrac{n\pi x}{2}$, $n \ge 0$. $T_{0} = a_{0} + b_{0}t$.
+- $a_{0} = \dfrac{1}{2}\displaystyle\int_{0}^{2}(x - 1)dx = 0$, $a_{n} = \displaystyle\int_{0}^{2}(x - 1)\cos\frac{n\pi x}{2}dx = \dfrac{4((-1)^{n} - 1)}{n^{2}\pi^{2}}$, mọi $b_{n} = 0$.
+
+$$
+u = -\frac{8}{\pi^{2}}\sum_{k=0}^{\infty}\frac{1}{(2k + 1)^{2}}\cos\frac{(2k + 1)\pi t}{2}\cos\frac{(2k + 1)\pi x}{2}
+$$
+
+**▸ ⚠️ LƯU Ý**
+
+- $b_{n}$ có thêm mẫu $\dfrac{n\pi c}{L}$ vì đạo hàm $\sin$ theo $t$ sinh ra thừa số đó.
+- Hai đầu tự do: $T_{0} = a_{0} + b_{0}t$, $b_{0} = \dfrac{1}{L}\displaystyle\int_{0}^{L}g$. Không phải $\cos 0 = 1$ là xong.

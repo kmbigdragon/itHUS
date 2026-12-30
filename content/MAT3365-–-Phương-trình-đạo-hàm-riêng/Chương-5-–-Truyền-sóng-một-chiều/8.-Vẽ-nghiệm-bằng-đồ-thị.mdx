@@ -1,0 +1,45 @@
+---
+title: "8. Vẽ nghiệm bằng đồ thị"
+author: "Trần Đăng Quang Minh"
+description: "Quy trình vẽ dây tại từng thời điểm bằng cách trượt hai đồ thị, ví dụ có chỗ nhảy và cách tìm các điểm gãy."
+---
+
+**▸ QUY TRÌNH**
+
+- **Bước 1:** Thác triển $f$ thành $f^{*}$ (và $g$ thành $g^{*}$) theo kiểu biên.
+- **Bước 2:** Vẽ $F = \dfrac{f^{*}}{2} - \dfrac{1}{2c}\displaystyle\int_{0}^{x}g^{*}$, $G = \dfrac{f^{*}}{2} + \dfrac{1}{2c}\displaystyle\int_{0}^{x}g^{*}$.
+- **Bước 3:** Với mỗi $t$: trượt $F$ sang phải $ct$, trượt $G$ sang trái $ct$.
+- **Bước 4:** Cộng hai đồ thị trên đoạn dây thật.
+- **Bước 5:** Kiểm tra: đầu cố định phải bằng 0, đầu tự do phải có tiếp tuyến ngang.
+
+**▸ VÍ DỤ**
+
+$u_{tt} = u_{xx}$, $0 < x < 1$, hai đầu cố định, $u(x, 0) = 2x$, $u_{t}(x, 0) = 0$.
+
+![Dữ kiện không khớp ở đầu x = 1 nên dây có chỗ đứt chạy đi chạy lại](/content/MAT3365/C5/do-thi.svg)
+
+- **Bước 1:** $f^{*}(x) = 2x$ trên $(-1, 1)$, chu kỳ 2.
+- **Bước 3, $t = \dfrac{1}{2}$:**
+  - $0 < x < \dfrac{1}{2}$: $f^{*}\!\left(x - \dfrac{1}{2}\right) = 2x - 1$, $f^{*}\!\left(x + \dfrac{1}{2}\right) = 2x + 1$. Nửa tổng: $2x$.
+  - $\dfrac{1}{2} < x < 1$: $x + \dfrac{1}{2} > 1$, lùi một chu kỳ: $f^{*} = 2\left(x + \dfrac{1}{2} - 2\right) = 2x - 3$. Nửa tổng: $2x - 2$.
+- **$t = 1$:** $f^{*}(x - 1) = f^{*}(x + 1) = 2x - 2$. $u = 2x - 2$.
+- **$t = \dfrac{3}{2}$:** giống $t = \dfrac{1}{2}$.
+
+Dây trở lại dáng đầu lúc $t = 2$.
+
+**▸ TÌM CHỖ GÃY**
+
+Gọi $a$ là điểm $f^{*}$ hoặc $g^{*}$ gãy, nhảy. Nghiệm không trơn trên các đường
+
+$$
+x - ct = a, \qquad x + ct = a
+$$
+
+Lấy **mọi** điểm gãy sau thác triển, kể cả điểm mới sinh ra ở đầu dây.
+
+**Ví dụ:** $u_{tt} = 4u_{xx}$, $x > 0$, $g = 1$ trên $(1, 2)$. Sau thác triển, $g^{*}$ nhảy tại $\pm 1, \pm 2$. Các đường $x - 2t = \pm 1, \pm 2$ và $x + 2t = 1, 2$, lấy phần $x > 0$, $t > 0$.
+
+**▸ ⚠️ LƯU Ý**
+
+- $ct$ mới là quãng trượt. $c = 2$, $t = \dfrac{1}{2}$ thì trượt 1 đơn vị.
+- Đừng trượt đoạn $(0, L)$ rồi cộng. Phải trượt đồ thị **đã thác triển**.

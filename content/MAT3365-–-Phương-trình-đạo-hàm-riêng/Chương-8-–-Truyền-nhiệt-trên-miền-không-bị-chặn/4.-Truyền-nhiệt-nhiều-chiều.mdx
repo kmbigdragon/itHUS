@@ -1,0 +1,69 @@
+---
+title: "4. Truyền nhiệt nhiều chiều"
+author: "Trần Đăng Quang Minh"
+description: "Công thức Poisson trong mặt phẳng và không gian, dữ kiện là tích các hàm một biến thì nghiệm cũng là tích."
+---
+
+**▸ CÔNG THỨC**
+
+$u_{t} = K\Delta u$ trong $\mathbb{R}^{n}$, $u(X, 0) = f(X)$.
+
+<Formula title="Công thức Poisson nhiều chiều">
+
+$$
+u(X, t) = \frac{1}{(4\pi Kt)^{n/2}}\int_{\mathbb{R}^{n}}e^{-\frac{|X - Y|^{2}}{4Kt}}f(Y)\,dY
+$$
+
+$n = 2$: hệ số $\dfrac{1}{4\pi Kt}$. $n = 3$: hệ số $\dfrac{1}{(4\pi Kt)^{3/2}}$.
+
+</Formula>
+
+**▸ DỮ KIỆN TÁCH BIẾN**
+
+$e^{-|X - Y|^{2}/(4Kt)}$ là tích của các hàm một biến. Nếu $f$ cũng vậy thì tích phân bội tách thành tích.
+
+<Formula title="Nguyên lý tích">
+
+$f(x, y) = f_{1}(x)f_{2}(y)$ thì $u(x, y, t) = u_{1}(x, t)\,u_{2}(y, t)$, trong đó $u_{1}, u_{2}$ là nghiệm **một chiều** với dữ kiện $f_{1}, f_{2}$ và cùng $K$.
+
+</Formula>
+
+**Kiểm tra:** $u_{t} = u_{1t}u_{2} + u_{1}u_{2t} = K(u_{1xx}u_{2} + u_{1}u_{2yy}) = K\Delta u$.
+
+**▸ CÁC BƯỚC**
+
+- **Bước 1:** Viết $f$ thành tích, hoặc tổng của các tích.
+- **Bước 2:** Tra bảng một chiều cho từng thừa số.
+- **Bước 3:** Nhân lại, cộng lại.
+
+**▸ VÍ DỤ 1**
+
+$u_{t} = 2\Delta u$ trong $\mathbb{R}^{3}$, $f = e^{-2x^{2}}\sin^{2}y\,\chi_{[1, 2]}(z)$.
+
+- $e^{-2x^{2}}$, $a = 2$, $4aKt = 16t$: $\dfrac{1}{\sqrt{1 + 16t}}e^{-2x^{2}/(1 + 16t)}$.
+- $\sin^{2}y = \dfrac{1 - \cos 2y}{2}$: $\dfrac{1 - e^{-8t}\cos 2y}{2}$.
+- $\chi_{[1, 2]}(z)$: $\dfrac{1}{2}\left[\operatorname{erf}\dfrac{2 - z}{\sqrt{8t}} - \operatorname{erf}\dfrac{1 - z}{\sqrt{8t}}\right]$.
+
+$$
+u = \frac{e^{-2x^{2}/(1 + 16t)}}{\sqrt{1 + 16t}}\cdot\frac{1 - e^{-8t}\cos 2y}{2}\cdot\frac{\operatorname{erf}\frac{2 - z}{\sqrt{8t}} - \operatorname{erf}\frac{1 - z}{\sqrt{8t}}}{2}
+$$
+
+**▸ VÍ DỤ 2**
+
+$u_{t} = 4\Delta u$ trong mặt phẳng, $f = e^{-x^{2} + x}\left(\chi_{[-1, 0]}(y) - \chi_{[0, 1]}(y)\right)$.
+
+- $a = 1$, $b = 1$, $K = 4$: $\dfrac{1}{\sqrt{1 + 16t}}\exp\left(\dfrac{-x^{2} + x + 4t}{1 + 16t}\right)$.
+- Phần $y$, với $\sigma = 4\sqrt{t}$: $\dfrac{1}{2}\left[\operatorname{erf}\dfrac{-y}{\sigma} - \operatorname{erf}\dfrac{-1 - y}{\sigma} - \operatorname{erf}\dfrac{1 - y}{\sigma} + \operatorname{erf}\dfrac{-y}{\sigma}\right]$. Vì $\operatorname{erf}$ lẻ:
+
+$$
+u = \frac{e^{\frac{-x^{2} + x + 4t}{1 + 16t}}}{\sqrt{1 + 16t}}\cdot\frac{1}{2}\left[\operatorname{erf}\frac{y + 1}{4\sqrt{t}} + \operatorname{erf}\frac{y - 1}{4\sqrt{t}} - 2\operatorname{erf}\frac{y}{4\sqrt{t}}\right]
+$$
+
+**▸ VÍ DỤ 3: TỔNG**
+
+$f = x^{2} + y^{2}$ trong mặt phẳng: $x^{2}\cdot 1 + 1\cdot y^{2}$ cho $u = x^{2} + y^{2} + 4Kt$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Hệ số $K$ dùng chung cho mọi thừa số, không chia ra.
+- $f = \chi$ của **hình tròn** không tách được thành tích $x$ và $y$. Chỉ hình chữ nhật mới được.

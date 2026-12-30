@@ -1,0 +1,69 @@
+---
+title: "6. Tìm nghiệm thỏa điều kiện"
+author: "Trần Đăng Quang Minh"
+description: "Dùng nghiệm tổng quát để giải bài toán Cauchy và bài toán Goursat, miền xác định duy nhất của nghiệm."
+---
+
+**▸ BÀI TOÁN CAUCHY**
+
+$2u_{xx} + 3u_{xy} + u_{yy} = 0$, $u(x, 0) = \varphi(x)$, $u_{y}(x, 0) = \psi(x)$.
+
+- **Bước 1:** $u = g(x - y) + h(x - 2y)$.
+- **Bước 2:** $y = 0$: $g + h = \varphi$ và $-g' - 2h' = \psi$.
+- **Bước 3:** Tích phân dòng sau: $-g - 2h = \Psi$, $\Psi' = \psi$. Cộng: $h = -\varphi - \Psi$, $g = 2\varphi + \Psi$.
+
+<Formula title="Nghiệm">
+
+$$
+u = 2\varphi(x - y) - \varphi(x - 2y) + \int_{x - 2y}^{x - y}\psi(s)\,ds
+$$
+
+</Formula>
+
+Hằng số tích phân tự triệt tiêu. $u(x, y)$ chỉ phụ thuộc dữ kiện trên đoạn từ $x - 2y$ tới $x - y$: hai chân của hai đặc trưng đi qua $(x, y)$.
+
+**▸ BÀI TOÁN GOURSAT**
+
+Cho $u$ trên **hai đường đặc trưng** cắt nhau: $u(x, x) = \alpha(x)$, $u(2x, x) = \beta(x)$, cần $\alpha(0) = \beta(0)$.
+
+- Trên $y = x$: $g(0) + h(-x) = \alpha(x)$. Trên $x = 2y$: $g(x) + h(0) = \beta(x)$.
+- $u = \beta(x - y) + \alpha(2y - x) - \alpha(0)$.
+
+Mỗi đường chỉ cho **một** điều kiện, khác với Cauchy (một đường, hai điều kiện).
+
+**▸ VÍ DỤ HỆ SỐ THAY ĐỔI**
+
+$xyu_{xx} + (y^{2} - x^{2})u_{xy} - xyu_{yy} = 0$, $y > 0$.
+
+- **Bước 1:** $xy(dy)^{2} - (y^{2} - x^{2})dx\,dy - xy(dx)^{2} = 0$ phân tích thành $(x\,dy - y\,dx)(y\,dy + x\,dx) = 0$.
+- **Bước 2:** Đặc trưng: $\dfrac{x}{y} = C$ và $x^{2} + y^{2} = C$.
+- **Bước 3:** $\xi = \dfrac{x}{y}$, $\eta = x^{2} + y^{2}$. Dạng chính tắc: $v_{\xi} = 2\eta v_{\xi\eta}$.
+- **Bước 4:** $v_{\xi} = p(\xi)\sqrt{\eta}$, $v = F(\xi)\sqrt{\eta} + G(\eta)$.
+
+$$
+u = F\!\left(\frac{x}{y}\right)\sqrt{x^{2} + y^{2}} + G(x^{2} + y^{2})
+$$
+
+![Lưới đặc trưng gồm tia và cung tròn](/content/MAT3365/C4/tia-cung-tron.svg)
+
+**Cho thêm** $u(x, 1) = x^{2}$, $u_{y}(x, 1) = 4$:
+
+- $\sqrt{x^{2} + 1}\,F(x) + G(x^{2} + 1) = x^{2}$.
+- $\dfrac{F(x)}{\sqrt{x^{2} + 1}} - x\sqrt{x^{2} + 1}\,F'(x) + 2G'(x^{2} + 1) = 4$.
+- Đạo hàm dòng đầu, trừ $x$ lần dòng sau: $(x^{2} + 1)^{3/2}F'(x) = -2x$, nên $F = \dfrac{2}{\sqrt{x^{2} + 1}} + C$.
+- $G(z) = z - 3 - C\sqrt{z}$ với $z = x^{2} + 1 \ge 1$. $C$ triệt tiêu:
+
+$$
+u = x^{2} + y^{2} + 2y - 3
+$$
+
+**▸ DUY NHẤT Ở ĐÂU**
+
+$G(z)$ chỉ được xác định với $z \ge 1$. Vậy nghiệm chỉ **duy nhất** trong $\{y > 0, x^{2} + y^{2} \ge 1\}$. Trong nửa hình tròn đơn vị có thể thêm $q(x^{2} + y^{2})$ với $q(1) = q'(1) = q''(1) = 0$ mà vẫn thỏa mọi điều kiện.
+
+Công thức viết được khắp nơi không có nghĩa là nghiệm duy nhất khắp nơi.
+
+**▸ ⚠️ LƯU Ý**
+
+- Dữ kiện Cauchy đặt trên một đặc trưng: nói chung vô nghiệm, nếu có thì vô số nghiệm.
+- Miền xác định duy nhất là vùng mà **cả hai** đặc trưng qua điểm đó đều gặp đường dữ kiện.

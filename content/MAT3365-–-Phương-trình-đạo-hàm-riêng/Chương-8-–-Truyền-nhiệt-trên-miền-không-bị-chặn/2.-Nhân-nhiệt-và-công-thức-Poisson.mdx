@@ -1,0 +1,51 @@
+---
+title: "2. Nhân nhiệt và công thức Poisson"
+author: "Trần Đăng Quang Minh"
+description: "Giải phương trình truyền nhiệt trên cả trục bằng Fourier, ý nghĩa của nhân nhiệt, các tính chất của nghiệm."
+---
+
+**▸ TÌM NGHIỆM**
+
+$u_{t} = Ku_{xx}$, $u(x, 0) = f(x)$, $-\infty < x < \infty$.
+
+- **Bước 1:** $\hat{u}_{t} = -K\xi^{2}\hat{u}$, $\hat{u}(\xi, 0) = \hat{f}(\xi)$.
+- **Bước 2:** $\hat{u} = \hat{f}(\xi)e^{-K\xi^{2}t}$.
+- **Bước 3:** $e^{-K\xi^{2}t}$ là biến đổi của $\dfrac{1}{\sqrt{4\pi Kt}}e^{-x^{2}/(4Kt)}$ (bảng, với $a = \dfrac{1}{4Kt}$).
+
+<Formula title="Công thức Poisson">
+
+$$
+u(x, t) = \frac{1}{\sqrt{4\pi Kt}}\int_{-\infty}^{\infty}e^{-\frac{(x - y)^{2}}{4Kt}}f(y)\,dy
+$$
+
+Đổi biến $y = x + 2\sqrt{Kt}\,z$:
+
+$$
+u(x, t) = \frac{1}{\sqrt{\pi}}\int_{-\infty}^{\infty}e^{-z^{2}}f(x + 2\sqrt{Kt}\,z)\,dz
+$$
+
+</Formula>
+
+Hàm $G(x, t) = \dfrac{1}{\sqrt{4\pi Kt}}e^{-x^{2}/(4Kt)}$ gọi là **nhân nhiệt**.
+
+![Một điểm nóng lan ra, tổng nhiệt giữ nguyên](/content/MAT3365/C8/nhan-nhiet.svg)
+
+**▸ Ý NGHĨA**
+
+$G(x - y, t)$ là nhiệt độ tại $x$ do **một đơn vị nhiệt** đặt ở $y$ lúc đầu. Tích phân là cộng mọi điểm lại.
+
+$u(x, t)$ là **trung bình có trọng số** của $f$: trọng số dương, tổng bằng 1, tập trung quanh $x$ với bề rộng cỡ $\sqrt{4Kt}$.
+
+**▸ TÍNH CHẤT**
+
+- **Trơn ngay lập tức:** $f$ có chỗ nhảy, $u$ vẫn trơn vô hạn khi $t > 0$.
+- **Kẹp:** $m \le f \le M$ thì $m \le u \le M$.
+- **Bảo toàn:** $\displaystyle\int u(x, t)dx = \int f(x)dx$ nếu $f$ khả tích.
+- **Truyền tức thì:** $f \ge 0$, khác 0 ở đâu đó, thì $u > 0$ **khắp nơi** khi $t > 0$. Trái hẳn với sóng.
+- **Chẵn, lẻ, tuần hoàn:** $f$ có tính nào, $u$ giữ tính đó.
+- Không đi ngược thời gian được: từ $u(x, T)$ tìm lại $f$ là bài toán không đặt chỉnh.
+
+**▸ ⚠️ LƯU Ý**
+
+- Mẫu là $4Kt$. $K = 4$ thì số mũ là $\dfrac{(x - y)^{2}}{16t}$ và hệ số là $\dfrac{1}{\sqrt{16\pi t}}$.
+- Phép đổi biến có $dy = 2\sqrt{Kt}\,dz$, nhớ nhân vào.

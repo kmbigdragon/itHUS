@@ -1,0 +1,66 @@
+---
+title: "3. Dạng chính tắc hyperbolic"
+author: "Trần Đăng Quang Minh"
+description: "Lấy hai họ đặc trưng làm trục mới, phương trình chỉ còn đạo hàm hỗn hợp, tìm nghiệm tổng quát."
+---
+
+**▸ PHƯƠNG PHÁP**
+
+$\Delta > 0$: hai họ đặc trưng thực $\varphi(x, y) = C_{1}$, $\psi(x, y) = C_{2}$.
+
+<Formula title="Dạng chính tắc">
+
+Đặt $\xi = \varphi$, $\eta = \psi$ thì hệ số của $v_{\xi\xi}$ và $v_{\eta\eta}$ bằng 0:
+
+$$
+v_{\xi\eta} = \Phi(\xi, \eta, v, v_{\xi}, v_{\eta})
+$$
+
+</Formula>
+
+**▸ VÍ DỤ 1**
+
+$2u_{xx} + 3u_{xy} + u_{yy} = 0$.
+
+- **Bước 1:** $\Delta = 9 - 8 = 1$. $\dfrac{dy}{dx} = \dfrac{3 \pm 1}{4}$, bằng $1$ và $\dfrac{1}{2}$.
+- **Bước 2:** $x - y = C_{1}$, $x - 2y = C_{2}$. Đặt $\xi = x - y$, $\eta = x - 2y$.
+- **Bước 3:** Theo bảng ở bài trước: $-v_{\xi\eta} = 0$.
+- **Bước 4:** $v = g(\xi) + h(\eta)$.
+
+$$
+u = g(x - y) + h(x - 2y)
+$$
+
+![Lưới xiên thành lưới vuông](/content/MAT3365/C4/truc-dac-trung.svg)
+
+**▸ VÍ DỤ 2: CÓ CẤP MỘT**
+
+$2u_{xx} + 3u_{xy} + u_{yy} + u_{x} + u_{y} = 0$.
+
+- $u_{x} + u_{y} = (v_{\xi} + v_{\eta}) + (-v_{\xi} - 2v_{\eta}) = -v_{\eta}$.
+- $-v_{\xi\eta} - v_{\eta} = 0$. Đặt $w = v_{\eta}$: $w_{\xi} = -w$, $w = p(\eta)e^{-\xi}$.
+- $v = P(\eta)e^{-\xi} + h(\xi)$.
+
+$$
+u = e^{y - x}g(x - 2y) + h(x - y)
+$$
+
+**▸ VÍ DỤ 3: HỆ SỐ THAY ĐỔI**
+
+$x^{2}u_{xx} - y^{2}u_{yy} = 0$, $x, y > 0$.
+
+- **Bước 1:** $\Delta = 4x^{2}y^{2} > 0$. $\dfrac{dy}{dx} = \pm\dfrac{y}{x}$.
+- **Bước 2:** $\dfrac{y}{x} = C$, $xy = C$. Đặt $\xi = xy$, $\eta = \dfrac{y}{x}$.
+- **Bước 3:** $\xi_{x} = y$, $\xi_{y} = x$, $\eta_{x} = -\dfrac{y}{x^{2}}$, $\eta_{y} = \dfrac{1}{x}$, $\eta_{xx} = \dfrac{2y}{x^{3}}$, còn $\xi_{xx} = \xi_{yy} = \eta_{yy} = 0$.
+- $v_{\xi\eta}$: $x^{2}\cdot 2y\cdot\left(-\dfrac{y}{x^{2}}\right) - y^{2}\cdot 2x\cdot\dfrac{1}{x} = -4y^{2}$. $v_{\eta}$: $x^{2}\cdot\dfrac{2y}{x^{3}} = \dfrac{2y}{x}$.
+- **Bước 4:** Với $y^{2} = \xi\eta$: $-4\xi\eta v_{\xi\eta} + 2\eta v_{\eta} = 0$, tức $v_{\xi\eta} = \dfrac{v_{\eta}}{2\xi}$.
+- **Bước 5:** $v_{\eta} = p(\eta)\sqrt{\xi}$, $v = \sqrt{\xi}\,g(\eta) + h(\xi)$.
+
+$$
+u = \sqrt{xy}\,g\!\left(\frac{y}{x}\right) + h(xy)
+$$
+
+**▸ ⚠️ LƯU Ý**
+
+- Tính xong mà $v_{\xi\xi}$ hoặc $v_{\eta\eta}$ chưa bằng 0 thì chắc chắn sai ở đặc trưng.
+- Phải đổi hết hệ số sang $\xi, \eta$ mới là dạng chính tắc.

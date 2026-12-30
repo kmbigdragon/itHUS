@@ -1,0 +1,130 @@
+---
+title: "2. Đổi biến trong phương trình cấp hai"
+author: "Trần Đăng Quang Minh"
+description: "Bảng tính đạo hàm cấp hai theo biến mới, cách cộng theo cột để không sót số hạng."
+---
+
+**▸ CÔNG THỨC**
+
+$u(x, y) = v(\xi, \eta)$, $\xi = \xi(x, y)$, $\eta = \eta(x, y)$.
+
+<Formula title="Đạo hàm theo biến mới">
+
+$$
+\begin{aligned}
+u_{x} &= \xi_{x}v_{\xi} + \eta_{x}v_{\eta}, \qquad u_{y} = \xi_{y}v_{\xi} + \eta_{y}v_{\eta} \\
+u_{xx} &= \xi_{x}^{2}v_{\xi\xi} + 2\xi_{x}\eta_{x}v_{\xi\eta} + \eta_{x}^{2}v_{\eta\eta} + \xi_{xx}v_{\xi} + \eta_{xx}v_{\eta} \\
+u_{xy} &= \xi_{x}\xi_{y}v_{\xi\xi} + (\xi_{x}\eta_{y} + \xi_{y}\eta_{x})v_{\xi\eta} + \eta_{x}\eta_{y}v_{\eta\eta} + \xi_{xy}v_{\xi} + \eta_{xy}v_{\eta} \\
+u_{yy} &= \xi_{y}^{2}v_{\xi\xi} + 2\xi_{y}\eta_{y}v_{\xi\eta} + \eta_{y}^{2}v_{\eta\eta} + \xi_{yy}v_{\xi} + \eta_{yy}v_{\eta}
+\end{aligned}
+$$
+
+</Formula>
+
+Đổi biến **tuyến tính** thì mọi đạo hàm cấp hai của $\xi, \eta$ bằng 0, các số hạng cuối biến mất.
+
+**▸ LẬP BẢNG**
+
+Cách ít sai nhất: mỗi đạo hàm một dòng, ghi hệ số của phương trình ở cột đầu, nhân rồi cộng theo cột.
+
+**Ví dụ:** $2u_{xx} + 3u_{xy} + u_{yy} + u_{x} - u_{y} = 0$ với $\xi = x - y$, $\eta = x - 2y$.
+
+$\xi_{x} = 1$, $\xi_{y} = -1$, $\eta_{x} = 1$, $\eta_{y} = -2$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hệ số</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$v_{\xi}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$v_{\eta}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$v_{\xi\xi}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$v_{\xi\eta}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$v_{\eta\eta}$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{x}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{y}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{xx}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{xy}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-2$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{yy}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">**Tổng**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**2**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**3**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**0**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**−1**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**0**</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Kết quả: $2v_{\xi} + 3v_{\eta} - v_{\xi\eta} = 0$.
+
+**▸ LAPLACE TRONG TỌA ĐỘ CỰC**
+
+$x = r\cos\theta$, $y = r\sin\theta$, $u(x, y) = v(r, \theta)$:
+
+$$
+r_{x} = \cos\theta, \quad r_{y} = \sin\theta, \quad \theta_{x} = -\frac{\sin\theta}{r}, \quad \theta_{y} = \frac{\cos\theta}{r}
+$$
+
+- $r_{x}^{2} + r_{y}^{2} = 1$, $\theta_{x}^{2} + \theta_{y}^{2} = \dfrac{1}{r^{2}}$, $r_{x}\theta_{x} + r_{y}\theta_{y} = 0$.
+- $r_{xx} + r_{yy} = \dfrac{1}{r}$, $\theta_{xx} + \theta_{yy} = 0$.
+
+<Formula title="Laplace trong tọa độ cực">
+
+$$
+u_{xx} + u_{yy} = v_{rr} + \frac{1}{r}v_{r} + \frac{1}{r^{2}}v_{\theta\theta}
+$$
+
+</Formula>
+
+**▸ ⚠️ LƯU Ý**
+
+- Số hạng $v_{\xi\eta}$ trong $u_{xx}$ có hệ số **2**.
+- Đổi biến không tuyến tính mà quên $\xi_{xx}v_{\xi}$ là lỗi hay mất điểm nhất.
