@@ -1,0 +1,165 @@
+---
+title: "6. Giao tác"
+author: "Trần Đăng Quang Minh"
+description: "Bốn tính chất ACID, COMMIT, ROLLBACK, SAVEPOINT, lỗi khi chạy đồng thời, các mức cô lập, khóa dòng và khóa chết."
+---
+
+**▸ GIAO TÁC**
+
+Nhóm lệnh hoặc chạy **hết**, hoặc **không** lệnh nào có tác dụng.
+
+![Vòng đời của một giao tác](/content/MAT3507/C8/trang-thai.svg)
+
+```sql
+CREATE TABLE TK (MaTK INT PRIMARY KEY, Ten TEXT, SoDu INT CHECK (SoDu >= 0));
+INSERT INTO TK VALUES (1, 'An', 100), (2, 'Bình', 50);
+
+BEGIN;
+UPDATE TK SET SoDu = SoDu + 300 WHERE MaTK = 2;
+UPDATE TK SET SoDu = SoDu - 300 WHERE MaTK = 1;     -- An không đủ tiền
+COMMIT;
+SELECT * FROM TK ORDER BY MaTK;
+```
+
+```output
+CREATE TABLE
+INSERT 0 2
+BEGIN
+UPDATE 1
+ERROR:  new row for relation "tk" violates check constraint "tk_sodu_check"
+DETAIL:  Failing row contains (1, An, -200).
+ROLLBACK
+ matk | ten  | sodu
+------+------+------
+    1 | An   |  100
+    2 | Bình |   50
+(2 rows)
+```
+
+Lệnh thứ hai vi phạm `CHECK`, nên lệnh `COMMIT` biến thành `ROLLBACK`: Bình không được cộng 300.
+
+**▸ SAVEPOINT**
+
+Quay lui một phần:
+
+```sql
+BEGIN;
+UPDATE TK SET SoDu = SoDu - 10 WHERE MaTK = 1;
+SAVEPOINT s1;
+UPDATE TK SET SoDu = SoDu + 999 WHERE MaTK = 2;
+ROLLBACK TO s1;
+UPDATE TK SET SoDu = SoDu + 10 WHERE MaTK = 2;
+COMMIT;
+SELECT * FROM TK ORDER BY MaTK;
+```
+
+```output
+BEGIN
+UPDATE 1
+SAVEPOINT
+UPDATE 1
+ROLLBACK
+UPDATE 1
+COMMIT
+ matk | ten  | sodu
+------+------+------
+    1 | An   |   90
+    2 | Bình |   60
+(2 rows)
+```
+
+Không viết `BEGIN` thì mỗi lệnh là một giao tác riêng, tự xác nhận.
+
+**▸ LỖI KHI CHẠY ĐỒNG THỜI**
+
+![Cả hai cùng đọc giá trị cũ rồi ghi đè nhau](/content/MAT3507/C8/mat-cap-nhat.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lỗi</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mất cập nhật</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hai người đọc rồi ghi, người sau đè người trước</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đọc bẩn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đọc dữ liệu người khác chưa xác nhận, sau đó họ hủy</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đọc không lặp lại</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đọc hai lần cùng một dòng ra hai giá trị</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Bóng ma</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chạy lại truy vấn thấy thêm dòng mới</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CÁC MỨC CÔ LẬP**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đọc bẩn</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đọc không lặp lại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bóng ma</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`READ UNCOMMITTED`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có thể</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có thể</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có thể</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`READ COMMITTED`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có thể</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có thể</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`REPEATABLE READ`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có thể</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`SERIALIZABLE`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Bảng trên theo chuẩn SQL. PostgreSQL chặt hơn: không bao giờ đọc bẩn, và `REPEATABLE READ` cũng không có bóng ma. Mặc định của PostgreSQL, SQL Server, Oracle là `READ COMMITTED`, của MySQL là `REPEATABLE READ`.
+
+```sql
+BEGIN ISOLATION LEVEL SERIALIZABLE;
+SELECT SoDu FROM TK WHERE MaTK = 1 FOR UPDATE;   -- khóa dòng này tới khi xong
+UPDATE TK SET SoDu = SoDu - 30 WHERE MaTK = 1;
+COMMIT;
+```
+
+**▸ KHÓA CHẾT**
+
+![Mỗi bên giữ thứ bên kia cần](/content/MAT3507/C8/khoa-chet.svg)
+
+Hệ quản trị tự phát hiện và hủy một giao tác. Chương trình phải biết **chạy lại** giao tác bị hủy.
+
+**▸ ⚠️ LƯU Ý**
+
+- Giao tác càng ngắn càng tốt. Đừng chờ người dùng bấm nút khi giao tác đang mở.
+- Mức cô lập cao an toàn hơn nhưng chậm hơn và hay bị hủy phải chạy lại.

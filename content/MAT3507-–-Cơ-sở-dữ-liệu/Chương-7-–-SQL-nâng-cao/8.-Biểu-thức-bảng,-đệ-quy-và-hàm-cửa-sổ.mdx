@@ -1,0 +1,137 @@
+---
+title: "8. Biểu thức bảng, đệ quy và hàm cửa sổ"
+author: "Trần Đăng Quang Minh"
+description: "Mệnh đề WITH đặt tên cho truy vấn con, truy vấn đệ quy trên cây giám sát, xếp hạng và cộng dồn bằng hàm cửa sổ."
+---
+
+**▸ WITH**
+
+Đặt tên cho truy vấn con, viết ở đầu, đọc từ trên xuống:
+
+```sql
+WITH LUONGTB AS (
+    SELECT MaPB, AVG(Luong) AS TB FROM NHANVIEN GROUP BY MaPB
+)
+SELECT NV.Ten, NV.Luong, ROUND(L.TB) AS TBPhong
+FROM NHANVIEN NV JOIN LUONGTB L ON NV.MaPB = L.MaPB
+WHERE NV.Luong > L.TB;
+```
+
+```output
+  ten  | luong | tbphong
+-------+-------+---------
+ Nghĩa | 40000 |   33250
+ Hằng  | 43000 |   31000
+ Nam   | 38000 |   33250
+(3 rows)
+```
+
+**▸ ĐỆ QUY**
+
+Đại số quan hệ không trả lời được câu "**tất cả** cấp dưới, trực tiếp và gián tiếp", vì không biết trước có bao nhiêu cấp.
+
+![Mỗi vòng thêm một cấp](/content/MAT3507/C7/de-quy.svg)
+
+```sql
+WITH RECURSIVE CAPDUOI AS (
+    SELECT MaNV, Ten, 0 AS Cap FROM NHANVIEN WHERE MaNV = '101'      -- khởi đầu
+    UNION ALL
+    SELECT NV.MaNV, NV.Ten, C.Cap + 1                                -- bước lặp
+    FROM NHANVIEN NV JOIN CAPDUOI C ON NV.MaGSat = C.MaNV
+)
+SELECT Cap, MaNV, Ten FROM CAPDUOI ORDER BY Cap, MaNV;
+```
+
+```output
+ cap | manv |  ten
+-----+------+-------
+   0 | 101  | Vinh
+   1 | 102  | Nghĩa
+   1 | 106  | Hằng
+   2 | 103  | Hùng
+   2 | 104  | Nam
+   2 | 105  | Anh
+   2 | 107  | Vương
+   2 | 108  | Quang
+(8 rows)
+```
+
+- **Bước 1:** Chạy phần khởi đầu: Vinh.
+- **Bước 2:** Chạy bước lặp với các dòng **vừa thêm**: Nghĩa, Hằng.
+- **Bước 3:** Lặp lại: năm người cấp 2.
+- **Bước 4:** Không thêm được dòng nào thì dừng.
+
+**▸ HÀM CỬA SỔ**
+
+`GROUP BY` gộp nhóm thành một dòng. **Hàm cửa sổ** tính trên nhóm nhưng **giữ nguyên** từng dòng.
+
+```sql
+SELECT MaPB, Ten, Luong,
+       RANK()     OVER (PARTITION BY MaPB ORDER BY Luong DESC) AS Hang,
+       ROUND(AVG(Luong) OVER (PARTITION BY MaPB)) AS TBPhong
+FROM NHANVIEN ORDER BY MaPB, Hang, Ten;
+```
+
+```output
+ mapb |  ten  | luong | hang | tbphong
+------+-------+-------+------+---------
+    1 | Vinh  | 55000 |    1 |   55000
+    4 | Hằng  | 43000 |    1 |   31000
+    4 | Quang | 25000 |    2 |   31000
+    4 | Vương | 25000 |    2 |   31000
+    5 | Nghĩa | 40000 |    1 |   33250
+    5 | Nam   | 38000 |    2 |   33250
+    5 | Hùng  | 30000 |    3 |   33250
+    5 | Anh   | 25000 |    4 |   33250
+(8 rows)
+```
+
+- `PARTITION BY`: chia nhóm.
+- `ORDER BY` trong `OVER`: thứ tự để xếp hạng.
+
+**Người lương cao nhất mỗi phòng:**
+
+```sql
+SELECT MaPB, Ten, Luong FROM (
+    SELECT *, RANK() OVER (PARTITION BY MaPB ORDER BY Luong DESC) AS Hang FROM NHANVIEN
+) T WHERE Hang = 1 ORDER BY MaPB;
+```
+
+```output
+ mapb |  ten  | luong
+------+-------+-------
+    1 | Vinh  | 55000
+    4 | Hằng  | 43000
+    5 | Nghĩa | 40000
+(3 rows)
+```
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hàm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Với 43, 25, 25, 20</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`ROW_NUMBER()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1, 2, 3, 4</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`RANK()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1, 2, 2, 4</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`DENSE_RANK()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1, 2, 2, 3</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Truy vấn đệ quy trên dữ liệu có **vòng** thì chạy mãi. Dùng `UNION` thay cho `UNION ALL` hoặc giới hạn số cấp.
+- Hàm cửa sổ tính sau `WHERE`, nên lọc theo hạng phải bọc trong truy vấn con.

@@ -1,0 +1,110 @@
+---
+title: "3. Kiến trúc ba mức và người dùng"
+author: "Trần Đăng Quang Minh"
+description: "Mức ngoài, mức logic, mức vật lý, hai loại độc lập dữ liệu, lược đồ và thể hiện, các nhóm người dùng."
+---
+
+**▸ LƯỢC ĐỒ VÀ THỂ HIỆN**
+
+- **Lược đồ:** mô tả cấu trúc. Ít khi đổi. Giống khai báo kiểu.
+- **Thể hiện:** dữ liệu tại một thời điểm. Đổi liên tục. Giống giá trị của biến.
+
+**▸ BA MỨC**
+
+![Mỗi mức che đi chi tiết của mức dưới](/content/MAT3507/C1/ba-muc.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mô tả</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ngoài</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phần dữ liệu mà một nhóm người dùng thấy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sinh viên thấy điểm của mình</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Logic</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">toàn bộ bảng, cột, ràng buộc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`SINHVIEN(MaSV, Ten, NgaySinh)`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Vật lý</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cách lưu trên đĩa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tệp, trang, chỉ mục B-tree</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ĐỘC LẬP DỮ LIỆU**
+
+<Formula title="Hai loại độc lập dữ liệu">
+
+- **Độc lập vật lý:** đổi mức vật lý mà không phải đổi mức logic. Ví dụ thêm chỉ mục, chuyển sang ổ đĩa khác.
+- **Độc lập logic:** đổi mức logic mà không phải đổi mức ngoài. Ví dụ tách một bảng thành hai, sửa lại khung nhìn, chương trình vẫn chạy.
+
+</Formula>
+
+Độc lập logic khó đạt hơn, vì chương trình phụ thuộc nhiều vào cấu trúc bảng.
+
+**▸ NGÔN NGỮ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhóm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Việc</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lệnh SQL</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">DDL</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">định nghĩa cấu trúc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`CREATE`, `ALTER`, `DROP`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">DML</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thao tác dữ liệu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`SELECT`, `INSERT`, `UPDATE`, `DELETE`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">DCL</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phân quyền</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`GRANT`, `REVOKE`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">TCL</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">điều khiển giao tác</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`COMMIT`, `ROLLBACK`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ NGƯỜI DÙNG**
+
+- **Người quản trị CSDL:** phân quyền, sao lưu, theo dõi tốc độ.
+- **Người thiết kế CSDL:** quyết định có bảng nào, ràng buộc nào.
+- **Người lập trình ứng dụng:** viết chương trình dùng CSDL.
+- **Người dùng cuối:** dùng qua ứng dụng, hoặc tự viết truy vấn.
+
+**▸ CÁC BƯỚC THIẾT KẾ**
+
+- **Bước 1:** Tìm hiểu yêu cầu: cần lưu gì, hay hỏi câu gì.
+- **Bước 2:** Thiết kế khái niệm: vẽ sơ đồ ER.
+- **Bước 3:** Thiết kế logic: chuyển thành bảng, chuẩn hóa.
+- **Bước 4:** Thiết kế vật lý: kiểu dữ liệu, chỉ mục.
+- **Bước 5:** Cài đặt, nạp dữ liệu, chạy thử.
+
+**▸ ⚠️ LƯU Ý**
+
+- "Lược đồ" (schema) còn có nghĩa thứ hai trong SQL: nhóm các bảng trong một CSDL, ví dụ schema `public` của PostgreSQL.
+- Sửa lược đồ khi đã có dữ liệu thì tốn công, nên thiết kế kỹ trước.

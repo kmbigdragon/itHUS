@@ -1,0 +1,78 @@
+---
+title: "5. Phép chia"
+author: "Trần Đăng Quang Minh"
+description: "Tìm những đối tượng liên quan tới tất cả phần tử của một tập, định nghĩa, ví dụ từng bước và viết lại bằng các phép cơ bản."
+---
+
+**▸ Ý NGHĨA**
+
+Dùng cho câu hỏi có chữ "**tất cả**", "**mọi**": nhân viên tham gia **mọi** dự án của phòng 5, sinh viên đã học **hết** các môn bắt buộc.
+
+<Formula title="Phép chia">
+
+$r(X, Y)$, $s(Y)$. Kết quả là quan hệ trên $X$:
+
+$$
+r \div s = \{t \in \pi_{X}(r) : \forall q \in s,\ tq \in r\}
+$$
+
+</Formula>
+
+**▸ TÍNH TAY**
+
+![Gom r theo phần còn lại, xem nhóm nào chứa đủ s](/content/MAT3507/C5/chia.svg)
+
+- **Bước 1:** Tìm $X$: các cột của $r$ không có trong $s$.
+- **Bước 2:** Gom $r$ theo $X$.
+- **Bước 3:** Nhóm nào chứa **mọi** dòng của $s$ thì giữ.
+
+**▸ VIẾT BẰNG CÁC PHÉP CƠ BẢN**
+
+<Formula title="Công thức">
+
+$$
+r \div s = \pi_{X}(r) - \pi_{X}\big((\pi_{X}(r) \times s) - r\big)
+$$
+
+</Formula>
+
+- $\pi_{X}(r) \times s$: mọi cặp **đáng lẽ phải có**.
+- Trừ $r$: những cặp **còn thiếu**.
+- $\pi_{X}$ của phần đó: những ai bị thiếu ít nhất một.
+- Lấy tất cả trừ đi: những ai không thiếu gì.
+
+**▸ VÍ DỤ TRÊN CSDL CÔNG TY**
+
+**Nhân viên tham gia tất cả dự án có địa điểm Gò Vấp.**
+
+- **Bước 1:** $DA \leftarrow \pi_{MaDA}(\sigma_{P}(DUAN))$, $P$ là điều kiện DiaDiem bằng "Gò Vấp". Được dự án 10, 30.
+- **Bước 2:** $KQ \leftarrow \pi_{MaNV, MaDA}(THAMGIA) \div DA$
+
+Viết bằng SQL theo đúng công thức:
+
+```sql
+SELECT MaNV FROM THAMGIA
+EXCEPT
+SELECT MaNV FROM (
+    SELECT X.MaNV, D.MaDA
+    FROM (SELECT DISTINCT MaNV FROM THAMGIA) X,
+         (SELECT MaDA FROM DUAN WHERE DiaDiem = 'Gò Vấp') D
+    EXCEPT
+    SELECT MaNV, MaDA FROM THAMGIA
+) CONTHIEU;
+```
+
+```output
+ manv
+------
+ 107
+ 108
+(2 rows)
+```
+
+107 và 108 đều làm cả hai dự án 10 và 30. 102 chỉ làm dự án 10, 106 chỉ làm dự án 30.
+
+**▸ ⚠️ LƯU Ý**
+
+- Phải **chiếu** THAMGIA về đúng (MaNV, MaDA) trước khi chia. Để nguyên cột `SoGio` thì $X$ thành (MaNV, SoGio), kết quả sai.
+- $s$ rỗng thì mọi phần tử của $\pi_{X}(r)$ đều thỏa.

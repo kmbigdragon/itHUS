@@ -1,0 +1,137 @@
+---
+title: "4. Bao đóng của tập thuộc tính"
+author: "Trần Đăng Quang Minh"
+description: "Thuật toán tính X cộng từng bước, dùng để kiểm tra phụ thuộc hàm, siêu khóa và hai tập phụ thuộc hàm tương đương."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Bao đóng của X">
+
+$$
+X^{+} = \{A : X \to A \ \in F^{+}\}
+$$
+
+</Formula>
+
+Mọi thuộc tính mà $X$ xác định được.
+
+**▸ THUẬT TOÁN**
+
+- **Bước 1:** $X^{+} = X$.
+- **Bước 2:** Duyệt $F$. Có $Y \to Z$ mà $Y \subseteq X^{+}$ thì thêm $Z$ vào $X^{+}$.
+- **Bước 3:** Lặp lại bước 2 tới khi không thêm được gì.
+
+![Tính bao đóng của BD](/content/MAT3507/C9/bao-dong.svg)
+
+**▸ DÙNG ĐỂ LÀM GÌ**
+
+**1. Kiểm tra $X \to Y$ có suy ra được từ $F$ không:** xem $Y \subseteq X^{+}$.
+
+$F = \{AB \to C,\ A \to D,\ D \to E,\ AC \to B\}$:
+
+- $(AB)^{+} = ABCDE$, chứa $E$: $AB \to E$ đúng.
+- $D^{+} = DE$, không chứa $C$: $D \to C$ không suy ra được.
+
+**2. Kiểm tra siêu khóa:** $X^{+}$ chứa mọi thuộc tính.
+
+**3. Kiểm tra hai tập tương đương:** $F$ và $G$ tương đương nếu mọi phụ thuộc hàm của $F$ suy ra được từ $G$ **và** ngược lại.
+
+**Ví dụ:** $F = \{A \to C,\ AC \to D,\ E \to AD,\ E \to H\}$, $G = \{A \to CD,\ E \to AH\}$.
+
+- Từ $G$: $A^{+} = ACD$ có $C$, $(AC)^{+} = ACD$ có $D$, $E^{+} = EAHCD$ có $A, D, H$. Suy ra được mọi phụ thuộc của $F$.
+- Từ $F$: $A^{+} = ACD$ có $C, D$, $E^{+} = EADHC$ có $A, H$. Suy ra được mọi phụ thuộc của $G$.
+- Vậy tương đương.
+
+**▸ CHƯƠNG TRÌNH**
+
+```python title="phu_thuoc_ham.py"
+"""Phụ thuộc hàm: viết "AB->C" nghĩa là {A, B} xác định C."""
+from itertools import combinations
+
+
+def doc(chuoi):
+    """ "AB->C, D->EG" thành danh sách cặp tập hợp."""
+    return [tuple(map(frozenset, p.strip().split("->"))) for p in chuoi.split(",")]
+
+
+def viet(X):
+    return "".join(sorted(X))
+
+
+def bao_dong(X, F):
+    """X+ : mọi thuộc tính suy ra được từ X."""
+    kq = set(X)
+    while True:
+        cu = len(kq)
+        for trai, phai in F:
+            if trai <= kq:
+                kq |= phai
+        if len(kq) == cu:
+            return frozenset(kq)
+
+
+def suy_ra(F, trai, phai):
+    return set(phai) <= bao_dong(trai, F)
+
+
+def tim_khoa(U, F):
+    """Mọi khóa: lõi N (không ở vế phải nào) thêm dần các thuộc tính ở cả hai vế."""
+    U = frozenset(U)
+    ve_trai = frozenset().union(*(t for t, _ in F))
+    ve_phai = frozenset().union(*(p - t for t, p in F))
+    N, L = U - ve_phai, sorted(ve_phai & ve_trai)
+    khoa = []
+    for k in range(len(L) + 1):
+        for them in combinations(L, k):
+            X = N | set(them)
+            if not any(K <= X for K in khoa) and bao_dong(X, F) == U:
+                khoa.append(X)
+    return khoa
+
+
+def phu_toi_thieu(F):
+    G = [(t, frozenset(a)) for t, p in F for a in sorted(p) if a not in t]        # bước 1: tách vế phải
+    for i, (t, p) in enumerate(G):                                                # bước 2: bớt vế trái
+        for a in sorted(t):
+            if len(t) > 1 and suy_ra(G, t - {a}, p):
+                t = t - {a}
+                G[i] = (t, p)
+    G = list(dict.fromkeys(G))
+    for f in list(G):                                                             # bước 3: bỏ phụ thuộc thừa
+        con_lai = [g for g in G if g != f]
+        if suy_ra(con_lai, *f):
+            G = con_lai
+    return G
+
+
+if __name__ == "__main__":
+    F = doc("AB->C, BC->D, D->EG")
+    print("BD+ =", viet(bao_dong("BD", F)))
+
+    F = doc("AB->C, A->D, D->E, AC->B")
+    print("AB->E:", suy_ra(F, "AB", "E"), "  D->C:", suy_ra(F, "D", "C"))
+
+    F = doc("A->BC, A->B, B->C, AB->C")
+    print("phủ tối thiểu:", ", ".join(f"{viet(t)}->{viet(p)}" for t, p in phu_toi_thieu(F)))
+
+    for U, s in (("ABCDEFG", "B->A, D->C, D->BE, DF->G"), ("ABCDEF", "AE->C, CF->A, BD->F, AF->E")):
+        F = doc(s)
+        khoa = tim_khoa(U, F)
+        sieu = [X for k in range(len(U) + 1) for X in combinations(U, k) if bao_dong(X, F) == set(U)]
+        print(f"R({U}): khóa", ", ".join(map(viet, khoa)), f" ({len(sieu)} siêu khóa)")
+```
+```output
+BD+ = BDEG
+AB->E: True   D->C: False
+phủ tối thiểu: A->B, B->C
+R(ABCDEFG): khóa DF  (32 siêu khóa)
+R(ABCDEF): khóa ABD, BCD  (12 siêu khóa)
+```
+
+Hai hàm `phu_toi_thieu` và `tim_khoa` được giải thích ở hai bài sau.
+
+**▸ ⚠️ LƯU Ý**
+
+- Phải **duyệt lại từ đầu** sau mỗi lần thêm. Phụ thuộc lúc đầu chưa dùng được có thể dùng được sau.
+- $X^{+}$ là tập **thuộc tính**, $F^{+}$ là tập **phụ thuộc hàm**. Đừng nhầm.

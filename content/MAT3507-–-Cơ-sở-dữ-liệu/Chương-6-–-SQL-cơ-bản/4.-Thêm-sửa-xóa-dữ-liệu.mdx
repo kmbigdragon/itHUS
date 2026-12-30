@@ -1,0 +1,105 @@
+---
+title: "4. Thêm sửa xóa dữ liệu"
+author: "Trần Đăng Quang Minh"
+description: "INSERT một dòng, nhiều dòng, từ truy vấn, UPDATE và DELETE có điều kiện, những lỗi nguy hiểm khi quên WHERE."
+---
+
+**▸ THÊM**
+
+```sql
+-- Đủ cột, đúng thứ tự
+INSERT INTO DUAN VALUES (40, 'Sản phẩm W', 'Tân Bình', 5);
+-- Nêu tên cột: nên dùng cách này
+INSERT INTO DUAN (MaDA, TenDA) VALUES (50, 'Khảo sát');
+-- Nhiều dòng
+INSERT INTO THAMGIA (MaNV, MaDA, SoGio) VALUES ('104', 40, 5), ('105', 40, 5);
+-- Lấy từ một truy vấn: mọi nhân viên phòng 4 tham gia dự án 50
+INSERT INTO THAMGIA (MaNV, MaDA)
+SELECT MaNV, 50 FROM NHANVIEN WHERE MaPB = 4;
+```
+
+```output
+INSERT 0 1
+INSERT 0 1
+INSERT 0 2
+INSERT 0 3
+```
+
+`INSERT 0 3` nghĩa là đã thêm 3 dòng.
+
+**▸ SỬA**
+
+```sql
+-- Chuyển dự án 10 sang Phú Nhuận, phòng 5 quản lý
+UPDATE DUAN SET DiaDiem = 'Phú Nhuận', PhongQL = 5 WHERE MaDA = 10;
+-- Tăng lương 10% cho nhân viên phòng Nghiên cứu
+UPDATE NHANVIEN SET Luong = Luong * 1.1
+WHERE MaPB = (SELECT MaPB FROM PHONGBAN WHERE TenPB = 'Nghiên cứu');
+SELECT Ten, Luong FROM NHANVIEN WHERE MaPB = 5;
+```
+
+```output
+UPDATE 1
+UPDATE 4
+  ten  | luong
+-------+-------
+ Nghĩa | 44000
+ Hùng  | 33000
+ Nam   | 41800
+ Anh   | 27500
+(4 rows)
+```
+
+Vế phải dùng giá trị **cũ** của dòng. Vì vậy đổi chỗ hai cột chỉ cần `SET a = b, b = a`.
+
+**▸ XÓA**
+
+```sql
+DELETE FROM THAMGIA WHERE MaDA = 40;
+DELETE FROM DUAN WHERE MaDA = 40;
+DELETE FROM NHANVIEN WHERE MaPB = 5;
+```
+
+```output
+DELETE 2
+DELETE 1
+ERROR:  update or delete on table "nhanvien" violates foreign key constraint "thamgia_manv_fkey" on table "thamgia"
+DETAIL:  Key (manv)=(102) is still referenced from table "thamgia".
+```
+
+Lệnh cuối bị chặn vì nhân viên phòng 5 đang được trỏ tới. Một dòng vi phạm thì **cả lệnh** không làm gì.
+
+**▸ XEM TRƯỚC KHI SỬA**
+
+- **Bước 1:** Viết `SELECT` với cùng `WHERE`, xem ra đúng dòng cần sửa chưa.
+- **Bước 2:** Đổi `SELECT *` thành `UPDATE` hoặc `DELETE`.
+- **Bước 3:** Với việc quan trọng, đặt trong giao tác để quay lui được:
+
+```sql
+BEGIN;
+DELETE FROM THANNHAN;          -- quên WHERE
+SELECT count(*) FROM THANNHAN;
+ROLLBACK;
+SELECT count(*) FROM THANNHAN;
+```
+
+```output
+BEGIN
+DELETE 6
+ count
+-------
+     0
+(1 row)
+
+ROLLBACK
+ count
+-------
+     6
+(1 row)
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- `UPDATE` và `DELETE` **không có** `WHERE` thì áp dụng cho mọi dòng.
+- Nên nêu tên cột khi `INSERT`: sau này bảng thêm cột thì câu lệnh cũ vẫn chạy.
+- Tham gia dự án 50 không nêu `SoGio` nên cột đó là `NULL`.

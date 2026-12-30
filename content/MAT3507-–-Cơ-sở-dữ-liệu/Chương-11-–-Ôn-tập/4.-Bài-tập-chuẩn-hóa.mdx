@@ -1,0 +1,136 @@
+---
+title: "4. Bài tập chuẩn hóa"
+author: "Trần Đăng Quang Minh"
+description: "Sáu bài tìm khóa, xác định dạng chuẩn, phủ tối thiểu, kiểm tra mất thông tin và tách bảng, có lời giải từng bước."
+---
+
+**▸ BÀI 1: BẢNG HÓA ĐƠN**
+
+HOADON(MaHD, NgayLap, MaKH, TenKH, MaSP, TenSP, DonGia, SoLuong). Mỗi hóa đơn của một khách, lập trong một ngày, có nhiều sản phẩm.
+
+- **Bước 1:** Phụ thuộc hàm: $MaHD \to NgayLap, MaKH$; $MaKH \to TenKH$; $MaSP \to TenSP, DonGia$; $MaHD, MaSP \to SoLuong$.
+- **Bước 2:** MaHD, MaSP không ở vế phải nào. $(MaHD, MaSP)^{+}$ đủ: khóa duy nhất.
+- **Bước 3:** $MaHD \to NgayLap$: một phần của khóa xác định thuộc tính không khóa. Chỉ đạt **1NF**.
+- **Bước 4:** Tách lên 2NF: (MaHD, NgayLap, MaKH, TenKH), (MaSP, TenSP, DonGia), (MaHD, MaSP, SoLuong).
+- **Bước 5:** Tách lên 3NF: $MaKH \to TenKH$ bắc cầu, tách KHACH(MaKH, TenKH).
+
+![Từ một bảng thành bốn bảng](/content/MAT3507/C11/hoa-don.svg)
+
+Thực tế nên lưu thêm **giá lúc bán** trong CTHD. Giá sản phẩm có thể đổi sau này.
+
+**▸ BÀI 2: TÌM KHÓA VÀ TỔNG HỢP 3NF**
+
+$R(ABCDEF)$, $F = \{A \to B,\ C \to DF,\ AC \to E,\ D \to F\}$.
+
+- **Bước 1:** N gồm $A, C$. $(AC)^{+} = ABCDEF$: khóa duy nhất $AC$.
+- **Bước 2:** $A \to B$ với $A$ là một phần của khóa: **1NF**.
+- **Bước 3:** Phủ tối thiểu: $C \to F$ thừa vì $C \to D \to F$. Còn $\{A \to B,\ C \to D,\ AC \to E,\ D \to F\}$.
+- **Bước 4:** Lược đồ: $(A, B)$, $(C, D)$, $(A, C, E)$, $(D, F)$. $(A, C, E)$ đã chứa khóa.
+
+**▸ BÀI 3: ĐẠT 3NF, CHƯA ĐẠT BCNF**
+
+$R(ABCD)$, $F = \{AB \to C,\ C \to D,\ D \to A\}$.
+
+- **Bước 1:** N chỉ có $B$. $B^{+} = B$. Thêm một: $(AB)^{+}$, $(BC)^{+}$, $(BD)^{+}$ đều đủ. Ba khóa: $AB, BC, BD$.
+- **Bước 2:** Mọi thuộc tính đều là thuộc tính khóa: đạt **3NF**.
+- **Bước 3:** $C^{+} = CDA$ thiếu $B$: $C$ không là siêu khóa. Không đạt BCNF.
+- **Bước 4:** Tách theo $C \to CDA$: $(A, C, D)$ và $(B, C)$.
+- **Bước 5:** Trong $(A, C, D)$: $D \to A$, $D$ không là siêu khóa. Tách: $(A, D)$ và $(C, D)$.
+- Kết quả: $(A, D)$, $(C, D)$, $(B, C)$. Không mất thông tin, nhưng mất $AB \to C$.
+
+Muốn giữ $AB \to C$ thì dừng ở 3NF: $(A, B, C)$, $(C, D)$, $(A, D)$.
+
+**▸ BÀI 4: BỐN KHÓA**
+
+$R(ABCDE)$, $F = \{A \to BC,\ CD \to E,\ B \to D,\ E \to A\}$.
+
+- **Bước 1:** Mọi thuộc tính đều có ở vế phải: N rỗng. Thử từng thuộc tính.
+- **Bước 2:** $A^{+} = ABCDE$, $E^{+} = EABCD$: hai khóa $A, E$. $B^{+} = BD$, $C^{+} = C$, $D^{+} = D$.
+- **Bước 3:** Thử cặp không chứa $A, E$: $(BC)^{+} = BCDEA$ đủ, $(CD)^{+} = CDEAB$ đủ, $(BD)^{+} = BD$ thiếu.
+- Khóa: $A, E, BC, CD$. Mọi thuộc tính là thuộc tính khóa: đạt 3NF. $B \to D$ làm hỏng BCNF.
+
+**▸ BÀI 5: TÁCH CÓ MẤT THÔNG TIN KHÔNG**
+
+$R(ABCD)$, $F = \{A \to B,\ B \to C,\ D \to B\}$. Khóa: $AD$.
+
+**a)** Tách thành $(A, B)$, $(B, C)$, $(B, D)$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">A</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">B</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">C</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">D</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">AB</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$b_{13} \to a$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$b_{14}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">BC</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$b_{21}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$b_{24}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">BD</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$b_{31}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$b_{33} \to a$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+$B \to C$: cả ba dòng cùng $B$ nên cột $C$ thành $a$. Không có dòng toàn $a$: **mất thông tin**, dù bảo toàn mọi phụ thuộc hàm.
+
+**b)** Thêm $(A, D)$, tức lược đồ chứa khóa:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">A</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">B</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">C</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">D</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">AD</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$b_{42} \to a$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$b_{43} \to a$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+$A \to B$ cho $B = a$, rồi $B \to C$ cho $C = a$. Dòng toàn $a$: **không mất thông tin**.
+
+**▸ BÀI 6: PHỦ TỐI THIỂU**
+
+$F = \{AB \to CD,\ A \to E,\ E \to C,\ B \to E\}$.
+
+- **Bước 1:** $AB \to C$, $AB \to D$, $A \to E$, $E \to C$, $B \to E$.
+- **Bước 2:** $AB \to C$: $A^{+} = AEC$ có $C$, bỏ $B$: $A \to C$. $AB \to D$: $A^{+}$ và $B^{+}$ không có $D$, giữ.
+- **Bước 3:** $A \to C$ thừa vì $A \to E \to C$. Bỏ.
+- Kết quả: $\{AB \to D,\ A \to E,\ E \to C,\ B \to E\}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Bài 5a là lý do phải có bước "thêm lược đồ chứa khóa" khi tổng hợp 3NF.
+- Khi kết luận "đạt 3NF, chưa đạt BCNF" phải chỉ ra **phụ thuộc hàm cụ thể** làm hỏng BCNF.

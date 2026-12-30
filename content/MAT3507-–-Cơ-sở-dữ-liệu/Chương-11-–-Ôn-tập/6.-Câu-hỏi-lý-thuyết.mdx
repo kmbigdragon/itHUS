@@ -1,0 +1,122 @@
+---
+title: "6. Câu hỏi lý thuyết"
+author: "Trần Đăng Quang Minh"
+description: "Mười sáu câu đúng sai có giải thích và tám câu hỏi ngắn hay gặp về khóa, SQL, giao tác, phụ thuộc hàm và dạng chuẩn."
+---
+
+**▸ ĐÚNG HAY SAI**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phát biểu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trả lời</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mọi quan hệ đều có ít nhất một khóa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Đúng.** Tập mọi thuộc tính là siêu khóa, bớt dần được khóa</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Khóa là siêu khóa có ít thuộc tính nhất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Sai.** Khóa là siêu khóa không bớt được. $R$ có thể có khóa $A$ và khóa $BC$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Khóa ngoại không được `NULL`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Sai.** Được, trừ khi nằm trong khóa chính hoặc có `NOT NULL`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Khóa ngoại phải trỏ tới khóa chính</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Sai.** Trỏ tới cột có `UNIQUE` cũng được</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`COUNT(*)` và `COUNT(cot)` như nhau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Sai.** `COUNT(cot)` bỏ qua `NULL`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`NULL = NULL` cho kết quả đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Sai.** Cho `NULL`. Phải dùng `IS NULL`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`UNION` giữ lại dòng trùng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Sai.** Bỏ trùng. `UNION ALL` mới giữ</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Kết tự nhiên hai bảng không có cột chung là tích Descartes</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Đúng**</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phép kết ngoài trái có tính giao hoán</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Sai**</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\pi_{A}(r - s) = \pi_{A}(r) - \pi_{A}(s)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Sai.** $r = \{(1, 2)\}$, $s = \{(1, 3)\}$: trái là $\{1\}$, phải rỗng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$AB \to C$ thì $A \to C$ hoặc $B \to C$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Sai**</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$A \to B$ và $A \to C$ thì $A \to BC$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Đúng.** Luật hợp</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Quan hệ hai thuộc tính luôn đạt BCNF</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Đúng**</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đạt 3NF thì đạt BCNF</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Sai.** Chiều ngược lại mới đúng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Luôn tách được về BCNF mà không mất thông tin</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Đúng**</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Luôn tách được về BCNF mà bảo toàn phụ thuộc hàm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Sai.** Chỉ 3NF mới luôn được</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CÂU HỎI NGẮN**
+
+**1. Vì sao quan hệ hai thuộc tính luôn đạt BCNF?**
+
+Phụ thuộc không hiển nhiên chỉ có thể là $A \to B$ hoặc $B \to A$. Có $A \to B$ thì $A^{+} = AB$, $A$ là siêu khóa. Trường hợp kia tương tự. Phụ thuộc có vế trái rỗng thì bỏ qua.
+
+**2. Lược đồ và thể hiện khác nhau thế nào?**
+
+Lược đồ là khuôn (tên bảng, tên cột, kiểu, ràng buộc), ít đổi. Thể hiện là dữ liệu ở một thời điểm, đổi liên tục.
+
+**3. Khi nào dùng `WHERE`, khi nào dùng `HAVING`?**
+
+`WHERE` lọc **dòng** trước khi gom nhóm. `HAVING` lọc **nhóm** sau khi gom, dùng được hàm tập hợp.
+
+**4. Độc lập dữ liệu vật lý là gì?**
+
+Đổi cách lưu (thêm chỉ mục, đổi ổ đĩa) mà không phải sửa lược đồ logic và chương trình.
+
+**5. Bốn tính chất ACID?**
+
+Nguyên tố: làm hết hoặc không làm gì. Nhất quán: đi từ trạng thái đúng sang trạng thái đúng. Cô lập: các giao tác không nhìn thấy việc dở dang của nhau. Bền vững: đã `COMMIT` thì không mất.
+
+**6. Chỉ mục có luôn làm nhanh hơn không?**
+
+Không. Tìm nhanh hơn, nhưng thêm, sửa, xóa chậm hơn vì phải cập nhật chỉ mục, và tốn thêm chỗ. Bảng nhỏ hoặc truy vấn lấy phần lớn bảng thì chỉ mục không giúp gì.
+
+**7. Khi nào nên giữ dư thừa?**
+
+Khi đọc rất nhiều, ghi rất ít, và phép kết quá chậm. Lúc đó dùng trigger hoặc khung nhìn lưu sẵn để giữ dữ liệu khớp nhau.
+
+**8. Khung nhìn có chứa dữ liệu không?**
+
+Khung nhìn thường chỉ lưu **câu truy vấn**. Khung nhìn lưu sẵn thì có chứa dữ liệu, phải làm mới.
+
+**▸ ⚠️ LƯU Ý**
+
+- Câu "sai" thì phải đưa **phản ví dụ**. Phản ví dụ càng nhỏ càng tốt: hai cột, một hai dòng.

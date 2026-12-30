@@ -1,0 +1,144 @@
+---
+title: "1. Hàm tập hợp"
+author: "Trần Đăng Quang Minh"
+description: "Năm hàm COUNT, SUM, AVG, MIN, MAX, dùng với DISTINCT, với điều kiện FILTER, xử lý NULL và lỗi trộn cột thường với hàm."
+---
+
+**▸ NĂM HÀM**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hàm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tính gì</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`COUNT(*)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số dòng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`COUNT(cot)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số dòng có `cot` khác `NULL`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`COUNT(DISTINCT cot)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số giá trị khác nhau</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`SUM`, `AVG`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tổng, trung bình (cột số)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`MIN`, `MAX`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhỏ nhất, lớn nhất (số, chuỗi, ngày)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+```sql
+SELECT COUNT(*) AS SoNV, SUM(Luong) AS Tong, ROUND(AVG(Luong)) AS TB, MIN(Luong), MAX(Luong)
+FROM NHANVIEN;
+SELECT COUNT(Luong) AS Dem, COUNT(DISTINCT Luong) AS MucKhacNhau FROM NHANVIEN;
+```
+
+```output
+ sonv |  tong  |  tb   |  min  |  max
+------+--------+-------+-------+-------
+    8 | 281000 | 35125 | 25000 | 55000
+(1 row)
+
+ dem | muckhacnhau
+-----+-------------
+   8 |           6
+(1 row)
+```
+
+**▸ CÓ ĐIỀU KIỆN**
+
+```sql
+SELECT COUNT(*) AS SoNV, AVG(Luong) AS TB
+FROM NHANVIEN NV JOIN PHONGBAN PB ON NV.MaPB = PB.MaPB
+WHERE TenPB = 'Nghiên cứu';
+```
+
+```output
+ sonv |         tb
+------+--------------------
+    4 | 33250.000000000000
+(1 row)
+```
+
+Nhiều điều kiện khác nhau trong một câu:
+
+```sql
+SELECT COUNT(*) FILTER (WHERE GioiTinh = 'Nam') AS Nam,
+       COUNT(*) FILTER (WHERE GioiTinh = 'Nữ')  AS Nu,
+       SUM(CASE WHEN Luong >= 40000 THEN 1 ELSE 0 END) AS LuongCao
+FROM NHANVIEN;
+```
+
+```output
+ nam | nu | luongcao
+-----+----+----------
+   5 |  3 |        3
+(1 row)
+```
+
+`FILTER` có trong PostgreSQL, SQLite. Cách `SUM(CASE ...)` chạy trên mọi hệ.
+
+**▸ LỖI HAY GẶP**
+
+**Muốn biết ai có lương cao nhất:**
+
+```sql
+SELECT Ten, MAX(Luong) FROM NHANVIEN;
+SELECT Ten, Luong FROM NHANVIEN WHERE Luong = MAX(Luong);
+SELECT Ten, Luong FROM NHANVIEN WHERE Luong = (SELECT MAX(Luong) FROM NHANVIEN);
+```
+
+```output
+ERROR:  column "nhanvien.ten" must appear in the GROUP BY clause or be used in an aggregate function
+LINE 1: SELECT Ten, MAX(Luong) FROM NHANVIEN;
+               ^
+ERROR:  aggregate functions are not allowed in WHERE
+LINE 1: SELECT Ten, Luong FROM NHANVIEN WHERE Luong = MAX(Luong);
+                                                      ^
+ ten  | luong
+------+-------
+ Vinh | 55000
+(1 row)
+```
+
+- Câu 1 sai: `MAX` ra một dòng, `Ten` có tám dòng.
+- Câu 2 sai: `WHERE` xét từng dòng, chạy trước khi có hàm tập hợp.
+- Câu 3 đúng: tính giá trị lớn nhất trước bằng truy vấn con.
+
+**▸ NULL VÀ BẢNG RỖNG**
+
+```sql
+SELECT COUNT(*), COUNT(SoGio), SUM(SoGio), AVG(SoGio) FROM THAMGIA WHERE MaDA = 20;
+SELECT COUNT(*), SUM(SoGio) FROM THAMGIA WHERE MaDA = 99;
+```
+
+```output
+ count | count | sum  |         avg
+-------+-------+------+---------------------
+     3 |     2 | 25.0 | 12.5000000000000000
+(1 row)
+
+ count | sum
+-------+------
+     0 | NULL
+(1 row)
+```
+
+Không có dòng nào thì `COUNT` ra 0, còn `SUM` ra `NULL`. Cần số 0 thì viết `COALESCE(SUM(SoGio), 0)`.
+
+**▸ ⚠️ LƯU Ý**
+
+- `AVG` bỏ qua `NULL`. Muốn coi `NULL` là 0: `AVG(COALESCE(SoGio, 0))`.
+- `AVG` của cột số nguyên trong SQL Server ra số nguyên (cắt phần lẻ). PostgreSQL và MySQL ra số thập phân.

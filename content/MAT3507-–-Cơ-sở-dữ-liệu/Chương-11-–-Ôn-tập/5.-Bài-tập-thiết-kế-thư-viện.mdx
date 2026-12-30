@@ -1,0 +1,141 @@
+---
+title: "5. Bài tập thiết kế thư viện"
+author: "Trần Đăng Quang Minh"
+description: "Làm trọn một bài từ yêu cầu bằng lời, vẽ sơ đồ ER, chuyển thành bảng, viết lệnh tạo bảng có ràng buộc và thử truy vấn."
+---
+
+**▸ YÊU CẦU**
+
+- Mỗi **đầu sách** có mã, tên, năm xuất bản, một nhà xuất bản, một hoặc nhiều tác giả.
+- Mỗi đầu sách có nhiều **bản sao**, đánh số 1, 2, 3... trong đầu sách đó.
+- **Độc giả** có mã, họ tên, ngày cấp thẻ.
+- Độc giả mượn bản sao: ghi ngày mượn, hạn trả, ngày trả.
+- Một bản sao mỗi lúc chỉ cho **một** người mượn.
+
+**▸ BƯỚC 1: SƠ ĐỒ ER**
+
+![Bản sao là thực thể yếu của đầu sách](/content/MAT3507/C11/er-thu-vien.svg)
+
+- TacGia đa trị vì một sách có nhiều tác giả.
+- Ngày mượn, hạn trả, ngày trả là thuộc tính của **liên kết** MUON.
+
+**▸ BƯỚC 2: CHUYỂN THÀNH BẢNG**
+
+- NXB(<u>MaNXB</u>, TenNXB)
+- DAUSACH(<u>MaSach</u>, TenSach, NamXB, MaNXB)
+- TACGIA(<u>MaSach, TenTG</u>)
+- BANSAO(<u>MaSach, SoBan</u>, TinhTrang)
+- DOCGIA(<u>MaDG</u>, HoTen, NgayCap)
+- MUON(<u>MaSach, SoBan, NgayMuon</u>, MaDG, HanTra, NgayTra)
+
+Khóa của MUON không cần MaDG: ở đây quy định một bản sao mỗi ngày cho mượn nhiều nhất một lần.
+
+**▸ BƯỚC 3: TẠO BẢNG**
+
+```sql
+CREATE TABLE NXB (MaNXB INT PRIMARY KEY, TenNXB VARCHAR(50) NOT NULL UNIQUE);
+CREATE TABLE DAUSACH (
+    MaSach  INT PRIMARY KEY,
+    TenSach VARCHAR(80) NOT NULL,
+    NamXB   INT CHECK (NamXB > 1400),
+    MaNXB   INT NOT NULL REFERENCES NXB (MaNXB)
+);
+CREATE TABLE TACGIA (
+    MaSach INT REFERENCES DAUSACH (MaSach) ON DELETE CASCADE,
+    TenTG  VARCHAR(40),
+    PRIMARY KEY (MaSach, TenTG)
+);
+CREATE TABLE BANSAO (
+    MaSach    INT REFERENCES DAUSACH (MaSach),
+    SoBan     INT CHECK (SoBan >= 1),
+    TinhTrang VARCHAR(20) DEFAULT 'tốt',
+    PRIMARY KEY (MaSach, SoBan)
+);
+CREATE TABLE DOCGIA (MaDG INT PRIMARY KEY, HoTen VARCHAR(40) NOT NULL, NgayCap DATE NOT NULL);
+CREATE TABLE MUON (
+    MaSach   INT,
+    SoBan    INT,
+    NgayMuon DATE,
+    MaDG     INT NOT NULL REFERENCES DOCGIA (MaDG),
+    HanTra   DATE NOT NULL,
+    NgayTra  DATE,
+    PRIMARY KEY (MaSach, SoBan, NgayMuon),
+    FOREIGN KEY (MaSach, SoBan) REFERENCES BANSAO (MaSach, SoBan),
+    CHECK (HanTra >= NgayMuon),
+    CHECK (NgayTra IS NULL OR NgayTra >= NgayMuon)
+);
+-- mỗi bản sao chỉ có nhiều nhất một lượt mượn chưa trả
+CREATE UNIQUE INDEX MUON_CHUA_TRA ON MUON (MaSach, SoBan) WHERE NgayTra IS NULL;
+```
+
+Dòng cuối là chỉ mục duy nhất **có điều kiện** của PostgreSQL. Hệ khác không có thì dùng trigger.
+
+**▸ BƯỚC 4: THỬ DỮ LIỆU**
+
+```sql
+INSERT INTO NXB VALUES (1, 'Giáo dục'), (2, 'Đại học Quốc gia');
+INSERT INTO DAUSACH VALUES (10, 'Nhập môn Cơ sở dữ liệu', 2020, 2), (11, 'Giải tích tập 1', 2018, 1);
+INSERT INTO TACGIA VALUES (10, 'An'), (10, 'Bình'), (11, 'Cường');
+INSERT INTO BANSAO (MaSach, SoBan) VALUES (10, 1), (10, 2), (11, 1);
+INSERT INTO DOCGIA VALUES (1, 'Lê Mai', '2024-09-01'), (2, 'Vũ Sơn', '2024-09-05');
+INSERT INTO MUON VALUES
+    (10, 1, '2025-03-01', 1, '2025-03-15', '2025-03-10'),
+    (10, 1, '2025-03-12', 2, '2025-03-26', NULL),
+    (11, 1, '2025-03-05', 1, '2025-03-19', NULL);
+
+INSERT INTO MUON VALUES (10, 1, '2025-03-20', 1, '2025-04-03', NULL);   -- bản này Sơn chưa trả
+```
+
+```output
+ERROR:  duplicate key value violates unique constraint "muon_chua_tra"
+DETAIL:  Key (masach, soban)=(10, 1) already exists.
+```
+
+**▸ BƯỚC 5: TRUY VẤN**
+
+**Sách quá hạn tính tới ngày 22/3/2025:**
+
+```sql
+SELECT DG.HoTen, DS.TenSach, M.HanTra, DATE '2025-03-22' - M.HanTra AS SoNgayTre
+FROM MUON M
+JOIN DOCGIA DG  ON M.MaDG = DG.MaDG
+JOIN DAUSACH DS ON M.MaSach = DS.MaSach
+WHERE M.NgayTra IS NULL AND M.HanTra < DATE '2025-03-22';
+```
+
+```output
+ hoten  |     tensach     |   hantra   | songaytre
+--------+-----------------+------------+-----------
+ Lê Mai | Giải tích tập 1 | 2025-03-19 |         3
+(1 row)
+```
+
+**Số bản còn trên kệ của mỗi đầu sách:**
+
+```sql
+SELECT DS.TenSach, COUNT(BS.SoBan) - COUNT(M.SoBan) AS ConTrenKe
+FROM DAUSACH DS
+LEFT JOIN BANSAO BS ON DS.MaSach = BS.MaSach
+LEFT JOIN MUON M ON BS.MaSach = M.MaSach AND BS.SoBan = M.SoBan AND M.NgayTra IS NULL
+GROUP BY DS.MaSach, DS.TenSach
+ORDER BY DS.MaSach;
+```
+
+```output
+        tensach         | contrenke
+------------------------+-----------
+ Nhập môn Cơ sở dữ liệu |         1
+ Giải tích tập 1        |         0
+(2 rows)
+```
+
+**▸ BƯỚC 6: KIỂM TRA DẠNG CHUẨN**
+
+Mỗi bảng, vế trái nào cũng là siêu khóa. Ví dụ MUON: chỉ có $MaSach, SoBan, NgayMuon \to MaDG, HanTra, NgayTra$. Đạt **BCNF**.
+
+Nếu quy định "hạn trả luôn là ngày mượn cộng 14" thì có thêm $NgayMuon \to HanTra$, vi phạm 2NF. Lúc đó bỏ cột HanTra, tính khi cần.
+
+**▸ ⚠️ LƯU Ý**
+
+- Sai hay gặp: gộp đầu sách với bản sao. Tên sách, năm xuất bản bị lặp theo số bản.
+- Điều kiện `M.NgayTra IS NULL` phải đặt ở `ON`. Đặt ở `WHERE` thì vẫn tính cả bản chưa ai mượn, nhưng **mất** những bản đã từng mượn và đã trả.

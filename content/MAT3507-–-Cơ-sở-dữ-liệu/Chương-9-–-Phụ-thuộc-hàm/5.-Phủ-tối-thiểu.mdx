@@ -1,0 +1,48 @@
+---
+title: "5. Phủ tối thiểu"
+author: "Trần Đăng Quang Minh"
+description: "Tập phụ thuộc hàm gọn nhất tương đương với tập đã cho, ba bước tìm phủ tối thiểu, ví dụ và lưu ý về thứ tự."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+$G$ là **phủ tối thiểu** của $F$ nếu $G$ tương đương $F$ và:
+
+- Mỗi vế phải chỉ có **một** thuộc tính.
+- Không bớt được thuộc tính nào ở vế trái.
+- Không bỏ được phụ thuộc hàm nào.
+
+**▸ THUẬT TOÁN**
+
+- **Bước 1:** Tách vế phải: $X \to AB$ thành $X \to A$, $X \to B$.
+- **Bước 2:** Bớt vế trái: với $XB \to A$, nếu $A \in X^{+}$ (tính theo $F$) thì thay bằng $X \to A$.
+- **Bước 3:** Bỏ phụ thuộc thừa: tạm bỏ $X \to A$, tính $X^{+}$ theo phần còn lại. Vẫn chứa $A$ thì bỏ hẳn.
+
+**▸ VÍ DỤ 1**
+
+$F = \{A \to BC,\ A \to B,\ B \to C,\ AB \to C\}$.
+
+![Từng bước cho tới khi còn hai phụ thuộc hàm](/content/MAT3507/C9/phu-toi-thieu.svg)
+
+**▸ VÍ DỤ 2**
+
+$F = \{B \to A,\ D \to C,\ D \to BE,\ DF \to G\}$.
+
+- **Bước 1:** $B \to A$, $D \to C$, $D \to B$, $D \to E$, $DF \to G$.
+- **Bước 2:** $DF \to G$: bao đóng của $D$ là $ABCDE$, bao đóng của thuộc tính $F$ là chính nó, đều không có $G$. Không bớt được.
+- **Bước 3:** Thử bỏ từng cái, không cái nào suy ra được từ phần còn lại.
+- Kết quả: 5 phụ thuộc hàm ở bước 1.
+
+**▸ VÍ DỤ 3: NHIỀU ĐÁP ÁN**
+
+$F = \{A \to B,\ B \to A,\ A \to C,\ B \to C\}$.
+
+- Bỏ $A \to C$ trước: còn $\{A \to B,\ B \to A,\ B \to C\}$.
+- Bỏ $B \to C$ trước: còn $\{A \to B,\ B \to A,\ A \to C\}$.
+
+Cả hai đều đúng. Phủ tối thiểu **không duy nhất**.
+
+**▸ ⚠️ LƯU Ý**
+
+- Làm **đúng thứ tự** ba bước. Đảo bước 2 và bước 3 có thể còn sót phụ thuộc thừa.
+- Khi thử bỏ $X \to A$ phải tính bao đóng với tập **đã bỏ** nó. Quên thì cái nào cũng thấy thừa.

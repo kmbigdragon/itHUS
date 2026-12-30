@@ -1,0 +1,186 @@
+---
+title: "4. Phép kết"
+author: "Trần Đăng Quang Minh"
+description: "Kết theta, kết bằng, kết tự nhiên và cách nối nhiều bảng, ví dụ tính trên quan hệ nhỏ và trên cơ sở dữ liệu công ty."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Phép kết">
+
+$$
+r \bowtie_{P} s = \sigma_{P}(r \times s)
+$$
+
+</Formula>
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Loại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Điều kiện</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cột trùng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Kết theta</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">so sánh bất kỳ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giữ cả hai</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Kết bằng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chỉ dùng dấu $=$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giữ cả hai</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Kết tự nhiên $r \bowtie s$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bằng nhau trên **mọi** cột cùng tên</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giữ một</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+![Mỗi dòng của r tìm dòng khớp trong s](/content/MAT3507/C5/ket.svg)
+
+**▸ VÍ DỤ TÍNH TAY**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">A</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">B</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">C</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">α</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">α</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">α</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">β</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">β</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">α</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">β</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">β</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">12</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+là $r(A, B, C)$, và $s(E, F)$:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">E</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">F</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">α</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">α</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">β</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">12</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+- $r \bowtie_{A = E \land C < F} s$: (α, α, 1, α, 4) và (β, α, 5, β, 12). Hai dòng.
+- $r \bowtie_{A = E \land C = F} s$: (α, α, 1, α, 1) và (β, β, 12, β, 12). Hai dòng.
+
+**▸ VÍ DỤ TRÊN CSDL CÔNG TY**
+
+**Tên nhân viên phòng Nghiên cứu.** Gọi $P$ là điều kiện TenPB bằng "Nghiên cứu".
+
+$$
+\pi_{Ho, Ten}(NHANVIEN \bowtie_{NHANVIEN.MaPB = PHONGBAN.MaPB} \sigma_{P}(PHONGBAN))
+$$
+
+```sql
+SELECT Ho, Ten
+FROM NHANVIEN NV JOIN PHONGBAN PB ON NV.MaPB = PB.MaPB
+WHERE TenPB = 'Nghiên cứu';
+```
+
+```output
+   ho   |  ten
+--------+-------
+ Nguyễn | Nghĩa
+ Trần   | Hùng
+ Lê     | Nam
+ Đỗ     | Anh
+(4 rows)
+```
+
+**Tên nhân viên nữ và tên thân nhân của họ:**
+
+$$
+\pi_{Ten, TenTN}(\sigma_{Phai}(NHANVIEN) \bowtie_{NHANVIEN.MaNV = THANNHAN.MaNV} THANNHAN)
+$$
+
+với $Phai$ là điều kiện GioiTinh bằng "Nữ".
+
+```sql
+SELECT NV.Ten, TN.TenTN
+FROM NHANVIEN NV JOIN THANNHAN TN ON NV.MaNV = TN.MaNV
+WHERE NV.GioiTinh = 'Nữ';
+```
+
+```output
+ ten  | tentn
+------+-------
+ Hằng | An
+(1 row)
+```
+
+**Nối ba bảng: tên nhân viên, tên dự án, số giờ của dự án do phòng 4 quản lý:**
+
+```sql
+SELECT NV.Ten, DA.TenDA, TG.SoGio
+FROM NHANVIEN NV
+JOIN THAMGIA TG ON NV.MaNV = TG.MaNV
+JOIN DUAN DA    ON TG.MaDA = DA.MaDA
+WHERE DA.PhongQL = 4;
+```
+
+```output
+  ten  |    tenda    | sogio
+-------+-------------+-------
+ Nghĩa | Tin học hóa |  10.0
+ Vương | Phúc lợi    |  30.0
+ Vương | Tin học hóa |  10.0
+ Quang | Tin học hóa |  35.0
+ Quang | Phúc lợi    |   5.0
+ Hằng  | Phúc lợi    |  20.0
+(6 rows)
+```
+
+Nối $n$ bảng cần ít nhất $n - 1$ điều kiện kết.
+
+**▸ ⚠️ LƯU Ý**
+
+- Kết tự nhiên so **mọi** cột cùng tên. NHANVIEN và THANNHAN cùng có MaNV, GioiTinh, NgaySinh, nên kết tự nhiên sẽ đòi cả giới tính và ngày sinh trùng nhau: kết quả sai. Nên dùng kết bằng, ghi rõ điều kiện.
+- Dòng không khớp thì mất. Muốn giữ phải dùng kết ngoài.

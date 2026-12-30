@@ -1,0 +1,86 @@
+---
+title: "2. Lịch sử các mô hình dữ liệu"
+author: "Trần Đăng Quang Minh"
+description: "Mô hình dữ liệu gồm những gì, từ tệp, phân cấp, mạng tới quan hệ, đối tượng và bán cấu trúc, ưu nhược điểm từng loại."
+---
+
+**▸ MÔ HÌNH DỮ LIỆU**
+
+**Mô hình dữ liệu** là cách mô tả dữ liệu, gồm ba phần:
+
+- **Cấu trúc:** dữ liệu tổ chức thế nào (bảng, cây, đồ thị).
+- **Phép toán:** lấy ra và sửa thế nào.
+- **Ràng buộc:** dữ liệu nào là hợp lệ.
+
+**▸ CÁC GIAI ĐOẠN**
+
+![Các mốc chính](/content/MAT3507/C1/dong-thoi-gian.svg)
+
+**▸ SO SÁNH BA MÔ HÌNH ĐẦU**
+
+![Cùng thông tin, ba cách tổ chức](/content/MAT3507/C1/ba-mo-hinh.svg)
+
+**Mô hình phân cấp** (IMS):
+
+- Dữ liệu là cây. Mỗi bản ghi con có đúng một cha.
+- Ưu: nhanh khi đi từ cha xuống con, dễ hiểu.
+- Nhược: liên kết nhiều nhiều phải lặp dữ liệu. Xóa cha là mất con.
+
+**Mô hình mạng** (IDS):
+
+- Dữ liệu là đồ thị, một bản ghi có nhiều cha được.
+- Ưu: biểu diễn được liên kết nhiều nhiều.
+- Nhược: chương trình phải tự đi theo từng con trỏ. Đổi cấu trúc là phải viết lại chương trình.
+
+**Mô hình quan hệ** (Edgar Codd, 1970):
+
+- Dữ liệu là bảng, nối nhau bằng **giá trị**, không bằng con trỏ.
+- Ưu: đơn giản, có nền toán học, chỉ cần nói **muốn lấy gì** (ngôn ngữ khai báo), hệ quản trị tự tìm cách lấy.
+- Nhược: dữ liệu lồng nhau, phức tạp thì phải tách ra nhiều bảng.
+
+**▸ CÁC MÔ HÌNH SAU ĐÓ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mô hình</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ý tưởng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dùng khi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hướng đối tượng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lưu thẳng đối tượng của ngôn ngữ lập trình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thiết kế kỹ thuật, đồ họa</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đối tượng quan hệ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">quan hệ, thêm kiểu dữ liệu tự định nghĩa, mảng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hầu hết HQTCSDL quan hệ ngày nay</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bán cấu trúc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">XML, JSON</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trao đổi dữ liệu, cấu trúc hay đổi</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">NoSQL</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tài liệu, khóa và giá trị, đồ thị</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dữ liệu rất lớn, phân tán</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ VÌ SAO MÔ HÌNH QUAN HỆ THẮNG**
+
+- Cấu trúc chỉ có một thứ: bảng.
+- Đại số quan hệ cho phép **biến đổi truy vấn** thành dạng tương đương chạy nhanh hơn.
+- Có ngôn ngữ chuẩn SQL dùng chung cho nhiều hệ.
+
+**▸ ⚠️ LƯU Ý**
+
+- Mô hình quan hệ có từ **1970**, SQL (lúc đầu tên SEQUEL) có từ **1974**, chuẩn ANSI đầu tiên năm **1986**. Ba mốc này hay bị nhầm.
+- Các chuẩn SQL mới vẫn tiếp tục ra đời, bản gần đây là SQL:2023.

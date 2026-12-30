@@ -1,0 +1,138 @@
+---
+title: "2. Ràng buộc khi tạo bảng"
+author: "Trần Đăng Quang Minh"
+description: "NOT NULL, UNIQUE, DEFAULT, PRIMARY KEY, FOREIGN KEY, CHECK, đặt tên ràng buộc và hành động khi xóa, sửa khóa được trỏ tới."
+---
+
+**▸ CÁC RÀNG BUỘC**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ràng buộc</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`NOT NULL`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không được để trống</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`UNIQUE`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không được trùng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`PRIMARY KEY`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khóa chính = `UNIQUE` + `NOT NULL`, mỗi bảng một cái</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`FOREIGN KEY`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trỏ tới khóa của bảng khác</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`CHECK (dk)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">điều kiện không được sai</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`DEFAULT gt`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giá trị khi không nhập</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ VÍ DỤ ĐẦY ĐỦ**
+
+```sql
+CREATE TABLE PHONGBAN (
+    MaPB  INT PRIMARY KEY,
+    TenPB VARCHAR(30) NOT NULL UNIQUE
+);
+CREATE TABLE NHANVIEN (
+    MaNV     CHAR(3),
+    Ten      VARCHAR(20) NOT NULL,
+    GioiTinh CHAR(3) DEFAULT 'Nam',
+    Luong    INT,
+    MaGSat   CHAR(3),
+    MaPB     INT DEFAULT 1,
+    CONSTRAINT nv_pk        PRIMARY KEY (MaNV),
+    CONSTRAINT nv_luong_duong CHECK (Luong > 0),
+    CONSTRAINT nv_gioitinh  CHECK (GioiTinh IN ('Nam', 'Nữ')),
+    CONSTRAINT nv_giamsat   FOREIGN KEY (MaGSat) REFERENCES NHANVIEN (MaNV) ON DELETE SET NULL,
+    CONSTRAINT nv_phong     FOREIGN KEY (MaPB)   REFERENCES PHONGBAN (MaPB)
+                            ON DELETE SET DEFAULT ON UPDATE CASCADE
+);
+INSERT INTO PHONGBAN VALUES (1, 'Quản lý'), (5, 'Nghiên cứu');
+INSERT INTO NHANVIEN VALUES ('102', 'Nghĩa', DEFAULT, 40000, NULL, 5);
+INSERT INTO NHANVIEN VALUES ('103', 'Hùng',  DEFAULT, 30000, '102', 5);
+INSERT INTO NHANVIEN VALUES ('105', 'Anh',   'nu',    25000, '102', 5);
+```
+
+```output
+ERROR:  new row for relation "nhanvien" violates check constraint "nv_gioitinh"
+DETAIL:  Failing row contains (105, Anh, nu , 25000, 102, 5).
+```
+
+Dòng cuối bị từ chối, tên ràng buộc `nv_gioitinh` cho biết sai ở đâu. Vì vậy nên **đặt tên** cho ràng buộc.
+
+**▸ HÀNH ĐỘNG KHI XÓA, SỬA**
+
+```sql
+DELETE FROM NHANVIEN WHERE MaNV = '102';     -- 103 mất người giám sát
+DELETE FROM PHONGBAN WHERE MaPB = 5;         -- 103 về phòng mặc định 1
+SELECT * FROM NHANVIEN;
+```
+
+```output
+ manv | ten  | gioitinh | luong | magsat | mapb
+------+------+----------+-------+--------+------
+ 103  | Hùng | Nam      | 30000 | NULL   |    1
+(1 row)
+```
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hành động</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khóa ngoại sẽ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`NO ACTION` (mặc định), `RESTRICT`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chặn, báo lỗi</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`CASCADE`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xóa hoặc sửa theo</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`SET NULL`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thành `NULL`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`SET DEFAULT`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thành giá trị mặc định</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ RÀNG BUỘC NHIỀU CỘT**
+
+Khóa gồm nhiều cột phải viết ở **cuối bảng**:
+
+```sql
+PRIMARY KEY (MaNV, MaDA)
+FOREIGN KEY (MaSach, SoBan) REFERENCES BANSAO (MaSach, SoBan)
+CHECK (NgayTra >= NgayMuon)
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- `CHECK` chỉ chặn khi điều kiện **sai**. Điều kiện ra `NULL` thì vẫn cho qua: `Luong` để `NULL` không vi phạm `Luong > 0`.
+- Cột `UNIQUE` vẫn cho nhiều `NULL` (chuẩn SQL và PostgreSQL). SQL Server chỉ cho một `NULL`.
+- Khai báo cột `NOT NULL` cùng với `ON DELETE SET NULL` là mâu thuẫn: tạo bảng được nhưng khi xóa sẽ báo lỗi.

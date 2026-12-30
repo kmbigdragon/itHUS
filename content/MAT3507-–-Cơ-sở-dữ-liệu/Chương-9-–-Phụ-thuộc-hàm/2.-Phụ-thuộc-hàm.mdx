@@ -1,0 +1,101 @@
+---
+title: "2. Phụ thuộc hàm"
+author: "Trần Đăng Quang Minh"
+description: "Định nghĩa phụ thuộc hàm, phụ thuộc hiển nhiên, đầy đủ, bắc cầu, cách đọc từ ý nghĩa dữ liệu và liên hệ với khóa."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Phụ thuộc hàm">
+
+$X, Y$ là các tập thuộc tính của $R$. $X \to Y$ nếu với **mọi** thể hiện hợp lệ $r$ và mọi $t_{1}, t_{2} \in r$:
+
+$$
+t_{1}[X] = t_{2}[X] \;\Rightarrow\; t_{1}[Y] = t_{2}[Y]
+$$
+
+</Formula>
+
+Đọc: $X$ xác định $Y$. Biết $X$ là biết $Y$.
+
+![Kiểm tra trên một thể hiện nhỏ](/content/MAT3507/C9/phu-thuoc-ham.svg)
+
+**▸ LẤY TỪ Ý NGHĨA DỮ LIỆU**
+
+NHANVIEN_DUAN(MaNV, MaDA, SoGio, TenNV, TenDA, DiaDiem):
+
+![Ba phụ thuộc hàm của bảng](/content/MAT3507/C9/pth-nhanvien-duan.svg)
+
+- Mỗi mã nhân viên ứng với một tên: $MaNV \to TenNV$.
+- Mỗi mã dự án ứng với một tên, một địa điểm: $MaDA \to TenDA, DiaDiem$.
+- Mỗi nhân viên trong mỗi dự án có một số giờ: $MaNV, MaDA \to SoGio$.
+- $TenNV \to MaNV$? **Không**, có thể trùng tên.
+
+**▸ CÁC LOẠI**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Loại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩa</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hiển nhiên</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$Y \subseteq X$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$MaNV, Ten \to Ten$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đầy đủ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bỏ thuộc tính nào ở $X$ cũng hỏng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$MaNV, MaDA \to SoGio$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bộ phận</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bỏ bớt được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$MaNV, MaDA \to TenNV$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Bắc cầu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$X \to Z \to Y$, $Z$ không xác định $X$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$MaNV \to MaPB \to TenPB$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ LIÊN HỆ VỚI KHÓA**
+
+<Formula title="Khóa theo phụ thuộc hàm">
+
+$K$ là **siêu khóa** của $R$ khi và chỉ khi $K \to R$ (xác định mọi thuộc tính). $K$ là **khóa** nếu thêm điều kiện: không có tập con thực sự nào của $K$ làm được như vậy.
+
+</Formula>
+
+Phụ thuộc hàm là mở rộng của khái niệm khóa: khóa xác định mọi thứ, còn $X \to Y$ thì $X$ chỉ xác định $Y$.
+
+**▸ TÌM CHỖ VI PHẠM BẰNG SQL**
+
+$X \to Y$ bị vi phạm khi một giá trị $X$ đi với nhiều giá trị $Y$:
+
+```sql
+SELECT DiaDiem, COUNT(DISTINCT PhongQL) AS SoPhong
+FROM DUAN GROUP BY DiaDiem HAVING COUNT(DISTINCT PhongQL) > 1;
+```
+
+```output
+  diadiem  | sophong
+-----------+---------
+ Phú Nhuận |       2
+(1 row)
+```
+
+Phú Nhuận có dự án của hai phòng, nên $DiaDiem \to PhongQL$ sai.
+
+**▸ ⚠️ LƯU Ý**
+
+- Truy vấn trên ra **rỗng** cũng chưa kết luận được là phụ thuộc hàm đúng. Phải hỏi người hiểu nghiệp vụ.
+- $X \to Y$ không kéo theo $Y \to X$.

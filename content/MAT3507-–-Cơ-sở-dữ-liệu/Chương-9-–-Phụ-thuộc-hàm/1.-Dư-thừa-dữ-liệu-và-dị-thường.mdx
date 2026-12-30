@@ -1,0 +1,96 @@
+---
+title: "1. Dư thừa dữ liệu và dị thường"
+author: "Trần Đăng Quang Minh"
+description: "Bốn nguyên tắc thiết kế bảng, các dị thường khi thêm, xóa, sửa do lưu dư thừa và dòng giả khi tách bảng sai."
+---
+
+**▸ NGUYÊN TẮC 1: MỖI BẢNG MỘT LOẠI THÔNG TIN**
+
+Một bảng chỉ nên mô tả **một** kiểu thực thể hoặc một liên kết. Trộn hai loại thì khó hiểu và sinh dư thừa.
+
+**▸ NGUYÊN TẮC 2: TRÁNH DƯ THỪA**
+
+![Bảng gộp nhân viên với phòng ban](/content/MAT3507/C9/di-thuong.svg)
+
+Lưu lặp không chỉ tốn chỗ mà còn gây **dị thường**:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dị thường</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Khi **thêm**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thêm nhân viên phòng 5 phải gõ lại đúng tên phòng, trưởng phòng. Thêm phòng chưa có người thì không được</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Khi **xóa**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xóa nhân viên cuối cùng của phòng là mất luôn thông tin phòng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Khi **sửa**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đổi trưởng phòng 5 phải sửa 4 dòng, sót một dòng là mâu thuẫn</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+```sql
+CREATE TABLE NHANVIEN_PHONGBAN AS
+SELECT NV.MaNV, NV.Ten, NV.Luong, PB.MaPB, PB.TenPB, PB.TrPhong
+FROM NHANVIEN NV JOIN PHONGBAN PB ON NV.MaPB = PB.MaPB;
+
+UPDATE NHANVIEN_PHONGBAN SET TrPhong = '104' WHERE MaPB = 5 AND Ten <> 'Anh';   -- sót Anh
+SELECT DISTINCT MaPB, TrPhong FROM NHANVIEN_PHONGBAN ORDER BY MaPB, TrPhong;
+```
+
+```output
+ mapb | trphong
+------+---------
+    1 | 101
+    4 | 106
+    5 | 102
+    5 | 104
+(4 rows)
+```
+
+Phòng 5 bây giờ có **hai** trưởng phòng.
+
+**▸ NGUYÊN TẮC 3: HẠN CHẾ NULL**
+
+Cột mà phần lớn dòng là `NULL` thì nên tách thành bảng riêng. Ví dụ chỉ 10% nhân viên có phòng làm việc riêng: tạo NV_PHONGLAM(MaNV, SoPhong) thay vì thêm cột vào NHANVIEN.
+
+**▸ NGUYÊN TẮC 4: TÁCH PHẢI GHÉP LẠI ĐƯỢC**
+
+![Ghép theo cột không phải khóa sinh ra dữ liệu sai](/content/MAT3507/C9/dong-gia.svg)
+
+```sql
+CREATE TABLE ND (MaNV CHAR(3), MaDA INT, SoGio NUMERIC, TenNV TEXT, DiaDiem TEXT);
+INSERT INTO ND VALUES ('103', 1, 32.5, 'Hùng', 'Tân Bình'), ('103', 2, 7.5, 'Hùng', 'Thủ Đức'), ('105', 1, 20, 'Anh', 'Tân Bình');
+CREATE TABLE R1 AS SELECT DISTINCT TenNV, DiaDiem FROM ND;
+CREATE TABLE R2 AS SELECT DISTINCT MaNV, MaDA, SoGio, DiaDiem FROM ND;
+SELECT MaNV, MaDA, SoGio, TenNV, DiaDiem FROM R2 JOIN R1 USING (DiaDiem) ORDER BY MaNV, MaDA, TenNV;
+```
+
+```output
+ manv | mada | sogio | tennv | diadiem
+------+------+-------+-------+----------
+ 103  |    1 |  32.5 | Anh   | Tân Bình
+ 103  |    1 |  32.5 | Hùng  | Tân Bình
+ 103  |    2 |   7.5 | Hùng  | Thủ Đức
+ 105  |    1 |    20 | Anh   | Tân Bình
+ 105  |    1 |    20 | Hùng  | Tân Bình
+(5 rows)
+```
+
+Thêm hai **dòng giả**. Có nhiều dòng hơn nhưng lại **mất** thông tin: không còn biết dòng nào là thật.
+
+Tách đúng: các bảng nối nhau qua **khóa** của một trong hai bảng.
+
+**▸ ⚠️ LƯU Ý**
+
+- Khóa ngoại lặp lại (nhiều nhân viên cùng `MaPB = 5`) **không** phải dư thừa. Dư thừa là lặp lại thông tin **suy ra được**: tên phòng suy ra được từ mã phòng.

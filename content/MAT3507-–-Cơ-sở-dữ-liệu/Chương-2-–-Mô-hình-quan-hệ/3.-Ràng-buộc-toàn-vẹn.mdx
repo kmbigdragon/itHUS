@@ -1,0 +1,94 @@
+---
+title: "3. Ràng buộc toàn vẹn"
+author: "Trần Đăng Quang Minh"
+description: "Ràng buộc miền, khóa, toàn vẹn thực thể và toàn vẹn tham chiếu, khóa ngoại được phép NULL khi nào và ví dụ vi phạm."
+---
+
+**▸ CÁC LOẠI RÀNG BUỘC**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ràng buộc</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nội dung</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Miền</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giá trị phải thuộc miền: lương là số dương</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Khóa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không có hai bộ trùng khóa</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Toàn vẹn thực thể</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khóa chính không được `NULL`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Toàn vẹn tham chiếu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khóa ngoại phải trỏ tới bộ có thật</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Nghiệp vụ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lương nhân viên không cao hơn trưởng phòng</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ TOÀN VẸN THỰC THỂ**
+
+Mọi thuộc tính thuộc khóa chính đều không được `NULL`. Vì khóa chính dùng để phân biệt các bộ, không có giá trị thì không phân biệt được.
+
+**▸ TOÀN VẸN THAM CHIẾU**
+
+<Formula title="Khóa ngoại">
+
+Tập thuộc tính $FK$ của $R_{1}$ là khóa ngoại trỏ tới $R_{2}$ nếu với mọi bộ $t_{1} \in r(R_{1})$:
+
+- hoặc $t_{1}[FK]$ là `NULL`,
+- hoặc có bộ $t_{2} \in r(R_{2})$ với $t_{1}[FK] = t_{2}[PK]$.
+
+</Formula>
+
+![Hai giá trị hợp lệ, một NULL hợp lệ, một giá trị vi phạm](/content/MAT3507/C2/khoa-ngoai.svg)
+
+- Khóa ngoại và khóa chính phải **cùng miền**, tên có thể khác: `TrPhong` trỏ tới `MaNV`.
+- Khóa ngoại có thể trỏ tới **chính bảng đó**: `MaGSat` trỏ tới `MaNV` của NHANVIEN.
+
+**▸ VÍ DỤ VI PHẠM**
+
+Thử bốn câu lệnh trên CSDL công ty:
+
+```sql
+-- Trùng khóa chính
+INSERT INTO PHONGBAN VALUES (5, 'Kế toán', NULL, NULL);
+-- Khóa chính NULL
+INSERT INTO PHONGBAN VALUES (NULL, 'Kế toán', NULL, NULL);
+-- Khóa ngoại trỏ vào chỗ không có
+UPDATE NHANVIEN SET MaPB = 9 WHERE MaNV = '103';
+-- Sai miền
+UPDATE NHANVIEN SET Luong = -5 WHERE MaNV = '103';
+```
+
+```output
+ERROR:  duplicate key value violates unique constraint "phongban_pkey"
+DETAIL:  Key (mapb)=(5) already exists.
+ERROR:  null value in column "mapb" of relation "phongban" violates not-null constraint
+DETAIL:  Failing row contains (null, Kế toán, null, null).
+ERROR:  insert or update on table "nhanvien" violates foreign key constraint "nhanvien_mapb_fkey"
+DETAIL:  Key (mapb)=(9) is not present in table "phongban".
+ERROR:  new row for relation "nhanvien" violates check constraint "nhanvien_luong_check"
+DETAIL:  Failing row contains (103, Trần, Hùng, 1985-01-09, Nam, 73 Lý Thường Kiệt, Quận 10, -5, 102, 5).
+```
+
+Cả bốn đều bị từ chối, mỗi lỗi nói rõ ràng buộc nào bị vi phạm.
+
+**▸ ⚠️ LƯU Ý**
+
+- Khóa ngoại **được phép** `NULL` (trừ khi nó nằm trong khóa chính hoặc khai báo `NOT NULL`).
+- Khóa ngoại **được phép** trùng: nhiều nhân viên cùng một phòng.
+- `TruSo` trong TRUSO_PHONG hay `DiaDiem` trong DUAN không phải khóa ngoại, vì chúng không trỏ tới khóa của bảng nào.

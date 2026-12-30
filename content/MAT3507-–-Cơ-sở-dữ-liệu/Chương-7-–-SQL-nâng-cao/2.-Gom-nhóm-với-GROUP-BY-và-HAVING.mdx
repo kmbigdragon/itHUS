@@ -1,0 +1,172 @@
+---
+title: "2. Gom nhóm với GROUP BY và HAVING"
+author: "Trần Đăng Quang Minh"
+description: "Gom dòng thành nhóm, tính hàm tập hợp trên từng nhóm, lọc nhóm bằng HAVING và phân biệt HAVING với WHERE."
+---
+
+**▸ GROUP BY**
+
+![Mỗi nhóm cho một dòng kết quả](/content/MAT3507/C7/gom-nhom.svg)
+
+**Mỗi phòng: mã phòng, số nhân viên, lương trung bình.**
+
+```sql
+SELECT MaPB, COUNT(*) AS SoNV, ROUND(AVG(Luong)) AS TB
+FROM NHANVIEN GROUP BY MaPB ORDER BY MaPB;
+```
+
+```output
+ mapb | sonv |  tb
+------+------+-------
+    1 |    1 | 55000
+    4 |    3 | 31000
+    5 |    4 | 33250
+(3 rows)
+```
+
+<Formula title="Quy tắc">
+
+Cột ở `SELECT` không nằm trong hàm tập hợp thì **phải có** trong `GROUP BY`.
+
+</Formula>
+
+```sql
+SELECT MaPB, Ten, COUNT(*) FROM NHANVIEN GROUP BY MaPB;
+```
+
+```output
+ERROR:  column "nhanvien.ten" must appear in the GROUP BY clause or be used in an aggregate function
+LINE 1: SELECT MaPB, Ten, COUNT(*) FROM NHANVIEN GROUP BY MaPB;
+                     ^
+```
+
+Phòng 5 có bốn tên, một dòng không biết in tên nào.
+
+**▸ GOM NHÓM SAU KHI GHÉP BẢNG**
+
+**Mỗi dự án: mã, tên, số nhân viên tham gia, tổng số giờ.**
+
+```sql
+SELECT DA.MaDA, DA.TenDA, COUNT(*) AS SoNV, SUM(TG.SoGio) AS TongGio
+FROM DUAN DA JOIN THAMGIA TG ON DA.MaDA = TG.MaDA
+GROUP BY DA.MaDA, DA.TenDA
+ORDER BY DA.MaDA;
+```
+
+```output
+ mada |    tenda    | sonv | tonggio
+------+-------------+------+---------
+    1 | Sản phẩm X  |    2 |    52.5
+    2 | Sản phẩm Y  |    3 |    37.5
+    3 | Sản phẩm Z  |    2 |    50.0
+   10 | Tin học hóa |    3 |    55.0
+   20 | Tái tổ chức |    3 |    25.0
+   30 | Phúc lợi    |    3 |    55.0
+(6 rows)
+```
+
+**▸ HAVING**
+
+Lọc **nhóm** sau khi gom. **Dự án có trên 2 nhân viên:**
+
+```sql
+SELECT DA.MaDA, DA.TenDA, COUNT(*) AS SoNV
+FROM DUAN DA JOIN THAMGIA TG ON DA.MaDA = TG.MaDA
+GROUP BY DA.MaDA, DA.TenDA
+HAVING COUNT(*) > 2
+ORDER BY DA.MaDA;
+```
+
+```output
+ mada |    tenda    | sonv
+------+-------------+------
+    2 | Sản phẩm Y  |    3
+   10 | Tin học hóa |    3
+   20 | Tái tổ chức |    3
+   30 | Phúc lợi    |    3
+(4 rows)
+```
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`WHERE`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`HAVING`</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Lọc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">từng dòng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">từng nhóm</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chạy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trước khi gom</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sau khi gom</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dùng hàm tập hợp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ DÙNG CẢ HAI**
+
+**Mỗi phòng, đếm nhân viên lương trên 25000, chỉ lấy phòng có từ 2 người như vậy:**
+
+```sql
+SELECT PB.TenPB, COUNT(*) AS SoNV
+FROM PHONGBAN PB JOIN NHANVIEN NV ON PB.MaPB = NV.MaPB
+WHERE NV.Luong > 25000
+GROUP BY PB.TenPB
+HAVING COUNT(*) >= 2;
+```
+
+```output
+   tenpb    | sonv
+------------+------
+ Nghiên cứu |    3
+(1 row)
+```
+
+- **Bước 1:** `WHERE` giữ lại người lương trên 25000.
+- **Bước 2:** `GROUP BY` gom theo phòng.
+- **Bước 3:** `HAVING` bỏ phòng có ít hơn 2 người.
+
+**▸ ĐẾM CẢ NHÓM RỖNG**
+
+**Mỗi nhân viên có bao nhiêu thân nhân**, kể cả người không có ai:
+
+```sql
+SELECT NV.MaNV, NV.Ten, COUNT(TN.TenTN) AS SoTN
+FROM NHANVIEN NV LEFT JOIN THANNHAN TN ON NV.MaNV = TN.MaNV
+GROUP BY NV.MaNV, NV.Ten ORDER BY SoTN DESC, NV.MaNV;
+```
+
+```output
+ manv |  ten  | sotn
+------+-------+------
+ 102  | Nghĩa |    3
+ 103  | Hùng  |    2
+ 106  | Hằng  |    1
+ 101  | Vinh  |    0
+ 104  | Nam   |    0
+ 105  | Anh   |    0
+ 107  | Vương |    0
+ 108  | Quang |    0
+(8 rows)
+```
+
+Phải dùng `COUNT(TN.TenTN)`. `COUNT(*)` sẽ ra 1 cho người không có thân nhân, vì vẫn có một dòng điền `NULL`.
+
+**▸ ⚠️ LƯU Ý**
+
+- `HAVING` dùng được khi **không** có `GROUP BY`: cả bảng coi là một nhóm.
+- Trong `GROUP BY`, các dòng `NULL` gom thành **một** nhóm.
+- Điều kiện không cần hàm tập hợp thì đặt ở `WHERE`, chạy nhanh hơn.

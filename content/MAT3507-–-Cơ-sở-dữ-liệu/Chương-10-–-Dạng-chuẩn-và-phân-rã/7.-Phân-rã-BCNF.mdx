@@ -1,0 +1,59 @@
+---
+title: "7. Phân rã BCNF"
+author: "Trần Đăng Quang Minh"
+description: "Thuật toán tách dần tới khi mọi bảng đạt BCNF, ví dụ hai thứ tự tách cho hai kết quả và các bước làm bài chuẩn hóa."
+---
+
+**▸ THUẬT TOÁN**
+
+- **Bước 1:** Bắt đầu với $D = \{R\}$.
+- **Bước 2:** Tìm lược đồ $Q$ trong $D$ chưa đạt BCNF, lấy $X \to Y$ vi phạm trong $Q$.
+- **Bước 3:** Thay $Q$ bằng hai lược đồ: $(Q - Y)$ và $(X \cup Y)$.
+- **Bước 4:** Lặp tới khi mọi lược đồ đạt BCNF.
+
+<Formula title="Mỗi bước tách">
+
+$$
+Q \;\longrightarrow\; (X \cup Y), \quad (Q - Y)
+$$
+
+với $Y \cap X = \emptyset$. Phần chung là $X$, là khóa của $(X \cup Y)$, nên **luôn không mất thông tin**.
+
+</Formula>
+
+**▸ VÍ DỤ**
+
+$R(ABCDEFG)$, $F = \{B \to A,\ D \to C,\ D \to BE,\ DF \to G\}$, khóa $DF$.
+
+![Hai thứ tự tách](/content/MAT3507/C10/cay-bcnf.svg)
+
+**Cách 1:** chọn $B \to A$ trước.
+
+- **Bước 1:** $B^{+} = AB$, không là siêu khóa. Tách: $(A, B)$ và $(B, C, D, E, F, G)$.
+- **Bước 2:** Trong $(BCDEFG)$: $D \to BCE$ vi phạm. Tách: $(B, C, D, E)$ và $(D, F, G)$.
+- **Bước 3:** Cả ba đạt BCNF. Bảo toàn mọi phụ thuộc hàm.
+
+**Cách 2:** chọn $D \to BCE$ trước.
+
+- **Bước 1:** Tách: $(B, C, D, E)$ và $(A, D, F, G)$.
+- **Bước 2:** Trong $(ADFG)$: $D \to A$ (suy ra từ $D \to B \to A$) vi phạm. Tách: $(A, D)$ và $(D, F, G)$.
+- **Bước 3:** Đạt BCNF, nhưng $B \to A$ **bị mất**: $A$ và $B$ ở hai bảng.
+
+**▸ KINH NGHIỆM**
+
+- Chọn phụ thuộc hàm ở **cuối** chuỗi bắc cầu trước ($B \to A$ trong $D \to B \to A$).
+- Hoặc tách theo $X \to X^{+}$: lấy hết những gì $X$ xác định. Với $D$: $(A, B, C, D, E)$ và $(D, F, G)$, rồi tách tiếp $(ABCDE)$ theo $B \to A$. Ra kết quả của cách 1.
+
+**▸ CÁC BƯỚC LÀM BÀI CHUẨN HÓA**
+
+- **Bước 1:** Tìm **mọi** khóa.
+- **Bước 2:** Xác định thuộc tính khóa, không khóa.
+- **Bước 3:** Xét từng phụ thuộc hàm, tìm dạng chuẩn cao nhất.
+- **Bước 4:** Tách, mỗi bước ghi rõ phụ thuộc hàm vi phạm.
+- **Bước 5:** Với từng bảng mới: tìm khóa, tìm phụ thuộc hàm, kiểm tra dạng chuẩn.
+- **Bước 6:** Kiểm tra bảo toàn phụ thuộc hàm.
+
+**▸ ⚠️ LƯU Ý**
+
+- Xét bảng con phải dùng $F^{+}$, không chỉ $F$. Ở cách 2, $D \to A$ không viết sẵn trong $F$ nhưng vẫn gây vi phạm.
+- Tách nhiều bảng quá thì truy vấn phải kết nhiều. Hệ thống chủ yếu để đọc, thống kê đôi khi cố ý để lại dư thừa.

@@ -1,0 +1,82 @@
+---
+title: "2. Khóa của quan hệ"
+author: "Trần Đăng Quang Minh"
+description: "Siêu khóa, khóa, khóa dự tuyển, khóa chính, cách tìm và lỗi thường gặp khi đoán khóa từ dữ liệu đang có."
+---
+
+**▸ SIÊU KHÓA**
+
+<Formula title="Siêu khóa">
+
+Tập thuộc tính $SK$ sao cho **mọi** thể hiện hợp lệ: hai bộ khác nhau $t_{1} \ne t_{2}$ thì $t_{1}[SK] \ne t_{2}[SK]$.
+
+</Formula>
+
+Tập **mọi** thuộc tính luôn là một siêu khóa, vì không có hai bộ giống hệt nhau.
+
+**▸ KHÓA**
+
+<Formula title="Khóa">
+
+Siêu khóa **tối tiểu**: bỏ đi bất kỳ thuộc tính nào thì không còn là siêu khóa.
+
+</Formula>
+
+![Quan hệ giữa ba khái niệm](/content/MAT3507/C2/khoa.svg)
+
+- **Khóa dự tuyển:** mọi khóa của quan hệ.
+- **Khóa chính:** một khóa dự tuyển được chọn. Gạch chân trong lược đồ.
+- **Khóa ngoại:** thuộc tính trỏ tới khóa của bảng khác, xem bài sau.
+
+**▸ VÍ DỤ**
+
+SINHVIEN(MaSV, CCCD, Email, Ten, NgaySinh):
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tập</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Siêu khóa?</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khóa?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">MaSV</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">CCCD</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">MaSV, Ten</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không, bỏ Ten vẫn được</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Ten, NgaySinh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không, trùng tên trùng ngày sinh được</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+DANGKY(MaSV, MaMon, HocKy, Diem): khóa là (MaSV, MaMon, HocKy), gồm 3 thuộc tính. Khóa không nhất thiết chỉ có một thuộc tính.
+
+**▸ CHỌN KHÓA CHÍNH**
+
+- Ngắn, ít thuộc tính.
+- Giá trị không bao giờ đổi.
+- Luôn có giá trị, không bao giờ `NULL`.
+
+Không có thuộc tính nào phù hợp thì thêm một mã số tự tăng.
+
+**▸ ⚠️ LƯU Ý**
+
+- **Tối tiểu** không phải là **ít thuộc tính nhất**. Một quan hệ có thể có khóa 1 thuộc tính và khóa khác 3 thuộc tính, cả hai đều là khóa.
+- Nhìn dữ liệu chỉ **bác bỏ** được một khóa (thấy hai dòng trùng), không **chứng minh** được. Khóa do ý nghĩa của dữ liệu quyết định.

@@ -1,0 +1,156 @@
+---
+title: "3. Truy vấn lồng"
+author: "Trần Đăng Quang Minh"
+description: "Truy vấn con trong WHERE với IN, ANY, ALL, truy vấn con trong FROM và SELECT, khi nào truy vấn con phải trả về một giá trị."
+---
+
+**▸ TRUY VẤN CON**
+
+Câu `SELECT` nằm trong câu khác. Đặt được ở `WHERE`, `HAVING`, `FROM`, `SELECT`.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Truy vấn con trả về</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dùng với</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">một giá trị</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`=`, `<`, `>`, ...</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">một cột, nhiều dòng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`IN`, `ANY`, `ALL`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">bất kỳ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`EXISTS`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">một bảng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`FROM`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ IN**
+
+**Mã dự án có người tên Nghĩa tham gia hoặc do phòng Nghĩa quản lý:**
+
+```sql
+SELECT MaDA, TenDA FROM DUAN
+WHERE MaDA IN (SELECT TG.MaDA FROM THAMGIA TG JOIN NHANVIEN NV ON TG.MaNV = NV.MaNV WHERE NV.Ten = 'Nghĩa')
+   OR PhongQL IN (SELECT MaPB FROM NHANVIEN WHERE Ten = 'Nghĩa')
+ORDER BY MaDA;
+```
+
+```output
+ mada |    tenda
+------+-------------
+    1 | Sản phẩm X
+    2 | Sản phẩm Y
+    3 | Sản phẩm Z
+   10 | Tin học hóa
+   20 | Tái tổ chức
+(5 rows)
+```
+
+So sánh nhiều cột cùng lúc. **Ai làm cùng dự án với cùng số giờ như Nghĩa ở dự án 10:**
+
+```sql
+SELECT DISTINCT MaNV FROM THAMGIA
+WHERE (MaDA, SoGio) IN (SELECT MaDA, SoGio FROM THAMGIA WHERE MaNV = '102' AND MaDA = 10);
+```
+
+```output
+ manv
+------
+ 102
+ 107
+(2 rows)
+```
+
+**▸ ANY VÀ ALL**
+
+**Nhân viên lương cao hơn mọi người phòng 5:**
+
+```sql
+SELECT Ten, Luong FROM NHANVIEN
+WHERE Luong > ALL (SELECT Luong FROM NHANVIEN WHERE MaPB = 5);
+SELECT Ten, Luong FROM NHANVIEN
+WHERE Luong > ANY (SELECT Luong FROM NHANVIEN WHERE MaPB = 5) AND MaPB <> 5;
+```
+
+```output
+ ten  | luong
+------+-------
+ Vinh | 55000
+ Hằng | 43000
+(2 rows)
+
+ ten  | luong
+------+-------
+ Vinh | 55000
+ Hằng | 43000
+(2 rows)
+```
+
+- `> ALL`: lớn hơn số lớn nhất.
+- `> ANY`: lớn hơn ít nhất một số, tức lớn hơn số nhỏ nhất.
+- `= ANY` chính là `IN`. `<> ALL` chính là `NOT IN`.
+
+**▸ TRUY VẤN CON TRONG FROM**
+
+**Phòng có lương trung bình cao nhất:**
+
+```sql
+SELECT PB.TenPB, T.TB
+FROM (SELECT MaPB, ROUND(AVG(Luong)) AS TB FROM NHANVIEN GROUP BY MaPB) T
+JOIN PHONGBAN PB ON T.MaPB = PB.MaPB
+WHERE T.TB = (SELECT MAX(TB) FROM (SELECT ROUND(AVG(Luong)) AS TB FROM NHANVIEN GROUP BY MaPB) X);
+```
+
+```output
+  tenpb  |  tb
+---------+-------
+ Quản lý | 55000
+(1 row)
+```
+
+**▸ TRUY VẤN CON TRONG SELECT**
+
+```sql
+SELECT Ten, Luong, Luong - (SELECT ROUND(AVG(Luong)) FROM NHANVIEN) AS ChenhLech
+FROM NHANVIEN ORDER BY Luong DESC LIMIT 3;
+```
+
+```output
+  ten  | luong | chenhlech
+-------+-------+-----------
+ Vinh  | 55000 |     19875
+ Hằng  | 43000 |      7875
+ Nghĩa | 40000 |      4875
+(3 rows)
+```
+
+**▸ PHẢI RA MỘT GIÁ TRỊ**
+
+```sql
+SELECT Ten FROM NHANVIEN WHERE Luong = (SELECT Luong FROM NHANVIEN WHERE MaPB = 4);
+```
+
+```output
+ERROR:  more than one row returned by a subquery used as an expression
+```
+
+Phòng 4 có ba người. Không chắc ra một dòng thì dùng `IN`.
+
+**▸ ⚠️ LƯU Ý**
+
+- `NOT IN` với truy vấn con có thể ra `NULL` thì kết quả luôn rỗng. Dùng `NOT EXISTS` an toàn hơn.
+- `> ALL` của tập **rỗng** là đúng, `> ANY` của tập rỗng là sai.
+- Nhiều hệ (MySQL bản cũ) bắt buộc đặt bí danh cho truy vấn con trong `FROM`.

@@ -1,0 +1,111 @@
+---
+title: "3. Tích Descartes và phép đổi tên"
+author: "Trần Đăng Quang Minh"
+description: "Ghép mọi cặp dòng của hai quan hệ, vì sao thường phải chọn lại, đổi tên khi dùng một quan hệ hai lần."
+---
+
+**▸ TÍCH DESCARTES**
+
+<Formula title="Tích Descartes">
+
+$$
+r \times s = \{tq : t \in r,\ q \in s\}
+$$
+
+Số dòng: $|r| \cdot |s|$. Số cột: tổng số cột.
+
+</Formula>
+
+![Ba dòng nhân hai dòng](/content/MAT3507/C5/tich.svg)
+
+Tích một mình ít có nghĩa, vì ghép cả những cặp không liên quan. Thường đi kèm phép chọn:
+
+$$
+\sigma_{NHANVIEN.MaPB = PHONGBAN.MaPB}(NHANVIEN \times PHONGBAN)
+$$
+
+NHANVIEN có 8 dòng, PHONGBAN có 3 dòng: tích có 24 dòng, chọn xong còn 8.
+
+```sql
+SELECT count(*) AS SoDongTich FROM NHANVIEN CROSS JOIN PHONGBAN;
+SELECT count(*) AS SauKhiChon
+FROM NHANVIEN CROSS JOIN PHONGBAN
+WHERE NHANVIEN.MaPB = PHONGBAN.MaPB;
+```
+
+```output
+ sodongtich
+------------
+         24
+(1 row)
+
+ saukhichon
+------------
+          8
+(1 row)
+```
+
+**▸ PHÉP ĐỔI TÊN**
+
+<Formula title="Phép đổi tên">
+
+$$
+\rho_{S(B_{1}, \dots, B_{n})}(R)
+$$
+
+Đổi tên quan hệ $R$ thành $S$, các thuộc tính thành $B_{1}, \dots, B_{n}$. Có thể chỉ đổi tên quan hệ: $\rho_{S}(R)$.
+
+</Formula>
+
+Cần đổi tên khi dùng **một quan hệ hai lần**.
+
+**Ví dụ:** tên nhân viên và tên người giám sát của họ.
+
+- **Bước 1:** $NV \leftarrow \rho_{NV}(NHANVIEN)$, $GS \leftarrow \rho_{GS}(NHANVIEN)$
+- **Bước 2:** $KQ \leftarrow \pi_{NV.Ten,\ GS.Ten}(\sigma_{NV.MaGSat = GS.MaNV}(NV \times GS))$
+
+```sql
+SELECT NV.Ten AS NhanVien, GS.Ten AS GiamSat
+FROM NHANVIEN NV, NHANVIEN GS
+WHERE NV.MaGSat = GS.MaNV;
+```
+
+```output
+ nhanvien | giamsat
+----------+---------
+ Nghĩa    | Vinh
+ Hằng     | Vinh
+ Hùng     | Nghĩa
+ Nam      | Nghĩa
+ Anh      | Nghĩa
+ Vương    | Hằng
+ Quang    | Hằng
+(7 rows)
+```
+
+7 dòng: Vinh không có người giám sát nên không xuất hiện.
+
+**▸ TÌM GIÁ TRỊ LỚN NHẤT KHÔNG DÙNG HÀM MAX**
+
+**Lương cao nhất:** lấy mọi mức lương, trừ đi những mức **nhỏ hơn** một mức nào đó.
+
+- **Bước 1:** $A \leftarrow \pi_{NV.Luong}(\sigma_{NV.Luong < X.Luong}(\rho_{NV}(NHANVIEN) \times \rho_{X}(NHANVIEN)))$
+- **Bước 2:** $KQ \leftarrow \pi_{Luong}(NHANVIEN) - A$
+
+```sql
+SELECT Luong FROM NHANVIEN
+EXCEPT
+SELECT NV.Luong FROM NHANVIEN NV, NHANVIEN X WHERE NV.Luong < X.Luong;
+```
+
+```output
+ luong
+-------
+ 55000
+(1 row)
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Hai quan hệ có cột trùng tên thì phải ghi rõ: `NHANVIEN.MaPB`, `PHONGBAN.MaPB`.
+- Quên điều kiện nối là lỗi hay gặp nhất: kết quả ra hàng triệu dòng vô nghĩa.

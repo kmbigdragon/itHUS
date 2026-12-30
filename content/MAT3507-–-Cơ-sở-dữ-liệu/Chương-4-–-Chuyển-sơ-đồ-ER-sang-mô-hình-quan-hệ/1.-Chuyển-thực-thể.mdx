@@ -1,0 +1,48 @@
+---
+title: "1. Chuyển thực thể"
+author: "Trần Đăng Quang Minh"
+description: "Chuyển thực thể mạnh, thuộc tính phức hợp, đa trị, suy dẫn và thực thể yếu thành bảng, có ví dụ và lệnh tạo bảng."
+---
+
+**▸ THỰC THỂ MẠNH**
+
+- **Bước 1:** Mỗi kiểu thực thể mạnh thành một bảng.
+- **Bước 2:** Thuộc tính đơn thành cột. Thuộc tính phức hợp chỉ lấy các **phần nhỏ**.
+- **Bước 3:** Chọn một khóa làm khóa chính. Các khóa còn lại khai báo `UNIQUE`.
+- **Bước 4:** Bỏ thuộc tính suy dẫn.
+
+![Bốn loại thuộc tính, bốn cách xử lý](/content/MAT3507/C4/thuc-the.svg)
+
+**▸ THUỘC TÍNH ĐA TRỊ**
+
+Mỗi thuộc tính đa trị thành **một bảng riêng**: khóa của thực thể + chính thuộc tính đó. Khóa chính gồm cả hai.
+
+PHONGBAN có nhiều trụ sở:
+
+- TRUSO_PHONG(<u>MaPB, TruSo</u>), MaPB trỏ tới PHONGBAN.
+
+**▸ THỰC THỂ YẾU**
+
+- **Bước 1:** Tạo bảng gồm mọi thuộc tính đơn của thực thể yếu.
+- **Bước 2:** Thêm khóa chính của **chủ** làm khóa ngoại.
+- **Bước 3:** Khóa chính = khóa của chủ + khóa bộ phận.
+
+THANNHAN(<u>MaNV, TenTN</u>, GioiTinh, NgaySinh, QuanHe).
+
+```sql
+CREATE TABLE THANNHAN2 (
+    MaNV     CHAR(3) REFERENCES NHANVIEN ON DELETE CASCADE,
+    TenTN    VARCHAR(20),
+    GioiTinh CHAR(3),
+    NgaySinh DATE,
+    QuanHe   VARCHAR(10),
+    PRIMARY KEY (MaNV, TenTN)
+);
+```
+
+Dùng `ON DELETE CASCADE` là hợp lý: nhân viên nghỉ việc, xóa khỏi bảng, thì thân nhân cũng xóa theo.
+
+**▸ ⚠️ LƯU Ý**
+
+- Không tạo cột `SoDienThoai1`, `SoDienThoai2`: người có 3 số thì không lưu được, tìm theo số phải hỏi nhiều cột.
+- Thực thể yếu có nhiều chủ thì lấy khóa của **mọi** chủ.

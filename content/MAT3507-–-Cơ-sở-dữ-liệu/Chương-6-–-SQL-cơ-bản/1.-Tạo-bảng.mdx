@@ -1,0 +1,129 @@
+---
+title: "1. Tạo bảng"
+author: "Trần Đăng Quang Minh"
+description: "Ngôn ngữ SQL, các kiểu dữ liệu hay dùng, lệnh CREATE TABLE, miền giá trị tự định nghĩa và quy tắc viết tên trong SQL."
+---
+
+**▸ SQL**
+
+**SQL** là ngôn ngữ chuẩn để làm việc với CSDL quan hệ. Mang tính **khai báo**: nói muốn lấy gì, không nói lấy bằng cách nào.
+
+- Không phân biệt chữ hoa, chữ thường ở từ khóa và tên. Quy ước: từ khóa viết hoa.
+- Mỗi câu kết thúc bằng dấu `;`.
+- Chuỗi dùng nháy **đơn**: `'Hùng'`. Nháy trong chuỗi viết hai lần: `'O''Brien'`.
+- Chú thích: `-- một dòng`, `/* nhiều dòng */`.
+
+Các ví dụ trong môn chạy trên **PostgreSQL**. Chỗ nào hệ khác viết khác sẽ ghi chú.
+
+**▸ KIỂU DỮ LIỆU**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Loại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kiểu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ghi chú</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Số nguyên</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`SMALLINT`, `INT`, `BIGINT`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2, 4, 8 byte</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Số thập phân đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`NUMERIC(p, s)`, `DECIMAL(p, s)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">p chữ số, s sau dấu phẩy. Dùng cho tiền</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Số thực gần đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`REAL`, `DOUBLE PRECISION`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không dùng cho tiền</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chuỗi độ dài cố định</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`CHAR(n)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thiếu thì thêm khoảng trắng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chuỗi độ dài thay đổi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`VARCHAR(n)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tối đa n ký tự</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Ngày giờ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`DATE`, `TIME`, `TIMESTAMP`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`'2025-09-02'`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đúng sai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`BOOLEAN`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`TRUE`, `FALSE`, `NULL`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ TẠO BẢNG**
+
+<Formula title="Cú pháp">
+
+```sql
+CREATE TABLE tên_bảng (
+    cột1 kiểu [ràng buộc],
+    cột2 kiểu [ràng buộc],
+    ...
+    [ràng buộc của cả bảng]
+);
+```
+
+</Formula>
+
+```sql
+CREATE TABLE PHONGBAN (
+    MaPB       INT PRIMARY KEY,
+    TenPB      VARCHAR(30) NOT NULL,
+    NgNhanChuc DATE
+);
+INSERT INTO PHONGBAN VALUES (5, 'Nghiên cứu', '2008-05-22');
+INSERT INTO PHONGBAN (MaPB, TenPB) VALUES (4, 'Điều hành');
+SELECT * FROM PHONGBAN;
+```
+
+```output
+CREATE TABLE
+INSERT 0 1
+INSERT 0 1
+ mapb |   tenpb    | ngnhanchuc
+------+------------+------------
+    5 | Nghiên cứu | 2008-05-22
+    4 | Điều hành  | NULL
+(2 rows)
+```
+
+Cột không nêu giá trị thì nhận `NULL` hoặc giá trị mặc định.
+
+**▸ MIỀN TỰ ĐỊNH NGHĨA**
+
+Đặt tên cho một kiểu kèm ràng buộc, dùng lại ở nhiều bảng:
+
+```sql
+CREATE DOMAIN DIEM10 AS NUMERIC(3, 1) CHECK (VALUE BETWEEN 0 AND 10);
+CREATE TABLE KETQUA (MaSV INT, GiuaKy DIEM10, CuoiKy DIEM10);
+INSERT INTO KETQUA VALUES (1, 8.5, 9);
+INSERT INTO KETQUA VALUES (2, 8.5, 11);
+```
+
+```output
+ERROR:  value for domain diem10 violates check constraint "diem10_check"
+```
+
+MySQL và SQL Server không có `CREATE DOMAIN`.
+
+**▸ ⚠️ LƯU Ý**
+
+- `VARCHAR(n)` trong PostgreSQL đếm theo **ký tự**, nên chữ có dấu vẫn tính là một.
+- Nháy **kép** dùng cho tên: `"Tên Phòng"`. Viết `"Hùng"` cho chuỗi là lỗi trong chuẩn SQL.
+- `CHAR(3)` cho mã số có độ dài cố định. Khóa ngoại phải cùng kiểu với khóa được trỏ tới.

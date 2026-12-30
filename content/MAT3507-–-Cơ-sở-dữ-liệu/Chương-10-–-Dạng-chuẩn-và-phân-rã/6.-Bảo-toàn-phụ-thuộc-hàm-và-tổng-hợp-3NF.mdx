@@ -1,0 +1,149 @@
+---
+title: "6. Bảo toàn phụ thuộc hàm và tổng hợp 3NF"
+author: "Trần Đăng Quang Minh"
+description: "Định nghĩa bảo toàn phụ thuộc hàm, thuật toán tổng hợp ra các lược đồ dạng chuẩn 3 không mất thông tin và ví dụ."
+---
+
+**▸ BẢO TOÀN PHỤ THUỘC HÀM**
+
+$F_{i}$ là các phụ thuộc hàm của $F^{+}$ chỉ dùng thuộc tính trong $R_{i}$.
+
+<Formula title="Bảo toàn phụ thuộc hàm">
+
+$$
+(F_{1} \cup F_{2} \cup \dots \cup F_{n})^{+} = F^{+}
+$$
+
+</Formula>
+
+Không bảo toàn thì có ràng buộc muốn kiểm tra phải kết bảng, rất chậm.
+
+**▸ THUẬT TOÁN TỔNG HỢP 3NF**
+
+- **Bước 1:** Tìm phủ tối thiểu $G$ của $F$.
+- **Bước 2:** Với mỗi vế trái $X$ trong $G$, gộp mọi $X \to A_{1}, X \to A_{2}, \dots$ thành một lược đồ $(X, A_{1}, A_{2}, \dots)$, khóa là $X$.
+- **Bước 3:** Nếu **chưa** lược đồ nào chứa một khóa của $R$ thì thêm một lược đồ gồm đúng một khóa.
+- **Bước 4:** Bỏ lược đồ nằm gọn trong lược đồ khác.
+
+Kết quả luôn ở **3NF**, **không mất thông tin**, **bảo toàn** phụ thuộc hàm.
+
+**▸ VÍ DỤ 1**
+
+$R(ABCDEFG)$, $F = \{B \to A,\ D \to C,\ D \to BE,\ DF \to G\}$, khóa $DF$.
+
+- **Bước 1:** $G = \{B \to A,\ D \to C,\ D \to B,\ D \to E,\ DF \to G\}$.
+- **Bước 2:** $R_{1}(\underline{B}, A)$, $R_{2}(\underline{D}, C, B, E)$, $R_{3}(\underline{D, F}, G)$.
+- **Bước 3:** $R_{3}$ chứa khóa $DF$. Không cần thêm.
+
+**▸ VÍ DỤ 2: CÓ THUỘC TÍNH KHÔNG NẰM TRONG F**
+
+$R(ABCDEFGHI)$, cùng $F$. $H$ và $I$ không có trong phụ thuộc hàm nào, nên khóa là $DFHI$.
+
+- **Bước 2:** Vẫn ba lược đồ như trên.
+- **Bước 3:** Không lược đồ nào chứa $DFHI$. Thêm $R_{4}(\underline{D, F, H, I})$.
+
+Nếu chỉ thêm $(H, I)$ thì bảng đó không nối được với bảng nào: **mất thông tin**.
+
+**▸ CHƯƠNG TRÌNH**
+
+Dùng lại các hàm của `phu_thuoc_ham.py` ở chương trước.
+
+```python title="chuan_hoa.py"
+from itertools import combinations
+
+from phu_thuoc_ham import bao_dong, doc, phu_toi_thieu, suy_ra, tim_khoa, viet
+
+
+def dang_chuan(U, F):
+    """Dạng chuẩn cao nhất (giả sử đã ở 1NF)."""
+    khoa = tim_khoa(U, F)
+    K = frozenset().union(*khoa)                       # thuộc tính khóa
+    vi_pham = [(X, a) for n in range(1, len(U)) for X in map(frozenset, combinations(sorted(U), n))
+               for a in bao_dong(X, F) - X if bao_dong(X, F) != set(U)]
+    if not vi_pham:
+        return "BCNF"
+    vi_pham = [(X, a) for X, a in vi_pham if a not in K]
+    if not vi_pham:
+        return "3NF"
+    return "1NF" if any(X < k for X, _ in vi_pham for k in khoa) else "2NF"
+
+
+def tong_hop_3nf(U, F):
+    G = phu_toi_thieu(F)
+    ld = {}
+    for t, p in G:
+        ld[t] = ld.get(t, t) | p                       # gộp theo vế trái
+    ds = list(ld.values())
+    khoa = tim_khoa(U, F)
+    if not any(k <= R for k in khoa for R in ds):      # chưa lược đồ nào chứa khóa
+        ds.append(khoa[0])
+    return [R for R in ds if not any(R < S for S in ds)]
+
+
+def khong_mat_tin(U, F, ds):
+    """Thuật toán bảng: có dòng nào thành toàn 'a' không."""
+    B = [{A: "a" if A in R else f"b{i}" for A in U} for i, R in enumerate(ds)]
+    doi = True
+    while doi:
+        doi = False
+        for t, p in F:
+            for x, y in combinations(B, 2):
+                if all(x[A] == y[A] for A in t):
+                    for A in p:
+                        if x[A] != y[A]:
+                            moi, cu = sorted((x[A], y[A]))
+                            for d in B:
+                                if d[A] == cu:
+                                    d[A] = moi
+                            doi = True
+    return any(set(d.values()) == {"a"} for d in B)
+
+
+def bao_toan(F, ds):
+    for t, p in F:
+        Z, cu = set(t), None
+        while cu != len(Z):
+            cu = len(Z)
+            for R in ds:
+                Z |= bao_dong(Z & R, F) & R
+        if not p <= Z:
+            return False
+    return True
+
+
+def bao_cao(ten, U, F, ds):
+    print(f"{ten}: {', '.join(map(viet, ds))}; không mất tin: {khong_mat_tin(U, F, ds)}; bảo toàn: {bao_toan(F, ds)}")
+
+
+U, F = "ABCDEFG", doc("B->A, D->C, D->BE, DF->G")
+print("dạng chuẩn của R:", dang_chuan(U, F))
+bao_cao("tổng hợp 3NF", U, F, tong_hop_3nf(U, F))
+bao_cao("BCNF, tách B->A trước", U, F, [set("AB"), set("BCDE"), set("DFG")])
+bao_cao("BCNF, tách D->BCE trước", U, F, [set("BCDE"), set("AD"), set("DFG")])
+
+U = "ABCDEFGHI"
+bao_cao("thêm H, I", U, F, tong_hop_3nf(U, F))
+
+LO = doc("A->BCDEF, BC->ADEF, B->F, D->E")
+for U, F in (("ABCDEF", LO), ("ABCDE", doc("A->BCDE, BC->ADE, D->E")), ("ABCD", doc("A->BCD, BC->AD")),
+             ("ABCD", doc("A->BCD, BC->AD, D->B"))):
+    print(f"R({U}), khóa {', '.join(map(viet, tim_khoa(U, F)))}: {dang_chuan(U, F)}")
+bao_cao("tách ABCD thành ACD, BD", "ABCD", F, [set("ACD"), set("BD")])
+```
+```output
+dạng chuẩn của R: 1NF
+tổng hợp 3NF: AB, BCDE, DFG; không mất tin: True; bảo toàn: True
+BCNF, tách B->A trước: AB, BCDE, DFG; không mất tin: True; bảo toàn: True
+BCNF, tách D->BCE trước: BCDE, AD, DFG; không mất tin: True; bảo toàn: False
+thêm H, I: AB, BCDE, DFG, DFHI; không mất tin: True; bảo toàn: True
+R(ABCDEF), khóa A, BC: 1NF
+R(ABCDE), khóa A, BC: 2NF
+R(ABCD), khóa A, BC: BCNF
+R(ABCD), khóa A, BC, CD: 3NF
+tách ABCD thành ACD, BD: ACD, BD; không mất tin: True; bảo toàn: False
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Hay quên **bước 3**. Quên thì vẫn bảo toàn phụ thuộc hàm nhưng mất thông tin.
+- Phủ tối thiểu khác nhau cho kết quả khác nhau, đều đúng.

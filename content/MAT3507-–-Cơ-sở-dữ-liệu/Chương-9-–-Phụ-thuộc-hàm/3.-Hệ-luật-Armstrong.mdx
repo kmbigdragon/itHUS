@@ -1,0 +1,73 @@
+---
+title: "3. Hệ luật Armstrong"
+author: "Trần Đăng Quang Minh"
+description: "Ba luật suy diễn cơ bản, các luật suy ra thêm, bao đóng của tập phụ thuộc hàm và ví dụ chứng minh từng bước."
+---
+
+**▸ BA LUẬT CƠ BẢN**
+
+<Formula title="Hệ luật Armstrong">
+
+- **Phản xạ:** $Y \subseteq X$ thì $X \to Y$.
+- **Tăng trưởng:** $X \to Y$ thì $XZ \to YZ$.
+- **Bắc cầu:** $X \to Y$ và $Y \to Z$ thì $X \to Z$.
+
+</Formula>
+
+Viết $XZ$ là $X \cup Z$. Hệ luật này **đúng đắn** (chỉ suy ra điều đúng) và **đầy đủ** (suy ra được mọi điều đúng).
+
+**▸ CÁC LUẬT SUY RA THÊM**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Luật</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nội dung</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phân rã</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$X \to YZ$ thì $X \to Y$ và $X \to Z$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hợp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$X \to Y$ và $X \to Z$ thì $X \to YZ$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bắc cầu giả</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$X \to Y$ và $WY \to Z$ thì $WX \to Z$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Chứng minh luật hợp:**
+
+- **Bước 1:** $X \to Y$, tăng trưởng với $X$: $X \to XY$.
+- **Bước 2:** $X \to Z$, tăng trưởng với $Y$: $XY \to YZ$.
+- **Bước 3:** Bắc cầu: $X \to YZ$.
+
+**Chứng minh luật bắc cầu giả:**
+
+- **Bước 1:** $X \to Y$, tăng trưởng với $W$: $WX \to WY$.
+- **Bước 2:** $WY \to Z$, bắc cầu: $WX \to Z$.
+
+**▸ BAO ĐÓNG CỦA F**
+
+$F^{+}$ là tập **mọi** phụ thuộc hàm suy ra được từ $F$.
+
+**Ví dụ:** $F = \{AB \to C,\ A \to D,\ D \to E,\ AC \to B\}$. Chứng minh $AB \to E$:
+
+- **Bước 1:** $A \to D$ và $D \to E$, bắc cầu: $A \to E$.
+- **Bước 2:** Tăng trưởng với $B$: $AB \to BE$.
+- **Bước 3:** Phân rã: $AB \to E$.
+
+**▸ F CỘNG RẤT LỚN**
+
+Với $n$ thuộc tính có $2^{n} \cdot 2^{n}$ phụ thuộc hàm có thể viết ra. $n = 6$ đã là 4096. Vì vậy không liệt kê $F^{+}$, mà kiểm tra từng phụ thuộc hàm bằng **bao đóng thuộc tính** ở bài sau.
+
+**▸ ⚠️ LƯU Ý**
+
+- $XY \to Z$ **không** suy ra $X \to Z$. Vế trái không phân rã được, chỉ vế phải mới phân rã được.

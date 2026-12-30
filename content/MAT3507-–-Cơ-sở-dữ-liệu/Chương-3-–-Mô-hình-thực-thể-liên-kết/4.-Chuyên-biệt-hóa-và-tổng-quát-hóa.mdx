@@ -1,0 +1,71 @@
+---
+title: "4. Chuyên biệt hóa và tổng quát hóa"
+author: "Trần Đăng Quang Minh"
+description: "Lớp cha, lớp con, kế thừa thuộc tính, ràng buộc rời nhau hay chồng nhau, toàn phần hay một phần, ví dụ nhân viên."
+---
+
+**▸ LỚP CHA VÀ LỚP CON**
+
+Một kiểu thực thể chia thành các nhóm con có thuộc tính riêng hoặc liên kết riêng.
+
+![Ba loại nhân viên, mỗi loại có một thuộc tính riêng](/content/MAT3507/C3/chuyen-biet-hoa.svg)
+
+- Lớp con **kế thừa** mọi thuộc tính và liên kết của lớp cha.
+- Một thực thể của lớp con cũng **chính là** một thực thể của lớp cha.
+
+**Chuyên biệt hóa:** đi từ trên xuống, chia lớp cha thành các lớp con. **Tổng quát hóa:** đi từ dưới lên, gộp phần chung của nhiều lớp. Ví dụ OTO và XEMAY gộp thành PHUONGTIEN.
+
+**▸ HAI LOẠI RÀNG BUỘC**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ràng buộc</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ký hiệu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Rời nhau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">d</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thuộc nhiều nhất một lớp con</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chồng nhau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">o</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có thể thuộc nhiều lớp con</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Toàn phần</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nét đôi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phải thuộc ít nhất một lớp con</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Một phần</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nét đơn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có thể không thuộc lớp con nào</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Hai loại độc lập nhau, nên có **bốn** tổ hợp.
+
+**Ví dụ:**
+
+- Nhân viên toàn thời gian, bán thời gian: rời nhau, toàn phần.
+- Người trong trường là sinh viên, giảng viên: chồng nhau (nghiên cứu sinh đi dạy), một phần (có cả nhân viên bảo vệ).
+
+**▸ KHI NÀO NÊN DÙNG**
+
+- Lớp con có thuộc tính riêng: NVBANHANG có HoaHong.
+- Lớp con có liên kết riêng: chỉ KYTHUATVIEN mới SUACHUA thiết bị.
+
+Không có gì riêng thì chỉ cần một thuộc tính `Loai`.
+
+**▸ ⚠️ LƯU Ý**
+
+- Giống kế thừa trong lập trình hướng đối tượng, nhưng ở đây một thực thể **thuộc nhiều lớp con** cùng lúc được.
+- Xóa thực thể ở lớp cha thì phải xóa ở mọi lớp con.

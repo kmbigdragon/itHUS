@@ -1,0 +1,128 @@
+---
+title: "4. Trigger kiểm tra ràng buộc"
+author: "Trần Đăng Quang Minh"
+description: "Cài ràng buộc nhiều bảng bằng trigger theo bảng tầm ảnh hưởng, ví dụ giới hạn số dự án và lương không vượt trưởng phòng."
+---
+
+**▸ CÁC BƯỚC**
+
+- **Bước 1:** Viết nội dung ràng buộc.
+- **Bước 2:** Lập bảng tầm ảnh hưởng.
+- **Bước 3:** Mỗi dấu `+` cần một trigger (nhiều sự kiện trên cùng bảng gộp được).
+- **Bước 4:** Trong hàm: tìm dữ liệu vi phạm, có thì `RAISE EXCEPTION`.
+- **Bước 5:** Thử **cả** trường hợp đúng lẫn trường hợp sai.
+
+**▸ VÍ DỤ 1: TỐI ĐA 4 DỰ ÁN**
+
+```sql
+CREATE FUNCTION tg_toi_da_4() RETURNS TRIGGER AS $$
+BEGIN
+    IF (SELECT COUNT(*) FROM THAMGIA WHERE MaNV = NEW.MaNV) > 4 THEN
+        RAISE EXCEPTION 'Nhân viên % tham gia quá 4 dự án', NEW.MaNV;
+    END IF;
+    RETURN NULL;       -- AFTER: giá trị trả về không dùng tới
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER toi_da_4
+AFTER INSERT OR UPDATE OF MaNV ON THAMGIA
+FOR EACH ROW EXECUTE FUNCTION tg_toi_da_4();
+
+INSERT INTO THAMGIA VALUES ('103', 3, 5);     -- Hùng: 3 dự án, được
+INSERT INTO THAMGIA VALUES ('102', 1, 5);     -- Nghĩa đã có 4 dự án
+SELECT MaNV, COUNT(*) FROM THAMGIA WHERE MaNV IN ('102', '103') GROUP BY MaNV ORDER BY MaNV;
+```
+
+```output
+ERROR:  Nhân viên 102 tham gia quá 4 dự án
+CONTEXT:  PL/pgSQL function tg_toi_da_4() line 4 at RAISE
+ manv | count
+------+-------
+ 102  |     4
+ 103  |     3
+(2 rows)
+```
+
+Dùng `AFTER` thì dòng mới đã nằm trong bảng, đếm `> 4`. Dùng `BEFORE` thì chưa có, phải đếm `>= 4`.
+
+**▸ VÍ DỤ 2: LƯƠNG KHÔNG VƯỢT TRƯỞNG PHÒNG**
+
+Bảng tầm ảnh hưởng có dấu `+` ở **hai bảng**, nên cần hai trigger. Cả hai gọi chung một hàm kiểm tra:
+
+```sql
+CREATE FUNCTION tg_luong_truong_phong() RETURNS TRIGGER AS $$
+DECLARE
+    v RECORD;
+BEGIN
+    SELECT NV.Ten, NV.Luong, TP.Ten AS TenTP, TP.Luong AS LuongTP INTO v
+    FROM NHANVIEN NV
+    JOIN PHONGBAN PB ON NV.MaPB = PB.MaPB
+    JOIN NHANVIEN TP ON PB.TrPhong = TP.MaNV
+    WHERE NV.Luong > TP.Luong
+    LIMIT 1;
+    IF FOUND THEN
+        RAISE EXCEPTION '% (%) lương cao hơn trưởng phòng % (%)', v.Ten, v.Luong, v.TenTP, v.LuongTP;
+    END IF;
+    RETURN NULL;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER luong_tp_nv
+AFTER INSERT OR UPDATE OF Luong, MaPB ON NHANVIEN
+FOR EACH STATEMENT EXECUTE FUNCTION tg_luong_truong_phong();
+
+CREATE TRIGGER luong_tp_pb
+AFTER INSERT OR UPDATE OF TrPhong ON PHONGBAN
+FOR EACH STATEMENT EXECUTE FUNCTION tg_luong_truong_phong();
+```
+
+Thử đủ các trường hợp:
+
+```sql
+UPDATE NHANVIEN SET Luong = 39000 WHERE MaNV = '104';                  -- được
+UPDATE NHANVIEN SET Luong = 45000 WHERE MaNV = '104';                  -- cao hơn Nghĩa
+UPDATE NHANVIEN SET Luong = 20000 WHERE MaNV = '102';                  -- hạ lương trưởng phòng
+UPDATE PHONGBAN SET TrPhong = '105' WHERE MaPB = 5;                    -- Anh lương thấp nhất
+UPDATE NHANVIEN SET Luong = Luong + 9000 WHERE MaPB = 5;               -- cả phòng cùng tăng: được
+```
+
+```output
+ERROR:  Nam (45000) lương cao hơn trưởng phòng Nghĩa (40000)
+CONTEXT:  PL/pgSQL function tg_luong_truong_phong() line 12 at RAISE
+ERROR:  Hùng (30000) lương cao hơn trưởng phòng Nghĩa (20000)
+CONTEXT:  PL/pgSQL function tg_luong_truong_phong() line 12 at RAISE
+ERROR:  Nghĩa (40000) lương cao hơn trưởng phòng Anh (25000)
+CONTEXT:  PL/pgSQL function tg_luong_truong_phong() line 12 at RAISE
+```
+
+Câu cuối là lý do dùng `FOR EACH STATEMENT`: đang tăng dở mà kiểm tra từng dòng thì có thể báo lỗi sai.
+
+**▸ KIỂM TRA CUỐI GIAO TÁC**
+
+Có ràng buộc chỉ đúng sau **vài lệnh**. Khóa ngoại vòng tròn là một ví dụ: thêm phòng cần có trưởng phòng, thêm trưởng phòng cần có phòng.
+
+```sql
+ALTER TABLE PHONGBAN DROP CONSTRAINT phongban_trphong_fkey;
+ALTER TABLE PHONGBAN ADD FOREIGN KEY (TrPhong) REFERENCES NHANVIEN (MaNV)
+    DEFERRABLE INITIALLY DEFERRED;
+BEGIN;
+INSERT INTO PHONGBAN VALUES (7, 'Kế toán', '120', '2025-01-01');
+INSERT INTO NHANVIEN (MaNV, Ho, Ten, Luong, MaPB) VALUES ('120', 'Cao', 'Lan', 35000, 7);
+COMMIT;
+SELECT PB.TenPB, NV.Ten FROM PHONGBAN PB JOIN NHANVIEN NV ON PB.TrPhong = NV.MaNV WHERE PB.MaPB = 7;
+```
+
+```output
+  tenpb  | ten
+---------+-----
+ Kế toán | Lan
+(1 row)
+```
+
+`DEFERRED` hoãn việc kiểm tra tới lúc `COMMIT`.
+
+**▸ ⚠️ LƯU Ý**
+
+- Chỉ viết trigger cho NHANVIEN mà quên PHONGBAN thì đổi trưởng phòng là lọt.
+- Dữ liệu đã có **trước** khi tạo trigger không được kiểm tra. Nên chạy truy vấn tìm vi phạm một lần.
+- Hai giao tác chạy cùng lúc vẫn có thể cùng lọt qua trigger đếm, vì không thấy dữ liệu chưa xác nhận của nhau. Muốn chặt phải khóa dòng nhân viên trước khi đếm.

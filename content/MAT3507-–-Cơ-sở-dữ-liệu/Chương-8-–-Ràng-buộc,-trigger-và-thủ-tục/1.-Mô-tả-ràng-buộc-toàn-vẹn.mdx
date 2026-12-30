@@ -1,0 +1,147 @@
+---
+title: "1. Mô tả ràng buộc toàn vẹn"
+author: "Trần Đăng Quang Minh"
+description: "Ba yếu tố của một ràng buộc: nội dung, bối cảnh, tầm ảnh hưởng, cách phân loại và chọn cách cài đặt trong SQL."
+---
+
+**▸ BA YẾU TỐ**
+
+Mỗi ràng buộc cần ghi rõ:
+
+- **Nội dung:** điều kiện, viết bằng lời hoặc công thức.
+- **Bối cảnh:** những bảng có liên quan.
+- **Tầm ảnh hưởng:** thao tác nào trên bảng nào **có thể** làm ràng buộc sai.
+
+**▸ BẢNG TẦM ẢNH HƯỞNG**
+
+**Ràng buộc 1:** lương nhân viên không cao hơn lương trưởng phòng của mình.
+
+$$
+\forall t \in NHANVIEN,\ \forall p \in PHONGBAN,\ \forall s \in NHANVIEN:
+$$
+
+$$
+t.MaPB = p.MaPB \land p.TrPhong = s.MaNV \Rightarrow t.Luong \le s.Luong
+$$
+
+Bối cảnh: NHANVIEN, PHONGBAN.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thêm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Xóa</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sửa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">NHANVIEN</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">+</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">+ (Luong, MaPB)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">PHONGBAN</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">+</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">+ (TrPhong)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+`+` là phải kiểm tra, `−` là không ảnh hưởng.
+
+- Xóa nhân viên thường: không làm ai cao hơn trưởng phòng.
+- Xóa trưởng phòng: khóa ngoại đã chặn.
+
+**Ràng buộc 2:** mỗi nhân viên tham gia tối đa 4 dự án. Bối cảnh: THAMGIA.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thêm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Xóa</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sửa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">THAMGIA</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">+</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">+ (MaNV)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ PHÂN LOẠI VÀ CÁCH CÀI ĐẶT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bối cảnh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cài bằng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Một cột, một dòng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Luong > 0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`CHECK`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Nhiều cột, một dòng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">NgayTra ≥ NgayMuon</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`CHECK`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Nhiều dòng, một bảng, chống trùng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">MaNV không trùng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`PRIMARY KEY`, `UNIQUE`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Nhiều dòng, một bảng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tối đa 4 dự án</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trigger</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hai bảng, tham chiếu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">MaPB có thật</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`FOREIGN KEY`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Nhiều bảng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lương ≤ trưởng phòng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trigger</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Ưu tiên cách ở trên: khai báo thì ngắn, nhanh, không sai. Chỉ dùng trigger khi không khai báo được.
+
+**▸ CHECK KHÔNG NHÌN SANG DÒNG KHÁC**
+
+```sql
+ALTER TABLE NHANVIEN ADD CHECK (Luong <= (SELECT MAX(Luong) FROM NHANVIEN));
+```
+
+```output
+ERROR:  cannot use subquery in check constraint
+```
+
+Chuẩn SQL có `CREATE ASSERTION` cho ràng buộc nhiều bảng, nhưng hầu như không hệ nào cài đặt.
+
+**▸ ⚠️ LƯU Ý**
+
+- Khi lập bảng tầm ảnh hưởng, hay quên thao tác **ở bảng thứ hai**: đổi trưởng phòng cũng làm sai ràng buộc 1.
+- Sửa khóa chính thường coi như không xảy ra, nên không ghi vào bảng.

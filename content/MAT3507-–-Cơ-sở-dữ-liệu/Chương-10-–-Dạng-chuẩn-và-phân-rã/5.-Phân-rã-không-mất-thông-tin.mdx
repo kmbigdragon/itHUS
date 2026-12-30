@@ -1,0 +1,51 @@
+---
+title: "5. Phân rã không mất thông tin"
+author: "Trần Đăng Quang Minh"
+description: "Điều kiện để kết lại được đúng bảng cũ, định lý cho hai bảng, thuật toán bảng cho nhiều bảng và ví dụ từng bước."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+Tách $R$ thành $R_{1}, \dots, R_{n}$ **không mất thông tin** nếu với mọi thể hiện hợp lệ $r$:
+
+$$
+r = \pi_{R_{1}}(r) \bowtie \pi_{R_{2}}(r) \bowtie \dots \bowtie \pi_{R_{n}}(r)
+$$
+
+Vế phải luôn **chứa** vế trái. Mất thông tin là khi nó chứa thêm **dòng giả**.
+
+**▸ TÁCH THÀNH HAI BẢNG**
+
+<Formula title="Định lý">
+
+Tách $R$ thành $R_{1}, R_{2}$ không mất thông tin khi và chỉ khi
+
+$$
+R_{1} \cap R_{2} \to R_{1} - R_{2} \quad \lor \quad R_{1} \cap R_{2} \to R_{2} - R_{1}
+$$
+
+Nói gọn: phần chung là **siêu khóa** của ít nhất một trong hai bảng.
+
+</Formula>
+
+**Ví dụ:** NHANVIEN_PHONGBAN tách thành NHANVIEN và PHONGBAN. Phần chung là MaPB, là khóa của PHONGBAN. Không mất.
+
+**Ví dụ:** (TenNV, DiaDiem) và (MaNV, MaDA, SoGio, TenDA, DiaDiem). Phần chung là DiaDiem, không xác định bên nào. **Mất thông tin.**
+
+**▸ TÁCH THÀNH NHIỀU BẢNG: THUẬT TOÁN BẢNG**
+
+- **Bước 1:** Lập bảng: mỗi $R_{i}$ một dòng, mỗi thuộc tính một cột. Ô $(i, j)$ ghi $a$ nếu $A_{j} \in R_{i}$, ghi $b_{ij}$ nếu không.
+- **Bước 2:** Với mỗi $X \to Y$: các dòng **giống nhau ở** $X$ thì làm cho giống nhau ở $Y$. Có $a$ thì đổi thành $a$, không có thì đổi về cùng một $b$.
+- **Bước 3:** Lặp tới khi không đổi được nữa.
+- **Bước 4:** Có dòng **toàn $a$** thì không mất thông tin. Không có thì mất.
+
+![Dòng thứ hai trở thành toàn a](/content/MAT3507/C10/thuat-toan-bang.svg)
+
+**▸ TÁCH LẦN LƯỢT**
+
+Mỗi lần tách một bảng thành hai mà không mất thông tin, thì cả quá trình cũng không mất. Vì vậy khi tách từng bước chỉ cần kiểm tra bằng định lý hai bảng.
+
+**▸ ⚠️ LƯU Ý**
+
+- Phần chung rỗng thì phép kết thành tích Descartes, sinh ra rất nhiều dòng giả.
+- Từng cặp có phần chung là khóa chưa đủ để kết luận cho nhiều bảng tách cùng lúc. Dùng thuật toán bảng.

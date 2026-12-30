@@ -1,0 +1,138 @@
+---
+title: "5. Trigger tự cập nhật và ghi nhật ký"
+author: "Trần Đăng Quang Minh"
+description: "Dùng trigger giữ cột suy dẫn luôn đúng khi thêm, xóa, sửa và ghi lại ai đã đổi lương, đổi lúc nào, cũ mới bao nhiêu."
+---
+
+**▸ CỘT SUY DẪN**
+
+Thêm cột `TongLuong` vào PHONGBAN cho nhanh. Phải giữ nó đúng khi nhân viên thay đổi.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sự kiện trên NHANVIEN</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Việc phải làm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thêm nhân viên</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cộng lương vào phòng mới</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Xóa nhân viên</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trừ lương ở phòng cũ</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sửa lương hoặc đổi phòng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trừ ở phòng cũ, cộng ở phòng mới</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+```sql
+ALTER TABLE PHONGBAN ADD COLUMN TongLuong INT DEFAULT 0;
+UPDATE PHONGBAN PB SET TongLuong = (SELECT COALESCE(SUM(Luong), 0) FROM NHANVIEN WHERE MaPB = PB.MaPB);
+
+CREATE FUNCTION tg_tong_luong() RETURNS TRIGGER AS $$
+BEGIN
+    IF TG_OP IN ('UPDATE', 'DELETE') THEN
+        UPDATE PHONGBAN SET TongLuong = TongLuong - COALESCE(OLD.Luong, 0) WHERE MaPB = OLD.MaPB;
+    END IF;
+    IF TG_OP IN ('INSERT', 'UPDATE') THEN
+        UPDATE PHONGBAN SET TongLuong = TongLuong + COALESCE(NEW.Luong, 0) WHERE MaPB = NEW.MaPB;
+    END IF;
+    RETURN NULL;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER tong_luong
+AFTER INSERT OR DELETE OR UPDATE OF Luong, MaPB ON NHANVIEN
+FOR EACH ROW EXECUTE FUNCTION tg_tong_luong();
+
+SELECT MaPB, TongLuong FROM PHONGBAN ORDER BY MaPB;
+```
+
+```output
+ mapb | tongluong
+------+-----------
+    1 |     55000
+    4 |     93000
+    5 |    133000
+(3 rows)
+```
+
+`TG_OP` cho biết lệnh nào đang chạy.
+
+**Thử và đối chiếu** với cách tính lại từ đầu:
+
+```sql
+INSERT INTO NHANVIEN (MaNV, Ho, Ten, Luong, MaPB) VALUES ('111', 'Ngô', 'Sơn', 22000, 4);
+UPDATE NHANVIEN SET MaPB = 5 WHERE MaNV = '107';
+UPDATE NHANVIEN SET Luong = 30000 WHERE MaNV = '108';
+DELETE FROM NHANVIEN WHERE MaNV = '111';
+SELECT PB.MaPB, PB.TongLuong, SUM(NV.Luong) AS TinhLai
+FROM PHONGBAN PB JOIN NHANVIEN NV ON PB.MaPB = NV.MaPB
+GROUP BY PB.MaPB, PB.TongLuong ORDER BY PB.MaPB;
+```
+
+```output
+ mapb | tongluong | tinhlai
+------+-----------+---------
+    1 |     55000 |   55000
+    4 |     73000 |   73000
+    5 |    158000 |  158000
+(3 rows)
+```
+
+Hai cột khớp nhau.
+
+**▸ GHI NHẬT KÝ**
+
+```sql
+CREATE TABLE NHATKY_LUONG (
+    MaNV    CHAR(3),
+    LuongCu INT,
+    LuongMoi INT,
+    NguoiSua TEXT DEFAULT current_user,
+    LucSua   TIMESTAMP DEFAULT now()
+);
+CREATE FUNCTION tg_nhat_ky() RETURNS TRIGGER AS $$
+BEGIN
+    INSERT INTO NHATKY_LUONG (MaNV, LuongCu, LuongMoi) VALUES (OLD.MaNV, OLD.Luong, NEW.Luong);
+    RETURN NULL;
+END;
+$$ LANGUAGE plpgsql;
+CREATE TRIGGER nhat_ky
+AFTER UPDATE OF Luong ON NHANVIEN
+FOR EACH ROW WHEN (OLD.Luong IS DISTINCT FROM NEW.Luong)
+EXECUTE FUNCTION tg_nhat_ky();
+
+UPDATE NHANVIEN SET Luong = 32000 WHERE MaNV = '103';
+UPDATE NHANVIEN SET Luong = 32000 WHERE MaNV = '103';     -- không đổi gì, không ghi
+UPDATE NHANVIEN SET Luong = Luong + 500 WHERE MaPB = 1;
+SELECT MaNV, LuongCu, LuongMoi, LucSua IS NOT NULL AS CoGio FROM NHATKY_LUONG;
+```
+
+```output
+ manv | luongcu | luongmoi | cogio
+------+---------+----------+-------
+ 103  |   30000 |    32000 | t
+ 101  |   55000 |    55500 | t
+(2 rows)
+```
+
+`WHEN` lọc trước khi gọi hàm. Dùng `IS DISTINCT FROM` để so được cả `NULL`.
+
+**▸ CÓ NÊN LƯU CỘT SUY DẪN**
+
+- **Nên:** đọc rất nhiều, ít sửa, tính lại lâu.
+- **Không nên:** tính lại nhanh. Dùng khung nhìn là đủ, không bao giờ lệch.
+
+**▸ ⚠️ LƯU Ý**
+
+- Trường hợp hay quên nhất là **đổi phòng**: phải sửa cả phòng cũ lẫn phòng mới.
+- Trigger làm mỗi lệnh ghi chậm hơn, và người khác đọc mã khó biết vì sao dữ liệu tự đổi. Dùng vừa phải, ghi chú rõ.

@@ -1,0 +1,84 @@
+---
+title: "2. Hội, giao và hiệu"
+author: "Trần Đăng Quang Minh"
+description: "Điều kiện khả hợp, ba phép toán tập hợp trên quan hệ, tính chất và ví dụ nhân viên phòng 5 hoặc giám sát người phòng 5."
+---
+
+**▸ ĐIỀU KIỆN KHẢ HỢP**
+
+Hai quan hệ **khả hợp** khi cùng số thuộc tính, và thuộc tính thứ $i$ của hai bên cùng miền. Tên cột có thể khác, kết quả lấy tên của quan hệ đầu.
+
+**▸ BA PHÉP TOÁN**
+
+<Formula title="Hội, giao, hiệu">
+
+$$
+r \cup s = \{t : t \in r \lor t \in s\}
+$$
+
+$$
+r \cap s = \{t : t \in r \land t \in s\}
+$$
+
+$$
+r - s = \{t : t \in r \land t \notin s\}
+$$
+
+</Formula>
+
+![Màu cho biết dòng đến từ đâu](/content/MAT3507/C5/tap-hop.svg)
+
+- Hội và giao giao hoán, kết hợp. Hiệu thì **không**: $r - s \ne s - r$.
+- $r \cap s = r - (r - s)$: giao tính được từ hiệu.
+
+**▸ VÍ DỤ**
+
+**Mã nhân viên làm ở phòng 5, hoặc trực tiếp giám sát người phòng 5:**
+
+- **Bước 1:** $NV5 \leftarrow \sigma_{MaPB = 5}(NHANVIEN)$
+- **Bước 2:** $KQ1 \leftarrow \pi_{MaNV}(NV5)$
+- **Bước 3:** $KQ2 \leftarrow \pi_{MaGSat}(NV5)$
+- **Bước 4:** $KQ \leftarrow KQ1 \cup KQ2$
+
+```sql
+SELECT MaNV FROM NHANVIEN WHERE MaPB = 5
+UNION
+SELECT MaGSat FROM NHANVIEN WHERE MaPB = 5;
+```
+
+```output
+ manv
+------
+ 101
+ 102
+ 103
+ 104
+ 105
+(5 rows)
+```
+
+102 có ở cả hai bên, chỉ xuất hiện một lần. 101 giám sát 102 nên cũng có mặt.
+
+**Nhân viên không có thân nhân nào:** $\pi_{MaNV}(NHANVIEN) - \pi_{MaNV}(THANNHAN)$
+
+```sql
+SELECT MaNV FROM NHANVIEN
+EXCEPT
+SELECT MaNV FROM THANNHAN;
+```
+
+```output
+ manv
+------
+ 108
+ 101
+ 104
+ 107
+ 105
+(5 rows)
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Câu hỏi có chữ "**không**", "chưa từng" thường cần phép **hiệu**. Viết $\sigma_{MaDA \ne 1}(THAMGIA)$ cho "nhân viên không làm dự án 1" là sai: ra những người có làm dự án **khác**, kể cả người cũng làm dự án 1.
+- Trước khi hội phải chiếu về cùng cột.

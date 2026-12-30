@@ -1,0 +1,139 @@
+---
+title: "7. NULL và logic ba giá trị"
+author: "Trần Đăng Quang Minh"
+description: "Cách so sánh với NULL, bảng chân trị ba giá trị, IS NULL, COALESCE, NULLIF và những bẫy hay gặp với NULL."
+---
+
+**▸ NULL KHÔNG BẰNG GÌ CẢ**
+
+Phép so sánh hay phép tính có `NULL` đều ra `NULL`:
+
+```sql
+SELECT 5 + NULL AS cong, NULL = NULL AS bang, NULL <> 1 AS khac, 'a' || NULL AS noi;
+```
+
+```output
+ cong | bang | khac | noi
+------+------+------+------
+ NULL | NULL | NULL | NULL
+(1 row)
+```
+
+**▸ BẢNG CHÂN TRỊ**
+
+![AND, OR, NOT với ba giá trị](/content/MAT3507/C6/logic-ba-gia-tri.svg)
+
+`WHERE` chỉ giữ dòng có điều kiện **đúng**. Ra `NULL` thì bỏ.
+
+**▸ KIỂM TRA NULL**
+
+```sql
+SELECT Ten FROM NHANVIEN WHERE MaGSat = NULL;
+SELECT Ten FROM NHANVIEN WHERE MaGSat IS NULL;
+```
+
+```output
+ ten
+-----
+(0 rows)
+
+ ten
+------
+ Vinh
+(1 row)
+```
+
+Câu đầu **không bao giờ** ra dòng nào. Phải dùng `IS NULL`, `IS NOT NULL`.
+
+**▸ MẤT DÒNG VÌ NULL**
+
+```sql
+SELECT count(*) AS Tat_ca FROM NHANVIEN;
+SELECT count(*) AS La_102 FROM NHANVIEN WHERE MaGSat = '102';
+SELECT count(*) AS Khac_102 FROM NHANVIEN WHERE MaGSat <> '102';
+```
+
+```output
+ tat_ca
+--------
+      8
+(1 row)
+
+ la_102
+--------
+      3
+(1 row)
+
+ khac_102
+----------
+        4
+(1 row)
+```
+
+$3 + 4 = 7$, thiếu 1 so với 8. Vinh có `MaGSat` là `NULL`, không thuộc bên nào.
+
+`IS DISTINCT FROM` coi `NULL` như một giá trị thường:
+
+```sql
+SELECT count(*) FROM NHANVIEN WHERE MaGSat IS DISTINCT FROM '102';
+```
+
+```output
+ count
+-------
+     5
+(1 row)
+```
+
+**▸ THAY NULL BẰNG GIÁ TRỊ KHÁC**
+
+```sql
+SELECT Ten, COALESCE(MaGSat, 'không có') AS GiamSat FROM NHANVIEN WHERE MaPB <> 5;
+SELECT 10 / NULLIF(0, 0) AS chia;
+```
+
+```output
+  ten  | giamsat
+-------+----------
+ Vinh  | không có
+ Hằng  | 101
+ Vương | 106
+ Quang | 106
+(4 rows)
+
+ chia
+------
+ NULL
+(1 row)
+```
+
+- `COALESCE(a, b, c)`: giá trị đầu tiên khác `NULL`.
+- `NULLIF(a, b)`: ra `NULL` nếu a = b. Hay dùng để tránh chia cho 0.
+
+**▸ ⚠️ LƯU Ý**
+
+- `NOT IN` với danh sách có `NULL` thì ra rỗng:
+
+```sql
+SELECT Ten FROM NHANVIEN WHERE MaNV NOT IN (SELECT MaGSat FROM NHANVIEN);
+SELECT Ten FROM NHANVIEN WHERE MaNV NOT IN (SELECT MaGSat FROM NHANVIEN WHERE MaGSat IS NOT NULL);
+```
+
+```output
+ ten
+-----
+(0 rows)
+
+  ten
+-------
+ Hùng
+ Nam
+ Anh
+ Vương
+ Quang
+(5 rows)
+```
+
+Vì `x NOT IN (a, NULL)` là `x <> a AND x <> NULL`, không bao giờ đúng.
+
+- `ORDER BY` xếp `NULL` ở cuối (PostgreSQL, tăng dần), thêm `NULLS FIRST` để đổi. MySQL xếp ở đầu.

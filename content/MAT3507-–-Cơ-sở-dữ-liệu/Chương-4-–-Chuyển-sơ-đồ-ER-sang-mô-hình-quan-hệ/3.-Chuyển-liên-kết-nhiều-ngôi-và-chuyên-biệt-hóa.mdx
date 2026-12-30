@@ -1,0 +1,108 @@
+---
+title: "3. Chuyển liên kết nhiều ngôi và chuyên biệt hóa"
+author: "Trần Đăng Quang Minh"
+description: "Liên kết ba ngôi thành một bảng, bốn cách chuyển lớp cha lớp con và cách chọn theo ràng buộc của bài toán."
+---
+
+**▸ LIÊN KẾT BA NGÔI**
+
+Tạo bảng mới gồm khóa của **mọi** thực thể tham gia.
+
+![Bảng CUNGCAP có ba khóa ngoại](/content/MAT3507/C4/ba-ngoi.svg)
+
+- Cả ba phía là nhiều: khóa chính gồm cả ba.
+- Một phía có lực lượng 1: khóa chính bỏ khóa của phía đó. Ví dụ mỗi dự án mua mỗi loại linh kiện của **đúng một** nhà cung cấp thì khóa là (MaDA, MaLK).
+
+**▸ CHUYÊN BIỆT HÓA**
+
+![Bốn cách, ví dụ với hai lớp con](/content/MAT3507/C4/chuyen-biet-hoa.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dùng khi</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhược</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">A. Cha và các con</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mọi trường hợp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xem đủ thông tin phải kết bảng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">B. Chỉ các con</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">toàn phần, rời nhau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hỏi "mọi nhân viên" phải hội nhiều bảng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">C. Một bảng, cột loại</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">rời nhau, con ít thuộc tính riêng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhiều `NULL`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">D. Một bảng, nhiều cột cờ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chồng nhau, con ít thuộc tính riêng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhiều `NULL`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CÁCH A BẰNG SQL**
+
+```sql
+CREATE TABLE KYSU (
+    MaNV    CHAR(3) PRIMARY KEY REFERENCES NHANVIEN ON DELETE CASCADE,
+    NgonNgu VARCHAR(20)
+);
+CREATE TABLE BANHANG (
+    MaNV    CHAR(3) PRIMARY KEY REFERENCES NHANVIEN ON DELETE CASCADE,
+    HoaHong INT
+);
+INSERT INTO KYSU VALUES ('103', 'Java'), ('105', 'Python');
+INSERT INTO BANHANG VALUES ('107', 5);
+
+SELECT NV.MaNV, NV.Ten, KS.NgonNgu
+FROM NHANVIEN NV JOIN KYSU KS ON NV.MaNV = KS.MaNV;
+```
+
+```output
+ manv | ten  | ngonngu
+------+------+---------
+ 103  | Hùng | Java
+ 105  | Anh  | Python
+(2 rows)
+```
+
+`MaNV` của bảng con vừa là khóa chính vừa là khóa ngoại: mỗi nhân viên có nhiều nhất một dòng ở mỗi bảng con.
+
+**▸ CÁCH C BẰNG SQL**
+
+```sql
+CREATE TABLE NHANVIEN_C (
+    MaNV    CHAR(3) PRIMARY KEY,
+    Ten     VARCHAR(20) NOT NULL,
+    Loai    VARCHAR(10) CHECK (Loai IN ('kysu', 'banhang')),
+    NgonNgu VARCHAR(20),
+    HoaHong INT,
+    CHECK (Loai = 'kysu' OR NgonNgu IS NULL),
+    CHECK (Loai = 'banhang' OR HoaHong IS NULL)
+);
+INSERT INTO NHANVIEN_C VALUES ('103', 'Hùng', 'kysu', 'Java', NULL);
+INSERT INTO NHANVIEN_C VALUES ('107', 'Vương', 'banhang', 'Java', 5);
+```
+
+```output
+ERROR:  new row for relation "nhanvien_c" violates check constraint "nhanvien_c_check"
+DETAIL:  Failing row contains (107, Vương, banhang, Java, 5).
+```
+
+`CHECK` chặn được dòng thứ hai: nhân viên bán hàng thì không có ngôn ngữ lập trình.
+
+**▸ ⚠️ LƯU Ý**
+
+- Cách B mà lớp con chồng nhau thì một người bị lưu hai lần. Một phần thì người không thuộc lớp con nào **không có chỗ lưu**.
+- Cách A không tự đảm bảo "rời nhau". Muốn chặt phải thêm trigger.

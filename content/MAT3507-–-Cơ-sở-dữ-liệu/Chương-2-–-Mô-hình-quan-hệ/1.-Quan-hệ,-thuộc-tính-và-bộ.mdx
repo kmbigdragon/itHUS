@@ -1,0 +1,100 @@
+---
+title: "1. Quan hệ, thuộc tính và bộ"
+author: "Trần Đăng Quang Minh"
+description: "Các khái niệm cơ bản của mô hình quan hệ: thuộc tính, miền, bộ, lược đồ, thể hiện, giá trị NULL và tính chất."
+---
+
+**▸ CÁC KHÁI NIỆM**
+
+![Bảng NHANVIEN thu gọn](/content/MAT3507/C2/quan-he.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khái niệm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩa</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Gọi thường</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Quan hệ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tập các bộ cùng cấu trúc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bảng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Thuộc tính</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tên một đặc điểm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cột</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bộ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một phần tử của quan hệ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dòng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Miền</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tập giá trị được phép của thuộc tính</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">kiểu dữ liệu</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bậc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số thuộc tính</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số cột</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Lực lượng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số bộ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số dòng</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ĐỊNH NGHĨA HÌNH THỨC**
+
+<Formula title="Lược đồ và thể hiện">
+
+Lược đồ $R(A_{1}, A_{2}, \dots, A_{n})$, mỗi $A_{i}$ có miền $D_{i}$. Một thể hiện của $R$ là
+
+$$
+r(R) \subseteq D_{1} \times D_{2} \times \dots \times D_{n}
+$$
+
+</Formula>
+
+Mỗi bộ $t \in r$, giá trị tại $A_{i}$ viết $t[A_{i}]$ hoặc $t.A_{i}$.
+
+**Ví dụ:** NHANVIEN(MaNV, Ten, Luong, MaPB), $t = (103, Hung, 30000, 5)$, $t[Luong] = 30000$.
+
+**▸ TÍNH CHẤT CỦA QUAN HỆ**
+
+- Các bộ **không có thứ tự**: quan hệ là tập hợp, không phải danh sách.
+- **Không có hai bộ giống hệt nhau.**
+- Mỗi ô chỉ chứa **một giá trị**, không chứa danh sách.
+- Thứ tự cột không quan trọng nếu gọi theo tên.
+
+**▸ GIÁ TRỊ NULL**
+
+`NULL` nghĩa là không có giá trị, có thể vì:
+
+- Chưa biết: có số điện thoại nhưng chưa hỏi.
+- Không áp dụng: giám đốc không có người giám sát.
+- Chưa muốn cho biết.
+
+**▸ LƯỢC ĐỒ CƠ SỞ DỮ LIỆU**
+
+Tập các lược đồ quan hệ cùng các ràng buộc. Ví dụ CSDL phim:
+
+- PHIM(<u>TenPhim, Nam</u>, DoDai, TheLoai, TenHang)
+- DIENVIEN(<u>TenDV</u>, DiaChi, GioiTinh, NgaySinh)
+- DONGPHIM(<u>TenPhim, Nam, TenDV</u>)
+- HANGPHIM(<u>TenHang</u>, DiaChi)
+
+Phần gạch chân là khóa chính.
+
+**▸ ⚠️ LƯU Ý**
+
+- `NULL` khác số 0 và khác chuỗi rỗng.
+- Bảng trong SQL **cho phép** hai dòng giống nhau nếu không khai báo khóa. Đó là khác biệt giữa SQL và mô hình lý thuyết.

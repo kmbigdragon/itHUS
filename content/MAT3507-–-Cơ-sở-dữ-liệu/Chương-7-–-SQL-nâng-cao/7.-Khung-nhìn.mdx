@@ -1,0 +1,107 @@
+---
+title: "7. Khung nhìn"
+author: "Trần Đăng Quang Minh"
+description: "Tạo VIEW, dùng để đơn giản hóa truy vấn và giới hạn quyền xem, cập nhật qua khung nhìn, WITH CHECK OPTION và khung nhìn lưu sẵn."
+---
+
+**▸ KHUNG NHÌN LÀ GÌ**
+
+**Khung nhìn** (view) là một truy vấn được đặt tên, dùng như một bảng. Không lưu dữ liệu, mỗi lần hỏi thì chạy lại truy vấn.
+
+![Khung nhìn nằm giữa người dùng và các bảng](/content/MAT3507/C7/khung-nhin.svg)
+
+```sql
+CREATE VIEW V_NHANVIEN AS
+SELECT NV.MaNV, NV.Ho || ' ' || NV.Ten AS HoTen, PB.TenPB
+FROM NHANVIEN NV JOIN PHONGBAN PB ON NV.MaPB = PB.MaPB;
+
+SELECT * FROM V_NHANVIEN WHERE TenPB = 'Điều hành';
+```
+
+```output
+ manv |   hoten   |   tenpb
+------+-----------+-----------
+ 106  | Vũ Hằng   | Điều hành
+ 107  | Bùi Vương | Điều hành
+ 108  | Hồ Quang  | Điều hành
+(3 rows)
+```
+
+**▸ DÙNG ĐỂ LÀM GÌ**
+
+- **Đơn giản hóa:** truy vấn dài viết một lần.
+- **Bảo mật:** cho xem khung nhìn, không cho xem bảng gốc. `V_NHANVIEN` không có cột lương.
+- **Độc lập logic:** đổi cấu trúc bảng, sửa lại khung nhìn, chương trình không phải sửa.
+
+```sql
+GRANT SELECT ON V_NHANVIEN TO letan;
+```
+
+**▸ CẬP NHẬT QUA KHUNG NHÌN**
+
+Được, nếu khung nhìn lấy từ **một bảng**, không có `DISTINCT`, `GROUP BY`, hàm tập hợp:
+
+```sql
+CREATE VIEW V_PHONG5 AS
+SELECT MaNV, Ho, Ten, Luong, MaPB FROM NHANVIEN WHERE MaPB = 5
+WITH CHECK OPTION;
+
+UPDATE V_PHONG5 SET Luong = 26000 WHERE Ten = 'Anh';
+SELECT Ten, Luong FROM NHANVIEN WHERE Ten = 'Anh';
+UPDATE V_PHONG5 SET MaPB = 4 WHERE Ten = 'Anh';
+```
+
+```output
+ ten | luong
+-----+-------
+ Anh | 26000
+(1 row)
+
+ERROR:  new row violates check option for view "v_phong5"
+DETAIL:  Failing row contains (105, Đỗ, Anh, 1992-07-31, Nữ , 56 Võ Văn Tần, Quận 3, 26000, 102, 4).
+```
+
+`WITH CHECK OPTION` chặn thay đổi làm dòng **biến mất** khỏi khung nhìn.
+
+```sql
+CREATE VIEW V_LUONGTB AS SELECT MaPB, AVG(Luong) AS TB FROM NHANVIEN GROUP BY MaPB;
+UPDATE V_LUONGTB SET TB = 50000 WHERE MaPB = 4;
+```
+
+```output
+ERROR:  cannot update view "v_luongtb"
+DETAIL:  Views containing GROUP BY are not automatically updatable.
+HINT:  To enable updating the view, provide an INSTEAD OF UPDATE trigger or an unconditional ON UPDATE DO INSTEAD rule.
+```
+
+Không biết phải sửa lương của ai để trung bình thành 50000, nên bị từ chối.
+
+**▸ KHUNG NHÌN LƯU SẴN**
+
+```sql
+CREATE MATERIALIZED VIEW MV_LUONG AS
+SELECT MaPB, SUM(Luong) AS Tong FROM NHANVIEN GROUP BY MaPB;
+UPDATE NHANVIEN SET Luong = Luong + 1000 WHERE MaPB = 1;
+SELECT * FROM MV_LUONG WHERE MaPB = 1;
+REFRESH MATERIALIZED VIEW MV_LUONG;
+SELECT * FROM MV_LUONG WHERE MaPB = 1;
+```
+
+```output
+ mapb | tong
+------+-------
+    1 | 55000
+(1 row)
+
+ mapb | tong
+------+-------
+    1 | 56000
+(1 row)
+```
+
+Lưu kết quả lại nên đọc nhanh, nhưng dữ liệu cũ tới khi `REFRESH`.
+
+**▸ ⚠️ LƯU Ý**
+
+- Khung nhìn thường không làm truy vấn **nhanh hơn**.
+- Xóa bằng `DROP VIEW`. Xóa bảng gốc phải xóa khung nhìn trước, hoặc dùng `CASCADE`.

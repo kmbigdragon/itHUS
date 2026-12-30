@@ -1,0 +1,108 @@
+---
+title: "5. Cập nhật và vi phạm ràng buộc"
+author: "Trần Đăng Quang Minh"
+description: "Thêm, xóa, sửa có thể vi phạm ràng buộc nào, bốn cách xử lý khi xóa bộ đang được trỏ tới và ví dụ chạy thật."
+---
+
+**▸ THÊM**
+
+`INSERT` có thể vi phạm **mọi** loại ràng buộc: miền, khóa, thực thể, tham chiếu. Cách xử lý: từ chối.
+
+**▸ XÓA**
+
+`DELETE` chỉ có thể vi phạm **toàn vẹn tham chiếu**: xóa bộ mà bảng khác đang trỏ tới.
+
+![Kết quả của ba lựa chọn](/content/MAT3507/C2/xoa-khoa-ngoai.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lựa chọn</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khi xóa bộ được trỏ tới</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`NO ACTION`, `RESTRICT`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không cho xóa (mặc định là `NO ACTION`)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`SET NULL`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khóa ngoại thành `NULL`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`SET DEFAULT`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khóa ngoại thành giá trị mặc định</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`CASCADE`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xóa luôn các bộ trỏ tới</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ SỬA**
+
+- Sửa thuộc tính thường: chỉ có thể vi phạm miền.
+- Sửa khóa chính: giống như xóa rồi thêm, có thể vi phạm mọi ràng buộc.
+- Sửa khóa ngoại: có thể vi phạm tham chiếu.
+
+`ON UPDATE CASCADE`: khi sửa khóa chính thì khóa ngoại sửa theo.
+
+**▸ CHẠY THỬ**
+
+Phòng 5 đang có nhân viên, dự án và trụ sở, nên không xóa được:
+
+```sql
+DELETE FROM PHONGBAN WHERE MaPB = 5;
+```
+
+```output
+ERROR:  update or delete on table "phongban" violates foreign key constraint "nhanvien_mapb_fkey" on table "nhanvien"
+DETAIL:  Key (mapb)=(5) is still referenced from table "nhanvien".
+```
+
+Tạo hai bảng nhỏ để thử hai lựa chọn khác:
+
+```sql
+CREATE TABLE LOP (MaLop INT PRIMARY KEY, TenLop VARCHAR(10));
+CREATE TABLE SV (
+    MaSV  INT PRIMARY KEY,
+    MaLop INT REFERENCES LOP ON DELETE SET NULL ON UPDATE CASCADE
+);
+CREATE TABLE DIEM (
+    MaSV INT REFERENCES SV ON DELETE CASCADE,
+    Mon  VARCHAR(10),
+    Diem INT,
+    PRIMARY KEY (MaSV, Mon)
+);
+INSERT INTO LOP VALUES (1, 'A1'), (2, 'A2');
+INSERT INTO SV VALUES (10, 1), (11, 1), (12, 2);
+INSERT INTO DIEM VALUES (10, 'Toán', 8), (10, 'Tin', 9), (12, 'Toán', 7);
+
+DELETE FROM LOP WHERE MaLop = 1;             -- SV của lớp 1 thành NULL
+UPDATE LOP SET MaLop = 20 WHERE MaLop = 2;   -- SV của lớp 2 đổi theo
+DELETE FROM SV WHERE MaSV = 10;              -- điểm của SV 10 mất theo
+SELECT * FROM SV;
+SELECT * FROM DIEM;
+```
+
+```output
+ masv | malop
+------+-------
+   11 |  NULL
+   12 |    20
+(2 rows)
+
+ masv | mon  | diem
+------+------+------
+   12 | Toán |    7
+(1 row)
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- `ON DELETE SET NULL` không dùng được nếu cột khóa ngoại khai báo `NOT NULL` hoặc thuộc khóa chính.
+- Chỉ dùng `CASCADE` khi bộ con không có nghĩa nếu thiếu bộ cha, như thân nhân của nhân viên.

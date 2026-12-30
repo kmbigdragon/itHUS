@@ -1,0 +1,159 @@
+---
+title: "3. Trigger"
+author: "Trần Đăng Quang Minh"
+description: "Trigger là gì, thời điểm BEFORE và AFTER, mức dòng và mức lệnh, biến NEW và OLD, viết trigger đầu tiên và so sánh các hệ."
+---
+
+**▸ TRIGGER LÀ GÌ**
+
+**Trigger**: hàm tự chạy khi có `INSERT`, `UPDATE`, `DELETE` trên một bảng. Không ai gọi, không ai bỏ qua được.
+
+Dùng để:
+
+- Kiểm tra ràng buộc phức tạp.
+- Tự cập nhật cột suy dẫn.
+- Ghi nhật ký thay đổi.
+
+![Thứ tự chạy của một lệnh có trigger](/content/MAT3507/C8/trigger.svg)
+
+**▸ HAI LỰA CHỌN**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dùng khi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`BEFORE`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">kiểm tra, sửa giá trị trước khi ghi</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`AFTER`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sửa bảng khác, ghi nhật ký</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`FOR EACH ROW`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chạy một lần cho mỗi dòng, có `NEW`, `OLD`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`FOR EACH STATEMENT`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chạy một lần cho cả lệnh</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ VÍ DỤ ĐẦU TIÊN: CHUẨN HÓA DỮ LIỆU**
+
+- **Bước 1:** Viết hàm trả về kiểu `TRIGGER`.
+- **Bước 2:** Gắn hàm vào bảng.
+
+```sql
+CREATE FUNCTION tg_chuan_hoa_ten() RETURNS TRIGGER AS $$
+BEGIN
+    NEW.Ten := initcap(trim(NEW.Ten));
+    NEW.Ho  := initcap(trim(NEW.Ho));
+    RETURN NEW;                     -- ghi dòng đã sửa
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER chuan_hoa_ten
+BEFORE INSERT OR UPDATE OF Ho, Ten ON NHANVIEN
+FOR EACH ROW EXECUTE FUNCTION tg_chuan_hoa_ten();
+
+INSERT INTO NHANVIEN (MaNV, Ho, Ten, Luong) VALUES ('110', '  MAI', 'tú  ', 20000);
+SELECT MaNV, Ho, Ten FROM NHANVIEN WHERE MaNV = '110';
+```
+
+```output
+ manv | ho  | ten
+------+-----+-----
+ 110  | Mai | Tú
+(1 row)
+```
+
+**▸ VÍ DỤ: CHẶN GIẢM LƯƠNG**
+
+```sql
+CREATE FUNCTION tg_khong_giam_luong() RETURNS TRIGGER AS $$
+BEGIN
+    IF NEW.Luong < OLD.Luong THEN
+        RAISE EXCEPTION 'Không được giảm lương của % từ % xuống %', OLD.Ten, OLD.Luong, NEW.Luong;
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER khong_giam_luong
+BEFORE UPDATE OF Luong ON NHANVIEN
+FOR EACH ROW EXECUTE FUNCTION tg_khong_giam_luong();
+
+UPDATE NHANVIEN SET Luong = Luong + 1000 WHERE MaNV = '103';
+UPDATE NHANVIEN SET Luong = Luong - 500;
+SELECT MaNV, Luong FROM NHANVIEN WHERE MaNV = '103';
+```
+
+```output
+ERROR:  Không được giảm lương của Vinh từ 55000 xuống 54500
+CONTEXT:  PL/pgSQL function tg_khong_giam_luong() line 4 at RAISE
+ manv | luong
+------+-------
+ 103  | 31000
+(1 row)
+```
+
+Lệnh thứ hai bị hủy hoàn toàn, không ai bị giảm.
+
+`CHECK` không làm được việc này, vì không biết giá trị **cũ**.
+
+**▸ CÁC HỆ KHÁC**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">PostgreSQL</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">SQL Server</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">MySQL</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dòng mới, cũ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`NEW`, `OLD`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bảng `inserted`, `deleted`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`NEW`, `OLD`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Mức</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dòng hoặc lệnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chỉ mức lệnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chỉ mức dòng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`BEFORE`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không, có `INSTEAD OF`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Thân</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hàm riêng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">viết liền</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">viết liền</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Trong SQL Server một lần chạy có thể gồm **nhiều dòng**, phải viết bằng truy vấn trên `inserted`, không gán vào một biến.
+
+**▸ ⚠️ LƯU Ý**
+
+- Trigger `BEFORE` phải `RETURN NEW`. Quên thì trả về `NULL`, dòng **âm thầm không được ghi**. Với `DELETE` thì trả về `OLD`.
+- Trigger sửa chính bảng của nó có thể gọi lại chính nó, chạy vòng mãi.

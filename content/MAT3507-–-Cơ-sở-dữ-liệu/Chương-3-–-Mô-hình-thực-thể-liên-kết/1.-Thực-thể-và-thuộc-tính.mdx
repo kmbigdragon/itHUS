@@ -1,0 +1,78 @@
+---
+title: "1. Thực thể và thuộc tính"
+author: "Trần Đăng Quang Minh"
+description: "Thực thể, kiểu thực thể, các loại thuộc tính đơn, phức hợp, đa trị, suy dẫn, thuộc tính khóa và ký hiệu trong sơ đồ ER."
+---
+
+**▸ MÔ HÌNH ER ĐỂ LÀM GÌ**
+
+Mô hình **thực thể liên kết** (ER) mô tả dữ liệu ở mức khái niệm, bằng sơ đồ, để người thiết kế và khách hàng cùng hiểu. Vẽ xong mới chuyển thành bảng.
+
+![Các ký hiệu dùng trong sơ đồ](/content/MAT3507/C3/ky-hieu.svg)
+
+**▸ THỰC THỂ**
+
+- **Thực thể:** một đối tượng cụ thể, phân biệt được với đối tượng khác. Ví dụ nhân viên Hùng, phòng Nghiên cứu.
+- **Kiểu thực thể:** tập các thực thể cùng loại, cùng thuộc tính. Vẽ bằng hình chữ nhật. Ví dụ NHANVIEN.
+
+Danh từ trong yêu cầu thường là thực thể hoặc thuộc tính. Nếu cần lưu **nhiều thông tin** về nó thì là thực thể.
+
+**▸ CÁC LOẠI THUỘC TÍNH**
+
+![Đủ các loại thuộc tính trên một kiểu thực thể](/content/MAT3507/C3/thuoc-tinh.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Loại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩa</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đơn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không chia nhỏ được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Luong</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Phức hợp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gồm nhiều phần</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">HoTen gồm Ho, Ten</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đơn trị</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mỗi thực thể một giá trị</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">NgaySinh</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đa trị</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mỗi thực thể nhiều giá trị</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">SoDienThoai</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Lưu trữ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phải lưu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">NgaySinh</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Suy dẫn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tính được từ thuộc tính khác</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tuoi tính từ NgaySinh</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ THUỘC TÍNH KHÓA**
+
+Thuộc tính có giá trị khác nhau với mọi thực thể. Gạch chân trong sơ đồ.
+
+- Khóa có thể là thuộc tính phức hợp. Ví dụ biển số xe gồm (Tinh, So).
+- Một kiểu thực thể có thể có nhiều khóa. PHONGBAN có MaPB và TenPB đều là khóa.
+
+**▸ ⚠️ LƯU Ý**
+
+- Tuổi thay đổi mỗi năm, nên lưu **ngày sinh**, không lưu tuổi.
+- Một thuộc tính hay một thực thể? Địa chỉ chỉ để in thư thì là thuộc tính. Cần thống kê theo quận, theo phường thì nên tách thành thực thể.

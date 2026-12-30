@@ -1,0 +1,52 @@
+---
+title: "2. Dạng chuẩn 2"
+author: "Trần Đăng Quang Minh"
+description: "Không có thuộc tính không khóa phụ thuộc vào một phần của khóa, cách kiểm tra, cách tách và ví dụ nhân viên dự án."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Dạng chuẩn 2 (2NF)">
+
+Ở 1NF, và mọi thuộc tính **không khóa** phụ thuộc **đầy đủ** vào **mọi** khóa: không phụ thuộc vào một phần thực sự của khóa nào.
+
+</Formula>
+
+Mọi khóa chỉ có **một** thuộc tính thì tự động đạt 2NF.
+
+**▸ VÍ DỤ 1**
+
+NHANVIEN_DUAN(<u>MaNV, MaDA</u>, SoGio, TenNV, TenDA, DiaDiem).
+
+- $MaNV \to TenNV$: TenNV phụ thuộc một phần của khóa. **Vi phạm.**
+- $MaDA \to TenDA, DiaDiem$: **vi phạm.**
+
+![Tách thành ba bảng](/content/MAT3507/C10/dang-chuan-2.svg)
+
+**▸ CÁCH TÁCH**
+
+- **Bước 1:** Tìm mọi khóa, xác định thuộc tính không khóa.
+- **Bước 2:** Với mỗi phần $X$ của khóa, tìm các thuộc tính không khóa mà $X$ xác định.
+- **Bước 3:** Tách chúng ra bảng riêng, khóa là $X$.
+- **Bước 4:** Bảng cũ giữ lại $X$ và các thuộc tính phụ thuộc đầy đủ.
+
+**▸ VÍ DỤ 2: LÔ ĐẤT**
+
+LODAT(MaLo, Quan, SoThua, DienTich, Gia, ThueSuat). Viết tắt A, B, C, D, E, F:
+
+- $A \to BCDEF$: mã lô là khóa.
+- $BC \to ADEF$: (quận, số thửa) cũng là khóa.
+- $B \to F$: mỗi quận một thuế suất.
+- $D \to E$: giá phụ thuộc diện tích.
+
+Khóa: $A$ và $BC$. Không khóa: $D, E, F$.
+
+- $B \to F$: $B$ là một phần của khóa $BC$, $F$ không khóa. **Không đạt 2NF.**
+- Tách: $R_{1}(\underline{A}, B, C, D, E)$ và $R_{2}(\underline{B}, F)$.
+
+Khóa chính là $A$ chỉ có một thuộc tính, nhưng vẫn vi phạm vì còn khóa $BC$. Phải xét **mọi** khóa.
+
+**▸ ⚠️ LƯU Ý**
+
+- Chỉ xét thuộc tính **không khóa** ở vế phải. Thuộc tính khóa phụ thuộc một phần thì 2NF bỏ qua.
+- Tìm thiếu khóa thì kết luận sai dạng chuẩn.

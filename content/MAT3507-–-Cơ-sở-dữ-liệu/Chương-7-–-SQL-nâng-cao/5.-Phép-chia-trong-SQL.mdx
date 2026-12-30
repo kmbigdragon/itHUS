@@ -1,0 +1,143 @@
+---
+title: "5. Phép chia trong SQL"
+author: "Trần Đăng Quang Minh"
+description: "Câu hỏi có chữ tất cả viết bằng NOT EXISTS lồng hai lần hoặc bằng cách đếm, giải thích từng bước và so sánh hai cách."
+---
+
+**▸ CÂU HỎI**
+
+**Tên nhân viên tham gia tất cả dự án có địa điểm Gò Vấp.** SQL không có phép chia, phải viết lại.
+
+**▸ CÁCH 1: NOT EXISTS HAI LẦN**
+
+Đổi câu: "tham gia **mọi** dự án" = "**không có** dự án nào mà người đó **không** tham gia".
+
+<Formula title="Đổi câu">
+
+$$
+\forall x\, P(x) \;\equiv\; \neg \exists x\, \neg P(x)
+$$
+
+</Formula>
+
+```sql
+SELECT NV.Ten
+FROM NHANVIEN NV
+WHERE NOT EXISTS (                      -- không có dự án nào ở Gò Vấp
+    SELECT * FROM DUAN DA
+    WHERE DA.DiaDiem = 'Gò Vấp'
+      AND NOT EXISTS (                  -- mà người này không tham gia
+          SELECT * FROM THAMGIA TG
+          WHERE TG.MaNV = NV.MaNV AND TG.MaDA = DA.MaDA
+      )
+);
+```
+
+```output
+  ten
+-------
+ Vương
+ Quang
+(2 rows)
+```
+
+![Xét từng nhân viên với hai dự án 10 và 30](/content/MAT3507/C7/phep-chia.svg)
+
+**▸ CÁCH 2: DÙNG EXCEPT**
+
+"Tập dự án cần có" trừ "tập dự án người đó làm" là **rỗng**:
+
+```sql
+SELECT NV.Ten FROM NHANVIEN NV
+WHERE NOT EXISTS (
+    SELECT MaDA FROM DUAN WHERE DiaDiem = 'Gò Vấp'
+    EXCEPT
+    SELECT MaDA FROM THAMGIA WHERE MaNV = NV.MaNV
+);
+```
+
+```output
+  ten
+-------
+ Vương
+ Quang
+(2 rows)
+```
+
+**▸ CÁCH 3: ĐẾM**
+
+Số dự án Gò Vấp người đó làm = tổng số dự án Gò Vấp:
+
+```sql
+SELECT NV.Ten
+FROM NHANVIEN NV
+JOIN THAMGIA TG ON NV.MaNV = TG.MaNV
+JOIN DUAN DA    ON TG.MaDA = DA.MaDA
+WHERE DA.DiaDiem = 'Gò Vấp'
+GROUP BY NV.MaNV, NV.Ten
+HAVING COUNT(DISTINCT DA.MaDA) = (SELECT COUNT(*) FROM DUAN WHERE DiaDiem = 'Gò Vấp');
+```
+
+```output
+  ten
+-------
+ Vương
+ Quang
+(2 rows)
+```
+
+**▸ SO SÁNH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">NOT EXISTS</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đếm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dễ đọc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khó lúc đầu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dễ</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Tập chia rỗng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ra **mọi** nhân viên, đúng định nghĩa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ra rỗng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dòng trùng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không ảnh hưởng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phải nhớ `DISTINCT`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ THÊM VÍ DỤ**
+
+**Tên dự án có mọi nhân viên phòng 4 tham gia:**
+
+```sql
+SELECT DA.TenDA FROM DUAN DA
+WHERE NOT EXISTS (
+    SELECT * FROM NHANVIEN NV
+    WHERE NV.MaPB = 4
+      AND NOT EXISTS (SELECT * FROM THAMGIA TG WHERE TG.MaNV = NV.MaNV AND TG.MaDA = DA.MaDA)
+);
+```
+
+```output
+  tenda
+----------
+ Phúc lợi
+(1 row)
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Ở cách 3 phải lọc `DiaDiem = 'Gò Vấp'` ở **cả hai** chỗ. Thiếu chỗ đầu thì đếm cả dự án khác.
+- Đọc `NOT EXISTS` kép từ trong ra ngoài: "dự án người này không làm", rồi "không có dự án như vậy".
