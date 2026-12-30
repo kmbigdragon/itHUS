@@ -1,0 +1,107 @@
+---
+title: "6. Tìm kiếm và sắp xếp"
+author: "Trần Đăng Quang Minh"
+description: "Tìm tuần tự, tìm nhị phân trên mảng đã sắp xếp, sắp xếp chọn từng vòng và cách dùng Arrays.sort của thư viện."
+---
+
+**▸ TÌM TUẦN TỰ**
+
+Xem lần lượt từ đầu, như `indexOf` ở bài trước. Mảng nào cũng dùng được. Xấu nhất phải xem hết $n$ phần tử.
+
+**▸ TÌM NHỊ PHÂN**
+
+Chỉ dùng khi mảng **đã sắp xếp**.
+
+- **Bước 1:** Xem phần tử ở giữa.
+- **Bước 2:** Bằng số cần tìm thì xong.
+- **Bước 3:** Nhỏ hơn số cần tìm thì bỏ nửa trái, lớn hơn thì bỏ nửa phải.
+- **Bước 4:** Lặp lại tới khi hết phần tử.
+
+![Vùng đang tìm thu hẹp một nửa sau mỗi bước](/content/MAT2505/C5/tim-nhi-phan.svg)
+
+<Formula title="Số bước nhiều nhất">
+
+$$
+\lfloor \log_{2} n \rfloor + 1
+$$
+
+</Formula>
+
+$n = 1000$ cần 10 bước, $n = 1000000$ cần 20 bước.
+
+**▸ SẮP XẾP CHỌN**
+
+- **Bước 1:** Tìm số nhỏ nhất trong phần chưa xếp.
+- **Bước 2:** Đổi chỗ nó với phần tử đầu của phần đó.
+- **Bước 3:** Phần chưa xếp ngắn đi một, lặp lại.
+
+![Mảng sau từng vòng](/content/MAT2505/C5/sap-xep-chon.svg)
+
+```java title="SearchSort.java"
+import java.util.Arrays;
+
+public class SearchSort {
+    static void selectionSort(int[] a) {
+        for (int i = 0; i < a.length - 1; i++) {
+            int min = i;
+            for (int j = i + 1; j < a.length; j++) {
+                if (a[j] < a[min]) {
+                    min = j;
+                }
+            }
+            int t = a[i];
+            a[i] = a[min];
+            a[min] = t;
+            System.out.println("vòng " + (i + 1) + ": " + Arrays.toString(a));
+        }
+    }
+
+    static int binarySearch(int[] a, int value) {
+        int left = 0, right = a.length - 1;
+        while (left <= right) {
+            int mid = (left + right) / 2;
+            if (a[mid] == value) {
+                return mid;
+            }
+            if (a[mid] < value) {
+                left = mid + 1;
+            } else {
+                right = mid - 1;
+            }
+        }
+        return -1;
+    }
+
+    public static void main(String[] args) {
+        int[] a = {29, 10, 14, 37, 13};
+        selectionSort(a);
+        System.out.println("14 ở vị trí " + binarySearch(a, 14));
+        System.out.println("15 ở vị trí " + binarySearch(a, 15));
+    }
+}
+```
+```output
+vòng 1: [10, 29, 14, 37, 13]
+vòng 2: [10, 13, 14, 37, 29]
+vòng 3: [10, 13, 14, 37, 29]
+vòng 4: [10, 13, 14, 29, 37]
+14 ở vị trí 2
+15 ở vị trí -1
+```
+
+Số lần so sánh là $\dfrac{n(n-1)}{2}$: 5 phần tử cần 10 lần, 10000 phần tử cần 50 triệu lần.
+
+**▸ DÙNG THƯ VIỆN**
+
+```java
+Arrays.sort(a);                       // sắp xếp tăng dần
+int i = Arrays.binarySearch(a, 14);   // tìm nhị phân
+```
+
+`Arrays.sort` nhanh hơn sắp xếp chọn rất nhiều khi mảng lớn.
+
+**▸ ⚠️ LƯU Ý**
+
+- Tìm nhị phân trên mảng chưa sắp xếp cho kết quả sai mà không báo lỗi.
+- Sắp xếp làm đổi mảng. Cần giữ thứ tự cũ thì sắp xếp trên bản sao.
+- `(left + right) / 2` có thể tràn số khi mảng cực lớn. Viết an toàn: `left + (right - left) / 2`.

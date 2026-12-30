@@ -1,0 +1,93 @@
+---
+title: "1. Đệ quy là gì"
+author: "Trần Đăng Quang Minh"
+description: "Phương thức gọi lại chính nó, trường hợp cơ sở, bước đệ quy, theo dõi giai thừa từng lời gọi và lỗi tràn ngăn xếp."
+---
+
+**▸ Ý TƯỞNG**
+
+**Đệ quy**: giải bài toán bằng cách giải **chính bài toán đó** với dữ liệu nhỏ hơn.
+
+Mọi phương thức đệ quy có hai phần:
+
+- **Trường hợp cơ sở**: đủ nhỏ để trả lời ngay, không gọi tiếp.
+- **Bước đệ quy**: gọi lại chính nó với dữ liệu **nhỏ hơn**, tiến dần tới trường hợp cơ sở.
+
+<Formula title="Giai thừa định nghĩa bằng đệ quy">
+
+$$
+n! = \begin{cases} 1 & n \le 1 \\ n \cdot (n - 1)! & n > 1 \end{cases}
+$$
+
+</Formula>
+
+**▸ THEO DÕI LỜI GỌI**
+
+```java title="Factorial.java"
+public class Factorial {
+    static long fact(int n) {
+        System.out.println("gọi fact(" + n + ")");
+        if (n <= 1) {
+            return 1;                      // trường hợp cơ sở
+        }
+        long result = n * fact(n - 1);     // bài toán nhỏ hơn
+        System.out.println("fact(" + n + ") = " + result);
+        return result;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(fact(5));
+    }
+}
+```
+```output
+gọi fact(5)
+gọi fact(4)
+gọi fact(3)
+gọi fact(2)
+gọi fact(1)
+fact(2) = 2
+fact(3) = 6
+fact(4) = 24
+fact(5) = 120
+120
+```
+
+![Gọi xuống tới fact(1), rồi nhân ngược lên](/content/MAT2505/C6/vet-giai-thua.svg)
+
+`fact(5)` phải **chờ** `fact(4)` xong mới nhân được. Các lời gọi đang chờ nằm trong **ngăn xếp**, mỗi lời gọi có biến `n` riêng.
+
+**▸ QUÊN TRƯỜNG HỢP CƠ SỞ**
+
+```java title="Harmonic.java"
+public class Harmonic {
+    static double h(int n) {
+        return h(n - 1) + 1.0 / n;      // quên trường hợp cơ sở
+    }
+
+    public static void main(String[] args) {
+        try {
+            System.out.println(h(5));
+        } catch (StackOverflowError e) {
+            System.out.println("Tràn ngăn xếp: " + e);
+        }
+    }
+}
+```
+```output
+Tràn ngăn xếp: java.lang.StackOverflowError
+```
+
+`h` gọi mãi không dừng, ngăn xếp đầy thì lỗi `StackOverflowError`. Sửa: thêm `if (n == 1) return 1;` ở đầu.
+
+**▸ CÁCH VIẾT**
+
+- **Bước 1:** Phương thức trả về cái gì? Viết thành một câu.
+- **Bước 2:** Dữ liệu nhỏ nhất là gì, kết quả bao nhiêu?
+- **Bước 3:** **Giả sử** lời gọi với dữ liệu nhỏ hơn đã đúng. Dùng nó để ra kết quả thế nào?
+- **Bước 4:** Kiểm tra dữ liệu có nhỏ dần thật không.
+
+**▸ ⚠️ LƯU Ý**
+
+- Dữ liệu không nhỏ đi, ví dụ gọi `h(n)` trong `h(n)`, cũng tràn ngăn xếp.
+- Đừng lần theo mọi lời gọi khi viết. Chỉ cần trường hợp cơ sở đúng và một bước đúng.

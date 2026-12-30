@@ -1,0 +1,73 @@
+---
+title: "2. Java chạy thế nào"
+author: "Trần Đăng Quang Minh"
+description: "Từ tệp java qua trình biên dịch ra bytecode rồi chạy trên máy ảo, phân biệt JDK, JRE, JVM và các bước cài đặt, dịch, chạy."
+---
+
+**▸ HAI BƯỚC: DỊCH RỒI CHẠY**
+
+![Mã nguồn được dịch thành bytecode, chạy trên máy ảo của từng hệ điều hành](/content/MAT2505/C1/tu-ma-nguon.svg)
+
+- **Bước 1:** Viết mã nguồn trong tệp `HelloWorld.java`.
+- **Bước 2:** `javac HelloWorld.java` dịch ra tệp `HelloWorld.class` chứa bytecode.
+- **Bước 3:** `java HelloWorld` khởi động **máy ảo Java** (JVM), nạp lớp rồi chạy.
+
+```bash
+javac HelloWorld.java
+java HelloWorld
+```
+
+Bytecode không phải mã máy của chip nào. Mỗi hệ điều hành có JVM riêng để chạy nó, nên cùng một tệp `.class` chạy được trên Windows, macOS, Linux.
+
+JVM lúc đầu thông dịch, đoạn nào chạy nhiều lần thì dịch hẳn ra mã máy cho nhanh. Việc này gọi là JIT.
+
+**▸ JVM, JRE, JDK**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tên</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Gồm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dùng để</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">JVM</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">máy ảo</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chạy bytecode</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">JRE</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">JVM và thư viện chuẩn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chạy chương trình</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">JDK</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">JRE, `javac` và công cụ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">viết và dịch chương trình</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Muốn lập trình thì cài **JDK**. Kiểm tra bằng `java -version` và `javac -version`.
+
+**▸ CÁC BẢN JAVA**
+
+- **Java SE**: bản chuẩn, dùng trong môn này.
+- **Jakarta EE** (trước là Java EE): ứng dụng web, doanh nghiệp.
+- **Java ME**: thiết bị nhỏ.
+- **JavaFX**: giao diện đồ họa, từ Java 11 tải riêng.
+
+**▸ SOẠN MÃ Ở ĐÂU**
+
+- Trình soạn thảo thường và dòng lệnh: nên dùng vài tuần đầu để hiểu các bước.
+- IDE như IntelliJ IDEA, Eclipse, VS Code: gợi ý mã, báo lỗi ngay, chạy bằng một nút.
+
+**▸ ⚠️ LƯU Ý**
+
+- Lệnh chạy là `java HelloWorld`, **không** viết đuôi `.class`.
+- Sửa mã xong phải dịch lại. Không dịch lại thì chạy bản cũ.
+- Tệp có chữ tiếng Việt: lưu dạng UTF-8, dịch bằng `javac -encoding UTF-8`.

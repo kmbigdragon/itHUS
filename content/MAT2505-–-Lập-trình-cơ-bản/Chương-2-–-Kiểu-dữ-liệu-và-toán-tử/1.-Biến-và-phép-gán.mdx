@@ -1,0 +1,82 @@
+---
+title: "1. Biến và phép gán"
+author: "Trần Đăng Quang Minh"
+description: "Biến là ô nhớ có tên và kiểu, cách khai báo, phép gán, hằng số, quy tắc đặt tên và bài toán đổi chỗ hai biến."
+---
+
+**▸ BIẾN**
+
+**Biến** là một ô nhớ có **tên**, có **kiểu**, chứa một giá trị thay đổi được.
+
+<Formula title="Khai báo biến">
+
+`kiểu tên;` hoặc `kiểu tên = giá_trị;`
+
+</Formula>
+
+![Nội dung các ô nhớ sau từng câu lệnh](/content/MAT2505/C2/bien.svg)
+
+```java title="Variables.java"
+public class Variables {
+    public static void main(String[] args) {
+        int a = 3;            // khai báo và gán
+        int b;                // chỉ khai báo
+        b = a + 4;            // gán sau
+        a = a + 1;            // lấy giá trị cũ cộng 1
+        final double PI = 3.14159;   // hằng, không gán lại được
+
+        System.out.println("a = " + a);
+        System.out.println("b = " + b);
+        System.out.println("PI = " + PI);
+    }
+}
+```
+```output
+a = 4
+b = 7
+PI = 3.14159
+```
+
+**▸ PHÉP GÁN**
+
+Dấu `=` là **gán**, không phải "bằng". Luôn làm hai việc:
+
+- **Bước 1:** Tính vế phải.
+- **Bước 2:** Cất kết quả vào biến ở vế trái.
+
+Vì vậy `a = a + 1` có nghĩa: lấy giá trị cũ của `a` cộng 1 rồi cất lại vào `a`.
+
+**▸ HẰNG SỐ**
+
+Thêm `final` thì biến chỉ gán được một lần. Tên hằng viết hoa hết: `PI`, `MAX_SIZE`.
+
+**▸ ĐẶT TÊN**
+
+- Gồm chữ, số, `_`, `$`. Không bắt đầu bằng số, không có dấu cách.
+- Không trùng từ khóa: `int`, `class`, `for`, …
+- Theo thói quen chung: biến và phương thức `totalScore`, lớp `StudentList`, hằng `MAX_SIZE`.
+- Tên nói được ý nghĩa: `age` tốt hơn `a`.
+
+**▸ ĐỔI CHỖ HAI BIẾN**
+
+![Dùng biến tạm để giữ giá trị sắp bị ghi đè](/content/MAT2505/C2/hoan-vi.svg)
+
+```java title="Swap.java"
+public class Swap {
+    public static void main(String[] args) {
+        int x = 5, y = 9;
+        int temp = x;
+        x = y;
+        y = temp;
+        System.out.println("x = " + x + ", y = " + y);
+    }
+}
+```
+```output
+x = 9, y = 5
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Biến trong phương thức phải được gán trước khi dùng, nếu không trình dịch báo lỗi.
+- Khai báo một lần. Viết `int a` lần thứ hai trong cùng khối là lỗi.

@@ -1,0 +1,125 @@
+---
+title: "5. Danh sách số bằng mảng"
+author: "Trần Đăng Quang Minh"
+description: "Tìm vị trí, thay thế, chèn và xóa phần tử trong mảng, mỗi thao tác là một phương thức, có hình minh họa cách dời phần tử."
+---
+
+**▸ CÁC THAO TÁC**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phương thức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Làm gì</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`indexOf(a, value)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vị trí đầu tiên của `value`, không có thì −1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`replace(a, cũ, mới)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thay hết, trả về số lần thay</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`add(a, index, value)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chèn vào vị trí `index`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`remove(a, value)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xóa lần xuất hiện đầu tiên</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Mảng không đổi được độ dài, nên chèn và xóa phải **tạo mảng mới** rồi trả về.
+
+![Các phần tử phía sau phải dời đi một ô](/content/MAT2505/C5/chen-xoa.svg)
+
+**▸ CHƯƠNG TRÌNH**
+
+```java title="ListOfNumber.java"
+import java.util.Arrays;
+
+public class ListOfNumber {
+    static int indexOf(int[] a, int value) {
+        for (int i = 0; i < a.length; i++) {
+            if (a[i] == value) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    static int replace(int[] a, int oldValue, int newValue) {
+        int count = 0;
+        for (int i = 0; i < a.length; i++) {
+            if (a[i] == oldValue) {
+                a[i] = newValue;
+                count++;
+            }
+        }
+        return count;
+    }
+
+    static int[] add(int[] a, int index, int value) {
+        int[] b = new int[a.length + 1];
+        for (int i = 0; i < index; i++) {
+            b[i] = a[i];
+        }
+        b[index] = value;
+        for (int i = index; i < a.length; i++) {
+            b[i + 1] = a[i];
+        }
+        return b;
+    }
+
+    static int[] remove(int[] a, int value) {
+        int index = indexOf(a, value);
+        if (index == -1) {
+            return a;
+        }
+        int[] b = new int[a.length - 1];
+        for (int i = 0; i < b.length; i++) {
+            b[i] = i < index ? a[i] : a[i + 1];
+        }
+        return b;
+    }
+
+    public static void main(String[] args) {
+        int[] a = {5, 8, 2, 8, 1};
+        System.out.println("vị trí của 8: " + indexOf(a, 8) + ", của 7: " + indexOf(a, 7));
+        a = add(a, 2, 99);
+        System.out.println("chèn 99 vào vị trí 2: " + Arrays.toString(a));
+        a = remove(a, 5);
+        System.out.println("xóa 5: " + Arrays.toString(a));
+        System.out.println("đã thay " + replace(a, 8, 0) + " số: " + Arrays.toString(a));
+    }
+}
+```
+```output
+vị trí của 8: 1, của 7: -1
+chèn 99 vào vị trí 2: [5, 8, 99, 2, 8, 1]
+xóa 5: [8, 99, 2, 8, 1]
+đã thay 2 số: [0, 99, 2, 0, 1]
+```
+
+**▸ CHÈN TỪNG BƯỚC**
+
+- **Bước 1:** Tạo mảng dài hơn một ô.
+- **Bước 2:** Chép các phần tử trước `index` sang đúng chỗ cũ.
+- **Bước 3:** Đặt `value` vào `index`.
+- **Bước 4:** Chép các phần tử từ `index` trở đi, lùi một ô.
+
+**▸ CÁCH THƯ VIỆN LÀM**
+
+`ArrayList` cũng dùng mảng bên trong, nhưng để dư chỗ trống nên không phải tạo mảng mới mỗi lần thêm. Xem [Danh sách ArrayList](/subjects/mat2505-lap-trinh-co-ban/chuong-7-lop-va-doi-tuong/6-danh-sach-arraylist).
+
+**▸ ⚠️ LƯU Ý**
+
+- Phải gán lại: `a = add(a, 2, 99);`. Chỉ gọi `add(a, 2, 99);` thì `a` không đổi.
+- `index` hợp lệ khi chèn là từ 0 tới `a.length`, kể cả `a.length` (chèn vào cuối).
+- `indexOf` trả về −1 khi không tìm thấy. Quên kiểm tra mà dùng `a[-1]` là lỗi.

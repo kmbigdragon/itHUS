@@ -1,0 +1,139 @@
+---
+title: "4. Máy tính bỏ túi"
+author: "Trần Đăng Quang Minh"
+description: "Ứng dụng máy tính hoàn chỉnh, ghép BorderLayout với GridLayout, lưu trạng thái giữa các lần bấm và tách phần tính toán khỏi giao diện."
+---
+
+**▸ THIẾT KẾ**
+
+![Giao diện máy tính và trạng thái khi bấm 12 + 30 =](/content/MAT2505/C12/may-tinh.svg)
+
+Giao diện: màn hình ở `NORTH`, lưới $4 \times 4$ nút ở `CENTER`.
+
+Cần nhớ ba thứ giữa các lần bấm:
+
+- `left`: số bên trái phép tính.
+- `op`: phép tính đang chờ.
+- `newNumber`: phím số tiếp theo bắt đầu số mới hay nối thêm.
+
+**▸ XỬ LÝ MỘT PHÍM**
+
+- **Bước 1:** Phím số: nối vào màn hình, hoặc bắt đầu số mới.
+- **Bước 2:** Phím `C`: xóa hết, về ban đầu.
+- **Bước 3:** Phím phép tính hoặc `=`: làm phép tính **đang chờ** với số trên màn hình, rồi nhớ phép tính mới.
+
+```java title="CalculatorPanel.java"
+import java.awt.BorderLayout;
+import java.awt.GridLayout;
+import javax.swing.JButton;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+
+public class CalculatorPanel extends JPanel {
+    private final JTextField display = new JTextField("0");
+    private double left = 0;             // số đã nhập trước phép tính
+    private char op = '=';               // phép tính đang chờ
+    private boolean newNumber = true;    // phím số tiếp theo bắt đầu số mới
+
+    public CalculatorPanel() {
+        setLayout(new BorderLayout(4, 4));
+        display.setEditable(false);
+        display.setHorizontalAlignment(JTextField.RIGHT);
+        add(display, BorderLayout.NORTH);
+
+        JPanel keys = new JPanel(new GridLayout(4, 4, 4, 4));
+        for (String k : "7 8 9 / 4 5 6 * 1 2 3 - 0 C = +".split(" ")) {
+            JButton b = new JButton(k);
+            b.addActionListener(e -> press(k.charAt(0)));
+            keys.add(b);
+        }
+        add(keys, BorderLayout.CENTER);
+    }
+
+    void press(char k) {
+        if (Character.isDigit(k)) {
+            display.setText(newNumber ? "" + k : display.getText() + k);
+            newNumber = false;
+        } else if (k == 'C') {
+            left = 0;
+            op = '=';
+            newNumber = true;
+            display.setText("0");
+        } else {
+            left = apply(left, op, Double.parseDouble(display.getText()));
+            op = k;
+            newNumber = true;
+            display.setText(left == Math.rint(left) ? "" + (long) left : "" + left);
+        }
+    }
+
+    private static double apply(double a, char op, double b) {
+        return switch (op) {
+            case '+' -> a + b;
+            case '-' -> a - b;
+            case '*' -> a * b;
+            case '/' -> a / b;
+            default -> b;
+        };
+    }
+
+    String getText() {
+        return display.getText();
+    }
+}
+```
+
+Mở cửa sổ:
+
+```java title="CalculatorApp.java"
+import javax.swing.JFrame;
+import javax.swing.SwingUtilities;
+
+public class CalculatorApp {
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            JFrame frame = new JFrame("Máy tính");
+            frame.add(new CalculatorPanel());
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            frame.pack();
+            frame.setVisible(true);
+        });
+    }
+}
+```
+
+**▸ KIỂM THỬ KHÔNG CẦN BẤM TAY**
+
+Mọi phím đều đi qua phương thức `press`, nên thử được bằng mã:
+
+```java title="CalculatorTest.java"
+public class CalculatorTest {
+    public static void main(String[] args) {
+        for (String keys : new String[] {"12+30=", "7*8-6=", "10/4="}) {
+            CalculatorPanel p = new CalculatorPanel();
+            for (char k : keys.toCharArray()) {
+                p.press(k);
+            }
+            System.out.println(keys + " " + p.getText());
+        }
+    }
+}
+```
+```output
+12+30= 42
+7*8-6= 50
+10/4= 2.5
+```
+
+`7*8-6=`: bấm `-` thì làm `7*8` trước, ra 56, rồi chờ trừ.
+
+**▸ MỞ RỘNG**
+
+- Thêm dấu chấm thập phân, nút đổi dấu.
+- Chia cho 0 đang ra `Infinity`: hiện "Lỗi" thay vào đó.
+- Nhận phím từ bàn phím bằng `KeyListener`.
+
+**▸ ⚠️ LƯU Ý**
+
+- Máy tính này tính **lần lượt từ trái sang phải**: `2+3*4=` ra 20, không phải 14. Muốn đúng thứ tự ưu tiên phải dùng ngăn xếp.
+- Nên tách phần tính toán thành lớp riêng, không dính tới Swing. Dễ thử và dùng lại được cho giao diện khác.

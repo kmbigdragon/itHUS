@@ -1,0 +1,86 @@
+---
+title: "2. Biến tham chiếu"
+author: "Trần Đăng Quang Minh"
+description: "Biến kiểu lớp chỉ giữ địa chỉ của đối tượng, gán hai biến, so sánh bằng dấu bằng kép, null và lỗi NullPointerException."
+---
+
+**▸ HAI LOẠI BIẾN**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kiểu cơ bản</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kiểu lớp, mảng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Biến chứa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giá trị</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">địa chỉ của đối tượng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`b = a`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chép giá trị</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hai biến trỏ tới **cùng** đối tượng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`a == b`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">so giá trị</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hỏi có cùng đối tượng không</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+![s và t trỏ cùng một đối tượng, u trỏ đối tượng khác](/content/MAT2505/C7/tham-chieu.svg)
+
+```java title="TestMatrix.java"
+public class TestMatrix {
+    public static void main(String[] args) {
+        int[][] a = {{1, 2}, {3, 4}};
+        int[][] b = a;             // chỉ chép tham chiếu
+        b[0][0] = 8;
+        System.out.println("a[0][0] = " + a[0][0]);
+
+        Student s = new Student("An", 5);
+        Student t = s;
+        t.score = 9;
+        System.out.println("s.score = " + s.score);
+
+        Student u = new Student("An", 9);
+        System.out.println((s == t) + " " + (s == u));
+
+        s = null;
+        System.out.println(t.name);
+        System.out.println(s.name);
+    }
+}
+```
+```output
+a[0][0] = 8
+s.score = 9.0
+true false
+An
+Exception in thread "main" java.lang.NullPointerException: Cannot read field "name" because "<local3>" is null
+	at TestMatrix.main(TestMatrix.java:18)
+```
+
+- Sửa qua `b` thì `a` cũng đổi, sửa qua `t` thì `s` cũng đổi.
+- `s = null` chỉ làm `s` không trỏ tới đâu. Đối tượng vẫn còn, `t` vẫn dùng được.
+- Gọi `s.name` khi `s` là `null` thì chương trình dừng. (`<local3>` là biến `s`: dịch bằng `javac -g` thì thông báo hiện đúng tên biến.)
+
+**▸ SO SÁNH NỘI DUNG**
+
+`s == u` là `false` dù tên và điểm giống hệt. Muốn so nội dung thì viết phương thức `equals` cho lớp.
+
+**▸ DỌN BỘ NHỚ**
+
+Đối tượng không còn biến nào trỏ tới sẽ được **bộ dọn rác** của JVM tự thu hồi. Không phải tự giải phóng như trong C.
+
+**▸ ⚠️ LƯU Ý**
+
+- Mảng đối tượng `new Student[10]` gồm 10 ô `null`. Phải tạo từng đối tượng rồi mới dùng.
+- Trước khi dùng đối tượng có thể là `null`, kiểm tra `if (s != null)`.

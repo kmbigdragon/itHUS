@@ -1,0 +1,123 @@
+---
+title: "3. Mảng và phương thức"
+author: "Trần Đăng Quang Minh"
+description: "Truyền mảng cho phương thức, sửa mảng từ bên trong phương thức, trả về mảng, chép mảng và so sánh hai mảng."
+---
+
+**▸ TRUYỀN MẢNG**
+
+```java title="ModifyArray.java"
+public class ModifyArray {
+    static void modifyArray(int[] arr) {
+        for (int i = 0; i < arr.length; i++) {
+            arr[i] *= 2;
+        }
+    }
+
+    static void modifyElem(int elem) {
+        elem *= 2;
+    }
+
+    public static void main(String[] args) {
+        int[] a = {1, 2, 3, 4, 5};
+        modifyArray(a);
+        System.out.println("a[3] sau modifyArray: " + a[3]);
+        modifyElem(a[3]);
+        System.out.println("a[3] sau modifyElem:  " + a[3]);
+    }
+}
+```
+```output
+a[3] sau modifyArray: 8
+a[3] sau modifyElem:  8
+```
+
+![Truyền mảng là chép địa chỉ, truyền phần tử là chép giá trị](/content/MAT2505/C5/truyen-mang.svg)
+
+- `modifyArray` sửa được mảng thật, vì `arr` và `a` trỏ tới **cùng** mảng.
+- `modifyElem` chỉ nhận bản sao của số 8.
+
+**▸ TRẢ VỀ MẢNG**
+
+```java title="SumVector.java"
+import java.util.Arrays;
+
+public class SumVector {
+    static double[] add(double[] u, double[] v) {
+        if (u.length != v.length) {
+            return null;                    // không cộng được
+        }
+        double[] w = new double[u.length];
+        for (int i = 0; i < u.length; i++) {
+            w[i] = u[i] + v[i];
+        }
+        return w;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(Arrays.toString(add(new double[] {1, 2, 3}, new double[] {4, 5, 6})));
+        System.out.println(Arrays.toString(add(new double[] {1, 2}, new double[] {4, 5, 6})));
+    }
+}
+```
+```output
+[5.0, 7.0, 9.0]
+null
+```
+
+Không cộng được thì trả về `null`. Nơi gọi phải kiểm tra `null` trước khi dùng. Cách khác rõ ràng hơn là ném ngoại lệ, xem [Ném ngoại lệ](/subjects/mat2505-lap-trinh-co-ban/chuong-10-ngoai-le/3-nem-ngoai-le).
+
+**▸ CHÉP VÀ SO SÁNH**
+
+```java title="CopyArray.java"
+import java.util.Arrays;
+
+public class CopyArray {
+    public static void main(String[] args) {
+        int[] a = {1, 2, 3};
+        int[] b = a;              // cùng một mảng
+        int[] c = a.clone();      // mảng mới
+        a[0] = 100;
+        System.out.println("b: " + Arrays.toString(b));
+        System.out.println("c: " + Arrays.toString(c));
+
+        int[] d = {100, 2, 3};
+        System.out.println((a == b) + " " + (a == d) + " " + Arrays.equals(a, d));
+    }
+}
+```
+```output
+b: [100, 2, 3]
+c: [1, 2, 3]
+true false true
+```
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Muốn</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Viết</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">hai tên cho một mảng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`b = a`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">mảng mới cùng nội dung</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`a.clone()` hoặc `Arrays.copyOf(a, a.length)`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">so nội dung</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Arrays.equals(a, d)`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Gán `arr = new int[5]` bên trong phương thức **không** đổi mảng ở nơi gọi, chỉ làm `arr` trỏ sang chỗ khác.
+- Nếu phương thức có sửa mảng truyền vào thì nên ghi rõ trong chú thích.

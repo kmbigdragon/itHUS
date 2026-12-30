@@ -1,0 +1,144 @@
+---
+title: "4. Nhập từ bàn phím"
+author: "Trần Đăng Quang Minh"
+description: "Đọc số và chuỗi bằng Scanner, lỗi nextLine sau nextInt và cách sửa, đọc tới hết dữ liệu và chuyển hướng tệp vào chương trình."
+---
+
+**▸ DÙNG SCANNER**
+
+- **Bước 1:** `import java.util.Scanner;` ở đầu tệp.
+- **Bước 2:** `Scanner input = new Scanner(System.in);`
+- **Bước 3:** Gọi phương thức đọc đúng kiểu.
+
+```java title="InputData.java"
+import java.util.Scanner;
+
+public class InputData {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Họ tên: ");
+        String name = input.nextLine();
+        System.out.print("Tuổi: ");
+        int age = input.nextInt();
+        System.out.print("Điểm trung bình: ");
+        double gpa = input.nextDouble();
+
+        System.out.println(name + ", " + age + " tuổi, điểm " + gpa);
+        input.close();
+    }
+}
+```
+```output
+Họ tên: Nguyễn Văn An
+Tuổi: 20
+Điểm trung bình: 8.5
+Nguyễn Văn An, 20 tuổi, điểm 8.5
+```
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phương thức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đọc</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`nextInt()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một số nguyên</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`nextDouble()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một số thực</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`next()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một từ, tới dấu cách</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`nextLine()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cả phần còn lại của dòng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`next().charAt(0)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một ký tự</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`hasNextInt()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hỏi: tiếp theo có phải số nguyên không</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ LỖI NEXTLINE SAU NEXTINT**
+
+`nextInt` chỉ lấy số, **để lại** dấu xuống dòng. `nextLine` gọi sau đó gặp ngay dấu này và trả về chuỗi rỗng.
+
+![Dữ liệu còn trong bộ đệm sau từng lời gọi](/content/MAT2505/C3/bo-dem.svg)
+
+Cách sửa: gọi thêm một `nextLine()` để bỏ phần còn lại.
+
+```java title="NextLineTrap.java"
+import java.util.Scanner;
+
+public class NextLineTrap {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        System.out.print("Tuổi: ");
+        int age = input.nextInt();
+        input.nextLine();               // bỏ phần còn lại của dòng tuổi
+        System.out.print("Họ tên: ");
+        String name = input.nextLine();
+        System.out.println(name + " - " + age);
+    }
+}
+```
+```output
+Tuổi: 20
+Họ tên: Nguyễn Văn An
+Nguyễn Văn An - 20
+```
+
+**▸ ĐỌC TỚI HẾT**
+
+```java title="SumInput.java"
+import java.util.Scanner;
+
+public class SumInput {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        double sum = 0;
+        int count = 0;
+        while (input.hasNextDouble()) {     // còn số thì còn đọc
+            sum += input.nextDouble();
+            count++;
+        }
+        System.out.println("Có " + count + " số, tổng " + sum);
+    }
+}
+```
+
+Gõ các số, kết thúc bằng Ctrl + D (Linux, macOS) hoặc Ctrl + Z rồi Enter (Windows).
+
+**▸ CHUYỂN HƯỚNG**
+
+Không phải gõ lại dữ liệu mỗi lần thử: để dữ liệu trong tệp rồi nối vào chương trình.
+
+```bash
+java SumInput < input.txt
+java SumInput < input.txt > output.txt
+```
+
+- `<`: đọc từ tệp thay cho bàn phím.
+- `>`: ghi ra tệp thay cho màn hình.
+
+Mã chương trình không phải sửa gì.
+
+**▸ ⚠️ LƯU Ý**
+
+- Gõ chữ khi chương trình chờ số thì gặp lỗi `InputMismatchException`. Cách xử lý ở [Nhập dữ liệu an toàn](/subjects/mat2505-lap-trinh-co-ban/chuong-10-ngoai-le/4-nhap-du-lieu-an-toan).
+- `nextDouble` theo cài đặt vùng của máy: máy dùng tiếng Việt có thể đòi gõ `8,5` thay vì `8.5`. Thêm `input.useLocale(java.util.Locale.US);` để luôn dùng dấu chấm.
+- Chỉ tạo **một** `Scanner` cho `System.in`.

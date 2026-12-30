@@ -1,0 +1,111 @@
+---
+title: "4. Mảng hai chiều"
+author: "Trần Đăng Quang Minh"
+description: "Mảng hai chiều là mảng của các mảng, duyệt bằng hai vòng lặp, nhân ma trận và mảng có các hàng dài khác nhau."
+---
+
+**▸ KHAI BÁO**
+
+```java
+int[][] a = new int[2][3];              // 2 hàng, 3 cột
+int[][] b = {{1, 2, 3}, {4, 5, 6}};
+```
+
+- `a[i][j]`: hàng `i`, cột `j`.
+- `a.length`: số hàng. `a[i].length`: số cột của hàng `i`.
+
+**▸ NHÂN MA TRẬN**
+
+<Formula title="Phần tử của ma trận tích">
+
+$$
+c_{ij} = \sum_{k} a_{ik} b_{kj}
+$$
+
+</Formula>
+
+![Hàng 1 của A nhân cột 0 của B](/content/MAT2505/C5/nhan-ma-tran.svg)
+
+```java title="Matrix.java"
+public class Matrix {
+    static int[][] multiply(int[][] a, int[][] b) {
+        int m = a.length, n = b.length, p = b[0].length;
+        int[][] c = new int[m][p];
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < p; j++) {
+                for (int k = 0; k < n; k++) {
+                    c[i][j] += a[i][k] * b[k][j];
+                }
+            }
+        }
+        return c;
+    }
+
+    static void print(int[][] a) {
+        for (int[] row : a) {
+            for (int x : row) {
+                System.out.printf("%4d", x);
+            }
+            System.out.println();
+        }
+    }
+
+    public static void main(String[] args) {
+        int[][] a = {{1, 2, 3}, {4, 5, 6}};
+        int[][] b = {{1, 0}, {0, 1}, {2, 2}};
+        print(multiply(a, b));
+    }
+}
+```
+```output
+   7   8
+  16  17
+```
+
+Ba vòng lặp: hàng `i`, cột `j`, rồi cộng dồn theo `k`.
+
+**▸ CÁC HÀNG DÀI KHÁC NHAU**
+
+![Mỗi phần tử của mảng ngoài trỏ tới một mảng riêng](/content/MAT2505/C5/rang-cua.svg)
+
+```java title="Jagged.java"
+public class Jagged {
+    public static void main(String[] args) {
+        int[][] a = {{1, 2, 3}, {4, 5}};
+        System.out.println(a.length + " " + a[0].length + " " + a[1].length);
+
+        // tam giác Pascal: hàng i có i + 1 phần tử
+        int[][] c = new int[6][];
+        for (int i = 0; i < c.length; i++) {
+            c[i] = new int[i + 1];
+            c[i][0] = c[i][i] = 1;
+            for (int j = 1; j < i; j++) {
+                c[i][j] = c[i - 1][j - 1] + c[i - 1][j];
+            }
+        }
+        for (int[] row : c) {
+            for (int x : row) {
+                System.out.printf("%4d", x);
+            }
+            System.out.println();
+        }
+    }
+}
+```
+```output
+2 3 2
+   1
+   1   1
+   1   2   1
+   1   3   3   1
+   1   4   6   4   1
+   1   5  10  10   5   1
+```
+
+Trong tam giác Pascal, mỗi số bằng tổng hai số ở hàng trên: $6 = 3 + 3$.
+
+**▸ ⚠️ LƯU Ý**
+
+- `new int[6][]` mới tạo mảng ngoài, các hàng đang là `null`. Phải tạo từng hàng trước khi dùng.
+- Điều kiện vòng trong nên là `a[i].length`, không phải `a[0].length`, để đúng cả khi các hàng dài khác nhau.
+- `b = a` với ma trận chỉ chép địa chỉ. `a.clone()` cũng chỉ chép mảng ngoài, các hàng vẫn dùng chung.

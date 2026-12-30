@@ -1,0 +1,70 @@
+---
+title: "4. Nhập dữ liệu an toàn"
+author: "Trần Đăng Quang Minh"
+description: "Bắt lỗi nhập chữ thay vì số và chia cho 0, bỏ dòng nhập sai rồi hỏi lại, và cách kiểm tra trước bằng hasNextInt."
+---
+
+**▸ BÀI TOÁN**
+
+Đọc hai số nguyên rồi chia. Người dùng có thể gõ chữ, hoặc gõ số thứ hai bằng 0. Chương trình phải báo lỗi và **hỏi lại**, không được dừng.
+
+![Gặp lỗi thì quay lại bước nhập](/content/MAT2505/C10/nhap-lai.svg)
+
+**▸ CHƯƠNG TRÌNH**
+
+```java title="SafeDivide.java"
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class SafeDivide {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        boolean done = false;
+        do {
+            try {
+                System.out.print("Nhập hai số nguyên: ");
+                int a = input.nextInt();
+                int b = input.nextInt();
+                System.out.println(a + " / " + b + " = " + a / b);
+                done = true;
+            } catch (InputMismatchException e) {
+                input.nextLine();               // bỏ dòng nhập sai
+                System.out.println("Phải nhập số nguyên, nhập lại.");
+            } catch (ArithmeticException e) {
+                System.out.println("Số thứ hai phải khác 0, nhập lại.");
+            }
+        } while (!done);
+    }
+}
+```
+```output
+Nhập hai số nguyên: 10 abc
+Phải nhập số nguyên, nhập lại.
+Nhập hai số nguyên: 10 0
+Số thứ hai phải khác 0, nhập lại.
+Nhập hai số nguyên: 10 3
+10 / 3 = 3
+```
+
+- **Bước 1:** `done = false`, lặp tới khi `done = true`.
+- **Bước 2:** Gõ `10 abc`: `nextInt` thứ hai ném `InputMismatchException`, các lệnh sau trong `try` bị bỏ.
+- **Bước 3:** `input.nextLine()` bỏ phần `abc` còn trong bộ đệm.
+- **Bước 4:** Gõ `10 0`: phép chia ném `ArithmeticException`.
+- **Bước 5:** Gõ `10 3`: chạy hết `try`, `done = true`, dừng.
+
+**▸ CÁCH KHÁC: KIỂM TRA TRƯỚC**
+
+```java
+while (!input.hasNextInt()) {
+    input.nextLine();
+    System.out.print("Phải nhập số nguyên: ");
+}
+int a = input.nextInt();
+```
+
+Không cần ngoại lệ. Nhập sai là chuyện thường gặp nên cách này cũng hợp lý.
+
+**▸ ⚠️ LƯU Ý**
+
+- Quên `input.nextLine()` trong `catch` thì **lặp vô hạn**: `nextInt` gặp lại đúng chữ `abc` đó mãi.
+- Java không có `DivideByZeroException`. Chia số nguyên cho 0 là `ArithmeticException`.

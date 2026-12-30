@@ -1,0 +1,118 @@
+---
+title: "3. Đệ quy và vòng lặp"
+author: "Trần Đăng Quang Minh"
+description: "So sánh đệ quy với vòng lặp về tốc độ và bộ nhớ, dãy Fibonacci tính lại nhiều lần và khi nào nên dùng đệ quy."
+---
+
+**▸ DÃY FIBONACCI**
+
+$F_{0} = 0$, $F_{1} = 1$, $F_{n} = F_{n-1} + F_{n-2}$.
+
+Viết thẳng theo định nghĩa thì rất ngắn, nhưng chậm:
+
+![Cây lời gọi của F(5), nhiều nhánh giống hệt nhau](/content/MAT2505/C6/cay-fibonacci.svg)
+
+```java title="Fibonacci.java"
+public class Fibonacci {
+    static long calls = 0;
+
+    static long slow(int n) {
+        calls++;
+        return n < 2 ? n : slow(n - 1) + slow(n - 2);
+    }
+
+    static long fast(int n) {
+        long a = 0, b = 1;
+        for (int i = 0; i < n; i++) {
+            long c = a + b;
+            a = b;
+            b = c;
+        }
+        return a;
+    }
+
+    public static void main(String[] args) {
+        for (int n = 10; n <= 40; n += 10) {
+            calls = 0;
+            long value = slow(n);
+            System.out.println("F(" + n + ") = " + value + ", số lần gọi " + calls + ", vòng lặp " + n);
+        }
+        System.out.println("F(90) = " + fast(90));
+    }
+}
+```
+```output
+F(10) = 55, số lần gọi 177, vòng lặp 10
+F(20) = 6765, số lần gọi 21891, vòng lặp 20
+F(30) = 832040, số lần gọi 2692537, vòng lặp 30
+F(40) = 102334155, số lần gọi 331160281, vòng lặp 40
+F(90) = 2880067194370816120
+```
+
+$F_{40}$ bằng đệ quy cần 331 triệu lời gọi, bằng vòng lặp chỉ 40 bước. Lý do: `slow(38)` được tính 2 lần, `slow(37)` 3 lần, càng xuống càng nhiều.
+
+**▸ SO SÁNH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đệ quy</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Vòng lặp</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mã</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ngắn, giống định nghĩa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dài hơn</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Bộ nhớ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mỗi lời gọi một phần ngăn xếp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cố định</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tốc độ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thêm chi phí gọi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhanh</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Nguy cơ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tràn ngăn xếp, tính lặp lại</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lặp vô hạn</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ KHI NÀO DÙNG**
+
+- Dùng **đệ quy** khi dữ liệu tự nó có nhiều nhánh: cây, thư mục, tháp Hà Nội, sinh các tổ hợp, chia để trị.
+- Dùng **vòng lặp** khi chỉ có một nhánh: tổng, giai thừa, Fibonacci.
+
+**▸ SỬA FIBONACCI MÀ VẪN ĐỆ QUY**
+
+Lưu lại các giá trị đã tính trong một mảng, gặp lại thì lấy ra dùng:
+
+```java
+static long[] memo = new long[91];
+
+static long fib(int n) {
+    if (n < 2) {
+        return n;
+    }
+    if (memo[n] == 0) {
+        memo[n] = fib(n - 1) + fib(n - 2);
+    }
+    return memo[n];
+}
+```
+
+Mỗi giá trị chỉ tính một lần.
+
+**▸ ⚠️ LƯU Ý**
+
+- `F(93)` vượt quá `long`. Lớn hơn nữa thì dùng `BigInteger`.
+- Mọi đệ quy đều viết lại được bằng vòng lặp, nhưng có khi phải tự quản lý một ngăn xếp.

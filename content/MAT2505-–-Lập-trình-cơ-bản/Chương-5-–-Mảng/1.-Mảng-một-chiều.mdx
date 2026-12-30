@@ -1,0 +1,119 @@
+---
+title: "1. Mảng một chiều"
+author: "Trần Đăng Quang Minh"
+description: "Khai báo và tạo mảng, chỉ số bắt đầu từ 0, giá trị mặc định, độ dài length và lỗi chỉ số ngoài phạm vi."
+---
+
+**▸ MẢNG LÀ GÌ**
+
+**Mảng** là dãy ô nhớ liền nhau, **cùng kiểu**, chung một tên, phân biệt bằng **chỉ số**.
+
+![Biến a trỏ tới mảng năm ô, chỉ số từ 0 đến 4](/content/MAT2505/C5/mang.svg)
+
+**▸ TẠO MẢNG**
+
+<Formula title="Hai cách tạo mảng">
+
+`kiểu[] tên = new kiểu[số_phần_tử];`
+
+`kiểu[] tên = {giá_trị, giá_trị, ...};`
+
+</Formula>
+
+```java title="ArrayBasics.java"
+public class ArrayBasics {
+    public static void main(String[] args) {
+        int[] a = new int[5];              // 5 số 0
+        int[] b = {3, 1, 4, 1, 5};         // khởi gán
+        a[0] = 10;
+        a[4] = a[0] + b[2];
+        System.out.println(a[0] + " " + a[1] + " " + a[4]);
+        System.out.println("độ dài: " + b.length);
+        System.out.println("phần tử cuối: " + b[b.length - 1]);
+
+        String[] names = new String[2];
+        boolean[] flags = new boolean[2];
+        System.out.println(names[0] + " " + flags[0]);
+    }
+}
+```
+```output
+10 0 14
+độ dài: 5
+phần tử cuối: 5
+null false
+```
+
+Tạo bằng `new` thì các ô có giá trị mặc định:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kiểu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mặc định</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">số</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`boolean`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`false`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`String` và các lớp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`null`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CHỈ SỐ NGOÀI PHẠM VI**
+
+```java title="OutOfBounds.java"
+public class OutOfBounds {
+    public static void main(String[] args) {
+        int[] a = new int[5];
+        for (int i = 0; i <= a.length; i++) {     // sai: phải là i < a.length
+            a[i] = i * i;
+        }
+        System.out.println("xong");
+    }
+}
+```
+```output
+Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5
+	at OutOfBounds.main(OutOfBounds.java:5)
+```
+
+Mảng 5 phần tử có chỉ số 0 tới 4. Trình dịch không phát hiện, chỉ khi chạy mới lỗi. Điều kiện đúng là `i < a.length`.
+
+**▸ SAI KIỂU**
+
+```java title="ArrayType.java"
+public class ArrayType {
+    public static void main(String[] args) {
+        int[] a = {1, 2, 3};
+        a[0] = 6.5;
+        a[1] = "hai";
+    }
+}
+```
+```output
+ArrayType.java:4: error: incompatible types: possible lossy conversion from double to int
+        a[0] = 6.5;
+               ^
+ArrayType.java:5: error: incompatible types: String cannot be converted to int
+        a[1] = "hai";
+               ^
+2 errors
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- `length` của mảng **không** có ngoặc, `length()` của chuỗi thì có.
+- Mảng đã tạo thì **không đổi được độ dài**. Cần co giãn thì dùng `ArrayList`.
+- `int a[]` cũng đúng, nhưng nên viết `int[] a`.

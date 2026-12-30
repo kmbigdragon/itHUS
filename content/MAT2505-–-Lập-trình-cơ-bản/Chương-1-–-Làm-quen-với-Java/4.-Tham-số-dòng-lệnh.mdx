@@ -1,0 +1,89 @@
+---
+title: "4. Tham số dòng lệnh"
+author: "Trần Đăng Quang Minh"
+description: "Truyền dữ liệu cho chương trình qua mảng args, đổi chuỗi thành số, tham số có dấu cách và lỗi khi thiếu tham số."
+---
+
+**▸ TRUYỀN DỮ LIỆU KHI CHẠY**
+
+Chữ viết sau tên lớp trong lệnh chạy được đưa vào mảng `args`.
+
+```java title="UseArgument.java"
+public class UseArgument {
+    public static void main(String[] args) {
+        System.out.print("Hello ");
+        System.out.print(args[0]);
+        System.out.println(". How are you?");
+    }
+}
+```
+
+```bash
+java UseArgument VIET
+```
+
+```output
+Hello VIET. How are you?
+```
+
+Muốn một tham số có dấu cách thì đặt trong dấu nháy kép:
+
+```bash
+java UseArgument "VIET NAM"
+```
+
+```output
+Hello VIET NAM. How are you?
+```
+
+![Ba cách gọi và nội dung mảng args tương ứng](/content/MAT2505/C1/args.svg)
+
+Gọi `java UseArgument VIET NAM` thì `args[0]` là `VIET`, `args[1]` là `NAM`. Chương trình chỉ dùng `args[0]` nên in `Hello VIET. How are you?`.
+
+**▸ THIẾU THAM SỐ**
+
+```bash
+java UseArgument
+```
+
+```output
+Hello Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+	at UseArgument.main(UseArgument.java:4)
+```
+
+Mảng rỗng mà lấy `args[0]` thì chương trình dừng. Kiểm tra trước: `if (args.length == 0)`.
+
+**▸ THAM SỐ LUÔN LÀ CHUỖI**
+
+```java title="AddArgs.java"
+public class AddArgs {
+    public static void main(String[] args) {
+        System.out.println("Số tham số: " + args.length);
+        System.out.println(args[0] + args[1]);
+
+        int a = Integer.parseInt(args[0]);
+        int b = Integer.parseInt(args[1]);
+        System.out.println(a + b);
+    }
+}
+```
+
+```bash
+java AddArgs 12 30
+```
+
+```output
+Số tham số: 2
+1230
+42
+```
+
+`args[0] + args[1]` là **nối chuỗi**, được 1230. Muốn cộng số phải đổi:
+
+- `Integer.parseInt("12")` ra số nguyên 12.
+- `Double.parseDouble("2.5")` ra số thực 2.5.
+
+**▸ ⚠️ LƯU Ý**
+
+- Chỉ số bắt đầu từ 0: tham số đầu tiên là `args[0]`.
+- Đổi chuỗi không phải số, ví dụ `Integer.parseInt("12a")`, gây lỗi `NumberFormatException`.

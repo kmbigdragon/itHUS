@@ -1,0 +1,131 @@
+---
+title: "2. Câu lệnh switch"
+author: "Trần Đăng Quang Minh"
+description: "Chọn một trong nhiều trường hợp bằng switch, gộp nhiều case, quên break gây chạy tiếp và switch dạng mũi tên."
+---
+
+**▸ KHI NÀO DÙNG SWITCH**
+
+So sánh **một** giá trị với nhiều **hằng số**. Dùng được với `int`, `char`, `String`, `enum`. Không dùng được với `double`, `long`, hoặc điều kiện khoảng như `x > 5`.
+
+```java title="Season.java"
+public class Season {
+    static String season(int month) {
+        switch (month) {
+            case 1: case 2: case 3:
+                return "xuân";
+            case 4: case 5: case 6:
+                return "hè";
+            case 7: case 8: case 9:
+                return "thu";
+            default:
+                return "đông";
+        }
+    }
+
+    public static void main(String[] args) {
+        for (int m = 1; m <= 12; m += 3) {
+            System.out.println("tháng " + m + ": mùa " + season(m));
+        }
+    }
+}
+```
+```output
+tháng 1: mùa xuân
+tháng 4: mùa hè
+tháng 7: mùa thu
+tháng 10: mùa đông
+```
+
+Nhiều `case` viết liền nhau dùng chung một đoạn lệnh. `default` chạy khi không có `case` nào khớp.
+
+**▸ QUÊN BREAK**
+
+```java title="NoBreak.java"
+public class NoBreak {
+    public static void main(String[] args) {
+        int day = 2;
+        switch (day) {
+            case 1:
+                System.out.println("một");
+            case 2:
+                System.out.println("hai");
+            case 3:
+                System.out.println("ba");
+                break;
+            default:
+                System.out.println("khác");
+        }
+    }
+}
+```
+```output
+hai
+ba
+```
+
+![Có break thì ra ngay, thiếu break thì chạy xuống case sau](/content/MAT2505/C4/switch.svg)
+
+Chương trình nhảy tới `case` khớp rồi chạy **thẳng xuống**, chỉ dừng khi gặp `break` hoặc `return`.
+
+**▸ DẠNG MŨI TÊN**
+
+Từ Java 14 viết `case x ->`, không cần `break`, và `switch` trả về được giá trị.
+
+```java title="Calculator.java"
+import java.util.Scanner;
+
+public class Calculator {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        System.out.print("Nhập a phép_tính b: ");
+        double a = input.nextDouble();
+        char op = input.next().charAt(0);
+        double b = input.nextDouble();
+
+        double result = switch (op) {
+            case '+' -> a + b;
+            case '-' -> a - b;
+            case '*' -> a * b;
+            case '/' -> a / b;
+            default -> Double.NaN;
+        };
+        System.out.println(a + " " + op + " " + b + " = " + result);
+    }
+}
+```
+```output
+Nhập a phép_tính b: 7.5 * 4
+7.5 * 4.0 = 30.0
+```
+
+**▸ IF HAY SWITCH?**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`if`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`switch`</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Điều kiện</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bất kỳ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">so với hằng số</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Nhiều trường hợp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dài</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gọn</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Nên luôn có `default` để bắt giá trị lạ.
+- `switch` trên `String` so nội dung như `equals`, phân biệt hoa thường.

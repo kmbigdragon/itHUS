@@ -1,0 +1,138 @@
+---
+title: "5. Chuỗi ký tự"
+author: "Trần Đăng Quang Minh"
+description: "Kiểu String, nối chuỗi, độ dài, lấy ký tự và chuỗi con, so sánh chuỗi bằng equals, và lỗi hay gặp khi nối chuỗi với số."
+---
+
+**▸ CHUỖI**
+
+`String` là dãy ký tự, viết trong dấu nháy **kép**. Một ký tự `char` viết trong nháy **đơn**.
+
+![Vị trí các ký tự và hai cách lấy chuỗi con](/content/MAT2505/C2/chi-so-chuoi.svg)
+
+```java title="Strings.java"
+public class Strings {
+    public static void main(String[] args) {
+        String a = "Hello";
+        String b = a + " " + "Vietnam";
+        System.out.println(b);
+        System.out.println(b.length());
+        System.out.println(b.charAt(0) + " " + b.charAt(6));
+        System.out.println(b.substring(6));
+        System.out.println(b.substring(0, 5));
+        System.out.println(b.toUpperCase());
+        System.out.println(b.indexOf("Viet"));
+
+        System.out.println("1 + 2 = " + 1 + 2);
+        System.out.println("1 + 2 = " + (1 + 2));
+        System.out.println(1 + 2 + " là tổng");
+    }
+}
+```
+```output
+Hello Vietnam
+13
+H V
+Vietnam
+Hello
+HELLO VIETNAM
+6
+1 + 2 = 12
+1 + 2 = 3
+3 là tổng
+```
+
+**▸ CÁC PHƯƠNG THỨC HAY DÙNG**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Gọi</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trả về</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`s.length()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số ký tự</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`s.charAt(i)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ký tự ở vị trí `i`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`s.substring(a, b)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">từ vị trí `a` tới `b - 1`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`s.indexOf(t)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vị trí đầu tiên của `t`, không có thì −1</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`s.contains(t)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có chứa `t` không</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`s.toUpperCase()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bản viết hoa</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`s.trim()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bỏ dấu cách hai đầu</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`s.split(" ")`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mảng các từ</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`s.equals(t)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nội dung giống nhau không</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ NỐI CHUỖI VỚI SỐ**
+
+Phép `+` tính từ trái sang phải. Gặp chuỗi thì từ đó trở đi là nối:
+
+- `"1 + 2 = " + 1 + 2`: nối 1, rồi nối 2, được `1 + 2 = 12`.
+- `"1 + 2 = " + (1 + 2)`: tính trong ngoặc trước, được `1 + 2 = 3`.
+- `1 + 2 + " là tổng"`: cộng số trước, được `3 là tổng`.
+
+**▸ SO SÁNH CHUỖI**
+
+```java title="CompareStrings.java"
+import java.util.Scanner;
+
+public class CompareStrings {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        System.out.print("Mật khẩu: ");
+        String s = in.nextLine();
+        System.out.println(s == "java");
+        System.out.println(s.equals("java"));
+    }
+}
+```
+```output
+Mật khẩu: java
+false
+true
+```
+
+- `==` hỏi hai biến có **cùng một đối tượng** không.
+- `equals` hỏi **nội dung** có giống nhau không.
+
+**Luôn dùng `equals`** để so sánh chuỗi. So thứ tự từ điển: `s.compareTo(t)`, kết quả âm nếu `s` đứng trước.
+
+**▸ CHUỖI KHÔNG SỬA ĐƯỢC**
+
+`s.toUpperCase()` không đổi `s`, mà trả về chuỗi mới. Phải gán lại: `s = s.toUpperCase();`.
+
+**▸ ⚠️ LƯU Ý**
+
+- Nối `"Hello" + "Vietnam"` được `HelloVietnam`, không tự có dấu cách.
+- `charAt(s.length())` là lỗi: vị trí cuối là `length() - 1`.
+- Ký tự đặc biệt: `\n` xuống dòng, `\t` tab, `\"` dấu nháy, `\\` dấu gạch chéo ngược.

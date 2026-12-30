@@ -1,0 +1,128 @@
+---
+title: "3. Ném ngoại lệ"
+author: "Trần Đăng Quang Minh"
+description: "Tự ném ngoại lệ bằng throw, khai báo throws, tạo lớp ngoại lệ riêng và khi nào nên bắt, khi nào nên ném tiếp."
+---
+
+**▸ THROW VÀ THROWS**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`throw`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`throws`</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Vị trí</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trong thân phương thức</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ở đầu phương thức</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Nghĩa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ném một ngoại lệ **ngay**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">báo trước: phương thức **có thể** ném</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Theo sau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một đối tượng: `new ...`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tên các lớp</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ TỰ TẠO NGOẠI LỆ**
+
+- **Bước 1:** Viết lớp kế thừa `Exception` (bắt buộc xử lý) hoặc `RuntimeException` (không bắt buộc).
+- **Bước 2:** Hàm dựng gọi `super(lời_nhắn)`.
+- **Bước 3:** Gặp tình huống bất thường thì `throw new ...`.
+
+```java title="Withdraw.java"
+class NotEnoughMoneyException extends Exception {
+    NotEnoughMoneyException(double missing) {
+        super("thiếu " + missing);
+    }
+}
+
+public class Withdraw {
+    private static double balance = 100;
+
+    static void withdraw(double amount) throws NotEnoughMoneyException {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("số tiền phải dương: " + amount);
+        }
+        if (amount > balance) {
+            throw new NotEnoughMoneyException(amount - balance);
+        }
+        balance -= amount;
+        System.out.println("Đã rút " + amount + ", còn " + balance);
+    }
+
+    public static void main(String[] args) {
+        double[] amounts = {60, 70, -5};
+        for (double x : amounts) {
+            try {
+                withdraw(x);
+            } catch (NotEnoughMoneyException e) {
+                System.out.println("Không rút được: " + e.getMessage());
+            } catch (IllegalArgumentException e) {
+                System.out.println("Sai tham số: " + e.getMessage());
+            }
+        }
+        System.out.println("Chương trình vẫn chạy tiếp");
+    }
+}
+```
+```output
+Đã rút 60.0, còn 40.0
+Không rút được: thiếu 30.0
+Sai tham số: số tiền phải dương: -5.0
+Chương trình vẫn chạy tiếp
+```
+
+- Rút 60: đủ tiền.
+- Rút 70: thiếu 30, ném `NotEnoughMoneyException`. Nơi gọi bắt được và báo cho người dùng.
+- Rút −5: lỗi của người viết mã, ném `IllegalArgumentException`.
+
+Các dòng sau `throw` không chạy, nên `balance` không bị trừ.
+
+**▸ BẮT HAY NÉM TIẾP?**
+
+- Biết cách xử lý thì **bắt**: báo người dùng, thử lại, dùng giá trị khác.
+- Không biết thì khai báo `throws`, để nơi gọi quyết định.
+
+**▸ NGOẠI LỆ HAY GIÁ TRỊ ĐẶC BIỆT?**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trả về −1, `null`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ném ngoại lệ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Quên kiểm tra</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chạy tiếp với giá trị sai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chương trình báo ngay</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hợp với</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">việc bình thường, như không tìm thấy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">việc bất thường, như tham số sai</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Dùng ngoại lệ có sẵn khi hợp nghĩa: `IllegalArgumentException` (tham số sai), `IllegalStateException` (gọi sai lúc).
+- Lời nhắn nên có **giá trị gây lỗi**: `số tiền phải dương: -5.0`.
+- Không dùng ngoại lệ để thoát vòng lặp bình thường.

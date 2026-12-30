@@ -1,0 +1,121 @@
+---
+title: "2. Đọc chương trình"
+author: "Trần Đăng Quang Minh"
+description: "Hai đoạn chương trình đoán kết quả về truyền tham số, tăng giảm, chia nguyên, đệ quy, finally, break, continue và so sánh chuỗi."
+---
+
+**▸ ĐOẠN 1**
+
+Đoán kết quả trước khi xem phần dưới.
+
+```java title="Quiz1.java"
+public class Quiz1 {
+    static int f(int x) {
+        x += 10;
+        return x;
+    }
+
+    static void g(int[] a) {
+        a[0] += 10;
+    }
+
+    public static void main(String[] args) {
+        int x = 1;
+        f(x);
+        System.out.println(x);
+        x = f(x);
+        System.out.println(x);
+
+        int[] a = {1};
+        g(a);
+        System.out.println(a[0]);
+
+        int i = 3;
+        int j = i++ + ++i;
+        System.out.println(i + " " + j);
+
+        System.out.println(7 / 2 * 2.0 + " " + 7 / 2.0 * 2);
+        System.out.println('a' + 1);
+        System.out.println((char) ('a' + 1));
+        System.out.println("" + 'a' + 1);
+    }
+}
+```
+```output
+1
+11
+11
+5 8
+6.0 7.0
+98
+b
+a1
+```
+
+- `f(x)` không gán lại nên `x` vẫn là 1. `x = f(x)` thì thành 11.
+- `g(a)` sửa được mảng: 11.
+- `i++ + ++i` với `i = 3`: lấy 3, `i` thành 4, rồi tăng thành 5, lấy 5. Tổng 8, `i` là 5.
+- `7 / 2 * 2.0`: chia nguyên trước được 3, nhân 2.0 được 6.0. `7 / 2.0 * 2` là 7.0.
+- `'a' + 1` là số 98. Ép về `char` là `b`. Nối với chuỗi thì ra `a1`.
+
+**▸ ĐOẠN 2**
+
+```java title="Quiz2.java"
+public class Quiz2 {
+    static int h(int n) {
+        if (n == 0) {
+            return 0;
+        }
+        return n % 2 + h(n / 2);
+    }
+
+    static int t() {
+        try {
+            return Integer.parseInt("12x");
+        } catch (NumberFormatException e) {
+            return -1;
+        } finally {
+            System.out.print("f ");
+        }
+    }
+
+    public static void main(String[] args) {
+        System.out.println(h(13));
+        System.out.println(t());
+
+        int s = 0;
+        for (int i = 0; i < 5; i++) {
+            if (i == 1) continue;
+            if (i == 4) break;
+            s += i;
+        }
+        System.out.println(s);
+
+        String p = "ab", q = "a";
+        q += "b";
+        System.out.println((p == q) + " " + p.equals(q));
+    }
+}
+```
+```output
+3
+f -1
+5
+false true
+```
+
+- `h(13)`: 13 trong hệ hai là 1101, `h` đếm số chữ số 1, được 3.
+- `t()`: `catch` chuẩn bị trả về −1, `finally` in `f ` trước, rồi `main` mới in −1.
+- Vòng lặp: `i = 0` cộng 0, `i = 1` bỏ qua, `i = 2` cộng 2, `i = 3` cộng 3, `i = 4` dừng. Tổng 5.
+- `q` được tạo lúc chạy nên là đối tượng khác `p`: `==` sai, `equals` đúng.
+
+**▸ CÁCH LÀM DẠNG NÀY**
+
+- **Bước 1:** Kẻ bảng, mỗi biến một cột.
+- **Bước 2:** Chạy từng dòng, ghi giá trị mới.
+- **Bước 3:** Gặp lời gọi thì ghi riêng một bảng cho phương thức đó.
+- **Bước 4:** Chú ý kiểu dữ liệu ở mỗi phép tính.
+
+**▸ ⚠️ LƯU Ý**
+
+- In số thực luôn có phần lẻ: `6.0`, không phải `6`.

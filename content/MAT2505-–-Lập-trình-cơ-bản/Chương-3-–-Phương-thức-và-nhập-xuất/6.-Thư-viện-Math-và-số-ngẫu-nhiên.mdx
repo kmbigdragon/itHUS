@@ -1,0 +1,143 @@
+---
+title: "6. Thư viện Math và số ngẫu nhiên"
+author: "Trần Đăng Quang Minh"
+description: "Các phương thức của lớp Math, đổi chuỗi ra số, sinh số nguyên ngẫu nhiên trong một khoảng, viết và đọc tài liệu javadoc."
+---
+
+**▸ LỚP MATH**
+
+`Math` nằm trong gói `java.lang`, dùng ngay không cần `import`.
+
+```java title="MathDemo.java"
+public class MathDemo {
+    public static void main(String[] args) {
+        System.out.println(Math.abs(-7) + " " + Math.max(3, 9) + " " + Math.min(3, 9));
+        System.out.println(Math.pow(2, 10));
+        System.out.println(Math.sqrt(2));
+        System.out.println(Math.round(2.5) + " " + Math.floor(2.7) + " " + Math.ceil(2.1));
+        System.out.println(Math.sin(Math.PI / 2));
+        System.out.println(Math.toDegrees(Math.PI));
+        System.out.println(Integer.parseInt("123") + 1);
+        System.out.println(Double.parseDouble("2.5") * 2);
+        System.out.println(Integer.toBinaryString(35));
+    }
+}
+```
+```output
+7 9 3
+1024.0
+1.4142135623730951
+3 2.0 3.0
+1.0
+180.0
+124
+5.0
+100011
+```
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Gọi</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Math.abs(x)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giá trị tuyệt đối</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`Math.pow(a, b)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$a^{b}$, trả về `double`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Math.sqrt(x)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">căn bậc hai</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`Math.floor`, `Math.ceil`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">làm tròn xuống, lên</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Math.round(x)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số nguyên gần nhất</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`Math.sin(x)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x$ tính bằng radian</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ SỐ NGẪU NHIÊN**
+
+`Math.random()` cho số thực từ 0 tới **dưới** 1.
+
+<Formula title="Số nguyên ngẫu nhiên từ a tới b, kể cả hai đầu">
+
+`a + (int) ((b - a + 1) * Math.random())`
+
+</Formula>
+
+![Kéo dài đoạn, cắt phần lẻ, rồi dời đi](/content/MAT2505/C3/ngau-nhien.svg)
+
+Tung xúc xắc 60000 lần, mỗi mặt được khoảng 10000 lần:
+
+```java title="Dice.java"
+public class Dice {
+    /** Số nguyên ngẫu nhiên từ lo đến hi, kể cả hai đầu. */
+    static int random(int lo, int hi) {
+        return lo + (int) ((hi - lo + 1) * Math.random());
+    }
+
+    public static void main(String[] args) {
+        int[] count = new int[7];
+        for (int i = 0; i < 60000; i++) {
+            count[random(1, 6)]++;
+        }
+        for (int face = 1; face <= 6; face++) {
+            System.out.println("mặt " + face + ": " + count[face]);
+        }
+    }
+}
+```
+```output
+mặt 1: 9962
+mặt 2: 10168
+mặt 3: 9847
+mặt 4: 10176
+mặt 5: 9986
+mặt 6: 9861
+```
+
+Mỗi lần chạy số đếm một khác.
+
+**▸ VIẾT TÀI LIỆU**
+
+Phần `/** ... */` trước phương thức là chú thích tài liệu. Các thẻ hay dùng:
+
+```java
+/**
+ * Tính lũy thừa với số mũ nguyên không âm.
+ *
+ * @param x cơ số
+ * @param n số mũ, n >= 0
+ * @return x mũ n
+ */
+static double power(double x, int n)
+```
+
+Lệnh `javadoc AddNum.java` tạo ra các trang HTML. Tài liệu của thư viện chuẩn cũng được làm bằng cách này.
+
+**▸ TRA THƯ VIỆN**
+
+Tìm "Java SE API String" trên mạng, xem bảng phương thức. Đọc ba thứ: tên, tham số, giá trị trả về.
+
+**▸ ⚠️ LƯU Ý**
+
+- Lấy số từ 0 tới 100 phải nhân 101, không phải 100.
+- Phải có ngoặc quanh cả tích: `(int) Math.random() * 6` luôn bằng 0, vì ép kiểu làm trước.
+- `^` trong Java **không** phải lũy thừa. Dùng `Math.pow` hoặc nhân.

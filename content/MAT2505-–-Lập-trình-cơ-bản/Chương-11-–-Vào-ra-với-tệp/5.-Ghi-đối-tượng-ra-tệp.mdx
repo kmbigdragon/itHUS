@@ -1,0 +1,117 @@
+---
+title: "5. Ghi đối tượng ra tệp"
+author: "Trần Đăng Quang Minh"
+description: "Ghi và đọc cả đối tượng bằng ObjectOutputStream, interface Serializable, từ khóa transient và nhận biết hết tệp."
+---
+
+**▸ Ý TƯỞNG**
+
+Thay vì tự ghi từng thuộc tính, ghi **cả đối tượng** một lần. Việc đổi đối tượng thành dãy byte gọi là **tuần tự hóa**.
+
+![Ghi đối tượng thành dãy byte, đọc lại thành đối tượng mới](/content/MAT2505/C11/doi-tuong.svg)
+
+- **Bước 1:** Lớp cài đặt `Serializable`. Interface này không có phương thức nào, chỉ để đánh dấu.
+- **Bước 2:** Ghi bằng `ObjectOutputStream`, gọi `writeObject`.
+- **Bước 3:** Đọc bằng `ObjectInputStream`, gọi `readObject` rồi ép kiểu.
+
+```java title="AccountRecord.java"
+import java.io.Serializable;
+
+public class AccountRecord implements Serializable {
+    private static final long serialVersionUID = 1L;
+
+    private final int account;
+    private final String name;
+    private final double balance;
+    private transient String note = "ghi chú tạm";      // không ghi ra tệp
+
+    public AccountRecord(int account, String name, double balance) {
+        this.account = account;
+        this.name = name;
+        this.balance = balance;
+    }
+
+    @Override
+    public String toString() {
+        return account + " " + name + " " + balance + " [" + note + "]";
+    }
+}
+```
+```java title="ObjectFile.java"
+import java.io.EOFException;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+
+public class ObjectFile {
+    public static void main(String[] args) throws IOException, ClassNotFoundException {
+        AccountRecord first = new AccountRecord(100, "An", 24.98);
+        System.out.println("trước khi ghi: " + first);
+        try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream("clients.ser"))) {
+            out.writeObject(first);
+            out.writeObject(new AccountRecord(200, "Bình", -345.67));
+        }
+
+        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream("clients.ser"))) {
+            while (true) {
+                System.out.println("đọc lại: " + in.readObject());
+            }
+        } catch (EOFException e) {
+            System.out.println("hết tệp");
+        }
+    }
+}
+```
+```output
+trước khi ghi: 100 An 24.98 [ghi chú tạm]
+đọc lại: 100 An 24.98 [null]
+đọc lại: 200 Bình -345.67 [null]
+hết tệp
+```
+
+- `transient`: không ghi thuộc tính này. Đọc lại được `null`.
+- `serialVersionUID`: số hiệu phiên bản của lớp. Số trong tệp khác số trong lớp thì không đọc được.
+- Hết tệp thì `readObject` ném `EOFException`. Cách khác: ghi cả một `ArrayList`, đọc một lần là xong.
+
+**▸ VĂN BẢN HAY ĐỐI TƯỢNG?**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tệp văn bản</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tệp đối tượng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mở bằng trình soạn thảo</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đọc được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Viết mã</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tự tách, tự đổi kiểu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ngắn</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chương trình ngôn ngữ khác</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đọc được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gần như không</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đổi cấu trúc lớp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ít ảnh hưởng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tệp cũ dễ hỏng</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Thuộc tính kiểu lớp cũng phải `Serializable`, nếu không gặp `NotSerializableException`.
+- **Không** đọc tệp đối tượng lấy từ nguồn không tin cậy, vì có thể bị lợi dụng để chạy mã lạ.

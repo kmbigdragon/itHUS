@@ -1,0 +1,96 @@
+---
+title: "3. Phạm vi của biến"
+author: "Trần Đăng Quang Minh"
+description: "Biến chỉ dùng được trong khối khai báo nó, biến trùng tên ở khối khác nhau và các lỗi phạm vi thường gặp."
+---
+
+**▸ PHẠM VI LÀ GÌ**
+
+**Phạm vi** của biến là phần chương trình dùng được biến đó: từ chỗ khai báo tới dấu `}` đóng khối chứa nó.
+
+![Khối trong thấy biến của khối ngoài, ngược lại thì không](/content/MAT2505/C3/pham-vi.svg)
+
+```java title="BlockVariable.java"
+public class BlockVariable {
+    public static void main(String[] args) {
+        int outer = 1;
+        {
+            int inner = 2;
+            System.out.println("trong khối: inner = " + inner + ", outer = " + outer);
+        }
+        int inner = 3;      // biến khác, khối trên đã hết
+        System.out.println("ngoài khối: inner = " + inner + ", outer = " + outer);
+    }
+}
+```
+```output
+trong khối: inner = 2, outer = 1
+ngoài khối: inner = 3, outer = 1
+```
+
+**▸ HAI LỖI THƯỜNG GẶP**
+
+```java title="Scope.java"
+public class Scope {
+    public static void main(String[] args) {
+        int x = 2;
+        if (x > 1) {
+            int x = 3;
+            int y = 100;
+        }
+        System.out.println(y);
+    }
+}
+```
+```output
+Scope.java:5: error: variable x is already defined in method main(String[])
+            int x = 3;
+                ^
+Scope.java:8: error: cannot find symbol
+        System.out.println(y);
+                           ^
+  symbol:   variable y
+  location: class Scope
+2 errors
+```
+
+- **Khai báo trùng**: khối ngoài đã có `x` và còn hiệu lực, không khai báo lại được.
+- **Dùng ngoài phạm vi**: `y` hết hiệu lực khi khối `if` đóng lại.
+
+Cách sửa: khai báo `int y = 0;` **trước** khối `if`.
+
+**▸ CÁC LOẠI PHẠM VI**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khai báo ở</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dùng được trong</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">một khối `{ }`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khối đó, từ chỗ khai báo</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">phần đầu của `for`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vòng `for` đó</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">tham số</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cả phương thức</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">trong lớp, ngoài phương thức</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cả lớp</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Khai báo biến ở phạm vi **nhỏ nhất** có thể, gần chỗ dùng. Dễ đọc và ít nhầm.
+- Biến ở hai phương thức khác nhau có thể trùng tên, chúng không liên quan gì tới nhau.

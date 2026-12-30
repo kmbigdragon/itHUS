@@ -1,0 +1,101 @@
+---
+title: "1. Lớp và đối tượng"
+author: "Trần Đăng Quang Minh"
+description: "Lớp gom dữ liệu và phương thức, đối tượng tạo từ lớp bằng new, thuộc tính, hàm dựng, từ khóa this và ví dụ lớp Student."
+---
+
+**▸ VÌ SAO CẦN LỚP**
+
+Muốn quản lý sinh viên bằng mảng thì cần hai mảng `names`, `scores`, luôn phải giữ khớp nhau. Lớp gom các dữ liệu của **một** sinh viên vào **một** chỗ, kèm các việc làm được với dữ liệu đó.
+
+- **Lớp**: kiểu dữ liệu tự định nghĩa.
+- **Đối tượng**: một giá trị cụ thể của kiểu đó.
+
+![Một lớp, hai đối tượng với dữ liệu riêng](/content/MAT2505/C7/lop-doi-tuong.svg)
+
+**▸ VÍ DỤ**
+
+```java title="Student.java"
+public class Student {
+    // thuộc tính
+    String name;
+    double score;
+
+    // hàm dựng
+    Student(String name, double score) {
+        this.name = name;
+        this.score = score;
+    }
+
+    // phương thức
+    boolean isPassed() {
+        return score >= 4;
+    }
+
+    void print() {
+        System.out.println(name + ": " + score + (isPassed() ? ", qua môn" : ", học lại"));
+    }
+}
+```
+```java title="StudentTest.java"
+public class StudentTest {
+    public static void main(String[] args) {
+        Student a = new Student("An", 8.5);
+        Student b = new Student("Bình", 3);
+        a.print();
+        b.print();
+        b.score = 6;
+        b.print();
+    }
+}
+```
+```output
+An: 8.5, qua môn
+Bình: 3.0, học lại
+Bình: 6.0, qua môn
+```
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phần</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trong ví dụ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Vai trò</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thuộc tính</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`name`, `score`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dữ liệu của từng đối tượng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hàm dựng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Student(...)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chạy khi tạo đối tượng, gán giá trị ban đầu</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phương thức</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`isPassed()`, `print()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">việc đối tượng làm được</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ TẠO VÀ DÙNG**
+
+- **Bước 1:** `Student a` khai báo biến.
+- **Bước 2:** `new Student("An", 8.5)` cấp bộ nhớ và chạy hàm dựng.
+- **Bước 3:** `a.print()` gọi phương thức trên đối tượng `a`.
+
+**▸ TỪ KHÓA THIS**
+
+`this` là đối tượng đang chạy phương thức. Trong hàm dựng, `this.name` là thuộc tính, `name` là tham số. Viết `name = name;` thì chỉ gán tham số cho chính nó.
+
+**▸ ⚠️ LƯU Ý**
+
+- Hàm dựng trùng tên lớp và **không** có kiểu trả về. Viết `void Student(...)` thì thành phương thức thường.
+- Đã viết hàm dựng có tham số thì `new Student()` không còn dùng được, trừ khi viết thêm.
+- Phần này học sâu hơn ở môn [Lập trình hướng đối tượng](/subjects/mat1202-lap-trinh-huong-doi-tuong).

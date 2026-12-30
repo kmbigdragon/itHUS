@@ -1,0 +1,170 @@
+---
+title: "2. Khái niệm interface"
+author: "Trần Đăng Quang Minh"
+description: "Interface quy định lớp phải có những phương thức nào, cài đặt bằng implements, phương thức default và viết mã chung cho nhiều loại hình."
+---
+
+**▸ INTERFACE LÀ GÌ**
+
+**Interface** nói lớp **làm được gì**, không nói **làm thế nào**. Lớp cài đặt phải viết đủ các phương thức đó.
+
+```java title="Shape.java"
+public interface Shape {
+    double getArea();
+
+    double getPerimeter();
+
+    /** Âm nếu nhỏ hơn, 0 nếu bằng, dương nếu lớn hơn (so theo diện tích). */
+    default int compareArea(Shape other) {
+        return Double.compare(getArea(), other.getArea());
+    }
+}
+```
+
+![Rectangle và Circle cùng cài đặt Shape](/content/MAT2505/C8/interface.svg)
+
+**▸ CÀI ĐẶT**
+
+```java title="Rectangle.java"
+public class Rectangle implements Shape {
+    private final double width, height;
+
+    public Rectangle(double width, double height) {
+        this.width = width;
+        this.height = height;
+    }
+
+    @Override
+    public double getArea() {
+        return width * height;
+    }
+
+    @Override
+    public double getPerimeter() {
+        return 2 * (width + height);
+    }
+}
+```
+```java title="Circle.java"
+public class Circle implements Shape {
+    private final double radius;
+
+    public Circle(double radius) {
+        this.radius = radius;
+    }
+
+    @Override
+    public double getArea() {
+        return Math.PI * radius * radius;
+    }
+
+    @Override
+    public double getPerimeter() {
+        return 2 * Math.PI * radius;
+    }
+
+    /** Hình vuông nhỏ nhất chứa hình tròn. */
+    public Rectangle boundingSquare() {
+        return new Rectangle(2 * radius, 2 * radius);
+    }
+}
+```
+
+`@Override` nhờ trình dịch kiểm tra đúng là đang viết lại phương thức có sẵn. Gõ sai tên thì báo lỗi ngay.
+
+**▸ DÙNG**
+
+```java title="ShapeTest.java"
+public class ShapeTest {
+    static double totalArea(Shape[] shapes) {
+        double sum = 0;
+        for (Shape s : shapes) {
+            sum += s.getArea();
+        }
+        return sum;
+    }
+
+    public static void main(String[] args) {
+        Circle c = new Circle(1);
+        Shape[] shapes = {new Rectangle(2, 3), c, c.boundingSquare()};
+        for (Shape s : shapes) {
+            System.out.printf("%-10s diện tích %.3f, chu vi %.3f%n",
+                    s.getClass().getSimpleName(), s.getArea(), s.getPerimeter());
+        }
+        System.out.printf("Tổng diện tích %.3f%n", totalArea(shapes));
+        System.out.println(shapes[0].compareArea(shapes[1]) > 0);
+    }
+}
+```
+```output
+Rectangle  diện tích 6.000, chu vi 10.000
+Circle     diện tích 3.142, chu vi 6.283
+Rectangle  diện tích 4.000, chu vi 8.000
+Tổng diện tích 13.142
+true
+```
+
+- `Shape[]` chứa được mọi loại hình.
+- `totalArea` không cần biết từng hình là gì. Thêm lớp `Triangle` thì phương thức này **không phải sửa**.
+- Hình tròn bán kính 1 có diện tích 3.142, hình vuông ngoại tiếp có diện tích 4.
+
+**▸ THIẾU PHƯƠNG THỨC**
+
+```java title="HalfShape.java"
+interface Shape2 {
+    double getArea();
+
+    double getPerimeter();
+}
+
+class Triangle implements Shape2 {
+    public double getArea() {
+        return 0.5;
+    }
+}
+```
+```output
+HalfShape.java:7: error: Triangle is not abstract and does not override abstract method getPerimeter() in Shape2
+class Triangle implements Shape2 {
+^
+1 error
+```
+
+**▸ TRONG INTERFACE CÓ GÌ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thành phần</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ghi chú</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phương thức không có thân</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tự hiểu là `public abstract`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Phương thức `default`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có thân, lớp cài đặt dùng luôn hoặc viết lại</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phương thức `static`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gọi bằng tên interface: `Shape.tên()`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hằng số</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tự hiểu là `public static final`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Một lớp cài đặt được **nhiều** interface: `class A implements B, C`.
+
+**▸ ⚠️ LƯU Ý**
+
+- Không tạo được đối tượng từ interface: `new Shape()` là lỗi.
+- Khi cài đặt phải viết `public`. Bỏ đi là lỗi, vì phương thức của interface là `public`.
+- Interface nên nhỏ và ít đổi. Thêm một phương thức không có thân thì mọi lớp cài đặt đều phải sửa.

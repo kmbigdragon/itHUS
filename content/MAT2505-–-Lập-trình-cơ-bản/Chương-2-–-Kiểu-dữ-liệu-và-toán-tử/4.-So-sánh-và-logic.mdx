@@ -1,0 +1,155 @@
+---
+title: "4. So sánh và logic"
+author: "Trần Đăng Quang Minh"
+description: "Toán tử so sánh, phép và, hoặc, phủ định, cách tính ngắn mạch, luật De Morgan và bài kiểm tra năm nhuận."
+---
+
+**▸ SO SÁNH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Toán tử</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`==`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bằng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`!=`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khác</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`<` `<=`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhỏ hơn, nhỏ hơn hoặc bằng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`>` `>=`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lớn hơn, lớn hơn hoặc bằng</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Kết quả là `boolean`: `true` hoặc `false`.
+
+**▸ PHÉP LOGIC**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`a`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`b`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`a && b`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`a || b`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`!a`</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">true</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">true</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">true</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">true</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">false</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">true</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">false</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">false</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">true</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">false</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">false</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">true</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">false</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">true</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">true</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">false</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">false</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">false</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">false</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">true</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+```java title="Logic.java"
+public class Logic {
+    public static void main(String[] args) {
+        int age = 20;
+        boolean hasTicket = false;
+        System.out.println(age >= 18);
+        System.out.println(age >= 18 && hasTicket);
+        System.out.println(age >= 18 || hasTicket);
+        System.out.println(!hasTicket);
+
+        int n = 0;
+        // vế trái sai nên vế phải không được tính, không bị chia cho 0
+        System.out.println(n != 0 && 10 / n > 1);
+    }
+}
+```
+```output
+true
+false
+true
+true
+false
+```
+
+**▸ TÍNH NGẮN MẠCH**
+
+- `a && b`: `a` sai thì **không tính** `b`.
+- `a || b`: `a` đúng thì **không tính** `b`.
+
+Nhờ vậy `n != 0 && 10 / n > 1` không bao giờ chia cho 0. Đổi thứ tự hai vế thì lỗi.
+
+**▸ LUẬT DE MORGAN**
+
+<Formula title="Phủ định của và, hoặc">
+
+`!(a && b)` là `!a || !b`
+
+`!(a || b)` là `!a && !b`
+
+</Formula>
+
+Phủ định của "từ 1 đến 10", `n >= 1 && n <= 10`, là `n < 1 || n > 10`.
+
+**▸ VÍ DỤ: NĂM NHUẬN**
+
+Năm nhuận chia hết cho 4 nhưng không chia hết cho 100, hoặc chia hết cho 400.
+
+```java title="LeapYear.java"
+public class LeapYear {
+    public static void main(String[] args) {
+        int[] years = {1900, 2000, 2023, 2024};
+        for (int y : years) {
+            boolean leap = (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;
+            System.out.println(y + ": " + leap);
+        }
+    }
+}
+```
+```output
+1900: false
+2000: true
+2023: false
+2024: true
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Không viết `1 <= n <= 10`. Phải viết `1 <= n && n <= 10`.
+- Đừng nhầm `=` (gán) với `==` (so sánh).
+- `if (ok == true)` viết gọn là `if (ok)`.

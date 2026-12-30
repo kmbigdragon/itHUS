@@ -1,0 +1,96 @@
+---
+title: "6. Vòng lặp lồng nhau"
+author: "Trần Đăng Quang Minh"
+description: "Vòng lặp trong vòng lặp, in tam giác và bảng nhân, đếm số lần chạy, kiểm tra số nguyên tố và đếm số nguyên tố ba chữ số."
+---
+
+**▸ CÁCH CHẠY**
+
+Với mỗi bước của vòng ngoài, vòng trong chạy **trọn vẹn** từ đầu tới cuối.
+
+![Vòng ngoài chọn hàng, vòng trong in các ô của hàng](/content/MAT2505/C4/long-nhau.svg)
+
+```java title="Nested.java"
+public class Nested {
+    public static void main(String[] args) {
+        for (int i = 1; i <= 4; i++) {
+            for (int j = 1; j <= i; j++) {
+                System.out.print("* ");
+            }
+            System.out.println();
+        }
+
+        for (int i = 1; i <= 4; i++) {
+            for (int j = 1; j <= 5; j++) {
+                System.out.printf("%4d", i * j);
+            }
+            System.out.println();
+        }
+    }
+}
+```
+```output
+* 
+* * 
+* * * 
+* * * * 
+   1   2   3   4   5
+   2   4   6   8  10
+   3   6   9  12  15
+   4   8  12  16  20
+```
+
+**▸ CÁCH NGHĨ**
+
+- **Vòng ngoài**: hàng thứ `i`.
+- **Vòng trong**: trong hàng `i` có bao nhiêu ô, mỗi ô in gì.
+- Sau vòng trong: xuống dòng.
+
+Bảng nhân $4 \times 5$ chạy lệnh trong cùng $4 \times 5 = 20$ lần.
+
+**▸ VÍ DỤ: SỐ NGUYÊN TỐ**
+
+$n$ là số nguyên tố nếu không chia hết cho số nào từ 2 tới $\sqrt{n}$. Vì nếu $n = a \cdot b$ thì số nhỏ hơn trong hai số không quá $\sqrt{n}$.
+
+```java title="Primes.java"
+public class Primes {
+    static boolean isPrime(int n) {
+        if (n < 2) {
+            return false;
+        }
+        for (int d = 2; d * d <= n; d++) {
+            if (n % d == 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        int count = 0;
+        for (int n = 100; n <= 999; n++) {
+            if (isPrime(n)) {
+                count++;
+                if (count <= 10) {
+                    System.out.print(n + " ");
+                }
+            }
+        }
+        System.out.println("...");
+        System.out.println("Có " + count + " số nguyên tố ba chữ số");
+    }
+}
+```
+```output
+101 103 107 109 113 127 131 137 139 149 ...
+Có 143 số nguyên tố ba chữ số
+```
+
+- Điều kiện `d * d <= n` thay cho `d <= Math.sqrt(n)`, không phải tính căn.
+- Tách `isPrime` thành phương thức riêng thì `main` chỉ còn một vòng lặp, dễ đọc hơn hai vòng lồng nhau.
+
+**▸ ⚠️ LƯU Ý**
+
+- Hai vòng phải dùng hai biến khác nhau. Viết nhầm `i++` ở vòng trong thì lặp vô hạn.
+- Ba vòng lồng nhau, mỗi vòng 1000 lần là một tỷ lần chạy.
+- 1 không phải số nguyên tố, 2 là số nguyên tố chẵn duy nhất.

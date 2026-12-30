@@ -1,0 +1,115 @@
+---
+title: "2. Các ví dụ đệ quy"
+author: "Trần Đăng Quang Minh"
+description: "Ước chung lớn nhất, đổi sang hệ hai, tổng chữ số, chuỗi đối xứng và tháp Hà Nội giải bằng đệ quy, có bước chạy cụ thể."
+---
+
+**▸ BỐN VÍ DỤ NGẮN**
+
+```java title="Examples.java"
+public class Examples {
+    static int gcd(int p, int q) {
+        System.out.println("  gcd(" + p + ", " + q + ")");
+        return q == 0 ? p : gcd(q, p % q);
+    }
+
+    static String toBinary(int n) {
+        return n < 2 ? "" + n : toBinary(n / 2) + n % 2;
+    }
+
+    static int sumDigits(int n) {
+        return n < 10 ? n : n % 10 + sumDigits(n / 10);
+    }
+
+    static boolean isPalindrome(String s) {
+        return s.length() < 2 || s.charAt(0) == s.charAt(s.length() - 1)
+                && isPalindrome(s.substring(1, s.length() - 1));
+    }
+
+    public static void main(String[] args) {
+        System.out.println(gcd(1440, 408));
+        System.out.println(toBinary(35));
+        System.out.println(sumDigits(9875));
+        System.out.println(isPalindrome("racecar") + " " + isPalindrome("java"));
+    }
+}
+```
+```output
+  gcd(1440, 408)
+  gcd(408, 216)
+  gcd(216, 192)
+  gcd(192, 24)
+  gcd(24, 0)
+24
+100011
+29
+true false
+```
+
+**Ước chung lớn nhất** (thuật toán Euclid):
+
+<Formula title="Ước chung lớn nhất">
+
+$$
+\gcd(p, q) = \begin{cases} p & q = 0 \\ \gcd(q, p \bmod q) & q > 0 \end{cases}
+$$
+
+</Formula>
+
+Không cần $p > q$: nếu $p < q$ thì lời gọi đầu tiên tự đổi chỗ hai số.
+
+**Đổi sang hệ hai:**
+
+![Chia 2 liên tiếp, lấy các số dư theo thứ tự ngược](/content/MAT2505/C6/nhi-phan.svg)
+
+Số dư tìm được **trước** lại đứng **sau**. Vì vậy viết `toBinary(n / 2) + n % 2`: phần đầu giải trước, chữ số cuối nối vào sau.
+
+**Tổng chữ số:** chữ số cuối cộng tổng các chữ số còn lại.
+
+**Chuỗi đối xứng:** hai đầu giống nhau và phần giữa cũng đối xứng.
+
+**▸ THÁP HÀ NỘI**
+
+Chuyển $n$ đĩa từ cọc A sang cọc C, mỗi lần một đĩa, đĩa to không đè lên đĩa nhỏ.
+
+- **Bước 1:** Chuyển $n - 1$ đĩa trên sang cọc trung gian.
+- **Bước 2:** Chuyển đĩa to nhất sang cọc đích.
+- **Bước 3:** Chuyển $n - 1$ đĩa từ cọc trung gian sang cọc đích.
+
+```java title="Hanoi.java"
+public class Hanoi {
+    static int moves = 0;
+
+    /** Chuyển n đĩa từ cọc from sang cọc to, dùng cọc temp làm trung gian. */
+    static void move(int n, char from, char to, char temp) {
+        if (n == 0) {
+            return;
+        }
+        move(n - 1, from, temp, to);
+        System.out.println(++moves + ". đĩa " + n + ": " + from + " -> " + to);
+        move(n - 1, temp, to, from);
+    }
+
+    public static void main(String[] args) {
+        move(3, 'A', 'C', 'B');
+    }
+}
+```
+```output
+1. đĩa 1: A -> C
+2. đĩa 2: A -> B
+3. đĩa 1: C -> B
+4. đĩa 3: A -> C
+5. đĩa 1: B -> A
+6. đĩa 2: B -> C
+7. đĩa 1: A -> C
+```
+
+![Vị trí các đĩa sau từng bước](/content/MAT2505/C6/hanoi.svg)
+
+Số bước $T(n) = 2T(n - 1) + 1 = 2^{n} - 1$. 64 đĩa cần khoảng $1.8 \times 10^{19}$ bước.
+
+**▸ ⚠️ LƯU Ý**
+
+- Thứ tự lời gọi và lệnh in quyết định kết quả. Đổi `n % 2 + toBinary(n / 2)` thì được số viết ngược.
+- `toBinary` và `sumDigits` ở trên chỉ đúng với số không âm.

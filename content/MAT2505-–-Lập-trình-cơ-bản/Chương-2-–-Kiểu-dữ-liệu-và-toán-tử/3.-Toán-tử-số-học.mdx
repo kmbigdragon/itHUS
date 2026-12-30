@@ -1,0 +1,181 @@
+---
+title: "3. Toán tử số học"
+author: "Trần Đăng Quang Minh"
+description: "Phép cộng trừ nhân chia, chia nguyên và lấy dư, thứ tự ưu tiên, tăng giảm một đơn vị, gán gộp và bài đổi giây ra giờ phút giây."
+---
+
+**▸ CÁC PHÉP TÍNH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Toán tử</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩa</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`+` `-` `*`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cộng, trừ, nhân</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`3 * 4` là 12</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`/`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chia</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`17 / 5` là 3, `17 / 5.0` là 3.4</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`%`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lấy dư</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`17 % 5` là 2</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+```java title="Arithmetic.java"
+public class Arithmetic {
+    public static void main(String[] args) {
+        System.out.println(17 / 5);        // chia nguyên
+        System.out.println(17 % 5);        // số dư
+        System.out.println(-17 / 5);       // cắt về phía 0
+        System.out.println(-17 % 5);       // dấu theo số bị chia
+        System.out.println(17 / 5.0);      // chia thực
+        System.out.println((double) 17 / 5);
+        System.out.println((int) 3.99);    // cắt phần lẻ
+        System.out.println(2 + 3 * 4);
+        System.out.println((2 + 3) * 4);
+    }
+}
+```
+```output
+3
+2
+-3
+-2
+3.4
+3.4
+3
+14
+20
+```
+
+**Hai số nguyên chia nhau cho số nguyên.** Muốn có phần lẻ thì một trong hai phải là số thực: `17 / 5.0` hoặc `(double) 17 / 5`.
+
+**▸ VÍ DỤ: ĐỔI GIÂY**
+
+![Chia lấy số lần đầy, lấy dư để tính tiếp](/content/MAT2505/C2/doi-giay.svg)
+
+```java title="TimeConvert.java"
+public class TimeConvert {
+    public static void main(String[] args) {
+        int total = 7385;
+        int hours = total / 3600;
+        int minutes = total % 3600 / 60;
+        int seconds = total % 60;
+        System.out.println(hours + " giờ " + minutes + " phút " + seconds + " giây");
+    }
+}
+```
+```output
+2 giờ 3 phút 5 giây
+```
+
+- `total % 3600` là số giây còn lại sau khi bỏ các giờ đầy: 185.
+- Chia tiếp cho 60 được 3 phút, dư 5 giây.
+
+**▸ TĂNG, GIẢM MỘT ĐƠN VỊ**
+
+```java title="Counter.java"
+public class Counter {
+    public static void main(String[] args) {
+        int counter = 5;
+        int x = counter++;     // lấy 5 rồi mới tăng
+        System.out.println("x = " + x + ", counter = " + counter);
+
+        int y = ++counter;     // tăng trước rồi lấy
+        System.out.println("y = " + y + ", counter = " + counter);
+
+        int a = 3, b = 4;
+        a *= b + 1;            // a = a * (b + 1)
+        System.out.println("a = " + a);
+    }
+}
+```
+```output
+x = 5, counter = 6
+y = 7, counter = 7
+a = 15
+```
+
+- `x = counter++`: lấy giá trị cũ, rồi tăng.
+- `y = ++counter`: tăng trước, rồi lấy giá trị mới.
+
+Đứng một mình thì `i++` và `++i` như nhau.
+
+**▸ GÁN GỘP**
+
+<Formula title="Gán gộp">
+
+`a op= b` nghĩa là `a = a op (b)`
+
+</Formula>
+
+`a *= b + 1` là `a = a * (b + 1)`, **có** dấu ngoặc. Với `a = 3`, `b = 4` được 15, không phải 13.
+
+**▸ THỨ TỰ ƯU TIÊN**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ưu tiên</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Toán tử</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`++` `--` `!` ép kiểu</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`*` `/` `%`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`+` `-`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`<` `<=` `>` `>=`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`==` `!=`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`&&`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`||`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`=` `+=` `*=` …</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Không chắc thì thêm ngoặc.
+
+**▸ ⚠️ LƯU Ý**
+
+- `1 / 2` bằng 0. Công thức `1 / 2 * a * b` luôn ra 0, phải viết `0.5 * a * b`.
+- `%` của số âm mang dấu của số bị chia: `-17 % 5` là −2. Kiểm tra số lẻ nên viết `n % 2 != 0`, không viết `n % 2 == 1`.
+- Không viết `i++` hai lần trong một biểu thức, rất khó đọc.

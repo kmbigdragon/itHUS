@@ -1,0 +1,113 @@
+---
+title: "1. Phương thức"
+author: "Trần Đăng Quang Minh"
+description: "Vì sao cần phương thức, cách khai báo và gọi phương thức static không trả về giá trị, thứ tự chạy khi gọi và truyền tham số."
+---
+
+**▸ VÌ SAO CẦN PHƯƠNG THỨC**
+
+**Phương thức** là một nhóm lệnh có tên.
+
+- **Không viết lặp**: viết một lần, gọi nhiều lần.
+- **Dễ đọc**: tên phương thức nói nó làm gì.
+- **Dễ sửa**: sai một chỗ thì sửa một chỗ.
+- **Chia nhỏ bài toán**: mỗi phương thức lo một việc.
+
+**▸ KHAI BÁO VÀ GỌI**
+
+<Formula title="Phương thức không trả về giá trị">
+
+`static void tên(kiểu1 tham_số1, kiểu2 tham_số2) { các lệnh }`
+
+</Formula>
+
+```java title="NewLine.java"
+public class NewLine {
+    // in một dòng trống
+    static void newLine() {
+        System.out.println();
+    }
+
+    // in ba dòng trống bằng cách gọi newLine
+    static void threeLines() {
+        newLine();
+        newLine();
+        newLine();
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Dòng đầu");
+        threeLines();
+        System.out.println("Dòng cuối");
+    }
+}
+```
+```output
+Dòng đầu
+
+
+
+Dòng cuối
+```
+
+Một phương thức có thể gọi phương thức khác: `threeLines` gọi `newLine` ba lần.
+
+**▸ THAM SỐ**
+
+![Mỗi lời gọi đưa một giá trị khác vào tham số x](/content/MAT2505/C3/goi-ham.svg)
+
+```java title="Square.java"
+public class Square {
+    static void printSquare(int x) {
+        System.out.println(x * x);
+    }
+
+    public static void main(String[] args) {
+        int value = 2;
+        printSquare(value);
+        printSquare(3);
+        printSquare(value * 2);
+    }
+}
+```
+```output
+4
+9
+16
+```
+
+- **Tham số**: biến khai báo trong phương thức, `int x`.
+- **Đối số**: giá trị đưa vào lúc gọi: `value`, `3`, `value * 2`.
+
+**▸ ĐÚNG KIỂU**
+
+```java title="Square2.java"
+public class Square2 {
+    static void printSquare(int x) {
+        System.out.println(x * x);
+    }
+
+    public static void main(String[] args) {
+        printSquare("hello");
+        printSquare(3.2);
+    }
+}
+```
+```output
+Square2.java:7: error: incompatible types: String cannot be converted to int
+        printSquare("hello");
+                    ^
+Square2.java:8: error: incompatible types: possible lossy conversion from double to int
+        printSquare(3.2);
+                    ^
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+2 errors
+```
+
+Chuỗi không thành số nguyên được. `3.2` muốn vào `int` phải ép kiểu. Ngược lại, đưa `int` vào tham số `double` thì được.
+
+**▸ ⚠️ LƯU Ý**
+
+- Có `static` thì gọi được thẳng từ `main`. Không có `static` thì cần đối tượng, học ở chương 7.
+- Thứ tự viết các phương thức trong lớp không quan trọng. Chương trình luôn bắt đầu từ `main`.
+- Không khai báo phương thức bên trong phương thức khác.
