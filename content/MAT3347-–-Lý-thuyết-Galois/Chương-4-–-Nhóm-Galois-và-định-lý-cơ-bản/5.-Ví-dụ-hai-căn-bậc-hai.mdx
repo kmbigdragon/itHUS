@@ -1,0 +1,118 @@
+---
+title: "5. Ví dụ hai căn bậc hai"
+author: "Trần Đăng Quang Minh"
+description: "Tìm nhóm Galois và mọi trường con của trường sinh bởi căn hai và căn ba, kèm sơ đồ trường và nhóm."
+---
+
+**▸ BƯỚC 1: TRƯỜNG VÀ BẬC**
+
+$K = \mathbb{Q}(\sqrt{2}, \sqrt{3})$ là trường phân rã của $(x^{2} - 2)(x^{2} - 3)$, $[K : \mathbb{Q}] = 4$, cơ sở $1, \sqrt{2}, \sqrt{3}, \sqrt{6}$.
+
+**▸ BƯỚC 2: NHÓM GALOIS**
+
+$\sqrt{2}$ đi tới $\pm\sqrt{2}$, $\sqrt{3}$ đi tới $\pm\sqrt{3}$. Có $2 \cdot 2 = 4$ khả năng, bằng bậc, nên đều hợp lệ.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\sqrt{2}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\sqrt{3}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\sqrt{6}$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sqrt{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sqrt{3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sqrt{6}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sigma$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-\sqrt{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sqrt{3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-\sqrt{6}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\tau$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sqrt{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-\sqrt{3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-\sqrt{6}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sigma\tau$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-\sqrt{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-\sqrt{3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sqrt{6}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Mọi phần tử khác $1$ có cấp 2, nên $G \cong C_{2} \times C_{2} = V_{4}$.
+
+**▸ BƯỚC 3 VÀ 4: NHÓM CON VÀ TRƯỜNG BẤT ĐỘNG**
+
+Nhìn cột nào giữ nguyên dấu:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhóm con</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đứng yên</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trường</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bậc trên $\mathbb{Q}$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{1\}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tất cả</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$K$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{1, \tau\}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sqrt{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\sqrt{2})$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{1, \sigma\}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sqrt{3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\sqrt{3})$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{1, \sigma\tau\}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sqrt{6}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\sqrt{6})$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$G$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không có căn nào</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BƯỚC 5: SƠ ĐỒ**
+
+![Ô ở cùng vị trí trong hai sơ đồ ứng với nhau](/content/MAT3347/C4/dan-hai-can.svg)
+
+$G$ giao hoán nên cả ba trường con ở giữa đều Galois trên $\mathbb{Q}$.
+
+**▸ MỞ RỘNG RA NHIỀU CĂN**
+
+$p_{1}, \dots, p_{n}$ là các số nguyên tố khác nhau thì $[\mathbb{Q}(\sqrt{p_{1}}, \dots, \sqrt{p_{n}}) : \mathbb{Q}] = 2^{n}$, nhóm $C_{2}^{n}$. Với $n = 3$ có 7 trường con bậc 2: $\sqrt{2}, \sqrt{3}, \sqrt{5}, \sqrt{6}, \sqrt{10}, \sqrt{15}, \sqrt{30}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Hay bị quên trường $\mathbb{Q}(\sqrt{6})$. Đếm nhóm con thì không sót.
+- $\sqrt{2} + \sqrt{3}$ **không** đứng yên dưới phần tử nào khác $1$, nên nó sinh ra cả $K$.

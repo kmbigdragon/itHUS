@@ -1,0 +1,70 @@
+---
+title: "3. Mở rộng chuẩn tắc"
+author: "Trần Đăng Quang Minh"
+description: "Có một nghiệm thì có đủ nghiệm, chuẩn tắc tương đương với trường phân rã, ví dụ và bao đóng chuẩn tắc."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+Mở rộng đại số $E/F$ là **chuẩn tắc** nếu: mọi đa thức bất khả quy trong $F[x]$ có **một** nghiệm trong $E$ thì có **mọi** nghiệm trong $E$.
+
+![ℚ(√2) chuẩn tắc, ℚ(∛2) thì không](/content/MAT3347/C3/chuan-tac.svg)
+
+<Formula title="Định lý">
+
+Mở rộng hữu hạn $E/F$ chuẩn tắc khi và chỉ khi $E$ là trường phân rã của một đa thức trong $F[x]$.
+
+</Formula>
+
+**Ý chứng minh chiều ngược.** $E$ là trường phân rã của $f$, $p$ bất khả quy có nghiệm $\alpha \in E$, $\beta$ là nghiệm khác. $E = E(\alpha)$ và $E(\beta)$ là trường phân rã của $f$ trên $F(\alpha)$ và $F(\beta)$. Hai trường này đẳng cấu, nên $[E(\alpha) : F] = [E(\beta) : F]$, suy ra $E(\beta) = E$, tức $\beta \in E$.
+
+**▸ VÍ DỤ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mở rộng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chuẩn tắc?</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Vì sao</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\sqrt{2})$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trường phân rã của $x^{2} - 2$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\sqrt[3]{2})$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thiếu $\omega\sqrt[3]{2}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\sqrt[3]{2}, \omega)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trường phân rã của $x^{3} - 2$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">mọi mở rộng bậc 2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có một nghiệm của đa thức bậc 2 thì có nghiệm kia</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ KHÔNG BẮC CẦU**
+
+$\mathbb{Q} \subset \mathbb{Q}(\sqrt{2}) \subset \mathbb{Q}(\sqrt[4]{2})$. Mỗi bước có bậc 2 nên chuẩn tắc. Nhưng $\mathbb{Q}(\sqrt[4]{2})/\mathbb{Q}$ **không** chuẩn tắc, vì thiếu $i\sqrt[4]{2}$.
+
+Đi từ trên xuống thì được: $K/F$ chuẩn tắc, $F \subseteq L \subseteq K$ thì $K/L$ chuẩn tắc. Còn $L/F$ thì chưa chắc.
+
+**▸ BAO ĐÓNG CHUẨN TẮC**
+
+Mở rộng hữu hạn $E = F(\alpha_{1}, \dots, \alpha_{k})$ luôn nằm trong một mở rộng chuẩn tắc nhỏ nhất: trường phân rã của $m_{\alpha_{1}} \cdots m_{\alpha_{k}}$. Bao đóng chuẩn tắc của $\mathbb{Q}(\sqrt[3]{2})$ là $\mathbb{Q}(\sqrt[3]{2}, \omega)$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Tên gọi có liên quan thật tới "nhóm con chuẩn tắc", xem [Định lý cơ bản](/subjects/mat3347-ly-thuyet-galois/chuong-4-nhom-galois-va-dinh-ly-co-ban/4-dinh-ly-co-ban-cua-ly-thuyet-galois).
+- Trường gồm toàn số thực, sinh bởi $\sqrt[n]{a}$ với $n \ge 3$ và bậc $n$, không bao giờ chuẩn tắc trên $\mathbb{Q}$.

@@ -1,0 +1,156 @@
+---
+title: "1. Nhóm Galois"
+author: "Trần Đăng Quang Minh"
+description: "Tự đẳng cấu giữ nguyên trường gốc, nhóm Galois, vì sao mỗi tự đẳng cấu là một hoán vị các nghiệm và cách đếm số phần tử."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+$K/F$ là mở rộng trường. Xét các **tự đẳng cấu** $\sigma: K \to K$ giữ nguyên từng phần tử của $F$: $\sigma(a) = a$ với mọi $a \in F$.
+
+<Formula title="Nhóm Galois">
+
+$$
+Gal(K/F) = \{\sigma: K \to K \;:\; \sigma|_{F} = id\}
+$$
+
+với phép hợp thành. $\sigma\tau$ nghĩa là làm $\tau$ trước, $\sigma$ sau.
+
+</Formula>
+
+**Nhóm Galois của đa thức** $f$ là $Gal(K/F)$ với $K$ là trường phân rã của $f$ trên $F$.
+
+**▸ TỰ ĐẲNG CẤU HOÁN VỊ CÁC NGHIỆM**
+
+$f \in F[x]$, $f(\alpha) = 0$. Tác động $\sigma$ vào hai vế, các hệ số giữ nguyên:
+
+$$
+0 = \sigma(f(\alpha)) = f(\sigma(\alpha))
+$$
+
+Vậy $\sigma$ đưa **nghiệm thành nghiệm**. Vì $K$ sinh bởi các nghiệm nên $\sigma$ được xác định hoàn toàn bởi hoán vị đó.
+
+<Formula title="Nhúng vào nhóm đối xứng">
+
+$f$ có $n$ nghiệm phân biệt thì $Gal(K/F)$ đẳng cấu với một nhóm con của $S_{n}$.
+
+</Formula>
+
+$f$ bất khả quy thì nhóm này **bắc cầu**: từ nghiệm này sang nghiệm kia luôn có một $\sigma$ (định lý thác triển).
+
+**▸ ĐẾM SỐ PHẦN TỬ**
+
+<Formula title="Cấp của nhóm Galois">
+
+$$
+|Gal(K/F)| \le [K : F]
+$$
+
+Dấu bằng khi $K$ là trường phân rã của một đa thức **tách được** trên $F$.
+
+</Formula>
+
+**▸ VÍ DỤ NHỎ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mở rộng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Các tự đẳng cấu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhóm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bậc</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{C}/\mathbb{R}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$id$, liên hợp phức</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$C_{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\sqrt{2})/\mathbb{Q}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$id$, $\sqrt{2} \mapsto -\sqrt{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$C_{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\sqrt[3]{2})/\mathbb{Q}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$id$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{1\}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Dòng cuối: $\sqrt[3]{2}$ phải đi tới một nghiệm của $x^{3} - 2$ nằm trong trường, mà trường này chỉ có một nghiệm. Nhóm nhỏ hơn bậc.
+
+**▸ VÍ DỤ LỚN: ĐA THỨC BẬC BA**
+
+$K = \mathbb{Q}(\theta, \omega)$ là trường phân rã của $x^{3} - 2$, bậc 6.
+
+- **Bước 1:** $\theta$ có 3 chỗ để đi: $\theta, \omega\theta, \omega^{2}\theta$. $\omega$ có 2 chỗ: $\omega, \omega^{2}$.
+- **Bước 2:** Có nhiều nhất $3 \cdot 2 = 6$ tự đẳng cấu. Bậc bằng 6 nên có đủ cả 6.
+- **Bước 3:** Gọi $\rho: \theta \mapsto \omega\theta$, $\omega \mapsto \omega$ và $\tau: \theta \mapsto \theta$, $\omega \mapsto \omega^{2}$.
+
+![Hai phần tử sinh của nhóm, nhìn trên tam giác nghiệm](/content/MAT3347/C4/hoan-vi-nghiem.svg)
+
+- **Bước 4:** 6 phần tử là 6 hoán vị khác nhau của 3 nghiệm, nên nhóm là $S_{3}$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phần tử</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\theta$ đi tới</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\omega$ đi tới</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tác động lên ba nghiệm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\theta$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\omega$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đứng yên</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\rho$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\omega\theta$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\omega$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xoay vòng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\rho^{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\omega^{2}\theta$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\omega$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xoay vòng ngược</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\tau$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\theta$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\omega^{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đổi $\omega\theta$ và $\omega^{2}\theta$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\rho\tau$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\omega\theta$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\omega^{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đổi $\theta$ và $\omega\theta$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\rho^{2}\tau$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\omega^{2}\theta$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\omega^{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đổi $\theta$ và $\omega^{2}\theta$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Không phải hoán vị nào của các nghiệm cũng là một phần tử của nhóm Galois. Với $x^{4} - 10x^{2} + 1$ có 24 hoán vị nhưng nhóm chỉ có 4 phần tử.
+- Muốn cho một tự đẳng cấu, chỉ cần nói các **phần tử sinh** đi đâu. Nhưng phải kiểm tra điều đó có hợp lệ không, thường bằng cách so số lượng với bậc.

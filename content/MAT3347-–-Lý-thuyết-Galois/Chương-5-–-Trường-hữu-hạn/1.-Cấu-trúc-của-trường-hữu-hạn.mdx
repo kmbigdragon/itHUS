@@ -1,0 +1,109 @@
+---
+title: "1. Cấu trúc của trường hữu hạn"
+author: "Trần Đăng Quang Minh"
+description: "Số phần tử của trường hữu hạn, tồn tại và duy nhất, nhóm nhân xyclic, các trường con và bảng lũy thừa của trường tám phần tử."
+---
+
+**▸ SỐ PHẦN TỬ**
+
+$K$ hữu hạn thì có đặc số $p$, chứa $\mathbb{F}_{p}$, là không gian vectơ $n$ chiều trên $\mathbb{F}_{p}$. Vậy $|K| = p^{n}$.
+
+Không có trường 6 hay 10 phần tử.
+
+**▸ TỒN TẠI VÀ DUY NHẤT**
+
+<Formula title="Định lý">
+
+Với mỗi $q = p^{n}$ có **đúng một** trường $q$ phần tử, sai khác đẳng cấu. Đó là trường phân rã của $x^{q} - x$ trên $\mathbb{F}_{p}$. Ký hiệu $\mathbb{F}_{q}$.
+
+</Formula>
+
+**Chứng minh.**
+
+- **Bước 1:** $f = x^{q} - x$ có $f' = -1$, nên $f$ có đúng $q$ nghiệm phân biệt.
+- **Bước 2:** Tập nghiệm kín với phép cộng vì $(a + b)^{q} = a^{q} + b^{q}$, và kín với phép nhân, nghịch đảo. Vậy là trường có $q$ phần tử.
+- **Bước 3:** Ngược lại, trường $K$ có $q$ phần tử thì $K^{*}$ có cấp $q - 1$, nên $a^{q - 1} = 1$, tức $a^{q} = a$ với mọi $a$. $K$ là trường phân rã của $f$, mà trường phân rã là duy nhất.
+
+**▸ NHÓM NHÂN LÀ XYCLIC**
+
+<Formula title="Định lý">
+
+Nhóm con hữu hạn của nhóm nhân $K^{*}$ của một trường luôn xyclic. Riêng $\mathbb{F}_{q}^{*} \cong C_{q - 1}$.
+
+</Formula>
+
+**Vì sao:** gọi $m$ là cấp lớn nhất của các phần tử. Trong nhóm giao hoán, cấp của mọi phần tử là ước của $m$, nên mọi phần tử là nghiệm của $x^{m} - 1$. Đa thức này có không quá $m$ nghiệm, vậy nhóm có không quá $m$ phần tử.
+
+**▸ VÍ DỤ: TRƯỜNG TÁM PHẦN TỬ**
+
+$\mathbb{F}_{8} = \mathbb{F}_{2}[x]/(x^{3} + x + 1)$. Gọi $a$ là ảnh của $x$: $a^{3} = a + 1$.
+
+![Bảy phần tử khác 0 đều là lũy thừa của a](/content/MAT3347/C5/nhom-nhan.svg)
+
+```python title="truong_8.py"
+# F_8 = F_2[x]/(x^3 + x + 1), phần tử là 3 bit: 101 nghĩa là a^2 + 1
+MOD = 0b1011
+
+
+def mul(u, v):
+    r = 0
+    while v:
+        if v & 1:
+            r ^= u
+        u <<= 1
+        if u & 0b1000:
+            u ^= MOD
+        v >>= 1
+    return r
+
+
+def name(u):
+    t = [s for b, s in ((4, "a^2"), (2, "a"), (1, "1")) if u & b]
+    return " + ".join(t) or "0"
+
+
+p = 1
+for k in range(8):
+    print(f"a^{k} = {p:03b} = {name(p)}")
+    p = mul(p, 0b010)
+
+print("bình phương liên tiếp của a:", end=" ")
+u = 0b010
+for _ in range(4):
+    print(name(u), end="; ")
+    u = mul(u, u)
+print()
+```
+```output
+a^0 = 001 = 1
+a^1 = 010 = a
+a^2 = 100 = a^2
+a^3 = 011 = a + 1
+a^4 = 110 = a^2 + a
+a^5 = 111 = a^2 + a + 1
+a^6 = 101 = a^2 + 1
+a^7 = 001 = 1
+bình phương liên tiếp của a: a; a^2; a^2 + a; a; 
+```
+
+Dùng bảng lũy thừa để nhân cho nhanh: $(a^{2} + 1)(a^{2} + a) = a^{6} \cdot a^{4} = a^{10} = a^{3} = a + 1$.
+
+**▸ TRƯỜNG CON**
+
+<Formula title="Trường con">
+
+$$
+\mathbb{F}_{p^{m}} \subseteq \mathbb{F}_{p^{n}} \iff m \mid n
+$$
+
+Với mỗi ước $m$ của $n$ có đúng một trường con như vậy.
+
+</Formula>
+
+![Các trường con của trường 4096 phần tử](/content/MAT3347/C5/truong-con.svg)
+
+**▸ ⚠️ LƯU Ý**
+
+- $\mathbb{F}_{4}$ **không** nằm trong $\mathbb{F}_{8}$, dù $4 < 8$, vì 2 không là ước của 3.
+- $\mathbb{F}_{p^{n}}$ khác $\mathbb{Z}/p^{n}$ khi $n > 1$. $\mathbb{Z}/p^{n}$ có $p \cdot p^{n-1} = 0$, không phải trường.
+- $\mathbb{F}_{8}^{*}$ cấp 7 nguyên tố nên mọi phần tử khác 1 đều là phần tử sinh. $\mathbb{F}_{16}^{*}$ cấp 15 thì không.

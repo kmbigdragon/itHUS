@@ -1,0 +1,90 @@
+---
+title: "4. Định lý cơ bản của lý thuyết Galois"
+author: "Trần Đăng Quang Minh"
+description: "Tương ứng một một giữa trường trung gian và nhóm con, bậc và chỉ số, trường chuẩn tắc ứng với nhóm con chuẩn tắc."
+---
+
+**▸ PHÁT BIỂU**
+
+$K/F$ là mở rộng Galois hữu hạn, $G = Gal(K/F)$.
+
+<Formula title="Định lý cơ bản của lý thuyết Galois">
+
+Hai phép
+
+$$
+E \mapsto Gal(K/E), \qquad H \mapsto K^{H}
+$$
+
+ngược nhau, cho tương ứng **một một** giữa các trường trung gian $F \subseteq E \subseteq K$ và các nhóm con $H \le G$.
+
+- Đảo thứ tự: $E_{1} \subseteq E_{2}$ khi và chỉ khi $H_{1} \supseteq H_{2}$.
+- Bậc: $[K : E] = |H|$ và $[E : F] = [G : H]$.
+- $E/F$ Galois khi và chỉ khi $H \trianglelefteq G$. Khi đó $Gal(E/F) \cong G/H$.
+
+</Formula>
+
+![Trường ở trên ứng với nhóm ở cùng hàng, nhóm nhỏ ứng với trường lớn](/content/MAT3347/C4/tuong-ung.svg)
+
+**▸ CHỨNG MINH**
+
+**Ngược nhau.**
+
+- **Bước 1:** Bắt đầu từ $H$: $Gal(K/K^{H}) = H$ là định lý Artin.
+- **Bước 2:** Bắt đầu từ $E$: $K/E$ Galois nên $K^{Gal(K/E)} = E$.
+
+**Bậc.** $[K : E] = |Gal(K/E)| = |H|$. Chia: $[E : F] = [K : F]/[K : E] = |G|/|H| = [G : H]$.
+
+**Chuẩn tắc.** Với $\sigma \in G$, nhóm giữ nguyên trường $\sigma(E)$ là $\sigma H \sigma^{-1}$. Vì vậy
+
+- **Bước 1:** $H \trianglelefteq G$ khi và chỉ khi $\sigma(E) = E$ với mọi $\sigma \in G$.
+- **Bước 2:** $\sigma(E) = E$ với mọi $\sigma$ khi và chỉ khi $E$ chứa mọi liên hợp của các phần tử của nó, tức $E/F$ chuẩn tắc.
+- **Bước 3:** Khi đó phép hạn chế $\sigma \mapsto \sigma|_{E}$ là đồng cấu $G \to Gal(E/F)$, toàn ánh, hạt nhân là $H$. Vậy $Gal(E/F) \cong G/H$.
+
+**▸ GIAO VÀ HỢP**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phía trường</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phía nhóm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$E_{1} \cap E_{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhóm sinh bởi $H_{1}$ và $H_{2}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$E_{1}E_{2}$ (trường nhỏ nhất chứa cả hai)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$H_{1} \cap H_{2}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sigma(E)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sigma H \sigma^{-1}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CÁCH DÙNG**
+
+- **Bước 1:** Tìm trường phân rã $K$ và bậc.
+- **Bước 2:** Tìm $G$ bằng cách xem các phần tử sinh đi đâu.
+- **Bước 3:** Liệt kê các nhóm con của $G$.
+- **Bước 4:** Với mỗi nhóm con, tìm trường bất động. Thường đoán một vài phần tử đứng yên rồi kiểm tra bằng **bậc**.
+- **Bước 5:** Vẽ hai sơ đồ cạnh nhau, một cái lật ngược cái kia.
+
+Ba bài tiếp theo làm đủ các bước này.
+
+**▸ HỆ QUẢ**
+
+- $K/F$ Galois hữu hạn thì chỉ có **hữu hạn** trường trung gian, vì $G$ có hữu hạn nhóm con.
+- $G$ giao hoán thì **mọi** trường trung gian đều Galois trên $F$.
+- $G$ có cấp nguyên tố thì không có trường trung gian nào nằm hẳn ở giữa.
+
+**▸ ⚠️ LƯU Ý**
+
+- Phải có $K/F$ Galois. Với $\mathbb{Q}(\sqrt[4]{2})/\mathbb{Q}$, nhóm cấp 2 có 2 nhóm con, trong khi có 3 trường: $\mathbb{Q}$, $\mathbb{Q}(\sqrt{2})$, $\mathbb{Q}(\sqrt[4]{2})$.
+- $[E : F]$ là **chỉ số** của $H$, không phải cấp của $H$.

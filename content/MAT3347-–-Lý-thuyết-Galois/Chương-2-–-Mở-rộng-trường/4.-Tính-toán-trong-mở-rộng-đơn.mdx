@@ -1,0 +1,78 @@
+---
+title: "4. Tính toán trong mở rộng đơn"
+author: "Trần Đăng Quang Minh"
+description: "Cộng, nhân, rút gọn lũy thừa và tìm nghịch đảo của một phần tử trong mở rộng đơn bằng thuật toán Euclid và hệ phương trình."
+---
+
+**▸ RÚT GỌN LŨY THỪA**
+
+$\theta = \sqrt[3]{2}$, $\theta^{3} = 2$. Mỗi phần tử của $\mathbb{Q}(\theta)$ viết $a + b\theta + c\theta^{2}$.
+
+$(1 + \theta)(2 + \theta^{2}) = 2 + \theta^{2} + 2\theta + \theta^{3} = 4 + 2\theta + \theta^{2}$.
+
+**▸ TÌM NGHỊCH ĐẢO**
+
+**Cách 1: Euclid.** Tìm $s$ sao cho $s(x)g(x) + t(x)m(x) = 1$, thay $x = \theta$ được $s(\theta)g(\theta) = 1$.
+
+Nghịch đảo của $1 + \theta$:
+
+- **Bước 1:** Chia: $x^{3} - 2 = (x^{2} - x + 1)(x + 1) - 3$.
+- **Bước 2:** Thay $x = \theta$: $0 = (\theta^{2} - \theta + 1)(\theta + 1) - 3$.
+- **Bước 3:** $(1 + \theta)^{-1} = \dfrac{\theta^{2} - \theta + 1}{3}$.
+
+**Cách 2: hằng đẳng thức.** $\theta^{3} - 1 = (\theta - 1)(\theta^{2} + \theta + 1) = 1$, nên $(\theta^{2} + \theta + 1)^{-1} = \theta - 1$.
+
+**Cách 3: hệ phương trình.** Đặt $(a + b\theta + c\theta^{2})(1 + \theta) = 1$, so sánh hệ số:
+
+$$
+a + 2c = 1, \qquad a + b = 0, \qquad b + c = 0
+$$
+
+Được $a = c = \frac{1}{3}$, $b = -\frac{1}{3}$, trùng với cách 1.
+
+```python title="nghich_dao.py"
+from sympy import Poly, QQ, gcdex, symbols
+
+x = symbols("x")
+f = x**3 - 2                          # t là nghiệm của f, t^3 = 2
+
+
+def inverse(g):
+    """Nghịch đảo của g(t) trong Q(t): tìm s sao cho s*g + r*f = 1."""
+    s, r, d = gcdex(Poly(g, x, domain=QQ), Poly(f, x, domain=QQ))
+    return s
+
+
+for g in (x + 1, x**2 + x + 1, x**2 - 3):
+    s = inverse(g)
+    check = (Poly(g, x, domain=QQ) * s).rem(Poly(f, x, domain=QQ))
+    print(f"nghịch đảo của {g}: {s.as_expr()}   kiểm tra: {check.as_expr()}")
+```
+```output
+nghịch đảo của x + 1: x**2/3 - x/3 + 1/3   kiểm tra: 1
+nghịch đảo của x**2 + x + 1: x - 1   kiểm tra: 1
+nghịch đảo của x**2 - 3: -3*x**2/23 - 2*x/23 - 9/23   kiểm tra: 1
+```
+
+**▸ TRỤC CĂN Ở MẪU**
+
+$$
+\frac{1}{1 + \sqrt[3]{2}} = \frac{\sqrt[3]{4} - \sqrt[3]{2} + 1}{3}
+$$
+
+Trục căn ở mẫu chính là tìm nghịch đảo trong mở rộng trường.
+
+**▸ PHÉP NHÂN LÀ ÁNH XẠ TUYẾN TÍNH**
+
+Nhân với $\beta$ là ánh xạ tuyến tính trên không gian vectơ $F(\alpha)$. Với $\beta = 1 + \theta$, cơ sở $1, \theta, \theta^{2}$:
+
+$$
+M = \begin{pmatrix} 1 & 0 & 2 \\ 1 & 1 & 0 \\ 0 & 1 & 1 \end{pmatrix}, \qquad \det M = 3
+$$
+
+$\det M$ gọi là **chuẩn**, $\operatorname{tr} M = 3$ gọi là **vết** của $\beta$. Đa thức đặc trưng của $M$ là $(x - 1)^{3} - 2$, đúng là đa thức tối tiểu của $1 + \theta$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Luôn đưa về dạng chuẩn, bậc nhỏ hơn $n$, rồi mới so sánh hai phần tử.
+- Cách 1 làm được với mọi phần tử khác 0, vì $m_{\alpha}$ bất khả quy nên $\gcd$ luôn bằng 1.

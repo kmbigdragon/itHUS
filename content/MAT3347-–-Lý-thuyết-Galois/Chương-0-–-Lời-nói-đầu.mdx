@@ -1,0 +1,133 @@
+---
+title: "Lời nói đầu"
+author: "Trần Đăng Quang Minh"
+description: "Môn Lý thuyết Galois học về mở rộng trường và nhóm Galois: học những gì, cần biết trước gì và nên đọc theo thứ tự nào."
+---
+
+**▸ MÔN NÀY HỌC GÌ**
+
+Câu hỏi ban đầu: phương trình nào giải được bằng căn thức? Bậc 2, 3, 4 có công thức. Bậc 5 thì không, và lý do nằm ở **sự đối xứng giữa các nghiệm**.
+
+Ý chính: mỗi phương trình ứng với một **trường** (chứa các nghiệm) và một **nhóm** (hoán vị các nghiệm). Câu hỏi khó về trường đổi thành câu hỏi dễ hơn về nhóm hữu hạn.
+
+![Các chương và quan hệ giữa chúng](/content/MAT3347/C0/lo-trinh.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chương</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nội dung</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Vành đa thức, đa thức bất khả quy</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mở rộng trường, bậc, phần tử đại số</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Trường phân rã, chuẩn tắc, tách được</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Nhóm Galois và định lý cơ bản</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Trường hữu hạn</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Căn của đơn vị</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Giải phương trình bằng căn thức</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dựng hình bằng thước và compa</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ôn tập</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CẦN BIẾT TRƯỚC**
+
+- **Đại số tuyến tính:** không gian vectơ, cơ sở, số chiều.
+- **Đại số đại cương:** nhóm, nhóm con chuẩn tắc, nhóm thương, vành, iđêan. Chương 1 nhắc lại ngắn gọn.
+
+**▸ CÁCH HỌC**
+
+- Nắm chắc ba ví dụ ở cuối chương 4: hai căn bậc hai, $x^{3} - 2$, $x^{4} - 2$. Gần như mọi bài thi đều là biến thể của ba bài này.
+- Gặp định lý mới, thử ngay trên $\mathbb{Q}(\sqrt{2})$ (Galois) và $\mathbb{Q}(\sqrt[3]{2})$ (không Galois).
+- Các đoạn chương trình viết bằng Python với thư viện `sympy`, dùng để kiểm tra lại kết quả tính tay.
+
+**▸ KÝ HIỆU**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ký hiệu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$E/F$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$E$ là mở rộng của $F$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$[E : F]$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bậc của mở rộng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$m_{\alpha}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đa thức tối tiểu của $\alpha$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$Gal(K/F)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhóm Galois</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$K^{H}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trường bất động của $H$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{F}_{q}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trường có $q$ phần tử</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\zeta_{n}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$e^{2\pi i/n}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\omega$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\zeta_{3}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Phi_{n}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đa thức chia đường tròn</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$H \trianglelefteq G$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$H$ là nhóm con chuẩn tắc của $G$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Môn này nhiều định lý nhưng ít công thức. Hiểu **vì sao** thì nhớ được lâu hơn học thuộc.
+- Sai nhiều nhất là quên kiểm tra **bất khả quy** và quên điều kiện **Galois**.

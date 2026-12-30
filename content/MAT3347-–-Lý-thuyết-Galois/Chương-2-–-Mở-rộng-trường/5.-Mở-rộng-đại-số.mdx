@@ -1,0 +1,42 @@
+---
+title: "5. Mở rộng đại số"
+author: "Trần Đăng Quang Minh"
+description: "Mở rộng hữu hạn thì đại số, tổng và tích của các số đại số là số đại số, bao đóng đại số và trường đóng đại số."
+---
+
+**▸ HỮU HẠN THÌ ĐẠI SỐ**
+
+$E/F$ là **mở rộng đại số** nếu mọi phần tử của $E$ đại số trên $F$.
+
+<Formula title="Định lý">
+
+$[E : F] < \infty$ khi và chỉ khi $E = F(\alpha_{1}, \dots, \alpha_{k})$ với các $\alpha_{i}$ đại số trên $F$.
+
+</Formula>
+
+**Chiều thuận:** $[E : F] = n$, $\alpha \in E$. $n + 1$ phần tử $1, \alpha, \dots, \alpha^{n}$ phụ thuộc tuyến tính, cho một đa thức nhận $\alpha$ làm nghiệm.
+
+**Chiều ngược:** thêm lần lượt từng $\alpha_{i}$, mỗi bước bậc hữu hạn, dùng công thức nhân bậc.
+
+**▸ TỔNG VÀ TÍCH CÁC SỐ ĐẠI SỐ**
+
+$\alpha, \beta$ đại số trên $F$ thì $\alpha \pm \beta$, $\alpha\beta$, $\alpha/\beta$ cũng đại số. Vì tất cả nằm trong $F(\alpha, \beta)$ có bậc hữu hạn.
+
+Hay ở chỗ: không cần tìm ra đa thức. Ví dụ $\sqrt{2} + \sqrt[3]{2}$ có đa thức tối tiểu bậc 6 khá dài, nhưng biết chắc nó đại số mà không phải tính.
+
+**▸ TÍNH BẮC CẦU**
+
+$K/L$ và $L/F$ đại số thì $K/F$ đại số. $\alpha \in K$ là nghiệm của $x^{n} + l_{n-1}x^{n-1} + \dots + l_{0}$, xét $F(l_{0}, \dots, l_{n-1}, \alpha)$: bậc hữu hạn trên $F$.
+
+**▸ BAO ĐÓNG ĐẠI SỐ**
+
+- Trường $\Omega$ **đóng đại số**: mọi đa thức bậc $\ge 1$ trong $\Omega[x]$ có nghiệm trong $\Omega$.
+- $\mathbb{C}$ đóng đại số (định lý cơ bản của đại số).
+- **Bao đóng đại số** $\bar{F}$: mở rộng đại số của $F$ và đóng đại số. Luôn tồn tại, duy nhất sai khác đẳng cấu.
+
+Các số đại số trên $\mathbb{Q}$ tạo thành $\bar{\mathbb{Q}}$. Nó đếm được, còn $\mathbb{C}$ thì không, nên **hầu hết** số phức là siêu việt.
+
+**▸ ⚠️ LƯU Ý**
+
+- Đại số **không** suy ra hữu hạn: $\bar{\mathbb{Q}}/\mathbb{Q}$ đại số nhưng bậc vô hạn, vì chứa $\sqrt[n]{2}$ với mọi $n$.
+- $\bar{\mathbb{Q}} \ne \mathbb{C}$.

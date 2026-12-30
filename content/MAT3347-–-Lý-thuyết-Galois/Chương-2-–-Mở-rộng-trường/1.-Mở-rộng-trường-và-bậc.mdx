@@ -1,0 +1,78 @@
+---
+title: "1. Mở rộng trường và bậc"
+author: "Trần Đăng Quang Minh"
+description: "Trường lớn chứa trường nhỏ, xem trường lớn là không gian vectơ, bậc của mở rộng, trường sinh bởi một tập phần tử và ví dụ."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+$F \subseteq E$ là hai trường, phép toán của $F$ lấy từ $E$. Ta nói $E$ là **mở rộng** của $F$, viết $E/F$.
+
+Cộng các phần tử của $E$ với nhau và nhân với phần tử của $F$: $E$ là **không gian vectơ trên $F$**.
+
+<Formula title="Bậc của mở rộng">
+
+$$
+[E : F] = \dim_{F} E
+$$
+
+</Formula>
+
+Bậc hữu hạn thì gọi là **mở rộng hữu hạn**.
+
+![Mỗi số a + b√2 là một điểm trên mặt phẳng tọa độ (a, b)](/content/MAT3347/C2/khong-gian.svg)
+
+**▸ VÍ DỤ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mở rộng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cơ sở</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bậc</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{C}/\mathbb{R}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1, i$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\sqrt{2})/\mathbb{Q}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1, \sqrt{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\sqrt[3]{2})/\mathbb{Q}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1, \sqrt[3]{2}, \sqrt[3]{4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{R}/\mathbb{Q}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vô hạn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\infty$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ TRƯỜNG SINH BỞI PHẦN TỬ**
+
+- $F(\alpha)$: trường con nhỏ nhất của $E$ chứa $F$ và $\alpha$.
+- $F(\alpha, \beta) = F(\alpha)(\beta)$: thêm lần lượt.
+- $F[\alpha]$: chỉ các **đa thức** của $\alpha$. $F(\alpha)$ có cả phân thức.
+
+Mở rộng dạng $F(\alpha)$ gọi là **mở rộng đơn**.
+
+**▸ VÌ SAO Q(CĂN 2) CHỈ GỒM A + B CĂN 2**
+
+- **Bước 1:** Tổng, tích của các số dạng $a + b\sqrt{2}$ vẫn có dạng đó.
+- **Bước 2:** Nghịch đảo cũng vậy: $\dfrac{1}{a + b\sqrt{2}} = \dfrac{a - b\sqrt{2}}{a^{2} - 2b^{2}}$, mẫu khác 0 vì $\sqrt{2}$ vô tỉ.
+- **Bước 3:** Vậy tập này là trường, chứa $\mathbb{Q}$ và $\sqrt{2}$, và mọi trường như thế phải chứa nó.
+
+**▸ ⚠️ LƯU Ý**
+
+- $[E : F] = 1$ khi và chỉ khi $E = F$.
+- $E/F$ chỉ là ký hiệu, **không** phải trường thương.

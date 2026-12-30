@@ -1,0 +1,88 @@
+---
+title: "2. Tiêu chuẩn giải được bằng căn thức"
+author: "Trần Đăng Quang Minh"
+description: "Mở rộng căn thức, định lý Galois nối phương trình giải được bằng căn với nhóm giải được, ý chứng minh hai chiều."
+---
+
+**▸ GIẢI ĐƯỢC BẰNG CĂN THỨC**
+
+Công thức nghiệm bậc hai chỉ dùng cộng, trừ, nhân, chia và khai căn. Diễn đạt bằng trường:
+
+<Formula title="Mở rộng căn thức">
+
+Tháp $F = F_{0} \subseteq F_{1} \subseteq \dots \subseteq F_{m}$ với $F_{i+1} = F_{i}(\alpha_{i})$ và $\alpha_{i}^{n_{i}} \in F_{i}$. Mỗi bước thêm một căn.
+
+</Formula>
+
+$f$ **giải được bằng căn thức** trên $F$ nếu trường phân rã của $f$ nằm trong một mở rộng căn thức của $F$.
+
+**▸ ĐỊNH LÝ GALOIS**
+
+<Formula title="Tiêu chuẩn Galois">
+
+Trường $F$ có đặc số 0. $f \in F[x]$ giải được bằng căn thức khi và chỉ khi nhóm Galois của $f$ trên $F$ là nhóm **giải được**.
+
+</Formula>
+
+**▸ CHIỀU THUẬN: CÓ CĂN THÌ NHÓM GIẢI ĐƯỢC**
+
+- **Bước 1:** Trường phân rã $K$ nằm trong tháp căn thức. Lấy bao đóng Galois, vẫn được một tháp căn thức $L$.
+- **Bước 2:** Thêm vào ngay từ đầu một căn đơn vị $\zeta$ bậc đủ lớn. Bước $F(\zeta)/F$ có nhóm giao hoán.
+- **Bước 3:** Khi đã có $\zeta$, mỗi bước thêm căn có nhóm xyclic (Kummer).
+- **Bước 4:** Tháp trường ứng với chuỗi nhóm con có các thương giao hoán. Vậy $Gal(L/F)$ giải được.
+- **Bước 5:** $Gal(K/F)$ là nhóm thương của nó, nên cũng giải được.
+
+**▸ CHIỀU NGƯỢC: NHÓM GIẢI ĐƯỢC THÌ CÓ CĂN**
+
+- **Bước 1:** Thêm căn đơn vị $\zeta$ bậc $n = |G|$. Nhóm mới là nhóm con của $G$, vẫn giải được.
+- **Bước 2:** Lấy chuỗi có thương xyclic cấp nguyên tố.
+- **Bước 3:** Mỗi bước là mở rộng xyclic trên trường có đủ căn đơn vị. Theo Kummer, đó là thêm một căn.
+
+**▸ KẾT QUẢ THEO BẬC**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bậc</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhóm lớn nhất</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết luận</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$S_{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có công thức</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$S_{3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có công thức</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$S_{4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có công thức</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\ge 5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$S_{n}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**không** có công thức chung</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<Formula title="Định lý Abel và Ruffini">
+
+Phương trình tổng quát bậc $n \ge 5$ không giải được bằng căn thức.
+
+</Formula>
+
+Phương trình tổng quát có hệ số là các biến độc lập, nhóm Galois là cả $S_{n}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- "Không có công thức **chung**" không có nghĩa phương trình nào bậc 5 cũng không giải được. $x^{5} - 2$ có nhóm cấp 20, giải được: nghiệm là $\zeta_{5}^{k}\sqrt[5]{2}$.
+- Không giải được bằng căn thức không có nghĩa là **không có nghiệm**. Vẫn có 5 nghiệm phức, tính gần đúng bao nhiêu chữ số cũng được.

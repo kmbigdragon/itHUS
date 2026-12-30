@@ -1,0 +1,92 @@
+---
+title: "3. Đa thức bất khả quy"
+author: "Trần Đăng Quang Minh"
+description: "Định nghĩa đa thức bất khả quy, bổ đề Gauss, nghiệm hữu tỉ, tiêu chuẩn Eisenstein, rút gọn theo mô đun p và ví dụ."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+$f \in F[x]$ bậc $\ge 1$ là **bất khả quy** nếu không viết được thành tích hai đa thức bậc nhỏ hơn, hệ số trong $F$. Vai trò giống số nguyên tố trong $\mathbb{Z}$.
+
+Tính bất khả quy **phụ thuộc trường**: $x^{2} - 2$ bất khả quy trên $\mathbb{Q}$, nhưng trên $\mathbb{R}$ thì $(x - \sqrt{2})(x + \sqrt{2})$.
+
+![Thứ tự các cách nên thử](/content/MAT3347/C1/kiem-tra.svg)
+
+**▸ BẬC 2 VÀ 3**
+
+Bậc 2 hoặc 3: bất khả quy khi và chỉ khi **không có nghiệm** trong $F$. Vì nếu tách được thì phải có nhân tử bậc 1.
+
+Nghiệm hữu tỉ $p/q$ tối giản của $a_{n}x^{n} + \dots + a_{0}$ (hệ số nguyên): $p$ là ước của $a_{0}$, $q$ là ước của $a_{n}$.
+
+**Ví dụ:** $x^{3} - 3x + 1$ chỉ có thể có nghiệm $\pm 1$. Thay vào được $-1$ và $3$, khác 0. Vậy bất khả quy trên $\mathbb{Q}$.
+
+**▸ BỔ ĐỀ GAUSS**
+
+<Formula title="Bổ đề Gauss">
+
+Đa thức hệ số nguyên, các hệ số nguyên tố cùng nhau: tách được trên $\mathbb{Q}$ thì cũng tách được trên $\mathbb{Z}$, với các nhân tử cùng bậc.
+
+</Formula>
+
+Nhờ vậy chỉ cần tìm nhân tử có **hệ số nguyên**.
+
+**▸ TIÊU CHUẨN EISENSTEIN**
+
+<Formula title="Tiêu chuẩn Eisenstein">
+
+Có số nguyên tố $p$ sao cho $p \nmid a_{n}$, $p \mid a_{i}$ với mọi $i < n$, và $p^{2} \nmid a_{0}$. Khi đó $f$ bất khả quy trên $\mathbb{Q}$.
+
+</Formula>
+
+- $x^{3} - 2$: $p = 2$.
+- $x^{5} - 4x + 2$: $p = 2$, vì $2 \mid 4$, $2 \mid 2$, $4 \nmid 2$.
+- $x^{n} - p$ bất khả quy với mọi $n$.
+
+**Đổi biến:** $\Phi_{5} = x^{4} + x^{3} + x^{2} + x + 1$ không dùng thẳng được. Thay $x$ bằng $x + 1$:
+
+$$
+\frac{(x + 1)^{5} - 1}{x} = x^{4} + 5x^{3} + 10x^{2} + 10x + 5
+$$
+
+Eisenstein với $p = 5$: bất khả quy. Cách này đúng với mọi $p$ nguyên tố.
+
+**▸ RÚT GỌN THEO MÔ ĐUN P**
+
+Nếu $p \nmid a_{n}$ và $f \bmod p$ bất khả quy trên $\mathbb{F}_{p}$ thì $f$ bất khả quy trên $\mathbb{Q}$.
+
+**Chiều ngược lại sai:**
+
+```python title="bat_kha_quy.py"
+from sympy import Poly, factor_list, symbols
+
+x = symbols("x")
+for f in (x**3 - 2, x**4 + 1, x**4 + 4, x**4 - 10*x**2 + 1, x**5 - 4*x + 2):
+    print(f, "->", " * ".join(f"({g})" for g, _ in factor_list(f)[1]))
+
+print("x**4 + 1 trên các trường F_p:")
+for p in (2, 3, 5, 7, 11, 13, 17):
+    fs = Poly(x**4 + 1, x, modulus=p).factor_list()[1]
+    print(f"  p = {p:2}:", " * ".join(f"({g.as_expr()})" + (f"^{m}" if m > 1 else "") for g, m in fs))
+```
+```output
+x**3 - 2 -> (x**3 - 2)
+x**4 + 1 -> (x**4 + 1)
+x**4 + 4 -> (x**2 - 2*x + 2) * (x**2 + 2*x + 2)
+x**4 - 10*x**2 + 1 -> (x**4 - 10*x**2 + 1)
+x**5 - 4*x + 2 -> (x**5 - 4*x + 2)
+x**4 + 1 trên các trường F_p:
+  p =  2: (x + 1)^4
+  p =  3: (x**2 + x - 1) * (x**2 - x - 1)
+  p =  5: (x**2 + 2) * (x**2 - 2)
+  p =  7: (x**2 + 3*x + 1) * (x**2 - 3*x + 1)
+  p = 11: (x**2 + 3*x - 1) * (x**2 - 3*x - 1)
+  p = 13: (x**2 + 5) * (x**2 - 5)
+  p = 17: (x + 2) * (x + 8) * (x - 8) * (x - 2)
+```
+
+$x^{4} + 1$ tách được trên mọi $\mathbb{F}_{p}$ nhưng bất khả quy trên $\mathbb{Q}$. Còn $x^{4} + 4$ không có nghiệm hữu tỉ mà vẫn tách được thành hai nhân tử bậc 2.
+
+**▸ ⚠️ LƯU Ý**
+
+- Bậc $\ge 4$: không có nghiệm **chưa** đủ để kết luận bất khả quy.
+- Eisenstein không dùng được thì **không** suy ra tách được.

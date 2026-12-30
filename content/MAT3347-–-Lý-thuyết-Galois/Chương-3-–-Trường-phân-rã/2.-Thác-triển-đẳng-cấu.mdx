@@ -1,0 +1,45 @@
+---
+title: "2. Thác triển đẳng cấu"
+author: "Trần Đăng Quang Minh"
+description: "Kéo dài một đẳng cấu trường qua việc thêm nghiệm, trường phân rã duy nhất và đếm số cách thác triển."
+---
+
+**▸ THÊM MỘT NGHIỆM**
+
+<Formula title="Bổ đề thác triển">
+
+$\sigma: F \to F'$ là đẳng cấu, $p \in F[x]$ bất khả quy, $\alpha$ là nghiệm của $p$, $\beta$ là nghiệm của $\sigma p$. Khi đó có **đúng một** đẳng cấu $\bar{\sigma}: F(\alpha) \to F'(\beta)$ kéo dài $\sigma$ và $\bar{\sigma}(\alpha) = \beta$.
+
+</Formula>
+
+![Chọn nghiệm β nào thì được thác triển tương ứng](/content/MAT3347/C3/thac-trien.svg)
+
+**Vì sao:** $F(\alpha) \cong F[x]/(p) \cong F'[x]/(\sigma p) \cong F'(\beta)$. Duy nhất vì giá trị trên $F$ và tại $\alpha$ quyết định tất cả.
+
+**Ví dụ:** $\sigma = id$ trên $\mathbb{Q}$, $p = x^{3} - 2$. Có đẳng cấu $\mathbb{Q}(\theta) \to \mathbb{Q}(\omega\theta)$ đưa $\theta$ thành $\omega\theta$. Hai trường khác nhau (một thực, một không) nhưng đẳng cấu.
+
+**▸ TRƯỜNG PHÂN RÃ LÀ DUY NHẤT**
+
+<Formula title="Định lý">
+
+$\sigma: F \to F'$ là đẳng cấu, $K$ là trường phân rã của $f$ trên $F$, $K'$ là trường phân rã của $\sigma f$ trên $F'$. Khi đó $\sigma$ kéo dài được thành đẳng cấu $K \to K'$.
+
+Số cách kéo dài không quá $[K : F]$, và **bằng** $[K : F]$ nếu $f$ không có nghiệm bội.
+
+</Formula>
+
+**Chứng minh (quy nạp theo bậc).** Lấy nhân tử bất khả quy $p$ của $f$, bậc $d > 1$, nghiệm $\alpha$.
+
+- **Bước 1:** $\sigma$ kéo dài được tới $F(\alpha)$, mỗi nghiệm của $\sigma p$ trong $K'$ cho một cách. $\sigma p$ có $d$ nghiệm phân biệt thì có đúng $d$ cách.
+- **Bước 2:** $[K : F(\alpha)] = [K : F]/d$ nhỏ hơn. Theo quy nạp, mỗi cách ở bước 1 kéo dài được thành $[K : F]/d$ cách.
+- **Bước 3:** Tổng cộng $d \cdot [K : F]/d = [K : F]$ cách.
+
+Lấy $F' = F$, $\sigma = id$: hai trường phân rã của cùng một đa thức thì đẳng cấu.
+
+**▸ Ý NGHĨA**
+
+Lấy $K' = K$: có đúng $[K : F]$ **tự đẳng cấu** của $K$ giữ nguyên $F$. Đây là điểm khởi đầu của nhóm Galois ở chương 4.
+
+**▸ ⚠️ LƯU Ý**
+
+- $\alpha$ và $\beta$ phải là nghiệm của **cùng** một đa thức bất khả quy. Không có đẳng cấu $\mathbb{Q}(\sqrt{2}) \to \mathbb{Q}(\sqrt{3})$ nào, vì trong $\mathbb{Q}(\sqrt{3})$ phương trình $x^{2} = 2$ vô nghiệm.

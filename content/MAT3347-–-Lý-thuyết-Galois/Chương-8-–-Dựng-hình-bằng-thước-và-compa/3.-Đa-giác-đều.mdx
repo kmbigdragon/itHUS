@@ -1,0 +1,73 @@
+---
+title: "3. Đa giác đều"
+author: "Trần Đăng Quang Minh"
+description: "Định lý Gauss về đa giác đều dựng được, số nguyên tố Fermat, cách dựng ngũ giác đều và trường hợp 17 cạnh."
+---
+
+**▸ ĐƯA VỀ CĂN ĐƠN VỊ**
+
+Dựng đa giác đều $n$ cạnh tương đương với dựng $\cos\dfrac{2\pi}{n}$, tức là dựng $\zeta_{n}$ trên mặt phẳng phức.
+
+$\mathbb{Q}(\zeta_{n})/\mathbb{Q}$ Galois, bậc $\varphi(n)$. Vậy dựng được khi và chỉ khi $\varphi(n)$ là lũy thừa của 2.
+
+<Formula title="Định lý Gauss và Wantzel">
+
+Đa giác đều $n$ cạnh dựng được khi và chỉ khi
+
+$$
+n = 2^{k} p_{1} p_{2} \cdots p_{r}
+$$
+
+với $p_{i}$ là các **số nguyên tố Fermat** khác nhau.
+
+</Formula>
+
+Số nguyên tố Fermat có dạng $2^{2^{m}} + 1$. Hiện chỉ biết 5 số: $3, 5, 17, 257, 65537$.
+
+**Vì sao:** $\varphi(p^{e}) = p^{e - 1}(p - 1)$ là lũy thừa của 2 với $p$ lẻ thì $e = 1$ và $p - 1 = 2^{s}$. Nếu $s$ có ước lẻ lớn hơn 1 thì $2^{s} + 1$ là hợp số, nên $s = 2^{m}$.
+
+```python title="da_giac_deu.py"
+from sympy import factorint
+
+FERMAT = {3, 5, 17, 257, 65537}
+
+
+def constructible(n):
+    """Đa giác đều n cạnh dựng được bằng thước và compa."""
+    return all(p == 2 or (p in FERMAT and e == 1) for p, e in factorint(n).items())
+
+
+print("dựng được:     ", *[n for n in range(3, 41) if constructible(n)])
+print("không dựng được:", *[n for n in range(3, 21) if not constructible(n)])
+```
+```output
+dựng được:      3 4 5 6 8 10 12 15 16 17 20 24 30 32 34 40
+không dựng được: 7 9 11 13 14 18 19
+```
+
+Bảy cạnh: $\varphi(7) = 6$, không được. Chín cạnh: $\varphi(9) = 6$, không được, dù 3 là số Fermat, vì 3 xuất hiện hai lần.
+
+**▸ DỰNG NGŨ GIÁC ĐỀU**
+
+$\cos 72^{\circ} = \dfrac{\sqrt{5} - 1}{4}$ chỉ cần căn bậc hai.
+
+![Các bước dựng trên đường tròn bán kính 1](/content/MAT3347/C8/ngu-giac.svg)
+
+- **Bước 1:** $OM = \dfrac{1}{2}$, $OA = 1$, nên $MA = \dfrac{\sqrt{5}}{2}$.
+- **Bước 2:** $ON = MN - OM = \dfrac{\sqrt{5} - 1}{2} = 2\cos 72^{\circ}$.
+- **Bước 3:** Lấy trung điểm của $ON$, kẻ vuông góc, được đỉnh thứ hai.
+
+**▸ ĐA GIÁC 17 CẠNH**
+
+Nhóm $(\mathbb{Z}/17)^{*}$ xyclic cấp 16, sinh bởi 3. Chuỗi nhóm con cấp $16, 8, 4, 2, 1$ cho tháp trường 4 bước, mỗi bước thêm một căn bậc hai. Bước đầu tiên là $\mathbb{Q}(\sqrt{17})$:
+
+- **Bước 1:** $\eta_{0}$ là tổng $\zeta^{k}$ với $k$ là bình phương mod 17, $\eta_{1}$ là tổng còn lại.
+- **Bước 2:** $\eta_{0} + \eta_{1} = -1$, $\eta_{0}\eta_{1} = -4$.
+- **Bước 3:** $x^{2} + x - 4 = 0$, $\eta_{0} = \dfrac{-1 + \sqrt{17}}{2}$.
+
+Làm tiếp ba lần nữa thì được $2\cos\dfrac{2\pi}{17}$ rồi $\zeta_{17}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Dựng được $n$ cạnh thì dựng được $2n$ cạnh: chia đôi góc.
+- Dựng được $m$ và $n$ cạnh, $\gcd(m, n) = 1$ thì dựng được $mn$ cạnh. Ví dụ 15 cạnh từ 3 và 5.

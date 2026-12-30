@@ -1,0 +1,98 @@
+---
+title: "1. Nhóm giải được"
+author: "Trần Đăng Quang Minh"
+description: "Chuỗi nhóm con có thương giao hoán, chuỗi dẫn xuất, ví dụ các nhóm đối xứng và vì sao S5 không giải được."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Nhóm giải được">
+
+Nhóm $G$ **giải được** nếu có chuỗi nhóm con
+
+$$
+\{1\} = G_{m} \trianglelefteq \dots \trianglelefteq G_{1} \trianglelefteq G_{0} = G
+$$
+
+mà mỗi thương $G_{i}/G_{i+1}$ giao hoán.
+
+</Formula>
+
+Với $G$ hữu hạn, có thể chọn chuỗi để mỗi thương là xyclic **cấp nguyên tố**.
+
+**▸ VÍ DỤ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhóm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chuỗi</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Giải được?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">giao hoán</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{1\} \trianglelefteq G$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$S_{3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{1\} \trianglelefteq A_{3} \trianglelefteq S_{3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$D_{4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{1\} \trianglelefteq \langle\sigma\rangle \trianglelefteq D_{4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$S_{4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{1\} \trianglelefteq V_{4} \trianglelefteq A_{4} \trianglelefteq S_{4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$A_{5}, S_{5}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+![Chuỗi nhóm con của S₄ và tháp trường tương ứng](/content/MAT3347/C7/chuoi-nhom.svg)
+
+**▸ CHUỖI DẪN XUẤT**
+
+Giao hoán tử $[a, b] = aba^{-1}b^{-1}$. $G'$ là nhóm con sinh bởi mọi giao hoán tử. $G'$ là nhóm con chuẩn tắc **nhỏ nhất** mà thương giao hoán.
+
+<Formula title="Cách kiểm tra">
+
+$G$ giải được khi và chỉ khi chuỗi $G \supseteq G' \supseteq G'' \supseteq \dots$ tới được $\{1\}$.
+
+</Formula>
+
+$S_{4}' = A_{4}$, $A_{4}' = V_{4}$, $V_{4}' = \{1\}$: giải được.
+
+**▸ NHÓM CON VÀ NHÓM THƯƠNG**
+
+- $G$ giải được thì mọi nhóm con và mọi nhóm thương giải được.
+- $N \trianglelefteq G$, $N$ và $G/N$ giải được thì $G$ giải được.
+
+**▸ A5 KHÔNG GIẢI ĐƯỢC**
+
+<Formula title="Định lý">
+
+Với $n \ge 5$: $A_{n}' = A_{n}$, nên $A_{n}$ và $S_{n}$ không giải được.
+
+</Formula>
+
+- **Bước 1:** $A_{n}$ sinh bởi các chu trình độ dài 3.
+- **Bước 2:** Với $n \ge 5$ có đủ 5 chữ số khác nhau $a, b, c, d, e$. Đặt $x = (a\,b\,d)$, $y = (a\,c\,e)$. Hợp thành từ phải sang trái: $xyx^{-1}y^{-1} = (a\,b\,c)$.
+- **Bước 3:** Mọi chu trình độ dài 3 là giao hoán tử, nên $A_{n}' = A_{n}$. Chuỗi dẫn xuất đứng mãi ở $A_{n}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Chuẩn tắc trong chuỗi chỉ cần **từng bước**: $G_{i+1} \trianglelefteq G_{i}$, không cần chuẩn tắc trong cả $G$.
+- Bước 2 cần 5 phần tử. $n = 4$ không đủ, nên $S_{4}$ vẫn giải được.

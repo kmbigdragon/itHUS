@@ -1,0 +1,190 @@
+---
+title: "7. Ví dụ đa thức bậc bốn"
+author: "Trần Đăng Quang Minh"
+description: "Nhóm Galois cấp tám và đủ mười trường con của trường phân rã của đa thức x mũ 4 trừ 2, có chương trình kiểm tra."
+---
+
+**▸ BƯỚC 1: TRƯỜNG VÀ BẬC**
+
+$f = x^{4} - 2$, $\theta = \sqrt[4]{2}$. Bốn nghiệm: $\theta, i\theta, -\theta, -i\theta$. $K = \mathbb{Q}(\theta, i)$.
+
+- $[\mathbb{Q}(\theta) : \mathbb{Q}] = 4$ (Eisenstein, $p = 2$).
+- $i \notin \mathbb{Q}(\theta)$ vì trường này gồm toàn số thực, nên $[K : \mathbb{Q}(\theta)] = 2$.
+- $[K : \mathbb{Q}] = 8$.
+
+**▸ BƯỚC 2: NHÓM**
+
+$\theta$ có 4 chỗ đi, $i$ có 2 chỗ, được đúng 8.
+
+![σ quay hình vuông, τ lật qua trục thực](/content/MAT3347/C4/nghiem-bac-bon.svg)
+
+$$
+\sigma^{4} = 1, \qquad \tau^{2} = 1, \qquad \tau\sigma = \sigma^{3}\tau
+$$
+
+Đây là nhóm đối xứng của hình vuông $D_{4}$.
+
+**▸ BƯỚC 3 VÀ 4: MƯỜI NHÓM CON**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhóm con</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cấp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trường bất động</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bậc</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\{1\}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$K$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\langle\tau\rangle$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\theta)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\langle\sigma^{2}\tau\rangle$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(i\theta)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\langle\sigma^{2}\rangle$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\sqrt{2}, i)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\langle\sigma\tau\rangle$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}((1 + i)\theta)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\langle\sigma^{3}\tau\rangle$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}((1 - i)\theta)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\langle\sigma^{2}, \tau\rangle$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\sqrt{2})$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\langle\sigma\rangle$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(i)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\langle\sigma^{2}, \sigma\tau\rangle$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(i\sqrt{2})$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$G$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Tìm trường của $\langle\sigma\tau\rangle$.** $\sigma\tau: \theta \mapsto i\theta$, $i \mapsto -i$. Lấy **tổng trên nhóm**: $\theta + \sigma\tau(\theta) = \theta + i\theta = (1 + i)\theta$. Tổng này chắc chắn đứng yên. Đặt $\beta = (1 + i)\theta$ thì $\beta^{4} = (1 + i)^{4} \cdot 2 = -8$, và $x^{4} + 8$ bất khả quy trên $\mathbb{Q}$, đúng bậc 4.
+
+<Formula title="Mẹo lấy tổng">
+
+$$
+\sum_{h \in H} h(a) \in K^{H} \quad \forall a \in K
+$$
+
+</Formula>
+
+**▸ BƯỚC 5: SƠ ĐỒ**
+
+![Mười trường con và mười nhóm con, ô vàng là chuẩn tắc](/content/MAT3347/C4/dan-bac-bon.svg)
+
+**▸ KIỂM TRA BẰNG CHƯƠNG TRÌNH**
+
+Trong chương trình `t` là $\theta$, `s` là $\sigma$, `c` là $\tau$. Mỗi dòng in cơ sở của trường bất động.
+
+```python title="cap_tu_dang_cau.py"
+# Trường phân rã của x^4 - 2: K = Q(t, i), t^4 = 2, cơ sở t^a i^b (a = 0..3, b = 0..1)
+# s: t -> i t, i -> i        c: t -> t, i -> -i
+from itertools import product
+
+
+def apply(k, m, a, b):
+    """s^k c^m tác động lên t^a i^b, trả về (dấu, a, b)."""
+    sign = (-1) ** (m * b)            # c đổi dấu i
+    e = b + k * a                     # s^k: t^a -> i^(k a) t^a
+    return sign * (-1) ** (e % 4 // 2), a, e % 2
+
+
+def fixed_basis(H):
+    """Chiều của trường bất động: lấy trung bình trên H."""
+    images = []
+    for a, b in product(range(4), range(2)):
+        v = {}
+        for k, m in H:
+            s, a2, b2 = apply(k, m, a, b)
+            v[a2, b2] = v.get((a2, b2), 0) + s
+        v = {key: c for key, c in v.items() if c}
+        if v and v not in images and {key: -c for key, c in v.items()} not in images:
+            images.append(v)
+    return images
+
+
+subgroups = {
+    "{1}": [(0, 0)],
+    "<c>": [(0, 0), (0, 1)],
+    "<s2 c>": [(0, 0), (2, 1)],
+    "<s2>": [(0, 0), (2, 0)],
+    "<s c>": [(0, 0), (1, 1)],
+    "<s3 c>": [(0, 0), (3, 1)],
+    "<s2, c>": [(0, 0), (2, 0), (0, 1), (2, 1)],
+    "<s>": [(0, 0), (1, 0), (2, 0), (3, 0)],
+    "<s2, s c>": [(0, 0), (2, 0), (1, 1), (3, 1)],
+    "G": list(product(range(4), range(2))),
+}
+
+
+def show(v):
+    term = lambda a, b: ("t" + (f"^{a}" if a > 1 else "") if a else "") + ("i" if b else "") or "1"
+    return " + ".join(f"{'-' if c < 0 else ''}{term(*k)}" for k, c in v.items()).replace("+ -", "- ")
+
+
+for name, H in subgroups.items():
+    B = fixed_basis(H)
+    print(f"{name:10} cấp {len(H)}, bậc trường bất động {len(B)}: {', '.join(map(show, B))}")
+```
+```output
+{1}        cấp 1, bậc trường bất động 8: 1, i, t, ti, t^2, t^2i, t^3, t^3i
+<c>        cấp 2, bậc trường bất động 4: 1, t, t^2, t^3
+<s2 c>     cấp 2, bậc trường bất động 4: 1, ti, t^2, t^3i
+<s2>       cấp 2, bậc trường bất động 4: 1, i, t^2, t^2i
+<s c>      cấp 2, bậc trường bất động 4: 1, t + ti, t^2i, t^3 - t^3i
+<s3 c>     cấp 2, bậc trường bất động 4: 1, t - ti, t^2i, t^3 + t^3i
+<s2, c>    cấp 4, bậc trường bất động 2: 1, t^2
+<s>        cấp 4, bậc trường bất động 2: 1, i
+<s2, s c>  cấp 4, bậc trường bất động 2: 1, t^2i
+G          cấp 8, bậc trường bất động 1: 1
+```
+
+Ví dụ dòng `<s c>`: cơ sở $1, \theta + i\theta, i\theta^{2}, \theta^{3} - i\theta^{3}$, đúng là $\mathbb{Q}((1 + i)\theta)$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Trường $\mathbb{Q}((1 + i)\theta)$ và $\mathbb{Q}(i\sqrt{2})$ rất dễ bỏ sót nếu chỉ đoán.
+- $\langle\tau\rangle$ không chuẩn tắc trong $G$ nhưng chuẩn tắc trong $\langle\sigma^{2}, \tau\rangle$. Vì thế $\mathbb{Q}(\theta)$ Galois trên $\mathbb{Q}(\sqrt{2})$ mà không Galois trên $\mathbb{Q}$.

@@ -1,0 +1,117 @@
+---
+title: "4. Câu hỏi lý thuyết và đúng sai"
+author: "Trần Đăng Quang Minh"
+description: "Câu hỏi hay gặp khi thi vấn đáp và các mệnh đề đúng sai có giải thích ngắn, ví dụ phản chứng cụ thể."
+---
+
+**▸ CÂU HỎI HAY GẶP**
+
+- **Vì sao vành thương theo đa thức bất khả quy là trường?** Mọi $g$ không chia hết cho $f$ đều nguyên tố cùng nhau với $f$. Đẳng thức Bezout cho nghịch đảo.
+- **Vì sao tự đẳng cấu đưa nghiệm thành nghiệm?** Vì nó giữ nguyên hệ số và giữ phép toán.
+- **Phát biểu định lý cơ bản.** Tương ứng một một, đảo thứ tự, giữa trường trung gian và nhóm con. $[K : E] = |H|$. $E/F$ Galois khi và chỉ khi $H$ chuẩn tắc.
+- **Vì sao nhóm Galois của trường hữu hạn xyclic?** Phép $a \mapsto a^{p}$ có cấp đúng bằng bậc của mở rộng.
+- **Vì sao phương trình bậc 5 không có công thức nghiệm?** Vì có phương trình bậc 5 với nhóm $S_{5}$, mà $S_{5}$ không giải được.
+- **Vì sao không chia ba được góc 60 độ?** $\cos 20^{\circ}$ có bậc 3, không là lũy thừa của 2.
+
+**▸ ĐÚNG HAY SAI**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mệnh đề</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Giải thích</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đa thức không có nghiệm hữu tỉ thì bất khả quy trên $\mathbb{Q}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{4} + 4$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Mọi mở rộng bậc 2 của $\mathbb{Q}$ đều Galois</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có một nghiệm thì có nghiệm kia</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mọi mở rộng bậc 3 của $\mathbb{Q}$ đều Galois</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\sqrt[3]{2})$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Mở rộng hữu hạn thì đại số</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1, \alpha, \dots, \alpha^{n}$ phụ thuộc tuyến tính</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mở rộng đại số thì hữu hạn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\bar{\mathbb{Q}}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$K/E$ và $E/F$ Galois thì $K/F$ Galois</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q} \subset \mathbb{Q}(\sqrt{2}) \subset \mathbb{Q}(\sqrt[4]{2})$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$K/F$ Galois thì $K/E$ Galois</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cùng đa thức</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Trường 4 phần tử là $\mathbb{Z}/4$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2 \cdot 2 = 0$ trong $\mathbb{Z}/4$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hai trường hữu hạn cùng số phần tử thì đẳng cấu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trường phân rã của $x^{q} - x$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Trường 8 phần tử chứa trường 4 phần tử</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2 không là ước của 3</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mọi phương trình bậc 5 đều không giải được bằng căn thức</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{5} - 2$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Số có bậc 4 trên $\mathbb{Q}$ thì dựng được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nghiệm thực của $x^{4} - 4x + 2$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Nhóm Galois của đa thức bất khả quy bậc $n$ có cấp chia hết cho $n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đặc số 0, nhóm bắc cầu trên $n$ nghiệm</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbb{Q}(\sqrt{2}, \sqrt{3})$ là mở rộng đơn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sinh bởi $\sqrt{2} + \sqrt{3}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đa giác đều 9 cạnh dựng được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\varphi(9) = 6$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CÁCH TRÌNH BÀY BÀI TÌM NHÓM GALOIS**
+
+- **Bước 1:** Viết rõ các nghiệm và trường phân rã.
+- **Bước 2:** Tính bậc, nói rõ vì sao từng bước đa thức bất khả quy.
+- **Bước 3:** Lập bảng: phần tử sinh đi đâu. Đếm số khả năng, so với bậc.
+- **Bước 4:** Chọn phần tử sinh của nhóm, tính cấp và quan hệ, gọi tên nhóm.
+- **Bước 5:** Liệt kê nhóm con, tính trường bất động, vẽ hai sơ đồ.
+
+**▸ ⚠️ LƯU Ý**
+
+- Nói "sai" thì phải kèm **ví dụ phản chứng** cụ thể.

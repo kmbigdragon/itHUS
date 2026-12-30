@@ -1,0 +1,60 @@
+---
+title: "3. Mở rộng xyclic"
+author: "Trần Đăng Quang Minh"
+description: "Thêm căn bậc n khi trường đã có căn đơn vị, giải thức Lagrange, lý thuyết Kummer và ví dụ đa thức bậc ba."
+---
+
+**▸ THÊM CĂN BẬC N**
+
+$F$ chứa căn nguyên thủy bậc $n$ là $\zeta$, đặc số không là ước của $n$. $K = F(\alpha)$ với $\alpha^{n} = a \in F$.
+
+- Các nghiệm của $x^{n} - a$ là $\zeta^{k}\alpha$, đều thuộc $K$. Vậy $K/F$ Galois.
+- $\sigma \in Gal(K/F)$ cho $\sigma(\alpha) = \zeta^{k}\alpha$. Ánh xạ $\sigma \mapsto k$ nhúng nhóm vào $\mathbb{Z}/n$.
+
+Vậy nhóm **xyclic**, cấp là ước của $n$.
+
+**▸ CHIỀU NGƯỢC LẠI**
+
+<Formula title="Định lý Kummer">
+
+$F$ chứa căn nguyên thủy bậc $n$, đặc số không là ước của $n$. $K/F$ Galois với nhóm xyclic cấp $n$ khi và chỉ khi $K = F(\alpha)$ với $\alpha^{n} \in F$ và $[K : F] = n$.
+
+</Formula>
+
+Tìm $\alpha$ bằng **giải thức Lagrange**. Gọi $\sigma$ là phần tử sinh, $\beta \in K$:
+
+<Formula title="Giải thức Lagrange">
+
+$$
+u = \beta + \zeta\sigma(\beta) + \zeta^{2}\sigma^{2}(\beta) + \dots + \zeta^{n-1}\sigma^{n-1}(\beta)
+$$
+
+</Formula>
+
+- **Bước 1:** $\sigma(u) = \zeta^{-1}u$.
+- **Bước 2:** $\sigma(u^{n}) = u^{n}$, nên $u^{n} \in F$.
+- **Bước 3:** Các tự đẳng cấu khác nhau thì độc lập tuyến tính, nên chọn được $\beta$ để $u \ne 0$.
+- **Bước 4:** $u$ có đủ $n$ liên hợp $\zeta^{-k}u$, nên $K = F(u)$.
+
+**▸ VÍ DỤ: ĐA THỨC BẬC BA CÓ NHÓM XYCLIC**
+
+$f = x^{3} - 3x + 1$ có biệt thức $81 = 9^{2}$, nhóm $A_{3} \cong C_{3}$. Trên $\mathbb{Q}$ không có $\omega$, nên phải thêm $\omega$ trước.
+
+- **Bước 1:** $F = \mathbb{Q}(\omega)$. $f$ vẫn bất khả quy trên $F$ vì 2 và 3 nguyên tố cùng nhau.
+- **Bước 2:** Đặt $x = u + 1/u$: $u^{3} + u^{-3} + 1 = 0$, tức $u^{6} + u^{3} + 1 = 0$, $u^{3} = \omega$ hoặc $\omega^{2}$.
+- **Bước 3:** $u = \zeta_{9}$, $K = F(\sqrt[3]{\omega}) = \mathbb{Q}(\zeta_{9})$.
+- **Bước 4:** Nghiệm của $f$: $\zeta_{9} + \zeta_{9}^{-1} = 2\cos 40^{\circ}$, $2\cos 80^{\circ}$, $2\cos 160^{\circ}$.
+
+**▸ KHI TRƯỜNG KHÔNG CÓ CĂN ĐƠN VỊ**
+
+$x^{n} - a$ trên $\mathbb{Q}$ có trường phân rã $\mathbb{Q}(\zeta_{n}, \sqrt[n]{a})$, đi qua hai bước:
+
+$$
+\mathbb{Q} \subseteq \mathbb{Q}(\zeta_{n}) \subseteq \mathbb{Q}(\zeta_{n}, \sqrt[n]{a})
+$$
+
+Bước đầu nhóm giao hoán, bước sau nhóm xyclic. Cả nhóm thường không giao hoán, như $S_{3}$ với $x^{3} - 2$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Bỏ điều kiện "chứa căn đơn vị" thì sai: $\mathbb{Q}(\sqrt[3]{2})/\mathbb{Q}$ không Galois, còn trường phân rã của $x^{3} - 3x + 1$ trên $\mathbb{Q}$ có nhóm $C_{3}$ nhưng không sinh bởi một căn bậc ba của số hữu tỉ.

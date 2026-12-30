@@ -1,0 +1,62 @@
+---
+title: "2. Tự đẳng cấu Frobenius"
+author: "Trần Đăng Quang Minh"
+description: "Phép lũy thừa p là tự đẳng cấu, nhóm Galois của trường hữu hạn là xyclic, quỹ đạo và đa thức tối tiểu."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Tự đẳng cấu Frobenius">
+
+$$
+\varphi: \mathbb{F}_{p^{n}} \to \mathbb{F}_{p^{n}}, \qquad \varphi(a) = a^{p}
+$$
+
+</Formula>
+
+- $\varphi(ab) = \varphi(a)\varphi(b)$ và $\varphi(a + b) = \varphi(a) + \varphi(b)$.
+- Đơn ánh trên tập hữu hạn thì là song ánh.
+- $\varphi(a) = a$ khi và chỉ khi $a \in \mathbb{F}_{p}$, vì $x^{p} - x$ có đúng $p$ nghiệm.
+
+**▸ NHÓM GALOIS**
+
+<Formula title="Nhóm Galois của trường hữu hạn">
+
+$$
+Gal(\mathbb{F}_{p^{n}}/\mathbb{F}_{p}) = \langle\varphi\rangle \cong C_{n}
+$$
+
+</Formula>
+
+**Vì sao:** $\varphi^{k}(a) = a^{p^{k}}$. Nếu $\varphi^{k} = 1$ thì $x^{p^{k}} - x$ có $p^{n}$ nghiệm, nên $k \ge n$. Vậy $\varphi$ có cấp đúng $n$, bằng bậc của mở rộng.
+
+Mọi mở rộng của trường hữu hạn đều Galois, nhóm xyclic. Nhóm con của $C_{n}$ ứng với ước của $n$, khớp với các trường con ở bài trước: $\langle\varphi^{m}\rangle \leftrightarrow \mathbb{F}_{p^{m}}$.
+
+**▸ QUỸ ĐẠO VÀ ĐA THỨC TỐI TIỂU**
+
+Các liên hợp của $a$ là $a, a^{p}, a^{p^{2}}, \dots$ cho tới khi quay lại $a$.
+
+![Bốn quỹ đạo trong trường 8 phần tử](/content/MAT3347/C5/frobenius.svg)
+
+**Ví dụ:** đa thức tối tiểu của $a + 1$ trong $\mathbb{F}_{8}$, với $a^{3} = a + 1$.
+
+- **Bước 1:** Quỹ đạo: $a + 1 \to a^{2} + 1 \to a^{4} + 1 = a^{2} + a + 1 \to a + 1$. Ba phần tử, nên bậc 3.
+- **Bước 2:** $y = a + 1$ thì $a = y + 1$. Thay vào $a^{3} + a + 1 = 0$: $(y + 1)^{3} + (y + 1) + 1 = 0$.
+- **Bước 3:** Khai triển modulo 2: $y^{3} + y^{2} + y + 1 + y + 1 + 1 = y^{3} + y^{2} + 1$.
+
+Vậy đa thức tối tiểu là $x^{3} + x^{2} + 1$.
+
+Nhân bốn đa thức tối tiểu:
+
+$$
+x(x + 1)(x^{3} + x + 1)(x^{3} + x^{2} + 1) = x^{8} - x
+$$
+
+**▸ TRÊN TRƯỜNG Q PHẦN TỬ**
+
+Gốc là $\mathbb{F}_{q}$ thì phần tử sinh là $a \mapsto a^{q}$, và $Gal(\mathbb{F}_{q^{n}}/\mathbb{F}_{q}) \cong C_{n}$.
+
+**▸ ⚠️ LƯU Ý**
+
+- $\varphi$ là tự đẳng cấu chỉ vì đặc số là $p$. Bình phương trên $\mathbb{R}$ không phải tự đẳng cấu.
+- Phần tử sinh của **nhóm nhân** và phần tử sinh của **mở rộng** khác nhau. Mọi phần tử sinh nhóm nhân đều sinh ra mở rộng, ngược lại thì không.

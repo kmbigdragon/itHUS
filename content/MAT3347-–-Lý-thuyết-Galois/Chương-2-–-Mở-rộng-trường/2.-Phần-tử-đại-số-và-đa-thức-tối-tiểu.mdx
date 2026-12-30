@@ -1,0 +1,75 @@
+---
+title: "2. Phần tử đại số và đa thức tối tiểu"
+author: "Trần Đăng Quang Minh"
+description: "Phần tử đại số và siêu việt, đa thức tối tiểu, cách tìm bằng bình phương liên tiếp và cấu trúc của mở rộng đơn."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+$\alpha \in E$ là **đại số** trên $F$ nếu là nghiệm của một đa thức khác 0 trong $F[x]$. Không phải thì gọi là **siêu việt**.
+
+![Mọi số trong các mở rộng hữu hạn của ℚ đều là số đại số](/content/MAT3347/C2/dai-so-sieu-viet.svg)
+
+$\pi$ và $e$ siêu việt trên $\mathbb{Q}$ (định lý khó, ta công nhận).
+
+<Formula title="Đa thức tối tiểu">
+
+Đa thức hệ số đầu bằng 1, bậc nhỏ nhất trong $F[x]$ nhận $\alpha$ làm nghiệm. Ký hiệu $m_{\alpha}$.
+
+</Formula>
+
+- $m_{\alpha}$ **bất khả quy** và là duy nhất.
+- $f(\alpha) = 0$ khi và chỉ khi $m_{\alpha} \mid f$.
+- Ngược lại: đa thức hệ số đầu bằng 1, **bất khả quy**, nhận $\alpha$ làm nghiệm thì chính là $m_{\alpha}$.
+
+**▸ MỞ RỘNG ĐƠN**
+
+<Formula title="Cấu trúc của mở rộng đơn">
+
+$$
+F(\alpha) \cong F[x]/(m_{\alpha}), \qquad [F(\alpha) : F] = \deg m_{\alpha}
+$$
+
+</Formula>
+
+Cơ sở: $1, \alpha, \alpha^{2}, \dots, \alpha^{n-1}$ với $n = \deg m_{\alpha}$.
+
+**▸ TÌM ĐA THỨC TỐI TIỂU**
+
+**Ví dụ:** $\alpha = \sqrt{2} + \sqrt{3}$.
+
+- **Bước 1:** Khử căn: $\alpha^{2} = 5 + 2\sqrt{6}$.
+- **Bước 2:** $(\alpha^{2} - 5)^{2} = 24$, nên $\alpha^{4} - 10\alpha^{2} + 1 = 0$.
+- **Bước 3:** Kiểm tra $x^{4} - 10x^{2} + 1$ bất khả quy trên $\mathbb{Q}$:
+  - Nghiệm hữu tỉ chỉ có thể là $\pm 1$, thay vào được $-8$: không có nhân tử bậc 1.
+  - Thử $(x^{2} + ax + b)(x^{2} - ax + c)$ với $bc = 1$. $b = c = \pm 1$ cho $a^{2} = 12$ hoặc $a^{2} = 8$: không có $a$ nguyên.
+- **Bước 4:** Vậy $m_{\alpha} = x^{4} - 10x^{2} + 1$, bậc 4.
+
+```python title="toi_tieu.py"
+from sympy import I, Rational, cbrt, minimal_polynomial, sqrt, symbols
+
+x = symbols("x")
+elements = {
+    "căn 2 + căn 3": sqrt(2) + sqrt(3),
+    "căn(1 + căn 2)": sqrt(1 + sqrt(2)),
+    "căn 2 + căn bậc ba của 2": sqrt(2) + cbrt(2),
+    "1 + i": 1 + I,
+    "(-1 + i căn 3)/2": Rational(-1, 2) + sqrt(3) * I / 2,
+}
+for name, a in elements.items():
+    m = minimal_polynomial(a, x)
+    print(f"{name}: {m}")
+```
+```output
+căn 2 + căn 3: x**4 - 10*x**2 + 1
+căn(1 + căn 2): x**4 - 2*x**2 - 1
+căn 2 + căn bậc ba của 2: x**6 - 6*x**4 - 4*x**3 + 12*x**2 - 24*x - 4
+1 + i: x**2 - 2*x + 2
+(-1 + i căn 3)/2: x**2 + x + 1
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Tìm được đa thức nhận $\alpha$ làm nghiệm mới xong một nửa. Phải kiểm tra **bất khả quy**.
+- Đa thức tối tiểu phụ thuộc trường: của $\sqrt{2}$ trên $\mathbb{Q}$ là $x^{2} - 2$, trên $\mathbb{Q}(\sqrt{2})$ là $x - \sqrt{2}$.
+- $\alpha$ siêu việt thì $F(\alpha) \cong F(x)$, bậc vô hạn.

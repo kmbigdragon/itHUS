@@ -1,0 +1,133 @@
+---
+title: "5. Tính nhóm Galois bậc ba và bậc bốn"
+author: "Trần Đăng Quang Minh"
+description: "Dùng biệt thức và giải thức bậc ba để tìm nhóm Galois, bảng tra và ví dụ cho từng nhóm có thể xảy ra."
+---
+
+**▸ BIỆT THỨC VÀ HOÁN VỊ CHẴN**
+
+$\delta = \prod_{i < j}(\alpha_{i} - \alpha_{j})$, $\Delta = \delta^{2} \in F$. Hoán vị chẵn giữ $\delta$, hoán vị lẻ đổi dấu.
+
+<Formula title="Biệt thức và nhóm thay phiên">
+
+Đặc số khác 2, $f$ không có nghiệm bội: $Gal(f) \subseteq A_{n}$ khi và chỉ khi $\Delta$ là **bình phương** trong $F$.
+
+</Formula>
+
+Tổng quát: trường bất động của $Gal(f) \cap A_{n}$ là $F(\sqrt{\Delta})$.
+
+**▸ BẬC BA**
+
+$f$ bất khả quy bậc ba thì nhóm bắc cầu trong $S_{3}$, chỉ có thể là $A_{3}$ hoặc $S_{3}$.
+
+- $\Delta$ là bình phương: $A_{3}$.
+- $\Delta$ không là bình phương: $S_{3}$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$f$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\Delta$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhóm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{3} - 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-108$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$S_{3}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{3} - x - 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4 - 27 = -23$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$S_{3}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^{3} - 3x + 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$81 = 9^{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$A_{3}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BẬC BỐN**
+
+Nhóm con bắc cầu của $S_{4}$: $S_{4}, A_{4}, D_{4}, C_{4}, V_{4}$.
+
+![Tra nhóm theo giải thức và biệt thức](/content/MAT3347/C7/bac-bon.svg)
+
+**Với đa thức trùng phương** $x^{4} + bx^{2} + d$ bất khả quy trên $\mathbb{Q}$:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Điều kiện</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhóm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$d$ là bình phương</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$V_{4}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$d(b^{2} - 4d)$ là bình phương</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$C_{4}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">còn lại</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$D_{4}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ VÍ DỤ**
+
+**$x^{4} + x + 1$:** $p = 0$, $q = 1$, $r = 1$.
+
+- **Bước 1:** Bất khả quy, vì bất khả quy mod 2.
+- **Bước 2:** $r(y) = y^{3} - 4y - 1$. Không có nghiệm $\pm 1$ nên bất khả quy.
+- **Bước 3:** $\Delta = 256r^{3} - 27q^{4} = 229$, không là bình phương. Nhóm $S_{4}$.
+
+**$x^{4} + 8x + 12$:** $r(y) = y^{3} - 48y - 64$. Đặt $y = 4z$: $z^{3} - 3z - 1$ bất khả quy. $\Delta = 256 \cdot 12^{3} - 27 \cdot 8^{4} = 331776 = 576^{2}$. Nhóm $A_{4}$.
+
+**$x^{4} - 2$:** $r(y) = y^{3} + 8y = y(y^{2} + 8)$, một nghiệm hữu tỉ. $b = 0$, $d = -2$: $d(b^{2} - 4d) = -16$, không là bình phương. Nhóm $D_{4}$.
+
+**$x^{4} - 10x^{2} + 1$:** $d = 1$ là bình phương. Nhóm $V_{4}$. Giải thức $(y + 10)(y - 2)(y + 2)$ có ba nghiệm hữu tỉ, khớp.
+
+**$x^{4} - 5x^{2} + 5$:** $d(b^{2} - 4d) = 5 \cdot 5 = 25$. Nhóm $C_{4}$.
+
+**▸ KIỂM TRA BẰNG CHƯƠNG TRÌNH**
+
+```python title="nhom_galois.py"
+from sympy import Poly, discriminant, symbols
+from sympy.polys.numberfields.galoisgroups import galois_group
+
+x = symbols("x")
+for f in (x**3 - 2, x**3 - 3*x + 1, x**4 - 10*x**2 + 1, x**4 + x**3 + x**2 + x + 1,
+          x**4 - 2, x**4 + 8*x + 12, x**4 + x + 1, x**5 - 2, x**5 - 4*x + 2):
+    G, _ = galois_group(Poly(f, x), by_name=True)
+    print(f"{f}: nhóm {G.name}, biệt thức {discriminant(f, x)}")
+```
+```output
+x**3 - 2: nhóm S3, biệt thức -108
+x**3 - 3*x + 1: nhóm A3, biệt thức 81
+x**4 - 10*x**2 + 1: nhóm V, biệt thức 147456
+x**4 + x**3 + x**2 + x + 1: nhóm C4, biệt thức 125
+x**4 - 2: nhóm D4, biệt thức -2048
+x**4 + 8*x + 12: nhóm A4, biệt thức 331776
+x**4 + x + 1: nhóm S4, biệt thức 229
+x**5 - 2: nhóm M20, biệt thức 50000
+x**5 - 4*x + 2: nhóm S5, biệt thức -212144
+```
+
+`V` là $V_{4}$. `M20` là nhóm cấp 20 của $x^{5} - 2$, giải được.
+
+**▸ ⚠️ LƯU Ý**
+
+- Bảng chỉ dùng cho $f$ **bất khả quy**. $f$ tách được thì xét từng nhân tử trước.
+- $D_{4}$ và $C_{4}$ đều cho $r$ có đúng một nghiệm hữu tỉ, phải kiểm tra thêm.
