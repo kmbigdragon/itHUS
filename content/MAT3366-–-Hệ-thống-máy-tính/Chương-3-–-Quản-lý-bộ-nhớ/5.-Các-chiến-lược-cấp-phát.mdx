@@ -1,0 +1,164 @@
+---
+title: "5. Các chiến lược cấp phát"
+author: "Trần Đăng Quang Minh"
+description: "So sánh first fit, next fit, best fit, worst fit và quick fit khi chọn vùng nhớ rỗi, kèm ví dụ chạy từng bước."
+---
+
+**▸ BÀI TOÁN**
+
+Có nhiều vùng rỗi dài ngắn khác nhau. Yêu cầu $k$ KB có thể đặt vào nhiều vùng. Chọn vùng nào?
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chiến lược</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách chọn</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">First fit</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vùng **đầu tiên** đủ lớn, tìm từ đầu danh sách</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Next fit</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">như first fit, nhưng tìm tiếp từ **chỗ dừng lần trước**</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Best fit</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vùng đủ lớn mà **nhỏ nhất**</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Worst fit</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vùng **lớn nhất**</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Quick fit</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giữ sẵn danh sách riêng cho các cỡ hay dùng</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ VÍ DỤ**
+
+Các vùng rỗi theo thứ tự địa chỉ: 10, 4, 20, 18, 7, 9, 12, 15 KB. Xin lần lượt 12, 10, 9 KB.
+
+![Kết quả của bốn chiến lược với cùng dãy yêu cầu](/content/MAT3366/C3/fit.svg)
+
+**First fit**
+
+- Xin 12: 10 không đủ, 4 không đủ, 20 đủ. Còn $20 - 12 = 8$.
+- Xin 10: vùng đầu tiên 10 vừa đúng. Còn 0.
+- Xin 9: 0, 4, 8 không đủ, 18 đủ. Còn 9.
+
+**Next fit**
+
+- Xin 12: vào vùng 20, còn 8. Nhớ vị trí này.
+- Xin 10: từ vùng 8 đi tiếp, vùng 18 đủ. Còn 8.
+- Xin 9: 8, 7 không đủ, 9 vừa đúng. Còn 0.
+
+**Best fit**
+
+- Xin 12: vùng 12 vừa đúng. Xin 10: vùng 10 vừa đúng. Xin 9: vùng 9 vừa đúng.
+
+**Worst fit**
+
+- Xin 12: vùng 20 lớn nhất, còn 8.
+- Xin 10: vùng 18 lớn nhất, còn 8.
+- Xin 9: vùng 15 lớn nhất, còn 6.
+
+```c title="fit.c"
+#include <stdio.h>
+#include <string.h>
+#define N 8
+
+enum { FIRST, NEXT, BEST, WORST };
+
+int find(int hole[], int size, int how, int *last) {
+    int best = -1;
+    for (int t = 0; t < N; t++) {
+        int i = how == NEXT ? (*last + t) % N : t;      // next fit bắt đầu từ chỗ cũ
+        if (hole[i] < size) continue;
+        if (how == FIRST || how == NEXT) { *last = i; return i; }
+        if (best < 0 || (how == BEST && hole[i] < hole[best])
+                     || (how == WORST && hole[i] > hole[best])) best = i;
+    }
+    return best;
+}
+
+int main(void) {
+    const char *name[] = {"First", "Next ", "Best ", "Worst"};
+    int init[N] = {10, 4, 20, 18, 7, 9, 12, 15}, request[] = {12, 10, 9};
+    for (int how = FIRST; how <= WORST; how++) {
+        int hole[N], last = 0;
+        memcpy(hole, init, sizeof init);
+        for (int r = 0; r < 3; r++) hole[find(hole, request[r], how, &last)] -= request[r];
+        printf("%s:", name[how]);
+        for (int i = 0; i < N; i++) printf(" %2d", hole[i]);
+        printf("\n");
+    }
+    return 0;
+}
+```
+```output
+First:  0  4  8  9  7  9 12 15
+Next : 10  4  8  8  7  0 12 15
+Best :  0  4 20 18  7  0  0 15
+Worst: 10  4  8  8  7  9 12  6
+```
+
+**▸ SO SÁNH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chiến lược</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tốc độ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bộ nhớ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">First fit</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhanh, dừng ngay khi thấy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tốt</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Next fit</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhanh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">kém first fit một chút</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Best fit</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chậm, phải duyệt hết</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">để lại nhiều mẩu rất nhỏ, vô dụng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Worst fit</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chậm, phải duyệt hết</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhanh hết vùng lớn</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Quick fit</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">rất nhanh khi xin</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trả bộ nhớ và gộp vùng thì chậm</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Trong ví dụ trên best fit cho kết quả đẹp vì có đúng ba vùng vừa khít. Thực tế ít khi như vậy. Trong nhiều thử nghiệm, first fit vừa nhanh vừa ít phân mảnh.
+
+**▸ TĂNG TỐC**
+
+- Tách riêng danh sách vùng rỗi và vùng bận: xin thì nhanh, trả thì chậm hơn vì phải sửa cả hai danh sách.
+- Xếp danh sách rỗi theo kích thước: best fit thành nhanh như first fit, nhưng gộp vùng khó hơn.
+- Cất thông tin ngay trong vùng rỗi: hai word đầu ghi kích thước và con trỏ, không tốn thêm bộ nhớ.
+
+**▸ ⚠️ LƯU Ý**
+
+- Cả bốn chiến lược đều phải gộp vùng rỗi khi trả, nếu không bộ nhớ vỡ vụn dần.
+- Hàm `malloc` trong C cũng phải giải bài toán này bên trong heap của tiến trình.

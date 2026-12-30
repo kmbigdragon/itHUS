@@ -1,0 +1,165 @@
+---
+title: "2. Vùng nhớ chung"
+author: "Trần Đăng Quang Minh"
+description: "Tạo vùng nhớ chung POSIX bằng shm_open, ftruncate, mmap, chương trình cha con cùng đọc ghi một cấu trúc và cách dọn dẹp."
+---
+
+**▸ CÁC BƯỚC**
+
+![Sáu bước dùng vùng nhớ chung và hai tiến trình cùng ánh xạ](/content/MAT3366/C7/shm-cac-buoc.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hàm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Việc làm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`shm_open(tên, cờ, quyền)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tạo hoặc mở, trả về mô tả tệp</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`ftruncate(fd, n)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đặt độ dài (lúc mới tạo là 0)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`mmap(...)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ánh xạ vào bộ nhớ của tiến trình, trả về con trỏ</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dùng con trỏ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đọc, ghi như bộ nhớ thường</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`munmap(p, n)`, `close(fd)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bỏ ánh xạ</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`shm_unlink(tên)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xóa đối tượng khỏi hệ thống</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CÁC CỜ CỦA SHM_OPEN**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cờ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ý nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`O_CREAT`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tạo mới nếu chưa có</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`O_EXCL`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đi cùng `O_CREAT`: đã có thì báo lỗi</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`O_RDONLY`, `O_RDWR`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chỉ đọc, đọc và ghi</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`O_TRUNC`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cắt về độ dài 0</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ THAM SỐ CỦA MMAP**
+
+```c
+void *mmap(void *addr, size_t length, int prot, int flags, int fd, off_t offset);
+```
+
+- `addr`: để `NULL` cho hệ điều hành tự chọn.
+- `prot`: `PROT_READ | PROT_WRITE`.
+- `flags`: phải là `MAP_SHARED` thì bên kia mới thấy. `MAP_PRIVATE` tạo bản riêng.
+- Lỗi thì trả về `MAP_FAILED`, không phải `NULL`.
+
+**▸ CHƯƠNG TRÌNH**
+
+```c title="shm.c"
+#include <assert.h>
+#include <fcntl.h>
+#include <stdio.h>
+#include <sys/mman.h>
+#include <sys/wait.h>
+#include <unistd.h>
+
+struct permission { int user, group, other; };
+
+int main(void) {
+    // tạo đối tượng vùng nhớ chung, kết quả là một mô tả tệp
+    int fd = shm_open("/mat3366", O_CREAT | O_EXCL | O_RDWR, 0600);
+    assert(fd != -1);
+    assert(ftruncate(fd, sizeof(struct permission)) != -1);     // đặt độ dài
+
+    struct permission *perm = mmap(NULL, sizeof *perm, PROT_READ | PROT_WRITE,
+                                   MAP_SHARED, fd, 0);          // ánh xạ vào tiến trình
+    assert(perm != MAP_FAILED);
+
+    if (fork() == 0) {                          // con ghi vào vùng nhớ chung
+        perm->user = 6;
+        perm->group = 4;
+        perm->other = 0;
+        munmap(perm, sizeof *perm);
+        close(fd);
+        return 0;
+    }
+
+    wait(NULL);                                 // cha chờ con ghi xong
+    printf("quyền: 0%d%d%d\n", perm->user, perm->group, perm->other);
+
+    munmap(perm, sizeof *perm);
+    close(fd);
+    shm_unlink("/mat3366");                     // xóa đối tượng
+    return 0;
+}
+```
+```output
+quyền: 0640
+```
+
+```bash
+gcc shm.c -o shm        # glibc cũ hơn 2.34 thì thêm -lrt
+```
+
+Con ghi `6 4 0` vào cấu trúc, cha đọc ra đúng `0640`. So với [Tiến trình](/subjects/mat3366-he-thong-may-tinh/chuong-6-tien-trinh-va-tuong-tranh/1-tien-trinh): biến thường thì con sửa, cha không thấy.
+
+**▸ DÙNG MMAP VỚI TỆP**
+
+`mmap` còn ánh xạ được tệp thật: đọc ghi tệp như đọc ghi mảng. Hệ điều hành tự ghi phần đã sửa xuống đĩa. Cần ghi ngay thì gọi `msync(p, n, MS_SYNC)`.
+
+**▸ KHI CÁC TIẾN TRÌNH CÙNG CHA**
+
+Không cần đặt tên, dùng ánh xạ ẩn danh rồi mới `fork`:
+
+```c
+int *p = mmap(NULL, sizeof *p, PROT_READ | PROT_WRITE,
+              MAP_SHARED | MAP_ANONYMOUS, -1, 0);
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Tên phải bắt đầu bằng `/` và không có dấu `/` nào khác.
+- Quên `shm_unlink` thì đối tượng còn lại trong `/dev/shm` sau khi chương trình kết thúc. Lần chạy sau dùng `O_EXCL` sẽ báo lỗi.
+- Không cất **con trỏ** vào vùng nhớ chung: địa chỉ ở hai tiến trình có thể khác nhau. Hãy cất chỉ số hoặc độ dời.
+- Vùng nhớ chung không tự đồng bộ. Nhiều bên cùng ghi thì phải thêm semaphore.

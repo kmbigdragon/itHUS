@@ -1,0 +1,153 @@
+---
+title: "9. Cửa hàng cắt tóc"
+author: "Trần Đăng Quang Minh"
+description: "Bài toán thợ cắt tóc ngủ gật với số ghế chờ hữu hạn, lời giải bằng ba semaphore và chương trình chạy thử với sáu khách."
+---
+
+**▸ BÀI TOÁN**
+
+Cửa hàng có một thợ, một ghế cắt và $n$ ghế chờ.
+
+- Không có khách: thợ ngủ.
+- Khách tới lúc thợ ngủ: đánh thức thợ.
+- Khách tới lúc thợ đang cắt: còn ghế thì ngồi chờ, hết ghế thì bỏ đi.
+
+Đây là mô hình của máy chủ có hàng đợi hữu hạn: tổng đài, máy in, máy chủ web.
+
+**▸ BIẾN DÙNG**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Biến</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khởi tạo</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ý nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`customers`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số khách đang chờ, thợ ngủ ở đây</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`barbers`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số thợ sẵn sàng, khách ngủ ở đây</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`mutex`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bảo vệ `waiting`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`waiting`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số khách đang chờ</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Vì sao cần cả `waiting` lẫn `customers`: không có cách đọc giá trị của semaphore mà không thay đổi nó. Khách cần biết còn ghế hay không trước khi quyết định ngồi.
+
+**▸ LỜI GIẢI**
+
+```c
+void barber(void) {                     void customer(void) {
+    while (1) {                             down(&mutex);
+        down(&customers);                   if (waiting < CHAIRS) {
+        down(&mutex);                           waiting = waiting + 1;
+        waiting = waiting - 1;                  up(&customers);
+        up(&barbers);                           up(&mutex);
+        up(&mutex);                             down(&barbers);
+        cut_hair();                             get_haircut();
+    }                                       } else {
+}                                               up(&mutex);
+                                            }
+                                        }
+```
+
+Đi theo một khách tới lúc thợ đang ngủ:
+
+- **Bước 1:** Khách vào miền găng, thấy còn ghế, tăng `waiting`.
+- **Bước 2:** `up(customers)` đánh thức thợ.
+- **Bước 3:** Khách ra khỏi miền găng, ngủ ở `barbers`.
+- **Bước 4:** Thợ thức dậy, giảm `waiting`, `up(barbers)` gọi khách vào.
+- **Bước 5:** Hai bên cùng cắt tóc.
+
+![Trạng thái cửa hàng khi sáu khách tới sát nhau](/content/MAT3366/C6/cat-toc.svg)
+
+**▸ CHẠY THỬ**
+
+Ba ghế chờ, sáu khách tới cách nhau 5 ms, cắt một người mất 50 ms:
+
+```c title="barber.c"
+#include <pthread.h>
+#include <semaphore.h>
+#include <stdio.h>
+#include <unistd.h>
+
+#define CHAIRS 3
+#define PEOPLE 6
+
+sem_t customers, barbers, mutex;
+int waiting = 0;                // số khách đang ngồi chờ
+int served = 0, left = 0;
+
+void *barber(void *arg) {
+    (void) arg;
+    while (1) {
+        sem_wait(&customers);   // chưa có khách thì ngủ
+        sem_wait(&mutex);
+        waiting--;
+        sem_post(&barbers);     // gọi một khách vào
+        sem_post(&mutex);
+        usleep(50000);          // cắt tóc
+    }
+    return NULL;
+}
+
+void *customer(void *arg) {
+    (void) arg;
+    sem_wait(&mutex);
+    if (waiting < CHAIRS) {
+        waiting++;
+        served++;
+        sem_post(&customers);   // đánh thức thợ
+        sem_post(&mutex);
+        sem_wait(&barbers);     // chờ đến lượt
+    } else {
+        left++;                 // hết ghế thì bỏ đi
+        sem_post(&mutex);
+    }
+    return NULL;
+}
+
+int main(void) {
+    pthread_t b, c[PEOPLE];
+    sem_init(&customers, 0, 0);
+    sem_init(&barbers, 0, 0);
+    sem_init(&mutex, 0, 1);
+    pthread_create(&b, NULL, barber, NULL);
+    for (int i = 0; i < PEOPLE; i++) {
+        pthread_create(&c[i], NULL, customer, NULL);
+        usleep(5000);           // khách đến cách nhau 5 ms, cắt một người mất 50 ms
+    }
+    for (int i = 0; i < PEOPLE; i++) pthread_join(c[i], NULL);
+    printf("được cắt %d, bỏ đi %d\n", served, left);
+    return 0;
+}
+```
+```output
+được cắt 4, bỏ đi 2
+```
+
+Khách 1 được cắt ngay, khách 2, 3, 4 ngồi chờ, khách 5 và 6 tới lúc hết ghế nên bỏ đi.
+
+**▸ ⚠️ LƯU Ý**
+
+- Khách phải `up(mutex)` **trước** khi `down(barbers)`. Ngủ mà còn giữ `mutex` thì thợ không vào được.
+- Nhánh `else` cũng phải `up(mutex)`. Quên dòng này là lỗi rất hay gặp.
+- Khách không xếp hàng lại sau khi cắt xong, nên không có vòng lặp trong `customer`.

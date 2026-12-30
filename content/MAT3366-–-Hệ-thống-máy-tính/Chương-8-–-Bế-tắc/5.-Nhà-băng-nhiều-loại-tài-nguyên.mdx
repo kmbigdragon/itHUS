@@ -1,0 +1,203 @@
+---
+title: "5. Nhà băng nhiều loại tài nguyên"
+author: "Trần Đăng Quang Minh"
+description: "Thuật toán nhà băng với ma trận Allocation, Need và vector Available, giải hai ví dụ từng bước kèm chương trình C."
+---
+
+**▸ DỮ LIỆU**
+
+$n$ tiến trình, $m$ loại tài nguyên:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ký hiệu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ý nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$Available[j]$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số tài nguyên loại $j$ đang rỗi</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$Max[i][j]$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số nhiều nhất tiến trình $i$ có thể cần</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$Allocation[i][j]$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số đã cấp</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$Need[i][j]$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số còn có thể xin</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<Formula title="Số còn cần">
+
+$$
+Need[i][j] = Max[i][j] - Allocation[i][j]
+$$
+
+</Formula>
+
+So sánh hai vector: $X \le Y$ khi **mọi** thành phần của $X$ nhỏ hơn hoặc bằng thành phần tương ứng của $Y$.
+
+**▸ KIỂM TRA AN TOÀN**
+
+- **Bước 1:** $Work = Available$, chưa tiến trình nào xong.
+- **Bước 2:** Tìm $i$ chưa xong có $Need_{i} \le Work$.
+- **Bước 3:** $Work = Work + Allocation_{i}$, đánh dấu $i$ xong. Quay lại bước 2.
+- **Bước 4:** Không tìm được nữa. Mọi tiến trình đều xong thì an toàn.
+
+**▸ VÍ DỤ 1: AVAILABLE = (3, 1, 1)**
+
+![Ma trận và thứ tự chạy an toàn](/content/MAT3366/C8/nha-bang-nhieu.svg)
+
+Đi từng bước:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Work</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ai được</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Vì sao</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3 1 1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">P3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(1,1,1) \le (3,1,1)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4 2 3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">P4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(4,2,1) \le (4,2,3)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4 2 5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">P1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(1,2,3) \le (4,2,5)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5 2 5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">P2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(5,1,1) \le (5,2,5)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7 2 6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">P0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(7,2,3) \le (7,2,6)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Kết luận: **an toàn**, một thứ tự là P3, P4, P1, P2, P0. Thứ tự an toàn không duy nhất: P3, P1, P2, P0, P4 cũng được.
+
+**▸ VÍ DỤ 2: AVAILABLE = (2, 1, 1)**
+
+Cùng hai ma trận, chỉ bớt 1 đơn vị loại đầu:
+
+- P3: $(1,1,1) \le (2,1,1)$. Work = $(3,2,3)$.
+- P1: $(1,2,3) \le (3,2,3)$. Work = $(4,2,3)$.
+- P4: $(4,2,1) \le (4,2,3)$. Work = $(4,2,5)$.
+- P0 cần $(7,2,3)$, P2 cần $(5,1,1)$: loại đầu chỉ có 4. **Kẹt.**
+
+Kết luận: **không an toàn**. P0 và P2 có thể rơi vào bế tắc.
+
+**▸ CHƯƠNG TRÌNH**
+
+```c title="banker.c"
+#include <stdio.h>
+#include <string.h>
+#define N 5                                     // số tiến trình
+#define M 3                                     // số loại tài nguyên
+
+int alloc[N][M] = {{0,2,0}, {1,0,0}, {2,0,1}, {1,1,2}, {0,0,2}};
+int need[N][M]  = {{7,2,3}, {1,2,3}, {5,1,1}, {1,1,1}, {4,2,1}};
+
+int enough(const int need[], const int avail[]) {
+    for (int j = 0; j < M; j++)
+        if (need[j] > avail[j]) return 0;
+    return 1;
+}
+
+int is_safe(const int available[]) {
+    int avail[M], done[N] = {0}, count = 0, found;
+    memcpy(avail, available, sizeof avail);
+    do {
+        found = 0;
+        for (int i = 0; i < N; i++) {
+            if (done[i] || !enough(need[i], avail)) continue;
+            for (int j = 0; j < M; j++) avail[j] += alloc[i][j];        // thu lại tài nguyên
+            done[i] = 1;
+            count++;
+            found = 1;
+            printf("P%d xong, còn (%d %d %d)\n", i, avail[0], avail[1], avail[2]);
+        }
+    } while (count < N && found);
+    return count == N;
+}
+
+int main(void) {
+    int a[M] = {3, 1, 1}, b[M] = {2, 1, 1};
+    printf("Available = (3 1 1)\n");
+    printf("=> %s\n\n", is_safe(a) ? "an toàn" : "không an toàn");
+    printf("Available = (2 1 1)\n");
+    printf("=> %s\n", is_safe(b) ? "an toàn" : "không an toàn");
+    return 0;
+}
+```
+```output
+Available = (3 1 1)
+P3 xong, còn (4 2 3)
+P4 xong, còn (4 2 5)
+P1 xong, còn (5 2 5)
+P2 xong, còn (7 2 6)
+P0 xong, còn (7 4 6)
+=> an toàn
+
+Available = (2 1 1)
+P3 xong, còn (3 2 3)
+P1 xong, còn (4 2 3)
+P4 xong, còn (4 2 5)
+=> không an toàn
+```
+
+**▸ XÉT MỘT YÊU CẦU**
+
+Từ ví dụ 1, P1 xin $(1, 0, 0)$. Có cấp không?
+
+- **Bước 1:** $(1,0,0) \le Need_{1} = (1,2,3)$: đúng.
+- **Bước 2:** $(1,0,0) \le Available = (3,1,1)$: đúng.
+- **Bước 3:** Giả vờ cấp: $Available = (2,1,1)$, $Allocation_{1} = (2,0,0)$, $Need_{1} = (0,2,3)$.
+- **Bước 4:** Kiểm tra: P3 xong, Work = $(3,2,3)$. P1 xong, Work = $(5,2,3)$. P2 xong, Work = $(7,2,4)$. P0 xong, Work = $(7,4,4)$. P4 xong.
+- **Kết luận:** an toàn, **cấp**.
+
+**▸ CHI PHÍ**
+
+Mỗi lần kiểm tra tốn $O(m \cdot n^{2})$. Phải làm ở mỗi yêu cầu.
+
+**▸ VÌ SAO ÍT DÙNG THẬT**
+
+- Tiến trình ít khi biết trước cần nhiều nhất bao nhiêu.
+- Số tiến trình thay đổi liên tục.
+- Tài nguyên có thể hỏng giữa chừng.
+
+**▸ ⚠️ LƯU Ý**
+
+- Phải kiểm tra **mọi** loại tài nguyên. Chỉ một loại thiếu là không được.
+- Khi tiến trình xong thì cộng $Allocation$, không phải $Need$ hay $Max$.

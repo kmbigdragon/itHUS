@@ -1,0 +1,145 @@
+---
+title: "6. Cắt ngắn và mở rộng số nguyên"
+author: "Trần Đăng Quang Minh"
+description: "Mở rộng dấu và mở rộng bằng số 0 khi đổi sang kiểu dài hơn, cắt ngắn khi đổi sang kiểu ngắn hơn, vì sao giá trị đổi."
+---
+
+**▸ MỞ RỘNG**
+
+Cần đổi số $w$ bit thành số $w + k$ bit mà **giữ nguyên giá trị**:
+
+- **Số không dấu**: thêm $k$ số 0 vào bên trái.
+- **Số có dấu**: thêm $k$ bản sao của **bit dấu** vào bên trái.
+
+![Mở rộng số -5 từ 4 bit lên 8 bit và cắt ngắn số 27 từ 8 bit còn 4 bit](/content/MAT3366/C1/mo-rong-cat-ngan.svg)
+
+**▸ VÌ SAO CHÉP BIT DẤU LẠI ĐÚNG**
+
+Xét thêm 1 bit cho số có bit dấu bằng 1:
+
+- Trước khi thêm, bit dấu góp $-2^{w-1}$.
+- Sau khi thêm, bit dấu mới góp $-2^{w}$, bit cũ góp $+2^{w-1}$.
+- Tổng: $-2^{w} + 2^{w-1} = -2^{w-1}$, đúng bằng trước.
+
+Lặp lại $k$ lần thì giá trị vẫn không đổi.
+
+**▸ CẮT NGẮN**
+
+Bỏ các bit bên trái, chỉ giữ $k$ bit thấp.
+
+<Formula title="Cắt còn k bit">
+
+$$
+\begin{aligned}
+u' &= u \bmod 2^{k} && \text{(unsigned)} \\
+x' &= U2T_{k}(x \bmod 2^{k}) && \text{(signed)}
+\end{aligned}
+$$
+
+</Formula>
+
+Ví dụ `int x = 53191` ép về `short` (16 bit):
+
+- **Bước 1:** Viết hệ 16: `0x0000CFC7`.
+- **Bước 2:** Giữ 16 bit thấp: `0xCFC7`.
+- **Bước 3:** Bit dấu bằng 1, nên giá trị là $53191 - 65536 = -12345$.
+
+**▸ CHẠY THỬ**
+
+`func1` và `func2` cùng lấy byte thấp nhất của một word, khác nhau ở phép dịch phải:
+
+```c title="extend.c"
+#include <stdio.h>
+
+int func1(unsigned word) {
+    return (int) ((word << 24) >> 24);          // dịch phải logic
+}
+
+int func2(unsigned word) {
+    return ((int) (word << 24)) >> 24;          // dịch phải số học
+}
+
+int main(void) {
+    printf("%08x %08x\n", func1(0x00000076), func2(0x00000076));
+    printf("%08x %08x\n", func1(0x000000C9), func2(0x000000C9));
+
+    int x = 53191;
+    short sx = (short) x;                       // cắt còn 16 bit
+    int y = sx;                                 // mở rộng lại 32 bit
+    printf("%d -> %d -> %d\n", x, sx, y);
+    return 0;
+}
+```
+```output
+00000076 00000076
+000000c9 ffffffc9
+53191 -> -12345 -> -12345
+```
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đầu vào</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`func1`: dịch phải logic</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`func2`: dịch phải số học</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`0x00000076`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`00000076`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`00000076`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`0x000000C9`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`000000C9` = 201</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`FFFFFFC9` = −55</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+- `func1` lấy byte thấp như số không dấu.
+- `func2` lấy byte thấp như số có dấu rồi mở rộng dấu.
+
+**▸ TÓM TẮT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phép đổi</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Làm gì với bit</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Giá trị</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mở rộng không dấu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thêm 0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giữ nguyên</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Mở rộng có dấu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chép bit dấu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giữ nguyên</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cắt ngắn không dấu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bỏ bit cao</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\bmod 2^{k}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Cắt ngắn có dấu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bỏ bit cao</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có thể đổi cả dấu</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Khi vừa đổi kích thước vừa đổi dấu, C đổi **kích thước trước**, dấu sau. `(unsigned) (short) -12345` ra `0xFFFFCFC7`.
+- Cắt ngắn không báo lỗi. Muốn chắc chắn thì so sánh lại: `(short) x == x`.

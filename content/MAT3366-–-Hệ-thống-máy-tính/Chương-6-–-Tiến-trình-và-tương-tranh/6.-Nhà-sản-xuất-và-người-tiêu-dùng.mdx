@@ -1,0 +1,101 @@
+---
+title: "6. Nhà sản xuất và người tiêu dùng"
+author: "Trần Đăng Quang Minh"
+description: "Bài toán kho hữu hạn với ba semaphore mutex, empty, full, vì sao thứ tự hai lệnh down không được đổi."
+---
+
+**▸ BÀI TOÁN**
+
+Kho có $N$ ngăn. Nhà sản xuất làm ra từng món đặt vào kho. Người tiêu dùng lấy từng món ra.
+
+- Kho đầy: nhà sản xuất phải chờ.
+- Kho rỗng: người tiêu dùng phải chờ.
+- Không ai được sửa kho cùng lúc.
+
+Gặp bài toán này ở khắp nơi: bộ đệm bàn phím, hàng đợi in, hàng đợi yêu cầu của máy chủ web, ống `|` trong shell.
+
+**▸ KHO DẠNG VÒNG**
+
+![Kho vòng với hai chỉ số in và out](/content/MAT3366/C6/kho-vong.svg)
+
+- `in`: ngăn sẽ đặt món tiếp theo. Đặt xong thì `in = (in + 1) % N`.
+- `out`: ngăn sẽ lấy món tiếp theo. Lấy xong thì `out = (out + 1) % N`.
+
+**▸ BA SEMAPHORE**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Semaphore</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khởi tạo</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đếm cái gì</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`mutex`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">quyền sửa kho</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`empty`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$N$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số ngăn rỗng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`full`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số ngăn có hàng</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ LỜI GIẢI**
+
+```c
+void producer(void) {                   void consumer(void) {
+    while (1) {                             while (1) {
+        item = produce();                       down(&full);
+        down(&empty);                           down(&mutex);
+        down(&mutex);                           item = remove_item();
+        insert_item(item);                      up(&mutex);
+        up(&mutex);                             up(&empty);
+        up(&full);                              consume(item);
+    }                                       }
+}                                       }
+```
+
+Đi theo nhà sản xuất:
+
+- **Bước 1:** `down(empty)`: còn ngăn rỗng thì giữ lấy một ngăn, không còn thì ngủ.
+- **Bước 2:** `down(mutex)`: vào miền găng.
+- **Bước 3:** Đặt món vào kho.
+- **Bước 4:** `up(mutex)`: ra khỏi miền găng.
+- **Bước 5:** `up(full)`: thêm một ngăn có hàng, đánh thức người tiêu dùng nếu đang ngủ.
+
+Người tiêu dùng làm ngược lại với `full` và `empty` đổi chỗ.
+
+**▸ THỨ TỰ HAI LỆNH DOWN**
+
+Đổi thành `down(mutex)` trước, `down(empty)` sau:
+
+![Kho đầy, nhà sản xuất ngủ khi đang giữ mutex](/content/MAT3366/C6/thu-tu-down-sai.svg)
+
+Nhà sản xuất ngủ mà vẫn cầm `mutex`. Người tiêu dùng không vào kho để lấy bớt ra được. Hai bên chờ nhau mãi mãi: **bế tắc**.
+
+Thứ tự hai lệnh `up` thì đổi được, vì `up` không bao giờ làm tiến trình ngủ.
+
+**▸ HAI VAI TRÒ KHÁC NHAU**
+
+- `mutex` dùng để **loại trừ lẫn nhau**. Cùng một tiến trình gọi `down` rồi `up`.
+- `empty`, `full` dùng để **đồng bộ**. Một bên `down`, bên kia `up`.
+
+Chương trình chạy được: [Kho hàng bằng tiến trình](/subjects/mat3366-he-thong-may-tinh/chuong-7-lap-trinh-tuong-tranh/5-kho-hang-bang-tien-trinh) và [Kho hàng bằng luồng](/subjects/mat3366-he-thong-may-tinh/chuong-7-lap-trinh-tuong-tranh/6-kho-hang-bang-luong).
+
+**▸ ⚠️ LƯU Ý**
+
+- `full` khởi tạo bằng **0**, không phải $N$: lúc đầu kho rỗng.
+- Tính món hàng (việc lâu) phải để **ngoài** miền găng.
+- Luôn có $empty + full \le N$. Phần thiếu là số món đang đặt hoặc lấy dở.

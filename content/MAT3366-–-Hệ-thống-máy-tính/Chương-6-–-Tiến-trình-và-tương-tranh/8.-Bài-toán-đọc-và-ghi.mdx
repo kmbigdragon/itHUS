@@ -1,0 +1,134 @@
+---
+title: "8. Bài toán đọc và ghi"
+author: "Trần Đăng Quang Minh"
+description: "Nhiều người đọc được vào cùng lúc, người ghi phải vào một mình, lời giải với biến đếm rc và hai semaphore."
+---
+
+**▸ BÀI TOÁN**
+
+Nhiều tiến trình cùng dùng một cơ sở dữ liệu, ví dụ hệ thống đặt vé.
+
+- Nhiều người **đọc** cùng lúc: được.
+- Đang có người **ghi**: không ai khác được vào, kể cả người đọc.
+
+Dùng một mutex chung thì đúng nhưng phí: người đọc phải chờ nhau vô ích.
+
+**▸ LỜI GIẢI**
+
+- `rc`: số người đang đọc.
+- `mutex`: bảo vệ `rc`.
+- `db`: quyền dùng dữ liệu.
+
+```c
+void reader(void) {                     void writer(void) {
+    down(&mutex);                           prepare_data();
+    rc = rc + 1;                            down(&db);
+    if (rc == 1) down(&db);                 write_data();
+    up(&mutex);                             up(&db);
+    read_data();                        }
+    down(&mutex);
+    rc = rc - 1;
+    if (rc == 0) up(&db);
+    up(&mutex);
+}
+```
+
+- **Người đọc đầu tiên** (`rc == 1`) giành `db` thay cho cả nhóm.
+- **Những người đọc sau** chỉ tăng `rc` rồi vào luôn.
+- **Người đọc cuối cùng** (`rc == 0`) trả `db`.
+
+![Người ghi chờ hết nhóm đọc, người đọc mới chờ người ghi](/content/MAT3366/C6/doc-ghi.svg)
+
+**▸ CHẠY THỬ**
+
+Bốn người đọc, hai người ghi, mỗi người ghi 1000 lần:
+
+```c title="readers.c"
+#include <pthread.h>
+#include <semaphore.h>
+#include <stdio.h>
+#include <unistd.h>
+
+sem_t mutex, db;                // mutex giữ rc, db giữ quyền ghi tệp
+int rc = 0;                     // số người đang đọc
+int data = 0;
+int max_rc = 0;
+
+void *reader(void *arg) {
+    (void) arg;
+    sem_wait(&mutex);
+    rc++;
+    if (rc > max_rc) max_rc = rc;
+    if (rc == 1) sem_wait(&db); // người đọc đầu tiên giành quyền
+    sem_post(&mutex);
+
+    usleep(20000);              // đọc
+
+    sem_wait(&mutex);
+    rc--;
+    if (rc == 0) sem_post(&db); // người đọc cuối cùng trả quyền
+    sem_post(&mutex);
+    return NULL;
+}
+
+void *writer(void *arg) {
+    (void) arg;
+    for (int i = 0; i < 1000; i++) {
+        sem_wait(&db);
+        data++;                 // ghi
+        sem_post(&db);
+    }
+    return NULL;
+}
+
+int main(void) {
+    pthread_t r[4], w[2];
+    sem_init(&mutex, 0, 1);
+    sem_init(&db, 0, 1);
+    for (int i = 0; i < 4; i++) pthread_create(&r[i], NULL, reader, NULL);
+    for (int i = 0; i < 2; i++) pthread_create(&w[i], NULL, writer, NULL);
+    for (int i = 0; i < 4; i++) pthread_join(r[i], NULL);
+    for (int i = 0; i < 2; i++) pthread_join(w[i], NULL);
+    printf("nhiều nhất %d người đọc cùng lúc\n", max_rc);
+    printf("data = %d\n", data);
+    return 0;
+}
+```
+```output
+nhiều nhất 4 người đọc cùng lúc
+data = 2000
+```
+
+Bốn người đọc vào được cùng lúc, và dữ liệu ghi không bị mất lần nào.
+
+**▸ NGƯỜI GHI CÓ THỂ CHỜ MÃI**
+
+Người đọc tới liên tục thì `rc` không bao giờ về 0, người ghi không bao giờ được vào. Cách này gọi là **ưu tiên người đọc**.
+
+Cách sửa: thêm semaphore `turnstile` khởi tạo bằng 1.
+
+```c
+void reader(void) {                     void writer(void) {
+    down(&turnstile);                       down(&turnstile);
+    up(&turnstile);                         down(&db);
+    /* phần còn lại như cũ */               write_data();
+}                                           up(&turnstile);
+                                            up(&db);
+                                        }
+```
+
+Người ghi tới thì giữ `turnstile`. Người đọc mới bị chặn ở đó, nhóm đọc cũ ra hết là tới lượt người ghi.
+
+**▸ DÙNG SẴN TRONG PTHREAD**
+
+```c
+pthread_rwlock_t rw = PTHREAD_RWLOCK_INITIALIZER;
+pthread_rwlock_rdlock(&rw);     // vào để đọc
+pthread_rwlock_wrlock(&rw);     // vào để ghi
+pthread_rwlock_unlock(&rw);
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- `down(&db)` của người đọc đầu tiên nằm **trong** miền găng của `mutex`. Những người đọc khác vì vậy cũng phải chờ khi đang có người ghi, đúng như mong muốn.
+- Chỉ có lợi khi đọc nhiều hơn ghi.

@@ -1,0 +1,83 @@
+---
+title: "8. Khối rỗi, khối hỏng và quota"
+author: "Trần Đăng Quang Minh"
+description: "Theo dõi khối rỗi bằng danh sách hoặc bản đồ bit, thay khối hỏng, và giới hạn dung lượng của từng người dùng."
+---
+
+**▸ THEO DÕI KHỐI RỖI**
+
+![Danh sách khối rỗi và bản đồ bit](/content/MAT3366/C5/khoi-roi.svg)
+
+**Danh sách móc nối các khối.** Mỗi khối chứa nhiều số khối rỗi, số cuối trỏ tới khối danh sách tiếp theo. Khối 1 KB, mỗi số 4 byte: chứa 255 số và 1 con trỏ.
+
+**Bản đồ bit.** Đĩa có $n$ khối thì cần $n$ bit.
+
+So sánh với đĩa 1 TB, khối 1 KB ($2^{30}$ khối):
+
+- Danh sách khi đĩa trống: $2^{30} / 255 \approx 4.2$ triệu khối.
+- Bản đồ bit: $2^{30}$ bit = $2^{27}$ byte = 131 072 khối. Luôn cố định.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Danh sách</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bản đồ bit</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Kích thước</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đĩa càng trống càng dài</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cố định</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Trong bộ nhớ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chỉ cần một khối danh sách</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nạp từng phần đang dùng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tìm các khối gần nhau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khó</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dễ</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Danh sách không tốn chỗ thật: nó được cất ngay trong các khối đang rỗi.
+
+**▸ KHỐI HỎNG**
+
+Đĩa nào cũng có vài sector hỏng. Hai cách xử lý:
+
+- **Phần cứng**: bộ điều khiển đĩa giữ sẵn các sector dự phòng. Sector nào hỏng thì thay bằng sector dự phòng, hệ điều hành không cần biết.
+- **Phần mềm**: hệ thống tệp gom mọi khối hỏng vào một tệp đặc biệt, không dùng tệp đó. Các khối này không bao giờ xuất hiện trong danh sách rỗi.
+
+**▸ HẠN MỨC ĐĨA**
+
+Máy nhiều người dùng cần ngăn một người chiếm hết đĩa. Mỗi người có hai loại giới hạn:
+
+- **Giới hạn mềm**: được vượt tạm thời, nhưng bị nhắc.
+- **Giới hạn cứng**: không bao giờ được vượt.
+
+![Giới hạn mềm và giới hạn cứng của một người dùng](/content/MAT3366/C5/quota.svg)
+
+Khi ghi thêm một khối vào tệp:
+
+- **Bước 1:** Xem inode để biết chủ tệp.
+- **Bước 2:** Tìm dòng hạn mức của chủ tệp trong bảng hạn mức.
+- **Bước 3:** Cộng thêm một khối, so với giới hạn cứng. Vượt thì báo lỗi, không ghi.
+
+Khi đăng nhập:
+
+- **Bước 1:** Đang vượt giới hạn mềm thì hiện lời nhắc và trừ một lần nhắc.
+- **Bước 2:** Hết số lần nhắc thì không cho đăng nhập nữa, phải nhờ quản trị viên.
+
+Giới hạn áp dụng cho cả **số khối** và **số tệp**, để không ai chiếm hết inode bằng hàng triệu tệp rỗng.
+
+**▸ ⚠️ LƯU Ý**
+
+- Dung lượng tính cho **chủ tệp**, không phải người đang ghi.
+- Tệp đã xóa tên nhưng còn chương trình đang mở vẫn chiếm chỗ. Vì vậy có lúc `df` báo đầy mà `du` cộng lại không thấy.

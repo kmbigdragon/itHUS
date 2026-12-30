@@ -1,0 +1,125 @@
+---
+title: "5. Nạp chương trình vào bộ nhớ"
+author: "Trần Đăng Quang Minh"
+description: "Các vùng nhớ của một chương trình đang chạy: text, data, bss, heap, thư viện động, stack, kèm địa chỉ in ra từ chương trình thật."
+---
+
+**▸ TỪ TỆP VÀO BỘ NHỚ**
+
+Khi gõ `./prog`:
+
+- **Bước 1:** Hệ điều hành đọc bảng segment trong tệp ELF.
+- **Bước 2:** Ánh xạ phần mã lệnh và dữ liệu của tệp vào bộ nhớ.
+- **Bước 3:** Cấp vùng `.bss`, điền toàn 0.
+- **Bước 4:** Tạo stack, đặt tham số dòng lệnh lên đó.
+- **Bước 5:** Nếu cần thư viện động thì gọi bộ liên kết động.
+- **Bước 6:** Nhảy tới mã khởi động, mã này gọi `main`.
+
+**▸ CÁC VÙNG NHỚ**
+
+![Các vùng nhớ của chương trình trên Linux x86-64](/content/MAT3366/C2/bo-nho-khi-chay.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Vùng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chứa gì</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Quyền</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kích thước</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`.text`, `.rodata`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mã lệnh, hằng số</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đọc, chạy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cố định</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`.data`, `.bss`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">biến toàn cục, biến `static`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đọc, ghi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cố định</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">heap</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bộ nhớ do `malloc` cấp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đọc, ghi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lớn lên phía địa chỉ cao</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">thư viện động</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`libc.so`, …</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tùy phần</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">theo từng thư viện</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">stack</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">biến cục bộ, địa chỉ trả về</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đọc, ghi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lớn xuống phía địa chỉ thấp</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ IN ĐỊA CHỈ RA XEM**
+
+```c title="layout.c"
+#include <stdio.h>
+#include <stdlib.h>
+
+const int ro = 1;               // .rodata
+int init = 2;                   // .data
+int uninit;                     // .bss
+
+int main(void) {
+    int local = 3;              // stack
+    int *heap = malloc(4);      // heap
+    printf("stack   %p\n", (void *) &local);
+    printf("printf  %p\n", (void *) printf);
+    printf("heap    %p\n", (void *) heap);
+    printf(".bss    %p\n", (void *) &uninit);
+    printf(".data   %p\n", (void *) &init);
+    printf(".rodata %p\n", (void *) &ro);
+    printf(".text   %p\n", (void *) main);
+    free(heap);
+    return 0;
+}
+```
+
+Dịch với `gcc -no-pie layout.c -o layout` rồi chạy:
+
+```output
+stack   0x7ffd20ced53c
+printf  0x7a8d05c60100
+heap    0x276622a0
+.bss    0x404030
+.data   0x404028
+.rodata 0x402004
+.text   0x401186
+```
+
+So với hình: `.text` thấp nhất, rồi tới `.rodata`, `.data`, `.bss`, heap, thư viện (`printf`), trên cùng là stack.
+
+**▸ ĐỊA CHỈ NGẪU NHIÊN**
+
+Dịch bình thường (không có `-no-pie`), các địa chỉ đổi khác sau mỗi lần chạy:
+
+```output
+stack   0x7ffc07a2e354
+printf  0x7e8628660100
+heap    0x6417b1c162a0
+.bss    0x64177f9af018
+.data   0x64177f9af010
+.rodata 0x64177f9ad058
+.text   0x64177f9ac1a9
+```
+
+Đây là **ASLR**: hệ điều hành đặt các vùng ở chỗ ngẫu nhiên để kẻ tấn công khó đoán địa chỉ. Thứ tự các vùng vẫn như cũ.
+
+**▸ ⚠️ LƯU Ý**
+
+- Ghi vào hằng xâu như `char *s = "abc"; s[0] = 'x';` làm chương trình bị dừng, vì `.rodata` chỉ đọc.
+- Đệ quy quá sâu hoặc khai báo mảng cục bộ quá lớn làm tràn stack. Trên Linux, stack mặc định thường là 8 MB.

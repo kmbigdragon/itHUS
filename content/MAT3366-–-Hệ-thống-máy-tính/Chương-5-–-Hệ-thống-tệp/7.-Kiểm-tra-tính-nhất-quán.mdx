@@ -1,0 +1,166 @@
+---
+title: "7. Kiểm tra tính nhất quán"
+author: "Trần Đăng Quang Minh"
+description: "Vì sao hệ thống tệp bị sai lệch khi mất điện, thuật toán kiểm tra khối và kiểm tra thư mục của fsck, ghi nhật ký journal."
+---
+
+**▸ VÌ SAO BỊ SAI LỆCH**
+
+Một việc đơn giản như thêm một khối vào tệp phải ghi nhiều chỗ: khối dữ liệu, inode, danh sách khối rỗi. Mất điện giữa chừng thì có chỗ đã ghi, có chỗ chưa.
+
+Chương trình `fsck` (Linux) và `chkdsk` (Windows) kiểm tra và sửa.
+
+**▸ KIỂM TRA KHỐI**
+
+Lập hai bảng đếm, mỗi bảng có một ô cho mỗi khối:
+
+- **Bảng 1:** khối này được bao nhiêu tệp dùng.
+- **Bảng 2:** khối này xuất hiện bao nhiêu lần trong danh sách rỗi.
+
+Các bước:
+
+- **Bước 1:** Đặt cả hai bảng bằng 0.
+- **Bước 2:** Đọc mọi inode. Gặp khối nào thì cộng 1 vào bảng 1.
+- **Bước 3:** Đọc danh sách khối rỗi. Gặp khối nào thì cộng 1 vào bảng 2.
+- **Bước 4:** So hai bảng. Nhất quán khi mỗi khối có số 1 ở **đúng một** bảng.
+
+![Bốn tình huống khi so hai bảng đếm](/content/MAT3366/C5/nhat-quan.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bảng 1</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bảng 2</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tên lỗi</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách sửa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không lỗi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không lỗi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khối thất lạc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thêm vào danh sách rỗi</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lặp trong danh sách rỗi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lập lại danh sách rỗi</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hai tệp dùng chung khối</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chép nội dung sang khối mới cho một tệp</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vừa bận vừa rỗi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bỏ khỏi danh sách rỗi</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Lỗi nặng nhất là hai tệp dùng chung một khối. Sau khi sửa, hệ thống nhất quán nhưng chắc chắn một trong hai tệp đã hỏng nội dung.
+
+```c title="fsck.c"
+#include <stdio.h>
+#define N 16
+
+void check(const char *name, const int used[], const int freeb[]) {
+    printf("%s:", name);
+    int ok = 1;
+    for (int i = 0; i < N; i++) {
+        if (used[i] + freeb[i] == 1) continue;
+        ok = 0;
+        if (used[i] == 0 && freeb[i] == 0) printf(" khối %d thất lạc", i);
+        else if (used[i] == 0) printf(" khối %d lặp trong danh sách rỗi", i);
+        else if (freeb[i] == 0) printf(" khối %d bị %d tệp cùng dùng", i, used[i]);
+        else printf(" khối %d vừa bận vừa rỗi", i);
+    }
+    printf("%s\n", ok ? " nhất quán" : "");
+}
+
+int main(void) {
+    int u[N] = {1,1,0,1,0,1,1,1,1,0,0,1,1,1,0,0};
+    int f[N] = {0,0,1,0,1,0,0,0,0,1,1,0,0,0,1,1};
+    check("a", u, f);
+    f[2] = 0; check("b", u, f); f[2] = 1;
+    f[4] = 2; check("c", u, f); f[4] = 1;
+    u[5] = 2; check("d", u, f); u[5] = 1;
+    f[7] = 1; check("e", u, f);
+    return 0;
+}
+```
+```output
+a: nhất quán
+b: khối 2 thất lạc
+c: khối 4 lặp trong danh sách rỗi
+d: khối 5 bị 2 tệp cùng dùng
+e: khối 7 vừa bận vừa rỗi
+```
+
+**▸ KIỂM TRA THƯ MỤC**
+
+Lần này đếm theo **inode**, không theo khối.
+
+- **Bước 1:** Duyệt cây thư mục từ gốc. Mỗi lần gặp một tên thì cộng 1 cho inode của nó.
+- **Bước 2:** So với số liên kết ghi trong inode.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">So sánh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hậu quả</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách sửa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Số ghi trong inode **lớn hơn** số đếm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xóa hết tên mà dữ liệu vẫn chiếm chỗ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sửa số trong inode cho bằng số đếm</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Số ghi trong inode **nhỏ hơn** số đếm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xóa một tên thì số về 0, dữ liệu bị xóa trong khi vẫn còn tên khác</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sửa số trong inode cho bằng số đếm</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Trường hợp thứ hai nguy hiểm hơn vì mất dữ liệu.
+
+**▸ GHI NHẬT KÝ**
+
+Kiểm tra cả đĩa rất lâu. Hệ thống mới (ext4, NTFS) dùng **nhật ký** (journal):
+
+- **Bước 1:** Ghi vào nhật ký danh sách những việc sắp làm.
+- **Bước 2:** Ghi dấu đã xong vào nhật ký.
+- **Bước 3:** Làm thật trên đĩa.
+- **Bước 4:** Xóa mục trong nhật ký.
+
+Mất điện thì khi bật lại chỉ cần đọc nhật ký. Mục có dấu đã xong thì làm lại, mục chưa có dấu thì bỏ. Điều kiện: làm lại hai lần cũng cho kết quả như một lần.
+
+**▸ ⚠️ LƯU Ý**
+
+- Không chạy `fsck` trên phân vùng đang gắn và đang ghi.
+- Rút USB khi chưa ngắt an toàn là cách dễ gặp lỗi này nhất.

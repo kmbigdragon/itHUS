@@ -1,0 +1,115 @@
+---
+title: "3. Luân phiên và Peterson"
+author: "Trần Đăng Quang Minh"
+description: "Giải pháp luân phiên nghiêm ngặt và nhược điểm, thuật toán Peterson cho hai tiến trình, chạy thử với biến nguyên tử trong C."
+---
+
+**▸ LUÂN PHIÊN NGHIÊM NGẶT**
+
+Biến chung `turn` cho biết tới lượt ai.
+
+```c
+// tiến trình 0                     // tiến trình 1
+while (1) {                         while (1) {
+    while (turn != 0) ;                 while (turn != 1) ;
+    critical_region();                  critical_region();
+    turn = 1;                           turn = 0;
+    noncritical_region();               noncritical_region();
+}                                   }
+```
+
+Hai tiến trình không bao giờ cùng ở trong miền găng. Nhưng:
+
+![B phải chờ A dù A không cần miền găng](/content/MAT3366/C6/luan-phien.svg)
+
+- A làm việc riêng rất lâu. B vừa ra và muốn vào lại, nhưng `turn = A` nên phải chờ.
+- Vi phạm **điều kiện 3**: A ở ngoài miền găng mà vẫn cản B.
+
+Cách này chỉ hợp khi hai bên thật sự thay phiên nhau đều đặn.
+
+Vòng lặp `while (turn != 0) ;` gọi là **chờ bận**: CPU chạy hết công suất mà không làm gì có ích.
+
+**▸ THUẬT TOÁN PETERSON**
+
+Dùng hai thứ:
+
+- `interest[i] = 1`: tiến trình $i$ muốn vào.
+- `turn`: ai ghi vào **sau cùng**.
+
+Quy tắc: tiến trình $i$ phải chờ khi **bên kia cũng muốn vào** và **chính nó là người ghi sau**.
+
+```c
+void enter_region(int pid) {
+    int other = 1 - pid;
+    interest[pid] = 1;                      // tôi muốn vào
+    turn = pid;                             // tôi ghi sau cùng
+    while (turn == pid && interest[other]) ;
+}
+
+void leave_region(int pid) {
+    interest[pid] = 0;
+}
+```
+
+![Bảng giá trị khi hai tiến trình cùng muốn vào](/content/MAT3366/C6/peterson.svg)
+
+**▸ VÌ SAO ĐÚNG**
+
+- **Chỉ một mình muốn vào**: `interest[other] = 0`, vòng lặp dừng ngay, vào luôn. Thỏa điều kiện 3.
+- **Cả hai cùng muốn vào**: `turn` chỉ giữ được một giá trị. Người ghi sau thấy `turn == pid` nên chờ, người ghi trước thì vào. Thỏa điều kiện 1.
+- **Không chờ mãi**: người ở trong khi ra đặt `interest = 0`, người đang chờ vào được. Thỏa điều kiện 4.
+
+**▸ CHẠY THỬ**
+
+```c title="peterson.c"
+#include <pthread.h>
+#include <stdatomic.h>
+#include <stdio.h>
+#define N 2
+#define LOOP 1000000
+
+atomic_int turn;                                // ai bấm sau cùng
+atomic_int interest[N];                         // ai đang muốn vào
+int count = 0;
+
+void enter_region(int pid) {
+    int other = 1 - pid;
+    interest[pid] = 1;
+    turn = pid;
+    while (turn == pid && interest[other]) ;    // chờ
+}
+
+void leave_region(int pid) {
+    interest[pid] = 0;
+}
+
+void *work(void *arg) {
+    int pid = *(int *) arg;
+    for (int i = 0; i < LOOP; i++) {
+        enter_region(pid);
+        count++;                                // miền găng
+        leave_region(pid);
+    }
+    return NULL;
+}
+
+int main(void) {
+    pthread_t t[N];
+    int id[N] = {0, 1};
+    for (int i = 0; i < N; i++) pthread_create(&t[i], NULL, work, &id[i]);
+    for (int i = 0; i < N; i++) pthread_join(t[i], NULL);
+    printf("count = %d\n", count);
+    return 0;
+}
+```
+```output
+count = 2000000
+```
+
+Đúng 2 000 000 qua hai triệu lần vào miền găng.
+
+**▸ ⚠️ LƯU Ý**
+
+- Viết Peterson bằng biến `int` thường trên máy ngày nay thì **vẫn sai**: CPU và trình biên dịch có thể đổi thứ tự hai lệnh ghi `interest` và đọc của bên kia. Phải dùng `atomic_int` như chương trình trên.
+- Hai dòng `interest[pid] = 1` và `turn = pid` không được đổi chỗ cho nhau.
+- Peterson chỉ dùng cho hai tiến trình và vẫn chờ bận.

@@ -1,0 +1,130 @@
+---
+title: "1. Câu hỏi lý thuyết"
+author: "Trần Đăng Quang Minh"
+description: "Các câu hỏi lý thuyết hay gặp về biểu diễn dữ liệu, liên kết, bộ nhớ, hệ thống tệp, tương tranh và bế tắc, kèm trả lời ngắn."
+---
+
+**▸ BIỂU DIỄN DỮ LIỆU**
+
+**1. Vì sao máy tính dùng mã bù hai?**
+
+- Chỉ cần một mạch cộng cho cả số có dấu và không dấu.
+- Chỉ có một số 0.
+- Phép trừ thành phép cộng với số đối.
+
+**2. Little endian và big endian khác nhau chỗ nào?**
+
+Little endian đặt byte trọng số nhỏ nhất ở địa chỉ thấp nhất. Big endian thì ngược lại.
+
+**3. Vì sao $(x + y) + z$ có thể khác $x + (y + z)$ với số thực?**
+
+Mỗi phép cộng đều làm tròn. Thứ tự khác nhau thì phần bị làm tròn khác nhau.
+
+**4. Vì sao số chuẩn hóa không lưu chữ số 1 đầu tiên?**
+
+Vì nó luôn bằng 1. Bỏ đi thì được thêm một bit chính xác.
+
+**▸ BIÊN DỊCH VÀ LIÊN KẾT**
+
+**5. Bộ liên kết làm hai việc gì?**
+
+Phân giải ký hiệu và định vị lại.
+
+**6. Biến nào nằm ở `.data`, `.bss`, stack?**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khai báo</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Vị trí</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`int a = 5;` ngoài hàm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`.data`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`int b;` ngoài hàm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`.bss`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`static int c = 1;` trong hàm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`.data`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`int d;` trong hàm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">stack hoặc thanh ghi</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`malloc(10)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">heap</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**7. Vì sao đặt `-lm` ở cuối lệnh `gcc`?**
+
+Bộ liên kết đọc từ trái sang phải, chỉ lấy từ thư viện những ký hiệu **đang** thiếu.
+
+**▸ BỘ NHỚ**
+
+**8. Phân mảnh trong và phân mảnh ngoài?**
+
+Trong: thừa bên trong khối đã cấp. Ngoài: chỗ trống bị chia vụn, tổng thì đủ mà không có vùng nào đủ lớn.
+
+**9. TLB miss và lỗi trang khác nhau thế nào?**
+
+TLB miss: ánh xạ không có trong TLB, chỉ phải tra bảng trang. Lỗi trang: trang không có trong bộ nhớ, phải đọc đĩa.
+
+**10. Vì sao dùng bảng trang nhiều mức?**
+
+Để không phải giữ các phần bảng trang của vùng địa chỉ không dùng.
+
+**11. Nghịch lý Belady là gì, thuật toán nào không bị?**
+
+Thêm khung mà số lỗi trang tăng. FIFO bị, LRU và thuật toán tối ưu không bị.
+
+**▸ HỆ THỐNG TỆP**
+
+**12. Inode có chứa tên tệp không?**
+
+Không. Tên nằm trong thư mục. Nhờ vậy một tệp có nhiều tên được.
+
+**13. Vì sao không tạo được liên kết cứng sang phân vùng khác?**
+
+Số inode chỉ có nghĩa trong một phân vùng.
+
+**14. FAT và inode, cách nào tốn ít bộ nhớ hơn khi đĩa rất lớn?**
+
+Inode. Chỉ nạp inode của các tệp đang mở, còn FAT phải nạp cả bảng.
+
+**▸ TƯƠNG TRANH**
+
+**15. Bốn điều kiện của giải pháp loại trừ lẫn nhau?**
+
+Không hai tiến trình cùng trong miền găng; không giả thiết về tốc độ; ngoài miền găng không cản người khác; không chờ mãi.
+
+**16. Semaphore khởi tạo bằng 0 dùng làm gì?**
+
+Để chờ một sự kiện do tiến trình khác báo.
+
+**17. Luồng dùng chung và có riêng những gì?**
+
+Chung: mã, biến toàn cục, heap, tệp đang mở. Riêng: thanh ghi, PC, stack.
+
+**▸ BẾ TẮC**
+
+**18. Bốn điều kiện cần của bế tắc?**
+
+Loại trừ lẫn nhau, giữ và chờ, không lấy lại, chờ vòng.
+
+**19. Không an toàn có phải là bế tắc không?**
+
+Không. Không an toàn là **có thể** dẫn tới bế tắc.
+
+**20. Khi lập trình, cách đơn giản nhất để tránh bế tắc?**
+
+Mọi luồng khóa các mutex theo cùng một thứ tự.

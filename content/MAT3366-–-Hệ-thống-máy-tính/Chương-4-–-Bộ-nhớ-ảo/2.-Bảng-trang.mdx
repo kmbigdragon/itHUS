@@ -1,0 +1,137 @@
+---
+title: "2. Bảng trang"
+author: "Trần Đăng Quang Minh"
+description: "Cấu trúc bảng trang, cách MMU đổi địa chỉ ảo thành địa chỉ thật, các bit có mặt, truy cập, đã sửa và lỗi trang."
+---
+
+**▸ BẢNG TRANG LÀ GÌ**
+
+Bảng trang là một mảng. Chỉ số là **số trang ảo**, giá trị là **số khung** cùng vài bit điều khiển.
+
+Ví dụ: không gian ảo 64 KB (16 trang), bộ nhớ thật 32 KB (8 khung), trang 4 KB.
+
+![Bảng trang của 16 trang ảo ánh xạ vào 8 khung thật](/content/MAT3366/C4/bang-trang.svg)
+
+**▸ ĐỔI ĐỊA CHỈ**
+
+<Formula title="Đổi địa chỉ ảo thành địa chỉ thật">
+
+$$
+\begin{aligned}
+p &= \lfloor VA / P \rfloor, \quad d = VA \bmod P \\
+PA &= table[p] \cdot P + d
+\end{aligned}
+$$
+
+</Formula>
+
+Đổi địa chỉ ảo 8196:
+
+- **Bước 1:** Tách: $8196 = 2 \times 4096 + 4$. Trang 2, độ dời 4.
+- **Bước 2:** Tra dòng 2 của bảng: khung 6, bit có mặt bằng 1.
+- **Bước 3:** Ghép: $6 \times 4096 + 4 = 24580$.
+
+![Các bit của địa chỉ khi đi qua MMU](/content/MAT3366/C4/ben-trong-mmu.svg)
+
+Phần độ dời giữ nguyên, chỉ thay các bit số trang bằng các bit số khung.
+
+```c title="translate.c"
+#include <stdio.h>
+
+typedef struct { int frame, present; } Entry;
+
+Entry table[16] = {{2,1}, {1,1}, {6,1}, {0,1}, {4,1}, {3,1}, {0,0}, {0,0},
+                   {0,0}, {5,1}, {0,0}, {7,1}, {0,0}, {0,0}, {0,0}, {0,0}};
+
+void translate(unsigned va) {
+    unsigned page = va >> 12;                   // va / 4096
+    unsigned offset = va & 0xFFF;               // va % 4096
+    if (!table[page].present) {
+        printf("%5u: page %u, page fault\n", va, page);
+        return;
+    }
+    unsigned pa = (unsigned) table[page].frame << 12 | offset;
+    printf("%5u: page %u, offset %u -> frame %d, địa chỉ thực %u\n",
+           va, page, offset, table[page].frame, pa);
+}
+
+int main(void) {
+    translate(8196);
+    translate(12303);
+    translate(45056);
+    translate(30000);
+    return 0;
+}
+```
+```output
+ 8196: page 2, offset 4 -> frame 6, địa chỉ thực 24580
+12303: page 3, offset 15 -> frame 0, địa chỉ thực 15
+45056: page 11, offset 0 -> frame 7, địa chỉ thực 28672
+30000: page 7, page fault
+```
+
+Địa chỉ 30000 thuộc trang 7, trang này không có trong bộ nhớ nên gây **lỗi trang** (page fault).
+
+**▸ MỘT MỤC CỦA BẢNG TRANG**
+
+![Các trường trong một mục của bảng trang](/content/MAT3366/C4/pte.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bit</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tên</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ý nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">P</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có mặt (present)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1: trang ở trong bộ nhớ. 0: dùng tới sẽ gây lỗi trang</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">R</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đã truy cập (referenced)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phần cứng bật khi đọc hoặc ghi, dùng để chọn trang loại ra</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">M</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đã sửa (modified, dirty)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phần cứng bật khi ghi. Loại trang có M = 1 thì phải ghi lại xuống đĩa</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">quyền</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được đọc, ghi, chạy hay không</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cấm cache</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dùng cho vùng địa chỉ của thiết bị</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ XỬ LÝ LỖI TRANG**
+
+![Các bước hệ điều hành xử lý khi trang không có trong bộ nhớ](/content/MAT3366/C4/page-fault.svg)
+
+- **Bước 1:** MMU thấy bit có mặt bằng 0, gây ngắt vào nhân hệ điều hành.
+- **Bước 2:** Hệ điều hành kiểm tra địa chỉ có hợp lệ không. Không hợp lệ thì dừng chương trình (segmentation fault).
+- **Bước 3:** Tìm khung rỗi. Không còn thì chọn một trang để loại ra.
+- **Bước 4:** Trang bị loại có M = 1 thì ghi xuống đĩa trước.
+- **Bước 5:** Đọc trang cần dùng từ đĩa vào khung.
+- **Bước 6:** Sửa bảng trang, chạy lại đúng lệnh vừa gây lỗi.
+
+**▸ HAI VẤN ĐỀ CỦA BẢNG TRANG**
+
+- **Bảng quá lớn**: địa chỉ 32 bit, trang 4 KB thì có $2^{20}$ mục. Mỗi mục 4 byte là 4 MB cho **mỗi tiến trình**. Cách giải: [Bảng trang nhiều mức](/subjects/mat3366-he-thong-may-tinh/chuong-4-bo-nho-ao/3-bang-trang-nhieu-muc).
+- **Chậm**: mỗi lần đọc bộ nhớ phải đọc thêm một lần để tra bảng. Cách giải: [TLB](/subjects/mat3366-he-thong-may-tinh/chuong-4-bo-nho-ao/4-tlb).
+
+**▸ ⚠️ LƯU Ý**
+
+- Lỗi trang là chuyện bình thường, không phải lỗi của chương trình. Chỉ khi địa chỉ không hợp lệ mới thành segmentation fault.
+- Bảng trang do hệ điều hành lập, còn việc tra bảng do phần cứng làm.

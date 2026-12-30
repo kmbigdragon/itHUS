@@ -1,0 +1,94 @@
+---
+title: "1. Địa chỉ tuyến tính và phân đoạn"
+author: "Trần Đăng Quang Minh"
+description: "Không gian địa chỉ tuyến tính, phân đoạn bộ nhớ với địa chỉ bắt đầu và giới hạn, cách tính địa chỉ 20 bit của vi xử lý 8086."
+---
+
+**▸ HỆ ĐIỀU HÀNH PHẢI LÀM GÌ VỚI BỘ NHỚ**
+
+- Theo dõi phần nào đang dùng, phần nào rỗi.
+- Cấp bộ nhớ khi tiến trình cần, lấy lại khi tiến trình kết thúc.
+- Không cho tiến trình này đọc, ghi vào vùng của tiến trình khác.
+
+**▸ KHÔNG GIAN ĐỊA CHỈ TUYẾN TÍNH**
+
+Bộ nhớ là một mảng byte liền nhau, địa chỉ từ 0 đến $2^{n} - 1$. Chương trình thấy một dải địa chỉ liền mạch, dùng thẳng.
+
+- Ưu điểm: đơn giản.
+- Nhược điểm: nhiều chương trình cùng dùng một dải thì dễ đè lên nhau. Chương trình phải nạp đúng chỗ mới chạy được.
+
+**▸ PHÂN ĐOẠN**
+
+Chia bộ nhớ thành nhiều **đoạn** (segment), mỗi đoạn chứa một loại nội dung: mã lệnh, dữ liệu, stack.
+
+Mỗi đoạn có:
+
+- **Địa chỉ bắt đầu** (base).
+- **Giới hạn** (limit): độ dời lớn nhất còn hợp lệ, hoặc độ dài đoạn, tùy hệ thống quy ước.
+- **Quyền**: đọc, ghi, chạy.
+
+<Formula title="Địa chỉ thật trong phân đoạn">
+
+$$
+A = base + offset, \qquad 0 \le offset < length
+$$
+
+</Formula>
+
+![Ba đoạn của chương trình nằm ở ba chỗ trong bộ nhớ thật](/content/MAT3366/C3/phan-doan.svg)
+
+Các bước đổi địa chỉ (đoạn 1, độ dời `0x20`):
+
+- **Bước 1:** Tra bảng đoạn: đoạn 1 bắt đầu ở `0x8000`, dài `0x0800`.
+- **Bước 2:** So sánh `0x20` với độ dài. Nhỏ hơn nên hợp lệ. Nếu lớn hơn hoặc bằng thì báo lỗi segmentation fault.
+- **Bước 3:** Cộng: `0x8000 + 0x20 = 0x8020`.
+
+**▸ VÍ DỤ: VI XỬ LÝ 8086**
+
+8086 có thanh ghi 16 bit nhưng cần địa chỉ 20 bit ($2^{20}$ byte = 1 MB). Cách giải quyết: dùng hai số 16 bit.
+
+<Formula title="Địa chỉ trên 8086">
+
+$$
+A = segment \times 16 + offset
+$$
+
+</Formula>
+
+![Cộng thanh ghi đoạn nhân 16 với độ dời](/content/MAT3366/C3/dia-chi-8086.svg)
+
+- Mỗi đoạn dài tối đa $2^{16}$ byte = 64 KB.
+- Các đoạn bắt đầu cách nhau 16 byte nên **chồng lên nhau**. Nếu xếp không chồng thì 1 MB chứa được 16 đoạn 64 KB.
+- Các thanh ghi đoạn: `CS` mã lệnh, `DS` dữ liệu, `SS` stack, `ES` thêm.
+
+**▸ ƯU VÀ NHƯỢC ĐIỂM**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ưu điểm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhược điểm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đặt quyền riêng cho từng đoạn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Các đoạn dài ngắn khác nhau, khó xếp chỗ</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Mỗi đoạn lớn lên độc lập</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sinh ra các lỗ trống nhỏ (phân mảnh ngoài)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dùng chung một đoạn mã giữa các tiến trình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chương trình phải biết mình ở đoạn nào</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Thông báo `Segmentation fault` trên Linux còn giữ tên gọi này, dù máy ngày nay kiểm tra bằng trang chứ không bằng đoạn.
+- x86-64 ở chế độ 64 bit gần như bỏ phân đoạn: các đoạn đều bắt đầu từ 0.

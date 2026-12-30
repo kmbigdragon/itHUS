@@ -1,0 +1,100 @@
+---
+title: "6. Phá vỡ các điều kiện gây bế tắc"
+author: "Trần Đăng Quang Minh"
+description: "Ngăn ngừa bế tắc bằng cách phá một trong bốn điều kiện: hàng đợi in, xin một lần, lấy lại, và đánh số tài nguyên."
+---
+
+**▸ Ý TƯỞNG**
+
+Bế tắc cần đủ bốn điều kiện. Thiết kế hệ thống sao cho **một** điều kiện không bao giờ đúng thì không bao giờ có bế tắc.
+
+**▸ 1. PHÁ ĐIỀU KIỆN LOẠI TRỪ LẪN NHAU**
+
+Không giao tài nguyên trực tiếp cho tiến trình. Ví dụ máy in: các tiến trình chỉ ghi vào **hàng đợi in**, một chương trình duy nhất dùng máy in thật.
+
+- Được: máy in không còn gây bế tắc.
+- Không phải tài nguyên nào cũng làm vậy được.
+- Vẫn có thể bế tắc vì hết chỗ trên đĩa của hàng đợi.
+
+Nguyên tắc: chỉ cấp tài nguyên khi thật cần, và càng ít tiến trình được dùng trực tiếp càng tốt.
+
+**▸ 2. PHÁ ĐIỀU KIỆN GIỮ VÀ CHỜ**
+
+**Cách a:** xin **tất cả** tài nguyên ngay từ đầu. Đủ thì chạy, thiếu thì chưa giữ gì cả và chờ.
+
+- Nhược điểm: nhiều khi không biết trước cần gì. Tài nguyên bị giữ lâu mà không dùng.
+
+**Cách b:** muốn xin thêm thì phải **trả hết** những gì đang giữ, rồi xin lại tất cả một lượt.
+
+Lời giải của [Bữa ăn của các nhà hiền triết](/subjects/mat3366-he-thong-may-tinh/chuong-6-tien-trinh-va-tuong-tranh/7-bua-an-cua-cac-nha-hien-triet) dùng cách a: lấy cả hai đũa hoặc không lấy chiếc nào.
+
+**▸ 3. PHÁ ĐIỀU KIỆN KHÔNG LẤY LẠI**
+
+Lấy lại tài nguyên từ tiến trình đang giữ. Với bộ nhớ thì được: đưa trang ra đĩa. Với máy in đang in dở thì không.
+
+Trong cơ sở dữ liệu: giao dịch nào không lấy được khóa thì hủy, trả hết khóa, làm lại từ đầu.
+
+**▸ 4. PHÁ ĐIỀU KIỆN CHỜ VÒNG**
+
+**Đánh số** mọi tài nguyên. Quy tắc: chỉ được xin tài nguyên có số **lớn hơn** mọi tài nguyên đang giữ.
+
+![Đánh số tài nguyên thì không thể có chu trình](/content/MAT3366/C8/thu-tu-tai-nguyen.svg)
+
+Vì sao đúng với hai tiến trình:
+
+- A giữ $i$, xin $j$: được phép khi $i < j$.
+- B giữ $j$, xin $i$: được phép khi $j < i$.
+- Hai điều này không thể cùng đúng.
+
+Với nhiều tiến trình: xét tài nguyên có số lớn nhất đang bị giữ. Tiến trình giữ nó chỉ có thể xin số lớn hơn nữa, mà các tài nguyên đó đều rỗi, nên nó chạy tiếp được.
+
+Đây là cách **hay dùng nhất** khi lập trình: mọi luồng khóa các mutex theo cùng một thứ tự.
+
+```c
+void lock_two(pthread_mutex_t *a, pthread_mutex_t *b) {
+    if (a > b) { pthread_mutex_t *t = a; a = b; b = t; }    // xếp theo địa chỉ
+    pthread_mutex_lock(a);
+    pthread_mutex_lock(b);
+}
+```
+
+**▸ TÓM TẮT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Điều kiện</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách phá</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Loại trừ lẫn nhau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dùng hàng đợi, một tiến trình lo tài nguyên</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Giữ và chờ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xin tất cả ngay từ đầu</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Không lấy lại</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lấy lại tài nguyên</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chờ vòng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đánh số tài nguyên, xin theo thứ tự</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ HAI CHUYỆN LIÊN QUAN**
+
+- **Khóa sống** (livelock): các tiến trình vẫn chạy, liên tục nhường nhau, nhưng không ai xong việc. Giống hai người tránh nhau trong hành lang hẹp.
+- **Chết đói** (starvation): một tiến trình luôn bị xếp sau. Cách sửa: phục vụ theo thứ tự tới trước.
+
+**▸ ⚠️ LƯU Ý**
+
+- Ngăn ngừa khác với tránh. Ngăn ngừa đặt **luật cố định** từ đầu, tránh thì **xét từng yêu cầu**.
+- Đánh số tài nguyên chỉ có tác dụng khi mọi đoạn mã đều theo. Một chỗ khóa ngược là đủ gây bế tắc.

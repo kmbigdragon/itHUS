@@ -1,0 +1,113 @@
+---
+title: "1. Cơ chế liên lạc giữa các tiến trình"
+author: "Trần Đăng Quang Minh"
+description: "Đường ống, vùng nhớ chung và gửi thông điệp: ba cách để các tiến trình trao đổi dữ liệu, kèm ví dụ dùng pipe."
+---
+
+**▸ VÌ SAO CẦN**
+
+Mỗi tiến trình có bộ nhớ riêng, không đọc được biến của nhau. Muốn làm việc chung phải nhờ hệ điều hành. Các cơ chế này gọi chung là **IPC** (InterProcess Communication).
+
+![Đường ống, vùng nhớ chung và gửi thông điệp](/content/MAT3366/C7/ipc.svg)
+
+**▸ ĐƯỜNG ỐNG**
+
+`pipe(fd)` tạo một ống trong nhân: ghi vào `fd[1]`, đọc ra ở `fd[0]`. Dữ liệu ra theo đúng thứ tự vào.
+
+```c title="pipe.c"
+#include <stdio.h>
+#include <sys/wait.h>
+#include <unistd.h>
+
+int main(void) {
+    int fd[2];
+    pipe(fd);                                   // fd[0] để đọc, fd[1] để ghi
+    if (fork() == 0) {
+        close(fd[0]);
+        write(fd[1], "xin chào từ con", sizeof("xin chào từ con"));
+        return 0;
+    }
+    close(fd[1]);
+    char buf[64];
+    read(fd[0], buf, sizeof buf);
+    printf("cha nhận: %s\n", buf);
+    wait(NULL);
+    return 0;
+}
+```
+```output
+cha nhận: xin chào từ con
+```
+
+- **Bước 1:** Cha tạo ống **trước** khi `fork`, nên con có cùng hai mô tả tệp.
+- **Bước 2:** Con chỉ ghi, nên đóng đầu đọc. Cha chỉ đọc, nên đóng đầu ghi.
+- **Bước 3:** `read` chờ tới khi có dữ liệu.
+
+Dấu `|` trong shell chính là ống: `ls | wc -l`.
+
+Ống thường chỉ dùng giữa cha và con, hoặc giữa các con cùng cha. Hai tiến trình không họ hàng thì dùng **ống có tên**: `mkfifo ten`, ống hiện ra như một tệp.
+
+**▸ VÙNG NHỚ CHUNG**
+
+Hai tiến trình cùng ánh xạ một vùng bộ nhớ thật. Ghi ở bên này, bên kia thấy ngay. Xem [Vùng nhớ chung](/subjects/mat3366-he-thong-may-tinh/chuong-7-lap-trinh-tuong-tranh/2-vung-nho-chung).
+
+**▸ GỬI THÔNG ĐIỆP**
+
+Hai thao tác `send(đích, thông điệp)` và `receive(nguồn, thông điệp)`. Dữ liệu được chép qua hàng đợi trong nhân.
+
+- Cùng máy: hàng đợi POSIX (`mq_open`, `mq_send`, `mq_receive`).
+- Khác máy: socket.
+
+Nhà sản xuất và người tiêu dùng cũng giải được bằng thông điệp: người tiêu dùng gửi trước $N$ thông điệp rỗng, nhà sản xuất nhận một thông điệp rỗng rồi gửi lại một thông điệp đầy.
+
+**▸ SO SÁNH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đường ống</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Vùng nhớ chung</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thông điệp</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tốc độ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vừa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhanh nhất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vừa</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Số lần chép dữ liệu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phải tự đồng bộ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**có**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Khác máy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có (socket)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ranh giới dữ liệu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dãy byte liền</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tùy ý</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">từng thông điệp</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Quên đóng đầu ghi thừa thì bên đọc không bao giờ thấy hết dữ liệu, `read` chờ mãi.
+- Ống có dung lượng hữu hạn (thường 64 KB trên Linux). Ghi đầy mà không ai đọc thì `write` sẽ chờ.

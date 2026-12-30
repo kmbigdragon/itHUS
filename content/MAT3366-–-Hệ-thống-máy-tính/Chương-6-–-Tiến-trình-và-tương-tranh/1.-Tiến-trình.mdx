@@ -1,0 +1,138 @@
+---
+title: "1. Tiến trình"
+author: "Trần Đăng Quang Minh"
+description: "Tiến trình là gì, ba trạng thái và bốn phép chuyển, tạo tiến trình bằng fork, vì sao cha và con không dùng chung biến."
+---
+
+**▸ TIẾN TRÌNH LÀ GÌ**
+
+**Tiến trình** là một chương trình **đang chạy**. Chương trình là tệp nằm trên đĩa, tiến trình gồm:
+
+- mã lệnh và dữ liệu trong bộ nhớ;
+- giá trị các thanh ghi, vị trí lệnh đang chạy (PC);
+- stack, heap;
+- các tệp đang mở.
+
+Một chương trình chạy hai lần thì có hai tiến trình.
+
+CPU chỉ chạy một tiến trình tại một thời điểm (mỗi nhân), nhưng đổi qua lại rất nhanh nên ta thấy như chạy cùng lúc.
+
+**▸ BA TRẠNG THÁI**
+
+![Các trạng thái của tiến trình và bốn phép chuyển](/content/MAT3366/C6/trang-thai.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phép chuyển</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khi nào</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1. Đang chạy → bị chặn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phải chờ: đọc đĩa, chờ bàn phím</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2. Đang chạy → sẵn sàng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hết lượt, hệ điều hành cho tiến trình khác chạy</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3. Sẵn sàng → đang chạy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được chọn chạy</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4. Bị chặn → sẵn sàng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thứ đang chờ đã có</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Không có phép chuyển từ bị chặn thẳng sang đang chạy.
+
+**▸ BẢNG TIẾN TRÌNH**
+
+Hệ điều hành giữ một bảng, mỗi tiến trình một dòng: số hiệu (PID), trạng thái, thanh ghi, bảng trang, tệp đang mở. Khi đổi tiến trình:
+
+- **Bước 1:** Cất thanh ghi và PC của tiến trình đang chạy vào dòng của nó.
+- **Bước 2:** Chọn tiến trình khác trong số các tiến trình sẵn sàng.
+- **Bước 3:** Nạp thanh ghi, bảng trang của tiến trình đó và chạy tiếp từ chỗ cũ.
+
+**▸ TẠO TIẾN TRÌNH BẰNG FORK**
+
+Trên Linux, `fork()` tạo một bản sao của tiến trình đang gọi. Hàm này **gọi một lần, trả về hai lần**:
+
+- trong tiến trình cha: trả về PID của con;
+- trong tiến trình con: trả về 0.
+
+![Cha và con có bản sao bộ nhớ riêng](/content/MAT3366/C6/fork.svg)
+
+```c title="fork.c"
+#include <stdio.h>
+#include <sys/wait.h>
+#include <unistd.h>
+
+int main(void) {
+    int x = 10;
+    pid_t pid = fork();                         // từ đây có hai tiến trình
+    if (pid == 0) {
+        x += 5;
+        printf("con: x = %d\n", x);
+        return 0;
+    }
+    wait(NULL);                                 // cha chờ con kết thúc
+    printf("cha: x = %d\n", x);
+    return 0;
+}
+```
+```output
+con: x = 15
+cha: x = 10
+```
+
+Con sửa `x` thành 15 nhưng cha vẫn thấy 10. Muốn trao đổi dữ liệu phải dùng cách khác, xem [Vùng nhớ chung](/subjects/mat3366-he-thong-may-tinh/chuong-7-lap-trinh-tuong-tranh/2-vung-nho-chung).
+
+**▸ CÁC HÀM ĐI KÈM**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hàm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Việc làm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`fork()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tạo tiến trình con</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`execve(...)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thay nội dung tiến trình bằng chương trình khác</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`wait(...)`, `waitpid(...)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chờ con kết thúc, lấy mã trả về</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`exit(k)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">kết thúc với mã $k$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`kill(pid, tín hiệu)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gửi tín hiệu cho tiến trình khác</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Khi gõ `ls` trong terminal: shell gọi `fork`, tiến trình con gọi `execve("/bin/ls", ...)`, shell gọi `wait`.
+
+**▸ ⚠️ LƯU Ý**
+
+- Không biết trước cha hay con chạy trước. Cần thứ tự thì phải dùng `wait`.
+- Con kết thúc mà cha không gọi `wait` thì dòng của nó vẫn nằm trong bảng, gọi là tiến trình **zombie**.
+- Gọi `fork()` ba lần liên tiếp tạo ra $2^{3} = 8$ tiến trình, tính cả tiến trình đầu.

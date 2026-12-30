@@ -1,0 +1,151 @@
+---
+title: "5. NRU và FIFO"
+author: "Trần Đăng Quang Minh"
+description: "Bài toán thay trang, thuật toán tối ưu, NRU với bốn lớp trang theo bit R và M, FIFO và nghịch lý Belady khi thêm khung trang."
+---
+
+**▸ BÀI TOÁN THAY TRANG**
+
+Xảy ra lỗi trang mà không còn khung rỗi. Phải chọn một trang đang ở trong bộ nhớ để đưa ra. Chọn sai thì lát sau lại phải đọc trang đó vào.
+
+**Chuỗi truy cập**: dãy số trang theo thứ tự được dùng. Đo thuật toán bằng số lỗi trang trên cùng một chuỗi.
+
+**▸ THUẬT TOÁN TỐI ƯU**
+
+Loại trang sẽ **lâu được dùng lại nhất**. Không thuật toán nào có ít lỗi hơn. Nhưng phải biết trước tương lai nên không cài đặt được, chỉ dùng để so sánh.
+
+**▸ NRU: KHÔNG DÙNG GẦN ĐÂY**
+
+Dùng hai bit trong bảng trang: R (đã truy cập) và M (đã sửa). Theo từng nhịp đồng hồ, hệ điều hành xóa mọi bit R.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lớp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">R</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">M</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ý nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không dùng gần đây, chưa sửa</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không dùng gần đây, đã sửa</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vừa dùng, chưa sửa</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vừa dùng, đã sửa</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+- **Bước 1:** Chia các trang vào 4 lớp.
+- **Bước 2:** Loại một trang bất kỳ trong lớp **nhỏ nhất** có trang.
+
+Lớp 1 nghe lạ (đã sửa mà chưa truy cập) nhưng có thật: trang thuộc lớp 3, tới nhịp đồng hồ thì R bị xóa còn M giữ nguyên. Không được xóa M vì cần biết trang có phải ghi xuống đĩa không.
+
+NRU đơn giản, chạy tạm được, không phải tốt nhất.
+
+**▸ FIFO: VÀO TRƯỚC RA TRƯỚC**
+
+Giữ các trang trong một hàng đợi theo thứ tự nạp. Loại trang ở **đầu hàng**, trang nạp lâu nhất.
+
+Chuỗi 7 0 1 2 0 3 0 4 2 3 0 3 với 3 khung:
+
+![FIFO chạy từng bước với 3 khung](/content/MAT3366/C4/fifo.svg)
+
+- Lần thứ 4 (trang 2): bộ nhớ có 7, 0, 1. Trang 7 vào sớm nhất nên bị loại.
+- Lần thứ 6 (trang 3): bộ nhớ có 2, 0, 1. Trang 0 vào sớm nhất, bị loại dù vừa được dùng.
+- Lần thứ 7 (trang 0): phải nạp lại ngay trang vừa loại.
+
+Nhược điểm: trang vào sớm nhất có thể là trang dùng nhiều nhất.
+
+**▸ NGHỊCH LÝ BELADY**
+
+Bình thường thêm khung thì bớt lỗi. Với FIFO có khi **ngược lại**. Chuỗi 1 2 3 4 1 2 5 1 2 3 4 5:
+
+![Cùng một chuỗi, 3 khung có 9 lỗi còn 4 khung có 10 lỗi](/content/MAT3366/C4/belady.svg)
+
+Chương trình tính số lỗi cho cả FIFO và LRU:
+
+```c title="replace.c"
+#include <stdio.h>
+#include <string.h>
+
+// key[i]: thời điểm nạp (FIFO) hoặc thời điểm dùng gần nhất (LRU) của trang trong khung i
+int faults(const char *ref, int frames, int lru, int show) {
+    char page[8] = {0};
+    int key[8] = {0}, count = 0;
+    for (int t = 0; ref[t]; t++) {
+        int hit = -1, victim = 0;
+        for (int i = 0; i < frames; i++) {
+            if (page[i] == ref[t]) hit = i;
+            if (key[i] < key[victim]) victim = i;
+        }
+        if (hit >= 0) {
+            if (lru) key[hit] = t + 1;
+        } else {
+            page[victim] = ref[t];
+            key[victim] = t + 1;
+            count++;
+        }
+        if (show) printf("%c: %c %c %c%s\n", ref[t], page[0] ? page[0] : '-',
+                         page[1] ? page[1] : '-', page[2] ? page[2] : '-', hit < 0 ? "  lỗi trang" : "");
+    }
+    return count;
+}
+
+int main(void) {
+    const char *a = "701203042303";
+    printf("LRU, 3 khung\n");
+    faults(a, 3, 1, 1);
+    printf("số lỗi trang: FIFO %d, LRU %d\n", faults(a, 3, 0, 0), faults(a, 3, 1, 0));
+    const char *b = "123412512345";
+    printf("FIFO với chuỗi %s: 3 khung %d lỗi, 4 khung %d lỗi\n", b, faults(b, 3, 0, 0), faults(b, 4, 0, 0));
+    printf("LRU  với chuỗi %s: 3 khung %d lỗi, 4 khung %d lỗi\n", b, faults(b, 3, 1, 0), faults(b, 4, 1, 0));
+    return 0;
+}
+```
+```output
+LRU, 3 khung
+7: 7 - -  lỗi trang
+0: 7 0 -  lỗi trang
+1: 7 0 1  lỗi trang
+2: 2 0 1  lỗi trang
+0: 2 0 1
+3: 2 0 3  lỗi trang
+0: 2 0 3
+4: 4 0 3  lỗi trang
+2: 4 0 2  lỗi trang
+3: 4 3 2  lỗi trang
+0: 0 3 2  lỗi trang
+3: 0 3 2
+số lỗi trang: FIFO 10, LRU 9
+FIFO với chuỗi 123412512345: 3 khung 9 lỗi, 4 khung 10 lỗi
+LRU  với chuỗi 123412512345: 3 khung 10 lỗi, 4 khung 8 lỗi
+```
+
+LRU không bị nghịch lý này: các trang trong 3 khung luôn nằm trong các trang của 4 khung.
+
+**▸ ⚠️ LƯU Ý**
+
+- Đếm cả các lỗi lúc đầu khi khung còn trống.
+- FIFO không cập nhật gì khi trang có sẵn được dùng lại. Đây là chỗ hay nhầm với LRU.

@@ -1,0 +1,183 @@
+---
+title: "3. Lập trình đa luồng"
+author: "Trần Đăng Quang Minh"
+description: "Luồng khác tiến trình thế nào, phần nào dùng chung, tạo và chờ luồng bằng pthread, truyền tham số và lấy kết quả trả về."
+---
+
+**▸ LUỒNG LÀ GÌ**
+
+**Luồng** (thread) là một dòng thực hiện bên trong tiến trình. Một tiến trình có thể có nhiều luồng chạy cùng lúc, dùng chung bộ nhớ.
+
+![Phần dùng chung và phần riêng của các luồng](/content/MAT3366/C7/luong-bo-nho.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dùng chung</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Riêng từng luồng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mã lệnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thanh ghi, PC</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">biến toàn cục, biến `static`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">stack, biến cục bộ</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">heap</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trạng thái</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tệp đang mở</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">biến `errno`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ LUỒNG VÀ TIẾN TRÌNH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tiến trình</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Luồng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tạo</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chậm, phải chép bảng trang</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhanh hơn nhiều lần</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đổi qua lại</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chậm, mất TLB</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhanh</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Trao đổi dữ liệu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cần IPC</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dùng chung biến</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Một bên bị lỗi bộ nhớ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bên kia không sao</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**chết cả tiến trình**</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ TẠO VÀ CHỜ LUỒNG**
+
+```c title="hello_thread.c"
+#include <pthread.h>
+#include <stdio.h>
+
+char *hello = "Hello world";
+
+void *my_thread(void *arg) {                    // mã của luồng
+    printf("%s\n", (char *) arg);
+    return NULL;
+}
+
+int main(void) {
+    pthread_t tid;
+    pthread_create(&tid, NULL, my_thread, hello);
+    pthread_join(tid, NULL);                    // chờ luồng kết thúc
+    return 0;
+}
+```
+```output
+Hello world
+```
+
+![Luồng chính tạo luồng mới rồi chờ](/content/MAT3366/C7/join.svg)
+
+```c
+int pthread_create(pthread_t *tid, const pthread_attr_t *attr,
+                   void *(*start)(void *), void *arg);
+int pthread_join(pthread_t tid, void **retval);
+```
+
+- Hàm của luồng nhận `void *` và trả về `void *`, nên truyền được mọi kiểu qua con trỏ.
+- `pthread_join` chờ luồng kết thúc, giống `wait` của tiến trình.
+- Trả về 0 là thành công, khác 0 là mã lỗi.
+
+**▸ BIẾN NÀO DÙNG CHUNG**
+
+```c title="thread_vars.c"
+#include <pthread.h>
+#include <stdio.h>
+
+int global = 0;                                 // dùng chung
+
+void *work(void *arg) {
+    int id = *(int *) arg;
+    int local = 0;                              // riêng, nằm trên stack của luồng
+    static int shared = 0;                      // static cũng dùng chung
+    local++; shared++; global++;
+    printf("luồng %d: local = %d, shared = %d, global = %d\n", id, local, shared, global);
+    return NULL;
+}
+
+int main(void) {
+    for (int i = 1; i <= 3; i++) {              // chạy lần lượt để dễ nhìn
+        pthread_t t;
+        pthread_create(&t, NULL, work, &i);
+        pthread_join(t, NULL);
+    }
+    return 0;
+}
+```
+```output
+luồng 1: local = 1, shared = 1, global = 1
+luồng 2: local = 1, shared = 2, global = 2
+luồng 3: local = 1, shared = 3, global = 3
+```
+
+`local` luôn bằng 1 vì mỗi luồng có bản riêng trên stack. `shared` và `global` tăng dần vì dùng chung.
+
+**▸ LỖI KHI TRUYỀN THAM SỐ**
+
+```c
+for (int i = 0; i < 3; i++)
+    pthread_create(&t[i], NULL, work, &i);      // SAI
+```
+
+Cả ba luồng nhận cùng một địa chỉ `&i`. Khi luồng đọc thì `i` có thể đã đổi. Cách sửa: mỗi luồng một ô riêng.
+
+```c
+int id[3];
+for (int i = 0; i < 3; i++) {
+    id[i] = i;
+    pthread_create(&t[i], NULL, work, &id[i]);
+}
+```
+
+**▸ KẾT THÚC LUỒNG**
+
+- Hàm của luồng `return`.
+- Gọi `pthread_exit(giá trị)`.
+- Luồng khác gọi `pthread_cancel(tid)`.
+- `main` kết thúc hoặc có luồng gọi `exit()`: **mọi** luồng chết theo.
+
+Không cần chờ một luồng thì gọi `pthread_detach(tid)`, hệ thống tự dọn khi nó xong.
+
+**▸ ⚠️ LƯU Ý**
+
+- Không trả về địa chỉ biến cục bộ của luồng: stack bị thu hồi khi luồng kết thúc.
+- Mỗi luồng chỉ `join` được một lần.
+- Dịch với `-pthread`: `gcc -pthread a.c -o a`.

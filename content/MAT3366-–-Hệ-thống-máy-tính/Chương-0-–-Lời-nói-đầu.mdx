@@ -1,0 +1,155 @@
+---
+title: "Lời nói đầu"
+author: "Trần Đăng Quang Minh"
+description: "Môn Hệ thống máy tính học những gì, thứ tự các chương, kiến thức cần biết trước, cách chạy các chương trình C trên Linux và bảng ký hiệu."
+---
+
+**▸ MÔN HỌC NÀY VỀ CÁI GÌ?**
+
+Khi chạy một chương trình C, có rất nhiều chuyện xảy ra bên dưới: số được cất thành bit, mã nguồn thành mã máy, hệ điều hành cấp bộ nhớ, đọc tệp, cho nhiều chương trình cùng chạy.
+
+Môn này trả lời các câu hỏi như:
+
+- Vì sao `0.1 + 0.2` không bằng `0.3`?
+- Vì sao biên dịch thì được mà liên kết lại lỗi?
+- Vì sao chương trình 8 GB chạy được trên máy 4 GB bộ nhớ?
+- Xóa một tệp thì dữ liệu mất lúc nào?
+- Vì sao hai luồng cùng cộng một biến lại ra kết quả sai?
+
+**▸ NỘI DUNG**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phần</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chương</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nội dung</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chương trình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Biểu diễn số nguyên, số thực</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Biên dịch, liên kết, thư viện</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bộ nhớ và đĩa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cấp phát bộ nhớ</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bộ nhớ ảo, bảng trang, thay trang</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hệ thống tệp</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Nhiều việc cùng lúc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tiến trình, miền găng, semaphore</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Lập trình với tiến trình và luồng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bế tắc</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ôn tập</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Câu hỏi và bài tập có lời giải</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+![Thứ tự học các chương và chương nào cần chương nào](/content/MAT3366/C0/lo-trinh.svg)
+
+**▸ CẦN BIẾT TRƯỚC**
+
+- Lập trình C cơ bản: con trỏ, mảng, `struct`, hàm.
+- Hệ đếm 2, 8, 10, 16. Bài đầu có nhắc lại.
+- Thuật toán duyệt đồ thị, danh sách móc nối. Có thể xem [Toán rời rạc](/subjects/mat3500-toan-roi-rac).
+
+**▸ CÁCH CHẠY CODE**
+
+Mọi chương trình trong bài đều đã chạy thật trên Linux 64 bit với GCC 13, kết quả in dưới mỗi chương trình là kết quả thật.
+
+- **Linux:** cài bằng `sudo apt install build-essential`.
+- **Windows:** cài WSL bằng lệnh `wsl --install` rồi làm như Linux.
+
+```bash
+gcc -Wall -Wextra ten.c -o ten          # chương trình thường
+gcc -Wall -Wextra -pthread ten.c -o ten # có dùng luồng hoặc semaphore
+./ten
+```
+
+Các chương 1 và 2 chạy được cả trên macOS, nhưng kết quả của `readelf`, `ldd` chỉ có trên Linux.
+
+**▸ CÁCH HỌC**
+
+- Đọc hình trước, rồi đọc các bước.
+- Gõ lại chương trình và **sửa thử**: bỏ một dòng khóa, đổi thứ tự hai lệnh, xem kết quả đổi thế nào.
+- Với các thuật toán (thay trang, buddy, nhà băng), che lời giải đi và tự làm lại trên giấy với cùng dữ liệu.
+- Làm bài ở Chương 9 trước khi thi.
+
+**▸ KÝ HIỆU**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ký hiệu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ý nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`0x2F`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số hệ 16</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$101_{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số hệ 2</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$w$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số bit của một word</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">KB, MB, GB</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2^{10}$, $2^{20}$, $2^{30}$ byte</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\lfloor x \rfloor$, $\lceil x \rceil$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">làm tròn xuống, làm tròn lên</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\oplus$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">XOR</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`down`, `up`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hai thao tác của semaphore</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">P0, P1, …</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">các tiến trình</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

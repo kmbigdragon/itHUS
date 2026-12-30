@@ -1,0 +1,129 @@
+---
+title: "6. Liên kết cứng và liên kết mềm"
+author: "Trần Đăng Quang Minh"
+description: "Hai cách để một tệp có nhiều tên: hard link dùng chung inode và symbolic link chứa đường dẫn, xóa tệp gốc thì chuyện gì xảy ra."
+---
+
+**▸ HAI LOẠI LIÊN KẾT**
+
+![So sánh liên kết cứng và liên kết mềm khi xóa tệp gốc](/content/MAT3366/C5/lien-ket.svg)
+
+- **Liên kết cứng** (hard link): thêm một tên trong thư mục trỏ tới **cùng inode**.
+- **Liên kết mềm** (symbolic link): một tệp riêng, nội dung là **đường dẫn** tới tệp kia.
+
+**▸ LIÊN KẾT CỨNG**
+
+```bash
+echo "noi dung goc" > goc.txt
+ln goc.txt cung.txt
+ls -li
+```
+
+```output
+49487 -rw-r--r-- 2 bigdragon bigdragon 13 Dec 30 10:31 cung.txt
+49487 -rw-r--r-- 2 bigdragon bigdragon 13 Dec 30 10:31 goc.txt
+```
+
+Hai tên có cùng số inode 49487, số liên kết là 2. Xóa một tên:
+
+```bash
+rm goc.txt
+ls -li
+cat cung.txt
+```
+
+```output
+49487 -rw-r--r-- 1 bigdragon bigdragon 13 Dec 30 10:31 cung.txt
+noi dung goc
+```
+
+`rm` chỉ xóa **tên** và giảm số liên kết. Khi số liên kết về 0 và không còn tiến trình nào mở tệp thì dữ liệu mới bị xóa.
+
+**▸ LIÊN KẾT MỀM**
+
+```bash
+ln -s goc.txt mem.txt
+ls -li
+```
+
+```output
+49487 -rw-r--r-- 1 bigdragon bigdragon 13 Dec 30 10:31 goc.txt
+49489 lrwxrwxrwx 1 bigdragon bigdragon  7 Dec 30 10:31 mem.txt -> goc.txt
+```
+
+`mem.txt` có inode riêng 49489, dài 7 byte, đúng bằng độ dài chữ `goc.txt`. Xóa tệp gốc:
+
+```bash
+rm goc.txt
+cat mem.txt
+```
+
+```output
+cat: mem.txt: No such file or directory
+```
+
+`mem.txt` vẫn còn nhưng trỏ vào chỗ không có gì.
+
+**▸ SO SÁNH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Liên kết cứng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Liên kết mềm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Inode</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chung</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">riêng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Xóa tệp gốc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vẫn đọc được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hỏng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Trỏ sang phân vùng khác</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Trỏ tới thư mục</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">được</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tốc độ mở</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">như tệp thường</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đọc thêm liên kết rồi tìm lại từ đầu</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Tốn chỗ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một dòng trong thư mục</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một inode</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Thử tạo liên kết cứng cho thư mục:
+
+```output
+ln: d: hard link not allowed for directory
+```
+
+Lý do: cây thư mục có thể thành vòng, chương trình duyệt cây sẽ chạy mãi.
+
+**▸ MỘT RẮC RỐI CỦA LIÊN KẾT CỨNG**
+
+An tạo tệp, Bình tạo liên kết cứng tới tệp đó, rồi An xóa tệp. Tệp vẫn còn vì Bình đang giữ một tên, nhưng chủ tệp ghi trong inode vẫn là An. Dung lượng vẫn tính cho An.
+
+**▸ ⚠️ LƯU Ý**
+
+- Số inode chỉ có nghĩa trong một phân vùng, nên liên kết cứng không vượt qua phân vùng được.
+- Liên kết mềm ghi đường dẫn tương đối thì tính từ thư mục **chứa liên kết**, không phải thư mục đang đứng.
+- Quyền `lrwxrwxrwx` của liên kết mềm không có tác dụng, hệ thống xét quyền của tệp đích.

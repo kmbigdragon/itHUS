@@ -1,0 +1,127 @@
+---
+title: "4. Thư viện tĩnh"
+author: "Trần Đăng Quang Minh"
+description: "Tạo thư viện tĩnh bằng ar, cách bộ liên kết chỉ lấy tệp object cần dùng, và vì sao thứ tự tham số khi liên kết lại quan trọng."
+---
+
+**▸ VÌ SAO CẦN THƯ VIỆN**
+
+Có nhiều hàm hay dùng như `printf`, `sqrt`. Đặt chúng ở đâu?
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhược điểm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Gộp tất cả vào một tệp `.o` lớn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chương trình nào cũng phải chứa toàn bộ</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Mỗi hàm một tệp `.o`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">người dùng phải tự kể tên từng tệp</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Thư viện tĩnh** `.a`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gộp nhiều tệp `.o`, bộ liên kết tự chọn tệp cần</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ TẠO THƯ VIỆN**
+
+```c title="addvec.c"
+void addvec(int *x, int *y, int *z, int n) {
+    for (int i = 0; i < n; i++) z[i] = x[i] + y[i];
+}
+```
+
+```c title="multvec.c"
+void multvec(int *x, int *y, int *z, int n) {
+    for (int i = 0; i < n; i++) z[i] = x[i] * y[i];
+}
+```
+
+```bash
+gcc -c addvec.c multvec.c
+ar rcs libvector.a addvec.o multvec.o
+ar t libvector.a                # xem bên trong
+```
+
+```output
+addvec.o
+multvec.o
+```
+
+Các chữ sau `ar`: `r` thêm hoặc thay tệp, `c` tạo mới nếu chưa có, `s` ghi bảng tra ký hiệu. Khi sửa một hàm, chỉ cần dịch lại tệp đó rồi chạy lại `ar rcs`.
+
+**▸ DÙNG THƯ VIỆN**
+
+```c title="main2.c"
+#include <stdio.h>
+#include "vector.h"
+
+int x[2] = {1, 2}, y[2] = {3, 4}, z[2];
+
+int main(void) {
+    addvec(x, y, z, 2);
+    printf("z = [%d %d]\n", z[0], z[1]);
+    return 0;
+}
+```
+
+```bash
+gcc -static main2.c -L. -lvector -o prog
+./prog
+```
+
+```output
+z = [4 6]
+```
+
+- `-L.`: tìm thư viện cả trong thư mục hiện tại.
+- `-lvector`: tìm tệp tên `libvector.a` (hoặc `libvector.so`).
+
+![Bộ liên kết chỉ lấy addvec.o từ thư viện](/content/MAT3366/C2/thu-vien-tinh.svg)
+
+Kiểm tra bằng `nm prog`: có `addvec`, không có `multvec`.
+
+**▸ BỘ LIÊN KẾT ĐỌC THƯ VIỆN THẾ NÀO**
+
+Bộ liên kết đọc tham số **từ trái sang phải**, giữ ba tập hợp:
+
+- $E$: các tệp object sẽ ghép vào chương trình.
+- $U$: các ký hiệu đang thiếu định nghĩa.
+- $D$: các ký hiệu đã có định nghĩa.
+
+Các bước:
+
+- **Bước 1:** Gặp tệp `.o`: thêm vào $E$, cập nhật $U$ và $D$.
+- **Bước 2:** Gặp tệp `.a`: xem từng tệp bên trong. Tệp nào định nghĩa một ký hiệu trong $U$ thì lấy, tệp nào không thì bỏ.
+- **Bước 3:** Đọc hết mà $U$ khác rỗng thì báo lỗi.
+
+![Ba tập hợp thay đổi theo hai thứ tự tham số khác nhau](/content/MAT3366/C2/thu-tu-lien-ket.svg)
+
+Đặt thư viện trước tệp dùng nó thì lỗi:
+
+```bash
+gcc -static -L. -lvector main2.o
+```
+
+```output
+main2.c:(.text+0x2c): undefined reference to `addvec'
+collect2: error: ld returned 1 exit status
+```
+
+Lúc đọc `libvector.a`, tập $U$ còn rỗng nên không tệp nào được lấy. Lúc cần `addvec` thì thư viện đã qua mất rồi.
+
+**▸ ⚠️ LƯU Ý**
+
+- Luôn đặt `-l...` ở **cuối** dòng lệnh.
+- Hai thư viện dùng qua lại của nhau: viết `-lx -ly -lx`.
+- Hàm toán học cần `-lm`.

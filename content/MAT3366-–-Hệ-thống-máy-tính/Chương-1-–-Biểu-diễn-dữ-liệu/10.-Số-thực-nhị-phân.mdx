@@ -1,0 +1,145 @@
+---
+title: "10. Số thực nhị phân"
+author: "Trần Đăng Quang Minh"
+description: "Đổi số thập phân sang nhị phân có phần lẻ, vì sao 0.1 không viết đúng được bằng hữu hạn bit, và giới hạn của dấu phẩy tĩnh."
+---
+
+**▸ PHẦN LẺ TRONG HỆ 2**
+
+Các bit sau dấu chấm có trọng số $\tfrac{1}{2}, \tfrac{1}{4}, \tfrac{1}{8}, \dots$
+
+<Formula title="Số nhị phân có phần lẻ">
+
+$$
+b = \sum_{k=-j}^{i} b_{k} \cdot 2^{k}
+$$
+
+</Formula>
+
+![Trọng số các bit của số 101.11 trong hệ nhị phân](/content/MAT3366/C1/so-thuc-nhi-phan.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhị phân</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$5\tfrac{3}{4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$101.11_{2}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$2\tfrac{7}{8}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$10.111_{2}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1\tfrac{7}{16}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.0111_{2}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+- Dịch phải 1 bit là chia cho 2, dịch trái 1 bit là nhân với 2. So ba dòng trên sẽ thấy.
+- Số $0.111\dots1_{2}$ với $n$ chữ số 1 bằng $1 - 2^{-n}$, sát ngay dưới 1.
+
+**▸ ĐỔI PHẦN LẺ SANG HỆ 2**
+
+Nhân phần lẻ với 2 liên tục, ghi lại phần nguyên.
+
+Đổi $0.625$:
+
+- **Bước 1:** $0.625 \times 2 = 1.25$, ghi 1, còn $0.25$.
+- **Bước 2:** $0.25 \times 2 = 0.5$, ghi 0, còn $0.5$.
+- **Bước 3:** $0.5 \times 2 = 1.0$, ghi 1, hết.
+- Kết quả: $0.101_{2}$.
+
+Đổi $0.1$:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lần</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phép nhân</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ghi</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Còn lại</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.1 \times 2 = 0.2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.2</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.2 \times 2 = 0.4$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.4</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.4 \times 2 = 0.8$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.8</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.8 \times 2 = 1.6$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.6</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.6 \times 2 = 1.2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.2, lặp lại từ lần 2</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+$$
+0.1 = 0.0\,0011\,0011\,0011\dots_{2}
+$$
+
+**▸ HAI GIỚI HẠN**
+
+**Giới hạn 1.** Chỉ những số dạng $x / 2^{k}$ mới viết đúng được bằng hữu hạn bit.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhị phân</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1/3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.0101\,0101\dots$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$1/5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.0011\,0011\dots$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1/10$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.0\,0011\,0011\dots$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Giới hạn 2.** Nếu cố định vị trí dấu chấm trong $w$ bit thì phải chọn: nhiều bit phần nguyên thì số lớn nhưng thô, nhiều bit phần lẻ thì mịn nhưng số nhỏ. Vì vậy máy tính dùng **dấu chấm động**: vị trí dấu chấm đổi theo từng số. Xem [Chuẩn IEEE 754](/subjects/mat3366-he-thong-may-tinh/chuong-1-bieu-dien-du-lieu/11-chuan-ieee-754).
+
+**▸ ⚠️ LƯU Ý**
+
+- $0.1$ trong máy luôn là số gần đúng. Kết quả tính toán với nó cũng gần đúng.
+- Số tiền nên lưu bằng số nguyên (đơn vị nhỏ nhất), không dùng `float` hay `double`.

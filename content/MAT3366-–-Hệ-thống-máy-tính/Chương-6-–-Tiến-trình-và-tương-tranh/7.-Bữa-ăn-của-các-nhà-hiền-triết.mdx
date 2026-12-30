@@ -1,0 +1,139 @@
+---
+title: "7. Bữa ăn của các nhà hiền triết"
+author: "Trần Đăng Quang Minh"
+description: "Năm nhà hiền triết và năm chiếc đũa, vì sao cách làm đơn giản gây bế tắc, lời giải dùng mảng trạng thái và semaphore."
+---
+
+**▸ BÀI TOÁN**
+
+Năm nhà hiền triết ngồi quanh bàn tròn. Giữa hai người cạnh nhau có **một** chiếc đũa. Mỗi người lặp lại: suy nghĩ, rồi ăn. Muốn ăn phải cầm **cả hai** chiếc đũa hai bên.
+
+Đây là hình ảnh của các tiến trình tranh nhau một số ít tài nguyên.
+
+**▸ CÁCH LÀM SAI**
+
+```c
+void philosopher(int i) {
+    while (1) {
+        think();
+        take(i);                // đũa bên trái, chưa có thì chờ
+        take((i + 1) % N);      // đũa bên phải, chưa có thì chờ
+        eat();
+        put(i);
+        put((i + 1) % N);
+    }
+}
+```
+
+Cả năm người cùng cầm chiếc bên trái, rồi cùng chờ chiếc bên phải. Không ai có thể ăn, không ai bỏ đũa xuống.
+
+![Bên trái: bế tắc. Bên phải: hai người ăn được cùng lúc](/content/MAT3366/C6/triet-gia.svg)
+
+**▸ HAI CÁCH SỬA CHƯA TỐT**
+
+- **Không lấy được chiếc thứ hai thì bỏ chiếc đầu xuống, chờ một lát rồi thử lại.** Cả năm người có thể cùng cầm, cùng bỏ, cùng chờ, lặp mãi. Không bế tắc nhưng không ai ăn được, gọi là **chết đói**.
+- **Dùng một mutex cho cả bàn.** Đúng, nhưng mỗi lúc chỉ một người ăn, trong khi năm chiếc đũa đủ cho hai người.
+
+**▸ LỜI GIẢI**
+
+- `state[i]`: suy nghĩ, đói, hoặc đang ăn.
+- `mutex`: bảo vệ mảng `state`.
+- `s[i]`: semaphore riêng của người $i$, khởi tạo bằng 0. Người $i$ ngủ ở đây khi chưa đủ đũa.
+
+Quy tắc: người $i$ được ăn khi **đang đói** và **hai người bên cạnh đều không ăn**.
+
+```c title="philosophers.c"
+#include <pthread.h>
+#include <semaphore.h>
+#include <stdio.h>
+#include <unistd.h>
+
+#define N 5
+#define LEFT(i)  (((i) + N - 1) % N)
+#define RIGHT(i) (((i) + 1) % N)
+#define MEALS 200
+
+enum { THINKING, HUNGRY, EATING };
+int state[N];                   // trạng thái của từng người
+int meals[N];
+sem_t mutex;                    // bảo vệ mảng state
+sem_t s[N];                     // s[i]: người i chờ đủ hai đũa
+
+void test(int i) {
+    if (state[i] == HUNGRY && state[LEFT(i)] != EATING && state[RIGHT(i)] != EATING) {
+        state[i] = EATING;
+        sem_post(&s[i]);        // up: báo cho người i là đã đủ hai đũa
+    }
+}
+
+void take_chopsticks(int i) {
+    sem_wait(&mutex);
+    state[i] = HUNGRY;
+    test(i);
+    sem_post(&mutex);
+    sem_wait(&s[i]);            // down: chưa đủ đũa thì ngủ ở đây
+}
+
+void put_chopsticks(int i) {
+    sem_wait(&mutex);
+    state[i] = THINKING;
+    test(LEFT(i));              // người bên trái có thể ăn được chưa
+    test(RIGHT(i));
+    sem_post(&mutex);
+}
+
+void *philosopher(void *arg) {
+    int i = *(int *) arg;
+    for (int k = 0; k < MEALS; k++) {
+        take_chopsticks(i);
+        meals[i]++;
+        usleep(50);             // ăn
+        put_chopsticks(i);
+    }
+    return NULL;
+}
+
+int main(void) {
+    pthread_t t[N];
+    int id[N];
+    sem_init(&mutex, 0, 1);
+    for (int i = 0; i < N; i++) sem_init(&s[i], 0, 0);
+    for (int i = 0; i < N; i++) {
+        id[i] = i;
+        pthread_create(&t[i], NULL, philosopher, &id[i]);
+    }
+    for (int i = 0; i < N; i++) pthread_join(t[i], NULL);
+    for (int i = 0; i < N; i++) printf("người %d ăn %d bữa\n", i, meals[i]);
+    return 0;
+}
+```
+```output
+người 0 ăn 200 bữa
+người 1 ăn 200 bữa
+người 2 ăn 200 bữa
+người 3 ăn 200 bữa
+người 4 ăn 200 bữa
+```
+
+Đi theo người 1 khi người 0 đang ăn:
+
+- **Bước 1:** Người 1 đặt `state[1] = HUNGRY`, gọi `test(1)`. Người 0 đang ăn nên không đạt.
+- **Bước 2:** Người 1 trả `mutex`, ngủ ở `s[1]`.
+- **Bước 3:** Người 0 ăn xong, đặt `state[0] = THINKING`, gọi `test(4)` và `test(1)`.
+- **Bước 4:** `test(1)` thấy người 1 đói, hai bên không ai ăn: đặt `state[1] = EATING`, gọi `up(s[1])`.
+- **Bước 5:** Người 1 thức dậy và ăn.
+
+**▸ VÌ SAO KHÔNG BẾ TẮC**
+
+Không ai cầm một chiếc đũa rồi chờ chiếc kia. Hoặc có cả hai, hoặc không cầm chiếc nào.
+
+**▸ CÁCH KHÁC**
+
+- Đánh số đũa từ 0 đến 4, ai cũng cầm chiếc **số nhỏ trước**. Người 4 sẽ cầm chiếc 0 trước chiếc 4, nên không thể thành vòng.
+- Chỉ cho tối đa 4 người cùng ngồi vào bàn: semaphore khởi tạo bằng 4.
+
+**▸ ⚠️ LƯU Ý**
+
+- Tính người bên trái phải viết `(i + N - 1) % N`. Trong C, `(0 - 1) % 5` là −1 chứ không phải 4.
+- Không gọi `down(s[i])` khi đang giữ `mutex`, nếu không cả bàn đứng.
+- Lời giải này vẫn có thể để một người đói lâu nếu hai người bên cạnh thay nhau ăn.

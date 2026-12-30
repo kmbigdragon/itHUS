@@ -1,0 +1,84 @@
+---
+title: "2. Thứ tự byte"
+author: "Trần Đăng Quang Minh"
+description: "Little endian và big endian khác nhau thế nào, cách một số nguyên nhiều byte nằm trong bộ nhớ, tự kiểm tra bằng chương trình C."
+---
+
+**▸ HAI CÁCH XẾP BYTE**
+
+Một số `int` chiếm 4 byte. Có hai cách xếp 4 byte đó vào 4 ô nhớ liền nhau:
+
+- **Big endian**: byte có trọng số **lớn nhất** nằm ở địa chỉ **thấp nhất**. Dùng trong Internet, một số máy cũ của Sun và IBM.
+- **Little endian**: byte có trọng số **nhỏ nhất** nằm ở địa chỉ **thấp nhất**. Dùng trong x86, x86-64, ARM chạy Android, iOS, Windows, Linux.
+
+Ví dụ `int x = 0x12345678` nằm từ địa chỉ `a`:
+
+![Thứ tự các byte của 0x12345678 trên máy big endian và little endian](/content/MAT3366/C1/thu-tu-byte.svg)
+
+Cách nhớ: little endian bắt đầu từ đầu **nhỏ** của số.
+
+**▸ TỰ KIỂM TRA**
+
+Ép con trỏ `int *` thành `unsigned char *` rồi đọc từng byte:
+
+```c title="int_bytes.c"
+#include <stdio.h>
+
+int main(void) {
+    int x = 0x12345678;
+    unsigned char *p = (unsigned char *) &x;    // nhìn x như một dãy byte
+    for (size_t i = 0; i < sizeof(x); i++)
+        printf("a+%zu: %02x\n", i, p[i]);
+    printf("%s endian\n", p[0] == 0x78 ? "Little" : "Big");
+    return 0;
+}
+```
+```output
+a+0: 78
+a+1: 56
+a+2: 34
+a+3: 12
+Little endian
+```
+
+Byte `78` nằm ở ô đầu tiên, vậy máy này là little endian.
+
+**▸ XÂU KÝ TỰ KHÔNG BỊ ẢNH HƯỞNG**
+
+Xâu trong C là mảng `char`. Mỗi phần tử chỉ có 1 byte nên không có chuyện xếp byte trước hay sau. Xâu kết thúc bằng byte `00`.
+
+```c title="string_bytes.c"
+#include <stdio.h>
+
+int main(void) {
+    char s[] = "1234";
+    for (size_t i = 0; i < sizeof(s); i++)      // sizeof tính cả ký tự kết thúc
+        printf("%02x ", (unsigned char) s[i]);
+    printf("\n");
+    return 0;
+}
+```
+```output
+31 32 33 34 00 
+```
+
+Ký tự `'0'` có mã `0x30`, nên chữ số $i$ có mã `0x30 + i`.
+
+![Xâu 1234 và số 0x12345678 trong bộ nhớ của hai loại máy](/content/MAT3366/C1/chuoi-va-so.svg)
+
+**▸ KHI NÀO PHẢI QUAN TÂM**
+
+- **Gửi số qua mạng**: hai máy có thể khác thứ tự byte. Internet quy ước dùng big endian, nên phải gọi `htonl` trước khi gửi và `ntohl` sau khi nhận.
+- **Đọc tệp nhị phân** do máy khác ghi.
+- **Đọc mã máy**: hằng số `0x12ab` trong lệnh x86 hiện ra là `ab 12 00 00`.
+
+Ví dụ đọc ngược: các byte `ab 12 00 00` là số nào trên máy little endian?
+
+- **Bước 1:** Viết lại đủ 4 byte: `ab 12 00 00`.
+- **Bước 2:** Đảo thứ tự byte: `00 00 12 ab`.
+- **Bước 3:** Ghép lại: `0x000012ab`.
+
+**▸ ⚠️ LƯU Ý**
+
+- Thứ tự byte chỉ đảo các **byte**, không đảo các bit bên trong một byte. Byte `0x12` vẫn là `0x12`.
+- Phép dịch `x << 8` làm việc trên giá trị, không phụ thuộc thứ tự byte.

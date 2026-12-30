@@ -1,0 +1,176 @@
+---
+title: "3. Phân giải ký hiệu"
+author: "Trần Đăng Quang Minh"
+description: "Ký hiệu toàn cục, ngoài và cục bộ, ký hiệu mạnh và yếu, lỗi multiple definition và undefined reference, định vị lại địa chỉ."
+---
+
+**▸ BA LOẠI KÝ HIỆU**
+
+**Ký hiệu** (symbol) là tên hàm hoặc tên biến toàn cục.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Loại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩa</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Toàn cục</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">định nghĩa ở tệp này, tệp khác dùng được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`main`, `swap`, `buf`, `bufp0`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Ngoài</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dùng ở tệp này, định nghĩa ở tệp khác</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`swap` trong `main.c`, `buf` trong `swap.c`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cục bộ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khai báo `static`, chỉ dùng trong một tệp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hàm hoặc biến có chữ `static`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Biến cục bộ trong hàm như `temp` **không phải** ký hiệu của bộ liên kết.
+
+![Các ký hiệu trong hai tệp và nơi định nghĩa của chúng](/content/MAT3366/C2/ky-hieu.svg)
+
+Xem bằng lệnh `nm`:
+
+```bash
+nm main.o
+nm swap.o
+```
+
+```output
+0000000000000000 D buf
+0000000000000000 T main
+                 U swap
+
+                 U buf
+0000000000000000 D bufp0
+0000000000000000 B bufp1
+0000000000000000 T swap
+```
+
+`T` là hàm trong `.text`, `D` là `.data`, `B` là `.bss`, `U` là chưa có định nghĩa.
+
+**▸ KÝ HIỆU MẠNH VÀ KÝ HIỆU YẾU**
+
+- **Mạnh**: hàm, và biến toàn cục có giá trị đầu.
+- **Yếu**: biến toàn cục không có giá trị đầu (khi dịch với `-fcommon`).
+
+Ba quy tắc khi một tên xuất hiện ở nhiều tệp:
+
+- **Quy tắc 1:** Không được có hai ký hiệu mạnh cùng tên.
+- **Quy tắc 2:** Một mạnh và nhiều yếu: chọn ký hiệu mạnh.
+- **Quy tắc 3:** Toàn ký hiệu yếu: chọn một cái bất kỳ.
+
+**▸ VÍ DỤ 1: HAI KÝ HIỆU MẠNH**
+
+Hai tệp đều có hàm `main`:
+
+```output
+multiple definition of `main'; first defined here
+collect2: error: ld returned 1 exit status
+```
+
+**▸ VÍ DỤ 2: MỘT MẠNH MỘT YẾU**
+
+```c title="foo3.c"
+#include <stdio.h>
+void f(void);
+
+int x = 15213;                  // ký hiệu mạnh
+
+int main(void) {
+    f();
+    printf("x = %d\n", x);
+    return 0;
+}
+```
+
+```c title="bar3.c"
+int x;                          // ký hiệu yếu
+
+void f(void) { x = 15212; }
+```
+
+Dịch với `gcc -fcommon foo3.c bar3.c`:
+
+```output
+x = 15212
+```
+
+Hai tệp dùng chung một biến `x`. Hàm `f` âm thầm sửa biến của `main`. Từ GCC 10 trở đi, mặc định là `-fno-common`: trường hợp này báo lỗi `multiple definition of 'x'` ngay, nên lỗi dễ thấy hơn.
+
+**▸ VÍ DỤ 3: KHÁC KIỂU**
+
+```c title="foo5.c"
+#include <stdio.h>
+void f(void);
+
+int x = 15213;
+int y = 15212;
+
+int main(void) {
+    f();
+    printf("x = 0x%x, y = 0x%x\n", x, y);
+    return 0;
+}
+```
+
+```c title="bar5.c"
+double x;                       // 8 byte, trong khi x thật chỉ có 4 byte
+
+void f(void) { x = -0.0; }
+```
+
+Dịch với `-fcommon`, bộ liên kết chỉ cảnh báo rồi vẫn tạo chương trình:
+
+```output
+x = 0x0, y = 0x80000000
+```
+
+![Ghi 8 byte vào x làm hỏng cả y](/content/MAT3366/C2/ky-hieu-manh-yeu.svg)
+
+`bar5.c` tưởng `x` dài 8 byte nên ghi đè lên `y`. Lỗi kiểu này rất khó tìm.
+
+**▸ ĐỊNH VỊ LẠI**
+
+Khi dịch `main.c`, chưa biết `swap` nằm ở đâu. Trình dịch để trống 4 byte và ghi chú lại:
+
+```output
+   8:	e8 00 00 00 00       	call   d <main+0xd>
+```
+
+- **Bước 1:** Gộp các section cùng loại của mọi tệp `.o`.
+
+![Gộp section của main.o và swap.o vào prog](/content/MAT3366/C2/gop-section.svg)
+
+- **Bước 2:** Gán địa chỉ cho từng section và từng ký hiệu.
+- **Bước 3:** Đọc các ghi chú trong `.rel.text`, tính và điền địa chỉ.
+
+![Tính độ lệch để điền vào lệnh call](/content/MAT3366/C2/dinh-vi-lai.svg)
+
+```output
+    1131:	e8 07 00 00 00       	call   113d <swap>
+```
+
+**▸ CÁCH VIẾT ĐỂ TRÁNH LỖI**
+
+- Tránh biến toàn cục nếu được.
+- Dùng `static` cho hàm và biến chỉ dùng trong một tệp.
+- Gán giá trị đầu cho biến toàn cục.
+- Dùng `extern` khi biến được định nghĩa ở tệp khác, và đặt khai báo đó trong tệp `.h`.
+
+**▸ ⚠️ LƯU Ý**
+
+- Bộ liên kết **không kiểm tra kiểu**. Nó chỉ so tên.
+- `undefined reference`: có dùng mà không có định nghĩa. `multiple definition`: có nhiều định nghĩa.

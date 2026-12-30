@@ -1,0 +1,92 @@
+---
+title: "3. Bảng trang nhiều mức"
+author: "Trần Đăng Quang Minh"
+description: "Bảng trang hai mức cho địa chỉ 32 bit, tính các chỉ số PT1, PT2, bảng trang bốn mức trên x86-64 và lý do tiết kiệm bộ nhớ."
+---
+
+**▸ VÌ SAO CẦN NHIỀU MỨC**
+
+Phần lớn không gian địa chỉ ảo để trống. Một chương trình thường chỉ dùng vùng thấp (mã, dữ liệu, heap) và vùng cao (stack). Bảng trang một mức vẫn phải có đủ mục cho cả phần trống.
+
+Ý tưởng: chia bảng lớn thành nhiều bảng nhỏ, bảng nào không dùng tới thì **không tạo**.
+
+**▸ HAI MỨC, ĐỊA CHỈ 32 BIT**
+
+Địa chỉ chia thành ba phần: 10 bit, 10 bit, 12 bit.
+
+![Tra bảng trang hai mức với địa chỉ 0x00403004](/content/MAT3366/C4/hai-muc.svg)
+
+Đổi địa chỉ `0x00403004`:
+
+- **Bước 1:** Viết hệ 2 và tách:
+
+```text
+0000 0000 01 | 00 0000 0011 | 0000 0000 0100
+   PT1 = 1   |   PT2 = 3    |   độ dời = 4
+```
+
+- **Bước 2:** Lấy mục 1 của bảng mức 1: được địa chỉ của một bảng mức 2.
+- **Bước 3:** Lấy mục 3 của bảng mức 2: được số khung.
+- **Bước 4:** Ghép số khung với độ dời 4.
+
+Mỗi mục của bảng mức 1 lo $2^{22}$ byte = 4 MB địa chỉ ảo. Mỗi mục của bảng mức 2 lo 4 KB.
+
+**▸ TIẾT KIỆM ĐƯỢC BAO NHIÊU**
+
+Chương trình dùng 4 MB mã lệnh, 4 MB dữ liệu, 4 MB stack trong không gian 4 GB:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số bảng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bộ nhớ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Một mức</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1 bảng $2^{20}$ mục</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4 MB</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hai mức</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1 bảng mức 1 + 3 bảng mức 2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4 \times 4$ KB = 16 KB</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+1021 mục còn lại của bảng mức 1 có bit có mặt bằng 0. Dùng tới các địa chỉ đó sẽ gây lỗi trang.
+
+**▸ BỐN MỨC TRÊN X86-64**
+
+Địa chỉ ảo 48 bit chia thành 9 + 9 + 9 + 9 + 12:
+
+![Bốn mức bảng trang của x86-64](/content/MAT3366/C4/x86-64.svg)
+
+- Mỗi bảng có $2^{9} = 512$ mục, mỗi mục 8 byte, tổng 4 KB. Mỗi bảng vừa đúng một trang.
+- 48 bit cho không gian ảo 256 TB.
+- Một số máy mới có 5 mức, địa chỉ ảo 57 bit (128 PB).
+
+**▸ CÁI GIÁ PHẢI TRẢ**
+
+Mỗi mức thêm một lần đọc bộ nhớ. Với 4 mức, đọc một biến có thể tốn tới 5 lần đọc bộ nhớ: 4 lần tra bảng, 1 lần lấy dữ liệu. TLB làm cho chuyện này hiếm khi xảy ra.
+
+**▸ TÍNH NHANH**
+
+Cho địa chỉ ảo $n$ bit, trang $2^{k}$ byte, mỗi mục $2^{m}$ byte:
+
+- Số trang ảo: $2^{n-k}$.
+- Bảng một mức: $2^{n-k+m}$ byte.
+- Mỗi bảng nằm gọn trong một trang có $2^{k-m}$ mục, dùng $k - m$ bit chỉ số.
+- Số mức: $\lceil (n - k) / (k - m) \rceil$.
+
+Kiểm tra với x86-64: $(48 - 12) / (12 - 3) = 4$ mức.
+
+**▸ ⚠️ LƯU Ý**
+
+- Bảng mức 1 luôn phải có trong bộ nhớ. Các bảng mức dưới có thể chưa được tạo.
+- Nếu chương trình dùng địa chỉ rải khắp nơi thì nhiều mức không tiết kiệm được gì.

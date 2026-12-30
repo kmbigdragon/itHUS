@@ -1,0 +1,129 @@
+---
+title: "4. Lệnh TSL"
+author: "Trần Đăng Quang Minh"
+description: "Lệnh phần cứng TSL đọc và ghi trong một bước, viết khóa spinlock bằng atomic_flag, chờ bận và hiện tượng đảo ngược ưu tiên."
+---
+
+**▸ Ý TƯỞNG**
+
+Biến khóa sai vì "đọc" và "ghi" là hai bước. Phần cứng cho ta một lệnh gộp cả hai:
+
+**TSL RX, LOCK** (Test and Set Lock):
+
+- đọc giá trị cũ của `LOCK` vào thanh ghi `RX`;
+- ghi 1 vào `LOCK`.
+
+Hai việc này là **một bước không chia được**. CPU khóa đường truyền bộ nhớ nên CPU khác cũng không chen vào được.
+
+**▸ DÙNG TSL LÀM KHÓA**
+
+```text
+enter_region:
+    TSL  RX, LOCK       ; RX = LOCK, LOCK = 1
+    CMP  RX, #0         ; lúc nãy LOCK có bằng 0 không
+    JNE  enter_region   ; khác 0: có người ở trong, thử lại
+    RET                 ; bằng 0: vào
+
+leave_region:
+    MOVE LOCK, #0
+    RET
+```
+
+![Giá trị khóa qua từng lần gọi TSL](/content/MAT3366/C6/tsl.svg)
+
+Vì sao đúng: khi `LOCK = 0`, dù có nhiều tiến trình cùng chạy TSL thì các lệnh vẫn phải xếp hàng. Lệnh đầu tiên đọc được 0, mọi lệnh sau đọc được 1.
+
+Lệnh **XCHG** trên x86 có tác dụng tương tự: đổi chỗ thanh ghi với ô nhớ trong một bước. Đặt `RX = 1` rồi `XCHG RX, LOCK` thì `RX` nhận giá trị cũ, `LOCK` thành 1.
+
+**▸ VIẾT BẰNG C**
+
+C11 có sẵn `atomic_flag_test_and_set`, làm đúng việc của TSL:
+
+```c title="tsl.c"
+#include <pthread.h>
+#include <stdatomic.h>
+#include <stdio.h>
+#define N 4
+#define LOOP 200000
+
+atomic_flag lock = ATOMIC_FLAG_INIT;
+int count = 0;
+
+void enter_region(void) {
+    while (atomic_flag_test_and_set(&lock)) ;   // đọc cờ cũ và đặt cờ = 1 trong một lệnh
+}
+
+void leave_region(void) {
+    atomic_flag_clear(&lock);
+}
+
+void *work(void *arg) {
+    (void) arg;
+    for (int i = 0; i < LOOP; i++) {
+        enter_region();
+        count++;
+        leave_region();
+    }
+    return NULL;
+}
+
+int main(void) {
+    pthread_t t[N];
+    for (int i = 0; i < N; i++) pthread_create(&t[i], NULL, work, NULL);
+    for (int i = 0; i < N; i++) pthread_join(t[i], NULL);
+    printf("%d luồng, count = %d\n", N, count);
+    return 0;
+}
+```
+```output
+4 luồng, count = 800000
+```
+
+Khóa kiểu này gọi là **spinlock**: đứng quay tại chỗ tới khi khóa mở.
+
+**▸ SO SÁNH VỚI PETERSON**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Peterson</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">TSL</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phần cứng đặc biệt</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không cần</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cần</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Số tiến trình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bao nhiêu cũng được</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chờ bận</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ NHƯỢC ĐIỂM CỦA CHỜ BẬN**
+
+- Phí CPU.
+- **Đảo ngược ưu tiên**: tiến trình H ưu tiên cao, L ưu tiên thấp, máy luôn chạy H khi H sẵn sàng. L đang ở trong miền găng thì H tới và chờ bận. H luôn sẵn sàng nên L không được chạy, không ra khỏi miền găng được. H quay mãi.
+
+Cách tốt hơn: không vào được thì **đi ngủ**, có chỗ thì được đánh thức. Đó là [Semaphore](/subjects/mat3366-he-thong-may-tinh/chuong-6-tien-trinh-va-tuong-tranh/5-semaphore).
+
+**▸ KHI NÀO SPINLOCK LẠI TỐT**
+
+Khi miền găng rất ngắn và máy nhiều nhân: quay vài chục chu kỳ còn rẻ hơn đi ngủ rồi thức dậy (mất hàng nghìn chu kỳ). Nhân Linux dùng spinlock cho những đoạn rất ngắn.
+
+**▸ ⚠️ LƯU Ý**
+
+- Mọi tiến trình đều phải tự giác gọi `enter_region` và `leave_region`. Quên một chỗ là hỏng.
+- Không được ngủ khi đang giữ spinlock.

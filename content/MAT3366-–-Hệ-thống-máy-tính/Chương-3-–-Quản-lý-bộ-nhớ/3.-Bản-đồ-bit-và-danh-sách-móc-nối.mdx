@@ -1,0 +1,189 @@
+---
+title: "3. Bản đồ bit và danh sách móc nối"
+author: "Trần Đăng Quang Minh"
+description: "Hai cách theo dõi vùng nhớ bận và rỗi: bản đồ bit và danh sách móc nối, thuật toán xin trang và bốn trường hợp gộp vùng rỗi."
+---
+
+**▸ BÀI TOÁN**
+
+Bộ nhớ chia thành các đơn vị bằng nhau. Cần biết đơn vị nào bận, đơn vị nào rỗi để:
+
+- tìm $k$ đơn vị rỗi **liền nhau** khi có yêu cầu;
+- đánh dấu lại khi được trả.
+
+![Cùng một bộ nhớ ghi bằng bản đồ bit và bằng danh sách móc nối](/content/MAT3366/C3/bitmap-danh-sach.svg)
+
+**▸ CÁCH 1: BẢN ĐỒ BIT**
+
+Mỗi đơn vị ứng với 1 bit: 1 là bận, 0 là rỗi.
+
+**Xin $k$ đơn vị:** đi từ trái sang, tìm dãy có $k$ bit 0 liền nhau.
+
+- **Bước 1:** Đặt `run = 0`.
+- **Bước 2:** Gặp bit 1 thì đặt lại `run = 0`. Gặp bit 0 thì tăng `run`.
+- **Bước 3:** Khi `run = k`, ghi 1 vào $k$ bit đó và trả về vị trí đầu.
+- **Bước 4:** Hết dãy mà chưa đủ thì báo thất bại.
+
+```c title="bitmap.c"
+#include <stdio.h>
+#define PAGES 32
+
+int map[PAGES];                                 // 1: đã cấp, 0: còn rỗi
+
+int alloc_pages(int k) {
+    int run = 0;                                // độ dài dãy 0 liên tiếp đang xét
+    for (int i = 0; i < PAGES; i++) {
+        run = map[i] ? 0 : run + 1;
+        if (run == k) {
+            int start = i - k + 1;
+            for (int j = start; j <= i; j++) map[j] = 1;
+            return start;
+        }
+    }
+    return -1;                                  // không có dãy nào đủ dài
+}
+
+void free_pages(int start, int k) {
+    for (int j = start; j < start + k; j++) map[j] = 0;
+}
+
+void show(void) {
+    for (int i = 0; i < PAGES; i++) printf("%d%s", map[i], i % 8 == 7 ? " " : "");
+    printf("\n");
+}
+
+int main(void) {
+    int len[] = {5, 3, 6, 4, 2, 6, 3, 3};       // vùng bận và rỗi xen kẽ như trong hình
+    int busy[] = {1, 0, 1, 1, 0, 1, 1, 0};
+    for (int i = 0, p = 0; i < 8; p += len[i++])
+        for (int j = 0; j < len[i]; j++) map[p + j] = busy[i];
+    show();
+    printf("xin 3 trang: bắt đầu ở %d\n", alloc_pages(3));
+    printf("xin 4 trang: %d\n", alloc_pages(4));
+    show();
+    free_pages(14, 4);
+    printf("trả trang 14..17, xin 4 trang: bắt đầu ở %d\n", alloc_pages(4));
+    return 0;
+}
+```
+```output
+11111000 11111111 11001111 11111000 
+xin 3 trang: bắt đầu ở 5
+xin 4 trang: -1
+11111111 11111111 11001111 11111000 
+trả trang 14..17, xin 4 trang: bắt đầu ở 14
+```
+
+Kích thước bản đồ: bộ nhớ $M$ byte, đơn vị $P$ byte thì cần $M / P$ bit.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bộ nhớ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đơn vị</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bản đồ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">4 GB</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4 KB</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2^{20}$ bit = 128 KB</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">32 GB</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4 KB</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2^{23}$ bit = 1 MB</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+- Ưu điểm: kích thước cố định, biết trước.
+- Nhược điểm: tìm dãy $k$ bit 0 phải duyệt từ đầu, chậm. Mỗi lần xin tốn $O(n)$ với $n$ là số đơn vị.
+
+**▸ CÁCH 2: DANH SÁCH MÓC NỐI**
+
+Mỗi nút ghi: loại (P là bận, H là rỗi), vị trí bắt đầu, độ dài, con trỏ tới nút sau. Danh sách xếp theo địa chỉ tăng dần.
+
+**Khi một tiến trình kết thúc**, vùng của nó thành rỗi. Phải gộp với vùng rỗi sát bên, nếu không bộ nhớ sẽ vỡ vụn dần:
+
+![Bốn trường hợp khi tiến trình X trả bộ nhớ](/content/MAT3366/C3/bon-truong-hop.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trường hợp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hai bên</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số nút trong danh sách</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bận, bận</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giữ nguyên</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bận, rỗi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bớt 1</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">rỗi, bận</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bớt 1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">rỗi, rỗi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bớt 2</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Dùng danh sách **hai chiều** thì tìm được nút đứng trước ngay, không phải duyệt lại từ đầu.
+
+**▸ SO SÁNH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bản đồ bit</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Danh sách móc nối</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bộ nhớ tốn thêm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cố định</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tùy số vùng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Xin $k$ đơn vị</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">duyệt bit</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">duyệt nút, thường nhanh hơn</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Trả bộ nhớ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xóa $k$ bit</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sửa vài con trỏ</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hợp với</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trang có kích thước cố định</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vùng dài ngắn khác nhau</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Đơn vị càng nhỏ thì bản đồ bit càng lớn. Đơn vị lớn thì phần thừa ở cuối nhiều hơn.
+- Tìm vùng rỗi theo cách nào (đầu tiên, vừa nhất, …) là việc của [Các chiến lược cấp phát](/subjects/mat3366-he-thong-may-tinh/chuong-3-quan-ly-bo-nho/5-cac-chien-luoc-cap-phat).

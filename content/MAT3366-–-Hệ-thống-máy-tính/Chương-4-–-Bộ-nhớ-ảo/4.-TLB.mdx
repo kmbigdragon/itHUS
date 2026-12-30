@@ -1,0 +1,88 @@
+---
+title: "4. TLB"
+author: "Trần Đăng Quang Minh"
+description: "Bộ nhớ đệm TLB giúp đổi địa chỉ nhanh, tính thời gian truy cập trung bình, xử lý khi không có trong TLB và khi chuyển tiến trình."
+---
+
+**▸ VẤN ĐỀ**
+
+Mỗi lần truy cập bộ nhớ phải tra bảng trang trước. Bảng trang cũng nằm trong bộ nhớ, nên tốc độ giảm một nửa hoặc tệ hơn.
+
+Nhận xét: chương trình thường dùng đi dùng lại **một số ít trang**. Vòng lặp chạy trên một mảng chỉ đụng tới vài trang.
+
+**▸ TLB LÀ GÌ**
+
+**TLB** (Translation Lookaside Buffer) là bộ nhớ rất nhanh nằm trong MMU, giữ vài chục đến vài nghìn ánh xạ vừa dùng.
+
+![Tìm trang 130 trong TLB](/content/MAT3366/C4/tlb.svg)
+
+- **Bước 1:** MMU lấy số trang ảo, so với **mọi dòng cùng lúc**.
+- **Bước 2:** Có (TLB hit): lấy số khung ngay, không cần đọc bảng trang.
+- **Bước 3:** Không có (TLB miss): tra bảng trang, rồi ghi ánh xạ mới vào TLB, bỏ bớt một dòng cũ.
+
+Trong ví dụ, các trang 19, 20, 21 có quyền `R X` là mã lệnh; 129, 130, 140 là dữ liệu; 860, 861 là stack.
+
+**▸ THỜI GIAN TRUY CẬP TRUNG BÌNH**
+
+Gọi $h$ là tỷ lệ tìm thấy trong TLB, $t$ là thời gian tra TLB, $m$ là thời gian một lần đọc bộ nhớ, bảng trang có $L$ mức.
+
+<Formula title="Thời gian truy cập trung bình">
+
+$$
+T = t + m + (1 - h) \cdot L \cdot m
+$$
+
+</Formula>
+
+Ví dụ $t = 1$ ns, $m = 100$ ns, $L = 4$:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$h$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$T$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1 + 100 + 400 = 501$ ns</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">0.9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1 + 100 + 40 = 141$ ns</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.99</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1 + 100 + 4 = 105$ ns</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Chỉ cần tỷ lệ tìm thấy 99% thì gần như không còn chậm.
+
+**▸ KHI CHUYỂN TIẾN TRÌNH**
+
+Trang ảo 130 của tiến trình A và của tiến trình B nằm ở hai khung khác nhau. Khi chuyển tiến trình, TLB cũ không dùng được nữa. Hai cách:
+
+- **Xóa toàn bộ TLB**. Tiến trình mới lúc đầu chạy chậm vì TLB rỗng.
+- **Gắn mã tiến trình** (ASID, PCID) vào mỗi dòng. Các dòng của nhiều tiến trình cùng tồn tại.
+
+**▸ VIẾT CHƯƠNG TRÌNH THÂN THIỆN VỚI TLB**
+
+Duyệt mảng hai chiều theo **hàng** nhanh hơn theo cột, vì các phần tử cùng hàng nằm liền nhau trong bộ nhớ:
+
+```c
+for (int i = 0; i < N; i++)         // nhanh: ít đổi trang
+    for (int j = 0; j < N; j++)
+        sum += a[i][j];
+```
+
+Đổi hai vòng lặp cho nhau thì mỗi bước nhảy sang một chỗ cách $N$ phần tử, có khi mỗi lần là một trang khác.
+
+**▸ ⚠️ LƯU Ý**
+
+- TLB miss **không phải** lỗi trang. Trang có thể vẫn ở trong bộ nhớ, chỉ là ánh xạ chưa có trong TLB.
+- Khi hệ điều hành sửa bảng trang, nó phải xóa dòng tương ứng trong TLB.

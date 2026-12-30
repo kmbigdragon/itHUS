@@ -1,0 +1,99 @@
+---
+title: "2. Tình trạng ganh đua"
+author: "Trần Đăng Quang Minh"
+description: "Hai tiến trình cùng sửa một biến cho kết quả sai, khái niệm miền găng và bốn điều kiện của một giải pháp loại trừ lẫn nhau."
+---
+
+**▸ VÍ DỤ**
+
+Biến chung `a = 5`. Tiến trình 1 làm `a = a - 2`, tiến trình 2 làm `a = a + 3`. Kết quả đúng là 6.
+
+Nhưng `a = a - 2` không phải một bước. Máy làm ba bước: đọc `a` vào thanh ghi, tính, ghi lại. Hệ điều hành có thể đổi tiến trình ở **giữa** các bước này.
+
+![Chạy lần lượt cho 6, chạy xen kẽ cho 8](/content/MAT3366/C6/ganh-dua.svg)
+
+- Xen kẽ như hình: ra 8, mất phép trừ.
+- Đổi vai hai tiến trình: ra 3, mất phép cộng.
+- Có 20 cách xếp xen kẽ 3 bước với 3 bước. Chỉ 2 cách cho kết quả đúng: hai cách chạy lần lượt.
+
+**Tình trạng ganh đua** (race condition): kết quả phụ thuộc vào việc tiến trình nào chạy lúc nào.
+
+**▸ CHẠY THỬ**
+
+Hai luồng, mỗi luồng cộng 1 vào `count` một triệu lần:
+
+```c title="race.c"
+#include <pthread.h>
+#include <stdio.h>
+#define LOOP 1000000
+
+volatile int count = 0;                         // tài nguyên chung
+
+void *work(void *arg) {
+    (void) arg;
+    for (int i = 0; i < LOOP; i++) count++;     // đọc, cộng, ghi: ba bước
+    return NULL;
+}
+
+int main(void) {
+    for (int run = 1; run <= 3; run++) {
+        pthread_t a, b;
+        count = 0;
+        pthread_create(&a, NULL, work, NULL);
+        pthread_create(&b, NULL, work, NULL);
+        pthread_join(a, NULL);
+        pthread_join(b, NULL);
+        printf("lần %d: count = %d, đúng ra là %d\n", run, count, 2 * LOOP);
+    }
+    return 0;
+}
+```
+```output
+lần 1: count = 1054717, đúng ra là 2000000
+lần 2: count = 1044832, đúng ra là 2000000
+lần 3: count = 1531349, đúng ra là 2000000
+```
+
+Mỗi lần chạy ra một số khác nhau, không lần nào đúng. Lỗi kiểu này rất khó tìm: thử 100 lần có thể đúng cả 100, tới lúc dùng thật mới sai.
+
+**▸ MIỀN GĂNG**
+
+**Miền găng** (critical region) là đoạn mã dùng tài nguyên chung. Muốn tránh ganh đua: khi một tiến trình ở trong miền găng thì không tiến trình nào khác được vào miền găng của mình. Gọi là **loại trừ lẫn nhau**.
+
+![B phải chờ tới khi A ra khỏi miền găng](/content/MAT3366/C6/mien-gang.svg)
+
+```c
+while (1) {
+    enter_region();         // xin vào
+    critical_region();      // dùng tài nguyên chung
+    leave_region();         // báo đã ra
+    noncritical_region();   // việc riêng
+}
+```
+
+**▸ BỐN ĐIỀU KIỆN CỦA MỘT GIẢI PHÁP TỐT**
+
+- **Điều kiện 1:** Không có hai tiến trình cùng ở trong miền găng.
+- **Điều kiện 2:** Không giả thiết gì về tốc độ hay số CPU.
+- **Điều kiện 3:** Tiến trình ở **ngoài** miền găng không được cản tiến trình khác.
+- **Điều kiện 4:** Không ai phải chờ mãi mãi.
+
+**▸ HAI CÁCH KHÔNG ỔN**
+
+**Cấm ngắt.** Tắt ngắt trước khi vào thì CPU không đổi tiến trình được nữa. Nhưng không thể giao quyền này cho chương trình người dùng, và máy nhiều nhân thì chỉ tắt được ở một nhân.
+
+**Biến khóa.** Dùng biến `lock`: bằng 0 là trống, bằng 1 là có người.
+
+```c
+while (lock != 0) ;     // (1) chờ
+lock = 1;               // (2) khóa lại
+critical_region();
+lock = 0;
+```
+
+A đọc thấy `lock = 0` ở dòng (1), bị ngắt trước dòng (2). B cũng thấy 0 và vào. A chạy tiếp và cũng vào. Biến khóa lại chính là một tài nguyên bị ganh đua.
+
+**▸ ⚠️ LƯU Ý**
+
+- `count++` trong C không phải một bước, kể cả khi viết trên một dòng.
+- Từ khóa `volatile` **không** sửa được ganh đua. Chương trình trên có `volatile` mà vẫn sai.

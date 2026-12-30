@@ -1,0 +1,54 @@
+---
+title: "3. Quỹ đạo tài nguyên"
+author: "Trần Đăng Quang Minh"
+description: "Hình dung hai tiến trình tranh hai tài nguyên trên mặt phẳng, vùng không an toàn và vì sao phải dừng đúng lúc để tránh bế tắc."
+---
+
+**▸ Ý TƯỞNG**
+
+Vẽ tiến độ của A trên trục ngang, của B trên trục dọc. Mỗi điểm là một trạng thái chung của hai tiến trình. Đường đi chỉ sang **phải** (A chạy) hoặc **lên** (B chạy), không bao giờ lùi.
+
+- A: xin R, xin S, trả R, trả S.
+- B: xin S, xin R, trả S, trả R.
+
+![Hai vùng cấm, vùng nguy hiểm và hai đường đi](/content/MAT3366/C8/quy-dao.svg)
+
+**▸ ĐỌC HÌNH**
+
+- **Vùng xanh**: A và B cùng giữ R. Không thể xảy ra vì loại trừ lẫn nhau.
+- **Vùng cam**: A và B cùng giữ S. Cũng không thể.
+- **Vùng vàng**: chưa bị cấm, nhưng đi vào là hết đường. Phía trên là vùng xanh, bên phải là vùng cam.
+- **Ô xám**: không có đường nào tới.
+
+Vùng vàng ứng với: A đã có R và chưa xin S, B đã có S và chưa xin R.
+
+**▸ CHẮC CHẮN BẾ TẮC**
+
+Đường đỏ:
+
+- **Bước 1:** B chạy, lấy S.
+- **Bước 2:** A chạy, xin R và được cấp. Đi vào vùng vàng.
+- **Bước 3:** A xin S: B đang giữ, A phải chờ. B xin R: A đang giữ, B phải chờ.
+
+Trong vùng vàng chưa bế tắc, hai tiến trình vẫn chạy được một đoạn. Nhưng kiểu gì cũng tới góc trên bên phải của vùng và kẹt lại.
+
+**▸ TRÁNH THẾ NÀO**
+
+Tại thời điểm A xin R trong khi B đã giữ S: hệ điều hành **không cấp**, dù R đang rỗi. Cho B chạy tới khi trả S rồi mới cấp R cho A.
+
+Đây là tinh thần của việc **tránh** bế tắc: không chỉ hỏi "tài nguyên có rỗi không" mà hỏi "cấp xong thì có còn đường ra không".
+
+**▸ CẦN BIẾT TRƯỚC ĐIỀU GÌ**
+
+Muốn vẽ được các vùng này phải biết **trước** mỗi tiến trình sẽ cần gì. Thuật toán nhà băng dùng thông tin nhẹ hơn: chỉ cần biết số tài nguyên **nhiều nhất** mỗi tiến trình có thể xin.
+
+**▸ ĐỔI THỨ TỰ XIN**
+
+Nếu B cũng xin R trước, S sau: vùng cùng giữ R là $[1, 3] \times [1, 3]$, vùng cùng giữ S là $[2, 4] \times [2, 4]$. Góc dưới bên trái của vùng cấm không còn chỗ lõm nào nên **không có vùng nguy hiểm**.
+
+Đó là lý do quy tắc "xin theo cùng một thứ tự" tránh được bế tắc.
+
+**▸ ⚠️ LƯU Ý**
+
+- Vùng nguy hiểm **chưa phải** bế tắc, nhưng với hai tiến trình này thì chắc chắn sẽ dẫn tới bế tắc.
+- Hình chỉ vẽ được với hai tiến trình. Ba tiến trình thì cần không gian ba chiều.

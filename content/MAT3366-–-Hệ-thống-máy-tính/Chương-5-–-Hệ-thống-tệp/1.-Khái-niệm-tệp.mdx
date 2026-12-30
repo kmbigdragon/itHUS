@@ -1,0 +1,151 @@
+---
+title: "1. Khái niệm tệp"
+author: "Trần Đăng Quang Minh"
+description: "Tệp là gì, tên và phần mở rộng, ba kiểu cấu trúc nội dung, các loại tệp trong Unix, đọc tuần tự và đọc ngẫu nhiên, các thao tác."
+---
+
+**▸ VÌ SAO CẦN TỆP**
+
+Bộ nhớ trong mất dữ liệu khi tắt máy và có hạn. Cần một chỗ cất thông tin:
+
+- chứa được rất nhiều;
+- còn lại sau khi tiến trình kết thúc;
+- nhiều tiến trình cùng dùng được.
+
+**Tệp** là đơn vị cất thông tin do hệ điều hành quản lý. Người dùng chỉ cần biết tên, không cần biết dữ liệu nằm ở sector nào.
+
+**▸ TÊN TỆP**
+
+Tên thường có phần mở rộng sau dấu chấm: `baitap.c`, `anh.jpg`, `nen.tar.gz`.
+
+- Windows dùng phần mở rộng để biết mở tệp bằng chương trình nào. Không phân biệt chữ hoa, chữ thường.
+- Linux coi phần mở rộng chỉ là quy ước. **Có** phân biệt chữ hoa, chữ thường: `A.txt` và `a.txt` là hai tệp.
+
+**▸ CẤU TRÚC NỘI DUNG**
+
+![Tệp dưới dạng dãy byte, dãy bản ghi và cây theo khóa](/content/MAT3366/C5/cau-truc-tep.svg)
+
+Hệ điều hành ngày nay coi tệp là **dãy byte**. Chương trình muốn hiểu thế nào cũng được.
+
+**▸ CÁC LOẠI TỆP TRONG UNIX**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Loại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ký tự trong `ls -l`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tệp thường</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`-`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">văn bản, ảnh, chương trình</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Thư mục</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`d`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`/home`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Liên kết mềm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`l`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đường tắt tới tệp khác</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Thiết bị ký tự</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`c`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bàn phím, màn hình, `/dev/null`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thiết bị khối</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`b`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ổ đĩa `/dev/sda`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Thiết bị cũng là tệp: ghi vào `/dev/null` thì dữ liệu bị bỏ, đọc `/dev/tty` là đọc bàn phím.
+
+**▸ ĐỌC TUẦN TỰ VÀ ĐỌC NGẪU NHIÊN**
+
+- **Tuần tự**: đọc từ đầu tới cuối, như băng từ.
+- **Ngẫu nhiên**: nhảy tới vị trí bất kỳ bằng `lseek` hoặc `fseek`. Cơ sở dữ liệu cần kiểu này.
+
+**▸ THUỘC TÍNH**
+
+Ngoài nội dung, mỗi tệp còn có: chủ sở hữu, quyền, kích thước, thời điểm tạo, sửa, đọc gần nhất.
+
+**▸ CÁC THAO TÁC**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thao tác</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hàm trong Linux</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tạo, mở</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`open(tên, cờ, quyền)`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đọc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`read(fd, buf, n)`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ghi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`write(fd, buf, n)`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Dời vị trí</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`lseek(fd, k, gốc)`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đóng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`close(fd)`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Xóa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`unlink(tên)`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đổi tên</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`rename(cũ, mới)`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+`open` trả về **mô tả tệp** (file descriptor), một số nguyên nhỏ. Ba số đầu có sẵn cho mọi chương trình:
+
+```c title="streams.c"
+#include <stdio.h>
+#include <string.h>
+#include <unistd.h>
+
+int main(void) {
+    printf("stdin = %d, stdout = %d, stderr = %d\n",
+           fileno(stdin), fileno(stdout), fileno(stderr));
+    fflush(stdout);
+    const char *s = "ghi thẳng vào mô tả tệp số 1\n";
+    write(1, s, strlen(s));                     // màn hình là một tệp
+    fprintf(stderr, "thông báo lỗi đi ra stderr\n");
+    return 0;
+}
+```
+```output
+stdin = 0, stdout = 1, stderr = 2
+ghi thẳng vào mô tả tệp số 1
+thông báo lỗi đi ra stderr
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Phần mở rộng không quyết định nội dung. Đổi tên `a.txt` thành `a.jpg` không biến nó thành ảnh. Lệnh `file` xem nội dung thật.
+- Quên `close` nhiều lần sẽ hết mô tả tệp, không mở thêm được nữa.

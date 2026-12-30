@@ -1,0 +1,88 @@
+---
+title: "4. Hệ thống buddy"
+author: "Trần Đăng Quang Minh"
+description: "Thuật toán buddy chia đôi và gộp khối theo lũy thừa của 2, tìm buddy bằng phép XOR địa chỉ, ví dụ từng bước với 1024 KB."
+---
+
+**▸ Ý TƯỞNG**
+
+Mọi khối đều có kích thước là **lũy thừa của 2**. Khi cần khối nhỏ thì chia đôi khối lớn. Hai nửa sinh ra từ cùng một khối là **buddy** của nhau, sau này chỉ gộp lại với nhau.
+
+**▸ XIN BỘ NHỚ**
+
+- **Bước 1:** Làm tròn kích thước lên lũy thừa của 2 gần nhất. Xin 200 KB thì lấy 256 KB.
+- **Bước 2:** Có khối rỗi đúng cỡ thì cấp luôn.
+- **Bước 3:** Không có thì lấy khối rỗi nhỏ nhất lớn hơn, chia đôi. Lặp lại tới khi được khối đúng cỡ.
+
+**▸ TRẢ BỘ NHỚ**
+
+- **Bước 1:** Đánh dấu khối là rỗi.
+- **Bước 2:** Buddy của nó cũng rỗi và còn nguyên cỡ thì gộp hai khối.
+- **Bước 3:** Lặp lại bước 2 với khối vừa gộp.
+
+<Formula title="Địa chỉ buddy của khối ở địa chỉ a, cỡ s">
+
+$$
+buddy(a, s) = a \oplus s
+$$
+
+</Formula>
+
+Vì $a$ chia hết cho $s$, hai buddy chỉ khác nhau đúng một bit địa chỉ.
+
+**▸ VÍ DỤ VỚI 1024 KB**
+
+A xin 200, B xin 120, C xin 40, D xin 130. Sau đó A, C, D, B lần lượt trả.
+
+![Chia và gộp khối qua từng yêu cầu](/content/MAT3366/C3/buddy.svg)
+
+Giải thích vài bước:
+
+- **A xin 200:** 1024 chia thành 512 + 512, rồi 512 đầu chia thành 256 + 256. A nhận 256.
+- **C xin 40:** lấy khối 128 rỗi chia thành 64 + 64. C nhận 64.
+- **A trả:** buddy của khối 256 đầu là khối 256 thứ hai. Khối đó đã bị chia (B và C đang dùng) nên không gộp được.
+- **C trả:** buddy 64 đang rỗi, gộp thành 128. Buddy của 128 này là khối của B, đang bận, dừng.
+- **B trả:** 128 + 128 thành 256, gộp với 256 của A thành 512, gộp tiếp thành 1024.
+
+```c title="buddy.c"
+#include <stdio.h>
+
+int main(void) {
+    int request[] = {200, 120, 40, 130};
+    for (int i = 0; i < 4; i++) {
+        int block = 1;
+        while (block < request[i]) block *= 2;          // làm tròn lên lũy thừa của 2
+        printf("xin %3d KB, cấp %3d KB, thừa %3d KB\n", request[i], block, block - request[i]);
+    }
+    // khối 64 KB ở địa chỉ 384 KB: buddy chỉ khác đúng một bit địa chỉ
+    printf("buddy của (384, 64): %d\n", 384 ^ 64);
+    printf("buddy của (448, 64): %d\n", 448 ^ 64);
+    return 0;
+}
+```
+```output
+xin 200 KB, cấp 256 KB, thừa  56 KB
+xin 120 KB, cấp 128 KB, thừa   8 KB
+xin  40 KB, cấp  64 KB, thừa  24 KB
+xin 130 KB, cấp 256 KB, thừa 126 KB
+buddy của (384, 64): 448
+buddy của (448, 64): 384
+```
+
+Tổng xin $200 + 120 + 40 + 130 = 490$ KB, tổng cấp $256 + 128 + 64 + 256 = 704$ KB. Bỏ phí 214 KB, khoảng 30%.
+
+**▸ CÀI ĐẶT**
+
+Giữ một danh sách khối rỗi cho **mỗi cỡ**: 4 KB, 8 KB, 16 KB, … Với bộ nhớ $N$ trang chỉ có khoảng $\log_{2} N$ danh sách, nên xin và trả đều nhanh: $O(\log N)$.
+
+**▸ ƯU VÀ NHƯỢC ĐIỂM**
+
+- Ưu điểm: tìm khối và gộp khối nhanh, đơn giản.
+- Nhược điểm: phân mảnh trong lớn do làm tròn lên. Xin 65 KB phải cấp 128 KB.
+
+Nhân Linux dùng buddy để cấp các trang, rồi dùng thêm bộ cấp phát nhỏ (slab) chia trang thành các mẩu cho đối tượng nhỏ.
+
+**▸ ⚠️ LƯU Ý**
+
+- Hai khối rỗi cùng cỡ nằm sát nhau chưa chắc là buddy. Khối 64 KB ở địa chỉ 64 và khối ở địa chỉ 128 nằm sát nhau, nhưng buddy của khối ở 64 là khối ở 0.
+- Chỉ gộp được khi buddy **rỗi hoàn toàn và chưa bị chia nhỏ**.

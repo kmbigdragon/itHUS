@@ -1,0 +1,119 @@
+---
+title: "6. Thư viện động"
+author: "Trần Đăng Quang Minh"
+description: "Vì sao dùng thư viện động thay cho thư viện tĩnh, tạo tệp so với fPIC, xem thư viện bằng ldd, so sánh kích thước chương trình."
+---
+
+**▸ NHƯỢC ĐIỂM CỦA THƯ VIỆN TĨNH**
+
+- Hàm `printf` bị chép vào **mọi** chương trình trên đĩa.
+- Khi chạy, mỗi chương trình lại có một bản trong bộ nhớ.
+- Sửa lỗi trong thư viện thì phải liên kết lại mọi chương trình.
+
+**Thư viện động** (`.so` trên Linux, `.dll` trên Windows) giải quyết cả ba: mã chỉ có một bản, được nạp lúc chạy và dùng chung.
+
+**▸ TẠO VÀ DÙNG**
+
+```bash
+gcc -shared -fPIC -o libvector.so addvec.c multvec.c
+gcc main2.c ./libvector.so -o prog
+./prog
+```
+
+```output
+z = [4 6]
+```
+
+- `-shared`: tạo thư viện động.
+- `-fPIC`: tạo mã chạy được ở **bất kỳ địa chỉ nào**, vì mỗi chương trình có thể nạp thư viện vào một chỗ khác nhau.
+
+![Các bước liên kết và nạp thư viện động](/content/MAT3366/C2/thu-vien-dong.svg)
+
+- **Bước 1:** Khi liên kết, `ld` chỉ ghi vào `prog` tên thư viện và tên ký hiệu cần dùng.
+- **Bước 2:** Khi chạy, hệ điều hành nạp `prog` và gọi bộ liên kết động `ld-linux.so`.
+- **Bước 3:** Bộ liên kết động nạp các thư viện, điền địa chỉ hàm.
+- **Bước 4:** Chuyển quyền cho chương trình.
+
+**▸ XEM CHƯƠNG TRÌNH CẦN THƯ VIỆN NÀO**
+
+```bash
+ldd prog
+```
+
+```output
+	linux-vdso.so.1 (0x0000726e51f05000)
+	./libvector.so (0x0000726e51ef3000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000726e51c00000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000726e51f07000)
+```
+
+**▸ SO SÁNH KÍCH THƯỚC**
+
+Cùng chương trình `main2.c`:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách liên kết</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kích thước tệp</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Động</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">16 080 byte</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Tĩnh (`-static`)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">785 416 byte</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ TĨNH HAY ĐỘNG**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tĩnh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Động</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Kích thước tệp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lớn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhỏ</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chép sang máy khác</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chạy được ngay</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phải có đủ thư viện</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cập nhật thư viện</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">liên kết lại</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thay tệp `.so` là xong</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Bộ nhớ khi nhiều chương trình chạy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhiều bản</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dùng chung một bản mã</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Khởi động</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhanh hơn chút</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mất thời gian nạp</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Lỗi `cannot open shared object file` khi chạy: chương trình tìm không thấy tệp `.so`. Đặt thư viện vào thư mục hệ thống rồi chạy `ldconfig`, hoặc đặt biến `LD_LIBRARY_PATH`.
+- Có cả `.a` và `.so` cùng tên thì `-lvector` ưu tiên `.so`. Thêm `-static` để ép dùng `.a`.

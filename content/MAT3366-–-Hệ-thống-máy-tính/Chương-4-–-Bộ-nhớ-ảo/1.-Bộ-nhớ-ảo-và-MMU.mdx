@@ -1,0 +1,79 @@
+---
+title: "1. Bộ nhớ ảo và MMU"
+author: "Trần Đăng Quang Minh"
+description: "Vì sao chương trình lớn hơn bộ nhớ thật vẫn chạy được, địa chỉ ảo và địa chỉ thật, vai trò của MMU trong mỗi lần truy cập."
+---
+
+**▸ VẤN ĐỀ**
+
+- Chương trình có thể lớn hơn bộ nhớ thật.
+- Nhiều chương trình cùng chạy, tổng cộng lớn hơn bộ nhớ thật.
+- Mỗi chương trình không được đụng vào bộ nhớ của chương trình khác.
+
+Nhận xét: tại một lúc, chương trình chỉ dùng **một phần nhỏ** mã lệnh và dữ liệu của nó. Phần còn lại có thể để trên đĩa.
+
+**▸ Ý TƯỞNG**
+
+- Mỗi tiến trình có **không gian địa chỉ ảo** riêng, bắt đầu từ 0.
+- Không gian này chia thành các **trang ảo**, thường 4 KB.
+- Bộ nhớ thật chia thành các **khung trang** cùng kích thước.
+- Trang đang cần thì nằm trong khung. Trang chưa cần thì nằm trên đĩa.
+
+![Chương trình 8 trang chạy trong 4 khung](/content/MAT3366/C4/nap-tung-phan.svg)
+
+Ví dụ trong hình: chương trình dài 32 KB, bộ nhớ chỉ có 16 KB. Các trang E, C, A, H đang ở trong bộ nhớ. Khi cần tới F:
+
+- **Bước 1:** Máy thấy F không có trong bộ nhớ, dừng chương trình lại.
+- **Bước 2:** Hệ điều hành chọn một trang để đưa ra, ví dụ H.
+- **Bước 3:** Đọc F từ đĩa vào khung vừa trống.
+- **Bước 4:** Cho chương trình chạy tiếp.
+
+**▸ MMU**
+
+**MMU** (Memory Management Unit) là phần cứng nằm trong chip xử lý, đổi địa chỉ ảo thành địa chỉ thật ở **mỗi lần** truy cập.
+
+![CPU đưa địa chỉ ảo, MMU đổi thành địa chỉ thật](/content/MAT3366/C4/mmu.svg)
+
+- Lệnh `mov` trong chương trình luôn dùng địa chỉ ảo.
+- MMU tra **bảng trang** để biết trang ảo đang nằm ở khung nào.
+- Mỗi tiến trình có bảng trang riêng. Vì vậy địa chỉ `0x401186` của hai chương trình chỉ hai ô nhớ khác nhau.
+
+**▸ BỘ NHỚ ẢO CHO TA NHỮNG GÌ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lợi ích</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhờ đâu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chạy chương trình lớn hơn bộ nhớ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">để một phần trên đĩa</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Cách ly các tiến trình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mỗi tiến trình một bảng trang</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bảo vệ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mỗi trang có quyền đọc, ghi, chạy</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Dùng chung thư viện</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hai trang ảo trỏ tới cùng một khung</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cấp phát dễ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">các khung không cần nằm liền nhau</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Bộ nhớ ảo làm chương trình **chạy được**, không làm nó chạy nhanh hơn. Nếu phải đọc đĩa liên tục (thrashing) thì máy gần như đứng.
+- Địa chỉ in ra bằng `printf("%p", ...)` là địa chỉ ảo.

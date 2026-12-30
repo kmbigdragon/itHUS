@@ -1,0 +1,136 @@
+---
+title: "7. Nạp thư viện lúc chạy với dlopen"
+author: "Trần Đăng Quang Minh"
+description: "Dùng dlopen, dlsym, dlerror, dlclose để nạp thư viện động khi chương trình đang chạy và gọi hàm qua con trỏ hàm."
+---
+
+**▸ KHI NÀO DÙNG**
+
+Có khi lúc viết chương trình chưa biết sẽ cần thư viện nào: phần mềm có phần bổ trợ (plugin), máy chủ web nạp mô-đun theo yêu cầu. Khi đó chương trình **tự nạp** thư viện trong lúc chạy.
+
+![Bốn bước nạp và dùng thư viện khi chương trình đang chạy](/content/MAT3366/C2/dlopen.svg)
+
+**▸ BỐN HÀM**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hàm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Việc làm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trả về khi lỗi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`dlopen(tên, cờ)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nạp thư viện, trả về handle</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`NULL`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`dlsym(handle, tên hàm)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tìm địa chỉ của hàm hoặc biến</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`NULL`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`dlclose(handle)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thôi dùng thư viện</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số khác 0</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`dlerror()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lấy thông báo lỗi gần nhất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`NULL` nếu không có lỗi</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Cờ hay dùng: `RTLD_LAZY` (gọi tới hàm nào mới tìm hàm đó) và `RTLD_NOW` (tìm hết ngay khi nạp).
+
+**▸ CHƯƠNG TRÌNH**
+
+```c title="dll.c"
+#include <dlfcn.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+int x[2] = {1, 2}, y[2] = {3, 4}, z[2];
+
+int main(void) {
+    void *handle = dlopen("./libvector.so", RTLD_LAZY);         // nạp thư viện
+    if (!handle) {
+        fprintf(stderr, "%s\n", dlerror());
+        exit(1);
+    }
+
+    void (*addvec)(int *, int *, int *, int);
+    addvec = dlsym(handle, "addvec");                           // tìm địa chỉ hàm
+    char *error = dlerror();
+    if (error != NULL) {
+        fprintf(stderr, "%s\n", error);
+        exit(1);
+    }
+
+    addvec(x, y, z, 2);                                         // gọi như hàm thường
+    printf("z = [%d %d]\n", z[0], z[1]);
+
+    if (dlclose(handle) < 0) {
+        fprintf(stderr, "%s\n", dlerror());
+        exit(1);
+    }
+    return 0;
+}
+```
+
+```bash
+gcc -shared -fPIC -o libvector.so addvec.c multvec.c
+gcc -rdynamic -o prog dll.c -ldl
+./prog
+```
+
+```output
+z = [4 6]
+```
+
+- **Bước 1:** `dlopen` nạp `./libvector.so`.
+- **Bước 2:** `dlsym` trả về địa chỉ của `addvec`. Gán vào **con trỏ hàm** có đúng kiểu tham số.
+- **Bước 3:** Gọi `addvec(...)` như hàm bình thường.
+- **Bước 4:** `dlclose` giảm số người dùng thư viện. Về 0 thì hệ thống có thể bỏ thư viện khỏi bộ nhớ.
+
+**▸ BA THỜI ĐIỂM LIÊN KẾT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thời điểm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách làm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Khi dịch</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thư viện tĩnh `.a`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`-static`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Khi nạp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thư viện động, ghi tên trong `prog`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cách thường dùng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Khi đang chạy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`dlopen`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phần bổ trợ</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Con trỏ hàm sai kiểu tham số không bị báo lỗi, chỉ cho kết quả sai hoặc dừng chương trình.
+- Gọi `dlerror()` sau `dlsym` để biết lỗi: giá trị `NULL` của `dlsym` chưa chắc là lỗi.
+- Từ glibc 2.34, các hàm này nằm sẵn trong `libc`, không cần `-ldl` nữa. Thêm vào cũng không sao.

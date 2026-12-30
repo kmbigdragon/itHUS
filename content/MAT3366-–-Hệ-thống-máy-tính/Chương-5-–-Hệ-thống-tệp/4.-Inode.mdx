@@ -1,0 +1,129 @@
+---
+title: "4. Inode"
+author: "Trần Đăng Quang Minh"
+description: "Cấu trúc inode, con trỏ trực tiếp và gián tiếp cấp 1, 2, 3, cách tính kích thước tệp tối đa và tìm khối chứa một byte."
+---
+
+**▸ Ý TƯỞNG**
+
+Mỗi tệp có một cấu trúc nhỏ gọi là **inode**, chứa thuộc tính của tệp và số của các khối dữ liệu.
+
+- Chỉ inode của tệp **đang mở** mới phải nằm trong bộ nhớ. Bảng FAT thì phải nằm cả bảng.
+- Bộ nhớ cần dùng tỷ lệ với số tệp mở cùng lúc, không phụ thuộc đĩa lớn hay nhỏ.
+
+**▸ TỆP LỚN THÌ SAO**
+
+Inode có kích thước cố định, chỉ chứa được ít số khối. Cách giải: vài con trỏ cuối trỏ tới **khối chứa các con trỏ khác**.
+
+![Inode có 12 con trỏ trực tiếp và ba mức gián tiếp](/content/MAT3366/C5/inode.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Con trỏ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trỏ tới</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số khối dữ liệu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">12 con trỏ trực tiếp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dữ liệu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">12</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Gián tiếp cấp 1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khối chứa số khối dữ liệu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Gián tiếp cấp 2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khối chứa số của các khối cấp 1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n^{2}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Gián tiếp cấp 3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khối chứa số của các khối cấp 2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n^{3}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+với $n$ là số con trỏ chứa được trong một khối.
+
+<Formula title="Kích thước tệp tối đa">
+
+$$
+S_{max} = (12 + n + n^{2} + n^{3}) \cdot S_{block}, \qquad n = \frac{S_{block}}{S_{pointer}}
+$$
+
+</Formula>
+
+**▸ TÍNH VỚI KHỐI 4 KB, CON TRỎ 4 BYTE**
+
+$n = 4096 / 4 = 1024$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dùng tới</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số khối</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kích thước</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">12 trực tiếp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">12</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">48 KB</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">+ cấp 1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1 036</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4 144 KB</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">+ cấp 2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1 049 612</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khoảng 4 GB</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">+ cấp 3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1 074 791 436</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khoảng 4 TB</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ TÌM KHỐI CHỨA MỘT BYTE**
+
+Byte số 5 000 000 nằm ở đâu?
+
+- **Bước 1:** Số thứ tự khối: $\lfloor 5000000 / 4096 \rfloor = 1220$, độ dời $5000000 - 1220 \times 4096 = 2880$.
+- **Bước 2:** Khối 0 đến 11 là trực tiếp. $1220 - 12 = 1208$.
+- **Bước 3:** Cấp 1 chứa 1024 khối. $1208 - 1024 = 184$, nên thuộc cấp 2.
+- **Bước 4:** $184 = 0 \times 1024 + 184$: mục 0 của khối cấp 2, mục 184 của khối cấp 1.
+
+Số lần đọc đĩa (inode đã ở trong bộ nhớ): khối cấp 2, khối cấp 1, khối dữ liệu, tổng cộng 3 lần.
+
+**▸ VÌ SAO KHÔNG CHIA ĐỀU**
+
+Phần lớn tệp trên máy đều nhỏ. Tệp nhỏ chỉ dùng con trỏ trực tiếp nên đọc nhanh. Chỉ tệp lớn mới tốn thêm vài lần đọc.
+
+**▸ XEM TRÊN LINUX**
+
+```bash
+ls -i a.txt        # số inode
+stat a.txt         # mọi thuộc tính trong inode
+df -i              # còn bao nhiêu inode rỗi
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Inode **không chứa tên tệp**. Tên nằm trong thư mục.
+- Hết inode thì không tạo được tệp mới, dù đĩa còn chỗ.
+- Hệ thống ext4 thay con trỏ từng khối bằng **extent**: ghi (khối đầu, số khối liền nhau), gọn hơn cho tệp lớn.
