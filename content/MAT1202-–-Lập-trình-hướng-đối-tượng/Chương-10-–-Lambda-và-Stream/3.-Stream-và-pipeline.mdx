@@ -21,6 +21,8 @@ int total = people.stream()                 // nguồn
 
 ![Đường ống stream: nguồn, các thao tác trung gian filter và map, thao tác kết thúc sum](/content/MAT1202/C10/pipeline.svg)
 
+![Từng phần tử đi qua filter và mapToInt rồi cộng vào tổng](/content/MAT1202/C10/pipeline-dong.gif)
+
 - **Nguồn:** danh sách, mảng, file, hàm sinh.
 - **Thao tác trung gian** (intermediate): trả về stream mới, nên nối tiếp được. **Lười**: chưa chạy ngay.
 - **Thao tác kết thúc** (terminal): cho ra kết quả. Đến đây cả đường ống mới chạy.

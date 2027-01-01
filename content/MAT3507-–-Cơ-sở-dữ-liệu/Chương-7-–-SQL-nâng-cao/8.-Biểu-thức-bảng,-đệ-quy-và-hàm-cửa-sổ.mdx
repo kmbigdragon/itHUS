@@ -32,6 +32,8 @@ WHERE NV.Luong > L.TB;
 
 ![Mỗi vòng thêm một cấp](/content/MAT3507/C7/de-quy.svg)
 
+![Truy vấn đệ quy lan từ Vinh xuống từng cấp dưới](/content/MAT3507/C7/de-quy-dong.gif)
+
 ```sql
 WITH RECURSIVE CAPDUOI AS (
     SELECT MaNV, Ten, 0 AS Cap FROM NHANVIEN WHERE MaNV = '101'      -- khởi đầu

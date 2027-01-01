@@ -72,6 +72,8 @@ Chuỗi 7 0 1 2 0 3 0 4 2 3 0 3 với 3 khung:
 
 ![FIFO chạy từng bước với 3 khung](/content/MAT3366/C4/fifo.svg)
 
+![FIFO với 3 khung, trang vào trước bị loại trước](/content/MAT3366/C4/fifo-dong.gif)
+
 - Lần thứ 4 (trang 2): bộ nhớ có 7, 0, 1. Trang 7 vào sớm nhất nên bị loại.
 - Lần thứ 6 (trang 3): bộ nhớ có 2, 0, 1. Trang 0 vào sớm nhất, bị loại dù vừa được dùng.
 - Lần thứ 7 (trang 0): phải nạp lại ngay trang vừa loại.
@@ -83,6 +85,8 @@ Nhược điểm: trang vào sớm nhất có thể là trang dùng nhiều nh�
 Bình thường thêm khung thì bớt lỗi. Với FIFO có khi **ngược lại**. Chuỗi 1 2 3 4 1 2 5 1 2 3 4 5:
 
 ![Cùng một chuỗi, 3 khung có 9 lỗi còn 4 khung có 10 lỗi](/content/MAT3366/C4/belady.svg)
+
+![Cùng chuỗi truy cập, FIFO 4 khung nhiều lỗi hơn FIFO 3 khung](/content/MAT3366/C4/belady-dong.gif)
 
 Chương trình tính số lỗi cho cả FIFO và LRU:
 

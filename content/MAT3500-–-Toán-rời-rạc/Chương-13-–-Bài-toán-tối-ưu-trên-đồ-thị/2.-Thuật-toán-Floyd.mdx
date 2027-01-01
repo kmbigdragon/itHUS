@@ -27,6 +27,8 @@ $D^{(0)}$ là ma trận trọng số: $D^{(0)}_{ii} = 0$, $D^{(0)}_{ij} = w(ij)$
 
 ![Đồ thị có hướng 4 đỉnh có trọng số dùng cho ví dụ Floyd](/content/MAT3500/C13/floyd.svg)
 
+![Floyd lần lượt cho phép đi qua đỉnh 1, 2, 3, 4](/content/MAT3500/C13/floyd-dong.gif)
+
 $$
 D^{(0)} = \begin{pmatrix} 0 & 3 & \infty & 7 \\ 8 & 0 & 2 & \infty \\ 5 & \infty & 0 & 1 \\ 2 & \infty & \infty & 0 \end{pmatrix}, \quad
 D^{(1)} = \begin{pmatrix} 0 & 3 & \infty & 7 \\ 8 & 0 & 2 & \mathbf{15} \\ 5 & \mathbf{8} & 0 & 1 \\ 2 & \mathbf{5} & \infty & 0 \end{pmatrix}

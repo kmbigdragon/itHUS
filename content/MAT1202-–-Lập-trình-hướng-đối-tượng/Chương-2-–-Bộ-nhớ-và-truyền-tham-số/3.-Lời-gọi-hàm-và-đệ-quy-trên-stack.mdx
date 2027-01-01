@@ -34,6 +34,8 @@ Done.
 
 ![Bốn trạng thái của stack khi main gọi func1, func1 gọi func2 rồi lần lượt kết thúc](/content/MAT1202/C2/goi-ham.svg)
 
+![Mỗi lời gọi thêm một khung lên stack, kết thúc thì bỏ khung](/content/MAT1202/C2/goi-ham-dong.gif)
+
 - `main` chạy: khung có `a = 42`, `b = 17`.
 - `main` gọi `func1`: thêm khung có `c = 99`. `main` dừng lại chờ.
 - `func1` gọi `func2`: thêm khung có `d = 0`.
@@ -71,6 +73,8 @@ ra  factorial(4) = 24
 ```
 
 ![Stack khi factorial(1) đang chạy: bốn khung với bốn giá trị n khác nhau và giá trị trả về](/content/MAT1202/C2/de-quy.svg)
+
+![Stack khi tính factorial(4), từ lúc gọi tới lúc trả về](/content/MAT1202/C2/de-quy-dong.gif)
 
 Bốn lần gọi có **bốn biến `n` khác nhau**, mỗi biến ở một khung. Khi `factorial(1)` trả về 1, khung của nó bị bỏ, `factorial(2)` tính $2 \cdot 1$ rồi trả về, cứ thế đến `main`.
 

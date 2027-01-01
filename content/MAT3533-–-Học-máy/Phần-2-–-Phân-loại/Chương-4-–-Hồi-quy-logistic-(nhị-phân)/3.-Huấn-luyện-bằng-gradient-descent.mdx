@@ -35,6 +35,8 @@ $$
 
 ![Đường đi của gradient descent với bước học nhỏ, vừa và lớn](/content/MAT3533/C4/buoc-hoc.svg)
 
+![Giảm đạo hàm trên đường mức với bước học 0.08, 0.33 và 0.66](/content/MAT3533/C4/buoc-hoc-dong.gif)
+
 - $\alpha$ quá nhỏ: đi đúng hướng nhưng rất lâu.
 - $\alpha$ quá lớn: nhảy qua lại, mất mát tăng dần.
 - Cách chọn: thử $0.001;\ 0.01;\ 0.1;\ 1$, vẽ $J$ theo số vòng, lấy giá trị lớn nhất mà $J$ vẫn giảm đều.
@@ -54,6 +56,10 @@ $$
 $$
 
 - **Bước 4:** $\theta = (0, 0) - 1 \cdot (0, -0.5) = (0;\ 0.5)$. Mất mát mới $J \approx 0.6539$, đã giảm.
+
+Lặp lại nhiều vòng trên một bộ dữ liệu 8 điểm:
+
+![Đường sigmoid dốc dần qua 400 vòng giảm đạo hàm, mất mát giảm từ 0.69 xuống 0.31](/content/MAT3533/C4/huan-luyen-dong.gif)
 
 **▸ SGD VÀ MINI-BATCH**
 

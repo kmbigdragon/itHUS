@@ -113,6 +113,8 @@ public class WordCount {
 
 ![HashMap gồm mảng các ngăn, khóa được băm ra số ngăn, các khóa cùng ngăn nối thành danh sách](/content/MAT1202/C8/hashmap.svg)
 
+![Thêm 7 khóa vào HashMap có 8 ngăn rồi tìm một khóa](/content/MAT1202/C8/hashmap-dong.gif)
+
 - **Bước 1:** tính `hashCode` của khóa, đổi thành **số ngăn** trong mảng.
 - **Bước 2:** đi trong ngăn đó, dùng `equals` để tìm đúng khóa.
 - **Đụng độ** (collision): nhiều khóa rơi vào cùng một ngăn. Java nối chúng thành danh sách, ngăn nào dài quá (từ 8 phần tử, khi bảng đủ lớn) thì đổi sang cây.

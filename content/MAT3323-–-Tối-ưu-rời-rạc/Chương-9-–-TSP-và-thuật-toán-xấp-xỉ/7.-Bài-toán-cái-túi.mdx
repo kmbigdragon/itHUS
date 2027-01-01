@@ -59,6 +59,10 @@ OPT(n-1, w) & \text{if } w_n > w \\
 $$
 Thời gian $O(NW)$.
 
+Với 5 đồ vật ở ví dụ trên và $W = 11$, bảng được điền như sau:
+
+![Điền bảng cái túi W = 11 rồi lần ngược để biết chọn đồ nào](/content/MAT3323/C9/cai-tui-dong.gif)
+
 **Cách 2: theo giá trị.** Gọi $OPT(n, v)$ là trọng lượng nhỏ nhất để đạt đúng giá trị $v$ khi chọn trong $\{1, \dots, n\}$. Đáp án là $v$ lớn nhất mà $OPT(N, v) \le W$. Thời gian $O(NV^*)$ với $V^*$ là giá trị tối ưu.
 
 Cả hai đều là **giả đa thức**, không phải đa thức theo kích thước đầu vào.
