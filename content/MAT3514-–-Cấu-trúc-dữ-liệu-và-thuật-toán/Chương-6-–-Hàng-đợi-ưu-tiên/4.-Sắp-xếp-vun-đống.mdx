@@ -1,0 +1,147 @@
+---
+title: "4. Sắp xếp vun đống"
+author: "Trần Đăng Quang Minh"
+description: "Sắp xếp vun đống heapsort: tạo đống cực đại, đổi gốc với phần tử cuối rồi chìm xuống, ảnh động, O(n log n) tại chỗ và code Java."
+---
+
+**▸ Ý TƯỞNG**
+
+- **Bước 1:** Tạo đống cực đại từ mảng.
+- **Bước 2:** Đổi gốc (lớn nhất) với phần tử cuối của đống. Phần tử đó đã về đúng chỗ.
+- **Bước 3:** Bớt đống đi một phần tử, cho gốc mới chìm xuống.
+- **Bước 4:** Lặp lại bước 2, 3 tới khi đống còn một phần tử.
+
+![Gốc về cuối mảng, phần còn lại vun lại thành đống](/content/MAT3514/C6/vun-dong.gif)
+
+**▸ CODE**
+
+Sắp tại chỗ nên dùng chỉ số từ 0: con trái của `i` là `2i + 1`.
+
+```java title="HeapSort.java"
+import java.util.Arrays;
+
+public class HeapSort {
+    static void sort(int[] a) {
+        int n = a.length;
+        for (int i = n / 2 - 1; i >= 0; i--) sink(a, i, n);
+        System.out.println("đống:  " + Arrays.toString(a));
+        for (int end = n - 1; end > 0; end--) {
+            swap(a, 0, end);
+            sink(a, 0, end);            // đống còn a[0..end-1]
+            if (end >= n - 3) System.out.println("bước " + (n - end) + ": " + Arrays.toString(a));
+        }
+    }
+
+    static void sink(int[] a, int i, int n) {
+        while (2 * i + 1 < n) {
+            int c = 2 * i + 1;
+            if (c + 1 < n && a[c + 1] > a[c]) c++;
+            if (a[i] >= a[c]) return;
+            swap(a, i, c);
+            i = c;
+        }
+    }
+
+    static void swap(int[] a, int i, int j) { int t = a[i]; a[i] = a[j]; a[j] = t; }
+
+    public static void main(String[] args) {
+        int[] a = {2, 5, 16, 4, 10, 23, 39, 18, 26, 15};
+        sort(a);
+        System.out.println("xong:  " + Arrays.toString(a));
+    }
+}
+```
+```output
+đống:  [39, 26, 23, 18, 15, 2, 16, 5, 4, 10]
+bước 1: [26, 18, 23, 10, 15, 2, 16, 5, 4, 39]
+bước 2: [23, 18, 16, 10, 15, 2, 4, 5, 26, 39]
+bước 3: [18, 15, 16, 10, 5, 2, 4, 23, 26, 39]
+xong:  [2, 4, 5, 10, 15, 16, 18, 23, 26, 39]
+```
+
+**▸ ĐỘ PHỨC TẠP**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sắp xếp vun đống</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tạo đống</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$n - 1$ lần chìm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n \log n)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tổng, mọi trường hợp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n \log n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Bộ nhớ thêm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ổn định</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ SO VỚI TRỘN VÀ NHANH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Vun đống</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trộn</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhanh</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Xấu nhất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n \log n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n \log n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n^2)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Bộ nhớ thêm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(\log n)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ổn định</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Thực tế</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chậm hơn vì hay nhảy xa trong mảng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trung bình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhanh nhất</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Vun đống là thuật toán vừa chắc chắn $O(n \log n)$, vừa không cần mảng phụ. Nhiều thư viện dùng sắp xếp nhanh rồi chuyển sang vun đống khi đệ quy quá sâu.
+
+**▸ VÌ SAO KHÔNG ỔN ĐỊNH?**
+
+Với `[2a, 2b]`: mảng đã là đống, đổi gốc với cuối ra `[2b, 2a]`. Hai phần tử bằng nhau bị đảo thứ tự.
+
+**▸ ⚠️ LƯU Ý**
+
+- Sắp **tăng** dần thì dùng đống **cực đại**, vì phần tử lớn nhất phải về cuối.
+- Trong vòng lặp, cỡ đống truyền vào `sink` là `end`, không phải `n`. Truyền `n` là kéo phần tử đã sắp quay lại đống.

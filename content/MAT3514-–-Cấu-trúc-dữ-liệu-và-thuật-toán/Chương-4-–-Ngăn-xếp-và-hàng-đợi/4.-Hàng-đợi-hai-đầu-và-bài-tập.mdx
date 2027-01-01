@@ -1,0 +1,159 @@
+---
+title: "4. Hàng đợi hai đầu và bài tập"
+author: "Trần Đăng Quang Minh"
+description: "Hàng đợi hai đầu Deque, hàng đợi từ hai ngăn xếp, ngăn xếp lấy min O(1), phần tử lớn hơn kế tiếp và cửa sổ trượt bằng Java."
+---
+
+**▸ HÀNG ĐỢI HAI ĐẦU (DEQUE)**
+
+Thêm và lấy được ở **cả hai đầu**, đều $O(1)$. Dùng một đầu thì thành ngăn xếp, dùng hai đầu khác nhau thì thành hàng đợi.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đầu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thêm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lấy</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Xem</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Trước</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`addFirst`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`pollFirst`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`peekFirst`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Sau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`addLast`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`pollLast`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`peekLast`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Cài bằng mảng vòng (`ArrayDeque`) hoặc [danh sách liên kết đôi](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-3-danh-sach-lien-ket/7-danh-sach-lien-ket-doi-va-vong) (`LinkedList`).
+
+**▸ BÀI 1. HÀNG ĐỢI TỪ HAI NGĂN XẾP**
+
+- **enqueue:** `push` vào ngăn xếp `in`.
+- **dequeue:** nếu `out` rỗng thì chuyển hết từ `in` sang `out`, rồi `pop` ở `out`.
+
+Chuyển sang làm đảo thứ tự, nên phần tử vào trước nằm ở đỉnh của `out`.
+
+![Chuyển từ in sang out làm đảo thứ tự](/content/MAT3514/C4/hai-ngan-xep.gif)
+
+Mỗi phần tử được `push` nhiều nhất 2 lần và `pop` nhiều nhất 2 lần, nên trung bình mỗi thao tác vẫn $O(1)$, dù có lần `dequeue` tốn $O(n)$.
+
+**▸ BÀI 2. NGĂN XẾP CÓ min() TRONG O(1)**
+
+Giữ thêm ngăn xếp thứ hai lưu **giá trị nhỏ nhất tính tới lúc đó**. Hai ngăn xếp `push` và `pop` cùng nhau.
+
+**▸ BÀI 3. PHẦN TỬ LỚN HƠN KẾ TIẾP**
+
+Với mỗi `a[i]`, tìm phần tử lớn hơn đầu tiên ở bên phải. Duyệt từ trái sang, ngăn xếp giữ chỉ số các phần tử **chưa tìm được**. Gặp `a[i]` thì mọi phần tử ở đỉnh nhỏ hơn nó đều có đáp án là `a[i]`. Mỗi chỉ số vào và ra một lần: $O(n)$, so với $O(n^2)$ nếu dùng hai vòng lặp.
+
+**▸ BÀI 4. LỚN NHẤT TRONG CỬA SỔ TRƯỢT**
+
+Tìm số lớn nhất của mỗi đoạn $k$ phần tử liền nhau. Deque giữ các chỉ số theo giá trị **giảm dần**:
+- bỏ ở đầu nếu đã ra khỏi cửa sổ,
+- bỏ ở cuối mọi phần tử nhỏ hơn hoặc bằng phần tử mới,
+- đầu deque là số lớn nhất.
+
+Chi phí $O(n)$.
+
+**▸ CODE**
+
+```java title="StackQueueExercises.java"
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.Deque;
+
+public class StackQueueExercises {
+    static class TwoStackQueue<T> {                             // bài 1
+        private final Deque<T> in = new ArrayDeque<>(), out = new ArrayDeque<>();
+
+        void enqueue(T x) { in.push(x); }
+
+        T dequeue() {
+            if (out.isEmpty())
+                while (!in.isEmpty()) out.push(in.pop());
+            return out.pop();
+        }
+    }
+
+    static class MinStack {                                     // bài 2
+        private final Deque<Integer> data = new ArrayDeque<>(), mins = new ArrayDeque<>();
+
+        void push(int x) {
+            data.push(x);
+            mins.push(mins.isEmpty() ? x : Math.min(x, mins.peek()));
+        }
+
+        int pop() { mins.pop(); return data.pop(); }
+
+        int min() { return mins.peek(); }
+    }
+
+    static int[] nextGreater(int[] a) {                         // bài 3
+        int[] r = new int[a.length];
+        Arrays.fill(r, -1);
+        Deque<Integer> waiting = new ArrayDeque<>();
+        for (int i = 0; i < a.length; i++) {
+            while (!waiting.isEmpty() && a[waiting.peek()] < a[i]) r[waiting.pop()] = a[i];
+            waiting.push(i);
+        }
+        return r;
+    }
+
+    static int[] slidingMax(int[] a, int k) {                   // bài 4
+        int[] r = new int[a.length - k + 1];
+        Deque<Integer> d = new ArrayDeque<>();
+        for (int i = 0; i < a.length; i++) {
+            if (!d.isEmpty() && d.peekFirst() <= i - k) d.pollFirst();
+            while (!d.isEmpty() && a[d.peekLast()] <= a[i]) d.pollLast();
+            d.addLast(i);
+            if (i >= k - 1) r[i - k + 1] = a[d.peekFirst()];
+        }
+        return r;
+    }
+
+    public static void main(String[] args) {
+        TwoStackQueue<String> q = new TwoStackQueue<>();
+        for (String s : "A B C".split(" ")) q.enqueue(s);
+        System.out.print("1. " + q.dequeue() + " ");
+        q.enqueue("D");
+        System.out.println(q.dequeue() + " " + q.dequeue() + " " + q.dequeue());
+
+        MinStack s = new MinStack();
+        System.out.print("2. ");
+        for (int x : new int[]{5, 3, 7, 2}) { s.push(x); System.out.print("min=" + s.min() + " "); }
+        s.pop();
+        System.out.println("| sau pop: min=" + s.min());
+
+        System.out.println("3. " + Arrays.toString(nextGreater(new int[]{4, 5, 2, 10, 8, 9})));
+        System.out.println("4. " + Arrays.toString(slidingMax(new int[]{1, 3, -1, -3, 5, 3, 6, 7}, 3)));
+    }
+}
+```
+```output
+1. A B C D
+2. min=5 min=3 min=3 min=2 | sau pop: min=3
+3. [5, 10, 10, -1, 9, -1]
+4. [3, 3, 5, 5, 6, 7]
+```
+
+**▸ BÀI TẬP THÊM**
+
+- **Bài 5.** Cho dãy vào `1 2 3 4` qua một ngăn xếp. Dãy ra nào không thể có: `2 1 4 3`, `3 1 2 4`, `4 3 2 1`? Trả lời: `3 1 2 4`, vì khi lấy 3 ra thì 1 nằm dưới 2, không ra trước 2 được.
+- **Bài 6.** Kiểm tra một từ có đối xứng không bằng một ngăn xếp và một hàng đợi: đưa từng chữ vào cả hai rồi lấy ra so từng cặp.
+- **Bài 7.** Đảo ngược một hàng đợi: chuyển hết sang ngăn xếp rồi chuyển lại.
+- **Bài 8.** Cài ngăn xếp bằng một hàng đợi: sau mỗi lần thêm, lấy $n - 1$ phần tử ở đầu ra và thêm lại vào cuối. `push` tốn $O(n)$, `pop` tốn $O(1)$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Ở bài 1, chỉ chuyển khi `out` **rỗng**. Chuyển sớm hơn thì sai thứ tự.
+- So hai `Integer` bằng `==` chỉ đúng với số từ -128 tới 127. Lớn hơn phải dùng `equals`.

@@ -1,0 +1,81 @@
+---
+title: "2. Câu hỏi lý thuyết"
+author: "Trần Đăng Quang Minh"
+description: "Câu hỏi lý thuyết cấu trúc dữ liệu và giải thuật có lời giải ngắn: độ phức tạp, sắp xếp, danh sách, cây, đống, bảng băm, đồ thị, luồng."
+---
+
+**▸ PHÂN TÍCH THUẬT TOÁN**
+
+**Câu 1.** $2^{n+1}$ có phải $O(2^n)$ không? $2^{2n}$ thì sao?
+
+$2^{n+1} = 2 \cdot 2^n$ nên **có**. $2^{2n} = 4^n$, tỉ số $4^n / 2^n = 2^n$ không bị chặn nên **không**.
+
+**Câu 2.** Giải $T(n) = 4T(n/2) + n$.
+
+$\log_2 4 = 2$, $n = O(n^{2 - \varepsilon})$ nên $T(n) = \Theta(n^2)$.
+
+**Câu 3.** Xếp theo bậc tăng dần: $n \log n$, $2^n$, $\sqrt{n}$, $n^2$, $\log n$, $n!$.
+
+$\log n$, $\sqrt n$, $n \log n$, $n^2$, $2^n$, $n!$.
+
+**▸ SẮP XẾP**
+
+**Câu 4.** Dữ liệu gần như đã sắp. Chọn thuật toán nào?
+
+**Chèn**. Chi phí $O(n + d)$ với $d$ là số cặp nghịch thế, gần như tuyến tính.
+
+**Câu 5.** Có thuật toán so sánh nào sắp được 5 số với nhiều nhất 6 phép so sánh không?
+
+Không. $5! = 120 > 2^6 = 64$, cần ít nhất $\lceil \log_2 120 \rceil = 7$.
+
+**Câu 6.** Vì sao sắp danh sách liên kết nên dùng trộn mà không dùng vun đống?
+
+Vun đống cần nhảy tới vị trí $2i$, mỗi lần tốn $O(n)$ trên danh sách. Trộn chỉ đi tuần tự và không cần bộ nhớ phụ để gộp.
+
+**▸ DANH SÁCH, NGĂN XẾP, HÀNG ĐỢI**
+
+**Câu 7.** Cho tham chiếu tới một nút giữa danh sách liên kết **đơn** (không phải nút cuối), không có `head`. Xóa nút đó trong $O(1)$ thế nào?
+
+Chép dữ liệu của nút sau vào nút này, rồi bỏ nút sau: `p.data = p.next.data; p.next = p.next.next`.
+
+**Câu 8.** Dãy `1 2 3 4 5` đi qua một ngăn xếp. Dãy ra `4 5 3 2 1` và `4 3 5 1 2` có được không?
+
+Dãy đầu được: vào 1 2 3 4, ra 4, vào 5, ra 5 3 2 1. Dãy sau **không**: khi ra 5 thì trong ngăn xếp còn 1, 2 với 2 ở trên, nên 2 phải ra trước 1.
+
+**Câu 9.** Vì sao hàng đợi cài bằng mảng nên dùng mảng vòng?
+
+Để lấy ra không phải dời phần tử, và các ô đã trống ở đầu được dùng lại.
+
+**▸ CÂY**
+
+**Câu 10.** Cây nhị phân có 100 lá thì có bao nhiêu nút hai con? **99**, vì $n_0 = n_2 + 1$.
+
+**Câu 11.** Dãy khóa nào chèn vào BST cho cây cao nhất? Dãy tăng dần, giảm dần, hoặc dãy mà mỗi khóa là nhỏ nhất hay lớn nhất trong các khóa còn lại. Ví dụ 1, 7, 2, 6, 3, 5, 4.
+
+**Câu 12.** Cây AVL cao 5 (đếm theo nút) có ít nhất bao nhiêu nút? $N(5) = N(4) + N(3) + 1 = 7 + 4 + 1 = 12$.
+
+**Câu 13.** Cây đỏ đen có chiều cao đen 3 thì có ít nhất, nhiều nhất bao nhiêu nút? Ít nhất khi mọi nút đều đen: $2^3 - 1 = 7$. Nhiều nhất khi đỏ đen xen kẽ, cao 6: $2^6 - 1 = 63$.
+
+**Câu 14.** Duyệt giữa của một cây là dãy tăng dần. Cây đó có chắc là BST không? **Có**, nếu các khóa khác nhau.
+
+**▸ ĐỐNG VÀ BẢNG BĂM**
+
+**Câu 15.** Trong đống cực đại $n$ phần tử, phần tử nhỏ nhất nằm ở đâu? Ở một trong các **lá**, tức các vị trí từ $\lfloor n/2 \rfloor + 1$ tới $n$.
+
+**Câu 16.** Mảng giảm dần có phải đống cực đại không? **Có**, vì cha luôn đứng trước con. Chiều ngược lại sai.
+
+**Câu 17.** Bảng 11 ô, 8 khóa. Hệ số tải là bao nhiêu? $8/11 \approx 0{,}73$. Dò tuyến tính thì nên băm lại.
+
+**Câu 18.** Vì sao địa chỉ mở không được xóa bằng cách để ô trống? Vì việc tìm dừng ở ô trống đầu tiên, các khóa từng đi qua ô đó sẽ không tìm thấy nữa.
+
+**▸ ĐỒ THỊ VÀ LUỒNG**
+
+**Câu 19.** Khi nào BFS tìm được đường ngắn nhất? Khi mọi cạnh có trọng số **bằng nhau**.
+
+**Câu 20.** Prim và Kruskal có luôn cho cùng một cây không? Cùng **tổng**. Cùng cây khi các trọng số khác nhau đôi một.
+
+**Câu 21.** Đồ thị có cạnh âm. Cộng một số đủ lớn vào mọi cạnh rồi chạy Dijkstra có đúng không? **Không**, đường nhiều cạnh bị cộng nhiều hơn. Nhưng với **cây bao trùm** thì đúng, vì mọi cây đều có $V - 1$ cạnh.
+
+**Câu 22.** Cạnh nặng nhất của đồ thị có thể nằm trong cây bao trùm nhỏ nhất không? **Có**, khi bỏ nó đi thì đồ thị mất liên thông.
+
+**Câu 23.** Tìm được một luồng giá trị 15 và một lát cắt khả năng 15. Kết luận gì? Luồng cực đại và lát cắt cực tiểu đều là 15.

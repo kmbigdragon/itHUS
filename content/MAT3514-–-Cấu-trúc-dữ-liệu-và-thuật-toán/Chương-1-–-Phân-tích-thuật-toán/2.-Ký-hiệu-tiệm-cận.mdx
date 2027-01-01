@@ -1,0 +1,191 @@
+---
+title: "2. Ký hiệu tiệm cận"
+author: "Trần Đăng Quang Minh"
+description: "Định nghĩa O, Omega, Theta, cách tìm c và n0, các quy tắc rút gọn, so sánh hai hàm bằng giới hạn và bài tập có lời giải."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Chặn trên: O lớn">
+
+$f(n) = O(g(n))$ nếu có hằng số $c > 0$ và $n_0$ sao cho
+$$
+0 \le f(n) \le c \cdot g(n) \quad \forall n \ge n_0
+$$
+
+</Formula>
+
+<Formula title="Chặn dưới: Omega, và chặn hai phía: Theta">
+
+- $f(n) = \Omega(g(n))$ nếu có $c > 0$, $n_0$ sao cho $f(n) \ge c \cdot g(n)$ với mọi $n \ge n_0$.
+- $f(n) = \Theta(g(n))$ nếu vừa $O(g(n))$ vừa $\Omega(g(n))$.
+
+</Formula>
+
+![Từ n0 trở đi, 4n luôn nằm trên 3n + 5](/content/MAT3514/C1/big-o.svg)
+
+Nói gọn: $O$ là "tăng **không nhanh hơn**", $\Omega$ là "tăng **không chậm hơn**", $\Theta$ là "tăng **như nhau**".
+
+**▸ TÌM c VÀ n₀**
+
+Mẹo: chọn $c$ lớn hơn hệ số bậc cao nhất một chút, rồi tìm $n_0$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$f(n)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chặn trên</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$c$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n_0$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết luận</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3n + 5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3n + 5 \le 4n$ khi $n \ge 5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$4n^2 + 3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4n^2 + 3 \le 5n^2$ khi $n \ge 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n^2)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n^4 + 100n^2 + 80$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\le 2n^4$ khi $n \ge 11$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$11$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n^4)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$5n^3 - 5n^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\le 5n^3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n^3)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$502$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\le 502 \cdot 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$502$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Dòng thứ ba: $n = 10$ thì $100n^2 + 80 = 10080 > 10^4$, chưa được. $n = 11$ thì $12180 \le 14641$, được.
+
+Cặp $(c, n_0)$ không duy nhất, chỉ cần chỉ ra **một** cặp. Các hàm trên cũng là $\Omega$ của cùng bậc, nên đều là $\Theta$. Ví dụ $5n^3 - 5n^2 = 5n^2(n - 1) \ge \frac{5}{2}n^3$ khi $n \ge 2$.
+
+**▸ QUY TẮC RÚT GỌN**
+
+<Formula title="Các quy tắc hay dùng">
+
+- **Bỏ hằng số:** $O(c \cdot f) = O(f)$.
+- **Cộng thì lấy lớn nhất:** $O(f) + O(g) = O(\max(f, g))$.
+- **Nhân thì nhân:** $O(f) \cdot O(g) = O(f \cdot g)$.
+- **Đa thức:** chỉ giữ bậc cao nhất.
+- **Logarit:** cơ số không quan trọng vì $\log_a n = \log_b n / \log_b a$.
+
+</Formula>
+
+**▸ SO SÁNH BẰNG GIỚI HẠN**
+
+Tính $L = \lim_{n \to \infty} \frac{f(n)}{g(n)}$:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$L$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết luận</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$f = O(g)$, $f$ tăng chậm hơn hẳn</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">số dương hữu hạn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$f = \Theta(g)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$+\infty$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$f = \Omega(g)$, $f$ tăng nhanh hơn hẳn</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<Formula title="Thứ tự tăng dần">
+
+$$
+1 \prec \log n \prec \sqrt{n} \prec n \prec n \log n \prec n^2 \prec n^3 \prec 2^n \prec n!
+$$
+
+</Formula>
+
+**▸ BÀI TẬP CÓ LỜI GIẢI**
+
+Xác định bậc của $T(n)$:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$T(n)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số hạng lớn nhất</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết quả</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n \log n + 3n + 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n \log n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(n \log n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$n \log(n!) + 5n^2 + 7$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n \log(n!)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(n^2 \log n)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1000n + 0{,}01n^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}01n^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(n^2)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$100n \log n + n^3 + 100n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n^3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(n^3)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0{,}01 n \log n + n (\log n)^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n (\log n)^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(n \log^2 n)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Dòng thứ hai cần biết $\log(n!) = \Theta(n \log n)$:
+- Chặn trên: $\log(n!) = \log 1 + \dots + \log n \le n \log n$.
+- Chặn dưới: bỏ nửa đầu, nửa sau mỗi số hạng ít nhất $\log \frac{n}{2}$, nên $\log(n!) \ge \frac{n}{2} \log \frac{n}{2}$.
+
+Dòng thứ ba: $0{,}01n^2$ chỉ vượt $1000n$ khi $n > 100000$, nhưng tiệm cận chỉ xét $n$ đủ lớn.
+
+**▸ ⚠️ LƯU Ý**
+
+- $O$ chỉ là chặn trên. Nói "$3n + 5 = O(n^2)$" vẫn **đúng**, chỉ là chặn lỏng. Muốn nói chính xác thì dùng $\Theta$.
+- Dấu $=$ trong $f = O(g)$ đọc là "thuộc lớp". Không viết ngược $O(g) = f$.
+- $O$ không đồng nghĩa với "xấu nhất". Có thể nói trường hợp tốt nhất là $O(1)$.
+- $2^{2n}$ **không** phải $O(2^n)$, vì $2^{2n} = 4^n$. Hằng số ở số mũ thì không bỏ được.

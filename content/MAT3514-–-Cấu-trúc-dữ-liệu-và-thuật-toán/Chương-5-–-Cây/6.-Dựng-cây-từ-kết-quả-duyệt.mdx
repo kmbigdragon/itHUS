@@ -1,0 +1,179 @@
+---
+title: "6. Dựng cây từ kết quả duyệt"
+author: "Trần Đăng Quang Minh"
+description: "Dựng lại cây nhị phân từ thứ tự trước và giữa, sau và giữa, vì sao trước và sau không đủ, ảnh động từng bước và code Java O(n)."
+---
+
+**▸ Ý TƯỞNG**
+
+- Duyệt trước: phần tử **đầu** là gốc. Duyệt sau: phần tử **cuối** là gốc.
+- Duyệt giữa: bên trái gốc là cây con trái, bên phải gốc là cây con phải.
+
+Hai thông tin này ghép lại là đủ để dựng cây, khi các giá trị đều khác nhau.
+
+**▸ TỪ TRƯỚC VÀ GIỮA**
+
+- **Bước 1:** Lấy phần tử tiếp theo của duyệt trước làm gốc.
+- **Bước 2:** Tìm nó trong duyệt giữa, chia dãy giữa thành hai phần.
+- **Bước 3:** Dựng cây con **trái** trước, rồi cây con **phải**.
+
+Ví dụ: trước `A B D E G C F`, giữa `D B G E A C F`.
+
+![Dựng cây từ hai dãy duyệt](/content/MAT3514/C5/dung-cay.gif)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Gốc</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dãy giữa đang xét</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bên trái</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bên phải</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">A</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">D B G E A C F</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">D B G E</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">C F</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">B</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">D B G E</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">D</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">G E</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">D</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">D</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">rỗng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">rỗng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">E</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">G E</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">G</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">rỗng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">G</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">G</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">rỗng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">rỗng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">C</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">C F</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">rỗng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">F</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">F</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">F</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">rỗng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">rỗng</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ TỪ SAU VÀ GIỮA**
+
+Giống hệt, nhưng lấy gốc từ **cuối** dãy duyệt sau đi ngược lại. Duyệt sau là trái, phải, gốc, nên đi ngược sẽ gặp gốc, **phải**, trái: phải dựng cây con **phải trước**.
+
+**▸ CODE**
+
+Lưu vị trí của từng giá trị trong dãy giữa vào `HashMap` để tìm trong $O(1)$. Tổng chi phí $O(n)$.
+
+```java title="BuildTree.java"
+import java.util.HashMap;
+import java.util.Map;
+
+public class BuildTree {
+    private final String[] order;               // duyệt trước hoặc duyệt sau
+    private final Map<String, Integer> pos = new HashMap<>();
+    private int i;
+
+    private BuildTree(String order, String in, int start) {
+        this.order = order.split(" ");
+        String[] a = in.split(" ");
+        for (int k = 0; k < a.length; k++) pos.put(a[k], k);
+        i = start < 0 ? this.order.length - 1 : start;
+    }
+
+    static TreeNode fromPreIn(String pre, String in) {
+        BuildTree b = new BuildTree(pre, in, 0);
+        return b.pre(0, b.order.length - 1);
+    }
+
+    static TreeNode fromPostIn(String post, String in) {
+        BuildTree b = new BuildTree(post, in, -1);
+        return b.post(0, b.order.length - 1);
+    }
+
+    private TreeNode pre(int lo, int hi) {
+        if (lo > hi) return null;
+        TreeNode v = new TreeNode(order[i++]);
+        int m = pos.get(v.data);
+        v.left = pre(lo, m - 1);                // trái trước
+        v.right = pre(m + 1, hi);
+        return v;
+    }
+
+    private TreeNode post(int lo, int hi) {
+        if (lo > hi) return null;
+        TreeNode v = new TreeNode(order[i--]);
+        int m = pos.get(v.data);
+        v.right = post(m + 1, hi);              // phải trước
+        v.left = post(lo, m - 1);
+        return v;
+    }
+
+    static String postorder(TreeNode v) {
+        return v == null ? "" : postorder(v.left) + postorder(v.right) + v.data + " ";
+    }
+
+    static String preorder(TreeNode v) {
+        return v == null ? "" : v.data + " " + preorder(v.left) + preorder(v.right);
+    }
+
+    public static void main(String[] args) {
+        TreeNode a = fromPreIn("A B D E G C F", "D B G E A C F");
+        TreeNode.print(a, 0);
+        System.out.println("duyệt sau:   " + postorder(a));
+        TreeNode b = fromPostIn("D G E B F C A", "D B G E A C F");
+        System.out.println("duyệt trước: " + preorder(b));
+    }
+}
+```
+```output
+        F
+    C
+A
+        E
+            G
+    B
+        D
+duyệt sau:   D G E B F C A
+duyệt trước: A B D E G C F
+```
+
+**▸ TỪ TRƯỚC VÀ SAU: KHÔNG ĐỦ**
+
+Hai cây `A` có con trái `B` và `A` có con phải `B` đều cho duyệt trước `A B`, duyệt sau `B A`. Không phân biệt được. Nếu biết thêm cây là **đầy đủ** (mỗi nút 0 hoặc 2 con) thì dựng được duy nhất.
+
+**▸ BÀI TẬP**
+
+**Bài 1.** Trước: `1 2 4 5 3 6 7`, giữa: `4 2 5 1 6 3 7`. Viết duyệt sau.
+
+Gốc 1. Bên trái `4 2 5` có gốc 2, hai con 4 và 5. Bên phải `6 3 7` có gốc 3, hai con 6 và 7. Duyệt sau: `4 5 2 6 7 3 1`.
+
+**Bài 2.** Sau: `9 1 2 12 7 5 3 11 4 8`, giữa: `9 5 1 7 2 12 8 4 3 11`.
+
+Gốc 8. Trái `9 5 1 7 2 12` ứng với phần đầu của duyệt sau `9 1 2 12 7 5`: gốc 5, con trái 9, bên phải `1 7 2 12` có gốc 7, con trái 1, con phải 12 với con trái 2. Phải `4 3 11` ứng với `3 11 4`: gốc 4, con phải 11 với con trái 3. Duyệt trước: `8 5 9 7 1 12 2 4 11 3`.
+
+**▸ ⚠️ LƯU Ý**
+
+- Giá trị trùng nhau thì không dựng được duy nhất.
+- Kiểm tra lại bằng cách duyệt cây vừa dựng, phải ra đúng hai dãy đã cho.

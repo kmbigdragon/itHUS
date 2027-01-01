@@ -1,0 +1,155 @@
+---
+title: "6. Sắp xếp nhanh"
+author: "Trần Đăng Quang Minh"
+description: "Sắp xếp nhanh với phân hoạch Lomuto và Hoare, ảnh động, code Java, trường hợp xấu nhất n bình phương và cách chọn chốt."
+---
+
+**▸ Ý TƯỞNG**
+
+Chọn một phần tử làm **chốt** (pivot). Dồn các phần tử nhỏ hơn chốt sang trái, lớn hơn sang phải. Chốt đã đúng chỗ, làm tiếp với hai bên.
+
+Khác với sắp xếp trộn: trộn chia dễ, gộp khó. Nhanh thì **chia khó, không cần gộp**.
+
+**▸ PHÂN HOẠCH (LOMUTO)**
+
+Chốt là phần tử cuối đoạn. Giữ bất biến: $a[lo..i]$ nhỏ hơn chốt, $a[i+1..j-1]$ không nhỏ hơn chốt.
+
+- **Bước 1:** `p = a[hi]`, `i = lo - 1`.
+- **Bước 2:** Với $j$ từ `lo` tới `hi - 1`: nếu $a[j] < p$ thì tăng $i$, đổi chỗ $a[i]$ với $a[j]$.
+- **Bước 3:** Đổi chốt về vị trí $i + 1$.
+
+**▸ MINH HỌA**
+
+![Phân hoạch và đệ quy trên mảng 6 3 8 1 7 2 5 4](/content/MAT3514/C2/nhanh.gif)
+
+**▸ CODE**
+
+```java title="QuickSort.java"
+import java.util.Arrays;
+
+public class QuickSort {
+    static void quickSort(int[] a, int lo, int hi) {
+        if (lo >= hi) return;
+        int p = partition(a, lo, hi);
+        System.out.printf("[%d..%d] chốt %d về vị trí %d: %s%n", lo, hi, a[p], p, Arrays.toString(a));
+        quickSort(a, lo, p - 1);
+        quickSort(a, p + 1, hi);
+    }
+
+    static int partition(int[] a, int lo, int hi) {
+        int pivot = a[hi], i = lo - 1;
+        for (int j = lo; j < hi; j++)
+            if (a[j] < pivot) swap(a, ++i, j);
+        swap(a, i + 1, hi);
+        return i + 1;
+    }
+
+    static void swap(int[] a, int i, int j) {
+        int t = a[i];
+        a[i] = a[j];
+        a[j] = t;
+    }
+
+    public static void main(String[] args) {
+        int[] a = {6, 3, 8, 1, 7, 2, 5, 4};
+        quickSort(a, 0, a.length - 1);
+    }
+}
+```
+```output
+[0..7] chốt 4 về vị trí 3: [3, 1, 2, 4, 7, 8, 5, 6]
+[0..2] chốt 2 về vị trí 1: [1, 2, 3, 4, 7, 8, 5, 6]
+[4..7] chốt 6 về vị trí 5: [1, 2, 3, 4, 5, 6, 7, 8]
+[6..7] chốt 8 về vị trí 7: [1, 2, 3, 4, 5, 6, 7, 8]
+```
+
+**▸ ĐỘ PHỨC TẠP**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trường hợp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khi nào</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hệ thức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thời gian</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tốt nhất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chốt luôn chia đôi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2T(n/2) + n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(n \log n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Xấu nhất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chốt luôn nhỏ nhất hoặc lớn nhất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$T(n-1) + n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(n^2)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Trung bình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thứ tự ngẫu nhiên</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(n \log n)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Trung bình cần khoảng $2n \ln n \approx 1{,}39\, n \log_2 n$ phép so sánh, nhiều hơn trộn khoảng 39% nhưng ít ghi bộ nhớ nên thường chạy nhanh hơn. Bộ nhớ thêm $O(\log n)$ trung bình cho đệ quy. **Không ổn định**.
+
+**▸ TRÁNH TRƯỜNG HỢP XẤU**
+
+Với chốt là phần tử cuối, mảng **đã sắp sẵn** lại là trường hợp xấu nhất. Các cách khắc phục:
+- **Chốt ngẫu nhiên:** đổi chỗ một phần tử ngẫu nhiên với `a[hi]` trước khi phân hoạch.
+- **Trung vị của ba:** lấy trung vị của phần tử đầu, giữa, cuối.
+- **Ba vùng** khi có nhiều giá trị trùng: nhỏ hơn, bằng, lớn hơn chốt. Vùng bằng không cần xét nữa.
+
+```java title="PivotMatters.java"
+import java.util.Random;
+
+public class PivotMatters {
+    static long compares;
+    static final Random RND = new Random(1);
+
+    static void sort(int[] a, int lo, int hi, boolean random) {
+        while (lo < hi) {
+            if (random) swap(a, lo + RND.nextInt(hi - lo + 1), hi);
+            int pivot = a[hi], i = lo - 1;
+            for (int j = lo; j < hi; j++) {
+                compares++;
+                if (a[j] < pivot) swap(a, ++i, j);
+            }
+            swap(a, ++i, hi);
+            // đệ quy nửa ngắn, lặp nửa dài: ngăn xếp chỉ sâu O(log n)
+            if (i - lo < hi - i) { sort(a, lo, i - 1, random); lo = i + 1; }
+            else { sort(a, i + 1, hi, random); hi = i - 1; }
+        }
+    }
+
+    static void swap(int[] a, int i, int j) { int t = a[i]; a[i] = a[j]; a[j] = t; }
+
+    public static void main(String[] args) {
+        int n = 10000;
+        for (boolean random : new boolean[]{false, true}) {
+            int[] a = new int[n];
+            for (int i = 0; i < n; i++) a[i] = i;       // đã sắp sẵn
+            compares = 0;
+            sort(a, 0, n - 1, random);
+            System.out.println((random ? "chốt ngẫu nhiên: " : "chốt cuối đoạn:  ") + compares + " so sánh");
+        }
+    }
+}
+```
+```output
+chốt cuối đoạn:  49995000 so sánh
+chốt ngẫu nhiên: 154296 so sánh
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Đệ quy phải **bỏ chốt ra**: `p - 1` và `p + 1`. Giữ lại chốt có thể lặp vô hạn.
+- "Nhanh" là nói trung bình. Xấu nhất vẫn là $\Theta(n^2)$.
+- Ở Lomuto, mảng toàn phần tử bằng nhau cũng rơi vào trường hợp xấu nhất. Dùng ba vùng thì hết.

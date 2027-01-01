@@ -1,0 +1,155 @@
+---
+title: "8. Cây đỏ đen"
+author: "Trần Đăng Quang Minh"
+description: "Cây đỏ đen là gì, các tính chất về màu, chứng minh chiều cao không quá 2 log n, liên hệ với cây 2-3-4 và so sánh với cây AVL."
+---
+
+Cây AVL giữ cân bằng bằng **chiều cao**. Cây đỏ đen giữ cân bằng bằng **màu**: lỏng hơn một chút, đổi lại chèn và xóa phải sửa ít hơn. `TreeMap` và `TreeSet` của Java dùng cây này.
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Cây đỏ đen">
+
+Cây tìm kiếm nhị phân, mỗi nút tô **đỏ** hoặc **đen**, thỏa mãn:
+
+1. Gốc màu đen.
+2. Chỗ trống (`null`) coi là đen.
+3. Nút đỏ không có con đỏ.
+4. Từ một nút bất kỳ, **mọi** đường đi xuống `null` có **cùng số nút đen**.
+
+</Formula>
+
+![Cây đỏ đen 10 khóa, các chỗ trống ghi nil](/content/MAT3514/C7/do-den.svg)
+
+Trong hình, mọi đường từ gốc xuống `null` đều qua 2 nút đen: 30 và 7, 30 và 25, 30 và 35, 30 và 50.
+
+**Chiều cao đen** $bh(v)$ là số nút đen trên một đường từ $v$ xuống `null`, tính cả $v$ nếu $v$ đen, không đếm `null`. Cây trong hình có $bh = 2$.
+
+**▸ KIỂM TRA BẰNG MẮT**
+
+Dấu `*` là nút đỏ, `-` là chỗ trống.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cây</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đúng không</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Vì sao</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`20(10,30)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ba nút đều đen, mỗi đường 2 nút đen</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`20(10*,-)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mỗi đường 1 nút đen</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`20(10,-)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sang trái 2 nút đen, sang phải chỉ 1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`20*(10,30)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gốc đỏ</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`30(20*(10*,-),-)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">20 đỏ có con 10 đỏ</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`10(-,20*(15,30))`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sang trái 1 nút đen, sang phải 2</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CHIỀU CAO**
+
+<Formula title="Chặn chiều cao">
+
+Cây đỏ đen có $n$ nút thì
+$$
+h \le 2\log_2(n + 1)
+$$
+
+</Formula>
+
+**Chứng minh.**
+
+- **Bước 1:** Cây con có chiều cao đen $k$ thì có ít nhất $2^{k} - 1$ nút. Quy nạp theo chiều cao của cây con. Cây rỗng: $k = 0$, có $0 = 2^{0} - 1$ nút.
+  - Gốc đen: mỗi cây con có chiều cao đen $k - 1$ nên số nút ít nhất là $2(2^{k-1} - 1) + 1 = 2^{k} - 1$.
+  - Gốc đỏ: mỗi cây con có chiều cao đen $k$ nên số nút ít nhất là $2(2^{k} - 1) + 1 \ge 2^{k} - 1$.
+- **Bước 2:** Không có hai nút đỏ liền nhau và gốc đen, nên trên mỗi đường số nút đỏ không quá số nút đen: $h \le 2\,bh$.
+- **Bước 3:** $n \ge 2^{bh} - 1$ nên $bh \le \log_2(n + 1)$, suy ra $h \le 2\log_2(n + 1)$. (đpcm)
+
+Nói cách khác: đường dài nhất (đỏ đen xen kẽ) dài không quá **hai lần** đường ngắn nhất (toàn đen). Tìm, chèn, xóa đều $O(\log n)$.
+
+**▸ LIÊN HỆ VỚI CÂY 2-3-4**
+
+Kéo mỗi nút đỏ lên ngang với cha của nó:
+
+![Kéo nút đỏ lên ngang cha, mỗi nhóm thành một nút có từ 1 đến 3 khóa](/content/MAT3514/C7/do-den-234.gif)
+
+Mỗi nút đen cùng các con đỏ gộp lại thành một nút có 1, 2 hoặc 3 khóa, tức 2, 3 hoặc 4 con. Mọi lá nằm cùng một mức, đó chính là tính chất 4. Cây đỏ đen là cách cài **cây 2-3-4** bằng cây nhị phân.
+
+**▸ SO VỚI CÂY AVL**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">AVL</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đỏ đen</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Điều kiện</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hai bên lệch nhau không quá 1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cùng số nút đen trên mọi đường</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chiều cao nhiều nhất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1{,}44\log_2 n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2\log_2 n$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Quay khi chèn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhiều nhất 2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhiều nhất 2</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Quay khi xóa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có thể $O(\log n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhiều nhất 3</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Lưu thêm ở mỗi nút</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chiều cao</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1 bit màu</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hợp khi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tìm nhiều, ít thay đổi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chèn và xóa nhiều</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Cây AVL nào cũng tô màu được thành cây đỏ đen, ngược lại thì không.
+- Có nhiều cách tô màu đúng cho cùng một cây.
+- Màu chỉ dùng khi chèn và xóa. Tìm kiếm giống hệt cây tìm kiếm nhị phân thường.

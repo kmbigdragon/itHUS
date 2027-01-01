@@ -1,0 +1,150 @@
+---
+title: "3. Thuật toán Ford-Fulkerson"
+author: "Trần Đăng Quang Minh"
+description: "Ford-Fulkerson tìm luồng cực đại bằng đường tăng luồng, đồ thị tăng luồng với cung ngược, ảnh động từng bước, code Java và trường hợp xấu."
+---
+
+**▸ VÌ SAO KHÔNG THỂ CHỈ ĐI TỚI?**
+
+Cách tự nhiên: tìm đường còn chỗ từ $s$ tới $t$, đẩy thêm luồng, lặp lại. Cách này có thể **kẹt** trước khi đạt cực đại, vì luồng đẩy trước chiếm chỗ của luồng sau. Cần cách để **rút bớt** luồng đã đẩy.
+
+**▸ ĐỒ THỊ TĂNG LUỒNG**
+
+<Formula title="Đồ thị tăng luồng">
+
+Với mỗi cung $(u, v)$ của mạng, $G_f$ có:
+- **cung thuận** $u \to v$ với khả năng $c(u, v) - f(u, v)$, nếu còn dương: đẩy thêm được bao nhiêu,
+- **cung ngược** $v \to u$ với khả năng $f(u, v)$, nếu dương: rút lại được bao nhiêu.
+
+</Formula>
+
+**Đường tăng luồng** là đường từ $s$ tới $t$ trong $G_f$. Khả năng nhỏ nhất trên đường đó là lượng tăng được.
+
+**▸ THUẬT TOÁN**
+
+- **Bước 1:** $f = 0$ trên mọi cung.
+- **Bước 2:** Tìm một đường tăng luồng $P$ trong $G_f$. Không có thì dừng.
+- **Bước 3:** $b$ = khả năng nhỏ nhất trên $P$. Cung thuận: cộng $b$. Cung ngược: **trừ** $b$ ở cung gốc.
+- **Bước 4:** Quay lại bước 2.
+
+![Đường tăng thứ hai đi qua cung ngược 3 → 2](/content/MAT3514/C9/ford-fulkerson.gif)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Vòng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đường tăng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lượng tăng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Giá trị</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">s → 2 → 3 → t</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">min(10, 13, 10) = 10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">s → 4 → 3 → 2 → 5 → t</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">min(4, 4, 10, 4, 4) = 4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">14</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Vòng 2 đi **ngược** cung $2 \to 3$, tức rút 4 đơn vị ở đó: cung này giảm từ 10 xuống 6. Chỉ đi cung thuận thì đã kẹt ở 10.
+
+**▸ VÌ SAO VẪN LÀ LUỒNG HỢP LỆ?**
+
+Ở mỗi đỉnh giữa đường $P$, lượng thay đổi khi vào và khi ra bù nhau đúng $b$, nên vẫn bảo toàn. $b$ không vượt khả năng còn lại nên không vượt giới hạn, không âm.
+
+Khi dừng, $G_f$ không còn đường từ $s$ tới $t$. Theo [định lý lát cắt](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-9-luong-cuc-dai/2-lat-cat), luồng đã cực đại.
+
+**▸ CODE**
+
+```java title="FordFulkerson.java"
+public class FordFulkerson {
+    final int n;
+    final int[][] r;            // r[u][v]: khả năng còn lại trong đồ thị tăng luồng
+    boolean[] seen;
+
+    FordFulkerson(int n) { this.n = n; r = new int[n][n]; }
+
+    void addEdge(int u, int v, int c) { r[u][v] += c; }
+
+    // DFS tìm đường tăng, trả về lượng đẩy được, 0 nếu không có đường
+    private int push(int u, int t, int limit) {
+        if (u == t) return limit;
+        seen[u] = true;
+        for (int v = 0; v < n; v++) {
+            if (seen[v] || r[u][v] == 0) continue;
+            int b = push(v, t, Math.min(limit, r[u][v]));
+            if (b > 0) {
+                r[u][v] -= b;           // cung thuận bớt chỗ
+                r[v][u] += b;           // cung ngược thêm chỗ
+                System.out.print(v + " <- " + u + (u == 0 ? "" : ", "));
+                return b;
+            }
+        }
+        return 0;
+    }
+
+    int maxFlow(int s, int t) {
+        int total = 0, b;
+        while (true) {
+            seen = new boolean[n];
+            b = push(s, t, Integer.MAX_VALUE);
+            if (b == 0) return total;
+            total += b;
+            System.out.println("   tăng " + b + ", giá trị " + total);
+        }
+    }
+
+    public static void main(String[] args) {
+        // s = 0, đỉnh 1 không dùng, t = 6
+        FordFulkerson g = new FordFulkerson(7);
+        int[][] e = {{0, 2, 10}, {0, 4, 4}, {2, 3, 13}, {2, 5, 4}, {4, 3, 4}, {3, 6, 10}, {5, 6, 4}};
+        for (int[] x : e) g.addEdge(x[0], x[1], x[2]);
+        System.out.println("luồng cực đại " + g.maxFlow(0, 6));
+        for (int[] x : e) System.out.print(x[0] + "->" + x[1] + ": " + (x[2] - g.r[x[0]][x[1]]) + "/" + x[2] + "  ");
+        System.out.println();
+    }
+}
+```
+```output
+6 <- 3, 3 <- 2, 2 <- 0   tăng 10, giá trị 10
+6 <- 5, 5 <- 2, 2 <- 3, 3 <- 4, 4 <- 0   tăng 4, giá trị 14
+luồng cực đại 14
+0->2: 10/10  0->4: 4/4  2->3: 6/13  2->5: 4/4  4->3: 4/4  3->6: 10/10  5->6: 4/4
+```
+
+Mẹo: chỉ cần lưu khả năng còn lại `r`. Luồng trên cung gốc là $c - r$.
+
+**▸ ĐỘ PHỨC TẠP**
+
+<Formula title="Khả năng thông qua nguyên">
+
+Mỗi vòng tăng ít nhất 1 nên có nhiều nhất $\lvert f^* \rvert$ vòng. Tổng chi phí $O(E \cdot \lvert f^* \rvert)$ với $\lvert f^* \rvert$ là giá trị luồng cực đại.
+
+Ngoài ra, mọi số luôn là số nguyên nên **có luồng cực đại nguyên**.
+
+</Formula>
+
+Chi phí phụ thuộc độ lớn của các **số**, không chỉ cỡ đồ thị. Có mạng chỉ 4 đỉnh mà cần $2 \cdot 10^9$ vòng:
+
+![Mỗi vòng chỉ tăng 1 nếu cứ đi qua cung giữa](/content/MAT3514/C9/truong-hop-xau.svg)
+
+Khả năng thông qua là số vô tỉ thì thuật toán có thể **không dừng**. Cách sửa: chọn đường tăng khéo hơn, xem [Edmonds-Karp](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-9-luong-cuc-dai/4-thuat-toan-edmonds-karp).
+
+**▸ LÀM TAY**
+
+Mỗi vòng ghi ra ba thứ: đường tăng, lượng tăng, và đồ thị tăng luồng mới. Cuối cùng chỉ ra lát cắt: tập các đỉnh còn tới được từ $s$, rồi kiểm tra $\text{cap}(S, T) = \lvert f \rvert$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Quên cập nhật cung ngược là lỗi phổ biến nhất, kết quả ra nhỏ hơn cực đại.
+- Khi cung ngược nằm trên đường tăng thì luồng ở cung gốc **giảm**.

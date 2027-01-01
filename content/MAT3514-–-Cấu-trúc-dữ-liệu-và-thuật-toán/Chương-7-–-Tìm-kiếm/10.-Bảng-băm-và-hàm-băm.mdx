@@ -1,0 +1,154 @@
+---
+title: "10. Bảng băm và hàm băm"
+author: "Trần Đăng Quang Minh"
+description: "Bảng băm lưu khóa theo chỉ số do hàm băm tính ra, các hàm băm chia lấy dư, nhân, cắt, gấp, bình phương giữa, hashCode trong Java."
+---
+
+**▸ Ý TƯỞNG**
+
+Mảng lấy phần tử theo chỉ số trong $O(1)$. **Bảng băm** đổi khóa bất kỳ thành chỉ số bằng một **hàm băm** $h$, rồi cất dữ liệu ở ô $h(k)$.
+
+![Bốn khóa và chỉ số ô của chúng](/content/MAT3514/C7/ham-bam.svg)
+
+<Formula title="Hàm băm">
+
+$$
+h : \{\text{các khóa}\} \to \{0, 1, \dots, m - 1\}
+$$
+
+với $m$ là số ô của bảng. Hệ số tải $\alpha = n / m$, với $n$ là số khóa đang lưu.
+
+</Formula>
+
+Trung bình tìm, chèn, xóa đều $O(1)$. Đổi lại, khóa **không có thứ tự**: không tìm được nhỏ nhất, kế sau, hay duyệt tăng dần một cách nhanh chóng.
+
+**▸ HÀM BĂM TỐT**
+
+- Tính nhanh.
+- Cùng khóa luôn ra cùng kết quả.
+- Rải đều các khóa vào các ô.
+
+**▸ CÁC CÁCH TẠO HÀM BĂM**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Làm thế nào</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chia lấy dư</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$h(k) = k \bmod m$, $m$ là số nguyên tố</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$5402 \bmod 997 = 417$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Nhân</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$h(k) = \lfloor m \,(kA \bmod 1) \rfloor$, $A \approx 0{,}618$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$k = 123$, $m = 100$: 01</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cắt</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lấy vài chữ số định trước</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">62538194, lấy chữ số 1, 2, 5: 628</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Gấp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chia nhóm rồi cộng lại</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$625 + 381 + 94 = 1100$, lấy dư 1000: 100</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bình phương giữa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lấy các chữ số giữa của $k^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4567^2 = 20857489$: 57</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ VÌ SAO m NÊN LÀ SỐ NGUYÊN TỐ?**
+
+Với $m = 10$, chỉ số chỉ phụ thuộc chữ số cuối. Các khóa 10, 20, 30... đều vào ô 0. Với $m = 2^p$, chỉ số chỉ phụ thuộc $p$ bit cuối. Lấy $m$ nguyên tố thì mọi chữ số đều ảnh hưởng tới kết quả.
+
+**▸ BĂM CHUỖI**
+
+`String.hashCode()` của Java tính
+$$
+h = s_0 \cdot 31^{n-1} + s_1 \cdot 31^{n-2} + \dots + s_{n-1}
+$$
+
+Chỉ cộng mã các ký tự thì `"abc"`, `"cab"`, `"bca"` trùng nhau.
+
+```java title="HashFunctions.java"
+public class HashFunctions {
+    static int modulo(int k, int m) { return k % m; }
+
+    static int multiplication(int k, int m) {
+        double a = (Math.sqrt(5) - 1) / 2, x = k * a;
+        return (int) (m * (x - Math.floor(x)));
+    }
+
+    static int truncation(int k) {                  // chữ số thứ 1, 2 và 5
+        String s = Integer.toString(k);
+        return Integer.parseInt("" + s.charAt(0) + s.charAt(1) + s.charAt(4));
+    }
+
+    static int folding(int k) {                     // nhóm 3 chữ số từ trái sang
+        String s = Integer.toString(k);
+        int sum = 0;
+        for (int i = 0; i < s.length(); i += 3)
+            sum += Integer.parseInt(s.substring(i, Math.min(i + 3, s.length())));
+        return sum % 1000;
+    }
+
+    static int midSquare(int k) {                   // hai chữ số giữa của k^2 (8 chữ số)
+        return (int) ((long) k * k / 1000 % 100);
+    }
+
+    static int index(Object key, int m) { return (key.hashCode() & 0x7fffffff) % m; }
+
+    public static void main(String[] args) {
+        for (int k : new int[]{5402, 367, 1246, 2983}) System.out.print(k + "->" + modulo(k, 997) + " ");
+        System.out.println();
+        System.out.println("nhân: " + multiplication(123, 100));
+        System.out.println("cắt: " + truncation(62538194) + ", gấp: " + folding(62538194)
+                + ", bình phương giữa: " + midSquare(4567));
+        for (String s : new String[]{"abc", "cab", "Hà Nội"})
+            System.out.println(s + ": hashCode " + s.hashCode() + ", ô " + index(s, 11));
+    }
+}
+```
+```output
+5402->417 367->367 1246->249 2983->989
+nhân: 1
+cắt: 628, gấp: 100, bình phương giữa: 57
+abc: hashCode 96354, ô 5
+cab: hashCode 98244, ô 3
+Hà Nội: hashCode -2025526538, ô 0
+```
+
+**▸ ĐỤNG ĐỘ**
+
+Hai khóa khác nhau có cùng chỉ số gọi là **đụng độ** (collision). Số khóa có thể có nhiều hơn số ô nên không tránh được hoàn toàn. Trong 23 khóa ngẫu nhiên vào bảng 365 ô, xác suất có đụng độ đã hơn 50% (bài toán ngày sinh).
+
+Hai hướng xử lý:
+- [**Địa chỉ mở**](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-7-tim-kiem/11-dung-do-va-dia-chi-mo): tìm ô trống khác trong bảng.
+- [**Móc nối**](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-7-tim-kiem/12-dung-do-va-danh-sach-moc-noi): mỗi ô giữ một danh sách.
+
+**▸ equals VÀ hashCode TRONG JAVA**
+
+<Formula title="Quy tắc bắt buộc">
+
+Nếu `a.equals(b)` thì `a.hashCode() == b.hashCode()`.
+
+</Formula>
+
+Chiều ngược lại không cần đúng. Ghi đè `equals` mà quên `hashCode` thì `HashMap` không tìm thấy khóa. `record` tự sinh cả hai.
+
+**▸ ⚠️ LƯU Ý**
+
+- `hashCode()` có thể **âm**, mà `%` của số âm trong Java ra số âm. Phải bỏ bit dấu bằng `& 0x7fffffff` trước khi lấy dư.
+- `Math.abs(hashCode())` vẫn sai với `Integer.MIN_VALUE`, vì trị tuyệt đối của nó vẫn âm.

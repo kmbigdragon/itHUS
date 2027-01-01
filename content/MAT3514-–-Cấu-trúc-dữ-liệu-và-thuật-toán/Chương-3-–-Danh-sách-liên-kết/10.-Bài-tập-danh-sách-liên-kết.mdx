@@ -1,0 +1,185 @@
+---
+title: "10. Bài tập danh sách liên kết"
+author: "Trần Đăng Quang Minh"
+description: "Bài tập danh sách liên kết có lời giải Java: xóa trùng, xoay, trộn xen kẽ, đổi chỗ nút thứ k, cộng đa thức và nhân hai số lớn."
+---
+
+**▸ GỢI Ý TỪNG BÀI**
+
+**Bài 1. Xóa phần tử trùng** trong danh sách không giảm. Các phần tử trùng đứng cạnh nhau: nếu `cur.next.data == cur.data` thì bỏ `cur.next`, ngược lại mới tiến. $O(n)$.
+
+**Bài 2. Xóa nút giữa.** Dùng `slow`, `fast`, giữ thêm nút trước `slow`.
+
+**Bài 3. Xóa nút thứ n từ cuối.** Dùng nút giả, cho `fast` đi trước $n + 1$ bước, khi đó `slow` dừng ngay **trước** nút cần xóa.
+
+**Bài 4. Dịch phải k bước.** $(1, 2, 3, 4, 5)$ với $k = 2$ thành $(4, 5, 1, 2, 3)$. Nối đuôi vào đầu thành vòng, rồi cắt ở nút thứ $n - (k \bmod n)$.
+
+**Bài 5. Trộn xen kẽ.** $(1, 2, 3)$ và $(9, 8, 7, 6)$ thành $(1, 9, 2, 8, 3, 7, 6)$.
+
+**Bài 6. Đổi giá trị nút thứ k từ đầu với nút thứ k từ cuối.** Nút thứ $k$ từ cuối là nút thứ $n - k + 1$ từ đầu.
+
+**Bài 7. Cộng hai đa thức.** Mỗi nút giữ hệ số và số mũ, xếp theo số mũ giảm dần. Giống trộn hai danh sách, số mũ bằng nhau thì cộng hệ số, tổng bằng 0 thì bỏ.
+
+**Bài 8. Nhân hai số** lưu bằng danh sách các chữ số, chữ số hàng cao đứng trước. Duyệt một lượt để đổi sang số, cứ gặp chữ số $c$ thì `value = value * 10 + c`, rồi nhân. Số dài thì lấy dư theo $10^9 + 7$ ở mỗi bước.
+
+**▸ LỜI GIẢI**
+
+```java title="ListExercises.java"
+public class ListExercises {
+    static class Node {
+        int data;
+        Node next;
+        Node(int data, Node next) { this.data = data; this.next = next; }
+    }
+
+    static Node removeDuplicates(Node head) {                   // bài 1
+        for (Node c = head; c != null && c.next != null; )
+            if (c.next.data == c.data) c.next = c.next.next;
+            else c = c.next;
+        return head;
+    }
+
+    static Node removeMiddle(Node head) {                       // bài 2
+        Node dummy = new Node(0, head), prev = dummy, fast = head;
+        while (fast != null && fast.next != null) {
+            prev = prev.next;
+            fast = fast.next.next;
+        }
+        if (prev.next != null) prev.next = prev.next.next;
+        return dummy.next;
+    }
+
+    static Node removeNthFromEnd(Node head, int n) {            // bài 3
+        Node dummy = new Node(0, head), slow = dummy, fast = dummy;
+        for (int i = 0; i <= n; i++) fast = fast.next;
+        while (fast != null) { slow = slow.next; fast = fast.next; }
+        slow.next = slow.next.next;
+        return dummy.next;
+    }
+
+    static Node rotateRight(Node head, int k) {                 // bài 4
+        if (head == null) return null;
+        int n = 1;
+        Node tail = head;
+        while (tail.next != null) { tail = tail.next; n++; }
+        tail.next = head;                                       // nối thành vòng
+        for (int i = 0; i < n - k % n; i++) tail = tail.next;
+        head = tail.next;
+        tail.next = null;                                       // cắt vòng
+        return head;
+    }
+
+    static Node interleave(Node a, Node b) {                    // bài 5
+        if (a == null) return b;
+        Node head = a;
+        while (a != null && b != null) {
+            Node an = a.next, bn = b.next;
+            a.next = b;
+            if (an != null) b.next = an;
+            a = an;
+            b = bn;
+        }
+        return head;
+    }
+
+    static Node swapKth(Node head, int k) {                     // bài 6
+        Node first = head;
+        for (int i = 1; i < k; i++) first = first.next;
+        Node slow = head;
+        for (Node fast = first; fast.next != null; fast = fast.next) slow = slow.next;
+        int t = first.data;
+        first.data = slow.data;
+        slow.data = t;
+        return head;
+    }
+
+    static long multiply(Node a, Node b) {                      // bài 8
+        final long M = 1_000_000_007;
+        long x = 0, y = 0;
+        for (; a != null; a = a.next) x = (x * 10 + a.data) % M;
+        for (; b != null; b = b.next) y = (y * 10 + b.data) % M;
+        return x * y % M;
+    }
+
+    static Node of(int... a) {
+        Node h = null;
+        for (int i = a.length - 1; i >= 0; i--) h = new Node(a[i], h);
+        return h;
+    }
+
+    static void print(String name, Node h) {
+        System.out.printf("%-22s", name);
+        for (; h != null; h = h.next) System.out.print(h.data + " ");
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        print("1. bỏ trùng", removeDuplicates(of(1, 1, 2, 3, 3, 3, 5)));
+        print("2. xóa nút giữa", removeMiddle(of(1, 2, 3, 4, 5)));
+        print("3. xóa thứ 2 từ cuối", removeNthFromEnd(of(1, 2, 3, 4, 5), 2));
+        print("4. dịch phải 2", rotateRight(of(1, 2, 3, 4, 5), 2));
+        print("5. xen kẽ", interleave(of(1, 2, 3), of(9, 8, 7, 6)));
+        print("6. đổi nút thứ 2", swapKth(of(1, 2, 3, 4, 5), 2));
+        System.out.println("8. 123 x 45 =         " + multiply(of(1, 2, 3), of(4, 5)));
+    }
+}
+```
+```output
+1. bỏ trùng           1 2 3 5
+2. xóa nút giữa       1 2 4 5
+3. xóa thứ 2 từ cuối  1 2 3 5
+4. dịch phải 2        4 5 1 2 3
+5. xen kẽ             1 9 2 8 3 7 6
+6. đổi nút thứ 2      1 4 3 2 5
+8. 123 x 45 =         5535
+```
+
+**Bài 7** tách riêng vì nút có hai trường:
+
+```java title="Polynomial.java"
+public class Polynomial {
+    record Term(int coef, int exp, Term next) {}
+
+    static Term add(Term a, Term b) {
+        if (a == null) return b;
+        if (b == null) return a;
+        if (a.exp() > b.exp()) return new Term(a.coef(), a.exp(), add(a.next(), b));
+        if (a.exp() < b.exp()) return new Term(b.coef(), b.exp(), add(a, b.next()));
+        Term rest = add(a.next(), b.next());
+        int c = a.coef() + b.coef();
+        return c == 0 ? rest : new Term(c, a.exp(), rest);
+    }
+
+    static Term of(int... ce) {                 // hệ số, số mũ, hệ số, số mũ, ...
+        Term t = null;
+        for (int i = ce.length - 2; i >= 0; i -= 2) t = new Term(ce[i], ce[i + 1], t);
+        return t;
+    }
+
+    static String show(Term t) {
+        StringBuilder sb = new StringBuilder();
+        for (; t != null; t = t.next()) {
+            sb.append(t.coef() < 0 ? " - " : sb.isEmpty() ? "" : " + ").append(Math.abs(t.coef()));
+            if (t.exp() > 0) sb.append("x^").append(t.exp());
+        }
+        return sb.isEmpty() ? "0" : sb.toString().trim();
+    }
+
+    public static void main(String[] args) {
+        Term p = of(5, 4, 3, 2, -2, 1, 7, 0), q = of(-5, 4, 4, 3, 2, 1, 1, 0);
+        System.out.println("p     = " + show(p));
+        System.out.println("q     = " + show(q));
+        System.out.println("p + q = " + show(add(p, q)));
+    }
+}
+```
+```output
+p     = 5x^4 + 3x^2 - 2x^1 + 7
+q     = - 5x^4 + 4x^3 + 2x^1 + 1
+p + q = 4x^3 + 3x^2 + 8
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Với mỗi bài, thử ít nhất ba dữ liệu: danh sách rỗng, một nút, và trường hợp phải sửa `head`.
+- Dịch phải phải lấy $k \bmod n$ trước. $k$ có thể lớn hơn độ dài rất nhiều.

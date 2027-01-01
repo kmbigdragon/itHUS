@@ -1,0 +1,144 @@
+---
+title: "1. Mạng và luồng"
+author: "Trần Đăng Quang Minh"
+description: "Mạng vận tải, khả năng thông qua, luồng, ràng buộc và bảo toàn luồng, giá trị luồng, cách kiểm tra một luồng hợp lệ bằng Java."
+---
+
+**▸ BÀI TOÁN**
+
+Bơm nước từ nguồn $s$ tới đích $t$ qua một hệ thống ống. Mỗi ống có lưu lượng tối đa. Bơm được nhiều nhất bao nhiêu?
+
+Cùng một mô hình: lượng xe qua mạng đường, dữ liệu qua mạng máy tính, hàng hóa qua các kho, ghép cặp người với việc.
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Mạng">
+
+Mạng là đồ thị có hướng $G = (V, E)$ với:
+- đỉnh **phát** $s$ và đỉnh **thu** $t$,
+- mỗi cung $(u, v)$ có **khả năng thông qua** $c(u, v) \ge 0$. Không có cung thì $c(u, v) = 0$.
+
+</Formula>
+
+<Formula title="Luồng">
+
+Luồng $f$ gán cho mỗi cung một số thỏa:
+1. **Giới hạn:** $0 \le f(u, v) \le c(u, v)$.
+2. **Bảo toàn:** ở mọi đỉnh $v$ khác $s$ và $t$, tổng vào bằng tổng ra:
+$$
+\sum_{u} f(u, v) = \sum_{w} f(v, w)
+$$
+
+**Giá trị** của luồng là lượng ròng ra khỏi $s$:
+$$
+\lvert f \rvert = \sum_{v} f(s, v) - \sum_{v} f(v, s)
+$$
+
+</Formula>
+
+**Bài toán luồng cực đại:** tìm luồng có giá trị lớn nhất.
+
+**▸ VÍ DỤ**
+
+![Luồng giá trị 8 trên mạng 6 đỉnh](/content/MAT3514/C9/luong.svg)
+
+Kiểm tra từng đỉnh trong:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đỉnh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Vào</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ra</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">v</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1 + 1 = 2</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">u</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1 + 2 = 3</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">w</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3 + 1 + 1 = 5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3 + 2 = 5</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">z</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2 + 2 = 4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Giá trị: ra khỏi $s$ là $2 + 3 + 3 = 8$, vào $t$ là $1 + 3 + 4 = 8$. Hai số này luôn bằng nhau.
+
+Cung có $f = c$ gọi là **bão hòa**. Ở đây có $s \to w$, $v \to w$, $u \to w$, $u \to z$.
+
+**▸ CODE KIỂM TRA LUỒNG**
+
+```java title="FlowCheck.java"
+public class FlowCheck {
+    // Trả về giá trị luồng, hoặc báo lỗi nếu không hợp lệ
+    static int value(int[][] c, int[][] f, int s, int t) {
+        int n = c.length;
+        for (int u = 0; u < n; u++)
+            for (int v = 0; v < n; v++)
+                if (f[u][v] < 0 || f[u][v] > c[u][v])
+                    throw new IllegalArgumentException("vượt giới hạn ở cung " + u + " -> " + v);
+        for (int v = 0; v < n; v++) {
+            if (v == s || v == t) continue;
+            if (net(f, v) != 0) throw new IllegalArgumentException("không bảo toàn ở đỉnh " + v);
+        }
+        return net(f, s);
+    }
+
+    static int net(int[][] f, int v) {          // tổng ra trừ tổng vào
+        int sum = 0;
+        for (int u = 0; u < f.length; u++) sum += f[v][u] - f[u][v];
+        return sum;
+    }
+
+    static int[][] matrix(int n, int[][] edges, int col) {
+        int[][] a = new int[n][n];
+        for (int[] e : edges) a[e[0]][e[1]] = e[col];
+        return a;
+    }
+
+    public static void main(String[] args) {
+        // s = 0, v = 1, u = 2, w = 3, z = 4, t = 5; mỗi dòng: từ, tới, c, f
+        int[][] e = {{0, 1, 6, 2}, {0, 3, 3, 3}, {0, 2, 5, 3}, {1, 3, 1, 1}, {1, 5, 3, 1},
+                     {2, 3, 1, 1}, {2, 4, 2, 2}, {3, 5, 7, 3}, {3, 4, 9, 2}, {4, 5, 5, 4}};
+        int[][] c = matrix(6, e, 2), f = matrix(6, e, 3);
+        System.out.println("giá trị luồng: " + value(c, f, 0, 5));
+        f[4][5] = 3;                            // z nhận 4 mà chỉ đưa ra 3
+        try {
+            value(c, f, 0, 5);
+        } catch (IllegalArgumentException ex) {
+            System.out.println(ex.getMessage());
+        }
+    }
+}
+```
+```output
+giá trị luồng: 8
+không bảo toàn ở đỉnh 4
+```
+
+**▸ ĐƯA VỀ DẠNG CHUẨN**
+
+- **Nhiều nguồn, nhiều đích:** thêm siêu nguồn nối tới mọi nguồn và siêu đích, khả năng thông qua $\infty$.
+- **Đỉnh có giới hạn** $c_v$: tách $v$ thành $v_{\text{vào}} \to v_{\text{ra}}$ với khả năng $c_v$.
+- **Cạnh vô hướng:** thay bằng hai cung ngược chiều, mỗi cung cùng khả năng.
+
+**▸ ⚠️ LƯU Ý**
+
+- Bảo toàn **không** áp dụng cho $s$ và $t$.
+- Giá trị luồng không phải tổng $f$ trên mọi cung.

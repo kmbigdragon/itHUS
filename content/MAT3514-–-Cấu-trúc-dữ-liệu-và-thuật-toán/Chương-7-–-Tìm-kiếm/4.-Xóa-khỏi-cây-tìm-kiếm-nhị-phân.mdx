@@ -1,0 +1,116 @@
+---
+title: "4. Xóa khỏi cây tìm kiếm nhị phân"
+author: "Trần Đăng Quang Minh"
+description: "Xóa nút khỏi cây tìm kiếm nhị phân với ba trường hợp lá, một con, hai con thay bằng nút kế sau, ảnh động từng bước và code Java."
+---
+
+**▸ BA TRƯỜNG HỢP**
+
+Tìm nút cần xóa, rồi xem nó có mấy con:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số con</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách làm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0 (lá)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bỏ nút đi</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nối thẳng con đó lên cha</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chép khóa **kế sau** vào nút, rồi xóa nút kế sau ở cây con phải</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+![Xóa 20 (lá), 30 (một con), 50 (hai con)](/content/MAT3514/C7/xoa-bst.gif)
+
+**▸ VÌ SAO DÙNG NÚT KẾ SAU?**
+
+Nút kế sau là nút **nhỏ nhất của cây con phải**. Khóa của nó lớn hơn mọi khóa bên trái và nhỏ hơn mọi khóa còn lại bên phải, nên thay vào là cây vẫn đúng.
+
+Nó không có con trái (nếu có thì con trái còn nhỏ hơn). Vì vậy xóa nó luôn rơi vào trường hợp 0 hoặc 1 con.
+
+Dùng nút **kế trước** (lớn nhất cây con trái) cũng đúng. Cây nhận được khác nhau, làm bài phải theo cách đề yêu cầu.
+
+**▸ CODE**
+
+```java title="BSTDelete.java"
+public class BSTDelete {
+    static class Node {
+        int key;
+        Node left, right;
+        Node(int key) { this.key = key; }
+    }
+
+    static Node insert(Node v, int x) {
+        if (v == null) return new Node(x);
+        if (x < v.key) v.left = insert(v.left, x);
+        else if (x > v.key) v.right = insert(v.right, x);
+        return v;
+    }
+
+    static Node delete(Node v, int x) {
+        if (v == null) return null;                     // không có x
+        if (x < v.key) v.left = delete(v.left, x);
+        else if (x > v.key) v.right = delete(v.right, x);
+        else {
+            if (v.left == null) return v.right;         // lá, hoặc chỉ có con phải
+            if (v.right == null) return v.left;         // chỉ có con trái
+            Node s = v.right;
+            while (s.left != null) s = s.left;          // nút kế sau
+            v.key = s.key;
+            v.right = delete(v.right, s.key);
+        }
+        return v;
+    }
+
+    static String show(Node v) {                        // gốc(trái,phải)
+        if (v == null) return "-";
+        if (v.left == null && v.right == null) return "" + v.key;
+        return v.key + "(" + show(v.left) + "," + show(v.right) + ")";
+    }
+
+    public static void main(String[] args) {
+        Node t = null;
+        for (int x : new int[]{50, 30, 70, 20, 40, 60, 80, 35, 45, 65}) t = insert(t, x);
+        System.out.println("ban đầu: " + show(t));
+        for (int x : new int[]{20, 30, 50, 99}) {
+            t = delete(t, x);
+            System.out.println("xóa " + x + ":  " + show(t));
+        }
+    }
+}
+```
+```output
+ban đầu: 50(30(20,40(35,45)),70(60(-,65),80))
+xóa 20:  50(30(-,40(35,45)),70(60(-,65),80))
+xóa 30:  50(40(35,45),70(60(-,65),80))
+xóa 50:  60(40(35,45),70(65,80))
+xóa 99:  60(40(35,45),70(65,80))
+```
+
+Chi phí $O(h)$: đi xuống tìm nút, rồi đi tiếp xuống tìm nút kế sau.
+
+**▸ BÀI TẬP**
+
+**Bài 1.** Xóa $a$ rồi $b$ có giống xóa $b$ rồi $a$ không? **Không**. Lấy cây `2(1,4(3,-))`:
+- Xóa 1 rồi 2: còn `2(-,4(3,-))`, xóa 2 chỉ có một con nên còn `4(3,-)`.
+- Xóa 2 rồi 1: thay 2 bằng 3 được `3(1,4)`, xóa 1 còn `3(-,4)`.
+
+**Bài 2.** Xóa mọi khóa lớn hơn $k$: ở nút có khóa lớn hơn $k$ thì cả cây con phải cũng bị xóa, trả về kết quả của cây con trái. Khóa nhỏ hơn hoặc bằng $k$ thì giữ nút, xử lý tiếp cây con phải. Chi phí $O(h)$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Trường hợp hai con, sau khi chép khóa phải xóa nút kế sau **trong cây con phải**, không phải từ gốc.
+- Nút kế sau có thể chính là con phải của nút bị xóa. Code đệ quy ở trên xử lý đúng trường hợp này.

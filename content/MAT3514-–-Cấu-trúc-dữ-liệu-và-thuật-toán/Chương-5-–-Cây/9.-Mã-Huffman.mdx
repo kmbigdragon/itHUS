@@ -1,0 +1,170 @@
+---
+title: "9. Mã Huffman"
+author: "Trần Đăng Quang Minh"
+description: "Mã Huffman nén dữ liệu, dựng cây từ hai nút tần số nhỏ nhất, mã phi tiền tố, ảnh động từng bước, mã hóa và giải mã bằng Java."
+---
+
+**▸ BÀI TOÁN**
+
+Mã hóa văn bản bằng các bit sao cho tổng số bit ít nhất. Ký tự xuất hiện **nhiều** thì dùng mã **ngắn**.
+
+**Mã phi tiền tố:** không mã nào là phần đầu của mã khác. Nhờ vậy đọc từ trái sang phải là tách được ngay, không cần dấu ngăn cách.
+
+Mỗi mã phi tiền tố ứng với một cây nhị phân: ký tự ở **lá**, đi sang trái ghi 0, sang phải ghi 1.
+
+**▸ THUẬT TOÁN**
+
+- **Bước 1:** Mỗi ký tự là một cây một nút, trọng số bằng số lần xuất hiện.
+- **Bước 2:** Lấy hai cây có trọng số **nhỏ nhất**, ghép thành cây mới có trọng số bằng tổng.
+- **Bước 3:** Lặp lại tới khi còn một cây.
+
+![Dựng cây Huffman cho DHKHTN](/content/MAT3514/C5/huffman.gif)
+
+Với chuỗi `DHKHTN`: H xuất hiện 2 lần, D, K, T, N mỗi ký tự 1 lần.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ký tự</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số lần</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mã</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số bit</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">H</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">00</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">D</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">010</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">K</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">011</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">T</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">N</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">11</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Tổng 14 bit. Dùng mã dài cố định cho 5 ký tự cần 3 bit mỗi ký tự, tức 18 bit.
+
+<Formula title="Độ dài bản mã">
+
+$$
+L = \sum_c f(c) \cdot d(c)
+$$
+
+với $f(c)$ là số lần xuất hiện, $d(c)$ là độ sâu của lá $c$. $L$ cũng bằng **tổng trọng số các nút trong**: $2 + 2 + 4 + 6 = 14$.
+
+</Formula>
+
+**▸ VÌ SAO TỐI ƯU?**
+
+- Trong cây tối ưu, mọi nút trong đều có 2 con. Nếu có nút chỉ có 1 con thì bỏ nó đi được mã ngắn hơn.
+- Hai ký tự ít gặp nhất có thể đặt ở hai lá anh em sâu nhất. Nếu chúng đang ở chỗ nông hơn, đổi chỗ với lá sâu nhất không làm $L$ tăng.
+- Ghép hai ký tự đó thành một, bài toán còn $n - 1$ ký tự. Lặp lại lập luận này (quy nạp) ta được thuật toán Huffman.
+
+**▸ CODE**
+
+Lấy hai cây nhỏ nhất bằng [hàng đợi ưu tiên](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-6-hang-doi-uu-tien/5-priorityqueue-trong-java-va-bai-tap). Chi phí $O(n + k \log k)$ với $n$ là độ dài văn bản, $k$ là số ký tự khác nhau.
+
+```java title="Huffman.java"
+import java.util.Map;
+import java.util.PriorityQueue;
+import java.util.TreeMap;
+
+public class Huffman {
+    record Node(char c, int freq, Node left, Node right) implements Comparable<Node> {
+        boolean isLeaf() { return left == null; }
+
+        public int compareTo(Node o) { return Integer.compare(freq, o.freq); }
+    }
+
+    static Node build(String text) {
+        Map<Character, Integer> freq = new TreeMap<>();
+        for (char c : text.toCharArray()) freq.merge(c, 1, Integer::sum);
+        PriorityQueue<Node> pq = new PriorityQueue<>();
+        freq.forEach((c, f) -> pq.add(new Node(c, f, null, null)));
+        while (pq.size() > 1) {
+            Node a = pq.poll(), b = pq.poll();
+            pq.add(new Node('\0', a.freq() + b.freq(), a, b));
+        }
+        return pq.poll();
+    }
+
+    static void codes(Node v, String prefix, Map<Character, String> out) {
+        if (v.isLeaf()) { out.put(v.c(), prefix.isEmpty() ? "0" : prefix); return; }
+        codes(v.left(), prefix + "0", out);
+        codes(v.right(), prefix + "1", out);
+    }
+
+    static String encode(String text, Map<Character, String> code) {
+        StringBuilder sb = new StringBuilder();
+        for (char c : text.toCharArray()) sb.append(code.get(c));
+        return sb.toString();
+    }
+
+    static String decode(String bits, Node root) {
+        if (root.isLeaf()) return String.valueOf(root.c()).repeat(bits.length());
+        StringBuilder sb = new StringBuilder();
+        Node v = root;
+        for (char b : bits.toCharArray()) {
+            v = b == '0' ? v.left() : v.right();
+            if (v.isLeaf()) { sb.append(v.c()); v = root; }     // tới lá thì quay về gốc
+        }
+        return sb.toString();
+    }
+
+    public static void main(String[] args) {
+        for (String s : new String[]{"DHKHTN", "abracadabra", "aaaa"}) {
+            Node root = build(s);
+            Map<Character, String> code = new TreeMap<>();
+            codes(root, "", code);
+            String bits = encode(s, code);
+            System.out.println(s + " " + code);
+            System.out.println("  " + bits + " (" + bits.length() + " bit, thay cho " + 8 * s.length() + ")");
+            System.out.println("  giải mã: " + decode(bits, root));
+        }
+    }
+}
+```
+```output
+DHKHTN {D=100, H=0, K=111, N=110, T=101}
+  10001110101110 (14 bit, thay cho 48)
+  giải mã: DHKHTN
+abracadabra {a=0, b=10, c=1110, d=1111, r=110}
+  01011001110011110101100 (23 bit, thay cho 88)
+  giải mã: abracadabra
+aaaa {a=0}
+  0000 (4 bit, thay cho 32)
+  giải mã: aaaa
+```
+
+Mã của từng ký tự có thể khác hình trên khi có nhiều trọng số bằng nhau, nhưng **tổng số bit luôn như nhau**.
+
+**▸ ⚠️ LƯU Ý**
+
+- Bằng nhau thì ghép cặp nào cũng được. Bài thi thường nhận mọi cây có cùng tổng số bit.
+- Văn bản chỉ có một loại ký tự là trường hợp riêng: gốc là lá, mã rỗng. Phải cho nó mã `0`.
+- Muốn giải mã được phải gửi kèm bảng mã hoặc cây.

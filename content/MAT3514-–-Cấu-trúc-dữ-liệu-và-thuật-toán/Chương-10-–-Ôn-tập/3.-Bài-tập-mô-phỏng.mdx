@@ -1,0 +1,619 @@
+---
+title: "3. Bài tập mô phỏng"
+author: "Trần Đăng Quang Minh"
+description: "Bài tập chạy tay thuật toán có đáp án từng bước: sắp xếp, đống, cây tìm kiếm, AVL, đỏ đen, bảng băm, Huffman, BFS, DFS, Prim, Dijkstra, luồng."
+---
+
+Tự làm ra giấy trước rồi mới xem đáp án.
+
+**▸ BÀI 1. SẮP XẾP**
+
+Sắp `38 27 43 3 9 82 10` tăng dần, viết mảng sau mỗi bước.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chèn</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chọn</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nổi bọt</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">27 38 43 3 9 82 10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3 27 43 38 9 82 10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">27 38 3 9 43 10 82</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">27 38 43 3 9 82 10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3 9 43 38 27 82 10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">27 3 9 38 10 43 82</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3 27 38 43 9 82 10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3 9 10 38 27 82 43</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3 9 27 10 38 43 82</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3 9 27 38 43 82 10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3 9 10 27 38 82 43</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3 9 10 27 38 43 82</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3 9 27 38 43 82 10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3 9 10 27 38 82 43</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không đổi chỗ, dừng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3 9 10 27 38 43 82</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3 9 10 27 38 43 82</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Sắp xếp nhanh, chốt là phần tử cuối (Lomuto):
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đoạn</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chốt</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mảng sau phân hoạch</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0 tới 6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3 9 **10** 38 27 82 43</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">0 tới 1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3 **9** 10 38 27 82 43</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3 tới 6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">43</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3 9 10 38 27 **43** 82</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3 tới 4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">27</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3 9 10 **27** 38 43 82</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BÀI 2. ĐỐNG**
+
+Chèn lần lượt 12, 5, 20, 8, 25, 15, 30 vào đống cực đại rỗng, rồi lấy ra hai lần.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thao tác</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mảng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số lần đổi chỗ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">chèn 12</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">12</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">chèn 5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">12 5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">chèn 20</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">20 5 12</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">chèn 8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">20 8 12 5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">chèn 25</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">25 20 12 5 8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">chèn 15</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">25 20 15 5 8 12</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">chèn 30</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">30 20 25 5 8 12 15</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">lấy ra 30</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">25 20 15 5 8 12</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">lấy ra 25</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">20 12 15 5 8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Tạo đống trực tiếp từ mảng `12 5 20 8 25 15 30` thì ra `30 25 20 8 5 15 12`. Khác với chèn lần lượt nhưng cả hai đều đúng.
+
+**▸ BÀI 3. CÂY TÌM KIẾM NHỊ PHÂN**
+
+Chèn 45, 25, 65, 15, 35, 55, 75, 30, 40. Viết ba cách duyệt, rồi xóa 15, 25, 45 (thay bằng nút kế sau).
+
+Cây: `45(25(15,35(30,40)),65(55,75))`
+
+- Trước: 45 25 15 35 30 40 65 55 75
+- Giữa: 15 25 30 35 40 45 55 65 75
+- Sau: 15 30 40 35 25 55 75 65 45
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Xóa</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trường hợp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cây còn lại</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">15</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lá</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">45(25(-,35(30,40)),65(55,75))</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">25</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chỉ có con phải</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">45(35(30,40),65(55,75))</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">45</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hai con, kế sau là 55</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">55(35(30,40),65(-,75))</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BÀI 4. CÂY AVL**
+
+Chèn 10, 20, 30, 25, 28, 27, 5 rồi xóa 5, xóa 10.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thao tác</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phép quay</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cây</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">10, 20</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10(-,20)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">30</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">RR tại 10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">20(10,30)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">25</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">20(10,30(25,-))</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">28</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">LR tại 30</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">20(10,28(25,30))</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">27</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">RL tại 20</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">25(20(10,-),28(27,30))</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">LL tại 20</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">25(10(5,20),28(27,30))</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">xóa 5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">25(10(-,20),28(27,30))</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">xóa 10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">25(20,28(27,30))</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BÀI 5. CÂY ĐỎ ĐEN**
+
+Cùng dãy thao tác như bài 4. Dấu `*` là nút đỏ.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thao tác</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Việc làm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cây</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gốc, tô đen</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">20</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cha đen</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10(-,20*)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">30</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chú rỗng, RR: quay trái tại 10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">20(10*,30*)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">25</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chú đỏ: đổi màu, gốc tô lại đen</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">20(10,30(25*,-))</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">28</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chú rỗng, LR: quay trái tại 25, quay phải tại 30</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">20(10,28(25*,30*))</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">27</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chú đỏ: đổi màu, cha của 28 đen nên dừng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">20(10,28*(25(-,27*),30))</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cha đen</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">20(10(5*,-),28*(25(-,27*),30))</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">xóa 5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lá đỏ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">20(10,28*(25(-,27*),30))</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">xóa 10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lá đen, anh em 28 đỏ: trường hợp 1, quay trái tại 20. Anh em mới 25 có con xa 27 đỏ: trường hợp 4, quay trái tại 20</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">28(25*(20,27),30)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BÀI 6. BẢNG BĂM**
+
+Chèn 23, 45, 13, 27, 34, 16, 24 vào bảng $m = 11$, $h(k) = k \bmod 11$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khóa</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$h(k)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dò tuyến tính</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dò bậc hai</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Băm kép, $h_2 = 7 - k \bmod 7$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">23</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">45</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1, 2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1, 2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1, 5</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">13</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2, 3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2, 3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">27</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5, 6</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">34</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1, 2, 3, 4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1, 2, 5, 10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1, 2, 3</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">16</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5, 6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5, 6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5, 10</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">24</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2, 3, 4, 5, 6, 7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2, 3, 6, 0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2, 6, 10, 3, 7</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Tổng số lần thử</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">18</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">16</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">16</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BÀI 7. HUFFMAN**
+
+Mã hóa `mississippi`: i 4, s 4, p 2, m 1.
+
+Ghép m và p được 3, ghép với i được 7, ghép với s được 11. Độ sâu: s 1, i 2, m 3, p 3. Tổng $4 \cdot 1 + 4 \cdot 2 + 1 \cdot 3 + 2 \cdot 3 = 21$ bit, so với 22 bit khi dùng mã 2 bit cố định.
+
+**▸ BÀI 8. BIỂU THỨC**
+
+Đổi `(a + b) × c − d ÷ e` sang hậu tố.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đọc</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ngăn xếp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết quả</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`(`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">a</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">(</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">a</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">+</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">( +</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">a</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">b</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">( +</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">a b</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">a b +</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">×</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">×</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">a b +</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">c</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">×</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">a b + c</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">−</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">a b + c ×</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">d</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">−</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">a b + c × d</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">÷</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">− ÷</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">a b + c × d</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">e</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">− ÷</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">a b + c × d e</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">hết</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">a b + c × d e ÷ −</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BÀI 9. DUYỆT ĐỒ THỊ**
+
+Đồ thị vô hướng có các cạnh AB, AC, BD, CD, CE, DF, EF, FG. Duyệt từ A, đỉnh kề xét theo bảng chữ cái.
+
+- BFS: A B C D E F G. Khoảng cách: 0 1 1 2 2 3 4.
+- DFS: A B D C E F G.
+
+**▸ BÀI 10. ĐƯỜNG NGẮN NHẤT VÀ CÂY BAO TRÙM**
+
+Đồ thị vô hướng: AB 4, AC 2, BC 1, BD 5, CD 8, CE 10, DE 2, DF 6, EF 3.
+
+Dijkstra từ A:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chốt</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">A</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">B</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">C</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">D</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">E</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">F</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">A</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**0**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">∞</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">∞</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">∞</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">C</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**2**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">12</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">∞</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">B</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**3**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">12</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">∞</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">D</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**8**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">14</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">E</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**10**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">13</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">F</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**13**</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Đường tới F: A → C → B → D → E → F, dài 13.
+
+Kruskal: nhận BC 1, AC 2, DE 2, EF 3, bỏ AB 4, nhận BD 5. Tổng **13**.
+
+Prim từ A: thêm C (AC 2), B (BC 1), D (BD 5), E (DE 2), F (EF 3). Tổng **13**.
+
+**▸ BÀI 11. LUỒNG CỰC ĐẠI**
+
+Mạng: s→a 10, s→b 8, a→b 2, a→c 6, b→d 9, c→t 8, d→c 3, d→t 7. Dùng Edmonds-Karp.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Vòng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đường tăng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lượng tăng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Giá trị</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">s a c t</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">s b d t</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">13</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">s b d c t</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">14</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">s a b d c t</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">15</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Lát cắt $S = \{s, a, b\}$: $a \to c$ 6, $b \to d$ 9, tổng 15. Vậy luồng cực đại là **15**.

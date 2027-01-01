@@ -1,0 +1,172 @@
+---
+title: "8. Comparable và Comparator"
+author: "Trần Đăng Quang Minh"
+description: "Sắp xếp đối tượng trong Java: interface Comparable, Comparator, viết thuật toán sắp xếp tổng quát và ví dụ bộ bài 52 quân."
+---
+
+**▸ VẤN ĐỀ**
+
+`int` so sánh được bằng `<`, còn đối tượng thì không. Muốn sắp đối tượng phải nói cho Java biết **so sánh thế nào**.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`Comparable<T>`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`Comparator<T>`</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phương thức</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`a.compareTo(b)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`c.compare(a, b)`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Viết ở đâu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trong chính lớp đó</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ở lớp riêng, hoặc biểu thức lambda</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ý nghĩa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thứ tự **tự nhiên**, chỉ có một</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thứ tự tùy ý, có bao nhiêu cũng được</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<Formula title="Quy ước giá trị trả về">
+
+- **Âm:** `a` đứng trước `b`.
+- **Bằng 0:** ngang nhau.
+- **Dương:** `a` đứng sau `b`.
+
+</Formula>
+
+**▸ THUẬT TOÁN SẮP XẾP TỔNG QUÁT**
+
+Chỉ đổi `int` thành `T` và `a[j] > x` thành `compareTo`:
+
+```java title="GenericSort.java"
+import java.util.Arrays;
+
+public class GenericSort {
+    static <T extends Comparable<T>> void insertionSort(T[] a) {
+        for (int i = 1; i < a.length; i++) {
+            T x = a[i];
+            int j = i - 1;
+            while (j >= 0 && a[j].compareTo(x) > 0) {
+                a[j + 1] = a[j];
+                j--;
+            }
+            a[j + 1] = x;
+        }
+    }
+
+    public static void main(String[] args) {
+        Integer[] n = {5, 2, 6, 1, 4, 3};
+        String[] s = {"heap", "stack", "array", "queue", "list"};
+        insertionSort(n);
+        insertionSort(s);
+        System.out.println(Arrays.toString(n));
+        System.out.println(Arrays.toString(s));
+    }
+}
+```
+```output
+[1, 2, 3, 4, 5, 6]
+[array, heap, list, queue, stack]
+```
+
+`T extends Comparable<T>` nghĩa là chỉ nhận kiểu nào **so sánh được với chính nó**.
+
+**▸ VÍ DỤ: BỘ BÀI 52 QUÂN**
+
+Quân bài có `rank` (2 tới 14, với 11 = J, 12 = Q, 13 = K, 14 = A) và `suit` (chất). Thứ tự tự nhiên: so `rank` trước, bằng nhau thì so `suit`.
+
+```java title="Card.java"
+public class Card implements Comparable<Card> {
+    enum Suit { SPADES, CLUBS, DIAMONDS, HEARTS }
+
+    final int rank;
+    final Suit suit;
+
+    Card(int rank, Suit suit) {
+        this.rank = rank;
+        this.suit = suit;
+    }
+
+    @Override
+    public int compareTo(Card other) {
+        if (rank != other.rank) return Integer.compare(rank, other.rank);
+        return suit.compareTo(other.suit);      // enum so theo thứ tự khai báo
+    }
+
+    @Override
+    public String toString() {
+        String r = rank <= 10 ? "" + rank : "JQKA".substring(rank - 11, rank - 10);
+        return r + "♠♣♦♥".charAt(suit.ordinal());
+    }
+}
+```
+
+```java title="DeckDemo.java"
+import java.util.*;
+
+public class DeckDemo {
+    static <T extends Comparable<T>> void insertionSort(T[] a) {
+        for (int i = 1; i < a.length; i++) {
+            T x = a[i];
+            int j = i - 1;
+            for (; j >= 0 && a[j].compareTo(x) > 0; j--) a[j + 1] = a[j];
+            a[j + 1] = x;
+        }
+    }
+
+    static void print(String title, Card[] d) {
+        System.out.println(title + " " + Arrays.toString(Arrays.copyOf(d, 10)) + " ...");
+    }
+
+    public static void main(String[] args) {
+        Card[] deck = new Card[52];
+        int n = 0;
+        for (Card.Suit s : Card.Suit.values())
+            for (int r = 2; r <= 14; r++) deck[n++] = new Card(r, s);
+        Collections.shuffle(Arrays.asList(deck), new Random(7));
+        print("Đã xáo:        ", deck);
+
+        insertionSort(deck);                            // dùng compareTo của Card
+        print("Theo số:       ", deck);
+
+        Comparator<Card> bySuit = (a, b) -> {
+            int c = a.suit.compareTo(b.suit);
+            return c != 0 ? c : Integer.compare(a.rank, b.rank);
+        };
+        Arrays.sort(deck, bySuit);                      // dùng Comparator
+        print("Theo chất:     ", deck);
+
+        Arrays.sort(deck, Comparator.comparing((Card c) -> c.rank).reversed()
+                .thenComparing(c -> c.suit));
+        print("Số giảm dần:   ", deck);
+    }
+}
+```
+```output
+Đã xáo:         [A♥, J♥, 10♦, 4♠, K♠, A♦, 3♠, 10♥, K♥, A♣] ...
+Theo số:        [2♠, 2♣, 2♦, 2♥, 3♠, 3♣, 3♦, 3♥, 4♠, 4♣] ...
+Theo chất:      [2♠, 3♠, 4♠, 5♠, 6♠, 7♠, 8♠, 9♠, 10♠, J♠] ...
+Số giảm dần:    [A♠, A♣, A♦, A♥, K♠, K♣, K♦, K♥, Q♠, Q♣] ...
+```
+
+**▸ THƯ VIỆN JAVA DÙNG GÌ**
+
+- `Arrays.sort(int[])`: một biến thể của sắp xếp nhanh với hai chốt. Không ổn định, nhưng với số nguyên thì không ai phân biệt được.
+- `Arrays.sort(T[])` và `Collections.sort`: TimSort, kết hợp trộn và chèn. **Ổn định**, $O(n \log n)$ trong trường hợp xấu nhất.
+
+**▸ ⚠️ LƯU Ý**
+
+- Đừng viết `return a.x - b.x`. Với số âm rất lớn phép trừ bị tràn và cho dấu sai. Dùng `Integer.compare(a.x, b.x)`.
+- `compareTo` nên khớp với `equals`: `compareTo` trả 0 khi và chỉ khi `equals` là `true`. Nếu không, `TreeSet` và `HashSet` sẽ cho kết quả khác nhau.
+- Không dùng được `Comparator` với `int[]`. Phải chuyển sang `Integer[]`.

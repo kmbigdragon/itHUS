@@ -1,0 +1,168 @@
+---
+title: "2. Hàng đợi ưu tiên"
+author: "Trần Đăng Quang Minh"
+description: "Hàng đợi ưu tiên lấy ra phần tử ưu tiên cao nhất, cài bằng mảng không sắp, mảng có sắp và đống nhị phân, so sánh chi phí từng cách."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+**Hàng đợi ưu tiên** (priority queue) là hàng đợi mà mỗi lần lấy ra là phần tử có **độ ưu tiên cao nhất**, không phải phần tử vào trước.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phép toán</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ý nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`insert(x)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thêm `x`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`max()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xem phần tử lớn nhất</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`deleteMax()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lấy phần tử lớn nhất ra</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`isEmpty()`, `size()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">rỗng không, có bao nhiêu phần tử</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Có hai loại: **max** (lấy lớn nhất) và **min** (lấy nhỏ nhất). Đổi dấu phép so sánh là từ loại này sang loại kia.
+
+Ví dụ: phòng cấp cứu, lịch chạy tiến trình, [Dijkstra](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-8-do-thi/8-thuat-toan-dijkstra), [Prim](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-8-do-thi/6-thuat-toan-prim), [Huffman](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-5-cay/9-ma-huffman), tìm $k$ phần tử lớn nhất.
+
+**▸ BA CÁCH CÀI**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách cài</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`insert`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`deleteMax`</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">`max`</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mảng không sắp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Mảng sắp tăng dần</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đống nhị phân</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(\log n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(\log n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+- **Không sắp:** thêm vào cuối. Lấy ra phải tìm lớn nhất rồi đổi nó với phần tử cuối.
+- **Có sắp:** thêm phải dời các phần tử như [sắp xếp chèn](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-2-sap-xep/4-sap-xep-chen). Lớn nhất luôn ở cuối nên lấy ra rất nhanh.
+- **Đống:** cả hai đều nhanh. Bài [Đống nhị phân](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-6-hang-doi-uu-tien/3-dong-nhi-phan) nói chi tiết.
+
+Làm $n$ lần thêm và $n$ lần lấy: hai cách đầu tốn $O(n^2)$, đống tốn $O(n \log n)$.
+
+**▸ CODE**
+
+```java title="PriorityQueues.java"
+interface MaxPQ<T extends Comparable<T>> {
+    void insert(T x);
+    T deleteMax();
+    boolean isEmpty();
+}
+
+class UnorderedPQ<T extends Comparable<T>> implements MaxPQ<T> {
+    private final T[] a;
+    private int n = 0;
+
+    @SuppressWarnings("unchecked")
+    UnorderedPQ(int capacity) { a = (T[]) new Comparable[capacity]; }
+
+    public void insert(T x) { a[n++] = x; }
+
+    public T deleteMax() {
+        int m = 0;
+        for (int i = 1; i < n; i++) if (a[i].compareTo(a[m]) > 0) m = i;
+        T x = a[m];
+        a[m] = a[--n];              // phần tử cuối lấp vào chỗ trống
+        a[n] = null;
+        return x;
+    }
+
+    public boolean isEmpty() { return n == 0; }
+}
+
+class OrderedPQ<T extends Comparable<T>> implements MaxPQ<T> {
+    private final T[] a;
+    private int n = 0;
+
+    @SuppressWarnings("unchecked")
+    OrderedPQ(int capacity) { a = (T[]) new Comparable[capacity]; }
+
+    public void insert(T x) {
+        int i = n++;
+        for (; i > 0 && a[i - 1].compareTo(x) > 0; i--) a[i] = a[i - 1];
+        a[i] = x;
+    }
+
+    public T deleteMax() {
+        T x = a[--n];
+        a[n] = null;
+        return x;
+    }
+
+    public boolean isEmpty() { return n == 0; }
+}
+
+public class PriorityQueues {
+    static void test(String name, MaxPQ<Integer> pq) {
+        System.out.print(name + ": ");
+        for (int x : new int[]{30, 10, 50}) pq.insert(x);
+        System.out.print(pq.deleteMax() + " ");
+        for (int x : new int[]{20, 40}) pq.insert(x);
+        while (!pq.isEmpty()) System.out.print(pq.deleteMax() + " ");
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        test("không sắp", new UnorderedPQ<>(10));
+        test("có sắp   ", new OrderedPQ<>(10));
+    }
+}
+```
+```output
+không sắp: 50 40 30 20 10
+có sắp   : 50 40 30 20 10
+```
+
+**▸ SẮP XẾP BẰNG HÀNG ĐỢI ƯU TIÊN**
+
+Cho hết phần tử vào rồi lấy ra lần lượt là được dãy đã sắp:
+- mảng không sắp: chính là **sắp xếp chọn**,
+- mảng có sắp: chính là **sắp xếp chèn**,
+- đống: là [**sắp xếp vun đống**](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-6-hang-doi-uu-tien/4-sap-xep-vun-dong).
+
+**▸ ⚠️ LƯU Ý**
+
+- Các phần tử bằng nhau được lấy ra theo thứ tự nào là không xác định. Cần vào trước ra trước thì thêm số thứ tự vào phép so sánh.
+- `interface` không khai báo được hàm khởi tạo. Hàm khởi tạo viết ở từng lớp cài đặt.

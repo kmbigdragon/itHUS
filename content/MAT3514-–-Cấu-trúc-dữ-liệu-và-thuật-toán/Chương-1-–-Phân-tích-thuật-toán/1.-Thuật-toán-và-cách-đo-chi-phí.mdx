@@ -1,0 +1,158 @@
+---
+title: "1. Thuật toán và cách đo chi phí"
+author: "Trần Đăng Quang Minh"
+description: "Thuật toán là gì, vì sao đếm thao tác thay vì đo giây, trường hợp tốt nhất, xấu nhất, trung bình và bộ nhớ phụ."
+---
+
+**▸ THUẬT TOÁN LÀ GÌ**
+
+**Thuật toán** là dãy bước rõ ràng, hữu hạn, nhận dữ liệu vào và cho ra kết quả. Một thuật toán tốt cần:
+
+- **Đúng:** cho kết quả đúng với mọi dữ liệu vào hợp lệ.
+- **Dừng:** luôn kết thúc sau hữu hạn bước.
+- **Hiệu quả:** tốn ít thời gian và bộ nhớ.
+
+**Cấu trúc dữ liệu** là cách xếp dữ liệu trong bộ nhớ. Hai thứ đi cùng nhau: mảng đã sắp thì tìm nhanh, nhưng chèn lại chậm.
+
+**▸ ĐO BẰNG GIÂY HAY ĐẾM THAO TÁC**
+
+Đo bằng giây thì kết quả phụ thuộc máy, ngôn ngữ, chương trình đang chạy cùng. Vì vậy ta **đếm số thao tác cơ bản** (so sánh, gán, cộng, truy cập mảng) theo kích thước dữ liệu vào $n$. Gọi số đó là $T(n)$.
+
+**Ví dụ.** Tính $S = 0 + 1 + \dots + (n - 1)$.
+
+```java title="SumTwoWays.java"
+public class SumTwoWays {
+    static long steps;
+
+    static long byLoop(int n) {
+        long s = 0;
+        for (int i = 0; i < n; i++) {
+            s += i;
+            steps++;
+        }
+        return s;
+    }
+
+    static long byFormula(int n) {
+        steps++;
+        return (long) n * (n - 1) / 2;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("        n            S   vòng lặp   công thức");
+        for (int n : new int[]{10, 1000, 1000000}) {
+            steps = 0;
+            long a = byLoop(n), s1 = steps;
+            steps = 0;
+            long b = byFormula(n), s2 = steps;
+            System.out.printf("%9d %12d %10d %11d%n", n, a, s1, s2);
+            if (a != b) throw new AssertionError();
+        }
+    }
+}
+```
+```output
+        n            S   vòng lặp   công thức
+       10           45         10           1
+     1000       499500       1000           1
+  1000000 499999500000    1000000           1
+```
+
+Cùng một bài toán: cách thứ nhất tốn $n$ phép cộng, cách thứ hai tốn một số phép tính **không phụ thuộc** $n$.
+
+**▸ TỐT NHẤT, XẤU NHẤT, TRUNG BÌNH**
+
+Với cùng $n$, số thao tác còn tùy dữ liệu. Tìm $x$ trong mảng $n$ phần tử bằng cách xét lần lượt:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trường hợp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khi nào</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số lần so sánh</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Tốt nhất**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x$ ở ngay đầu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">**Xấu nhất**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x$ ở cuối hoặc không có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Trung bình**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x$ có mặt, mọi vị trí đều như nhau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{1 + 2 + \dots + n}{n} = \frac{n + 1}{2}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Thường tính **xấu nhất**, vì đó là lời bảo đảm: không bao giờ chậm hơn mức này.
+
+**▸ VÌ SAO QUAN TÂM KHI n LỚN**
+
+![Số thao tác của năm hàm khi n tăng từ 1 tới 30](/content/MAT3514/C1/toc-do-tang.gif)
+
+Với $n$ nhỏ, cách nào cũng nhanh. Khi $n$ lớn, **tốc độ tăng** quyết định tất cả, hằng số đứng trước gần như không còn ý nghĩa.
+
+Giả sử máy làm $10^9$ thao tác mỗi giây:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$T(n)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n = 100$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n = 10^4$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n = 10^6$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0,1 µs</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10 µs</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1 ms</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$n \log_2 n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0,7 µs</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0,13 ms</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">20 ms</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10 µs</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0,1 s</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">17 phút</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$n^3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1 ms</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">17 phút</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">32 năm</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2^n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4 \cdot 10^{13}$ năm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không tưởng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không tưởng</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BỘ NHỚ**
+
+Cũng đếm theo $n$ số ô nhớ **dùng thêm**, không kể dữ liệu vào. Đảo ngược mảng tại chỗ dùng thêm $O(1)$ ô, chép sang mảng mới dùng thêm $O(n)$ ô. Lời gọi đệ quy cũng tốn bộ nhớ: sâu $d$ tầng thì tốn $O(d)$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Trường hợp tốt nhất **không** phải là "khi $n$ nhỏ". Nó là dữ liệu thuận lợi nhất trong số các dữ liệu **cùng kích thước** $n$.
+- Trung bình chỉ có nghĩa khi nói rõ dữ liệu phân bố thế nào.

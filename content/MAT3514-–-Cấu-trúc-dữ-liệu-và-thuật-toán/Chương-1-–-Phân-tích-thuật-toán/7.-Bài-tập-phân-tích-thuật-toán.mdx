@@ -1,0 +1,269 @@
+---
+title: "7. Bài tập phân tích thuật toán"
+author: "Trần Đăng Quang Minh"
+description: "Mười hệ thức truy hồi có lời giải chính xác và kiểm tra bằng Java, thêm các câu đếm vòng lặp hay gặp trong đề thi."
+---
+
+**▸ BÀI 1: GIẢI HỆ THỨC TRUY HỒI**
+
+Kiểu **trừ dần** (với mọi $n \ge 2$):
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hệ thức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$T(1)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghiệm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bậc</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">(a) $3T(n-1) + 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2 \cdot 3^{n-1} - 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(3^n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">(b) $T(n-1) + 2n - 3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n^2 - 2n + 4$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(n^2)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">(c) $2T(n-1) + n - 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3 \cdot 2^{n-1} - n - 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(2^n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">(d) $2T(n-1) + 3n + 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$15 \cdot 2^{n-1} - 3n - 7$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(2^n)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Kiểu **chia** ($n$ là lũy thừa của $b$):
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hệ thức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$T(1)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghiệm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bậc</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">(e) $2T(n/2) + 3n + 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3n \log_2 n + 6n - 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(n \log n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">(f) $6T(n/6) + 2n + 3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2n \log_6 n + \frac{8n - 3}{5}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(n \log n)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">(g) $6T(n/6) + 3n - 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3n \log_6 n + \frac{14n + 1}{5}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(n \log n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">(h) $4T(n/3) + 2n - 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{26 n^{\log_3 4} - 18n + 1}{3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(n^{\log_3 4})$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">(i) $3T(n/2) + n^2 - 2n + 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4n^2 + 4n - \frac{1}{2} - \frac{7}{2} n^{\log_2 3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(n^2)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">(j) $3T(n/2) + n - 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2n^{\log_2 3} - 2n + 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(n^{\log_2 3})$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Lời giải (b).** Khai triển:
+$$
+T(n) = T(1) + \sum_{k=2}^{n} (2k - 3) = 3 + (1 + 3 + 5 + \dots + (2n - 3)) = 3 + (n-1)^2
+$$
+vì tổng $m$ số lẻ đầu tiên là $m^2$.
+
+**Lời giải (c).** Tìm nghiệm riêng dạng $\alpha n + \beta$:
+$$
+\alpha n + \beta = 2(\alpha(n-1) + \beta) + n - 1 \;\Rightarrow\; \alpha = -1,\ \beta = -1
+$$
+Nghiệm chung $T(n) = C \cdot 2^n - n - 1$. Từ $T(1) = 1$ được $C = \frac{3}{2}$.
+
+**Lời giải (e).** Thử $T(n) = 3n \log_2 n + An + B$. Thay vào:
+$$
+2T(n/2) + 3n + 2 = 3n(\log_2 n - 1) + An + 2B + 3n + 2 = 3n \log_2 n + An + 2B + 2
+$$
+nên $B = 2B + 2$, tức $B = -2$. Từ $T(1) = A - 2 = 4$ được $A = 6$.
+
+**Lời giải (j).** Nghiệm riêng $\alpha n + \beta$: $\alpha = \frac{3\alpha}{2} + 1$ cho $\alpha = -2$, và $\beta = 3\beta - 2$ cho $\beta = 1$. Phần thuần nhất là $C \cdot 3^{\log_2 n} = C n^{\log_2 3}$, với $T(1) = C - 2 + 1 = 1$ nên $C = 2$.
+
+Kiểm tra cả mười nghiệm:
+
+```java title="CheckSolutions.java"
+import java.util.function.DoubleUnaryOperator;
+
+public class CheckSolutions {
+    interface Step { double next(double prev, double n); }
+
+    static void check(String name, double first, int base, Step step, DoubleUnaryOperator formula) {
+        double n = 1, t = first;
+        boolean ok = Math.abs(t - formula.applyAsDouble(1)) < 1e-6;
+        for (int i = 0; i < 8; i++) {
+            n = base == 0 ? n + 1 : n * base;       // base = 0: kiểu trừ dần
+            t = step.next(t, n);
+            ok &= Math.abs(t - formula.applyAsDouble(n)) <= 1e-9 * Math.abs(t) + 1e-6;
+        }
+        System.out.printf("(%s) %s%n", name, ok ? "đúng" : "SAI");
+    }
+
+    static double log(double b, double x) { return Math.log(x) / Math.log(b); }
+
+    public static void main(String[] args) {
+        check("a", 1, 0, (t, n) -> 3 * t + 2, n -> 2 * Math.pow(3, n - 1) - 1);
+        check("b", 3, 0, (t, n) -> t + 2 * n - 3, n -> n * n - 2 * n + 4);
+        check("c", 1, 0, (t, n) -> 2 * t + n - 1, n -> 3 * Math.pow(2, n - 1) - n - 1);
+        check("d", 5, 0, (t, n) -> 2 * t + 3 * n + 1, n -> 15 * Math.pow(2, n - 1) - 3 * n - 7);
+        check("e", 4, 2, (t, n) -> 2 * t + 3 * n + 2, n -> 3 * n * log(2, n) + 6 * n - 2);
+        check("f", 1, 6, (t, n) -> 6 * t + 2 * n + 3, n -> 2 * n * log(6, n) + (8 * n - 3) / 5);
+        check("g", 3, 6, (t, n) -> 6 * t + 3 * n - 1, n -> 3 * n * log(6, n) + (14 * n + 1) / 5);
+        check("h", 3, 3, (t, n) -> 4 * t + 2 * n - 1, n -> (26 * Math.pow(n, log(3, 4)) - 18 * n + 1) / 3);
+        check("i", 4, 2, (t, n) -> 3 * t + n * n - 2 * n + 1,
+                n -> 4 * n * n + 4 * n - 0.5 - 3.5 * Math.pow(n, log(2, 3)));
+        check("j", 1, 2, (t, n) -> 3 * t + n - 2, n -> 2 * Math.pow(n, log(2, 3)) - 2 * n + 1);
+    }
+}
+```
+```output
+(a) đúng
+(b) đúng
+(c) đúng
+(d) đúng
+(e) đúng
+(f) đúng
+(g) đúng
+(h) đúng
+(i) đúng
+(j) đúng
+```
+
+**▸ BÀI 2: ĐẾM VÒNG LẶP**
+
+**Câu 1.** Thân vòng lặp chạy bao nhiêu lần?
+
+```java
+for (int i = 1; i <= n; i++)
+    for (int j = 1; j <= n; j += i)
+        count++;
+```
+
+Với mỗi $i$, vòng trong chạy khoảng $n / i$ lần. Tổng là $n \left( 1 + \frac{1}{2} + \dots + \frac{1}{n} \right) = \Theta(n \log n)$.
+
+**Câu 2.**
+
+```java
+for (int i = n; i > 0; i /= 2)
+    for (int j = 0; j < i; j++)
+        count++;
+```
+
+Tổng là $n + \frac{n}{2} + \frac{n}{4} + \dots < 2n$, nên chỉ $\Theta(n)$ chứ không phải $\Theta(n \log n)$.
+
+**Câu 3.**
+
+```java
+for (int i = 2; i < n; i = i * i)
+    count++;
+```
+
+Sau $k$ vòng $i = 2^{2^k}$. Dừng khi $2^{2^k} \ge n$, tức $k \ge \log_2 \log_2 n$: $\Theta(\log \log n)$.
+
+```java title="LoopQuiz.java"
+public class LoopQuiz {
+    public static void main(String[] args) {
+        int n = 65536;
+        long c1 = 0, c2 = 0, c3 = 0;
+        for (int i = 1; i <= n; i++)
+            for (int j = 1; j <= n; j += i) c1++;
+        for (int i = n; i > 0; i /= 2)
+            for (int j = 0; j < i; j++) c2++;
+        for (long i = 2; i < n; i = i * i) c3++;
+        System.out.println("câu 1: " + c1 + "  (n ln n = " + Math.round(n * Math.log(n)) + ")");
+        System.out.println("câu 2: " + c2 + "  (2n - 1 = " + (2 * n - 1) + ")");
+        System.out.println("câu 3: " + c3 + "  (log log n = 4)");
+    }
+}
+```
+```output
+câu 1: 802493  (n ln n = 726817)
+câu 2: 131071  (2n - 1 = 131071)
+câu 3: 4  (log log n = 4)
+```
+
+**▸ BÀI 3: ĐÚNG HAY SAI**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khẳng định</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đáp án</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lý do</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n^2 = O(n^3)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chặn trên lỏng vẫn là chặn trên</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$2^{n+1} = O(2^n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2^{n+1} = 2 \cdot 2^n$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2^{2n} = O(2^n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4^n / 2^n \to \infty$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\log(n^2) = \Theta(\log n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\log(n^2) = 2 \log n$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$f = O(g)$ thì $2^f = O(2^g)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$f = 2n$, $g = n$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">thuật toán $O(n)$ luôn nhanh hơn $O(n^2)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">với $n$ nhỏ, hằng số có thể đảo ngược</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

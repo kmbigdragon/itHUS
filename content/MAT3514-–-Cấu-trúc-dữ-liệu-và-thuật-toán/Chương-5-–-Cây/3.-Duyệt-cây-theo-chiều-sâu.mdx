@@ -1,0 +1,186 @@
+---
+title: "3. Duyệt cây theo chiều sâu"
+author: "Trần Đăng Quang Minh"
+description: "Duyệt cây nhị phân theo thứ tự trước, giữa, sau, ảnh động từng bước, code Java đệ quy và không đệ quy bằng ngăn xếp."
+---
+
+**▸ BA THỨ TỰ DUYỆT**
+
+Khác nhau ở chỗ **thăm nút gốc lúc nào** so với hai cây con:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thứ tự</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trình tự</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết quả trên cây mẫu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Trước (preorder)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gốc, trái, phải</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">A B D E G C F</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Giữa (inorder)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trái, gốc, phải</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">D B G E A C F</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sau (postorder)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trái, phải, gốc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">D G E B F C A</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ DUYỆT TRƯỚC**
+
+![Duyệt trước: thăm gốc rồi mới xuống hai bên](/content/MAT3514/C5/duyet-truoc.gif)
+
+Dùng để chép cây, in mục lục, in biểu thức dạng tiền tố.
+
+**▸ DUYỆT GIỮA**
+
+![Duyệt giữa: đi hết bên trái mới thăm gốc](/content/MAT3514/C5/duyet-giua.gif)
+
+Trên [cây tìm kiếm nhị phân](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-7-tim-kiem/2-cay-tim-kiem-nhi-phan), duyệt giữa cho dãy **tăng dần**.
+
+**▸ DUYỆT SAU**
+
+![Duyệt sau: xong cả hai bên mới thăm gốc](/content/MAT3514/C5/duyet-sau.gif)
+
+Dùng khi kết quả ở nút cần kết quả của hai con: tính chiều cao, dung lượng thư mục, giá trị biểu thức, xóa cây.
+
+**▸ CODE ĐỆ QUY**
+
+```java title="DepthFirst.java"
+public class DepthFirst {
+    static StringBuilder out;
+
+    static void preorder(TreeNode v) {
+        if (v == null) return;
+        out.append(v.data).append(" ");
+        preorder(v.left);
+        preorder(v.right);
+    }
+
+    static void inorder(TreeNode v) {
+        if (v == null) return;
+        inorder(v.left);
+        out.append(v.data).append(" ");
+        inorder(v.right);
+    }
+
+    static void postorder(TreeNode v) {
+        if (v == null) return;
+        postorder(v.left);
+        postorder(v.right);
+        out.append(v.data).append(" ");
+    }
+
+    public static void main(String[] args) {
+        TreeNode root = TreeNode.sample();
+        out = new StringBuilder("trước: "); preorder(root);  System.out.println(out);
+        out = new StringBuilder("giữa:  "); inorder(root);   System.out.println(out);
+        out = new StringBuilder("sau:   "); postorder(root); System.out.println(out);
+    }
+}
+```
+```output
+trước: A B D E G C F
+giữa:  D B G E A C F
+sau:   D G E B F C A
+```
+
+<Formula title="Chi phí">
+
+Mỗi nút được thăm đúng một lần: $O(n)$. Ngăn xếp lời gọi sâu bằng chiều cao cây: $O(h)$ bộ nhớ, từ $O(\log n)$ với cây cân bằng tới $O(n)$ với cây lệch.
+
+</Formula>
+
+**▸ KHÔNG DÙNG ĐỆ QUY**
+
+Tự quản một [ngăn xếp](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-4-ngan-xep-va-hang-doi/1-ngan-xep):
+
+- **Duyệt trước:** lấy nút ra, thăm, `push` con **phải** rồi con **trái**. Trái nằm trên nên được xử lý trước.
+- **Duyệt giữa:** đi hết sang trái, vừa đi vừa `push`. Không đi được nữa thì lấy ra, thăm, rồi rẽ sang phải.
+- **Duyệt sau:** làm như duyệt trước nhưng theo thứ tự gốc, phải, trái, rồi **đảo ngược** kết quả.
+
+```java title="IterativeTraversal.java"
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
+import java.util.LinkedList;
+import java.util.List;
+
+public class IterativeTraversal {
+    static List<String> preorder(TreeNode root) {
+        List<String> out = new ArrayList<>();
+        Deque<TreeNode> st = new ArrayDeque<>();
+        if (root != null) st.push(root);
+        while (!st.isEmpty()) {
+            TreeNode v = st.pop();
+            out.add(v.data);
+            if (v.right != null) st.push(v.right);
+            if (v.left != null) st.push(v.left);
+        }
+        return out;
+    }
+
+    static List<String> inorder(TreeNode root) {
+        List<String> out = new ArrayList<>();
+        Deque<TreeNode> st = new ArrayDeque<>();
+        TreeNode v = root;
+        while (v != null || !st.isEmpty()) {
+            while (v != null) { st.push(v); v = v.left; }
+            v = st.pop();
+            out.add(v.data);
+            v = v.right;
+        }
+        return out;
+    }
+
+    static List<String> postorder(TreeNode root) {
+        LinkedList<String> out = new LinkedList<>();
+        Deque<TreeNode> st = new ArrayDeque<>();
+        if (root != null) st.push(root);
+        while (!st.isEmpty()) {
+            TreeNode v = st.pop();
+            out.addFirst(v.data);               // thêm vào đầu là đảo ngược luôn
+            if (v.left != null) st.push(v.left);
+            if (v.right != null) st.push(v.right);
+        }
+        return out;
+    }
+
+    public static void main(String[] args) {
+        TreeNode root = TreeNode.sample();
+        System.out.println(preorder(root));
+        System.out.println(inorder(root));
+        System.out.println(postorder(root));
+        System.out.println(preorder(null));
+    }
+}
+```
+```output
+[A, B, D, E, G, C, F]
+[D, B, G, E, A, C, F]
+[D, G, E, B, F, C, A]
+[]
+```
+
+**▸ MẸO VIẾT TAY**
+
+Vẽ một đường bao quanh cây, xuất phát từ bên trái gốc, đi ngược chiều kim đồng hồ. Mỗi nút được đi qua ba lần: bên trái, bên dưới, bên phải.
+- Ghi nút khi đi qua **bên trái**: duyệt trước.
+- Ghi khi đi qua **bên dưới**: duyệt giữa.
+- Ghi khi đi qua **bên phải**: duyệt sau.
+
+**▸ ⚠️ LƯU Ý**
+
+- Duyệt trước: nút **đầu tiên** là gốc. Duyệt sau: nút **cuối cùng** là gốc. Nhờ vậy mới [dựng lại được cây](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-5-cay/6-dung-cay-tu-ket-qua-duyet).
+- Ngăn xếp của duyệt trước phải đẩy con phải trước. Đẩy ngược sẽ ra gốc, phải, trái.

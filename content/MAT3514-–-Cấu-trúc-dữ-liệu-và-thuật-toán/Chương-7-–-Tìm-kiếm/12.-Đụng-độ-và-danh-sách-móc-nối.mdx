@@ -1,0 +1,276 @@
+---
+title: "12. Đụng độ và danh sách móc nối"
+author: "Trần Đăng Quang Minh"
+description: "Xử lý đụng độ bằng danh sách móc nối, hệ số tải, băm lại, tự viết HashMap trong Java, so sánh với địa chỉ mở và cây tìm kiếm."
+---
+
+**▸ Ý TƯỞNG**
+
+Mỗi ô của bảng giữ một **danh sách liên kết** các khóa có cùng chỉ số.
+
+- **Chèn:** tính $h(k)$, thêm vào danh sách ở ô đó.
+- **Tìm:** tính $h(k)$, tìm tuần tự trong danh sách.
+- **Xóa:** xóa nút khỏi danh sách, không cần dấu "đã xóa".
+
+![Chèn 15, 25, 35, 7, 12, 22, 17 với m = 10](/content/MAT3514/C7/chuoi.gif)
+
+<Formula title="Số lần so sánh trung bình">
+
+Với $n$ khóa, $m$ ô, hệ số tải $\alpha = n/m$:
+- không tìm thấy: $\alpha$,
+- tìm thấy: $1 + \dfrac{\alpha}{2}$.
+
+</Formula>
+
+Giữ $\alpha$ không quá một hằng số thì mọi thao tác $O(1)$ trung bình. Xấu nhất mọi khóa vào cùng một ô: $O(n)$.
+
+**▸ BĂM LẠI**
+
+Khi $\alpha$ vượt ngưỡng (Java dùng 0,75), tạo bảng lớn gấp đôi rồi chèn lại **mọi** khóa, vì $h(k)$ phụ thuộc $m$. Một lần tốn $O(n)$, nhưng chia đều thì mỗi lần chèn vẫn $O(1)$ trung bình.
+
+**▸ CODE**
+
+```java title="ChainedHashMap.java"
+public class ChainedHashMap<K, V> {
+    private static class Entry<K, V> {
+        final K key;
+        V value;
+        Entry<K, V> next;
+
+        Entry(K key, V value, Entry<K, V> next) { this.key = key; this.value = value; this.next = next; }
+    }
+
+    private Entry<K, V>[] table;
+    private int n = 0;
+
+    @SuppressWarnings("unchecked")
+    public ChainedHashMap(int m) { table = new Entry[m]; }
+
+    private int index(Object key, int m) { return (key.hashCode() & 0x7fffffff) % m; }
+
+    private Entry<K, V> find(K key) {
+        for (Entry<K, V> e = table[index(key, table.length)]; e != null; e = e.next)
+            if (e.key.equals(key)) return e;
+        return null;
+    }
+
+    public V get(K key) {
+        Entry<K, V> e = find(key);
+        return e == null ? null : e.value;
+    }
+
+    public void put(K key, V value) {
+        Entry<K, V> e = find(key);
+        if (e != null) { e.value = value; return; }         // khóa đã có thì thay giá trị
+        if (n + 1 > 0.75 * table.length) resize(2 * table.length + 1);
+        int i = index(key, table.length);
+        table[i] = new Entry<>(key, value, table[i]);       // thêm vào đầu danh sách
+        n++;
+    }
+
+    public boolean remove(K key) {
+        int i = index(key, table.length);
+        for (Entry<K, V> e = table[i], prev = null; e != null; prev = e, e = e.next)
+            if (e.key.equals(key)) {
+                if (prev == null) table[i] = e.next;
+                else prev.next = e.next;
+                n--;
+                return true;
+            }
+        return false;
+    }
+
+    @SuppressWarnings("unchecked")
+    private void resize(int m) {
+        Entry<K, V>[] old = table;
+        table = new Entry[m];
+        for (Entry<K, V> head : old)
+            for (Entry<K, V> e = head; e != null; e = e.next) {
+                int i = index(e.key, m);
+                table[i] = new Entry<>(e.key, e.value, table[i]);
+            }
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder("m = " + table.length + "\n");
+        for (int i = 0; i < table.length; i++) {
+            if (table[i] == null) continue;
+            sb.append("  ô ").append(i).append(": ");
+            for (Entry<K, V> e = table[i]; e != null; e = e.next)
+                sb.append(e.key).append("=").append(e.value).append(e.next == null ? "\n" : " -> ");
+        }
+        return sb.toString();
+    }
+
+    public static void main(String[] args) {
+        ChainedHashMap<Integer, String> map = new ChainedHashMap<>(5);
+        int[] keys = {15, 25, 35, 7, 12};
+        for (int i = 0; i < keys.length; i++) {
+            map.put(keys[i], "" + (char) ('a' + i));
+            if (i == 2 || i == 4) System.out.print("sau khi chèn " + keys[i] + ", " + map);
+        }
+        map.put(7, "mới");
+        map.remove(25);
+        System.out.println("get(7) = " + map.get(7) + ", get(25) = " + map.get(25) + ", size = " + map.n);
+    }
+}
+```
+```output
+sau khi chèn 35, m = 5
+  ô 0: 35=c -> 25=b -> 15=a
+sau khi chèn 12, m = 11
+  ô 1: 12=e
+  ô 2: 35=c
+  ô 3: 25=b
+  ô 4: 15=a
+  ô 7: 7=d
+get(7) = mới, get(25) = null, size = 4
+```
+
+**▸ HASHMAP CỦA JAVA**
+
+- Móc nối, $\alpha$ tối đa 0,75, số ô luôn là lũy thừa của 2.
+- Một ô có từ 8 khóa trở lên và bảng đủ lớn (từ 64 ô) thì danh sách đổi thành **cây đỏ đen**, nên xấu nhất là $O(\log n)$ nếu khóa so sánh được.
+- Cho phép một khóa `null`.
+
+**▸ SO SÁNH HAI CÁCH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Móc nối</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Địa chỉ mở</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hệ số tải</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vượt 1 được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dưới 1, nên dưới 0,7</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Xóa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dễ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cần đánh dấu</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bộ nhớ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thêm tham chiếu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chỉ có bảng</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Khi bảng gần đầy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chậm dần đều</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chậm rất nhanh</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bộ nhớ đệm của CPU</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">kém</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tốt vì các ô liền nhau</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BẢNG BĂM HAY CÂY?**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bảng băm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cây AVL, đỏ đen</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tìm, chèn, xóa trung bình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(\log n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Xấu nhất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(\log n)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Nhỏ nhất, kế sau, theo khoảng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(\log n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Duyệt tăng dần</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phải sắp lại</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có sẵn</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BÀI TẬP**
+
+**Bài 1. Tổng hai số.** Cho mảng và số $S$, tìm hai phần tử có tổng $S$ trong $O(n)$.
+
+Duyệt mảng, với mỗi $x$ hỏi bảng băm xem đã gặp $S - x$ chưa, rồi cất $x$ vào.
+
+**Bài 2. Ký tự đầu tiên không lặp.** Lượt một đếm số lần bằng `HashMap`, lượt hai lấy ký tự đầu tiên có số đếm 1.
+
+**Bài 3. Hai từ đảo chữ của nhau** (như "listen" và "silent"): sắp xếp các chữ cái rồi dùng làm khóa. Các từ cùng khóa là đảo chữ của nhau.
+
+```java title="HashExercises.java"
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Map;
+
+public class HashExercises {
+    static int[] twoSum(int[] a, int target) {
+        Map<Integer, Integer> seen = new HashMap<>();       // giá trị -> chỉ số
+        for (int i = 0; i < a.length; i++) {
+            Integer j = seen.get(target - a[i]);
+            if (j != null) return new int[]{j, i};
+            seen.put(a[i], i);
+        }
+        return null;
+    }
+
+    static char firstUnique(String s) {
+        Map<Character, Integer> count = new HashMap<>();
+        for (char c : s.toCharArray()) count.merge(c, 1, Integer::sum);
+        for (char c : s.toCharArray()) if (count.get(c) == 1) return c;
+        return '?';
+    }
+
+    static Map<String, List<String>> anagrams(String... words) {
+        Map<String, List<String>> groups = new LinkedHashMap<>();
+        for (String w : words) {
+            char[] c = w.toCharArray();
+            Arrays.sort(c);
+            groups.computeIfAbsent(new String(c), k -> new ArrayList<>()).add(w);
+        }
+        return groups;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(Arrays.toString(twoSum(new int[]{8, 3, 11, 5, 9}, 14)));
+        System.out.println(firstUnique("abacabad"));
+        System.out.println(anagrams("listen", "silent", "cat", "act", "dog").values());
+    }
+}
+```
+```output
+[1, 2]
+c
+[[listen, silent], [cat, act], [dog]]
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Băm lại phải tính **lại** chỉ số với $m$ mới. Chép nguyên từng ô sang là sai.
+- Hàm băm tệ (ví dụ luôn trả về 1) biến bảng băm thành một danh sách liên kết.

@@ -1,0 +1,166 @@
+---
+title: "2. Ứng dụng của ngăn xếp"
+author: "Trần Đăng Quang Minh"
+description: "Ba ứng dụng của ngăn xếp có ảnh động: kiểm tra dấu ngoặc, tính biểu thức hậu tố, đổi trung tố sang hậu tố, kèm code Java chạy được."
+---
+
+**▸ KIỂM TRA DẤU NGOẶC**
+
+Dấu đóng phải khớp với dấu mở **gần nhất** chưa đóng. Đó chính là LIFO.
+
+- **Bước 1:** Gặp dấu mở: `push`.
+- **Bước 2:** Gặp dấu đóng: ngăn xếp rỗng thì sai. Không thì `pop`, phải cùng loại.
+- **Bước 3:** Hết chuỗi: đúng khi ngăn xếp **rỗng**.
+
+![Kiểm tra hai chuỗi ngoặc](/content/MAT3514/C4/ngoac.gif)
+
+Chỉ đếm số dấu mở và đóng là không đủ: `[(])` có số lượng bằng nhau mà vẫn sai.
+
+**▸ BA CÁCH VIẾT BIỂU THỨC**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách viết</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Vị trí toán tử</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$(a + b) \times c$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Trung tố</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">giữa hai toán hạng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`( a + b ) × c`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hậu tố</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sau hai toán hạng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`a b + c ×`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tiền tố</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trước hai toán hạng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`× + a b c`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Hậu tố và tiền tố không cần dấu ngoặc, không cần thứ tự ưu tiên.
+
+**▸ TÍNH BIỂU THỨC HẬU TỐ**
+
+- **Bước 1:** Gặp số: `push`.
+- **Bước 2:** Gặp toán tử: `pop` ra `b`, `pop` ra `a`, tính `a op b` rồi `push` kết quả.
+- **Bước 3:** Hết biểu thức, số duy nhất còn lại là kết quả.
+
+![Tính 5 3 + 8 2 − × bằng ngăn xếp](/content/MAT3514/C4/hau-to.gif)
+
+**▸ ĐỔI TRUNG TỐ SANG HẬU TỐ**
+
+Ngăn xếp giữ các toán tử đang chờ.
+
+- **Toán hạng:** ghi thẳng ra kết quả.
+- **Dấu `(`:** `push`.
+- **Dấu `)`:** lấy toán tử ra ghi vào kết quả tới khi gặp `(`, rồi bỏ cặp ngoặc.
+- **Toán tử:** trước khi `push`, lấy ra hết các toán tử ở đỉnh có độ ưu tiên **lớn hơn hoặc bằng** nó.
+- **Hết biểu thức:** lấy hết ngăn xếp ghi ra.
+
+![Đổi a + b × ( c − d ) sang hậu tố](/content/MAT3514/C4/trung-to-hau-to.gif)
+
+Mỗi ký hiệu vào và ra ngăn xếp nhiều nhất một lần nên cả ba thuật toán đều $O(n)$.
+
+**▸ CODE**
+
+```java title="StackApps.java"
+import java.util.ArrayDeque;
+import java.util.Deque;
+
+public class StackApps {
+    static boolean balanced(String s) {
+        Deque<Character> st = new ArrayDeque<>();
+        for (char c : s.toCharArray()) {
+            int open = "([{".indexOf(c), close = ")]}".indexOf(c);
+            if (open >= 0) st.push(c);
+            else if (close >= 0 && (st.isEmpty() || st.pop() != "([{".charAt(close))) return false;
+        }
+        return st.isEmpty();
+    }
+
+    static int priority(String op) {
+        return switch (op) {
+            case "+", "-" -> 1;
+            case "*", "/" -> 2;
+            default -> 0;               // dấu (
+        };
+    }
+
+    static String toPostfix(String infix) {
+        StringBuilder out = new StringBuilder();
+        Deque<String> ops = new ArrayDeque<>();
+        for (String t : infix.trim().split("\\s+")) {
+            switch (t) {
+                case "(" -> ops.push(t);
+                case ")" -> {
+                    while (!ops.peek().equals("(")) out.append(ops.pop()).append(" ");
+                    ops.pop();
+                }
+                case "+", "-", "*", "/" -> {
+                    while (!ops.isEmpty() && priority(ops.peek()) >= priority(t))
+                        out.append(ops.pop()).append(" ");
+                    ops.push(t);
+                }
+                default -> out.append(t).append(" ");
+            }
+        }
+        while (!ops.isEmpty()) out.append(ops.pop()).append(" ");
+        return out.toString().trim();
+    }
+
+    static double evalPostfix(String postfix) {
+        Deque<Double> st = new ArrayDeque<>();
+        for (String t : postfix.split("\\s+")) {
+            if (!"+-*/".contains(t)) { st.push(Double.parseDouble(t)); continue; }
+            double b = st.pop(), a = st.pop();          // lấy b trước, a sau
+            st.push(switch (t) {
+                case "+" -> a + b;
+                case "-" -> a - b;
+                case "*" -> a * b;
+                default -> a / b;
+            });
+        }
+        return st.pop();
+    }
+
+    public static void main(String[] args) {
+        for (String s : new String[]{"{[()]()}", "[(])", "((", ")("})
+            System.out.println(s + "  " + balanced(s));
+        System.out.println(toPostfix("a + b * ( c - d )"));
+        for (String e : new String[]{"( 5 + 3 ) * ( 8 - 2 )", "10 - 4 - 3", "2 * 3 + 4 * 5"})
+            System.out.println(e + "  =>  " + toPostfix(e) + "  =  " + evalPostfix(toPostfix(e)));
+    }
+}
+```
+```output
+{[()]()}  true
+[(])  false
+((  false
+)(  false
+a b c d - * +
+( 5 + 3 ) * ( 8 - 2 )  =>  5 3 + 8 2 - *  =  48.0
+10 - 4 - 3  =>  10 4 - 3 -  =  3.0
+2 * 3 + 4 * 5  =>  2 3 * 4 5 * +  =  26.0
+```
+
+**▸ ỨNG DỤNG KHÁC**
+
+- Nút quay lại của trình duyệt, lệnh hoàn tác (undo).
+- [Duyệt cây](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-5-cay/3-duyet-cay-theo-chieu-sau) và [đồ thị theo chiều sâu](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-8-do-thi/4-tim-kiem-theo-chieu-sau) không dùng đệ quy.
+- Đổi số sang hệ hai: chia 2 lấy dư, `push` các số dư rồi lấy ra.
+
+**▸ ⚠️ LƯU Ý**
+
+- Toán hạng lấy ra **đầu tiên** là toán hạng **bên phải**. Nhầm chỗ này thì phép trừ và chia sai.
+- Dùng `>=` khi so độ ưu tiên để `10 - 4 - 3` được tính từ trái sang phải, ra 3. Dùng `>` sẽ ra `10 - (4 - 3) = 9`. Phép lũy thừa thì ngược lại, tính từ phải sang.
+- Kiểm tra ngoặc phải xét cả hai lỗi: `pop` khi rỗng, và hết chuỗi mà ngăn xếp chưa rỗng.

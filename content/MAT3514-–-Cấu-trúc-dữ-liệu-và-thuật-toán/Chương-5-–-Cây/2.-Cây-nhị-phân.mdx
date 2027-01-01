@@ -1,0 +1,148 @@
+---
+title: "2. Cây nhị phân"
+author: "Trần Đăng Quang Minh"
+description: "Cây nhị phân và các dạng đầy đủ, hoàn chỉnh, hoàn hảo, cân bằng, thoái hóa, công thức số nút, số lá, chiều cao và cách lưu trong Java."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+Cây nhị phân là cây mà mỗi nút có **nhiều nhất hai con**, phân biệt **con trái** và **con phải**. Chỉ có một con vẫn phải nói rõ là con trái hay con phải.
+
+**▸ CÁC DẠNG CÂY**
+
+![Sáu dạng cây nhị phân](/content/MAT3514/C5/cac-loai.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dạng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Điều kiện</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đầy đủ (full)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mỗi nút có 0 hoặc 2 con</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hoàn chỉnh (complete)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mọi mức đều kín, trừ mức cuối có thể thiếu ở **bên phải**</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hoàn hảo (perfect)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mọi nút trong có 2 con, mọi lá cùng một mức</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Cân bằng (balanced)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ở mọi nút, chiều cao hai cây con lệch nhau không quá 1</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thoái hóa (degenerate)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mỗi nút trong chỉ có 1 con</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Lệch (skewed)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thoái hóa và các con nằm hết về một phía</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Tên tiếng Việt của "full" và "complete" mỗi sách dịch một kiểu, có sách đổi chỗ cho nhau. Nên nhớ theo **điều kiện** và tên tiếng Anh.
+
+**▸ CÔNG THỨC**
+
+Chiều cao $h$ đếm theo nút (cây một nút có $h = 1$).
+
+<Formula title="Các tính chất">
+
+1. Mức $i$ có nhiều nhất $2^i$ nút.
+2. Cây cao $h$ có nhiều nhất $2^h - 1$ nút, đạt được khi cây hoàn hảo.
+3. Cây có $n$ nút thì $\lceil \log_2 (n+1) \rceil \le h \le n$.
+4. Gọi $n_0$ là số lá, $n_2$ là số nút có hai con thì $n_0 = n_2 + 1$.
+5. Cây hoàn chỉnh có $n$ nút thì $h = \lfloor \log_2 n \rfloor + 1$.
+
+</Formula>
+
+**Chứng minh 2.** Cộng số nút tối đa của các mức: $1 + 2 + 4 + \dots + 2^{h-1} = 2^h - 1$.
+
+**Chứng minh 3.** Từ $n \le 2^h - 1$ suy ra $h \ge \log_2(n+1)$. Mỗi mức có ít nhất một nút nên $h \le n$.
+
+**Chứng minh 4.** Số cạnh là $n - 1 = n_0 + n_1 + n_2 - 1$. Đếm theo nút cha, số cạnh là $n_1 + 2n_2$. Cho bằng nhau: $n_0 = n_2 + 1$.
+
+Nếu đếm chiều cao theo cạnh thì công thức 3 thành $h \ge \lceil \log_2(n+1) \rceil - 1 = \lfloor \log_2 n \rfloor$.
+
+**▸ LƯU BẰNG NÚT LIÊN KẾT**
+
+Mỗi nút giữ dữ liệu và hai tham chiếu. Lớp này dùng lại cho cả chương:
+
+```java title="TreeNode.java"
+public class TreeNode {
+    String data;
+    TreeNode left, right;
+
+    TreeNode(String data) { this(data, null, null); }
+
+    TreeNode(String data, TreeNode left, TreeNode right) {
+        this.data = data;
+        this.left = left;
+        this.right = right;
+    }
+
+    // Cây mẫu dùng trong các bài sau
+    static TreeNode sample() {
+        return new TreeNode("A",
+                new TreeNode("B",
+                        new TreeNode("D"),
+                        new TreeNode("E", new TreeNode("G"), null)),
+                new TreeNode("C", null, new TreeNode("F")));
+    }
+
+    // In cây nằm ngang: gốc bên trái, nhánh phải ở trên
+    static void print(TreeNode v, int level) {
+        if (v == null) return;
+        print(v.right, level + 1);
+        System.out.println("    ".repeat(level) + v.data);
+        print(v.left, level + 1);
+    }
+
+    public static void main(String[] args) {
+        print(sample(), 0);
+    }
+}
+```
+```output
+        F
+    C
+A
+        E
+            G
+    B
+        D
+```
+
+**▸ LƯU BẰNG MẢNG**
+
+Đánh số các nút theo từng mức, từ trái sang phải, gốc là 1. Nút $i$ có:
+- con trái $2i$, con phải $2i + 1$,
+- cha $\lfloor i/2 \rfloor$.
+
+Cách này không tốn tham chiếu và rất tiện cho cây **hoàn chỉnh**, dùng trong [đống nhị phân](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-6-hang-doi-uu-tien/3-dong-nhi-phan). Với cây lệch phải cao $h$ thì cần tới $2^h - 1$ ô cho $h$ nút, rất phí.
+
+**▸ BÀI TẬP**
+
+**Bài 1.** Cây nhị phân có 20 lá và 10 nút một con. Có bao nhiêu nút? $n_2 = 20 - 1 = 19$, tổng $20 + 10 + 19 = 49$.
+
+**Bài 2.** Cây có 100 nút thì cao ít nhất bao nhiêu? $\lceil \log_2 101 \rceil = 7$.
+
+**Bài 3.** Có bao nhiêu cây nhị phân khác dạng nhau với $n$ nút? Gốc có thể có $k$ nút ở cây con trái và $n - 1 - k$ nút ở cây con phải:
+$$
+C_0 = 1, \quad C_n = \sum_{k=0}^{n-1} C_k C_{n-1-k} = \frac{1}{n+1}\binom{2n}{n}
+$$
+Các số Catalan: 1, 1, 2, 5, 14, 42... Với 3 nút có 5 cây.
+
+**▸ ⚠️ LƯU Ý**
+
+- Cây hoàn hảo luôn đầy đủ và hoàn chỉnh. Chiều ngược lại sai: cây đầy đủ chưa chắc hoàn chỉnh, cây hoàn chỉnh chưa chắc đầy đủ.
+- $n_0 = n_2 + 1$ đúng với **mọi** cây nhị phân khác rỗng, không riêng cây đầy đủ.

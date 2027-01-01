@@ -1,0 +1,191 @@
+---
+title: "3. Đống nhị phân"
+author: "Trần Đăng Quang Minh"
+description: "Đống nhị phân lưu bằng mảng, nổi lên khi chèn, chìm xuống khi xóa, tạo đống O(n), ảnh động từng bước và code Java MaxHeap."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Đống cực đại">
+
+Cây nhị phân là **đống cực đại** (max-heap) khi:
+- cây **hoàn chỉnh**,
+- khóa ở mỗi nút **không nhỏ hơn** khóa ở các con của nó.
+
+</Formula>
+
+Hệ quả: phần tử lớn nhất nằm ở gốc. Đống cực tiểu (min-heap) thì ngược lại.
+
+Hai anh em không có thứ tự gì với nhau. Đống chỉ sắp theo chiều dọc.
+
+**▸ LƯU BẰNG MẢNG**
+
+Cây hoàn chỉnh không có chỗ trống ở giữa nên ghi lần lượt từng mức vào mảng, bắt đầu từ ô 1.
+
+![Nút i có cha i/2, hai con 2i và 2i + 1](/content/MAT3514/C6/mang-va-cay.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mảng từ 1</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mảng từ 0</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cha của $i$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$i / 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(i - 1) / 2$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Con trái</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2i$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2i + 1$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Con phải</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2i + 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2i + 2$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Nút trong cuối cùng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n / 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n / 2 - 1$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CHÈN: NỔI LÊN**
+
+- **Bước 1:** Đặt phần tử mới vào cuối mảng.
+- **Bước 2:** Khi nó còn **lớn hơn cha** thì đổi chỗ với cha.
+
+![Chèn 45, đổi chỗ với 40 rồi dừng](/content/MAT3514/C6/chen-dong.gif)
+
+**▸ XÓA LỚN NHẤT: CHÌM XUỐNG**
+
+- **Bước 1:** Đổi gốc với phần tử cuối, bỏ phần tử cuối ra.
+- **Bước 2:** Khi gốc mới còn **nhỏ hơn một con** thì đổi chỗ với **con lớn hơn**.
+
+![Lấy 50 ra, 40 lên gốc rồi chìm xuống](/content/MAT3514/C6/xoa-max.gif)
+
+Phải đổi với con **lớn hơn**. Đổi với con nhỏ hơn thì con lớn hơn sẽ nằm dưới nó: sai tính chất đống.
+
+Mỗi lần nổi hoặc chìm đi nhiều nhất bằng chiều cao của cây: $O(\log n)$.
+
+**▸ TẠO ĐỐNG TỪ MẢNG CÓ SẴN**
+
+Cho **chìm** từng nút, từ nút trong cuối cùng ($n/2$) về nút 1. Các lá đã là đống một phần tử nên bỏ qua.
+
+![Tạo đống từ 10 phần tử](/content/MAT3514/C6/tao-dong.gif)
+
+<Formula title="Tạo đống tốn O(n)">
+
+Có nhiều nhất $\lceil n / 2^{h+1} \rceil$ nút cách lá $h$ mức, mỗi nút chìm nhiều nhất $h$ bước:
+$$
+\sum_{h \ge 0} \frac{n}{2^{h+1}} \cdot h = \frac{n}{2} \sum_{h \ge 0} \frac{h}{2^h} = \frac{n}{2} \cdot 2 = n
+$$
+
+</Formula>
+
+Phần lớn các nút nằm gần đáy nên chỉ chìm vài bước. Chèn từng phần tử thì tốn $O(n \log n)$.
+
+**▸ CODE**
+
+```java title="MaxHeap.java"
+import java.util.Arrays;
+
+public class MaxHeap<T extends Comparable<T>> {
+    private T[] a;                  // dùng từ a[1]
+    private int n = 0;
+
+    @SuppressWarnings("unchecked")
+    public MaxHeap() { a = (T[]) new Comparable[8]; }
+
+    @SuppressWarnings("unchecked")
+    public MaxHeap(T[] items) {     // tạo đống O(n)
+        n = items.length;
+        a = (T[]) new Comparable[n + 1];
+        System.arraycopy(items, 0, a, 1, n);
+        for (int i = n / 2; i >= 1; i--) sink(i);
+    }
+
+    public void insert(T x) {
+        if (n + 1 == a.length) a = Arrays.copyOf(a, 2 * a.length);
+        a[++n] = x;
+        swim(n);
+    }
+
+    public T max() {
+        if (n == 0) throw new IllegalStateException("đống rỗng");
+        return a[1];
+    }
+
+    public T deleteMax() {
+        T x = max();
+        swap(1, n);
+        a[n--] = null;
+        sink(1);
+        return x;
+    }
+
+    public boolean isEmpty() { return n == 0; }
+
+    private void swim(int i) {
+        while (i > 1 && less(i / 2, i)) {
+            swap(i / 2, i);
+            i /= 2;
+        }
+    }
+
+    private void sink(int i) {
+        while (2 * i <= n) {
+            int c = 2 * i;
+            if (c < n && less(c, c + 1)) c++;       // con lớn hơn
+            if (!less(i, c)) break;
+            swap(i, c);
+            i = c;
+        }
+    }
+
+    private boolean less(int i, int j) { return a[i].compareTo(a[j]) < 0; }
+
+    private void swap(int i, int j) { T t = a[i]; a[i] = a[j]; a[j] = t; }
+
+    @Override
+    public String toString() { return Arrays.toString(Arrays.copyOfRange(a, 1, n + 1)); }
+
+    public static void main(String[] args) {
+        MaxHeap<Integer> h = new MaxHeap<>(new Integer[]{50, 30, 40, 10, 20, 35});
+        h.insert(45);
+        System.out.println("chèn 45:    " + h);
+        System.out.println("lấy ra " + h.deleteMax() + ":  " + h);
+
+        MaxHeap<Integer> b = new MaxHeap<>(new Integer[]{2, 5, 16, 4, 10, 23, 39, 18, 26, 15});
+        System.out.println("tạo đống:   " + b);
+        System.out.print("lấy hết:    ");
+        while (!b.isEmpty()) System.out.print(b.deleteMax() + " ");
+        System.out.println();
+    }
+}
+```
+```output
+chèn 45:    [50, 30, 45, 10, 20, 35, 40]
+lấy ra 50:  [45, 30, 40, 10, 20, 35]
+tạo đống:   [39, 26, 23, 18, 15, 2, 16, 5, 4, 10]
+lấy hết:    39 26 23 18 16 15 10 5 4 2
+```
+
+**▸ ĐỔI ĐỘ ƯU TIÊN, XÓA PHẦN TỬ BẤT KỲ**
+
+- Khóa ở vị trí $i$ **tăng**: cho nổi. Khóa **giảm**: cho chìm.
+- Xóa phần tử ở $i$: đổi với phần tử cuối, bỏ cuối, rồi cho phần tử ở $i$ nổi **hoặc** chìm. Phải thử cả hai, vì phần tử cuối có thể đến từ nhánh khác.
+
+**▸ ⚠️ LƯU Ý**
+
+- Mảng của đống **không** phải mảng đã sắp. Phần tử nhỏ nhất của đống cực đại nằm ở một lá nào đó, tìm nó tốn $O(n)$.
+- Đống cực đại không dùng để tìm kiếm phần tử bất kỳ. Việc đó là của [cây tìm kiếm nhị phân](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-7-tim-kiem/2-cay-tim-kiem-nhi-phan).
+- Trong `sink` phải kiểm tra `c < n` trước khi xét con phải.

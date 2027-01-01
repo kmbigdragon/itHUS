@@ -1,0 +1,155 @@
+---
+title: "4. Chèn vào danh sách liên kết"
+author: "Trần Đăng Quang Minh"
+description: "Chèn vào đầu, cuối và vị trí bất kỳ của danh sách liên kết đơn, ảnh động từng bước sửa liên kết, lỗi sai thứ tự gán làm mất đuôi."
+---
+
+**▸ CHÈN VÀO ĐẦU**
+
+- **Bước 1:** Tạo nút mới.
+- **Bước 2:** `newNode.next = head`.
+- **Bước 3:** `head = newNode`.
+
+![Nút E trở thành head mới](/content/MAT3514/C3/chen-dau.gif)
+
+Không phải đi qua nút nào: $O(1)$. Danh sách rỗng cũng đúng, vì khi đó `newNode.next = null`.
+
+**▸ CHÈN VÀO CUỐI**
+
+- **Bước 1:** Tạo nút mới. Danh sách rỗng thì `head = newNode`, xong.
+- **Bước 2:** Đi tới nút cuối, tức nút có `next == null`.
+- **Bước 3:** `last.next = newNode`.
+
+![Đi tới nút cuối rồi nối E vào](/content/MAT3514/C3/chen-cuoi.gif)
+
+Phải đi hết danh sách: $O(n)$. Giữ thêm biến `tail` trỏ tới nút cuối thì còn $O(1)$.
+
+**▸ CHÈN VÀO VỊ TRÍ BẤT KỲ**
+
+- **Bước 1:** Tạo nút mới. Vị trí 0 thì chèn vào đầu.
+- **Bước 2:** Đi tới nút ở vị trí `position - 1`, tức nút đứng **trước** chỗ cần chèn.
+- **Bước 3:** `newNode.next = current.next`.
+- **Bước 4:** `current.next = newNode`.
+
+![Chèn E vào giữa B và C](/content/MAT3514/C3/chen-giua.gif)
+
+**▸ ⚠️ THỨ TỰ HAI PHÉP GÁN**
+
+Làm bước 4 trước bước 3 là mất toàn bộ phần đuôi:
+
+![Gán ngược thứ tự làm E trỏ vào chính nó](/content/MAT3514/C3/chen-sai.gif)
+
+Quy tắc: **nối nút mới vào danh sách trước, cắt liên kết cũ sau.**
+
+**▸ CODE**
+
+```java title="InsertDemo.java"
+public class InsertDemo {
+    static class Node {
+        String data;
+        Node next;
+        Node(String data) { this.data = data; }
+    }
+
+    Node head;
+    int n;
+
+    void insertFirst(String data) {
+        Node node = new Node(data);
+        node.next = head;
+        head = node;
+        n++;
+    }
+
+    void insertLast(String data) {
+        if (head == null) { insertFirst(data); return; }
+        Node cur = head;
+        while (cur.next != null) cur = cur.next;
+        cur.next = new Node(data);
+        n++;
+    }
+
+    void insertAt(int position, String data) {
+        if (position < 0 || position > n)
+            throw new IndexOutOfBoundsException("vị trí " + position + ", n = " + n);
+        if (position == 0) { insertFirst(data); return; }
+        Node cur = head;
+        for (int i = 0; i < position - 1; i++) cur = cur.next;
+        Node node = new Node(data);
+        node.next = cur.next;       // nối trước
+        cur.next = node;            // cắt sau
+        n++;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        for (Node c = head; c != null; c = c.next) sb.append(c.data).append(" -> ");
+        return sb + "null";
+    }
+
+    public static void main(String[] args) {
+        InsertDemo list = new InsertDemo();
+        list.insertLast("B");       System.out.println(list);
+        list.insertFirst("A");      System.out.println(list);
+        list.insertLast("D");       System.out.println(list);
+        list.insertAt(2, "C");      System.out.println(list);
+        list.insertAt(4, "E");      System.out.println(list);
+        try {
+            list.insertAt(9, "X");
+        } catch (IndexOutOfBoundsException e) {
+            System.out.println("lỗi: " + e.getMessage());
+        }
+    }
+}
+```
+```output
+B -> null
+A -> B -> null
+A -> B -> D -> null
+A -> B -> C -> D -> null
+A -> B -> C -> D -> E -> null
+lỗi: vị trí 9, n = 5
+```
+
+**▸ CHÈN VÀO DANH SÁCH ĐÃ SẮP**
+
+Tìm nút cuối cùng có giá trị nhỏ hơn $x$ rồi chèn ngay sau nó. Mẹo để khỏi xét riêng trường hợp chèn đầu: dùng **nút giả** đứng trước `head`.
+
+```java title="SortedInsert.java"
+public class SortedInsert {
+    static class Node {
+        int data;
+        Node next;
+        Node(int data, Node next) { this.data = data; this.next = next; }
+    }
+
+    static Node insertSorted(Node head, int x) {
+        Node dummy = new Node(0, head), cur = dummy;
+        while (cur.next != null && cur.next.data < x) cur = cur.next;
+        cur.next = new Node(x, cur.next);
+        return dummy.next;
+    }
+
+    public static void main(String[] args) {
+        Node head = null;
+        for (int x : new int[]{5, 2, 9, 7, 1}) {
+            head = insertSorted(head, x);
+            for (Node c = head; c != null; c = c.next) System.out.print(c.data + " ");
+            System.out.println();
+        }
+    }
+}
+```
+```output
+5
+2 5
+2 5 9
+2 5 7 9
+1 2 5 7 9
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Chèn vào cuối thì vòng lặp dừng ở `cur.next != null`. Dừng ở `cur != null` là đã đi quá nút cuối, không nối được nữa.
+- Kiểm tra vị trí hợp lệ **trước** khi sửa bất cứ liên kết nào.

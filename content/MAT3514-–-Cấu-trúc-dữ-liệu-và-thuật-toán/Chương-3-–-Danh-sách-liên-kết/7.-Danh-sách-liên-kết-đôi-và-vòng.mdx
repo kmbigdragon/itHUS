@@ -1,0 +1,152 @@
+---
+title: "7. Danh sách liên kết đôi và vòng"
+author: "Trần Đăng Quang Minh"
+description: "Danh sách liên kết đôi với prev và next, xóa nút O(1), hai nút canh giúp bỏ trường hợp riêng, danh sách vòng và bài toán Josephus."
+---
+
+**▸ DANH SÁCH LIÊN KẾT ĐÔI**
+
+Mỗi nút có thêm `prev` trỏ về nút trước.
+
+![Chèn X rồi xóa B trong danh sách đôi](/content/MAT3514/C3/lien-ket-doi.gif)
+
+<Formula title="Chèn X vào sau A, và xóa B">
+
+- **Chèn:** `X.prev = A`, `X.next = A.next`, `A.next.prev = X`, `A.next = X`.
+- **Xóa:** `B.prev.next = B.next`, `B.next.prev = B.prev`.
+
+</Formula>
+
+- **Được:** đi được hai chiều, xóa một nút đã biết chỉ tốn $O(1)$, xóa nút cuối cũng $O(1)$.
+- **Mất:** thêm một tham chiếu mỗi nút, mỗi thao tác phải sửa gấp đôi số liên kết.
+
+`java.util.LinkedList` là danh sách liên kết đôi.
+
+**▸ HAI NÚT CANH**
+
+Dùng hai nút giả `first` và `last` ở hai đầu. Mọi nút thật luôn có nút trước và nút sau, nên chèn và xóa không còn trường hợp riêng nào.
+
+```java title="DoublyLinkedList.java"
+public class DoublyLinkedList<T> {
+    private class Node {
+        T data;
+        Node prev, next;
+        Node(T data) { this.data = data; }
+    }
+
+    private final Node first = new Node(null), last = new Node(null);   // nút canh
+    private int n = 0;
+
+    public DoublyLinkedList() {
+        first.next = last;
+        last.prev = first;
+    }
+
+    private void insertAfter(Node a, T data) {
+        Node x = new Node(data);
+        x.prev = a;
+        x.next = a.next;
+        a.next.prev = x;        // dùng a.next trước khi đổi nó
+        a.next = x;
+        n++;
+    }
+
+    private T unlink(Node b) {
+        if (n == 0) throw new IllegalStateException("danh sách rỗng");
+        b.prev.next = b.next;
+        b.next.prev = b.prev;
+        n--;
+        return b.data;
+    }
+
+    public void addFirst(T data) { insertAfter(first, data); }
+    public void addLast(T data) { insertAfter(last.prev, data); }
+    public T removeFirst() { return unlink(first.next); }
+    public T removeLast() { return unlink(last.prev); }
+
+    public String forward() {
+        StringBuilder sb = new StringBuilder();
+        for (Node c = first.next; c != last; c = c.next) sb.append(c.data).append(" ");
+        return sb.toString();
+    }
+
+    public String backward() {
+        StringBuilder sb = new StringBuilder();
+        for (Node c = last.prev; c != first; c = c.prev) sb.append(c.data).append(" ");
+        return sb.toString();
+    }
+
+    public static void main(String[] args) {
+        DoublyLinkedList<String> d = new DoublyLinkedList<>();
+        d.addLast("B");
+        d.addLast("C");
+        d.addFirst("A");
+        d.addLast("D");
+        System.out.println("xuôi:  " + d.forward());
+        System.out.println("ngược: " + d.backward());
+        System.out.println("lấy " + d.removeFirst() + " và " + d.removeLast() + ", còn " + d.forward());
+    }
+}
+```
+```output
+xuôi:  A B C D
+ngược: D C B A
+lấy A và D, còn B C
+```
+
+**▸ DANH SÁCH VÒNG**
+
+Nút cuối trỏ về nút đầu, không có `null`.
+
+![Nút cuối D trỏ về A](/content/MAT3514/C3/vong.svg)
+
+- Giữ `tail` thay vì `head`: `tail.next` là nút đầu, nên chèn cả hai đầu đều $O(1)$.
+- Duyệt dừng khi **quay lại nút xuất phát**, không phải khi gặp `null`.
+- Dùng cho việc xoay vòng: chia lượt CPU, lượt chơi, danh sách phát lặp lại.
+
+**▸ BÀI TOÁN JOSEPHUS**
+
+$n$ người ngồi vòng tròn, đếm từ người số 1, cứ đến người thứ $k$ thì loại. Ai còn lại cuối cùng?
+
+```java title="Josephus.java"
+public class Josephus {
+    static class Node {
+        final int id;
+        Node next;
+        Node(int id) { this.id = id; }
+    }
+
+    static int survivor(int n, int k) {
+        Node tail = new Node(1);
+        tail.next = tail;
+        for (int i = 2; i <= n; i++) {
+            Node x = new Node(i);
+            x.next = tail.next;
+            tail.next = x;
+            tail = x;
+        }
+        Node prev = tail;
+        StringBuilder out = new StringBuilder();
+        while (prev.next != prev) {
+            for (int i = 1; i < k; i++) prev = prev.next;
+            out.append(prev.next.id).append(" ");
+            prev.next = prev.next.next;         // loại người thứ k
+        }
+        System.out.println("thứ tự bị loại: " + out);
+        return prev.id;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("còn lại: " + survivor(7, 3));
+    }
+}
+```
+```output
+thứ tự bị loại: 3 6 2 7 5 1
+còn lại: 4
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Chèn trong danh sách đôi: phải gán `a.next.prev` **trước** `a.next`. Ngược lại thì `a.next` đã là nút mới.
+- Duyệt danh sách vòng bằng `while (cur != null)` là lặp vô hạn.

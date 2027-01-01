@@ -1,0 +1,190 @@
+---
+title: "1. Ngăn xếp"
+author: "Trần Đăng Quang Minh"
+description: "Ngăn xếp (stack) theo quy tắc vào sau ra trước LIFO, các phép push, pop, peek, cài bằng mảng và danh sách liên kết trong Java."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+**Ngăn xếp** (stack) là danh sách mà việc thêm và lấy chỉ làm ở **một đầu**, gọi là **đỉnh**. Vào sau thì ra trước: **LIFO** (last in, first out). Giống chồng đĩa: đặt lên trên và lấy từ trên.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phép toán</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ý nghĩa</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chi phí</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`push(x)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đặt `x` lên đỉnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`pop()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lấy phần tử ở đỉnh ra và trả về nó</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`peek()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xem phần tử ở đỉnh, không lấy ra</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`isEmpty()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ngăn xếp rỗng không?</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+![push A B C, pop, push D, pop, pop](/content/MAT3514/C4/ngan-xep.gif)
+
+Dãy thao tác trên lấy ra lần lượt `C`, `D`, `B`. Trong ngăn xếp còn `A`.
+
+**▸ CÀI BẰNG MẢNG**
+
+Biến `n` là số phần tử. Đỉnh nằm ở `a[n-1]`.
+- **push:** `a[n++] = x`. Đầy thì gấp đôi mảng.
+- **pop:** `x = a[--n]`, rồi gán `a[n] = null`.
+
+**▸ CÀI BẰNG DANH SÁCH LIÊN KẾT**
+
+Đỉnh là `head`, vì chèn và xóa ở đầu danh sách đơn đều $O(1)$. Đặt đỉnh ở cuối thì `pop` tốn $O(n)$.
+
+```java title="StackDemo.java"
+interface MyStack<T> {
+    void push(T x);
+    T pop();
+    T peek();
+    boolean isEmpty();
+}
+
+class ArrayStack<T> implements MyStack<T> {
+    private Object[] a = new Object[2];
+    private int n = 0;
+
+    public void push(T x) {
+        if (n == a.length) a = java.util.Arrays.copyOf(a, 2 * n);
+        a[n++] = x;
+    }
+
+    public T pop() {
+        T x = peek();
+        a[--n] = null;
+        return x;
+    }
+
+    @SuppressWarnings("unchecked")
+    public T peek() {
+        if (n == 0) throw new IllegalStateException("ngăn xếp rỗng");
+        return (T) a[n - 1];
+    }
+
+    public boolean isEmpty() { return n == 0; }
+}
+
+class LinkedStack<T> implements MyStack<T> {
+    private record Node<T>(T data, Node<T> next) {}
+
+    private Node<T> top = null;
+
+    public void push(T x) { top = new Node<>(x, top); }
+
+    public T pop() {
+        T x = peek();
+        top = top.next();
+        return x;
+    }
+
+    public T peek() {
+        if (top == null) throw new IllegalStateException("ngăn xếp rỗng");
+        return top.data();
+    }
+
+    public boolean isEmpty() { return top == null; }
+}
+
+public class StackDemo {
+    static void test(String name, MyStack<String> s) {
+        System.out.print(name + ": ");
+        for (String op : "A B C - D - -".split(" ")) {      // dấu - là pop
+            if (op.equals("-")) System.out.print(s.pop() + " ");
+            else s.push(op);
+        }
+        System.out.println("| đỉnh còn lại " + s.peek());
+        s.pop();
+        try {
+            s.pop();
+        } catch (IllegalStateException e) {
+            System.out.println("  lỗi: " + e.getMessage());
+        }
+    }
+
+    public static void main(String[] args) {
+        test("mảng", new ArrayStack<>());
+        test("liên kết", new LinkedStack<>());
+    }
+}
+```
+```output
+mảng: C D B | đỉnh còn lại A
+  lỗi: ngăn xếp rỗng
+liên kết: C D B | đỉnh còn lại A
+  lỗi: ngăn xếp rỗng
+```
+
+**▸ SO SÁNH HAI CÁCH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mảng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Danh sách liên kết</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`push`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$ trung bình, lúc gấp đôi là $O(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">luôn $O(1)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`pop`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bộ nhớ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có thể thừa tới nửa mảng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thêm một tham chiếu mỗi phần tử</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Thực tế</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thường nhanh hơn vì dữ liệu nằm liền nhau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chậm hơn một chút</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ NGĂN XẾP LỜI GỌI**
+
+Mỗi lần gọi phương thức, máy ảo Java đẩy một khung chứa tham số và biến cục bộ lên ngăn xếp, trả về thì lấy khung ra. Vì vậy:
+- Đệ quy quá sâu gây `StackOverflowError`.
+- Mọi thuật toán đệ quy đều viết lại được bằng vòng lặp và một ngăn xếp tự quản.
+
+**▸ TRONG THƯ VIỆN JAVA**
+
+Dùng `Deque<T> s = new ArrayDeque<>();` với `push`, `pop`, `peek`. Lớp `java.util.Stack` là lớp cũ, chậm hơn và cho phép truy cập cả giữa ngăn xếp nên không nên dùng.
+
+**▸ ⚠️ LƯU Ý**
+
+- `pop` và `peek` trên ngăn xếp rỗng phải báo lỗi. `ArrayDeque.pop()` ném `NoSuchElementException`, còn `peek()` trả về `null`.
+- `ArrayDeque` không chứa được `null`.

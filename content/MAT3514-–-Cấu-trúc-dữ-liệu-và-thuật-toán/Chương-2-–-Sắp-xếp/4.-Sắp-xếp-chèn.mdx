@@ -1,0 +1,128 @@
+---
+title: "4. Sắp xếp chèn"
+author: "Trần Đăng Quang Minh"
+description: "Thuật toán sắp xếp chèn từng bước, ảnh động, code Java, liên hệ với số nghịch thế và vì sao rất nhanh khi mảng gần như đã sắp."
+---
+
+**▸ Ý TƯỞNG**
+
+Giống xếp bài trên tay: phần bên trái luôn có thứ tự, lấy lá tiếp theo rồi chèn vào đúng chỗ.
+
+**▸ THUẬT TOÁN**
+
+- **Bước 1:** Với $i$ từ $1$ tới $n - 1$: nhớ `x = a[i]`.
+- **Bước 2:** Từ $j = i - 1$ đi ngược về đầu: khi $a[j] > x$ thì dời $a[j]$ sang phải một ô.
+- **Bước 3:** Đặt `x` vào ô trống vừa tạo ra.
+
+**▸ MINH HỌA**
+
+![Sắp xếp chèn trên mảng 5 2 6 1 4 3](/content/MAT3514/C2/chen.gif)
+
+**▸ CODE**
+
+```java title="InsertionSort.java"
+import java.util.Arrays;
+
+public class InsertionSort {
+    static int compares, shifts;
+
+    static void insertionSort(int[] a) {
+        for (int i = 1; i < a.length; i++) {
+            int x = a[i], j = i - 1;
+            while (j >= 0) {
+                compares++;
+                if (a[j] <= x) break;
+                a[j + 1] = a[j];        // dời sang phải, không đổi chỗ
+                shifts++;
+                j--;
+            }
+            a[j + 1] = x;
+            System.out.println("chèn " + x + ": " + Arrays.toString(a));
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] a = {5, 2, 6, 1, 4, 3};
+        insertionSort(a);
+        System.out.println("so sánh " + compares + ", dời chỗ " + shifts);
+
+        compares = shifts = 0;
+        insertionSort(new int[]{1, 2, 3, 5, 4});
+        System.out.println("gần như đã sắp: so sánh " + compares + ", dời chỗ " + shifts);
+    }
+}
+```
+```output
+chèn 2: [2, 5, 6, 1, 4, 3]
+chèn 6: [2, 5, 6, 1, 4, 3]
+chèn 1: [1, 2, 5, 6, 4, 3]
+chèn 4: [1, 2, 4, 5, 6, 3]
+chèn 3: [1, 2, 3, 4, 5, 6]
+so sánh 12, dời chỗ 9
+chèn 2: [1, 2, 3, 5, 4]
+chèn 3: [1, 2, 3, 5, 4]
+chèn 5: [1, 2, 3, 5, 4]
+chèn 4: [1, 2, 3, 4, 5]
+gần như đã sắp: so sánh 5, dời chỗ 1
+```
+
+**▸ ĐÚNG ĐẮN**
+
+**Bất biến:** trước vòng $i$, đoạn $a[0..i-1]$ gồm đúng các phần tử ban đầu của đoạn đó và đã tăng dần.
+- **Khởi tạo:** $i = 1$, đoạn một phần tử.
+- **Duy trì:** các phần tử lớn hơn $x$ dời sang phải, $x$ vào giữa, đoạn dài thêm 1 vẫn tăng dần.
+- **Kết thúc:** $i = n$, cả mảng tăng dần.
+
+**▸ ĐỘ PHỨC TẠP**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trường hợp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">So sánh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dời chỗ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thời gian</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tốt nhất: đã có thứ tự</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n - 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Xấu nhất: thứ tự ngược</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{n(n-1)}{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{n(n-1)}{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(n^2)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Trung bình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khoảng $\frac{n^2}{4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{n(n-1)}{4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(n^2)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<Formula title="Chi phí theo số nghịch thế">
+
+Số lần dời chỗ đúng bằng số nghịch thế $I$, nên thời gian là $\Theta(n + I)$.
+
+</Formula>
+
+Mảng **gần như đã sắp** có ít nghịch thế nên chạy gần tuyến tính. Bộ nhớ thêm $O(1)$, **ổn định**.
+
+**▸ KHI NÀO DÙNG**
+
+- Mảng nhỏ (vài chục phần tử): thường nhanh hơn cả trộn và nhanh vì hằng số bé. Thư viện Java cũng chuyển sang chèn khi đoạn cần sắp ngắn.
+- Dữ liệu đến lần lượt, cần giữ thứ tự sau mỗi lần thêm.
+
+**▸ ⚠️ LƯU Ý**
+
+- Phải kiểm tra `j >= 0` **trước** khi đọc `a[j]`, nếu không sẽ truy cập `a[-1]`.
+- Dùng `a[j] <= x` để dừng. Nếu dừng khi `a[j] < x` thì các phần tử bằng nhau bị đảo thứ tự.
+- Tìm chỗ chèn bằng tìm kiếm nhị phân giảm số so sánh còn $O(n \log n)$, nhưng vẫn phải dời chỗ $O(n^2)$.

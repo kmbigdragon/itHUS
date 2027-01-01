@@ -1,0 +1,83 @@
+---
+title: "3. Sắp xếp chọn"
+author: "Trần Đăng Quang Minh"
+description: "Thuật toán sắp xếp chọn từng bước, ảnh động, code Java, vì sao số phép so sánh luôn như nhau và vì sao không ổn định."
+---
+
+**▸ Ý TƯỞNG**
+
+Mỗi lượt tìm phần tử **nhỏ nhất** của phần chưa sắp, đổi nó về đầu phần đó.
+
+**▸ THUẬT TOÁN**
+
+- **Bước 1:** Với $i$ từ $0$ tới $n - 2$, đặt `min = i`.
+- **Bước 2:** Với $j$ từ $i + 1$ tới $n - 1$: nếu $a[j] < a[min]$ thì `min = j`.
+- **Bước 3:** Nếu `min != i` thì đổi chỗ $a[i]$ với $a[min]$.
+
+**▸ MINH HỌA**
+
+![Sắp xếp chọn trên mảng 5 2 6 1 4 3](/content/MAT3514/C2/chon.gif)
+
+**▸ CODE**
+
+```java title="SelectionSort.java"
+import java.util.Arrays;
+
+public class SelectionSort {
+    static int compares, swaps;
+
+    static void selectionSort(int[] a) {
+        for (int i = 0; i < a.length - 1; i++) {
+            int min = i;
+            for (int j = i + 1; j < a.length; j++) {
+                compares++;
+                if (a[j] < a[min]) min = j;     // chỉ nhớ vị trí, chưa đổi chỗ
+            }
+            if (min != i) {
+                int t = a[i];
+                a[i] = a[min];
+                a[min] = t;
+                swaps++;
+            }
+            System.out.println("i = " + i + ": " + Arrays.toString(a));
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] a = {5, 2, 6, 1, 4, 3};
+        selectionSort(a);
+        System.out.println("so sánh " + compares + ", đổi chỗ " + swaps);
+    }
+}
+```
+```output
+i = 0: [1, 2, 6, 5, 4, 3]
+i = 1: [1, 2, 6, 5, 4, 3]
+i = 2: [1, 2, 3, 5, 4, 6]
+i = 3: [1, 2, 3, 4, 5, 6]
+i = 4: [1, 2, 3, 4, 5, 6]
+so sánh 15, đổi chỗ 3
+```
+
+**▸ ĐỘ PHỨC TẠP**
+
+<Formula title="Số phép so sánh luôn như nhau">
+
+$$
+(n-1) + (n-2) + \dots + 1 = \frac{n(n-1)}{2} = \Theta(n^2)
+$$
+
+</Formula>
+
+- So sánh: $\frac{n(n-1)}{2}$ trong **mọi** trường hợp, kể cả khi mảng đã sắp.
+- Đổi chỗ: nhiều nhất $n - 1$ lần. Đây là ưu điểm khi việc **ghi** tốn kém, ví dụ bản ghi lớn.
+- Bộ nhớ thêm $O(1)$.
+
+**▸ KHÔNG ỔN ĐỊNH**
+
+Xét $(2_a, 2_b, 1)$. Lượt đầu đổi $2_a$ với $1$, được $(1, 2_b, 2_a)$: hai số 2 đã đảo thứ tự. Nguyên nhân là đổi chỗ qua khoảng cách xa, nhảy qua phần tử bằng nó.
+
+**▸ ⚠️ LƯU Ý**
+
+- Đổi chỗ **sau khi** vòng trong kết thúc. Đổi ngay mỗi khi gặp phần tử nhỏ hơn thì vẫn đúng, nhưng số lần đổi tăng lên $\Theta(n^2)$.
+- `min` là **vị trí**, không phải giá trị.

@@ -1,0 +1,145 @@
+---
+title: "8. Đảo ngược và hai con trỏ"
+author: "Trần Đăng Quang Minh"
+description: "Đảo ngược danh sách liên kết bằng ba con trỏ, tìm nút giữa, nút thứ n từ cuối, phát hiện chu trình và kiểm tra đối xứng bằng Java."
+---
+
+**▸ ĐẢO NGƯỢC**
+
+Đi dọc danh sách, quay từng mũi tên `next` ngược lại. Trước khi quay phải **nhớ** nút kế tiếp.
+
+- **Bước 1:** `prev = null`, `cur = head`.
+- **Bước 2:** Khi `cur != null`: `next = cur.next`, `cur.next = prev`, `prev = cur`, `cur = next`.
+- **Bước 3:** `prev` là `head` mới.
+
+![Quay từng liên kết với prev, cur, next](/content/MAT3514/C3/dao-nguoc.gif)
+
+Thời gian $O(n)$, bộ nhớ thêm $O(1)$.
+
+**▸ NÚT GIỮA: CHẬM VÀ NHANH**
+
+`slow` đi 1 bước, `fast` đi 2 bước. Khi `fast` tới cuối thì `slow` ở giữa. Chỉ duyệt một lượt, không cần biết độ dài.
+
+![slow và fast cùng xuất phát từ head](/content/MAT3514/C3/nut-giua.gif)
+
+Số nút chẵn thì có hai nút giữa. Điều kiện `fast != null && fast.next != null` cho nút giữa **thứ hai**, còn `fast.next != null && fast.next.next != null` cho nút **thứ nhất**.
+
+**▸ NÚT THỨ n TỪ CUỐI**
+
+Cho `fast` đi trước $n$ bước, rồi hai con trỏ cùng tiến. Khi `fast` là `null` thì `slow` ở đúng nút cần tìm.
+
+![Giữ khoảng cách 3 bước giữa hai con trỏ](/content/MAT3514/C3/thu-n-tu-cuoi.gif)
+
+**▸ PHÁT HIỆN CHU TRÌNH (FLOYD)**
+
+Nếu danh sách bị nối vòng, `fast` sẽ không bao giờ gặp `null` mà sẽ **đuổi kịp** `slow`: mỗi bước khoảng cách giữa chúng giảm đúng 1. Không có vòng thì `fast` tới `null`.
+
+**▸ KIỂM TRA ĐỐI XỨNG (PALINDROME)**
+
+- **Bước 1:** Tìm nút giữa.
+- **Bước 2:** Đảo ngược nửa sau.
+- **Bước 3:** So từng nút của hai nửa.
+
+Tốn $O(n)$ thời gian, $O(1)$ bộ nhớ thêm. Cách dễ hơn là chép sang mảng rồi so hai đầu, tốn $O(n)$ bộ nhớ.
+
+**▸ CODE**
+
+```java title="TwoPointers.java"
+public class TwoPointers {
+    static class Node {
+        int data;
+        Node next;
+        Node(int data, Node next) { this.data = data; this.next = next; }
+    }
+
+    static Node of(int... a) {
+        Node h = null;
+        for (int i = a.length - 1; i >= 0; i--) h = new Node(a[i], h);
+        return h;
+    }
+
+    static Node reverse(Node head) {
+        Node prev = null, cur = head;
+        while (cur != null) {
+            Node next = cur.next;
+            cur.next = prev;
+            prev = cur;
+            cur = next;
+        }
+        return prev;
+    }
+
+    static Node middle(Node head) {
+        Node slow = head, fast = head;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        return slow;
+    }
+
+    static Node nthFromEnd(Node head, int n) {
+        Node slow = head, fast = head;
+        for (int i = 0; i < n; i++) {
+            if (fast == null) return null;      // danh sách ngắn hơn n
+            fast = fast.next;
+        }
+        while (fast != null) {
+            slow = slow.next;
+            fast = fast.next;
+        }
+        return slow;
+    }
+
+    static boolean hasCycle(Node head) {
+        Node slow = head, fast = head;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+            if (slow == fast) return true;
+        }
+        return false;
+    }
+
+    static boolean isPalindrome(Node head) {
+        Node b = reverse(middle(head));
+        for (Node a = head; b != null; a = a.next, b = b.next)
+            if (a.data != b.data) return false;
+        return true;
+    }
+
+    static String show(Node h) {
+        StringBuilder sb = new StringBuilder();
+        for (; h != null; h = h.next) sb.append(h.data).append(" ");
+        return sb.toString().trim();
+    }
+
+    public static void main(String[] args) {
+        System.out.println("đảo ngược:      " + show(reverse(of(1, 2, 3, 4, 5))));
+        System.out.println("giữa (7 nút):   " + middle(of(1, 2, 3, 4, 5, 6, 7)).data);
+        System.out.println("giữa (6 nút):   " + middle(of(1, 2, 3, 4, 5, 6)).data);
+        System.out.println("thứ 3 từ cuối:  " + nthFromEnd(of(1, 2, 3, 4, 5, 6, 7), 3).data);
+        System.out.println("1 2 3 2 1:      " + isPalindrome(of(1, 2, 3, 2, 1)));
+        System.out.println("1 2 2 3:        " + isPalindrome(of(1, 2, 2, 3)));
+        Node h = of(1, 2, 3, 4);
+        System.out.print("có vòng:        " + hasCycle(h) + " -> ");
+        h.next.next.next.next = h.next;         // nối 4 về 2
+        System.out.println(hasCycle(h));
+    }
+}
+```
+```output
+đảo ngược:      5 4 3 2 1
+giữa (7 nút):   4
+giữa (6 nút):   4
+thứ 3 từ cuối:  5
+1 2 3 2 1:      true
+1 2 2 3:        false
+có vòng:        false -> true
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Trong điều kiện lặp, kiểm tra `fast != null` **trước** `fast.next != null`.
+- Đảo ngược quên gán `next = cur.next` trước là mất phần còn lại.
+- `isPalindrome` ở trên làm hỏng danh sách gốc. Cần giữ nguyên thì đảo nửa sau lại lần nữa.

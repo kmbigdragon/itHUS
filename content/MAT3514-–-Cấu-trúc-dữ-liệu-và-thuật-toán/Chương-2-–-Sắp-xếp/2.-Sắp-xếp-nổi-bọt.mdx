@@ -1,0 +1,110 @@
+---
+title: "2. Sắp xếp nổi bọt"
+author: "Trần Đăng Quang Minh"
+description: "Thuật toán sắp xếp nổi bọt từng bước, ảnh động, code Java có dừng sớm, số phép so sánh và đổi chỗ trong ba trường hợp."
+---
+
+**▸ Ý TƯỞNG**
+
+Đi từ trái sang phải, gặp hai phần tử **kề nhau** sai thứ tự thì đổi chỗ. Hết một lượt, phần tử lớn nhất "nổi" về cuối mảng.
+
+**▸ THUẬT TOÁN**
+
+- **Bước 1:** Đặt `end = n - 1`.
+- **Bước 2:** Với $j$ từ $0$ tới `end - 1`: nếu $a[j] > a[j+1]$ thì đổi chỗ.
+- **Bước 3:** Nếu cả lượt không đổi chỗ lần nào thì mảng đã có thứ tự, dừng.
+- **Bước 4:** Giảm `end` đi 1, quay lại bước 2 cho tới khi `end = 0`.
+
+**▸ MINH HỌA**
+
+![Sắp xếp nổi bọt trên mảng 5 2 6 1 4 3](/content/MAT3514/C2/noi-bot.gif)
+
+**▸ CODE**
+
+```java title="BubbleSort.java"
+import java.util.Arrays;
+
+public class BubbleSort {
+    static int compares, swaps;
+
+    static void bubbleSort(int[] a) {
+        for (int end = a.length - 1; end > 0; end--) {
+            boolean swapped = false;
+            for (int j = 0; j < end; j++) {
+                compares++;
+                if (a[j] > a[j + 1]) {
+                    int t = a[j];
+                    a[j] = a[j + 1];
+                    a[j + 1] = t;
+                    swaps++;
+                    swapped = true;
+                }
+            }
+            System.out.println("sau lượt " + (a.length - end) + ": " + Arrays.toString(a));
+            if (!swapped) break;        // không đổi chỗ lần nào: đã có thứ tự
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] a = {5, 2, 6, 1, 4, 3};
+        bubbleSort(a);
+        System.out.println("so sánh " + compares + ", đổi chỗ " + swaps);
+    }
+}
+```
+```output
+sau lượt 1: [2, 5, 1, 4, 3, 6]
+sau lượt 2: [2, 1, 4, 3, 5, 6]
+sau lượt 3: [1, 2, 3, 4, 5, 6]
+sau lượt 4: [1, 2, 3, 4, 5, 6]
+so sánh 14, đổi chỗ 9
+```
+
+9 lần đổi chỗ, đúng bằng [số nghịch thế](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-2-sap-xep/1-bai-toan-sap-xep) của dãy ban đầu.
+
+**▸ ĐÚNG ĐẮN**
+
+**Bất biến:** sau lượt thứ $k$, $k$ phần tử lớn nhất đã nằm đúng chỗ ở cuối mảng. Trong một lượt, khi gặp phần tử lớn nhất của phần chưa sắp, nó luôn thắng mọi phép so sánh sau đó nên bị đẩy tới vị trí `end`.
+
+**▸ ĐỘ PHỨC TẠP**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trường hợp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">So sánh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đổi chỗ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thời gian</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tốt nhất: đã có thứ tự</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n - 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Xấu nhất: thứ tự ngược</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{n(n-1)}{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{n(n-1)}{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(n^2)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Trung bình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khoảng $\frac{n^2}{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{n(n-1)}{4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(n^2)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Bộ nhớ thêm $O(1)$. **Ổn định**, vì chỉ đổi chỗ khi $a[j] > a[j+1]$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Viết `>=` thay vì `>` thì mất tính ổn định, lại đổi chỗ thừa.
+- Không có biến `swapped` thì trường hợp tốt nhất cũng là $\Theta(n^2)$.
+- Vòng trong chạy tới `j < end`, vì có truy cập `a[j + 1]`.

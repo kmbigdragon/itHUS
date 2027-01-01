@@ -1,0 +1,195 @@
+---
+title: "1. Kiểu dữ liệu trừu tượng"
+author: "Trần Đăng Quang Minh"
+description: "Phân biệt kiểu dữ liệu, kiểu dữ liệu trừu tượng (ADT) và cấu trúc dữ liệu, cách dùng interface trong Java để tách mô tả khỏi cài đặt."
+---
+
+**▸ KIỂU DỮ LIỆU**
+
+Một kiểu dữ liệu gồm ba thứ:
+- **tập giá trị** có thể nhận,
+- **cách biểu diễn** trong bộ nhớ,
+- **các phép toán** thực hiện được.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kiểu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kích thước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khoảng giá trị</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`byte`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1 byte</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-128$ tới $127$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`short`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2 byte</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-32768$ tới $32767$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`int`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4 byte</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-2^{31}$ tới $2^{31} - 1$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`long`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8 byte</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-2^{63}$ tới $2^{63} - 1$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`float`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4 byte</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khoảng 7 chữ số có nghĩa</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`double`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8 byte</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khoảng 16 chữ số có nghĩa</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`char`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2 byte</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0$ tới $65535$ (Unicode)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`boolean`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tùy máy ảo</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`true`, `false`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ KIỂU DỮ LIỆU TRỪU TƯỢNG (ADT)**
+
+<Formula title="Định nghĩa">
+
+**Kiểu dữ liệu trừu tượng** chỉ nêu tập giá trị và các phép toán, **không** nói dữ liệu được lưu thế nào.
+
+</Formula>
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">ADT</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phép toán chính</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cài bằng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Danh sách</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chèn, xóa, lấy theo vị trí</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mảng, danh sách liên kết</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Ngăn xếp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">push, pop, peek</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mảng, danh sách liên kết</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hàng đợi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">enqueue, dequeue</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mảng vòng, danh sách liên kết</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hàng đợi ưu tiên</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">insert, deleteMax</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đống nhị phân</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Từ điển</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tìm, chèn, xóa theo khóa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cây tìm kiếm, bảng băm</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đồ thị</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">duyệt, tìm đường</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ma trận kề, danh sách kề</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+ADT trả lời câu hỏi **làm được gì**. Cấu trúc dữ liệu trả lời câu hỏi **làm thế nào**.
+
+**▸ INTERFACE TRONG JAVA**
+
+`interface` chính là cách viết một ADT trong Java: chỉ khai báo phương thức, không có thân.
+
+```java title="ListInterface.java"
+public interface ListInterface<T> extends Iterable<T> {
+    void add(T data);               // thêm vào cuối
+    T get(int i);
+    void set(int i, T data);
+    void remove(int i);
+    int indexOf(T data);            // vị trí đầu tiên, không có thì -1
+    boolean isContain(T data);
+    int size();
+    boolean isEmpty();
+}
+```
+
+![Một interface, hai lớp cài đặt](/content/MAT3514/C3/adt.svg)
+
+Nơi dùng khai báo biến theo interface, nên đổi cách cài đặt chỉ phải sửa một chỗ:
+
+```java
+ListInterface<String> names = new SimpleArrayList<>();
+ListInterface<String> names = new SimpleLinkedList<>();   // phần còn lại giữ nguyên
+```
+
+**▸ NHẮC LẠI VỀ INTERFACE**
+
+- Không tạo được đối tượng bằng `new ListInterface<>()`, nhưng dùng làm **kiểu của biến** thì được.
+- Lớp `implements` interface phải viết đủ mọi phương thức chưa có thân.
+- Phương thức `default` và `static` trong interface có thân. Lớp cài đặt ghi đè được `default`.
+- Một lớp cài được nhiều interface.
+
+```java title="ShapeDemo.java"
+interface Shape {
+    double area();
+    double perimeter();
+
+    default int compareArea(Shape other) {          // có sẵn cho mọi hình
+        return Double.compare(area(), other.area());
+    }
+}
+
+record Square(double side) implements Shape {
+    public double area() { return side * side; }
+    public double perimeter() { return 4 * side; }
+}
+
+record Circle(double r) implements Shape {
+    public double area() { return Math.PI * r * r; }
+    public double perimeter() { return 2 * Math.PI * r; }
+}
+
+public class ShapeDemo {
+    public static void main(String[] args) {
+        Shape a = new Square(3), b = new Circle(1.5);
+        System.out.printf("vuông %.2f, tròn %.2f%n", a.area(), b.area());
+        System.out.println("so diện tích: " + a.compareArea(b));
+    }
+}
+```
+```output
+vuông 9.00, tròn 7.07
+so diện tích: 1
+```
+
+**▸ KIỂU TỔNG QUÁT**
+
+`<T>` là tham số kiểu, được thay bằng kiểu thật khi dùng. Nhờ nó, một lớp danh sách dùng được cho `String`, `Integer`, `Card`... mà trình dịch vẫn kiểm tra kiểu. Kiểu nguyên thủy không thay vào được, phải dùng `Integer` thay cho `int`.
+
+**▸ ⚠️ LƯU Ý**
+
+- "Danh sách" là ADT. "Danh sách liên kết" là một cấu trúc dữ liệu để cài ADT đó. Đừng dùng lẫn.
+- `remove(int i)` của `List` trong thư viện Java dễ nhầm: với `List<Integer>`, `remove(3)` xóa **vị trí** 3, còn `remove(Integer.valueOf(3))` xóa **giá trị** 3.

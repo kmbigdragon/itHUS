@@ -1,0 +1,138 @@
+---
+title: "4. Hệ thức truy hồi"
+author: "Trần Đăng Quang Minh"
+description: "Lập hệ thức truy hồi cho thuật toán đệ quy, giải bằng khai triển, cây đệ quy, đoán rồi quy nạp, kèm ví dụ hay bị nhầm."
+---
+
+**▸ VÌ SAO CẦN**
+
+Thuật toán đệ quy tự gọi chính nó nên $T(n)$ cũng được viết qua $T$ của bài toán nhỏ hơn.
+
+<Formula title="Cách lập">
+
+$T(n)$ = (số lời gọi đệ quy) × $T$(kích thước bài toán con) + chi phí phần việc còn lại
+
+</Formula>
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thuật toán</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hệ thức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết quả</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Giai thừa, duyệt danh sách</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$T(n) = T(n-1) + c$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Sắp xếp chọn viết đệ quy</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$T(n) = T(n-1) + n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(n^2)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tìm kiếm nhị phân</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$T(n) = T(n/2) + c$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(\log n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Duyệt cây cân đối</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$T(n) = 2T(n/2) + c$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(n)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Sắp xếp trộn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$T(n) = 2T(n/2) + n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(n \log n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Tháp Hà Nội</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$T(n) = 2T(n-1) + 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(2^n)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CÁCH 1: KHAI TRIỂN**
+
+Thay liên tiếp cho tới điều kiện dừng. Ví dụ $T(n) = T(n-1) + n$, $T(1) = 1$:
+$$
+T(n) = n + (n - 1) + T(n - 2) = \dots = n + (n-1) + \dots + 2 + 1 = \frac{n(n+1)}{2}
+$$
+
+Ví dụ $T(n) = 3T(n-1)$, $T(0) = 1$:
+$$
+T(n) = 3T(n-1) = 3^2 T(n-2) = \dots = 3^n T(0) = 3^n
+$$
+
+**▸ CÁCH 2: CÂY ĐỆ QUY**
+
+Mỗi nút ghi phần việc **ngoài** lời gọi đệ quy, cộng theo từng tầng rồi cộng các tầng.
+
+![Cộng từng tầng của cây đệ quy T(n) = 2T(n/2) + n](/content/MAT3514/C1/cay-de-quy.gif)
+
+**▸ CÁCH 3: ĐOÁN RỒI CHỨNG MINH QUY NẠP**
+
+Chứng minh $T(n) = 3T(n-1) + 2$, $T(1) = 1$ có nghiệm $T(n) = 2 \cdot 3^{n-1} - 1$.
+- $n = 1$: $2 \cdot 1 - 1 = 1$, đúng.
+- Giả sử đúng với $n - 1$. Khi đó $T(n) = 3(2 \cdot 3^{n-2} - 1) + 2 = 2 \cdot 3^{n-1} - 1$, đúng.
+
+**Mẹo để đoán:** với $T(n) = aT(n-1) + b$ và $a \ne 1$, cộng thêm hằng số $\frac{b}{a-1}$ vào hai vế thì thành cấp số nhân. Ở đây $T(n) + 1 = 3(T(n-1) + 1)$.
+
+<Formula title="Kiểu giảm dần: T(n) = a·T(n − b) + Θ(nᵏ)">
+
+$$
+T(n) = \begin{cases} \Theta(n^{k+1}) & a = 1 \\ \Theta(a^{n/b}) & a > 1 \end{cases}
+$$
+
+Áp dụng khi phần ngoài luôn dương. Có dấu trừ thì phải khai triển, xem ví dụ ngay dưới.
+
+</Formula>
+
+**▸ VÍ DỤ HAY NHẦM**
+
+$T(n) = 2T(n-1) - 1$, $T(0) = 1$. Nhìn số 2 dễ kết luận $2^n$. Khai triển:
+$$
+T(n) = 2^n T(0) - (2^{n-1} + \dots + 2 + 1) = 2^n - (2^n - 1) = 1
+$$
+Vậy $T(n) = 1$ với mọi $n$. Dấu trừ làm phần tăng bị triệt tiêu hết.
+
+```java title="Recurrences.java"
+import java.util.function.IntToLongFunction;
+
+public class Recurrences {
+    static long a(int n) { return n == 0 ? 1 : 2 * a(n - 1) - 1; }
+    static long b(int n) { return n == 0 ? 1 : 3 * b(n - 1); }
+    static long c(int n) { return n == 1 ? 1 : 3 * c(n - 1) + 2; }
+
+    static void show(String name, IntToLongFunction f) {
+        System.out.printf("%-22s", name);
+        for (int n = 1; n <= 8; n++) System.out.printf("%7d", f.applyAsLong(n));
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        show("2T(n-1) - 1", Recurrences::a);
+        show("3T(n-1)", Recurrences::b);
+        show("3T(n-1) + 2", Recurrences::c);
+        show("2*3^(n-1) - 1", n -> 2 * Math.round(Math.pow(3, n - 1)) - 1);
+    }
+}
+```
+```output
+2T(n-1) - 1                 1      1      1      1      1      1      1      1
+3T(n-1)                     3      9     27     81    243    729   2187   6561
+3T(n-1) + 2                 1      5     17     53    161    485   1457   4373
+2*3^(n-1) - 1               1      5     17     53    161    485   1457   4373
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Phải xác định **điều kiện dừng**. Thiếu nó thì hệ thức không có nghiệm, chương trình thì tràn ngăn xếp.
+- $T(n)$ ở ví dụ cuối là **giá trị** của hệ thức. Nếu cài đúng như công thức bằng hai lời gọi đệ quy thì số lời gọi vẫn là $2^{n+1} - 1$.
+- Khi quy nạp với $O$, phải giữ đúng **cùng một hằng số** $c$ ở bước quy nạp, không được để $c$ lớn dần.

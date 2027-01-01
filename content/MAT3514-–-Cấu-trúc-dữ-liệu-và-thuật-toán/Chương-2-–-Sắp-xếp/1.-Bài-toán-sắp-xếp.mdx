@@ -1,0 +1,124 @@
+---
+title: "1. Bài toán sắp xếp"
+author: "Trần Đăng Quang Minh"
+description: "Phát biểu bài toán sắp xếp, nghịch thế, tính ổn định, sắp tại chỗ, giới hạn dưới n log n của các thuật toán dựa trên so sánh."
+---
+
+**▸ BÀI TOÁN**
+
+<Formula title="Bài toán sắp xếp">
+
+Cho dãy $a_0, a_1, \dots, a_{n-1}$ trên đó có phép so sánh $\le$. Đổi chỗ các phần tử để được
+$$
+a_0 \le a_1 \le \dots \le a_{n-1}
+$$
+
+</Formula>
+
+**Vì sao quan trọng:** dãy đã sắp thì tìm kiếm nhị phân được, tìm phần tử thứ $k$ và phần tử trùng rất nhanh, gộp dữ liệu cũng dễ.
+
+**▸ HAI THAO TÁC CƠ BẢN**
+
+- **So sánh:** $a[i] > a[j]$?
+- **Đổi chỗ** hoặc **dời** phần tử.
+
+Chi phí của thuật toán sắp xếp thường tính theo hai con số này.
+
+```java
+static void swap(int[] a, int i, int j) {
+    int t = a[i];
+    a[i] = a[j];
+    a[j] = t;
+}
+```
+
+**▸ NGHỊCH THẾ**
+
+**Nghịch thế** là cặp $i < j$ mà $a_i > a_j$. Số nghịch thế đo mức độ lộn xộn:
+- dãy tăng dần: $0$ nghịch thế,
+- dãy giảm dần: $\frac{n(n-1)}{2}$, nhiều nhất có thể.
+
+Ví dụ $(5, 2, 6, 1, 4, 3)$ có 9 nghịch thế: $5$ đứng trước $2, 1, 4, 3$; $2$ trước $1$; $6$ trước $1, 4, 3$; $4$ trước $3$.
+
+Đổi chỗ hai phần tử **kề nhau** chỉ bớt được đúng 1 nghịch thế. Vì vậy [nổi bọt](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-2-sap-xep/2-sap-xep-noi-bot) và [chèn](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-2-sap-xep/4-sap-xep-chen) cần số lần đổi chỗ đúng bằng số nghịch thế, trung bình $\frac{n(n-1)}{4}$, tức $\Theta(n^2)$. Muốn nhanh hơn thì phải đổi chỗ được những phần tử ở **xa nhau**.
+
+**▸ HAI TÍNH CHẤT CẦN BIẾT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tính chất</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Ổn định** (stable)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hai phần tử bằng nhau giữ nguyên thứ tự trước sau ban đầu</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">**Tại chỗ** (in-place)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chỉ dùng thêm $O(1)$ ô nhớ (hoặc $O(\log n)$ cho đệ quy)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Khi nào cần ổn định?** Khi sắp nhiều lần theo nhiều tiêu chí. Danh sách đang theo thứ tự tên, sắp lại theo điểm bằng thuật toán ổn định thì các bạn cùng điểm vẫn theo thứ tự tên.
+
+**▸ GIỚI HẠN DƯỚI**
+
+<Formula title="Định lý">
+
+Mọi thuật toán sắp xếp **chỉ dựa trên so sánh** đều cần $\Omega(n \log n)$ phép so sánh trong trường hợp xấu nhất.
+
+</Formula>
+
+**Chứng minh.** Vẽ mọi khả năng chạy của thuật toán thành một cây nhị phân: mỗi nút trong là một phép so sánh (hai nhánh đúng, sai), mỗi lá là một cách hoán vị.
+- Có $n!$ hoán vị có thể là đáp án, nên cây có ít nhất $n!$ lá.
+- Cây nhị phân cao $h$ có nhiều nhất $2^h$ lá, nên $2^h \ge n!$.
+- Vậy $h \ge \log_2(n!) = \Theta(n \log n)$. (đpcm)
+
+Sắp xếp trộn và vun đống đạt đúng giới hạn này. Muốn nhanh hơn thì không được so sánh nữa, như [sắp xếp đếm](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-2-sap-xep/7-sap-xep-dem).
+
+**▸ CÁC THUẬT TOÁN TRONG CHƯƠNG**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thuật toán</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ý tưởng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Nổi bọt](@2.2)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đổi chỗ các cặp kề nhau sai thứ tự</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">[Chọn](@2.3)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mỗi lượt chọn phần tử nhỏ nhất còn lại</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Chèn](@2.4)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chèn từng phần tử vào phần đã sắp</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">[Trộn](@2.5)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chia đôi, sắp hai nửa, trộn lại</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Nhanh](@2.6)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chia theo một phần tử chốt</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">[Đếm](@2.7)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đếm số lần xuất hiện của từng giá trị</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+[Vun đống](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-6-hang-doi-uu-tien/4-sap-xep-vun-dong) cần cấu trúc đống nên để ở chương Hàng đợi ưu tiên.

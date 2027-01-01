@@ -1,0 +1,152 @@
+---
+title: "3. Danh sách liên kết đơn"
+author: "Trần Đăng Quang Minh"
+description: "Cấu trúc nút gồm data và next, con trỏ head, cách duyệt danh sách, đếm độ dài, tìm kiếm và so sánh danh sách liên kết với mảng."
+---
+
+**▸ CẤU TRÚC**
+
+Danh sách liên kết là chuỗi các **nút**. Mỗi nút có hai phần:
+- `data`: dữ liệu,
+- `next`: tham chiếu tới nút kế tiếp.
+
+Biến `head` trỏ tới nút đầu tiên. Nút cuối có `next = null`.
+
+![Bốn nút nối nhau bằng next](/content/MAT3514/C3/nut.svg)
+
+Các nút nằm rải rác trong bộ nhớ, không liền nhau như mảng. Muốn tới nút thứ $i$ phải đi qua tất cả các nút trước nó.
+
+```java
+class Node {
+    int data;
+    Node next;
+
+    Node(int data) {
+        this.data = data;       // next mặc định là null
+    }
+}
+```
+
+**▸ DUYỆT**
+
+- **Bước 1:** `current = head`.
+- **Bước 2:** Khi `current != null`: xử lý `current.data`, rồi `current = current.next`.
+
+![Con trỏ current đi từ head tới null](/content/MAT3514/C3/duyet.gif)
+
+```java title="TraverseList.java"
+public class TraverseList {
+    static class Node {
+        int data;
+        Node next;
+        Node(int data, Node next) { this.data = data; this.next = next; }
+    }
+
+    static int length(Node head) {
+        int len = 0;
+        for (Node cur = head; cur != null; cur = cur.next) len++;
+        return len;
+    }
+
+    static int indexOf(Node head, int x) {
+        int i = 0;
+        for (Node cur = head; cur != null; cur = cur.next, i++)
+            if (cur.data == x) return i;
+        return -1;
+    }
+
+    static int max(Node head) {
+        int m = head.data;
+        for (Node cur = head.next; cur != null; cur = cur.next) m = Math.max(m, cur.data);
+        return m;
+    }
+
+    static String show(Node head) {
+        StringBuilder sb = new StringBuilder();
+        for (Node cur = head; cur != null; cur = cur.next) sb.append(cur.data).append(" -> ");
+        return sb + "null";
+    }
+
+    public static void main(String[] args) {
+        Node head = new Node(12, new Node(7, new Node(25, new Node(3, null))));
+        System.out.println(show(head));
+        System.out.println("độ dài " + length(head) + ", lớn nhất " + max(head));
+        System.out.println("25 ở vị trí " + indexOf(head, 25) + ", 99 ở vị trí " + indexOf(head, 99));
+    }
+}
+```
+```output
+12 -> 7 -> 25 -> 3 -> null
+độ dài 4, lớn nhất 25
+25 ở vị trí 2, 99 ở vị trí -1
+```
+
+**▸ SO VỚI MẢNG**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Danh sách liên kết đơn</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mảng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Kích thước</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thay đổi tự do</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cố định</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Lấy phần tử thứ $i$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chèn, xóa ở đầu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chèn ở cuối</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$, có `tail` thì $O(1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$ nếu còn chỗ</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Xóa ở cuối</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chèn sau một nút đã biết</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tìm kiếm nhị phân</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không dùng được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(\log n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Bộ nhớ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thêm một tham chiếu mỗi nút</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chỉ dữ liệu, có thể thừa ô</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BA LOẠI DANH SÁCH LIÊN KẾT**
+
+- **Đơn:** mỗi nút trỏ tới nút sau.
+- **Đôi:** mỗi nút trỏ cả nút sau lẫn nút trước.
+- **Vòng:** nút cuối trỏ về nút đầu.
+
+Hai loại sau ở bài [Danh sách liên kết đôi và vòng](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-3-danh-sach-lien-ket/7-danh-sach-lien-ket-doi-va-vong).
+
+**▸ ⚠️ LƯU Ý**
+
+- Không bao giờ dùng `head` để đi duyệt (`head = head.next`). Làm vậy là mất phần đầu danh sách.
+- Mọi phép truy cập `cur.data`, `cur.next` đều phải chắc `cur != null`, nếu không sẽ gặp `NullPointerException`.
+- Chèn giữa chỉ $O(1)$ khi **đã có** tham chiếu tới nút đứng trước. Tính cả việc đi tìm thì vẫn $O(n)$.

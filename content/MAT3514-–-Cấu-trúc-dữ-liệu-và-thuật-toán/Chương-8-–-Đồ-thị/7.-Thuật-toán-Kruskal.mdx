@@ -1,0 +1,225 @@
+---
+title: "7. Thuật toán Kruskal"
+author: "Trần Đăng Quang Minh"
+description: "Kruskal tìm cây bao trùm nhỏ nhất bằng cách xét cạnh tăng dần, cấu trúc các tập rời nhau union-find, ảnh động và code Java đầy đủ."
+---
+
+**▸ THUẬT TOÁN**
+
+- **Bước 1:** Sắp các cạnh theo trọng số tăng dần.
+- **Bước 2:** Xét từng cạnh. Hai đầu thuộc hai mảnh **khác nhau** thì nhận, gộp hai mảnh. **Cùng mảnh** thì bỏ, vì sẽ tạo chu trình.
+- **Bước 3:** Đủ $V - 1$ cạnh thì dừng.
+
+![Xét cạnh từ rẻ tới đắt](/content/MAT3514/C8/kruskal.gif)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cạnh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trọng số</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Quyết định</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tổng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">AD</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhận</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">CE</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhận</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">DF</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhận</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">16</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">AB</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhận</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">23</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">BE</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhận</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">30</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">BC</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bỏ, B và C đã cùng mảnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">EF</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bỏ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">BD</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bỏ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">EG</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhận, đủ 6 cạnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">39</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Cùng kết quả với [Prim](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-8-do-thi/6-thuat-toan-prim).
+
+**▸ VÌ SAO ĐÚNG?**
+
+Khi nhận cạnh $e$ nối hai mảnh $A$ và $B$, xét lát cắt tách $A$ với phần còn lại. Mọi cạnh rẻ hơn qua lát cắt này đều đã được xét trước, và nếu có thì đã được nhận làm $A$ lớn hơn. Vậy $e$ là cạnh rẻ nhất qua lát cắt, theo tính chất lát cắt thì nhận được.
+
+**▸ CÁC TẬP RỜI NHAU (UNION-FIND)**
+
+Cần trả lời nhanh "hai đỉnh có cùng mảnh không" và "gộp hai mảnh". Mỗi mảnh là một cây, gốc là đại diện.
+
+- **find(x):** đi theo `parent` tới gốc. Cùng gốc là cùng mảnh.
+- **union(a, b):** cho gốc này làm con của gốc kia.
+
+Hai cải tiến:
+- **Gộp theo cỡ:** mảnh nhỏ treo vào mảnh lớn.
+- **Nén đường đi:** sau `find`, cho mọi nút trên đường trỏ thẳng về gốc.
+
+Dùng cả hai thì mỗi thao tác gần như $O(1)$.
+
+**▸ CODE**
+
+```java title="Kruskal.java"
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
+
+public class Kruskal {
+    static class DisjointSet {
+        private final int[] parent, size;
+        int count;                                  // số mảnh
+
+        DisjointSet(int n) {
+            parent = new int[n];
+            size = new int[n];
+            count = n;
+            for (int i = 0; i < n; i++) { parent[i] = i; size[i] = 1; }
+        }
+
+        int find(int x) {
+            if (parent[x] != x) parent[x] = find(parent[x]);    // nén đường đi
+            return parent[x];
+        }
+
+        boolean union(int a, int b) {
+            a = find(a);
+            b = find(b);
+            if (a == b) return false;
+            if (size[a] < size[b]) { int t = a; a = b; b = t; }
+            parent[b] = a;                          // mảnh nhỏ treo vào mảnh lớn
+            size[a] += size[b];
+            count--;
+            return true;
+        }
+    }
+
+    record Edge(int u, int v, int w) {
+        @Override
+        public String toString() { return "" + (char) ('A' + u) + (char) ('A' + v) + "(" + w + ")"; }
+    }
+
+    static List<Edge> mst(int n, Edge[] edges) {
+        Arrays.sort(edges, Comparator.comparingInt(Edge::w));
+        DisjointSet ds = new DisjointSet(n);
+        List<Edge> tree = new ArrayList<>();
+        for (Edge e : edges) {
+            boolean ok = ds.union(e.u(), e.v());
+            System.out.print(e + (ok ? " nhận, " : " bỏ, "));
+            if (ok) tree.add(e);
+            if (tree.size() == n - 1) break;
+        }
+        System.out.println("dừng");
+        return tree;
+    }
+
+    public static void main(String[] args) {
+        String s = "AB7 AD5 BC8 BD9 BE7 CE5 DE15 DF6 EF8 EG9 FG11";
+        Edge[] edges = Arrays.stream(s.split(" "))
+                .map(x -> new Edge(x.charAt(0) - 'A', x.charAt(1) - 'A', Integer.parseInt(x.substring(2))))
+                .toArray(Edge[]::new);
+        List<Edge> tree = mst(7, edges);
+        System.out.println(tree + " tổng " + tree.stream().mapToInt(Edge::w).sum());
+    }
+}
+```
+```output
+AD(5) nhận, CE(5) nhận, DF(6) nhận, AB(7) nhận, BE(7) nhận, BC(8) bỏ, EF(8) bỏ, BD(9) bỏ, EG(9) nhận, dừng
+[AD(5), CE(5), DF(6), AB(7), BE(7), EG(9)] tổng 39
+```
+
+**▸ ĐỘ PHỨC TẠP**
+
+Sắp xếp các cạnh tốn $O(E \log E) = O(E \log V)$, phần còn lại gần như tuyến tính.
+
+**▸ PRIM HAY KRUSKAL?**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Prim</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kruskal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Lớn dần từ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một đỉnh, luôn là một cây</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhiều mảnh, gộp lại</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Cấu trúc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hàng đợi ưu tiên</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sắp xếp, các tập rời nhau</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hợp với</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đồ thị dày</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đồ thị thưa, có sẵn danh sách cạnh</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Không liên thông</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chỉ ra một mảnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ra rừng bao trùm nhỏ nhất</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BÀI TẬP**
+
+**Bài 1.** Mọi trọng số khác nhau thì MST **duy nhất**. Giả sử có hai cây, lấy cạnh nhẹ nhất thuộc đúng một cây, thêm vào cây kia rồi bỏ cạnh nặng hơn trên chu trình: được cây nhẹ hơn, mâu thuẫn.
+
+**Bài 2.** Tìm cây bao trùm **lớn** nhất: sắp cạnh giảm dần, hoặc đổi dấu trọng số.
+
+**Bài 3.** Chia $n$ điểm thành $k$ cụm sao cho hai cụm gần nhau nhất cách xa nhất: chạy Kruskal, dừng khi còn $k$ mảnh.
+
+**▸ ⚠️ LƯU Ý**
+
+- Kiểm tra **cùng mảnh**, không phải "cả hai đỉnh đã có trong cây". Hai đỉnh đều đã được nối nhưng ở hai mảnh khác nhau thì vẫn nhận.
+- Trọng số bằng nhau thì có thể ra cây khác, nhưng tổng như nhau.

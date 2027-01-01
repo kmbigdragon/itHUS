@@ -1,0 +1,178 @@
+---
+title: "2. Danh sách cài bằng mảng"
+author: "Trần Đăng Quang Minh"
+description: "Cài đặt danh sách bằng mảng trong Java, dời phần tử khi chèn và xóa, gấp đôi sức chứa và vì sao thêm vào cuối trung bình O(1)."
+---
+
+**▸ Ý TƯỞNG**
+
+Giữ một mảng có **sức chứa** lớn hơn số phần tử, kèm biến `n` đếm số phần tử thật. Các phần tử luôn nằm liền nhau ở `a[0..n-1]`.
+
+**▸ CHÈN VÀ XÓA Ở GIỮA**
+
+Chèn vào vị trí $i$ phải dời $n - i$ phần tử sang phải. Xóa ở $i$ phải dời $n - i - 1$ phần tử sang trái.
+
+![Dời các phần tử từ cuối về để lấy chỗ trống](/content/MAT3514/C3/chen-mang.gif)
+
+Dời khi chèn phải đi **từ cuối về**. Đi từ trái sang phải sẽ ghi đè mất dữ liệu.
+
+**▸ GẤP ĐÔI SỨC CHỨA**
+
+Mảng trong Java không co giãn được. Đầy thì tạo mảng mới **gấp đôi** rồi chép sang.
+
+![Chèn 8 phần tử, hai lần phải chép](/content/MAT3514/C3/gap-doi.gif)
+
+<Formula title="Thêm vào cuối tốn O(1) trung bình">
+
+Thêm $n$ phần tử với cách gấp đôi, tổng số lần chép là
+$$
+1 + 2 + 4 + \dots + 2^k < 2n
+$$
+nên mỗi lần thêm trung bình tốn $O(1)$, dù thỉnh thoảng có một lần tốn $O(n)$.
+
+</Formula>
+
+Nếu mỗi lần đầy chỉ tăng thêm 10 ô thì tổng số lần chép là $10 + 20 + 30 + \dots = \Theta(n^2)$. Phải **nhân**, không được cộng.
+
+**▸ CODE**
+
+```java title="SimpleArrayList.java"
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+
+public class SimpleArrayList<T> implements ListInterface<T> {
+    private T[] array;
+    private int n = 0;
+
+    public SimpleArrayList() { this(4); }
+
+    @SuppressWarnings("unchecked")
+    public SimpleArrayList(int capacity) {
+        array = (T[]) new Object[capacity];     // Java không cho viết new T[capacity]
+    }
+
+    @Override
+    public void add(T data) { add(n, data); }
+
+    @SuppressWarnings("unchecked")
+    public void add(int i, T data) {
+        if (i < 0 || i > n) throw new IndexOutOfBoundsException("vị trí " + i + ", n = " + n);
+        if (n == array.length) {
+            T[] bigger = (T[]) new Object[Math.max(1, 2 * n)];
+            System.arraycopy(array, 0, bigger, 0, n);
+            array = bigger;
+        }
+        for (int k = n; k > i; k--) array[k] = array[k - 1];
+        array[i] = data;
+        n++;
+    }
+
+    @Override
+    public void remove(int i) {
+        check(i);
+        for (int k = i; k < n - 1; k++) array[k] = array[k + 1];
+        array[--n] = null;                      // bỏ tham chiếu để bộ dọn rác thu hồi
+    }
+
+    @Override
+    public T get(int i) { check(i); return array[i]; }
+
+    @Override
+    public void set(int i, T data) { check(i); array[i] = data; }
+
+    @Override
+    public int indexOf(T data) {
+        for (int i = 0; i < n; i++)
+            if (array[i].equals(data)) return i;
+        return -1;
+    }
+
+    @Override
+    public boolean isContain(T data) { return indexOf(data) >= 0; }
+
+    @Override
+    public int size() { return n; }
+
+    @Override
+    public boolean isEmpty() { return n == 0; }
+
+    private void check(int i) {
+        if (i < 0 || i >= n) throw new IndexOutOfBoundsException("vị trí " + i + ", n = " + n);
+    }
+
+    @Override
+    public Iterator<T> iterator() {
+        return new Iterator<>() {
+            private int i = 0;
+            public boolean hasNext() { return i < n; }
+            public T next() {
+                if (!hasNext()) throw new NoSuchElementException();
+                return array[i++];
+            }
+        };
+    }
+
+    public static void main(String[] args) {
+        SimpleArrayList<String> list = new SimpleArrayList<>();
+        for (String s : "A B C D E".split(" ")) list.add(s);
+        list.add(2, "X");
+        list.remove(0);
+        list.set(3, "D*");
+        for (String s : list) System.out.print(s + " ");
+        System.out.println("\nsize = " + list.size() + ", indexOf(E) = " + list.indexOf("E"));
+        try {
+            list.get(9);
+        } catch (IndexOutOfBoundsException e) {
+            System.out.println("lỗi: " + e.getMessage());
+        }
+    }
+}
+```
+```output
+B X C D* E
+size = 5, indexOf(E) = 4
+lỗi: vị trí 9, n = 5
+```
+
+**▸ ĐỘ PHỨC TẠP**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thao tác</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chi phí</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`get`, `set`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">thêm vào cuối</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$ trung bình</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">xóa ở cuối</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">chèn, xóa ở đầu hoặc giữa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`indexOf`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+`java.util.ArrayList` cài đúng theo cách này, chỉ khác là mỗi lần tăng khoảng 1,5 lần.
+
+**▸ ⚠️ LƯU Ý**
+
+- `size()` trả về `n`, không phải `array.length`.
+- Chèn thì cho phép `i == n`, còn `get`, `set`, `remove` thì không.
+- So sánh phần tử bằng `equals`, không dùng `==`.

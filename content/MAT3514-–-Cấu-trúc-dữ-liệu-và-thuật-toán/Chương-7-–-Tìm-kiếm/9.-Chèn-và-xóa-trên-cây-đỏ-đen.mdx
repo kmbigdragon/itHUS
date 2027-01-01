@@ -1,0 +1,515 @@
+---
+title: "9. Chèn và xóa trên cây đỏ đen"
+author: "Trần Đăng Quang Minh"
+description: "Chèn và xóa trên cây đỏ đen, khi nào đổi màu, khi nào quay, bốn trường hợp đen kép, ảnh động từng bước, code Java đầy đủ và bài tập."
+---
+
+Gọi $z$ là nút đang xét, **cha** $p$, **ông** $g$ là cha của $p$, **chú** $u$ là con còn lại của $g$. [Phép quay](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-7-tim-kiem/6-cay-avl-va-phep-quay) giống cây AVL.
+
+**▸ CHÈN**
+
+- **Bước 1:** Chèn như cây tìm kiếm nhị phân, tô nút mới màu **đỏ**. Tô đỏ thì số nút đen trên các đường không đổi, chỉ có thể sai tính chất 3.
+- **Bước 2:** Cha đen thì xong. Cha đỏ thì sửa theo bảng dưới.
+- **Bước 3:** Tô gốc màu đen.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chú</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dạng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Việc làm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sau đó</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">đỏ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bất kỳ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cha và chú thành đen, ông thành đỏ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xét tiếp với $z$ là ông</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">đen hoặc rỗng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gấp khúc (LR, RL)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">quay tại cha cho thẳng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thành dạng thẳng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">đen hoặc rỗng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thẳng (LL, RR)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cha thành đen, ông thành đỏ, quay tại ông</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xong</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+![Chèn lần lượt 30 20 10 40 50 25 5 7 35 33 vào cây đỏ đen](/content/MAT3514/C7/do-den-chen.gif)
+
+Dấu `*` là nút đỏ:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chèn</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Xử lý</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cây sau khi chèn</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">30</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gốc, tô đen</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`30`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">20</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cha đen</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`30(20*,-)`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chú rỗng, LL: quay phải tại 30</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`20(10*,30*)`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">40</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chú đỏ: đổi màu, gốc tô lại đen</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`20(10,30(-,40*))`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">50</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chú rỗng, RR: quay trái tại 30</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`20(10,40(30*,50*))`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">25</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chú đỏ: đổi màu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`20(10,40*(30(25*,-),50))`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cha đen</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`20(10(5*,-),40*(30(25*,-),50))`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chú rỗng, LR: quay trái tại 5, quay phải tại 10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`20(7(5*,10*),40*(30(25*,-),50))`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">35</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cha đen</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`20(7(5*,10*),40*(30(25*,35*),50))`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">33</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chú đỏ: đổi màu, 30 thành đỏ. Xét 30: chú đen, RL: quay phải tại 40, quay trái tại 20</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`30(20*(7(5*,10*),25),40*(35(33*,-),50))`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Đổi màu có thể lặp lại tới gốc, nhưng đã **quay thì dừng**. Mỗi lần chèn quay nhiều nhất 2 lần.
+
+**▸ XÓA**
+
+- **Bước 1:** Nút có hai con: chép khóa kế tiếp (nhỏ nhất bên phải) lên, rồi xóa nút kế tiếp. Vậy chỉ còn xóa nút có nhiều nhất một con.
+- **Bước 2:** Xem nút bị xóa:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nút bị xóa</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Việc làm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">lá đỏ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bỏ đi là xong</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">đen, có một con (con này chắc chắn đỏ)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đưa con lên thay, tô đen</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">lá đen</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chỗ đó thiếu một nút đen, gọi là **đen kép**, sửa ở bước 3</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+- **Bước 3:** $x$ là nút đen kép, $w$ là anh em của $x$. Con **gần** là con của $w$ ở phía $x$, con **xa** là con còn lại.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trường hợp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Anh em $w$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Việc làm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sau đó</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đỏ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$w$ đen, cha đỏ, quay tại cha về phía $x$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">anh em mới là đen, xét tiếp</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đen, không có con đỏ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$w$ đỏ, đẩy phần thiếu lên cha</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cha đỏ thì tô đen là xong, cha đen thì $x$ là cha</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đen, chỉ con gần đỏ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">con gần đen, $w$ đỏ, quay tại $w$ ra xa $x$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thành trường hợp 4</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đen, con xa đỏ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$w$ lấy màu của cha, cha và con xa thành đen, quay tại cha về phía $x$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xong</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+![Xóa lần lượt 5 7 20 10 25 khỏi cây đỏ đen](/content/MAT3514/C7/do-den-xoa.gif)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Xóa</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Xử lý</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cây sau khi xóa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lá đỏ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`30(20*(7(-,10*),25),40*(35(33*,-),50))`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">con đỏ 10 lên thay, tô đen</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`30(20*(10,25),40*(35(33*,-),50))`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">20</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chép 25 lên, lá 25 đen: trường hợp 2, cha đỏ nên tô đen là xong</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`30(25(10*,-),40*(35(33*,-),50))`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lá đỏ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`30(25,40*(35(33*,-),50))`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">25</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lá đen: trường hợp 1, rồi 3, rồi 4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`40(33*(30,35),50)`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Mỗi lần xóa quay nhiều nhất 3 lần.
+
+**▸ CODE**
+
+Mỗi nút giữ thêm tham chiếu tới cha để đi ngược lên. Hàm `rotate(v, true)` quay trái, `rotate(v, false)` quay phải, nhờ vậy hai phía đối xứng chỉ viết một lần.
+
+```java title="RedBlackTree.java"
+import java.util.Random;
+import java.util.TreeSet;
+
+public class RedBlackTree {
+    static class Node {
+        int key;
+        boolean red = true;
+        Node left, right, parent;
+        Node(int key, Node parent) { this.key = key; this.parent = parent; }
+    }
+
+    private Node root;
+    private int rotations;
+
+    static boolean red(Node v) { return v != null && v.red; }      // null coi là đen
+
+    private void rotate(Node v, boolean left) {
+        Node c = left ? v.right : v.left;
+        Node middle = left ? c.left : c.right;
+        if (left) { v.right = middle; c.left = v; }
+        else { v.left = middle; c.right = v; }
+        if (middle != null) middle.parent = v;
+        c.parent = v.parent;
+        replaceChild(v, c);
+        v.parent = c;
+        rotations++;
+    }
+
+    private void replaceChild(Node v, Node c) {                    // cha của v nhận c thay cho v
+        if (v.parent == null) root = c;
+        else if (v.parent.left == v) v.parent.left = c;
+        else v.parent.right = c;
+    }
+
+    boolean insert(int x) {
+        Node p = null, v = root;
+        while (v != null) {
+            if (x == v.key) return false;
+            p = v;
+            v = x < v.key ? v.left : v.right;
+        }
+        Node z = new Node(x, p);
+        if (p == null) root = z;
+        else if (x < p.key) p.left = z;
+        else p.right = z;
+        fixInsert(z);
+        return true;
+    }
+
+    private void fixInsert(Node z) {
+        while (red(z.parent)) {
+            Node p = z.parent, g = p.parent;                       // cha đỏ nên chắc chắn có ông
+            boolean left = p == g.left;
+            Node u = left ? g.right : g.left;
+            if (red(u)) {                                          // chú đỏ: đổi màu, đi lên
+                p.red = u.red = false;
+                g.red = true;
+                z = g;
+            } else {
+                if (z == (left ? p.right : p.left)) {              // gấp khúc: quay cho thẳng
+                    rotate(p, left);
+                    p = z;
+                }
+                p.red = false;
+                g.red = true;
+                rotate(g, !left);
+                break;
+            }
+        }
+        root.red = false;
+    }
+
+    boolean delete(int x) {
+        Node z = root;
+        while (z != null && z.key != x) z = x < z.key ? z.left : z.right;
+        if (z == null) return false;
+        if (z.left != null && z.right != null) {                   // hai con: chép khóa kế tiếp
+            Node s = z.right;
+            while (s.left != null) s = s.left;
+            z.key = s.key;
+            z = s;
+        }
+        Node c = z.left != null ? z.left : z.right;
+        if (c != null) {                                           // một con đỏ: đưa lên, tô đen
+            c.parent = z.parent;
+            replaceChild(z, c);
+            c.red = false;
+        } else {
+            if (!z.red) fixDelete(z);                              // lá đen: sửa trước khi bỏ
+            replaceChild(z, null);
+        }
+        return true;
+    }
+
+    private void fixDelete(Node x) {
+        while (x != root && !x.red) {
+            Node p = x.parent;
+            boolean left = x == p.left;
+            Node w = left ? p.right : p.left;
+            if (w.red) {                                           // trường hợp 1
+                w.red = false;
+                p.red = true;
+                rotate(p, left);
+                w = left ? p.right : p.left;
+            }
+            Node near = left ? w.left : w.right, far = left ? w.right : w.left;
+            if (!red(near) && !red(far)) {                         // trường hợp 2
+                w.red = true;
+                x = p;
+                continue;
+            }
+            if (!red(far)) {                                       // trường hợp 3
+                near.red = false;
+                w.red = true;
+                rotate(w, !left);
+                far = w;
+                w = near;
+            }
+            w.red = p.red;                                         // trường hợp 4
+            p.red = far.red = false;
+            rotate(p, left);
+            return;
+        }
+        x.red = false;
+    }
+
+    static String show(Node v) {
+        if (v == null) return "-";
+        String s = v.key + (v.red ? "*" : "");
+        return v.left == null && v.right == null ? s : s + "(" + show(v.left) + "," + show(v.right) + ")";
+    }
+
+    static int height(Node v) { return v == null ? 0 : 1 + Math.max(height(v.left), height(v.right)); }
+
+    /** Chiều cao đen, hoặc báo lỗi nếu sai tính chất */
+    static int check(Node v) {
+        if (v == null) return 0;
+        if (v.red && (red(v.left) || red(v.right))) throw new IllegalStateException("hai nút đỏ liền nhau");
+        int a = check(v.left), b = check(v.right);
+        if (a != b) throw new IllegalStateException("lệch số nút đen");
+        return a + (v.red ? 0 : 1);
+    }
+
+    static void collect(Node v, java.util.List<Integer> out) {
+        if (v == null) return;
+        collect(v.left, out);
+        out.add(v.key);
+        collect(v.right, out);
+    }
+
+    public static void main(String[] args) {
+        RedBlackTree t = new RedBlackTree();
+        for (int x : new int[]{30, 20, 10, 40, 50, 25, 5, 7, 35, 33}) {
+            t.insert(x);
+            System.out.println("chèn " + x + ": " + show(t.root));
+        }
+        for (int x : new int[]{5, 7, 20, 10, 25}) {
+            t.delete(x);
+            System.out.println("xóa " + x + ": " + show(t.root));
+        }
+
+        // so với TreeSet trên 200000 thao tác ngẫu nhiên
+        RedBlackTree r = new RedBlackTree();
+        TreeSet<Integer> set = new TreeSet<>();
+        Random rnd = new Random(1);
+        for (int i = 0; i < 200_000; i++) {
+            int x = rnd.nextInt(2000);
+            boolean same = rnd.nextBoolean() ? r.insert(x) == set.add(x) : r.delete(x) == set.remove(x);
+            if (!same) throw new IllegalStateException("khác TreeSet");
+            if (i % 500 == 0) check(r.root);
+        }
+        java.util.List<Integer> keys = new java.util.ArrayList<>();
+        collect(r.root, keys);
+        System.out.println("giống TreeSet: " + keys.equals(new java.util.ArrayList<>(set)));
+
+        RedBlackTree big = new RedBlackTree();
+        for (int i = 1; i <= 1_000_000; i++) big.insert(i);
+        System.out.println("chèn 1..1000000: cao " + height(big.root) + ", chiều cao đen " + check(big.root)
+                + ", số phép quay " + big.rotations);
+    }
+}
+```
+```output
+chèn 30: 30
+chèn 20: 30(20*,-)
+chèn 10: 20(10*,30*)
+chèn 40: 20(10,30(-,40*))
+chèn 50: 20(10,40(30*,50*))
+chèn 25: 20(10,40*(30(25*,-),50))
+chèn 5: 20(10(5*,-),40*(30(25*,-),50))
+chèn 7: 20(7(5*,10*),40*(30(25*,-),50))
+chèn 35: 20(7(5*,10*),40*(30(25*,35*),50))
+chèn 33: 30(20*(7(5*,10*),25),40*(35(33*,-),50))
+xóa 5: 30(20*(7(-,10*),25),40*(35(33*,-),50))
+xóa 7: 30(20*(10,25),40*(35(33*,-),50))
+xóa 20: 30(25(10*,-),40*(35(33*,-),50))
+xóa 10: 30(25,40*(35(33*,-),50))
+xóa 25: 40(33*(30,35),50)
+giống TreeSet: true
+chèn 1..1000000: cao 37, chiều cao đen 19, số phép quay 999963
+```
+
+Chèn một triệu khóa **tăng dần** cho cây cao 37, dưới mức chặn $2\log_2(10^6 + 1) \approx 39{,}9$. [Cây AVL](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-7-tim-kiem/7-chen-va-xoa-tren-cay-avl) cùng dữ liệu chỉ cao 20. Chèn theo thứ tự ngẫu nhiên thì cây đỏ đen cao 24 tới 25.
+
+**▸ BÀI TẬP**
+
+**Bài 1.** Chèn 1, 2, 3, 4, 5, 6, 7, 8 vào cây đỏ đen rỗng.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chèn</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Xử lý</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cây</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gốc, tô đen</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`1`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cha đen</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`1(-,2*)`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chú rỗng, RR: quay trái tại 1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`2(1*,3*)`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chú đỏ: đổi màu, gốc tô lại đen</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`2(1,3(-,4*))`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chú rỗng, RR: quay trái tại 3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`2(1,4(3*,5*))`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chú đỏ: đổi màu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`2(1,4*(3,5(-,6*)))`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chú rỗng, RR: quay trái tại 5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`2(1,4*(3,6(5*,7*)))`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chú đỏ: đổi màu, 6 thành đỏ. Xét 6: chú đen, RR: quay trái tại 2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`4(2*(1,3),6*(5,7(-,8*)))`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Bài 2.** Xóa 4 khỏi cây ở bài 1.
+
+Cây `4(2*(1,3),6*(5,7(-,8*)))`. Nút 4 có hai con, khóa kế tiếp là 5: chép 5 lên rồi xóa lá đen 5. Anh em là 7 đen, con xa 8 đỏ: trường hợp 4, quay trái tại 6. Kết quả `5(2*(1,3),7*(6,8))`.
+
+**Bài 3.** Vì sao nút mới được tô đỏ chứ không tô đen?
+
+Tô đen thì mọi đường đi qua nút đó tăng thêm một nút đen, tính chất 4 sai trên cả cây. Tô đỏ thì nhiều nhất chỉ sai tính chất 3 ở đúng một chỗ, giữa nó và cha.
+
+**Bài 4.** Vì sao nút đen chỉ có một con thì con đó phải đỏ?
+
+Phía không có con có 0 nút đen ở dưới. Con kia mà đen thì phía đó có ít nhất 1 nút đen, sai tính chất 4.
+
+**▸ ⚠️ LƯU Ý**
+
+- Viết code phải coi `null` là đen. Gọi thẳng `v.red` khi `v` là `null` gây `NullPointerException`.
+- Khi xóa lá đen phải sửa **trước** rồi mới bỏ nút, vì lúc sửa cần biết nó nằm bên nào của cha.
+- Khi đi làm thì dùng `TreeMap`, `TreeSet`, không tự cài lại.

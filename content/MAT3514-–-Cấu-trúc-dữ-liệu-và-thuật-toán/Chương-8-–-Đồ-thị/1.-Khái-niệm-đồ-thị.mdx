@@ -1,0 +1,153 @@
+---
+title: "1. Khái niệm đồ thị"
+author: "Trần Đăng Quang Minh"
+description: "Đồ thị vô hướng và có hướng, bậc của đỉnh, định lý bắt tay, đường đi, chu trình, liên thông, đồ thị đầy đủ, hai phần, cây khung."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Đồ thị">
+
+Đồ thị $G = (V, E)$ gồm tập **đỉnh** $V$ và tập **cạnh** $E$, mỗi cạnh nối hai đỉnh.
+
+- **Vô hướng:** cạnh $\{u, v\}$ đi được cả hai chiều.
+- **Có hướng:** cung $(u, v)$ chỉ đi từ $u$ tới $v$.
+- **Có trọng số:** mỗi cạnh kèm một số: độ dài, chi phí, thời gian.
+
+</Formula>
+
+Viết $V$, $E$ thay cho số đỉnh, số cạnh khi tính độ phức tạp.
+
+Ví dụ: bản đồ đường đi, mạng xã hội, liên kết giữa các trang web, môn học tiên quyết, mạch điện.
+
+**▸ BẬC CỦA ĐỈNH**
+
+Bậc $\deg(v)$ là số cạnh nối với $v$.
+
+![Bậc của từng đỉnh](/content/MAT3514/C8/bac-dinh.svg)
+
+<Formula title="Định lý bắt tay">
+
+$$
+\sum_{v \in V} \deg(v) = 2E
+$$
+
+</Formula>
+
+Vì mỗi cạnh được đếm ở cả hai đầu. Hệ quả: số đỉnh bậc **lẻ** luôn là số **chẵn**.
+
+Đồ thị có hướng có bậc ra $\deg^+(v)$ và bậc vào $\deg^-(v)$. Tổng bậc ra bằng tổng bậc vào, và bằng $E$.
+
+**▸ ĐƯỜNG ĐI, CHU TRÌNH, LIÊN THÔNG**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khái niệm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đường đi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dãy đỉnh mà hai đỉnh liền nhau có cạnh nối</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đường đi đơn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không đi qua đỉnh nào hai lần</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chu trình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đường đi có đỉnh đầu trùng đỉnh cuối, không lặp cạnh</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Liên thông</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có đường đi giữa mọi cặp đỉnh</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thành phần liên thông</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một phần liên thông, không thêm được đỉnh nào nữa</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Liên thông mạnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">với đồ thị có hướng: từ $u$ tới $v$ và từ $v$ tới $u$ đều có đường</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">DAG</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đồ thị có hướng không có chu trình</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ĐỒ THỊ ĐẶC BIỆT**
+
+![Chu trình, bánh xe, hai phần](/content/MAT3514/C8/dac-biet.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tên</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mô tả</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số cạnh</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đầy đủ $K_n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mọi cặp đỉnh đều có cạnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n(n-1)/2$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chu trình $C_n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n$ đỉnh nối thành vòng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bánh xe</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$C_{n}$ thêm một đỉnh nối với mọi đỉnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2n$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hai phần</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chia đỉnh làm hai nhóm, cạnh chỉ nối khác nhóm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhiều nhất $\lfloor n^2/4 \rfloor$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cây</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">liên thông, không chu trình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n - 1$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Ký hiệu bánh xe mỗi sách một kiểu: $W_n$ có thể là $n$ đỉnh hoặc $n + 1$ đỉnh. Hình trên có 5 đỉnh tất cả, 8 cạnh.
+
+<Formula title="Cây, ba cách nói giống nhau">
+
+Với đồ thị $n$ đỉnh, ba điều sau tương đương:
+1. liên thông và không có chu trình,
+2. liên thông và có $n - 1$ cạnh,
+3. không có chu trình và có $n - 1$ cạnh.
+
+</Formula>
+
+**▸ THƯA VÀ DÀY**
+
+Đồ thị đơn có $E \le V(V-1)/2$. $E$ gần $V^2$ là **dày**, $E$ cỡ $V$ là **thưa**. Đồ thị thực tế hầu hết là thưa. Điều này quyết định cách lưu, xem bài [Biểu diễn đồ thị](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-8-do-thi/2-bieu-dien-do-thi).
+
+**▸ BÀI TẬP**
+
+**Bài 1.** Có đồ thị 7 đỉnh mà mọi đỉnh bậc 3 không? Tổng bậc là 21, số lẻ, nên **không**.
+
+**Bài 2.** Đồ thị đơn 10 đỉnh cần ít nhất bao nhiêu cạnh để **chắc chắn** liên thông? Trường hợp nhiều cạnh nhất mà không liên thông là $K_9$ và một đỉnh cô lập: 36 cạnh. Vậy cần **37** cạnh.
+
+**Bài 3.** Trong phòng có $n \ge 2$ người, chứng minh có hai người quen cùng số người. Bậc nhận giá trị từ 0 tới $n - 1$, nhưng bậc 0 và bậc $n - 1$ không thể cùng có. Vậy chỉ có $n - 1$ giá trị cho $n$ người.
+
+**▸ ⚠️ LƯU Ý**
+
+- "Đường đi" ở một số sách hiểu luôn là đường đi đơn.
+- Cạnh nối một đỉnh với chính nó (khuyên) tính 2 vào bậc của đỉnh đó.

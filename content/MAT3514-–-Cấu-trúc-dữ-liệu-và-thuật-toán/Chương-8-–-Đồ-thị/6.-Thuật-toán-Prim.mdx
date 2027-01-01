@@ -1,0 +1,203 @@
+---
+title: "6. Thuật toán Prim"
+author: "Trần Đăng Quang Minh"
+description: "Cây bao trùm nhỏ nhất bằng thuật toán Prim, thêm dần cạnh rẻ nhất nối ra ngoài, ảnh động, bảng từng bước và code Java hai cách."
+---
+
+**▸ CÂY BAO TRÙM NHỎ NHẤT**
+
+**Cây bao trùm** của đồ thị liên thông là cây gồm mọi đỉnh và $V - 1$ cạnh lấy từ đồ thị. **Cây bao trùm nhỏ nhất** (MST) là cây có tổng trọng số nhỏ nhất.
+
+Ví dụ: kéo cáp mạng nối mọi tòa nhà với tổng chiều dài ít nhất.
+
+<Formula title="Tính chất lát cắt">
+
+Chia các đỉnh làm hai phần bất kỳ. Cạnh **rẻ nhất** nối hai phần đó thuộc một cây bao trùm nhỏ nhất nào đó.
+
+</Formula>
+
+**Chứng minh.** Gọi $e$ là cạnh rẻ nhất qua lát cắt, $T$ là một MST không chứa $e$. Thêm $e$ vào $T$ tạo ra một chu trình, chu trình này phải đi qua lát cắt ở một cạnh $f$ khác. Bỏ $f$, thêm $e$ được cây mới có tổng không lớn hơn. Vậy cây mới cũng là MST và chứa $e$.
+
+**▸ THUẬT TOÁN PRIM**
+
+Cho cây lớn dần từ một đỉnh.
+
+- **Bước 1:** `key[s] = 0`, các đỉnh khác `key = ∞`.
+- **Bước 2:** Chọn đỉnh ngoài cây có `key` **nhỏ nhất**, thêm vào cây.
+- **Bước 3:** Với mỗi đỉnh kề $v$ ngoài cây: `key[v] = min(key[v], w(u, v))`.
+- **Bước 4:** Lặp lại tới khi mọi đỉnh vào cây.
+
+![Prim từ đỉnh A](/content/MAT3514/C8/prim.gif)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thêm đỉnh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Qua cạnh</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tổng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Key thay đổi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">A</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">B = 7, D = 5</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">D</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">AD (5)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">E = 15, F = 6</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">F</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">DF (6)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">11</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">E = 8, G = 11</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">B</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">AB (7)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">18</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">C = 8, E = 7</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">E</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">BE (7)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">25</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">C = 5, G = 9</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">C</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">CE (5)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">30</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">G</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">EG (9)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">39</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Cây gồm AD, DF, AB, BE, CE, EG. Tổng **39**.
+
+**▸ CODE**
+
+Hai cách chọn đỉnh có `key` nhỏ nhất: duyệt mảng, hoặc dùng hàng đợi ưu tiên.
+
+```java title="Prim.java"
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.PriorityQueue;
+
+public class Prim {
+    static final int INF = Integer.MAX_VALUE;
+
+    record Edge(int to, int w) {}
+
+    // Ma trận kề, O(V^2). w[u][v] = 0 là không có cạnh
+    static int matrix(int[][] w, String names) {
+        int n = w.length, total = 0;
+        int[] key = new int[n], parent = new int[n];
+        boolean[] inTree = new boolean[n];
+        Arrays.fill(key, INF);
+        key[0] = 0;
+        parent[0] = -1;
+        for (int step = 0; step < n; step++) {
+            int u = -1;
+            for (int v = 0; v < n; v++)
+                if (!inTree[v] && (u < 0 || key[v] < key[u])) u = v;
+            inTree[u] = true;
+            total += key[u];
+            if (parent[u] >= 0) System.out.print("" + names.charAt(parent[u]) + names.charAt(u) + "(" + key[u] + ") ");
+            for (int v = 0; v < n; v++)
+                if (w[u][v] > 0 && !inTree[v] && w[u][v] < key[v]) { key[v] = w[u][v]; parent[v] = u; }
+        }
+        System.out.println("tổng " + total);
+        return total;
+    }
+
+    // Danh sách kề và hàng đợi ưu tiên, O(E log V)
+    static int heap(List<List<Edge>> adj) {
+        boolean[] inTree = new boolean[adj.size()];
+        PriorityQueue<Edge> pq = new PriorityQueue<>((a, b) -> Integer.compare(a.w(), b.w()));
+        pq.add(new Edge(0, 0));
+        int total = 0;
+        while (!pq.isEmpty()) {
+            Edge e = pq.poll();
+            if (inTree[e.to()]) continue;           // bản ghi cũ, bỏ qua
+            inTree[e.to()] = true;
+            total += e.w();
+            for (Edge x : adj.get(e.to())) if (!inTree[x.to()]) pq.add(x);
+        }
+        return total;
+    }
+
+    public static void main(String[] args) {
+        String names = "ABCDEFG", edges = "AB7 AD5 BC8 BD9 BE7 CE5 DE15 DF6 EF8 EG9 FG11";
+        int[][] w = new int[7][7];
+        List<List<Edge>> adj = new ArrayList<>();
+        for (int i = 0; i < 7; i++) adj.add(new ArrayList<>());
+        for (String s : edges.split(" ")) {
+            int a = s.charAt(0) - 'A', b = s.charAt(1) - 'A', c = Integer.parseInt(s.substring(2));
+            w[a][b] = w[b][a] = c;
+            adj.get(a).add(new Edge(b, c));
+            adj.get(b).add(new Edge(a, c));
+        }
+        matrix(w, names);
+        System.out.println("dùng đống: " + heap(adj));
+    }
+}
+```
+```output
+AD(5) DF(6) AB(7) BE(7) EC(5) EG(9) tổng 39
+dùng đống: 39
+```
+
+**▸ ĐỘ PHỨC TẠP**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách cài</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chi phí</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hợp với</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ma trận kề, duyệt mảng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(V^2)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đồ thị dày</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Danh sách kề, đống nhị phân</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(E \log V)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đồ thị thưa</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- `key[v]` là trọng số của **một cạnh** nối vào cây, không phải khoảng cách từ đỉnh xuất phát. Đây là chỗ khác nhau duy nhất giữa Prim và [Dijkstra](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-8-do-thi/8-thuat-toan-dijkstra).
+- Giá trị $\infty$ phải lớn hơn mọi trọng số. Dùng `Integer.MAX_VALUE`, đừng dùng một số như 9999.
+- Đồ thị không liên thông thì không có cây bao trùm.

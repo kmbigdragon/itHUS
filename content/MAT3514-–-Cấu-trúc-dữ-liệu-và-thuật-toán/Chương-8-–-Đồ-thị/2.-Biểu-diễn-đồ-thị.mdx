@@ -1,0 +1,159 @@
+---
+title: "2. Biểu diễn đồ thị"
+author: "Trần Đăng Quang Minh"
+description: "Lưu đồ thị bằng ma trận kề, danh sách kề, danh sách cạnh, so sánh bộ nhớ và tốc độ, lớp Graph trong Java đọc dữ liệu từ bàn phím."
+---
+
+**▸ BA CÁCH LƯU**
+
+![Cùng một đồ thị 4 đỉnh, hai cách lưu](/content/MAT3514/C8/bieu-dien.svg)
+
+- **Ma trận kề:** mảng $V \times V$, `a[u][v] = 1` nếu có cạnh. Có trọng số thì ghi trọng số, không có cạnh ghi $\infty$.
+- **Danh sách kề:** mỗi đỉnh giữ danh sách các đỉnh kề.
+- **Danh sách cạnh:** mảng các bộ `(u, v, w)`. Dùng trong [Kruskal](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-8-do-thi/7-thuat-toan-kruskal).
+
+**▸ SO SÁNH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ma trận kề</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Danh sách kề</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Danh sách cạnh</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bộ nhớ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$V^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$V + 2E$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$E$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Có cạnh $u - v$?</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(\deg u)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(E)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Duyệt các đỉnh kề $u$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(V)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(\deg u)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(E)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Thêm cạnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">BFS, DFS</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(V^2)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(V + E)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không hợp</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hợp với</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đồ thị dày, ít đỉnh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đồ thị thưa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xét cạnh theo thứ tự</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Mạng xã hội $10^9$ người, mỗi người 200 bạn: danh sách kề cần khoảng $2 \cdot 10^{11}$ ô, ma trận kề cần $10^{18}$ ô, không lưu nổi.
+
+**▸ TÍNH CHẤT CỦA MA TRẬN KỀ**
+
+- Đồ thị vô hướng: ma trận **đối xứng**, tổng hàng $u$ bằng $\deg(u)$.
+- Đồ thị có hướng: tổng hàng là bậc ra, tổng cột là bậc vào.
+- Phần tử $(u, v)$ của $A^k$ là số đường đi độ dài $k$ từ $u$ tới $v$.
+
+**▸ LỚP GRAPH**
+
+Lớp này dùng lại cho các bài sau:
+
+```java title="Graph.java"
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class Graph {
+    final int n;
+    final boolean directed;
+    final List<List<Integer>> adj = new ArrayList<>();
+
+    Graph(int n, boolean directed) {
+        this.n = n;
+        this.directed = directed;
+        for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
+    }
+
+    // edges: u1, v1, u2, v2, ...
+    static Graph of(int n, boolean directed, int... edges) {
+        Graph g = new Graph(n, directed);
+        for (int i = 0; i < edges.length; i += 2) g.addEdge(edges[i], edges[i + 1]);
+        return g;
+    }
+
+    void addEdge(int u, int v) {
+        adj.get(u).add(v);
+        if (!directed) adj.get(v).add(u);
+    }
+
+    int[][] matrix() {
+        int[][] a = new int[n][n];
+        for (int u = 0; u < n; u++) for (int v : adj.get(u)) a[u][v] = 1;
+        return a;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);        // dòng đầu: số đỉnh, số cạnh
+        int n = sc.nextInt(), m = sc.nextInt();
+        Graph g = new Graph(n, false);
+        while (m-- > 0) g.addEdge(sc.nextInt(), sc.nextInt());
+
+        int sum = 0;
+        for (int u = 0; u < n; u++) {
+            System.out.println(u + ": " + g.adj.get(u) + "  bậc " + g.adj.get(u).size());
+            sum += g.adj.get(u).size();
+        }
+        System.out.println("tổng bậc " + sum + ", số cạnh " + sum / 2);
+        for (int[] row : g.matrix()) {
+            for (int x : row) System.out.print(x + " ");
+            System.out.println();
+        }
+    }
+}
+```
+```output
+0: [1, 2]  bậc 2
+1: [0, 2]  bậc 2
+2: [0, 1, 3]  bậc 3
+3: [2]  bậc 1
+tổng bậc 8, số cạnh 4
+0 1 1 0
+1 0 1 0
+1 1 0 1
+0 0 1 0
+```
+
+**▸ ĐỒ THỊ ĐẢO CHIỀU**
+
+Với đồ thị có hướng, đổi chiều mọi cung tốn $O(V + E)$ bằng danh sách kề. Dùng để tìm các đỉnh **đi tới được** một đỉnh cho trước và tìm thành phần liên thông mạnh.
+
+**▸ BÀI TẬP**
+
+**Bài 1.** Đồ thị $10^5$ đỉnh, $3 \cdot 10^5$ cạnh vô hướng. Ma trận kề kiểu `int` cần bao nhiêu bộ nhớ? $10^{10} \times 4$ byte $= 40$ GB. Phải dùng danh sách kề.
+
+**Bài 2.** Tìm "đỉnh bồn chứa" của đồ thị có hướng lưu bằng ma trận kề: đỉnh mà mọi đỉnh khác đều có cung tới, và không có cung ra. Xét ô `a[i][j]`: bằng 1 thì $i$ bị loại, bằng 0 thì $j$ bị loại. Sau $V - 1$ lần còn một ứng viên, kiểm tra lại: $O(V)$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Đồ thị vô hướng phải thêm cạnh ở **cả hai** danh sách.
+- Đề bài thường đánh số đỉnh từ 1. Trừ 1 khi đọc, hoặc tạo mảng $V + 1$ ô.
+- Kết quả BFS, DFS phụ thuộc thứ tự đỉnh trong danh sách kề. Bài làm tay thường quy ước lấy đỉnh nhỏ trước.

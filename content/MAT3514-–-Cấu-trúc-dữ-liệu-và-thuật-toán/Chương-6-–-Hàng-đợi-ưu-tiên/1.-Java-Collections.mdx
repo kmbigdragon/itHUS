@@ -1,0 +1,230 @@
+---
+title: "1. Java Collections"
+author: "Trần Đăng Quang Minh"
+description: "Tổng quan Java Collections: List, Set, Queue, Map, chọn ArrayList, LinkedList, HashSet, TreeSet, HashMap, TreeMap và độ phức tạp."
+---
+
+**▸ SƠ ĐỒ**
+
+![Các interface và lớp hay dùng](/content/MAT3514/C6/collections.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Interface</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đặc điểm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lớp hay dùng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`List`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có thứ tự, cho phép trùng, lấy theo vị trí</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`ArrayList`, `LinkedList`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`Queue`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lấy ra theo thứ tự quy định</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`ArrayDeque`, `PriorityQueue`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Deque`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thêm và lấy ở cả hai đầu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`ArrayDeque`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`Set`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không trùng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`HashSet`, `LinkedHashSet`, `TreeSet`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Map`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cặp khóa và giá trị, khóa không trùng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`HashMap`, `LinkedHashMap`, `TreeMap`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+`Map` **không** kế thừa `Collection`, nhưng vẫn thuộc bộ thư viện này.
+
+**▸ CHI PHÍ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lớp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cấu trúc bên trong</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thêm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tìm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Xóa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`ArrayList`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mảng tự giãn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cuối: $O(1)$ trung bình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$, theo vị trí $O(1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`LinkedList`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">danh sách liên kết đôi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hai đầu: $O(1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hai đầu: $O(1)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`ArrayDeque`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mảng vòng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hai đầu: $O(1)$ trung bình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hai đầu: $O(1)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`PriorityQueue`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đống nhị phân</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(\log n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xem nhỏ nhất $O(1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lấy nhỏ nhất $O(\log n)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`HashSet`, `HashMap`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bảng băm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$ trung bình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$ trung bình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$ trung bình</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`TreeSet`, `TreeMap`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cây đỏ đen</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(\log n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(\log n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(\log n)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ THỨ TỰ KHI DUYỆT**
+
+```java title="OrderDemo.java"
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.PriorityQueue;
+import java.util.TreeSet;
+
+public class OrderDemo {
+    public static void main(String[] args) {
+        List<Integer> a = List.of(40, 17, 99, 17, 5, 64);
+        System.out.println("gốc           " + a);
+        System.out.println("HashSet       " + new HashSet<>(a));
+        System.out.println("LinkedHashSet " + new LinkedHashSet<>(a));
+        System.out.println("TreeSet       " + new TreeSet<>(a));
+        PriorityQueue<Integer> pq = new PriorityQueue<>(a);
+        System.out.println("PriorityQueue " + pq);
+        System.out.print("lấy lần lượt  ");
+        while (!pq.isEmpty()) System.out.print(pq.poll() + " ");
+        System.out.println();
+    }
+}
+```
+```output
+gốc           [40, 17, 99, 17, 5, 64]
+HashSet       [64, 17, 99, 5, 40]
+LinkedHashSet [40, 17, 99, 5, 64]
+TreeSet       [5, 17, 40, 64, 99]
+PriorityQueue [5, 17, 64, 40, 17, 99]
+lấy lần lượt  5 17 17 40 64 99
+```
+
+- `HashSet`: thứ tự phụ thuộc hàm băm, không được dựa vào.
+- `LinkedHashSet`: thứ tự thêm vào.
+- `TreeSet`: tăng dần.
+- `PriorityQueue`: in ra là thứ tự trong **mảng của đống**, không phải tăng dần. Muốn tăng dần phải `poll` từng phần tử.
+
+**▸ LỚP Collections**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phương thức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Việc làm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Collections.sort(list)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sắp tăng dần, ổn định</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`Collections.reverse(list)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đảo ngược</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Collections.shuffle(list)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xáo trộn ngẫu nhiên</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`Collections.max(c)`, `min(c)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lớn nhất, nhỏ nhất</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Collections.binarySearch(list, x)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tìm nhị phân trên danh sách đã sắp</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`Collections.frequency(c, x)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đếm số lần xuất hiện</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ĐẾM BẰNG MAP**
+
+```java title="MapDemo.java"
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+
+public class MapDemo {
+    public static void main(String[] args) {
+        String[] words = "cam táo cam ổi táo cam mận".split(" ");
+        Map<String, Integer> count = new TreeMap<>();
+        for (String w : words) count.merge(w, 1, Integer::sum);
+        System.out.println(count);
+
+        List<Map.Entry<String, Integer>> list = new ArrayList<>(count.entrySet());
+        list.sort(Map.Entry.<String, Integer>comparingByValue().reversed());
+        for (Map.Entry<String, Integer> e : list) System.out.println(e.getKey() + ": " + e.getValue());
+    }
+}
+```
+```output
+{cam=3, mận=1, táo=2, ổi=1}
+cam: 3
+táo: 2
+mận: 1
+ổi: 1
+```
+
+**▸ CHỌN LỚP NÀO?**
+
+- Cần lấy theo vị trí: `ArrayList`.
+- Ngăn xếp, hàng đợi: `ArrayDeque`.
+- Luôn lấy phần tử nhỏ nhất: `PriorityQueue`.
+- Kiểm tra có hay không, loại trùng: `HashSet`.
+- Tra theo khóa: `HashMap`. Cần khóa theo thứ tự thì `TreeMap`.
+
+**▸ ⚠️ LƯU Ý**
+
+- Xóa phần tử trong vòng `for (T x : list)` gây `ConcurrentModificationException`. Dùng `list.removeIf(điều kiện)` hoặc `iterator.remove()`.
+- `List.of(...)` không sửa được. Cần sửa thì bọc `new ArrayList<>(List.of(...))`.
+- Thay đổi một đối tượng đang là khóa của `HashMap` thì có thể không tìm lại được nó nữa.

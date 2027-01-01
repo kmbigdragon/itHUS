@@ -1,0 +1,316 @@
+---
+title: "11. Đụng độ và địa chỉ mở"
+author: "Trần Đăng Quang Minh"
+description: "Xử lý đụng độ bằng địa chỉ mở: dò tuyến tính, dò bậc hai, băm kép, xóa bằng đánh dấu, ảnh động từng khóa và code Java."
+---
+
+**▸ Ý TƯỞNG**
+
+Mọi khóa nằm ngay trong bảng. Ô $h(k)$ đã có khóa khác thì thử lần lượt các ô
+$$
+h(k, i) = \big(h(k) + f(i)\big) \bmod m, \quad i = 0, 1, 2, \dots
+$$
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách dò</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$f(i)$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Tuyến tính</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$i$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Bậc hai</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$i^2$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Băm kép</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$i \cdot h_2(k)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Ví dụ: chèn 15, 25, 35, 7, 12, 22, 17 vào bảng $m = 10$, $h(k) = k \bmod 10$.
+
+**▸ DÒ TUYẾN TÍNH**
+
+![Dò lần lượt ô kế tiếp](/content/MAT3514/C7/do-tuyen-tinh.gif)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khóa</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$h(k)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Các ô đã thử</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số lần thử</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">15</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">25</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5, 6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">35</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5, 6, 7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7, 8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">12</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">22</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2, 3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">17</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7, 8, 9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Tổng 14 lần thử. Các ô 5 tới 9 dính thành một cụm dài. Hiện tượng này gọi là **dồn cụm**: cụm càng dài càng dễ dài thêm.
+
+**▸ DÒ BẬC HAI**
+
+![Nhảy 1, 4, 9 ô tính từ h(k)](/content/MAT3514/C7/do-bac-hai.gif)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khóa</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$h(k)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Các ô đã thử</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số lần thử</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">15</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">25</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5, 6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">35</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5, 6, 9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">12</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">22</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2, 3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">17</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7, 8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Tổng 12 lần thử. Các khóa rải xa nhau hơn. Nhược điểm: có thể **không tìm được** ô trống dù bảng còn chỗ. Nếu $m$ nguyên tố và $\alpha < 1/2$ thì chắc chắn tìm được.
+
+**▸ BĂM KÉP**
+
+Bước nhảy phụ thuộc khóa, ví dụ $h_2(k) = R - (k \bmod R)$ với $R$ là số nguyên tố nhỏ hơn $m$. Hai khóa cùng $h(k)$ thường có bước nhảy khác nhau nên ít dồn cụm nhất.
+
+Điều kiện: $h_2(k) \ne 0$ và nguyên tố cùng nhau với $m$. Lấy $m$ nguyên tố là đủ.
+
+**▸ TÌM VÀ XÓA**
+
+**Tìm:** dò đúng dãy ô như khi chèn. Gặp khóa thì có, gặp ô **trống** thì không có.
+
+**Xóa:** không được để ô trở về trống, vì các khóa chèn sau từng đi qua ô này sẽ bị mất dấu. Đặt dấu **"đã xóa"**:
+- khi tìm thì đi qua nó,
+- khi chèn thì dùng lại được nó.
+
+![Xóa 25 rồi tìm 35](/content/MAT3514/C7/xoa-danh-dau.gif)
+
+**▸ SỐ LẦN THỬ TRUNG BÌNH**
+
+<Formula title="Theo hệ số tải">
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tìm thấy</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Không thấy, hoặc chèn</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dò tuyến tính</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac12 \left(1 + \frac{1}{1 - \alpha}\right)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac12 \left(1 + \frac{1}{(1 - \alpha)^2}\right)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Băm kép</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{1}{\alpha} \ln \frac{1}{1 - \alpha}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{1}{1 - \alpha}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</Formula>
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\alpha$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tuyến tính, không thấy</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Băm kép, không thấy</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0,5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2,5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">0,75</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8,5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0,9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">50,5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Bảng càng đầy càng chậm rất nhanh. Khi $\alpha$ vượt khoảng 0,5 tới 0,7 thì tạo bảng lớn gấp đôi và **băm lại** mọi khóa.
+
+**▸ CODE**
+
+```java title="OpenAddressing.java"
+import java.util.Arrays;
+import java.util.function.IntBinaryOperator;
+
+public class OpenAddressing {
+    private static final Integer DELETED = Integer.MIN_VALUE;   // dấu "đã xóa"
+    private final Integer[] table;
+    private final IntBinaryOperator step;                       // f(k, i)
+    private int probes = 0;
+
+    OpenAddressing(int m, IntBinaryOperator step) { table = new Integer[m]; this.step = step; }
+
+    private int at(int k, int i) { return (k % table.length + step.applyAsInt(k, i)) % table.length; }
+
+    boolean insert(int k) {
+        for (int i = 0; i < table.length; i++) {
+            int j = at(k, i);
+            probes++;
+            if (table[j] == null || table[j].equals(DELETED)) { table[j] = k; return true; }
+        }
+        return false;
+    }
+
+    int find(int k) {
+        for (int i = 0; i < table.length; i++) {
+            int j = at(k, i);
+            if (table[j] == null) return -1;                    // ô trống thật: dừng
+            if (table[j] == k) return j;
+        }
+        return -1;
+    }
+
+    void delete(int k) {
+        int j = find(k);
+        if (j >= 0) table[j] = DELETED;
+    }
+
+    @Override
+    public String toString() {
+        return Arrays.toString(Arrays.stream(table)
+                .map(x -> x == null ? "." : x.equals(DELETED) ? "x" : x.toString()).toArray());
+    }
+
+    public static void main(String[] args) {
+        int[] keys = {15, 25, 35, 7, 12, 22, 17};
+        OpenAddressing linear = new OpenAddressing(10, (k, i) -> i);
+        OpenAddressing quad = new OpenAddressing(10, (k, i) -> i * i);
+        OpenAddressing dbl = new OpenAddressing(11, (k, i) -> i * (7 - k % 7));
+        for (int k : keys) { linear.insert(k); quad.insert(k); dbl.insert(k); }
+        System.out.println("tuyến tính " + linear + " " + linear.probes + " lần thử");
+        System.out.println("bậc hai    " + quad + " " + quad.probes + " lần thử");
+        System.out.println("băm kép    " + dbl + " " + dbl.probes + " lần thử (m = 11)");
+        linear.delete(25);
+        System.out.println("xóa 25     " + linear + ", tìm 35 ở ô " + linear.find(35));
+    }
+}
+```
+```output
+tuyến tính [., ., 12, 22, ., 15, 25, 35, 7, 17] 14 lần thử
+bậc hai    [., ., 12, 22, ., 15, 25, 7, 17, 35] 12 lần thử
+băm kép    [22, 12, 35, 25, 15, ., 17, 7, ., ., .] 7 lần thử (m = 11)
+xóa 25     [., ., 12, 22, ., 15, x, 35, 7, 17], tìm 35 ở ô 7
+```
+
+Để gọn, `insert` ở trên không kiểm tra khóa đã có. Muốn không trùng thì gọi `find` trước.
+
+**▸ ⚠️ LƯU Ý**
+
+- Nhiều dấu "đã xóa" làm việc tìm chậm dần. Băm lại bảng sẽ dọn sạch chúng.
+- $\alpha$ không bao giờ vượt quá 1. Bảng đầy thì không chèn được nữa.
+- Dò bậc hai tính từ vị trí **gốc** $h(k)$: $h + 1, h + 4, h + 9$, không phải cộng dồn.

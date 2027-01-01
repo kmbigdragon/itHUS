@@ -1,0 +1,200 @@
+---
+title: "3. Phân tích vòng lặp"
+author: "Trần Đăng Quang Minh"
+description: "Cách đếm số lần chạy của vòng lặp đơn, lồng nhau, nhân đôi, có break, và ba cách tính tổng tiền tố từ O(n³) xuống O(n)."
+---
+
+**▸ QUY TẮC**
+
+- **Nối tiếp:** cộng lại, kết quả là phần lớn nhất.
+- **Lồng nhau, số vòng trong không phụ thuộc vòng ngoài:** nhân với nhau.
+- **Số vòng trong phụ thuộc vòng ngoài:** viết thành tổng rồi tính.
+- **Biến chạy nhân hoặc chia hằng số:** số vòng là logarit.
+- **if/else:** lấy nhánh tốn hơn.
+
+![Ba kiểu vòng lặp lồng nhau với n = 8](/content/MAT3514/C1/vong-lap.gif)
+
+**▸ CÁC TỔNG HAY GẶP**
+
+<Formula title="Bốn tổng cần nhớ">
+
+$$
+\sum_{i=1}^{n} i = \frac{n(n+1)}{2} \qquad \sum_{i=1}^{n} i^2 = \frac{n(n+1)(2n+1)}{6}
+$$
+$$
+\sum_{i=0}^{k} 2^i = 2^{k+1} - 1 \qquad \sum_{i=1}^{n} \frac{1}{i} = \Theta(\log n)
+$$
+
+</Formula>
+
+**▸ VÍ DỤ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đoạn lặp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số lần chạy thân</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Độ phức tạp</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`for (i = 0; i < n; i++)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">như trên, có `break` ngay vòng đầu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(1)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`for (i = 1; i <= n; i *= 2)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\lfloor \log_2 n \rfloor + 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(\log n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">hai vòng lồng nhau, mỗi vòng $n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(n^2)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">vòng trong `j <= i`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{n(n+1)}{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\Theta(n^2)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Hai ví dụ ba vòng lồng nhau:
+
+```java
+// (A)
+for (i = n / 2; i <= n; i++)            // n/2 + 1 vòng
+    for (j = 1; j + n / 2 <= n; j++)    // n/2 vòng
+        for (k = 1; k <= n; k *= 2)     // log₂n + 1 vòng
+            count++;
+
+// (B)
+for (i = n / 2; i <= n; i++)            // n/2 + 1 vòng
+    for (j = 1; j <= n; j *= 2)         // log₂n + 1 vòng
+        for (k = 1; k <= n; k *= 2)     // log₂n + 1 vòng
+            count++;
+```
+
+- (A): $\left( \frac{n}{2} + 1 \right) \cdot \frac{n}{2} \cdot (\log_2 n + 1) = \Theta(n^2 \log n)$.
+- (B): $\left( \frac{n}{2} + 1 \right) (\log_2 n + 1)^2 = \Theta(n \log^2 n)$.
+
+Kiểm tra bằng cách chạy thật:
+
+```java title="CountLoops.java"
+public class CountLoops {
+    static long a(int n) {
+        long count = 0;
+        for (int i = n / 2; i <= n; i++)
+            for (int j = 1; j + n / 2 <= n; j++)
+                for (int k = 1; k <= n; k *= 2) count++;
+        return count;
+    }
+
+    static long b(int n) {
+        long count = 0;
+        for (int i = n / 2; i <= n; i++)
+            for (int j = 1; j <= n; j *= 2)
+                for (int k = 1; k <= n; k *= 2) count++;
+        return count;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("    n     đếm (A)   công thức    đếm (B)   công thức");
+        for (int n = 16; n <= 1024; n *= 4) {
+            long lg = Math.round(Math.log(n) / Math.log(2));
+            System.out.printf("%5d %11d %11d %10d %11d%n", n,
+                    a(n), (n / 2 + 1L) * (n / 2) * (lg + 1),
+                    b(n), (n / 2 + 1L) * (lg + 1) * (lg + 1));
+        }
+    }
+}
+```
+```output
+    n     đếm (A)   công thức    đếm (B)   công thức
+   16         360         360        225         225
+   64        7392        7392       1617        1617
+  256      148608      148608      10449       10449
+ 1024     2889216     2889216      62073       62073
+```
+
+**▸ MỘT BÀI TOÁN, BA ĐỘ PHỨC TẠP**
+
+Tính **tổng các tổng tiền tố**: $\sum_{j=0}^{n-1} (a_0 + a_1 + \dots + a_j)$.
+
+```java title="PrefixSums.java"
+public class PrefixSums {
+    static long steps;
+
+    // Tính lại từng tổng tiền tố từ đầu: O(n²)
+    static long slow(int[] a) {
+        long total = 0;
+        for (int j = 0; j < a.length; j++)
+            for (int k = 0; k <= j; k++) {
+                total += a[k];
+                steps++;
+            }
+        return total;
+    }
+
+    // Giữ lại tổng tiền tố đang có: O(n)
+    static long fast(int[] a) {
+        long prefix = 0, total = 0;
+        for (int x : a) {
+            prefix += x;
+            total += prefix;
+            steps++;
+        }
+        return total;
+    }
+
+    // Với mỗi b[i], tính lại tổng từ đầu rồi so sánh: O(n³)
+    static int countEqual(int[] a, long[] b) {
+        int count = 0;
+        for (int i = 0; i < b.length; i++) {
+            long total = 0;
+            for (int j = 0; j < a.length; j++)
+                for (int k = 0; k <= j; k++) {
+                    total += a[k];
+                    steps++;
+                }
+            if (b[i] == total) count++;
+        }
+        return count;
+    }
+
+    public static void main(String[] args) {
+        int n = 100;
+        int[] a = new int[n];
+        for (int i = 0; i < n; i++) a[i] = i % 7;
+        steps = 0;
+        System.out.println("slow:       " + slow(a) + ", " + steps + " bước");
+        steps = 0;
+        System.out.println("fast:       " + fast(a) + ", " + steps + " bước");
+        steps = 0;
+        countEqual(a, new long[n]);
+        System.out.println("countEqual: " + steps + " bước");
+    }
+}
+```
+```output
+slow:       14750, 5050 bước
+fast:       14750, 100 bước
+countEqual: 505000 bước
+```
+
+`countEqual` tính đi tính lại cùng một tổng $n$ lần. Tính tổng bằng `fast` một lần rồi mới so sánh thì chỉ còn $O(n)$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Đừng thấy hai vòng lặp là kết luận $O(n^2)$. Phải xem mỗi vòng chạy bao nhiêu lần.
+- `for (i = n; i > 0; i /= 2)` cũng là $\log_2 n$ vòng. Còn `i -= 2` là $n/2$ vòng, tức $\Theta(n)$.
+- Gọi phương thức trong thân vòng lặp thì phải nhân với chi phí của phương thức đó. `list.get(i)` trên danh sách liên kết tốn $O(n)$, nên duyệt bằng `get` tốn $O(n^2)$.

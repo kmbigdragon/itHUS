@@ -1,0 +1,143 @@
+---
+title: "6. Cây AVL và phép quay"
+author: "Trần Đăng Quang Minh"
+description: "Cây AVL tự cân bằng, hệ số cân bằng, chứng minh chiều cao nhỏ hơn 1,44 log n, phép quay trái, quay phải và bốn trường hợp mất cân bằng."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Cây AVL">
+
+Cây tìm kiếm nhị phân mà ở **mọi** nút, chiều cao hai cây con lệch nhau không quá 1.
+
+Hệ số cân bằng của nút $v$:
+$$
+b(v) = h(\text{trái}) - h(\text{phải}) \in \{-1, 0, 1\}
+$$
+
+</Formula>
+
+Sách khác có thể định nghĩa $b = h(\text{phải}) - h(\text{trái})$, dấu ngược lại.
+
+**▸ CHIỀU CAO CỦA CÂY AVL**
+
+Gọi $N(h)$ là số nút **ít nhất** của cây AVL cao $h$. Gốc có một cây con cao $h-1$, cây con kia thấp nhất là $h-2$:
+$$
+N(h) = N(h-1) + N(h-2) + 1, \quad N(1) = 1, \ N(2) = 2
+$$
+
+![Cây AVL ít nút nhất](/content/MAT3514/C7/avl-it-nut.svg)
+
+Dãy 1, 2, 4, 7, 12, 20... chính là $N(h) = F_{h+2} - 1$ với $F$ là dãy Fibonacci ($F_1 = F_2 = 1$). Fibonacci tăng theo lũy thừa của $\varphi \approx 1{,}618$ nên
+
+<Formula title="Chặn chiều cao">
+
+$$
+h \le 1{,}44 \log_2(n + 2) = O(\log n)
+$$
+
+</Formula>
+
+Cây AVL có một triệu nút cao nhiều nhất 28. Tìm, chèn, xóa luôn $O(\log n)$.
+
+**▸ PHÉP QUAY**
+
+Phép quay đổi chiều cao hai bên mà **giữ nguyên thứ tự** duyệt giữa.
+
+![Quay phải và quay trái](/content/MAT3514/C7/quay.gif)
+
+**Quay phải** tại $y$ (con trái là $x$):
+- $x$ lên thay chỗ $y$,
+- $y$ thành con phải của $x$,
+- cây con phải cũ của $x$ (phần B) thành cây con **trái** của $y$.
+
+Quay trái thì đối xứng. Cả hai chỉ sửa vài tham chiếu: $O(1)$.
+
+**▸ BỐN TRƯỜNG HỢP**
+
+$z$ là nút **thấp nhất** bị mất cân bằng, tức $b(z) = \pm 2$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trường hợp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$b(z)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$b$ của con bên cao</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sửa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Trái trái (LL)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\ge 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">quay phải tại $z$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Phải phải (RR)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\le 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">quay trái tại $z$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Trái phải (LR)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">quay trái tại con trái, rồi quay phải tại $z$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Phải trái (RL)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">quay phải tại con phải, rồi quay trái tại $z$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Cách nhớ: đường từ $z$ xuống nút gây lệch **thẳng** thì quay một lần, **gấp khúc** thì quay hai lần.
+
+**▸ VÍ DỤ NHỎ NHẤT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chèn lần lượt</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trường hợp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết quả</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">30, 20, 10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">LL tại 30</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">20(10,30)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">10, 20, 30</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">RR tại 10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">20(10,30)</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">30, 10, 20</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">LR tại 30</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">20(10,30)</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">10, 30, 20</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">RL tại 10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">20(10,30)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Cả bốn đều đưa khóa **giữa** lên làm gốc.
+
+**▸ ⚠️ LƯU Ý**
+
+- Phải sửa ở nút mất cân bằng **thấp nhất**, không phải ở gốc.
+- Quay phải cần con trái khác `null`, quay trái cần con phải khác `null`.
+- Cân bằng theo AVL không có nghĩa là cây thấp nhất có thể.

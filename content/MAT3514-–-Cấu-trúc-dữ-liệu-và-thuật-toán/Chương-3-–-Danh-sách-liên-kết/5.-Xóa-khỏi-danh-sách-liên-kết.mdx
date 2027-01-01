@@ -1,0 +1,108 @@
+---
+title: "5. Xóa khỏi danh sách liên kết"
+author: "Trần Đăng Quang Minh"
+description: "Xóa nút đầu, nút cuối, nút ở vị trí bất kỳ và xóa theo giá trị trong danh sách liên kết đơn, ảnh động, code Java và nút giả."
+---
+
+**▸ NGUYÊN TẮC**
+
+Xóa một nút là cho nút đứng **trước** nó trỏ thẳng tới nút đứng **sau** nó. Nút bị xóa không còn ai trỏ tới, bộ dọn rác của Java tự thu hồi.
+
+**▸ XÓA NÚT ĐẦU**
+
+`head = head.next`. Chi phí $O(1)$. Danh sách rỗng thì báo lỗi hoặc bỏ qua.
+
+**▸ XÓA Ở VỊ TRÍ BẤT KỲ**
+
+- **Bước 1:** Vị trí 0 thì xóa nút đầu.
+- **Bước 2:** Đi bằng hai con trỏ, `previous` luôn theo sau `current` một nút, cho tới khi `current` ở vị trí cần xóa.
+- **Bước 3:** `previous.next = current.next`.
+
+![Cho B trỏ thẳng tới D](/content/MAT3514/C3/xoa-giua.gif)
+
+**▸ XÓA NÚT CUỐI**
+
+Phải tìm nút **kế cuối**, nên vẫn $O(n)$ dù có giữ `tail`: từ nút cuối không đi ngược lại được. Danh sách có một nút thì `head = null`.
+
+**▸ CODE**
+
+```java title="DeleteDemo.java"
+public class DeleteDemo {
+    static class Node {
+        int data;
+        Node next;
+        Node(int data, Node next) { this.data = data; this.next = next; }
+    }
+
+    static Node of(int... a) {
+        Node head = null;
+        for (int i = a.length - 1; i >= 0; i--) head = new Node(a[i], head);
+        return head;
+    }
+
+    static Node deleteFirst(Node head) {
+        return head == null ? null : head.next;
+    }
+
+    static Node deleteLast(Node head) {
+        if (head == null || head.next == null) return null;
+        Node cur = head;
+        while (cur.next.next != null) cur = cur.next;   // dừng ở nút kế cuối
+        cur.next = null;
+        return head;
+    }
+
+    static Node deleteAt(Node head, int position) {
+        if (position == 0) return deleteFirst(head);
+        Node previous = null, current = head;
+        for (int i = 0; i < position && current != null; i++) {
+            previous = current;
+            current = current.next;
+        }
+        if (current == null) throw new IndexOutOfBoundsException("vị trí " + position);
+        previous.next = current.next;
+        return head;
+    }
+
+    // Xóa mọi nút có giá trị x
+    static Node deleteAll(Node head, int x) {
+        Node dummy = new Node(0, head), cur = dummy;
+        while (cur.next != null) {
+            if (cur.next.data == x) cur.next = cur.next.next;   // đứng yên, xét tiếp nút mới
+            else cur = cur.next;
+        }
+        return dummy.next;
+    }
+
+    static String show(Node h) {
+        StringBuilder sb = new StringBuilder();
+        for (; h != null; h = h.next) sb.append(h.data).append(" -> ");
+        return sb + "null";
+    }
+
+    public static void main(String[] args) {
+        System.out.println("xóa đầu:    " + show(deleteFirst(of(1, 2, 3, 4))));
+        System.out.println("xóa cuối:   " + show(deleteLast(of(1, 2, 3, 4))));
+        System.out.println("xóa vị trí 2: " + show(deleteAt(of(1, 2, 3, 4), 2)));
+        System.out.println("xóa mọi 7:  " + show(deleteAll(of(7, 7, 1, 7, 2, 7), 7)));
+        System.out.println("một nút:    " + show(deleteLast(of(5))));
+    }
+}
+```
+```output
+xóa đầu:    2 -> 3 -> 4 -> null
+xóa cuối:   1 -> 2 -> 3 -> null
+xóa vị trí 2: 1 -> 2 -> 4 -> null
+xóa mọi 7:  1 -> 2 -> null
+một nút:    null
+```
+
+**▸ NÚT GIẢ (DUMMY)**
+
+Xóa nút đầu phải sửa `head`, xóa nút khác thì sửa `previous.next`: hai trường hợp khác nhau. Thêm một nút giả đứng trước `head` thì nút nào cũng có nút đứng trước, chỉ còn **một** trường hợp. Kết quả là `dummy.next`.
+
+**▸ ⚠️ LƯU Ý**
+
+- Khi xóa nhiều nút, sau khi xóa thì **không** tiến `cur`, vì nút kế tiếp mới cũng có thể cần xóa.
+- `deleteLast` phải kiểm tra danh sách rỗng và danh sách một nút trước khi dùng `cur.next.next`.
+- Các phương thức trả về `head` mới. Gọi mà quên gán lại `head = deleteFirst(head)` thì danh sách không đổi.

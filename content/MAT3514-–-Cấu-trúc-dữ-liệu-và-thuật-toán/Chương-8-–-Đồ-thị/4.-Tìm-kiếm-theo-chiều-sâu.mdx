@@ -1,0 +1,222 @@
+---
+title: "4. Tìm kiếm theo chiều sâu"
+author: "Trần Đăng Quang Minh"
+description: "DFS đi sâu hết mức rồi quay lui, thời điểm vào và ra, phân loại cạnh, phát hiện chu trình, ảnh động, code Java đệ quy và dùng ngăn xếp."
+---
+
+**▸ Ý TƯỞNG**
+
+Đi sâu nhất có thể theo một hướng. Hết đường thì **quay lui** về đỉnh trước và thử hướng khác.
+
+- **Bước 1:** Đánh dấu $u$.
+- **Bước 2:** Với mỗi đỉnh $v$ kề $u$ chưa đánh dấu: gọi đệ quy từ $v$.
+
+![DFS từ đỉnh 0](/content/MAT3514/C8/dfs.gif)
+
+Thứ tự thăm: 0 1 3 6 4 5 2 7. Mỗi đỉnh lấy đỉnh kề nhỏ trước.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đang ở</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Làm gì</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sang 1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sang 3</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sang 6</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3 đã thăm, sang 4</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1 và 6 đã thăm, quay lui về 6</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sang 5</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sang 2</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0 và 5 đã thăm, quay lui về 5</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sang 7</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">quay lui về 5, 6, 3, 1, 0, xong</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CODE**
+
+```java title="DFS.java"
+import java.util.ArrayDeque;
+import java.util.Deque;
+
+public class DFS {
+    static boolean[] seen;
+    static int[] in, out;
+    static int clock;
+
+    static void visit(Graph g, int u) {
+        seen[u] = true;
+        in[u] = ++clock;
+        System.out.print(u + " ");
+        for (int v : g.adj.get(u))
+            if (!seen[v]) visit(g, v);
+        out[u] = ++clock;
+    }
+
+    // Không đệ quy: ngăn xếp giữ đỉnh, next[u] là đỉnh kề sẽ xét tiếp của u
+    static void iterative(Graph g, int s) {
+        boolean[] mark = new boolean[g.n];
+        int[] next = new int[g.n];
+        Deque<Integer> st = new ArrayDeque<>();
+        mark[s] = true;
+        System.out.print(s + " ");
+        st.push(s);
+        while (!st.isEmpty()) {
+            int u = st.peek();
+            if (next[u] == g.adj.get(u).size()) { st.pop(); continue; }     // hết đường: quay lui
+            int v = g.adj.get(u).get(next[u]++);
+            if (!mark[v]) {
+                mark[v] = true;
+                System.out.print(v + " ");
+                st.push(v);
+            }
+        }
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        Graph g = Graph.of(8, false, 0, 1, 0, 2, 1, 3, 1, 4, 2, 5, 3, 6, 4, 6, 5, 6, 5, 7);
+        seen = new boolean[g.n];
+        in = new int[g.n];
+        out = new int[g.n];
+        visit(g, 0);
+        System.out.println();
+        iterative(g, 0);
+        for (int v = 0; v < g.n; v++) System.out.print(v + ":[" + in[v] + "," + out[v] + "] ");
+        System.out.println();
+    }
+}
+```
+```output
+0 1 3 6 4 5 2 7
+0 1 3 6 4 5 2 7
+0:[1,16] 1:[2,15] 2:[8,9] 3:[3,14] 4:[5,6] 5:[7,12] 6:[4,13] 7:[10,11]
+```
+
+Chi phí $O(V + E)$ như BFS. Ngăn xếp sâu nhất bằng $V$.
+
+**▸ THỜI ĐIỂM VÀO VÀ RA**
+
+Ghi thời điểm bắt đầu `in[u]` và kết thúc `out[u]`.
+
+<Formula title="Tính chất ngoặc">
+
+Hai khoảng $[\text{in}_u, \text{out}_u]$ và $[\text{in}_v, \text{out}_v]$ hoặc rời nhau, hoặc lồng nhau. $u$ là tổ tiên của $v$ trong cây DFS khi và chỉ khi khoảng của $u$ chứa khoảng của $v$.
+
+</Formula>
+
+**▸ CÁC LOẠI CẠNH**
+
+Khi xét cung $(u, v)$ của đồ thị có hướng:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Loại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$v$ đang ở trạng thái</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ý nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cạnh cây</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chưa thăm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thuộc cây DFS</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Cạnh ngược</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đang thăm dở</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$v$ là tổ tiên của $u$: **có chu trình**</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cạnh xuôi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đã xong, $\text{in}_u < \text{in}_v$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$v$ là hậu duệ</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Cạnh chéo</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đã xong, $\text{in}_u > \text{in}_v$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hai nhánh khác nhau</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Đồ thị **vô hướng** chỉ có cạnh cây và cạnh ngược.
+
+**▸ SO VỚI BFS**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">BFS</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">DFS</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cấu trúc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hàng đợi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ngăn xếp, đệ quy</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đường đi tìm được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ít cạnh nhất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">một đường bất kỳ</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bộ nhớ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">rộng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sâu</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hợp với</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khoảng cách, lan truyền</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chu trình, sắp tô pô, cầu, khớp, quay lui</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Đệ quy trên đồ thị dài hàng chục nghìn đỉnh có thể gây `StackOverflowError`. Khi đó dùng bản không đệ quy.
+- Thay hàng đợi của BFS bằng ngăn xếp cũng thăm hết các đỉnh, nhưng thứ tự **không** hẳn giống DFS đệ quy. Phải nhớ vị trí đang xét như `next[u]` ở trên.

@@ -1,0 +1,252 @@
+---
+title: "9. So sánh các thuật toán sắp xếp"
+author: "Trần Đăng Quang Minh"
+description: "Bảng so sánh độ phức tạp, tính ổn định, bộ nhớ của các thuật toán sắp xếp, đo thời gian thật với n từ 100 tới 100000."
+---
+
+**▸ BẢNG TỔNG HỢP**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thuật toán</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tốt nhất</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trung bình</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Xấu nhất</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bộ nhớ thêm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ổn định</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Nổi bọt](@2.2)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Có</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">[Chọn](@2.3)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Không</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Chèn](@2.4)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Có</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">[Trộn](@2.5)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n \log n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n \log n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n \log n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Có</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Nhanh](@2.6)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n \log n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n \log n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\log n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Không</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">[Vun đống](@6.4)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n \log n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n \log n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n \log n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Không</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">[Đếm](@2.7)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n + k$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n + k$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n + k$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n + k$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Có</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CHẠY ĐUA**
+
+![Năm thuật toán cùng sắp một mảng 24 phần tử](/content/MAT3514/C2/dua.gif)
+
+**▸ ĐO THỜI GIAN THẬT**
+
+Số ngẫu nhiên trong $[1, 10^5]$, mỗi thuật toán sắp một bản sao của cùng một mảng.
+
+```java title="Benchmark.java"
+import java.util.*;
+import java.util.function.Consumer;
+
+public class Benchmark {
+    static void bubble(int[] a) {
+        for (int e = a.length - 1; e > 0; e--) {
+            boolean swapped = false;
+            for (int j = 0; j < e; j++)
+                if (a[j] > a[j + 1]) { swap(a, j, j + 1); swapped = true; }
+            if (!swapped) return;
+        }
+    }
+
+    static void selection(int[] a) {
+        for (int i = 0; i < a.length - 1; i++) {
+            int m = i;
+            for (int j = i + 1; j < a.length; j++) if (a[j] < a[m]) m = j;
+            swap(a, i, m);
+        }
+    }
+
+    static void insertion(int[] a) {
+        for (int i = 1; i < a.length; i++) {
+            int x = a[i], j = i - 1;
+            for (; j >= 0 && a[j] > x; j--) a[j + 1] = a[j];
+            a[j + 1] = x;
+        }
+    }
+
+    static void merge(int[] a) { merge(a, new int[a.length], 0, a.length - 1); }
+
+    static void merge(int[] a, int[] t, int l, int r) {
+        if (l >= r) return;
+        int m = (l + r) / 2, i = l, j = m + 1;
+        merge(a, t, l, m);
+        merge(a, t, m + 1, r);
+        for (int k = l; k <= r; k++) t[k] = j > r || (i <= m && a[i] <= a[j]) ? a[i++] : a[j++];
+        System.arraycopy(t, l, a, l, r - l + 1);
+    }
+
+    static void quick(int[] a) { quick(a, 0, a.length - 1); }
+
+    static void quick(int[] a, int lo, int hi) {
+        if (lo >= hi) return;
+        int p = a[hi], i = lo - 1;
+        for (int j = lo; j < hi; j++) if (a[j] < p) swap(a, ++i, j);
+        swap(a, ++i, hi);
+        quick(a, lo, i - 1);
+        quick(a, i + 1, hi);
+    }
+
+    static void counting(int[] a) {
+        int[] c = new int[100001];
+        for (int x : a) c[x]++;
+        int k = 0;
+        for (int v = 0; v < c.length; v++) for (int q = c[v]; q > 0; q--) a[k++] = v;
+    }
+
+    static void swap(int[] a, int i, int j) { int t = a[i]; a[i] = a[j]; a[j] = t; }
+
+    static double time(Consumer<int[]> sort, int[] data) {
+        int[] a = data.clone();
+        long t = System.nanoTime();
+        sort.accept(a);
+        t = System.nanoTime() - t;
+        for (int i = 1; i < a.length; i++) if (a[i - 1] > a[i]) throw new AssertionError("chưa sắp");
+        return t / 1e6;
+    }
+
+    public static void main(String[] args) {
+        Map<String, Consumer<int[]>> sorts = new LinkedHashMap<>();
+        sorts.put("nổi bọt", Benchmark::bubble);
+        sorts.put("chọn", Benchmark::selection);
+        sorts.put("chèn", Benchmark::insertion);
+        sorts.put("trộn", Benchmark::merge);
+        sorts.put("nhanh", Benchmark::quick);
+        sorts.put("đếm", Benchmark::counting);
+
+        Random rnd = new Random(2025);
+        for (Consumer<int[]> s : sorts.values())        // chạy nóng cho máy ảo Java biên dịch trước
+            for (int i = 0; i < 200; i++) s.accept(rnd.ints(1000, 1, 100001).toArray());
+
+        int[] sizes = {100, 1000, 10000, 100000};
+        System.out.printf("%-10s", "ms");
+        for (int n : sizes) System.out.printf("%12d", n);
+        System.out.println();
+        int[][] data = new int[sizes.length][];
+        for (int i = 0; i < sizes.length; i++) data[i] = rnd.ints(sizes[i], 1, 100001).toArray();
+        sorts.forEach((name, s) -> {
+            System.out.printf("%-10s", name);
+            for (int[] d : data) System.out.printf("%12.3f", time(s, d));
+            System.out.println();
+        });
+    }
+}
+```
+```output
+ms                 100        1000       10000      100000
+nổi bọt          0.016       0.811     190.782   17393.860
+chọn             0.028       0.351      33.548    3153.618
+chèn             0.021       0.087       9.346     976.632
+trộn             0.067       0.145       1.271      15.514
+nhanh            0.028       0.176       0.709      11.367
+đếm              0.184       0.133       0.230       1.061
+```
+
+Số đo thay đổi theo máy, nhưng **tỉ lệ** thì rõ:
+- Từ $n = 10^4$ lên $10^5$ (gấp 10), ba thuật toán $O(n^2)$ chậm đi khoảng 100 lần, còn trộn và nhanh chỉ khoảng 12 tới 16 lần.
+- Với $n = 100$, sắp xếp chèn không thua gì các thuật toán $O(n \log n)$.
+- Sắp xếp đếm tốn gần như cố định khi $n$ nhỏ, vì phải quét hết $10^5$ ô đếm.
+
+**▸ CHỌN THUẬT TOÁN NÀO**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tình huống</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nên dùng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n$ nhỏ, dưới khoảng 50</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chèn</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Mảng gần như đã sắp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chèn</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cần ổn định, hoặc sắp danh sách liên kết</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trộn</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Mảng lớn, không cần ổn định</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nhanh với chốt ngẫu nhiên</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phải bảo đảm $O(n \log n)$ và không có bộ nhớ thừa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vun đống</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Số nguyên trong khoảng nhỏ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đếm</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ghi vào bộ nhớ rất tốn kém</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chọn</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Viết chương trình thực tế</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`Arrays.sort`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Đo thời gian trong Java phải cho chạy nóng trước, nếu không lần đầu chậm bất thường.
+- Mỗi thuật toán phải sắp **bản sao** của dữ liệu. Sắp lại mảng đã sắp thì kết quả sai hoàn toàn.

@@ -1,0 +1,99 @@
+---
+title: "7. Sắp xếp đếm"
+author: "Trần Đăng Quang Minh"
+description: "Sắp xếp đếm cho dữ liệu có miền giá trị nhỏ, bản ổn định dùng tổng tiền tố, ảnh động, code Java và áp dụng cho xâu chữ số."
+---
+
+**▸ Ý TƯỞNG**
+
+Nếu giá trị chỉ nằm trong khoảng nhỏ $[0, k)$, chẳng cần so sánh: **đếm** mỗi giá trị xuất hiện mấy lần rồi ghi ra theo thứ tự.
+
+![Đếm các chữ số rồi ghi lại theo thứ tự](/content/MAT3514/C2/dem.gif)
+
+**▸ BẢN ĐƠN GIẢN**
+
+- **Bước 1:** Duyệt mảng, tăng `count[x]`.
+- **Bước 2:** Với $v$ từ $0$ tới $k - 1$, ghi $v$ ra `count[v]` lần.
+
+Dùng cho bài toán **sắp xếp các chữ số trong một xâu**: chỉ có 10 giá trị.
+
+```java title="SortDigits.java"
+public class SortDigits {
+    static String sortDigits(String s) {
+        int[] count = new int[10];
+        for (char c : s.toCharArray()) count[c - '0']++;
+        StringBuilder sb = new StringBuilder();
+        for (int v = 0; v < 10; v++) sb.append(String.valueOf(v).repeat(count[v]));
+        return sb.toString();
+    }
+
+    public static void main(String[] args) {
+        System.out.println(sortDigits("41340142"));
+        System.out.println(sortDigits("20261231"));
+    }
+}
+```
+```output
+01123444
+01122236
+```
+
+**▸ BẢN ỔN ĐỊNH**
+
+Khi mỗi phần tử còn mang dữ liệu kèm theo (tên và điểm), không thể chỉ ghi lại con số. Dùng **tổng tiền tố** để biết mỗi giá trị bắt đầu từ ô nào.
+
+- **Bước 1:** Đếm.
+- **Bước 2:** `start[v]` = số phần tử nhỏ hơn $v$ = ô đầu tiên dành cho $v$.
+- **Bước 3:** Duyệt mảng **từ trái sang phải**, đặt phần tử vào `start[v]` rồi tăng `start[v]`.
+
+```java title="CountingSort.java"
+public class CountingSort {
+    record Student(String name, int score) {}
+
+    static Student[] sort(Student[] a, int k) {
+        int[] start = new int[k + 1];
+        for (Student s : a) start[s.score() + 1]++;
+        for (int v = 0; v < k; v++) start[v + 1] += start[v];
+        Student[] out = new Student[a.length];
+        for (Student s : a) out[start[s.score()]++] = s;
+        return out;
+    }
+
+    public static void main(String[] args) {
+        Student[] a = {
+            new Student("An", 8), new Student("Bình", 6), new Student("Chi", 8),
+            new Student("Dũng", 10), new Student("Giang", 6)
+        };
+        for (Student s : sort(a, 11)) System.out.println(s.score() + " " + s.name());
+    }
+}
+```
+```output
+6 Bình
+6 Giang
+8 An
+8 Chi
+10 Dũng
+```
+
+An đứng trước Chi, Bình đứng trước Giang, đúng thứ tự ban đầu.
+
+**▸ ĐỘ PHỨC TẠP**
+
+<Formula title="Sắp xếp đếm">
+
+Thời gian $\Theta(n + k)$, bộ nhớ thêm $\Theta(n + k)$, với $k$ là số giá trị có thể có.
+
+</Formula>
+
+Nhanh hơn $n \log n$ mà không mâu thuẫn với [giới hạn dưới](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-2-sap-xep/1-bai-toan-sap-xep), vì thuật toán này **không so sánh** các phần tử với nhau.
+
+**▸ MỞ RỘNG: SẮP XẾP CƠ SỐ**
+
+Số lớn thì $k$ quá to. **Radix sort** sắp lần lượt theo từng chữ số, từ hàng đơn vị lên, mỗi lần dùng một lượt sắp xếp đếm **ổn định**. Số có $d$ chữ số: $\Theta(d(n + 10))$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Chỉ dùng khi $k$ không lớn hơn $n$ nhiều. Sắp 10 số trong khoảng $[0, 10^9]$ bằng cách này sẽ tốn 4 GB bộ nhớ.
+- Có số âm thì cộng thêm một độ lệch trước khi đếm.
+- Không dùng được cho số thực hay xâu dài bất kỳ.

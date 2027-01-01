@@ -1,0 +1,149 @@
+---
+title: "8. Cây biểu thức và cây quyết định"
+author: "Trần Đăng Quang Minh"
+description: "Cây biểu thức với toán hạng ở lá, toán tử ở nút trong, tính giá trị bằng duyệt sau, cây quyết định và chặn dưới n log n khi sắp xếp."
+---
+
+**▸ CÂY BIỂU THỨC**
+
+- **Lá** là toán hạng: số hoặc biến.
+- **Nút trong** là toán tử. Toán tử hai ngôi có 2 con, toán tử một ngôi (dấu âm, căn, sin) có 1 con.
+
+Cây không cần dấu ngoặc: toán tử nằm càng **thấp** càng được tính trước.
+
+**▸ TÍNH GIÁ TRỊ**
+
+Muốn tính một nút phải có giá trị hai con, nên đi theo thứ tự **sau**.
+
+![Tính (5+3)×(8−2) từ lá lên gốc](/content/MAT3514/C5/bieu-thuc.gif)
+
+**▸ BA CÁCH DUYỆT, BA CÁCH VIẾT**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Duyệt</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cho ra</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cây của $(5+3) \times (8-2)$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">trước</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tiền tố</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`× + 5 3 − 8 2`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">giữa (thêm ngoặc)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">trung tố</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`((5 + 3) × (8 − 2))`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">sau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hậu tố</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`5 3 + 8 2 − ×`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ DỰNG CÂY TỪ HẬU TỐ**
+
+Giống [tính biểu thức hậu tố](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-4-ngan-xep-va-hang-doi/2-ung-dung-cua-ngan-xep), nhưng ngăn xếp chứa **cây con** thay vì số: gặp toán hạng thì `push` một lá, gặp toán tử thì lấy hai cây ra làm con phải và con trái.
+
+```java title="ExpressionTree.java"
+import java.util.ArrayDeque;
+import java.util.Deque;
+
+public class ExpressionTree {
+    static TreeNode fromPostfix(String s) {
+        Deque<TreeNode> st = new ArrayDeque<>();
+        for (String t : s.split(" ")) {
+            TreeNode v = new TreeNode(t);
+            if ("+-*/".contains(t)) {
+                v.right = st.pop();             // lấy ra trước là con phải
+                v.left = st.pop();
+            }
+            st.push(v);
+        }
+        return st.pop();
+    }
+
+    static double eval(TreeNode v) {
+        if (v.left == null) return Double.parseDouble(v.data);
+        double a = eval(v.left), b = eval(v.right);
+        return switch (v.data) {
+            case "+" -> a + b;
+            case "-" -> a - b;
+            case "*" -> a * b;
+            default -> a / b;
+        };
+    }
+
+    static String prefix(TreeNode v) {
+        return v.left == null ? v.data : v.data + " " + prefix(v.left) + " " + prefix(v.right);
+    }
+
+    static String infix(TreeNode v) {
+        return v.left == null ? v.data : "(" + infix(v.left) + " " + v.data + " " + infix(v.right) + ")";
+    }
+
+    public static void main(String[] args) {
+        for (String s : new String[]{"5 3 + 8 2 - *", "2 3 1 * + 9 -"}) {
+            TreeNode t = fromPostfix(s);
+            System.out.println(infix(t) + " = " + eval(t) + ", tiền tố: " + prefix(t));
+        }
+        TreeNode.print(fromPostfix("5 3 + 8 2 - *"), 0);
+    }
+}
+```
+```output
+((5 + 3) * (8 - 2)) = 48.0, tiền tố: * + 5 3 - 8 2
+((2 + (3 * 1)) - 9) = -4.0, tiền tố: - + 2 * 3 1 9
+        2
+    -
+        8
+*
+        3
+    +
+        5
+```
+
+**▸ CÂY QUYẾT ĐỊNH**
+
+- **Nút trong** là một câu hỏi.
+- Mỗi **nhánh** là một câu trả lời.
+- **Lá** là kết luận.
+
+Chạy một lần thuật toán ứng với đi từ gốc xuống một lá. Trường hợp xấu nhất bằng số câu hỏi trên đường dài nhất.
+
+![Cây quyết định của tìm kiếm nhị phân](/content/MAT3514/C5/cay-quyet-dinh.svg)
+
+<Formula title="Chặn dưới của sắp xếp bằng so sánh">
+
+Mọi thuật toán sắp xếp chỉ dùng phép so sánh đều cần $\Omega(n \log n)$ phép so sánh trong trường hợp xấu nhất.
+
+</Formula>
+
+**Chứng minh.**
+- Mỗi phép so sánh có 2 kết quả nên thuật toán là một cây quyết định nhị phân.
+- Có $n!$ cách xếp thứ tự đầu vào, mỗi cách phải dẫn tới một lá riêng: cần ít nhất $n!$ lá.
+- Cây nhị phân có $k$ phép so sánh trên đường dài nhất thì có nhiều nhất $2^k$ lá. Vậy $2^k \ge n!$, tức $k \ge \log_2 (n!)$.
+- Trong tích $n!$ có ít nhất $n/2$ thừa số không nhỏ hơn $n/2$, nên
+$$
+\log_2 (n!) \ge \frac{n}{2} \log_2 \frac{n}{2} = \Omega(n \log n)
+$$
+
+Vậy [sắp xếp trộn](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-2-sap-xep/5-sap-xep-tron) và [vun đống](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-6-hang-doi-uu-tien/4-sap-xep-vun-dong) đã tốt nhất về bậc. [Sắp xếp đếm](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-2-sap-xep/7-sap-xep-dem) nhanh hơn được vì không so sánh các phần tử với nhau.
+
+**▸ BÀI TẬP**
+
+**Bài 1.** Sắp 3 số cần ít nhất mấy phép so sánh? $3! = 6$ nên $k \ge \log_2 6 \approx 2{,}58$, cần **3** phép.
+
+**Bài 2.** Có 8 đồng xu, một đồng nặng hơn, cân hai đĩa. Mỗi lần cân có 3 kết quả, cần $3^k \ge 8$ nên ít nhất 2 lần. Cân 3 với 3: lệch thì còn 3 đồng, cân thêm 1 lần; bằng thì còn 2 đồng, cân thêm 1 lần.
+
+**▸ ⚠️ LƯU Ý**
+
+- Duyệt giữa mà không thêm ngoặc thì sai: cây của $(5+3) \times (8-2)$ sẽ in ra `5 + 3 × 8 − 2`.
+- Chặn dưới $n \log n$ chỉ nói về thuật toán **so sánh**.

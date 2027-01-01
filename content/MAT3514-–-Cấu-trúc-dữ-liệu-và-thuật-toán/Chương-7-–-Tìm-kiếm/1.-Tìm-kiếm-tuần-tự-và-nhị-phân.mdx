@@ -1,0 +1,161 @@
+---
+title: "1. Tìm kiếm tuần tự và nhị phân"
+author: "Trần Đăng Quang Minh"
+description: "Tìm kiếm tuần tự và tìm kiếm nhị phân, ảnh động so số phép so sánh, tìm vị trí đầu và cuối, tính đúng đắn và code Java tránh tràn số."
+---
+
+**▸ BÀI TOÁN**
+
+Cho $n$ phần tử và khóa $x$. Tìm vị trí của $x$, không có thì báo không có.
+
+**▸ TÌM KIẾM TUẦN TỰ**
+
+So $x$ với từng phần tử từ đầu tới cuối. Không cần dữ liệu sắp thứ tự.
+
+- Tốt nhất 1 phép so sánh, xấu nhất $n$.
+- Trung bình khi $x$ có mặt và các vị trí khả năng như nhau: $\dfrac{1 + 2 + \dots + n}{n} = \dfrac{n+1}{2}$.
+
+**▸ TÌM KIẾM NHỊ PHÂN**
+
+Mảng phải **đã sắp tăng dần**.
+
+- **Bước 1:** `lo = 0`, `hi = n - 1`.
+- **Bước 2:** Khi `lo <= hi`: lấy `mid` ở giữa, so $x$ với `a[mid]`.
+  - Bằng: tìm thấy.
+  - $x$ nhỏ hơn: `hi = mid - 1`.
+  - $x$ lớn hơn: `lo = mid + 1`.
+- **Bước 3:** `lo > hi`: không có.
+
+![Tìm 42: tuần tự 9 phép so sánh, nhị phân 4](/content/MAT3514/C7/tuan-tu-nhi-phan.gif)
+
+<Formula title="Số bước của tìm kiếm nhị phân">
+
+Mỗi bước bỏ đi ít nhất một nửa nên số bước nhiều nhất là
+$$
+\lfloor \log_2 n \rfloor + 1
+$$
+
+</Formula>
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tuần tự, xấu nhất</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhị phân, xấu nhất</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">15</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">15</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1 000 000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1 000 000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">20</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1 000 000 000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1 000 000 000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">30</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ VỊ TRÍ ĐẦU, VỊ TRÍ CUỐI**
+
+Khi có phần tử trùng, tìm thấy rồi vẫn chưa dừng:
+- **lowerBound:** chỉ số đầu tiên có `a[i] >= x`.
+- **upperBound:** chỉ số đầu tiên có `a[i] > x`.
+
+Số lần xuất hiện của $x$ là `upperBound - lowerBound`.
+
+**▸ CODE**
+
+```java title="SearchDemo.java"
+public class SearchDemo {
+    static int steps;
+
+    static int sequential(int[] a, int x) {
+        steps = 0;
+        for (int i = 0; i < a.length; i++) {
+            steps++;
+            if (a[i] == x) return i;
+        }
+        return -1;
+    }
+
+    static int binary(int[] a, int x) {
+        steps = 0;
+        int lo = 0, hi = a.length - 1;
+        while (lo <= hi) {
+            int mid = lo + (hi - lo) / 2;       // không tràn số như (lo + hi) / 2
+            steps++;
+            if (a[mid] == x) return mid;
+            if (x < a[mid]) hi = mid - 1;
+            else lo = mid + 1;
+        }
+        return -1;
+    }
+
+    static int lowerBound(int[] a, int x) {
+        int lo = 0, hi = a.length;              // tìm trong nửa khoảng [lo, hi)
+        while (lo < hi) {
+            int mid = lo + (hi - lo) / 2;
+            if (a[mid] < x) lo = mid + 1;
+            else hi = mid;
+        }
+        return lo;
+    }
+
+    public static void main(String[] args) {
+        int[] a = {3, 8, 12, 17, 21, 26, 30, 35, 42, 47, 51, 58, 63, 70, 76};
+        for (int x : new int[]{42, 35, 50}) {
+            System.out.print("tìm " + x + ": tuần tự " + sequential(a, x) + " (" + steps + " lần so)");
+            System.out.println(", nhị phân " + binary(a, x) + " (" + steps + " lần so)");
+        }
+        int[] b = {1, 2, 2, 2, 5, 7};
+        System.out.println("2 đứng đầu ở " + lowerBound(b, 2) + ", có " + (lowerBound(b, 3) - lowerBound(b, 2)) + " lần");
+        System.out.println("chèn 4 vào vị trí " + lowerBound(b, 4));
+    }
+}
+```
+```output
+tìm 42: tuần tự 8 (9 lần so), nhị phân 8 (4 lần so)
+tìm 35: tuần tự 7 (8 lần so), nhị phân 7 (1 lần so)
+tìm 50: tuần tự -1 (15 lần so), nhị phân -1 (4 lần so)
+2 đứng đầu ở 1, có 3 lần
+chèn 4 vào vị trí 4
+```
+
+Với số nguyên, `upperBound(x)` chính là `lowerBound(x + 1)`.
+
+**▸ VÌ SAO ĐÚNG?**
+
+Bất biến: nếu $x$ có trong mảng thì nó nằm trong `a[lo..hi]`.
+- **Khởi tạo:** đoạn là cả mảng.
+- **Duy trì:** $x <$ `a[mid]` thì $x$ không thể nằm từ `mid` trở đi vì mảng tăng dần. Trường hợp kia tương tự.
+- **Dừng:** mỗi bước đoạn ngắn đi ít nhất 1. Đoạn rỗng nghĩa là không có $x$.
+
+**▸ BÀI TẬP**
+
+**Bài 1.** Mảng tăng dần bị xoay, ví dụ `[30, 42, 51, 3, 8, 17]`. Tìm phần tử nhỏ nhất trong $O(\log n)$.
+
+So `a[mid]` với `a[hi]`. Lớn hơn thì phần tử nhỏ nhất ở bên phải: `lo = mid + 1`. Ngược lại `hi = mid`.
+
+**Bài 2.** Tính phần nguyên của $\sqrt{n}$ không dùng `Math.sqrt`: tìm nhị phân số $k$ lớn nhất có $k^2 \le n$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Mảng chưa sắp mà dùng nhị phân thì kết quả vô nghĩa, không báo lỗi.
+- Chỉ tìm một lần thì tuần tự $O(n)$ rẻ hơn sắp xếp rồi tìm $O(n \log n)$. Tìm nhiều lần thì nên sắp trước.
+- Viết `hi = mid` với điều kiện `lo <= hi` là lặp vô hạn. Hai kiểu đoạn `[lo, hi]` và `[lo, hi)` không được trộn lẫn.

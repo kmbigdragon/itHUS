@@ -1,0 +1,152 @@
+---
+title: "10. Bài tập sắp xếp"
+author: "Trần Đăng Quang Minh"
+description: "Bài tập sắp xếp có lời giải Java: phần tử nhỏ thứ k, đếm cặp có tổng x, vị trí mới sau khi sắp, sắp ổn định theo nhiều khóa."
+---
+
+**▸ BÀI 1: PHẦN TỬ NHỎ THỨ k**
+
+Cho mảng $n$ phần tử, tìm phần tử nhỏ thứ $k$ ($k = 1$ là nhỏ nhất).
+
+- **Cách 1:** sắp tăng dần, lấy `a[k - 1]`: $O(n \log n)$.
+- **Cách 2 (quickselect):** dùng phân hoạch của sắp xếp nhanh. Chốt về vị trí $p$: nếu $p = k - 1$ thì xong, nếu không chỉ đi tiếp **một bên**. Trung bình $n + \frac{n}{2} + \frac{n}{4} + \dots = O(n)$.
+
+Số lớn thứ $k$ chính là số nhỏ thứ $n - k + 1$.
+
+**▸ BÀI 2: ĐẾM CẶP CÓ TỔNG x**
+
+Đếm số cặp $i < j$ mà $a_i + a_j = x$.
+
+- **Cách 1:** hai vòng lặp, $O(n^2)$.
+- **Cách 2:** sắp xếp, rồi với mỗi $j$ tìm nhị phân xem $x - a_j$ xuất hiện mấy lần trong $a[0..j-1]$. Hai lần tìm nhị phân (vị trí đầu và cuối), tổng $O(n \log n)$.
+- **Cách 3:** dùng bảng băm đếm số lần đã gặp, $O(n)$ trung bình. Xem [bảng băm](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-7-tim-kiem/10-bang-bam-va-ham-bam).
+
+Sắp xếp không làm thay đổi đáp án: số cặp chỉ phụ thuộc các giá trị, không phụ thuộc thứ tự.
+
+**▸ BÀI 3: VỊ TRÍ MỚI**
+
+Phần tử $a[i]$ đứng ở đâu sau khi sắp? Gói giá trị cùng chỉ số ban đầu vào một bản ghi rồi sắp các bản ghi.
+
+Nhanh hơn: đếm số phần tử nhỏ hơn $a[i]$, cộng số phần tử bằng $a[i]$ đứng trước nó (nếu sắp ổn định). Chỉ $O(n)$.
+
+```java title="SortExercises.java"
+import java.util.*;
+
+public class SortExercises {
+    // Bài 1: trung bình O(n)
+    static int kthSmallest(int[] a, int k) {
+        int lo = 0, hi = a.length - 1;
+        Random rnd = new Random(1);
+        while (true) {
+            swap(a, lo + rnd.nextInt(hi - lo + 1), hi);
+            int i = lo - 1;
+            for (int j = lo; j < hi; j++) if (a[j] < a[hi]) swap(a, ++i, j);
+            swap(a, ++i, hi);
+            if (i == k - 1) return a[i];
+            if (i < k - 1) lo = i + 1;
+            else hi = i - 1;
+        }
+    }
+
+    static void swap(int[] a, int i, int j) { int t = a[i]; a[i] = a[j]; a[j] = t; }
+
+    // Vị trí đầu tiên trong a[0..end-1] có giá trị >= v
+    static int lowerBound(int[] a, int end, long v) {
+        int lo = 0, hi = end;
+        while (lo < hi) {
+            int m = (lo + hi) >>> 1;
+            if (a[m] < v) lo = m + 1;
+            else hi = m;
+        }
+        return lo;
+    }
+
+    // Bài 2: O(n log n)
+    static long countPairs(int[] a, int x) {
+        int[] b = a.clone();
+        Arrays.sort(b);
+        long count = 0;
+        for (int j = 1; j < b.length; j++) {
+            long need = (long) x - b[j];
+            count += lowerBound(b, j, need + 1) - lowerBound(b, j, need);
+        }
+        return count;
+    }
+
+    // Bài 3: O(n)
+    static int newPosition(int[] a, int i) {
+        int pos = 0;
+        for (int j = 0; j < a.length; j++)
+            if (a[j] < a[i] || (a[j] == a[i] && j < i)) pos++;
+        return pos;
+    }
+
+    public static void main(String[] args) {
+        int[] a = {7, 3, 9, 3, 5, 1, 8};
+        System.out.println("nhỏ thứ 4:     " + kthSmallest(a.clone(), 4));
+        System.out.println("lớn thứ 2:     " + kthSmallest(a.clone(), a.length - 2 + 1));
+        System.out.println("cặp tổng 12:   " + countPairs(a, 12));
+        System.out.println("cặp tổng 6:    " + countPairs(a, 6));
+        System.out.println("a[3] = 3 sau khi sắp ở vị trí " + newPosition(a, 3));
+    }
+}
+```
+```output
+nhỏ thứ 4:     5
+lớn thứ 2:     8
+cặp tổng 12:   3
+cặp tổng 6:    2
+a[3] = 3 sau khi sắp ở vị trí 2
+```
+
+Cặp tổng 12: $(7, 5), (3, 9), (9, 3)$. Cặp tổng 6: $(3, 3), (5, 1)$.
+
+**▸ BÀI 4: CHẠY TAY**
+
+Cho $(4, 1, 5, 2, 3)$. Viết trạng thái sau mỗi lượt.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lượt</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nổi bọt</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chọn</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chèn</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1, 4, 2, 3, 5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1, 4, 5, 2, 3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1, 4, 5, 2, 3$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1, 2, 3, 4, 5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1, 2, 5, 4, 3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1, 4, 5, 2, 3$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1, 2, 3, 4, 5$ (dừng)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1, 2, 3, 4, 5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1, 2, 4, 5, 3$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1, 2, 3, 4, 5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1, 2, 3, 4, 5$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BÀI 5: CÂU HỎI NGẮN**
+
+- **Mảng đã sắp giảm dần, chèn tốn bao nhiêu phép so sánh?** $\frac{n(n-1)}{2}$, trường hợp xấu nhất.
+- **Muốn sắp theo lớp, trong lớp theo tên, chỉ dùng thuật toán sắp một khóa?** Sắp theo **tên trước**, rồi sắp ổn định theo lớp. Khóa chính sắp sau cùng.
+- **Sắp $n$ số, mỗi số lệch vị trí đúng không quá $k$ ô?** Sắp xếp chèn tốn $O(nk)$. Dùng [đống](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-6-hang-doi-uu-tien/3-dong-nhi-phan) $k + 1$ phần tử thì $O(n \log k)$.
+- **Vì sao không dùng sắp xếp nhanh cho danh sách liên kết?** Dùng được, nhưng chọn chốt ngẫu nhiên phải đi bộ tới nút đó. [Trộn](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-3-danh-sach-lien-ket/9-tron-va-sap-xep-danh-sach) hợp hơn vì không cần mảng phụ.

@@ -1,0 +1,164 @@
+---
+title: "1. Khái niệm cây"
+author: "Trần Đăng Quang Minh"
+description: "Định nghĩa cây và các thuật ngữ gốc, lá, cha, con, tổ tiên, bậc, mức, độ sâu, chiều cao, cây con, kèm hình và tính chất n − 1 cạnh."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Cây có gốc">
+
+Cây là tập hữu hạn các **nút**, hoặc rỗng, hoặc gồm:
+- một nút đặc biệt gọi là **gốc**,
+- các nút còn lại chia thành các tập không giao nhau $T_1, \dots, T_k$, mỗi tập lại là một cây, gọi là **cây con** của gốc.
+
+</Formula>
+
+Định nghĩa có tính đệ quy, nên phần lớn thuật toán trên cây cũng viết bằng đệ quy.
+
+Cây dùng khi dữ liệu có thứ bậc: thư mục và tệp, mục lục sách, sơ đồ tổ chức, thẻ HTML, biểu thức toán.
+
+**▸ THUẬT NGỮ**
+
+![Gốc, lá, cha, con, mức](/content/MAT3514/C5/thuat-ngu.svg)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tên</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghĩa</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ví dụ trong hình</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Gốc (root)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nút không có cha</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">r</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Cha, con</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hai đầu của một cạnh, đầu gần gốc là cha</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">b là cha của e và f</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Anh em</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">các nút cùng cha</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">b, c, d</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Lá, nút ngoài</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nút không có con</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">e, i, j, g, h</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Nút trong</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nút có ít nhất một con</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">r, b, c, d, f</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Tổ tiên</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">các nút trên đường từ nút đó lên gốc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">của j: f, b, r</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hậu duệ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mọi nút nằm trong cây con của nó</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">của b: e, f, i, j</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Bậc của nút</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số con</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">r bậc 3, f bậc 2</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bậc của cây</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bậc lớn nhất trong các nút</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Mức, độ sâu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số cạnh từ gốc tới nút</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">r mức 0, j mức 3</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chiều cao của nút</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số nút trên đường dài nhất từ nút đó xuống lá</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">f cao 2, lá cao 1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chiều cao của cây</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chiều cao của gốc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Rừng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tập nhiều cây rời nhau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bỏ r đi còn rừng 3 cây</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ HAI QUY ƯỚC VỀ CHIỀU CAO**
+
+Có hai cách đếm, lệch nhau đúng 1:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đếm theo **nút**</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đếm theo **cạnh**</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cây rỗng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Cây một nút</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cây trong hình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Các bài ở đây đếm theo **nút**, tức là số mức của cây. Khi làm bài thi phải đọc đề xem đang dùng cách nào.
+
+**▸ TÍNH CHẤT**
+
+<Formula title="Số cạnh">
+
+Cây có $n \ge 1$ nút thì có đúng $n - 1$ cạnh.
+
+</Formula>
+
+Chứng minh: mỗi nút trừ gốc có đúng một cạnh nối lên cha, và mỗi cạnh nối đúng một nút với cha của nó. Vậy số cạnh bằng số nút trừ 1.
+
+Hệ quả: từ gốc tới mỗi nút có **đúng một** đường đi. Tổng bậc (số con) của mọi nút cũng bằng $n - 1$.
+
+**▸ BÀI TẬP**
+
+**Bài 1.** Cây có 5 nút bậc 3, còn lại là lá. Có bao nhiêu lá?
+
+Tổng số con là $5 \times 3 = 15 = n - 1$ nên $n = 16$, số lá là $16 - 5 = 11$.
+
+**Bài 2.** Cây có $n_i$ nút bậc $i$. Chứng minh số lá $n_0 = 1 + n_2 + 2n_3 + 3n_4 + \dots$
+
+Tổng số nút là $n_0 + n_1 + n_2 + \dots$, tổng số con là $n_1 + 2n_2 + 3n_3 + \dots$ và bằng tổng số nút trừ 1. Trừ hai vế ra kết quả.
+
+**▸ ⚠️ LƯU Ý**
+
+- Mức đếm từ gốc đi xuống, chiều cao đếm từ lá đi lên. Hai đại lượng này khác nhau.
+- Một nút vừa là tổ tiên vừa là hậu duệ của chính nó hay không tùy sách. Ở đây không tính chính nó.

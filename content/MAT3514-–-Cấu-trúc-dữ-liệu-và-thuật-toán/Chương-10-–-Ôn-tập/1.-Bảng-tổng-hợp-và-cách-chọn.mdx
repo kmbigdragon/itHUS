@@ -1,0 +1,324 @@
+---
+title: "1. Bảng tổng hợp và cách chọn"
+author: "Trần Đăng Quang Minh"
+description: "Bảng tổng hợp độ phức tạp các cấu trúc dữ liệu và thuật toán sắp xếp, tìm kiếm, đồ thị, kèm cách chọn cấu trúc phù hợp cho từng bài."
+---
+
+**▸ CẤU TRÚC DỮ LIỆU**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cấu trúc</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lấy theo vị trí</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tìm theo khóa</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chèn</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Xóa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mảng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Mảng đã sắp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(\log n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Danh sách liên kết</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$ tại nút đã biết</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$ tại nút đã biết</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Ngăn xếp, hàng đợi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đống nhị phân</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$, đỉnh $O(1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(\log n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(\log n)$ với đỉnh</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">BST, trung bình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(\log n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(\log n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(\log n)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">BST, xấu nhất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Cây AVL, cây đỏ đen</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(\log n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(\log n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(\log n)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Bảng băm, trung bình</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Bảng băm, xấu nhất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ SẮP XẾP**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thuật toán</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tốt nhất</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trung bình</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Xấu nhất</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bộ nhớ thêm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ổn định</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Nổi bọt (có dừng sớm)</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chọn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chèn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Trộn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n \log n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n \log n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n \log n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Nhanh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n \log n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n \log n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\log n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Vun đống</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n \log n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n \log n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n \log n$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đếm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n + k$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n + k$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n + k$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$n + k$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ĐỒ THỊ**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bài toán</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thuật toán</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chi phí</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Điều kiện</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Duyệt, ít cạnh nhất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">BFS</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(V + E)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Duyệt, chu trình, tô pô</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">DFS</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(V + E)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cây bao trùm nhỏ nhất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Prim</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(E \log V)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vô hướng, liên thông</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Cây bao trùm nhỏ nhất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Kruskal</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(E \log V)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vô hướng</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đường ngắn nhất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Dijkstra</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O((V + E) \log V)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không có cạnh âm</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Luồng cực đại</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ford-Fulkerson</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(E \lvert f^* \rvert)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số nguyên</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Luồng cực đại</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Edmonds-Karp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(V E^2)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CHỌN CẤU TRÚC NÀO?**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cần</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chọn</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">lấy theo chỉ số, ít chèn xóa</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">mảng, `ArrayList`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">vào sau ra trước, quay lui, khớp ngoặc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ngăn xếp</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">vào trước ra trước, lan theo lớp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hàng đợi</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">luôn lấy lớn nhất hoặc nhỏ nhất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đống, `PriorityQueue`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">kiểm tra có hay không, đếm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bảng băm</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">tra cứu và cần thứ tự, theo khoảng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cây cân bằng, `TreeMap`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">dữ liệu phân cấp</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cây</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">quan hệ bất kỳ giữa các đối tượng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đồ thị</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CHỌN THUẬT TOÁN THEO CỠ DỮ LIỆU**
+
+Máy thường làm khoảng $10^8$ tới $10^9$ phép tính đơn giản mỗi giây.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n$ lớn nhất</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Độ phức tạp chấp nhận được</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n!)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">20</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(2^n)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">400</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n^3)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">10 000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n^2)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$10^6$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n \log n)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$10^8$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(n)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$10^{18}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(\log n)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- $O$ chỉ nói về bậc tăng. Với $n$ nhỏ, thuật toán đơn giản thường nhanh hơn.
+- Nói "tìm kiếm trên BST là $O(\log n)$" là thiếu. Phải kèm "khi cây cân bằng" hoặc "trung bình".

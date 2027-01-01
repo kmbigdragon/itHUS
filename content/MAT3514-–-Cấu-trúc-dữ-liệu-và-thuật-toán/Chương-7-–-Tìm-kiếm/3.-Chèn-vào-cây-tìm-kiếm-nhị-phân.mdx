@@ -1,0 +1,165 @@
+---
+title: "3. Chèn vào cây tìm kiếm nhị phân"
+author: "Trần Đăng Quang Minh"
+description: "Chèn khóa vào cây tìm kiếm nhị phân luôn thêm ở lá, ảnh động chèn bảy khóa, code Java đệ quy và vòng lặp, dựng BST từ dãy duyệt trước."
+---
+
+**▸ THUẬT TOÁN**
+
+Đi xuống giống như tìm kiếm. Gặp chỗ `null` thì đặt nút mới vào đó.
+
+- **Bước 1:** Cây rỗng thì nút mới là gốc.
+- **Bước 2:** Nhỏ hơn thì sang trái, lớn hơn thì sang phải, bằng thì dừng vì đã có.
+- **Bước 3:** Tới chỗ trống thì gắn nút mới.
+
+Nút mới luôn là **lá**, các nút cũ không dời chỗ.
+
+![Chèn 50, 30, 70, 20, 40, 60, 45](/content/MAT3514/C7/chen-bst.gif)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chèn</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">So sánh với</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết quả</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">50</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gốc</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">30</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">50</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">con trái của 50</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">70</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">50</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">con phải của 50</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">20</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">50, 30</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">con trái của 30</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">40</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">50, 30</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">con phải của 30</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">60</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">50, 70</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">con trái của 70</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">45</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">50, 30, 40</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">con phải của 40</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CODE**
+
+```java title="BSTInsert.java"
+public class BSTInsert {
+    static class Node {
+        int key;
+        Node left, right;
+        Node(int key) { this.key = key; }
+    }
+
+    // Đệ quy: trả về gốc mới của cây con
+    static Node insert(Node v, int x) {
+        if (v == null) return new Node(x);
+        if (x < v.key) v.left = insert(v.left, x);
+        else if (x > v.key) v.right = insert(v.right, x);
+        return v;
+    }
+
+    // Vòng lặp: giữ thêm nút cha
+    static Node insertLoop(Node root, int x) {
+        Node parent = null, v = root;
+        while (v != null) {
+            if (x == v.key) return root;
+            parent = v;
+            v = x < v.key ? v.left : v.right;
+        }
+        Node node = new Node(x);
+        if (parent == null) return node;
+        if (x < parent.key) parent.left = node;
+        else parent.right = node;
+        return root;
+    }
+
+    static void print(Node v, int level) {
+        if (v == null) return;
+        print(v.right, level + 1);
+        System.out.println("    ".repeat(level) + v.key);
+        print(v.left, level + 1);
+    }
+
+    static String preorder(Node v) {
+        return v == null ? "" : v.key + " " + preorder(v.left) + preorder(v.right);
+    }
+
+    public static void main(String[] args) {
+        int[] keys = {50, 30, 70, 20, 40, 60, 45};
+        Node a = null, b = null;
+        for (int x : keys) { a = insert(a, x); b = insertLoop(b, x); }
+        print(a, 0);
+        System.out.println("hai cách giống nhau: " + preorder(a).equals(preorder(b)));
+        Node c = null;
+        for (String s : preorder(a).trim().split(" ")) c = insert(c, Integer.parseInt(s));
+        System.out.println("chèn lại theo thứ tự trước: " + preorder(c).equals(preorder(a)));
+    }
+}
+```
+```output
+    70
+        60
+50
+            45
+        40
+    30
+        20
+hai cách giống nhau: true
+chèn lại theo thứ tự trước: true
+```
+
+**▸ THỨ TỰ CHÈN QUYẾT ĐỊNH DẠNG CÂY**
+
+- Cùng một tập khóa, chèn theo thứ tự khác nhau cho cây khác nhau.
+- Chèn lại các khóa theo thứ tự **duyệt trước** thì được đúng cây cũ. Vì vậy với BST, chỉ cần dãy duyệt trước là dựng lại được cây, không cần duyệt giữa.
+
+**▸ DỰNG CÂY CÂN BẰNG TỪ MẢNG ĐÃ SẮP**
+
+Lấy phần tử **giữa** làm gốc, nửa trái dựng cây con trái, nửa phải dựng cây con phải. Chi phí $O(n)$, chiều cao $\lceil \log_2(n+1) \rceil$.
+
+```java
+static Node fromSorted(int[] a, int lo, int hi) {
+    if (lo > hi) return null;
+    int mid = (lo + hi) / 2;
+    Node v = new Node(a[mid]);
+    v.left = fromSorted(a, lo, mid - 1);
+    v.right = fromSorted(a, mid + 1, hi);
+    return v;
+}
+```
+
+**▸ BÀI TẬP**
+
+**Bài 1.** Có bao nhiêu thứ tự chèn 1, 2, 3 cho cây cao 2? Gốc phải là 2, hai số còn lại theo thứ tự nào cũng được: **2** thứ tự trong 6.
+
+**Bài 2.** Chèn 8, 3, 10, 1, 6, 14, 4, 7, 13. Duyệt trước ra `8 3 1 6 4 7 10 14 13`, chiều cao 4.
+
+**▸ ⚠️ LƯU Ý**
+
+- Bản đệ quy phải gán lại `v.left = insert(v.left, x)`. Chỉ gọi `insert(v.left, x)` thì nút mới không được nối vào cây.
+- Chương trình chính cũng phải gán `root = insert(root, x)`.

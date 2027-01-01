@@ -1,0 +1,210 @@
+---
+title: "5. Các bài toán trên cây nhị phân"
+author: "Trần Đăng Quang Minh"
+description: "Tính chiều cao, số nút, số lá, tổng, kiểm tra cây cân bằng, giống nhau, đối xứng, tổ tiên chung gần nhất, đường kính bằng đệ quy Java."
+---
+
+**▸ CÔNG THỨC CHUNG**
+
+Gần như mọi bài đều theo một khuôn:
+- **Bước 1:** Cây rỗng trả về gì?
+- **Bước 2:** Giả sử đã có kết quả của hai cây con.
+- **Bước 3:** Ghép hai kết quả với nút hiện tại.
+
+**▸ CHIỀU CAO**
+
+![Tính chiều cao từ lá lên gốc](/content/MAT3514/C5/chieu-cao.gif)
+
+$$
+h(\text{rỗng}) = 0, \qquad h(v) = 1 + \max\big(h(\text{trái}),\ h(\text{phải})\big)
+$$
+
+**▸ BẢNG CÔNG THỨC**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bài toán</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cây rỗng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ghép kết quả</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Số nút</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1 + L + R$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Chiều cao</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1 + \max(L, R)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Số lá</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lá thì 1, còn lại $L + R$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Số nút ở mức $k$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$k = 0$ thì 1, còn lại hỏi hai con với $k - 1$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cây đầy đủ?</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0 con: đúng. 1 con: sai. 2 con: cả hai đầy đủ</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Hoàn hảo?</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">số nút $= 2^h - 1$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cân bằng?</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đúng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hai con cân bằng và $\lvert h_L - h_R \rvert \le 1$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CODE**
+
+```java title="TreeProblems.java"
+import java.util.ArrayList;
+import java.util.List;
+
+public class TreeProblems {
+    static int size(TreeNode v) { return v == null ? 0 : 1 + size(v.left) + size(v.right); }
+
+    static int height(TreeNode v) { return v == null ? 0 : 1 + Math.max(height(v.left), height(v.right)); }
+
+    static boolean isLeaf(TreeNode v) { return v.left == null && v.right == null; }
+
+    static int leaves(TreeNode v) {
+        if (v == null) return 0;
+        return isLeaf(v) ? 1 : leaves(v.left) + leaves(v.right);
+    }
+
+    static int countAtLevel(TreeNode v, int k) {
+        if (v == null) return 0;
+        return k == 0 ? 1 : countAtLevel(v.left, k - 1) + countAtLevel(v.right, k - 1);
+    }
+
+    static boolean isFull(TreeNode v) {
+        if (v == null || isLeaf(v)) return true;
+        return v.left != null && v.right != null && isFull(v.left) && isFull(v.right);
+    }
+
+    static boolean isPerfect(TreeNode v) { return size(v) == (1 << height(v)) - 1; }
+
+    // Trả về chiều cao, hoặc -1 nếu có chỗ mất cân bằng: chỉ duyệt một lượt, O(n)
+    static int balancedHeight(TreeNode v) {
+        if (v == null) return 0;
+        int l = balancedHeight(v.left), r = balancedHeight(v.right);
+        return l < 0 || r < 0 || Math.abs(l - r) > 1 ? -1 : 1 + Math.max(l, r);
+    }
+
+    static boolean same(TreeNode a, TreeNode b) {
+        if (a == null || b == null) return a == b;
+        return a.data.equals(b.data) && same(a.left, b.left) && same(a.right, b.right);
+    }
+
+    static boolean mirror(TreeNode a, TreeNode b) {
+        if (a == null || b == null) return a == b;
+        return a.data.equals(b.data) && mirror(a.left, b.right) && mirror(a.right, b.left);
+    }
+
+    // Các nút không có anh em
+    static void noSibling(TreeNode v, List<String> out) {
+        if (v == null) return;
+        if (v.left != null && v.right == null) out.add(v.left.data);
+        if (v.right != null && v.left == null) out.add(v.right.data);
+        noSibling(v.left, out);
+        noSibling(v.right, out);
+    }
+
+    // Tổ tiên chung gần nhất của a và b
+    static TreeNode lca(TreeNode v, String a, String b) {
+        if (v == null || v.data.equals(a) || v.data.equals(b)) return v;
+        TreeNode l = lca(v.left, a, b), r = lca(v.right, a, b);
+        if (l != null && r != null) return v;       // mỗi bên một nút
+        return l != null ? l : r;
+    }
+
+    static int best;
+
+    // Đường kính: số cạnh của đường dài nhất giữa hai nút
+    static int diameter(TreeNode root) { best = 0; depth(root); return best; }
+
+    static int depth(TreeNode v) {
+        if (v == null) return 0;
+        int l = depth(v.left), r = depth(v.right);
+        best = Math.max(best, l + r);               // đường đi qua v
+        return 1 + Math.max(l, r);
+    }
+
+    static boolean printPath(TreeNode v, String x, List<String> path) {
+        if (v == null) return false;
+        path.add(v.data);
+        if (v.data.equals(x) || printPath(v.left, x, path) || printPath(v.right, x, path)) return true;
+        path.remove(path.size() - 1);                // đi nhầm thì quay lui
+        return false;
+    }
+
+    public static void main(String[] args) {
+        TreeNode t = TreeNode.sample();
+        System.out.println("số nút " + size(t) + ", cao " + height(t) + ", số lá " + leaves(t));
+        System.out.println("số nút ở mức 2: " + countAtLevel(t, 2));
+        System.out.println("đầy đủ " + isFull(t) + ", hoàn hảo " + isPerfect(t)
+                + ", cân bằng " + (balancedHeight(t) >= 0));
+        System.out.println("giống chính nó " + same(t, TreeNode.sample()) + ", đối xứng " + mirror(t, t));
+        List<String> ns = new ArrayList<>();
+        noSibling(t, ns);
+        System.out.println("không có anh em: " + ns);
+        System.out.println("tổ tiên chung của D và G: " + lca(t, "D", "G").data
+                + ", của G và F: " + lca(t, "G", "F").data);
+        System.out.println("đường kính: " + diameter(t));
+        List<String> path = new ArrayList<>();
+        printPath(t, "G", path);
+        System.out.println("đường tới G: " + path);
+    }
+}
+```
+```output
+số nút 7, cao 4, số lá 3
+số nút ở mức 2: 3
+đầy đủ false, hoàn hảo false, cân bằng true
+giống chính nó true, đối xứng false
+không có anh em: [G, F]
+tổ tiên chung của D và G: B, của G và F: A
+đường kính: 5
+đường tới G: [A, B, E, G]
+```
+
+**▸ KIỂM TRA CÂN BẰNG: O(n²) HAY O(n)?**
+
+Cách dễ nghĩ: ở mỗi nút gọi `height` cho hai con rồi so sánh. Cây lệch thì mỗi lần gọi `height` tốn $O(n)$, tổng là $O(n^2)$. Hàm `balancedHeight` ở trên tính chiều cao và kiểm tra **cùng lúc** nên chỉ $O(n)$.
+
+**▸ LẬT CÂY**
+
+Đổi chỗ con trái và con phải ở mọi nút:
+
+```java
+static void flip(TreeNode v) {
+    if (v == null) return;
+    TreeNode t = v.left;
+    v.left = v.right;
+    v.right = t;
+    flip(v.left);
+    flip(v.right);
+}
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Cân bằng phải đúng ở **mọi** nút, không chỉ ở gốc.
+- Hàm dùng biến chung (như `best`) phải đặt lại giá trị trước mỗi lần gọi. Quên thì lần gọi thứ hai cho kết quả sai.
+- Đường kính không nhất thiết đi qua gốc.

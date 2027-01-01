@@ -1,0 +1,116 @@
+---
+title: "9. Trộn và sắp xếp danh sách"
+author: "Trần Đăng Quang Minh"
+description: "Trộn hai danh sách liên kết tăng dần, sắp xếp trộn và sắp xếp chèn trên danh sách liên kết, ảnh động từng bước và code Java."
+---
+
+**▸ TRỘN HAI DANH SÁCH TĂNG DẦN**
+
+- **Bước 1:** Tạo nút giả, `tail` trỏ vào nó.
+- **Bước 2:** Khi cả hai còn nút: nối nút nhỏ hơn vào sau `tail`, tiến con trỏ của danh sách đó.
+- **Bước 3:** Một danh sách hết thì nối **nguyên phần còn lại** của danh sách kia.
+
+![Nối dần nút nhỏ hơn vào kết quả](/content/MAT3514/C3/tron-hai.gif)
+
+Thời gian $O(m + n)$, bộ nhớ thêm $O(1)$ vì dùng lại chính các nút cũ.
+
+**▸ SẮP XẾP TRỘN**
+
+Danh sách liên kết rất hợp với sắp xếp trộn: trộn không cần mảng phụ, chia đôi bằng [hai con trỏ](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-3-danh-sach-lien-ket/8-dao-nguoc-va-hai-con-tro).
+
+- **Bước 1:** Danh sách có 0 hoặc 1 nút: xong.
+- **Bước 2:** Tìm nút giữa **thứ nhất**, cắt danh sách làm hai.
+- **Bước 3:** Sắp từng nửa bằng đệ quy rồi trộn.
+
+<Formula title="Chi phí">
+
+$$
+T(n) = 2T(n/2) + O(n) = O(n \log n)
+$$
+
+Bộ nhớ thêm chỉ $O(\log n)$ cho đệ quy, ổn định.
+
+</Formula>
+
+**▸ SẮP XẾP CHÈN**
+
+Lấy từng nút ra, chèn vào danh sách kết quả đang tăng dần. Trên danh sách đơn phải tìm chỗ chèn **từ đầu**, nên mảng đã sắp sẵn lại là trường hợp chậm: $O(n^2)$.
+
+**▸ CODE**
+
+```java title="ListSort.java"
+public class ListSort {
+    static class Node {
+        int data;
+        Node next;
+        Node(int data, Node next) { this.data = data; this.next = next; }
+    }
+
+    static Node merge(Node a, Node b) {
+        Node dummy = new Node(0, null), tail = dummy;
+        while (a != null && b != null) {
+            if (a.data <= b.data) { tail.next = a; a = a.next; }
+            else { tail.next = b; b = b.next; }
+            tail = tail.next;
+        }
+        tail.next = a != null ? a : b;
+        return dummy.next;
+    }
+
+    static Node mergeSort(Node head) {
+        if (head == null || head.next == null) return head;
+        Node slow = head, fast = head.next;     // fast đi trước để slow dừng ở nút giữa thứ nhất
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        Node right = slow.next;
+        slow.next = null;                       // cắt đôi
+        return merge(mergeSort(head), mergeSort(right));
+    }
+
+    static Node insertionSort(Node head) {
+        Node dummy = new Node(0, null);
+        while (head != null) {
+            Node next = head.next, p = dummy;
+            while (p.next != null && p.next.data <= head.data) p = p.next;
+            head.next = p.next;
+            p.next = head;
+            head = next;
+        }
+        return dummy.next;
+    }
+
+    static Node of(int... a) {
+        Node h = null;
+        for (int i = a.length - 1; i >= 0; i--) h = new Node(a[i], h);
+        return h;
+    }
+
+    static String show(Node h) {
+        StringBuilder sb = new StringBuilder();
+        for (; h != null; h = h.next) sb.append(h.data).append(" ");
+        return sb.toString();
+    }
+
+    public static void main(String[] args) {
+        System.out.println("trộn:     " + show(merge(of(1, 4, 6, 9), of(2, 3, 7))));
+        System.out.println("sắp trộn: " + show(mergeSort(of(6, 3, 8, 1, 7, 2, 5, 4))));
+        System.out.println("sắp chèn: " + show(insertionSort(of(5, 2, 6, 1, 4, 3))));
+    }
+}
+```
+```output
+trộn:     1 2 3 4 6 7 9
+sắp trộn: 1 2 3 4 5 6 7 8
+sắp chèn: 1 2 3 4 5 6
+```
+
+**▸ SẮP XẾP NHANH**
+
+Cũng làm được: chia danh sách thành ba danh sách nhỏ hơn, bằng, lớn hơn chốt rồi nối lại. Chốt thường là nút đầu, nên danh sách đã sắp là trường hợp xấu nhất $O(n^2)$. Vì vậy với danh sách liên kết nên dùng trộn.
+
+**▸ ⚠️ LƯU Ý**
+
+- Quên `slow.next = null` thì hai nửa vẫn dính nhau, đệ quy không dừng.
+- Với danh sách 2 nút, nếu `fast` bắt đầu ở `head` thì `slow` dừng ở nút thứ hai, nửa trái vẫn là cả 2 nút: lặp vô hạn. Vì vậy cho `fast = head.next`.

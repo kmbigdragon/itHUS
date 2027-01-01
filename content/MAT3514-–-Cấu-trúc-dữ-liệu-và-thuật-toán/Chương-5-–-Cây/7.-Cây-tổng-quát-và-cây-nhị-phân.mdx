@@ -1,0 +1,166 @@
+---
+title: "7. Cây tổng quát và cây nhị phân"
+author: "Trần Đăng Quang Minh"
+description: "Lưu cây tổng quát bằng danh sách con, đổi sang cây nhị phân theo quy tắc con đầu lòng và em kế, duyệt cây tổng quát bằng Java."
+---
+
+**▸ CÂY TỔNG QUÁT**
+
+Mỗi nút có số con tùy ý. Có ba cách lưu:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách lưu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mỗi nút giữ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nhận xét</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Mảng cha</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">chỉ số của cha</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">gọn nhất, đi lên nhanh, tìm con thì chậm</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Danh sách con</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">danh sách các con</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">dễ dùng, thường gặp nhất</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Con đầu, em kế</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">con đầu lòng và em kế bên phải</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đúng hai tham chiếu, chính là cây nhị phân</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ĐỔI SANG CÂY NHỊ PHÂN**
+
+<Formula title="Con đầu lòng, em kế">
+
+Với mỗi nút:
+- **con trái** = con đầu lòng của nó,
+- **con phải** = em kế bên phải của nó.
+
+</Formula>
+
+![Giữ cạnh tới con đầu, nối các anh em với nhau](/content/MAT3514/C5/con-trai-em-ke.gif)
+
+Làm bằng tay:
+- **Bước 1:** Nối các anh em liền nhau bằng đường ngang.
+- **Bước 2:** Với mỗi nút, xóa các cạnh tới con, chỉ giữ cạnh tới con đầu lòng.
+- **Bước 3:** Xoay hình: cạnh giữ lại thành cạnh trái, đường ngang thành cạnh phải.
+
+Gốc không có em nên cây nhị phân nhận được có gốc **không có con phải**. Với một rừng, coi các gốc là anh em của nhau thì đổi được cả rừng thành một cây nhị phân.
+
+**▸ THỨ TỰ DUYỆT SAU KHI ĐỔI**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cây tổng quát</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cây nhị phân tương ứng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">duyệt trước</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">duyệt trước</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">duyệt sau</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">duyệt **giữa**</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CODE**
+
+```java title="GeneralTree.java"
+import java.util.ArrayList;
+import java.util.List;
+
+public class GeneralTree {
+    static class Node {
+        final String data;
+        final List<Node> children = new ArrayList<>();
+
+        Node(String data, Node... kids) {
+            this.data = data;
+            children.addAll(List.of(kids));
+        }
+    }
+
+    static String preorder(Node v) {
+        StringBuilder sb = new StringBuilder(v.data + " ");
+        for (Node c : v.children) sb.append(preorder(c));
+        return sb.toString();
+    }
+
+    static String postorder(Node v) {
+        StringBuilder sb = new StringBuilder();
+        for (Node c : v.children) sb.append(postorder(c));
+        return sb.append(v.data).append(" ").toString();
+    }
+
+    static int height(Node v) {
+        int h = 0;
+        for (Node c : v.children) h = Math.max(h, height(c));
+        return h + 1;
+    }
+
+    static TreeNode toBinary(Node v) {
+        TreeNode b = new TreeNode(v.data);
+        TreeNode last = null;
+        for (Node c : v.children) {
+            TreeNode x = toBinary(c);
+            if (last == null) b.left = x;       // con đầu lòng
+            else last.right = x;                // em kế
+            last = x;
+        }
+        return b;
+    }
+
+    static Node toGeneral(TreeNode b) {
+        Node v = new Node(b.data);
+        for (TreeNode c = b.left; c != null; c = c.right) v.children.add(toGeneral(c));
+        return v;
+    }
+
+    static String pre(TreeNode v) { return v == null ? "" : v.data + " " + pre(v.left) + pre(v.right); }
+
+    static String in(TreeNode v) { return v == null ? "" : in(v.left) + v.data + " " + in(v.right); }
+
+    public static void main(String[] args) {
+        Node r = new Node("r",
+                new Node("b", new Node("e"), new Node("f", new Node("i"), new Node("j"))),
+                new Node("c", new Node("g")),
+                new Node("d", new Node("h")));
+        TreeNode b = toBinary(r);
+        System.out.println("tổng quát, trước: " + preorder(r));
+        System.out.println("nhị phân,  trước: " + pre(b));
+        System.out.println("tổng quát, sau:   " + postorder(r));
+        System.out.println("nhị phân,  giữa:  " + in(b));
+        System.out.println("chiều cao cây tổng quát: " + height(r));
+        System.out.println("đổi ngược lại:    " + preorder(toGeneral(b)));
+    }
+}
+```
+```output
+tổng quát, trước: r b e f i j c g d h
+nhị phân,  trước: r b e f i j c g d h
+tổng quát, sau:   e i j f b g c h d r
+nhị phân,  giữa:  e i j f b g c h d r
+chiều cao cây tổng quát: 4
+đổi ngược lại:    r b e f i j c g d h
+```
+
+**▸ ⚠️ LƯU Ý**
+
+- Cây tổng quát không có duyệt giữa.
+- Cây nhị phân sau khi đổi có thể cao hơn nhiều: một gốc với $n - 1$ con chỉ cao 2, đổi xong cao $n$.

@@ -1,0 +1,112 @@
+---
+title: "2. Lát cắt"
+author: "Trần Đăng Quang Minh"
+description: "Lát cắt s-t, khả năng thông qua của lát cắt, luồng qua lát cắt, đối ngẫu yếu và định lý luồng cực đại bằng lát cắt cực tiểu có chứng minh."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Lát cắt">
+
+Lát cắt $(S, T)$ chia $V$ thành hai phần với $s \in S$, $t \in T$. Khả năng thông qua của nó:
+$$
+\text{cap}(S, T) = \sum_{u \in S, \ v \in T} c(u, v)
+$$
+
+</Formula>
+
+Chỉ tính các cung đi **từ S sang T**. Cung đi từ T về S không tính.
+
+![Bốn lát cắt của cùng một mạng](/content/MAT3514/C9/lat-cat.gif)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$S$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Các cung từ S sang T</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">cap</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">s</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sv 6, sw 3, su 5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">14</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">s, v</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sw 3, su 5, vw 1, vt 3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">12</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">s, v, u</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sw 3, vw 1, vt 3, uw 1, uz 2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**10**</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">s, v, u, w</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">vt 3, uz 2, wt 7, wz 9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">21</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Mạng $n$ đỉnh có $2^{n-2}$ lát cắt.
+
+**▸ LUỒNG QUA LÁT CẮT**
+
+<Formula title="Bổ đề 1">
+
+Với mọi luồng $f$ và mọi lát cắt $(S, T)$:
+$$
+\lvert f \rvert = \sum_{u \in S, v \in T} f(u, v) - \sum_{u \in S, v \in T} f(v, u)
+$$
+
+</Formula>
+
+**Chứng minh.** Cộng (tổng ra trừ tổng vào) của mọi đỉnh trong $S$. Đỉnh khác $s$ đóng góp 0 nên tổng bằng $\lvert f \rvert$. Cung nằm trọn trong $S$ được cộng một lần, trừ một lần nên triệt tiêu. Còn lại đúng các cung giữa $S$ và $T$.
+
+<Formula title="Bổ đề 2 (đối ngẫu yếu)">
+
+Với mọi luồng $f$ và mọi lát cắt $(S, T)$: $\ \lvert f \rvert \le \text{cap}(S, T)$.
+
+</Formula>
+
+**Chứng minh.** Trong Bổ đề 1, tổng thứ nhất nhiều nhất là $\text{cap}(S, T)$, tổng thứ hai không âm.
+
+Hệ quả: tìm được một luồng và một lát cắt có **cùng giá trị** thì luồng đó cực đại và lát cắt đó cực tiểu. Đây là cách kiểm tra lại bài làm.
+
+**▸ ĐỊNH LÝ LUỒNG CỰC ĐẠI VÀ LÁT CẮT CỰC TIỂU**
+
+<Formula title="Định lý">
+
+Ba điều sau tương đương:
+1. $f$ là luồng cực đại.
+2. Đồ thị tăng luồng $G_f$ không có đường từ $s$ tới $t$.
+3. Có lát cắt $(S, T)$ với $\lvert f \rvert = \text{cap}(S, T)$.
+
+Vì vậy giá trị luồng cực đại **bằng** khả năng thông qua của lát cắt cực tiểu.
+
+</Formula>
+
+($G_f$ được định nghĩa ở bài [Ford-Fulkerson](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-9-luong-cuc-dai/3-thuat-toan-ford-fulkerson).)
+
+**Chứng minh.**
+- **1 ⇒ 2.** Nếu còn đường từ $s$ tới $t$ trong $G_f$ thì tăng được luồng, trái với cực đại.
+- **2 ⇒ 3.** Lấy $S$ là các đỉnh tới được từ $s$ trong $G_f$. Cung $(u, v)$ với $u \in S$, $v \in T$ phải bão hòa, nếu không thì $v$ cũng tới được. Cung $(v, u)$ từ $T$ về $S$ phải có $f = 0$, nếu không thì cung ngược cho phép đi từ $u$ tới $v$. Theo Bổ đề 1, $\lvert f \rvert = \text{cap}(S, T)$.
+- **3 ⇒ 1.** Theo Bổ đề 2, không luồng nào vượt quá $\text{cap}(S, T)$.
+
+**▸ BÀI TẬP**
+
+**Bài 1.** Tăng khả năng thông qua của một cung thuộc lát cắt cực tiểu thêm 1. Luồng cực đại có chắc tăng thêm 1 không? **Không chắc**: có thể còn lát cắt cực tiểu khác không chứa cung đó.
+
+**Bài 2.** Khả năng thông qua đều nguyên thì có luồng cực đại nguyên không? **Có**, xem bài [Ford-Fulkerson](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-9-luong-cuc-dai/3-thuat-toan-ford-fulkerson).
+
+**Bài 3.** Nhân mọi khả năng thông qua với $k > 0$. Lát cắt cực tiểu giữ nguyên, giá trị nhân $k$. Cộng thêm $k$ vào mọi cung thì lát cắt cực tiểu có thể **đổi**, vì lát cắt nhiều cung bị cộng nhiều hơn.
+
+**▸ ⚠️ LƯU Ý**
+
+- Chỉ cộng cung từ $S$ sang $T$. Cộng cả cung ngược là lỗi hay gặp nhất.
+- $S$ không cần liên thông.

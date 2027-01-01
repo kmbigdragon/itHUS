@@ -1,0 +1,166 @@
+---
+title: "4. Duyệt cây theo mức"
+author: "Trần Đăng Quang Minh"
+description: "Duyệt cây theo mức bằng hàng đợi, in từng mức, in ngược, tìm độ sâu nhỏ nhất, kiểm tra hai nút cùng mức, có ảnh động và code Java."
+---
+
+**▸ Ý TƯỞNG**
+
+Thăm hết mức 0, rồi mức 1, mức 2... mỗi mức từ trái sang phải. Dùng [hàng đợi](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-4-ngan-xep-va-hang-doi/3-hang-doi): nút nào vào trước thì các con của nó cũng vào trước.
+
+- **Bước 1:** Cho gốc vào hàng đợi.
+- **Bước 2:** Lấy một nút ra, thăm nó, cho con trái rồi con phải vào cuối hàng.
+- **Bước 3:** Lặp lại tới khi hàng đợi rỗng.
+
+![Hàng đợi quyết định thứ tự thăm](/content/MAT3514/C5/theo-muc.gif)
+
+Kết quả trên cây mẫu: A B C D E F G.
+
+Thời gian $O(n)$. Bộ nhớ bằng số nút nhiều nhất trong hàng đợi, tối đa cỡ hai mức liền nhau, tức $O(n)$ với cây hoàn hảo.
+
+**▸ TÁCH TỪNG MỨC**
+
+Ngay trước khi xử lý một mức, hàng đợi chứa **đúng các nút của mức đó**. Ghi lại `size` rồi lấy ra đúng chừng ấy nút.
+
+**▸ CODE**
+
+```java title="LevelOrder.java"
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Queue;
+
+public class LevelOrder {
+    static List<List<String>> levels(TreeNode root) {
+        List<List<String>> out = new ArrayList<>();
+        Queue<TreeNode> q = new ArrayDeque<>();
+        if (root != null) q.add(root);
+        while (!q.isEmpty()) {
+            List<String> level = new ArrayList<>();
+            for (int k = q.size(); k > 0; k--) {        // đúng các nút của mức này
+                TreeNode v = q.remove();
+                level.add(v.data);
+                if (v.left != null) q.add(v.left);
+                if (v.right != null) q.add(v.right);
+            }
+            out.add(level);
+        }
+        return out;
+    }
+
+    // Lá gần gốc nhất, dừng ngay khi gặp lá đầu tiên
+    static int minDepth(TreeNode root) {
+        Queue<TreeNode> q = new ArrayDeque<>();
+        if (root == null) return 0;
+        q.add(root);
+        for (int depth = 1; ; depth++)
+            for (int k = q.size(); k > 0; k--) {
+                TreeNode v = q.remove();
+                if (v.left == null && v.right == null) return depth;
+                if (v.left != null) q.add(v.left);
+                if (v.right != null) q.add(v.right);
+            }
+    }
+
+    static boolean sameLevel(TreeNode root, String a, String b) {
+        for (List<String> level : levels(root))
+            if (level.contains(a) || level.contains(b)) return level.contains(a) && level.contains(b);
+        return false;
+    }
+
+    public static void main(String[] args) {
+        TreeNode root = TreeNode.sample();
+        List<List<String>> lv = levels(root);
+        for (int i = 0; i < lv.size(); i++) System.out.println("mức " + i + ": " + lv.get(i));
+        Collections.reverse(lv);
+        System.out.println("từ dưới lên: " + lv);
+        System.out.println("số mức tới lá gần nhất: " + minDepth(root));
+        System.out.println("D và F cùng mức: " + sameLevel(root, "D", "F"));
+        System.out.println("D và G cùng mức: " + sameLevel(root, "D", "G"));
+    }
+}
+```
+```output
+mức 0: [A]
+mức 1: [B, C]
+mức 2: [D, E, F]
+mức 3: [G]
+từ dưới lên: [[G], [D, E, F], [B, C], [A]]
+số mức tới lá gần nhất: 3
+D và F cùng mức: true
+D và G cùng mức: false
+```
+
+**▸ KIỂM TRA CÂY HOÀN CHỈNH**
+
+Duyệt theo mức, cho cả con `null` vào hàng đợi. Cây hoàn chỉnh khi và chỉ khi **sau ô trống đầu tiên không còn nút nào**.
+
+```java title="CompleteCheck.java"
+import java.util.LinkedList;
+import java.util.Queue;
+
+public class CompleteCheck {
+    static boolean isComplete(TreeNode root) {
+        Queue<TreeNode> q = new LinkedList<>();     // LinkedList chứa được null, ArrayDeque thì không
+        q.add(root);
+        boolean gap = false;
+        while (!q.isEmpty()) {
+            TreeNode v = q.remove();
+            if (v == null) { gap = true; continue; }
+            if (gap) return false;
+            q.add(v.left);
+            q.add(v.right);
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        TreeNode b = new TreeNode("B", new TreeNode("D"), new TreeNode("E"));
+        System.out.println(isComplete(new TreeNode("A", b, new TreeNode("C"))));
+        System.out.println(isComplete(new TreeNode("A", new TreeNode("C"), b)));
+        System.out.println(isComplete(TreeNode.sample()));
+    }
+}
+```
+```output
+true
+false
+false
+```
+
+**▸ SO VỚI DUYỆT THEO CHIỀU SÂU**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Theo mức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Theo chiều sâu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cấu trúc</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hàng đợi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">ngăn xếp hoặc đệ quy</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Bộ nhớ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">theo bề rộng của cây</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">theo chiều cao của cây</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hợp với</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">nút gần gốc nhất, in từng mức</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">tính toán từ dưới lên</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- `q.size()` phải đọc **trước** vòng lặp. Viết `k < q.size()` trong điều kiện là sai, vì hàng đợi đang dài thêm.
+- Độ sâu nhỏ nhất tính tới **lá**. Nút chỉ có một con không phải lá, nên không dùng được công thức `1 + min(trái, phải)` một cách máy móc.

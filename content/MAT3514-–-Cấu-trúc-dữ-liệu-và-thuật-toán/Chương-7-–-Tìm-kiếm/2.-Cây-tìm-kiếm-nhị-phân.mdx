@@ -1,0 +1,143 @@
+---
+title: "2. Cây tìm kiếm nhị phân"
+author: "Trần Đăng Quang Minh"
+description: "Cây tìm kiếm nhị phân BST, tìm khóa, khóa nhỏ nhất, lớn nhất, kế trước, kế sau, kiểm tra cây có phải BST không, ảnh động và code Java."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+<Formula title="Cây tìm kiếm nhị phân">
+
+Cây nhị phân mà ở **mọi** nút có khóa $k$:
+- mọi khóa ở cây con **trái** nhỏ hơn $k$,
+- mọi khóa ở cây con **phải** lớn hơn $k$.
+
+</Formula>
+
+Hệ quả: duyệt **giữa** cho dãy khóa **tăng dần**.
+
+Mảng đã sắp thì tìm nhanh nhưng chèn chậm. Danh sách liên kết chèn nhanh nhưng tìm chậm. Cây tìm kiếm nhị phân làm cả hai trong $O(h)$, với $h$ là chiều cao.
+
+**▸ TÌM KIẾM**
+
+- **Bước 1:** Bắt đầu từ gốc.
+- **Bước 2:** Bằng khóa thì xong. Nhỏ hơn thì sang trái, lớn hơn thì sang phải.
+- **Bước 3:** Gặp `null` là không có.
+
+![Tìm 45 (có) và 62 (không có)](/content/MAT3514/C7/tim-bst.gif)
+
+Mỗi bước xuống một mức: $O(h)$.
+
+**▸ NHỎ NHẤT, LỚN NHẤT**
+
+Nhỏ nhất: đi **trái** tới hết. Lớn nhất: đi **phải** tới hết.
+
+**▸ KẾ SAU VÀ KẾ TRƯỚC**
+
+Kế sau của $x$ là khóa nhỏ nhất **lớn hơn** $x$:
+- Nút có con phải: là nút nhỏ nhất của cây con phải.
+- Không có con phải: là **tổ tiên gần nhất** mà $x$ nằm ở bên trái.
+
+Cách viết gọn: đi từ gốc, mỗi lần rẽ trái thì ghi nhớ nút đó. Kế trước thì đối xứng.
+
+**▸ CODE**
+
+```java title="BSTSearch.java"
+public class BSTSearch {
+    static class Node {
+        int key;
+        Node left, right;
+        Node(int key, Node left, Node right) { this.key = key; this.left = left; this.right = right; }
+    }
+
+    static Node leaf(int k) { return new Node(k, null, null); }
+
+    static boolean contains(Node v, int x) {
+        while (v != null && v.key != x) {
+            System.out.print(v.key + " ");
+            v = x < v.key ? v.left : v.right;
+        }
+        System.out.println(v == null ? "-> không có" : v.key + " -> có");
+        return v != null;
+    }
+
+    static int min(Node v) { while (v.left != null) v = v.left; return v.key; }
+
+    static int max(Node v) { while (v.right != null) v = v.right; return v.key; }
+
+    static Integer successor(Node v, int x) {
+        Integer best = null;
+        while (v != null) {
+            if (v.key > x) { best = v.key; v = v.left; }        // rẽ trái thì nhớ lại
+            else v = v.right;
+        }
+        return best;
+    }
+
+    static Integer predecessor(Node v, int x) {
+        Integer best = null;
+        while (v != null) {
+            if (v.key < x) { best = v.key; v = v.right; }
+            else v = v.left;
+        }
+        return best;
+    }
+
+    // Mỗi nút phải nằm trong khoảng (lo, hi) do các tổ tiên quy định
+    static boolean isBST(Node v, long lo, long hi) {
+        if (v == null) return true;
+        return lo < v.key && v.key < hi && isBST(v.left, lo, v.key) && isBST(v.right, v.key, hi);
+    }
+
+    static String inorder(Node v) {
+        return v == null ? "" : inorder(v.left) + v.key + " " + inorder(v.right);
+    }
+
+    static Node sample() {
+        return new Node(50,
+                new Node(30, leaf(20), new Node(40, leaf(35), leaf(45))),
+                new Node(70, new Node(60, null, leaf(65)), leaf(80)));
+    }
+
+    public static void main(String[] args) {
+        Node t = sample();
+        contains(t, 45);
+        contains(t, 62);
+        System.out.println("duyệt giữa: " + inorder(t));
+        System.out.println("nhỏ nhất " + min(t) + ", lớn nhất " + max(t));
+        System.out.println("kế sau của 45 là " + successor(t, 45) + ", kế trước của 60 là " + predecessor(t, 60)
+                + ", kế sau của 80 là " + successor(t, 80));
+        System.out.println("là BST: " + isBST(t, Long.MIN_VALUE, Long.MAX_VALUE));
+        Node bad = new Node(50, new Node(30, leaf(20), leaf(60)), leaf(70));
+        System.out.println("50(30(20,60),70) là BST: " + isBST(bad, Long.MIN_VALUE, Long.MAX_VALUE));
+    }
+}
+```
+```output
+50 30 40 45 -> có
+50 70 60 65 -> không có
+duyệt giữa: 20 30 35 40 45 50 60 65 70 80
+nhỏ nhất 20, lớn nhất 80
+kế sau của 45 là 50, kế trước của 60 là 50, kế sau của 80 là null
+là BST: true
+50(30(20,60),70) là BST: false
+```
+
+**▸ KIỂM TRA MỘT CÂY CÓ PHẢI BST KHÔNG**
+
+Chỉ so mỗi nút với hai con là **chưa đủ**. Cây `50(30(20,60),70)`: 60 lớn hơn 30 nên đúng với cha, nhưng 60 nằm bên trái 50 là sai. Phải truyền khoảng cho phép xuống dưới như `isBST`, hoặc duyệt giữa rồi kiểm tra dãy tăng dần.
+
+**▸ BÀI TẬP**
+
+**Bài 1.** Tìm 363 trong một cây BST. Dãy khóa nào **không** thể là đường tìm kiếm?
+- a) 2, 252, 401, 398, 330, 344, 397, 363
+- b) 925, 202, 911, 240, 912, 245, 363
+
+Dãy b sai: sau khi ở 911 rẽ trái thì mọi khóa phải nhỏ hơn 911, nhưng sau đó lại gặp 912.
+
+**Bài 2.** Tổ tiên chung gần nhất của $a < b$ trong BST: đi từ gốc, khóa lớn hơn $b$ thì sang trái, nhỏ hơn $a$ thì sang phải, còn lại là đáp án. Chi phí $O(h)$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Chi phí là $O(h)$, không phải $O(\log n)$. Cây lệch có $h = n$. Xem bài [Độ cao của cây](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-7-tim-kiem/5-do-cao-cua-cay-va-sap-xep-bang-cay).
+- Khóa trùng: thường không cho phép, hoặc thêm một trường đếm số lần.

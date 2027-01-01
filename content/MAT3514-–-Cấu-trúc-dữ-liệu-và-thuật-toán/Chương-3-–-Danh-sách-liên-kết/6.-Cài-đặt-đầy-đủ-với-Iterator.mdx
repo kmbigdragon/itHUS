@@ -1,0 +1,185 @@
+---
+title: "6. Cài đặt đầy đủ với Iterator"
+author: "Trần Đăng Quang Minh"
+description: "Lớp SimpleLinkedList đầy đủ trong Java với head, tail, Iterator, dùng cho vòng for each và bài toán đếm số lần xuất hiện của từ."
+---
+
+**▸ VÌ SAO CẦN ITERATOR**
+
+Duyệt danh sách liên kết bằng `get(i)` tốn $0 + 1 + \dots + (n-1) = \Theta(n^2)$, vì mỗi lần lại đi từ `head`. **Iterator** nhớ vị trí đang đứng nên duyệt hết chỉ $\Theta(n)$.
+
+<Formula title="Hai phương thức của Iterator">
+
+- `hasNext()`: còn phần tử chưa lấy không?
+- `next()`: trả về phần tử hiện tại rồi tiến một bước.
+
+</Formula>
+
+Lớp nào cài `Iterable<T>` (có phương thức `iterator()`) thì dùng được vòng `for (T x : list)`.
+
+**▸ LỚP SIMPLELINKEDLIST**
+
+Giữ thêm `tail` để thêm vào cuối tốn $O(1)$.
+
+```java title="SimpleLinkedList.java"
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+
+public class SimpleLinkedList<T> implements ListInterface<T> {
+    private class Node {
+        T data;
+        Node next;
+        Node(T data) { this.data = data; }
+    }
+
+    private Node head, tail;
+    private int n = 0;
+
+    @Override
+    public void add(T data) {
+        Node node = new Node(data);
+        if (head == null) head = node;
+        else tail.next = node;
+        tail = node;
+        n++;
+    }
+
+    private Node nodeAt(int i) {
+        if (i < 0 || i >= n) throw new IndexOutOfBoundsException("vị trí " + i + ", n = " + n);
+        Node cur = head;
+        for (int k = 0; k < i; k++) cur = cur.next;
+        return cur;
+    }
+
+    @Override
+    public T get(int i) { return nodeAt(i).data; }
+
+    @Override
+    public void set(int i, T data) { nodeAt(i).data = data; }
+
+    @Override
+    public void remove(int i) {
+        if (i == 0) {
+            nodeAt(0);                          // chỉ để kiểm tra danh sách rỗng
+            head = head.next;
+            if (head == null) tail = null;
+        } else {
+            Node prev = nodeAt(i - 1);
+            if (prev.next == null) throw new IndexOutOfBoundsException("vị trí " + i + ", n = " + n);
+            prev.next = prev.next.next;
+            if (prev.next == null) tail = prev; // vừa xóa nút cuối
+        }
+        n--;
+    }
+
+    @Override
+    public int indexOf(T data) {
+        int i = 0;
+        for (T x : this) {
+            if (x.equals(data)) return i;
+            i++;
+        }
+        return -1;
+    }
+
+    @Override
+    public boolean isContain(T data) { return indexOf(data) >= 0; }
+
+    @Override
+    public int size() { return n; }
+
+    @Override
+    public boolean isEmpty() { return n == 0; }
+
+    @Override
+    public Iterator<T> iterator() { return new LinkedListIterator(); }
+
+    private class LinkedListIterator implements Iterator<T> {
+        private Node cur = head;
+
+        @Override
+        public boolean hasNext() { return cur != null; }
+
+        @Override
+        public T next() {
+            if (cur == null) throw new NoSuchElementException();
+            T data = cur.data;
+            cur = cur.next;
+            return data;
+        }
+    }
+
+    public static void main(String[] args) {
+        SimpleLinkedList<Integer> list = new SimpleLinkedList<>();
+        for (int i = 1; i <= 5; i++) list.add(i * 10);
+        list.remove(4);
+        list.remove(0);
+        list.add(60);
+        list.set(1, 33);
+        for (int x : list) System.out.print(x + " ");
+        System.out.println("\nsize = " + list.size() + ", indexOf(40) = " + list.indexOf(40));
+    }
+}
+```
+```output
+20 33 40 60
+size = 4, indexOf(40) = 2
+```
+
+**▸ ỨNG DỤNG: ĐẾM TỪ TRONG VĂN BẢN**
+
+Mỗi từ là một đối tượng `WordCount` gồm `word` và `count`. Ghi đè `equals` để hai đối tượng **cùng từ** được coi là bằng nhau, nhờ vậy `indexOf` tìm được.
+
+```java title="WordCountDemo.java"
+public class WordCountDemo {
+    static class WordCount {
+        final String word;
+        int count = 1;
+
+        WordCount(String word) { this.word = word; }
+
+        @Override
+        public boolean equals(Object o) {
+            return o instanceof WordCount w && w.word.equals(word);
+        }
+
+        @Override
+        public int hashCode() { return word.hashCode(); }
+
+        @Override
+        public String toString() { return word + "=" + count; }
+    }
+
+    static ListInterface<WordCount> count(String text, ListInterface<WordCount> list) {
+        for (String w : text.toLowerCase().split("[^\\p{L}]+")) {
+            if (w.isEmpty()) continue;
+            WordCount wc = new WordCount(w);
+            int i = list.indexOf(wc);
+            if (i < 0) list.add(wc);
+            else list.get(i).count++;
+        }
+        return list;
+    }
+
+    public static void main(String[] args) {
+        String text = "Học đi đôi với hành. Học mà không hành thì học cũng như không.";
+        for (WordCount w : count(text, new SimpleLinkedList<>())) System.out.print(w + " ");
+        System.out.println();
+        for (WordCount w : count(text, new SimpleArrayList<>())) System.out.print(w + " ");
+        System.out.println();
+    }
+}
+```
+```output
+học=3 đi=1 đôi=1 với=1 hành=2 mà=1 không=2 thì=1 cũng=1 như=1
+học=3 đi=1 đôi=1 với=1 hành=2 mà=1 không=2 thì=1 cũng=1 như=1
+```
+
+Hai cách cài đặt cho cùng kết quả mà `count` không phải sửa chữ nào. Với $m$ từ và $k$ từ khác nhau, chi phí là $O(mk)$. Dùng [bảng băm](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-7-tim-kiem/10-bang-bam-va-ham-bam) thì còn $O(m)$.
+
+**▸ ⚠️ LƯU Ý**
+
+- `next()` phải **lưu dữ liệu trước** rồi mới tiến con trỏ.
+- Xóa nút cuối phải cập nhật `tail`, xóa nút duy nhất phải đặt cả `head` lẫn `tail` về `null`. Quên chỗ này thì lần `add` sau bị mất.
+- Ghi đè `equals` thì phải ghi đè cả `hashCode`, nếu không đối tượng không dùng được với `HashMap`, `HashSet`.
+- Tham số của `equals` phải là `Object`. Viết `equals(WordCount o)` là nạp chồng, `indexOf` không gọi tới.

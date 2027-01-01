@@ -1,0 +1,204 @@
+---
+title: "3. Hàng đợi"
+author: "Trần Đăng Quang Minh"
+description: "Hàng đợi (queue) theo quy tắc vào trước ra trước FIFO, cài bằng mảng vòng với phép chia lấy dư và bằng danh sách liên kết trong Java."
+---
+
+**▸ ĐỊNH NGHĨA**
+
+**Hàng đợi** (queue) thêm ở **cuối** và lấy ở **đầu**. Vào trước thì ra trước: **FIFO** (first in, first out). Giống xếp hàng mua vé.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phép toán</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ý nghĩa</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chi phí</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`enqueue(x)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">thêm `x` vào cuối</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`dequeue()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lấy phần tử ở đầu ra</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">`peek()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">xem phần tử ở đầu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">`isEmpty()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hàng đợi rỗng không?</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$O(1)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ VÌ SAO CẦN MẢNG VÒNG?**
+
+Dùng mảng thường mà luôn giữ đầu hàng ở ô 0 thì mỗi lần lấy phải dời cả mảng, tốn $O(n)$. Để đầu hàng trôi dần sang phải thì không phải dời, nhưng các ô bên trái bị bỏ phí. Cách giải quyết: coi mảng là **vòng tròn**, ô cuối nối với ô 0.
+
+<Formula title="Mảng vòng sức chứa m">
+
+- `front`: vị trí phần tử đầu, `n`: số phần tử.
+- Ô để thêm vào: `(front + n) % m`.
+- Lấy ra: `front = (front + 1) % m`.
+- Rỗng khi `n == 0`, đầy khi `n == m`.
+
+</Formula>
+
+![Hàng đợi vòng 8 ô, phần tử mới quay lại các ô đầu](/content/MAT3514/C4/hang-doi-vong.gif)
+
+**▸ MẢNG ĐẦY**
+
+Tạo mảng gấp đôi, chép các phần tử **theo thứ tự trong hàng**, không chép theo chỉ số: phần tử thứ $i$ nằm ở ô `(front + i) % m` cũ, sang ô `i` mới. Sau đó đặt `front = 0`.
+
+**▸ CÀI BẰNG DANH SÁCH LIÊN KẾT**
+
+Giữ `head` (đầu hàng) và `tail` (cuối hàng). Thêm sau `tail`, lấy ở `head`, cả hai đều $O(1)$. Không được làm ngược lại, vì xóa ở `tail` của danh sách đơn tốn $O(n)$.
+
+**▸ CODE**
+
+```java title="QueueDemo.java"
+class ArrayQueue<T> {
+    private Object[] a;
+    private int front = 0, n = 0;
+
+    ArrayQueue(int capacity) { a = new Object[capacity]; }
+
+    void enqueue(T x) {
+        if (n == a.length) grow();
+        a[(front + n) % a.length] = x;
+        n++;
+    }
+
+    @SuppressWarnings("unchecked")
+    T dequeue() {
+        if (n == 0) throw new IllegalStateException("hàng đợi rỗng");
+        T x = (T) a[front];
+        a[front] = null;
+        front = (front + 1) % a.length;
+        n--;
+        return x;
+    }
+
+    private void grow() {
+        Object[] b = new Object[2 * a.length];
+        for (int i = 0; i < n; i++) b[i] = a[(front + i) % a.length];
+        a = b;
+        front = 0;
+    }
+
+    String cells() {
+        StringBuilder sb = new StringBuilder();
+        for (Object x : a) sb.append(x == null ? "." : x).append(" ");
+        return sb + " front=" + front + " n=" + n;
+    }
+}
+
+class LinkedQueue<T> {
+    private class Node {
+        T data;
+        Node next;
+    }
+
+    private Node head, tail;
+
+    void enqueue(T x) {
+        Node node = new Node();
+        node.data = x;
+        if (head == null) head = node;
+        else tail.next = node;
+        tail = node;
+    }
+
+    T dequeue() {
+        if (head == null) throw new IllegalStateException("hàng đợi rỗng");
+        T x = head.data;
+        head = head.next;
+        if (head == null) tail = null;
+        return x;
+    }
+
+    boolean isEmpty() { return head == null; }
+}
+
+public class QueueDemo {
+    public static void main(String[] args) {
+        ArrayQueue<String> q = new ArrayQueue<>(8);
+        for (String s : "A B C D E F".split(" ")) q.enqueue(s);
+        System.out.println("thêm A..F:    " + q.cells());
+        for (int i = 0; i < 4; i++) q.dequeue();
+        System.out.println("lấy 4 lần:    " + q.cells());
+        for (String s : "G H I J".split(" ")) q.enqueue(s);
+        System.out.println("thêm G..J:    " + q.cells());
+        for (String s : "K L M".split(" ")) q.enqueue(s);
+        System.out.println("thêm K, L, M: " + q.cells());
+
+        LinkedQueue<Integer> lq = new LinkedQueue<>();
+        for (int i = 1; i <= 4; i++) lq.enqueue(i * i);
+        System.out.print("liên kết:     ");
+        while (!lq.isEmpty()) System.out.print(lq.dequeue() + " ");
+        System.out.println();
+    }
+}
+```
+```output
+thêm A..F:    A B C D E F . .  front=0 n=6
+lấy 4 lần:    . . . . E F . .  front=4 n=2
+thêm G..J:    I J . . E F G H  front=4 n=6
+thêm K, L, M: E F G H I J K L M . . . . . . .  front=0 n=9
+liên kết:     1 4 9 16
+```
+
+**▸ ỨNG DỤNG**
+
+- Hàng chờ in, chờ xử lý yêu cầu của máy chủ, chia lượt CPU.
+- [Duyệt cây theo mức](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-5-cay/4-duyet-cay-theo-muc) và [đồ thị theo chiều rộng](/subjects/mat3514-cau-truc-du-lieu-va-thuat-toan/chuong-8-do-thi/3-tim-kiem-theo-chieu-rong).
+- Bộ đệm bàn phím, truyền phát video.
+
+**▸ TRONG THƯ VIỆN JAVA**
+
+`Queue<T> q = new ArrayDeque<>();`
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold"></th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ném ngoại lệ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trả về giá trị đặc biệt</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Thêm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`add(x)`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`offer(x)` trả `false`</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Lấy ra</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`remove()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`poll()` trả `null`</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Xem đầu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`element()`</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">`peek()` trả `null`</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Chỉ giữ `front` và `rear` mà không có `n` thì `front == rear` vừa có thể là rỗng, vừa có thể là đầy. Hoặc giữ `n`, hoặc luôn chừa một ô trống.
+- Lấy phần tử cuối cùng ra khỏi hàng liên kết phải đặt `tail = null`.
