@@ -1,0 +1,393 @@
+---
+title: "4. Sai số cắt cụt"
+author: "Trần Đăng Quang Minh"
+description: "Bài tập về sai số cắt cụt: chuỗi số e, chuỗi đan dấu, sai phân tiến và trung tâm, chọn bước h tốt nhất, ước lượng trước và sau khi tính."
+---
+
+Thay một phép tính vô hạn bằng hữu hạn bước thì sinh ra **sai số cắt cụt**: dừng chuỗi sau $n$ số hạng, thay đạo hàm bằng tỉ số. Sai số này có cả khi máy tính đúng tuyệt đối.
+
+**▸ CÔNG THỨC**
+
+<Formula title="Phần dư Taylor">
+
+$$
+R_n = \frac{f^{(n+1)}(\xi)}{(n+1)!}(x - a)^{n+1}, \qquad \xi \text{ nằm giữa } a \text{ và } x
+$$
+
+</Formula>
+
+<Formula title="Chuỗi đan dấu">
+
+Nếu các số hạng đổi dấu xen kẽ và giảm dần về 0 theo trị tuyệt đối thì $|R_n| \le |a_{n+1}|$: sai số không quá số hạng đầu tiên bị bỏ.
+
+</Formula>
+
+<Formula title="Sai phân">
+
+Tiến:
+$$
+f'(x) = \frac{f(x + h) - f(x)}{h} - \frac{h}{2}f''(\xi)
+$$
+Trung tâm:
+$$
+f'(x) = \frac{f(x + h) - f(x - h)}{2h} - \frac{h^2}{6}f'''(\xi)
+$$
+
+</Formula>
+
+- **Tiên nghiệm:** chặn phần dư trước khi tính, dùng để chọn $n$ hoặc $h$.
+- **Hậu nghiệm:** so hai kết quả liên tiếp sau khi tính, tức $\varepsilon_a$.
+
+**▸ BÀI 1. TÍNH SỐ e**
+
+Tính $e = 1 + 1 + \dfrac{1}{2!} + \dfrac{1}{3!} + \cdots$ với sai số dưới $10^{-3}$.
+
+**Ước lượng tiên nghiệm.** Khai triển $e^x$ tại $0$, lấy $x = 1$:
+$$
+|R_n| = \frac{e^{\xi}}{(n+1)!} \le \frac{3}{(n+1)!} \le 10^{-3} \iff (n+1)! \ge 3000
+$$
+$6! = 720$, $7! = 5040$ nên $n = 6$.
+
+![Cộng dần các số hạng, đường cam áp sát đồ thị của e mũ x](/content/MAT3525/C1/taylor-mu.gif)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$1/n!$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tổng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$|\varepsilon_t|$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$|\varepsilon_a|$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cận $3/(n+1)!$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$|E_t|$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.0000000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.0000000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$63.2121\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3.00000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.71828</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.0000000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.0000000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$26.4241\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$50.0000\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.50000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.71828</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5000000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.5000000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$8.0301\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$20.0000\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.50000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.21828</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.1666667</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.6666667</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.8988\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$6.2500\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.12500</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.05162</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.0416667</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.7083333</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.3660\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.5385\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.02500</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.00995</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.0083333</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.7166667</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.0594\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.3067\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.00417</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.00162</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.0013889</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.7180556</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.0083\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.0511\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$5.95 \times 10^{-4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.26 \times 10^{-4}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.0001984</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.7182540</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.0010\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.0073\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$7.44 \times 10^{-5}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.79 \times 10^{-5}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Với $n = 6$: $e \approx 2.7180556$, sai số thật $2.26 \times 10^{-4}$ nhỏ hơn cận $5.95 \times 10^{-4}$.
+
+**Hậu nghiệm.** $|\varepsilon_a|$ luôn lớn hơn $|\varepsilon_t|$, nên dừng theo $\varepsilon_a$ là an toàn.
+
+**▸ BÀI 2. CHUỖI ĐAN DẤU**
+
+Tính $\sin 1$ với sai số dưới $10^{-6}$.
+
+**Áp dụng công thức.** $\sin 1 = 1 - \dfrac{1}{3!} + \dfrac{1}{5!} - \dfrac{1}{7!} + \cdots$
+
+**Tiên nghiệm.** Cần số hạng đầu tiên bị bỏ nhỏ hơn $10^{-6}$: $\dfrac{1}{9!} = 2.76 \times 10^{-6}$ chưa đủ, $\dfrac{1}{11!} = 2.51 \times 10^{-8}$ đủ. Vậy lấy tới $\dfrac{1}{9!}$, tức 5 số hạng.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số hạng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Giá trị</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tổng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cận $\lvert a_{n+1} \rvert$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$|E_t|$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.00000000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.000000000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.67 \times 10^{-1}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.59 \times 10^{-1}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.16666667$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.833333333</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$8.33 \times 10^{-3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$8.14 \times 10^{-3}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.00833333</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.841666667</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.98 \times 10^{-4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.96 \times 10^{-4}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1.98 \times 10^{-4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.841468254</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.76 \times 10^{-6}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.73 \times 10^{-6}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.76 \times 10^{-6}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.841471010</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.51 \times 10^{-8}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.49 \times 10^{-8}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Sai số thật luôn nhỏ hơn cận và rất sát cận.
+
+**▸ BÀI 3. SAI PHÂN TIẾN VÀ TRUNG TÂM**
+
+Tính $f'(1)$ của $f(x) = e^x$ bằng hai công thức sai phân, $h = 0.2, 0.1, 0.05, 0.025$. Giá trị đúng là $e \approx 2.7182818$.
+
+**Tiên nghiệm.** Mọi đạo hàm của $e^x$ là $e^x \le e^{1+h}$ trên đoạn đang dùng:
+$$
+|E_{\text{tiến}}| \le \frac{h}{2}e^{1+h}, \qquad |E_{\text{trung tâm}}| \le \frac{h^2}{6}e^{1+h}
+$$
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$h$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tiến</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$|E_t|$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cận</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trung tâm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$|E_t|$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cận</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3.009175</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.29089</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.33201</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.736440</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.01816</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.02213</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">0.1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.858842</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.14056</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.15021</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.722815</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.00453</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.00501</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.05</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.787386</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.06910</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.07144</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.719415</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.00113</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.00119</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">0.025</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.752545</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.03426</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.03484</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.718565</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.83 \times 10^{-4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.90 \times 10^{-4}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Giảm $h$ một nửa: sai số tiến giảm **2 lần**, sai số trung tâm giảm **4 lần**.
+
+**Hậu nghiệm.** Không biết $f'(1)$ thì so $D(h)$ với $D(h/2)$. Vì sai số giảm theo tỉ lệ 2 và 4 nên
+$$
+|E(h/2)| \approx |D(h) - D(h/2)| \ \text{ (tiến)}, \qquad |E(h/2)| \approx \frac{|D(h) - D(h/2)|}{3} \ \text{ (trung tâm)}
+$$
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$h$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tiến, ước lượng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tiến, thật</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trung tâm, ước lượng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trung tâm, thật</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.15033</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.14056</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.00454</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.00453</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">0.05</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.07146</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.06910</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.00113</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.00113</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.025</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.03484</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.03426</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.83 \times 10^{-4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.83 \times 10^{-4}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BÀI 4. CHỌN BƯỚC h**
+
+Lấy $h$ càng bé có càng tốt không? Xét sai phân tiến của $e^x$ tại $1$ trên số thực 64 bit.
+
+**Áp dụng công thức.** Tổng sai số gồm phần cắt cụt và phần làm tròn khi tính $f(x+h)$, $f(x)$:
+$$
+E(h) \approx \frac{h}{2}|f''(x)| + \frac{2u|f(x)|}{h}
+$$
+Đạo hàm theo $h$ bằng 0 khi
+$$
+h^* = 2\sqrt{\frac{u|f(x)|}{|f''(x)|}} = 2\sqrt{u} \approx 2.1 \times 10^{-8}, \qquad E(h^*) = 2\sqrt{u|f(x)f''(x)|} \approx 5.7 \times 10^{-8}
+$$
+
+![Sai số giảm theo h rồi tăng lại khi h quá bé](/content/MAT3525/C1/tong-sai-so.gif)
+
+```python title="chon_h.py"
+import math
+
+u = 2**-53
+print("   h      sai số thật   cắt cụt     làm tròn")
+for k in range(2, 15, 2):
+    h = 10.0**-k
+    d = (math.exp(1 + h) - math.exp(1)) / h
+    print(f"1e-{k:02d}   {abs(d - math.e):.2e}     {h / 2 * math.e:.2e}   {2 * u * math.e / h:.2e}")
+```
+
+```output
+   h      sai số thật   cắt cụt     làm tròn
+1e-02   1.36e-02     1.36e-02   6.04e-14
+1e-04   1.36e-04     1.36e-04   6.04e-12
+1e-06   1.36e-06     1.36e-06   6.04e-10
+1e-08   6.60e-09     1.36e-08   6.04e-08
+1e-10   1.55e-06     1.36e-10   6.04e-06
+1e-12   4.32e-04     1.36e-12   6.04e-04
+1e-14   9.34e-03     1.36e-14   6.04e-02
+```
+
+Trong hình, bên trái $h^*$ thì làm tròn lấn át, bên phải thì cắt cụt lấn át.
+
+**▸ BÀI TỰ LÀM**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bài</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cận tiên nghiệm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết quả</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$|E_t|$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sqrt{e}$ bằng chuỗi của $e^x$, sai số dưới $10^{-4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{e^{0.5} \cdot 0.5^{n+1}}{(n+1)!}$, cần $n = 5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.648698</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.34 \times 10^{-5}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\ln 1.2$ bằng chuỗi của $\ln(1+x)$, sai số dưới $10^{-4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{0.2^{n+1}}{n+1}$, cần $n = 4$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.182267</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$5.49 \times 10^{-5}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(\ln x)'$ tại $2$, sai phân trung tâm, $h = 0.1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\frac{h^2}{6} \cdot \frac{2}{1.9^3} \approx 4.86 \times 10^{-4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.500417</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4.17 \times 10^{-4}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Cận tiên nghiệm thường lớn hơn sai số thật. Nó dùng để chọn số bước, không phải để báo sai số.
+- $\varepsilon_a$ chỉ đo hai kết quả liên tiếp gần nhau tới đâu. Chuỗi hội tụ rất chậm thì $\varepsilon_a$ nhỏ mà sai số vẫn lớn.
+- Xem thêm [sai số làm tròn và cắt cụt](/subjects/mat2404-giai-tich-so/chuong-1-sai-so/2-sai-so-lam-tron-va-sai-so-cat-cut) và [đạo hàm số](/subjects/mat2404-giai-tich-so/chuong-6-dao-ham-va-tich-phan-xac-dinh/1-tinh-gan-dung-dao-ham).

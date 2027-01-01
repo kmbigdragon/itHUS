@@ -1,6 +1,7 @@
 ---
 title: "1. Sai số tuyệt đối và sai số tương đối"
 author: "Trần Đăng Quang Minh"
+description: "Sai số tuyệt đối, sai số tương đối thực và sai số tương đối xấp xỉ, điều kiện dừng theo số chữ số có nghĩa, kèm bài tập có bảng tính."
 ---
 
 ### ▸ SAI SỐ TUYỆT ĐỐI
@@ -35,3 +36,144 @@ $$
 Trong đó:
 - $\hat{x}_{prev}$: Giá trị xấp xỉ của bước lặp trước đó.
 - $\hat{x}_{curr}$: Giá trị xấp xỉ của bước lặp hiện tại.
+
+---
+$\\$
+
+### ▸ ĐIỀU KIỆN DỪNG
+Khi giải bài thật, ta không biết $x^*$ nên không tính được $E_t$ và $\varepsilon_t$. Thay vào đó, ta lặp tới khi
+$$
+|\varepsilon_a| < \varepsilon_s
+$$
+Muốn kết quả đúng ít nhất $n$ chữ số có nghĩa thì chọn
+$$
+\varepsilon_s = 0.5 \times 10^{2-n}\ \%
+$$
+
+---
+$\\$
+
+### ▸ BÀI TẬP
+**Bài 1.** Đo cây cầu dài $10000$ cm được $9999$ cm, đo cái đinh dài $10$ cm được $9$ cm. Phép đo nào tốt hơn?
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Vật</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x^*$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\hat{x}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$E_t$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\varepsilon_t$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cầu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9999</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.01\%$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Đinh</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-10\%$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Sai số tuyệt đối bằng nhau, nhưng sai số tương đối của phép đo cầu nhỏ hơn $1000$ lần. So sánh các đại lượng có độ lớn khác nhau thì phải dùng sai số tương đối.
+
+**Bài 2.** Số nào gần $\pi$ hơn: $3.14$, $\dfrac{22}{7}$ hay $\dfrac{355}{113}$?
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\hat{x}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$E_t$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\varepsilon_t$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3.14$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1.59 \times 10^{-3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-5.07 \times 10^{-2}\%$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{22}{7}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.26 \times 10^{-3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4.02 \times 10^{-2}\%$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{355}{113}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.67 \times 10^{-7}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$8.49 \times 10^{-6}\%$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+$\dfrac{355}{113}$ tốt nhất. Dấu trừ ở dòng đầu cho biết giá trị xấp xỉ nhỏ hơn giá trị đúng.
+
+**Bài 3.** Tính $\sqrt{2}$ bằng công thức $\hat{x}_{n+1} = \dfrac{1}{2}\left(\hat{x}_n + \dfrac{2}{\hat{x}_n}\right)$, $\hat{x}_0 = 1$, sao cho đúng ít nhất 5 chữ số có nghĩa.
+
+Áp dụng công thức: $\varepsilon_s = 0.5 \times 10^{2-5}\,\% = 0.0005\%$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\hat{x}_n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$E_t$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\varepsilon_t$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\varepsilon_a$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.00000000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-4.14 \times 10^{-1}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-29.289\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.50000000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$8.58 \times 10^{-2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$6.066\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-33.333\%$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.41666667</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.45 \times 10^{-3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.173\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$5.882\%$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.41421569</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.12 \times 10^{-6}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.50 \times 10^{-4}\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.173\%$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.41421356</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.59 \times 10^{-12}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.13 \times 10^{-10}\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.50 \times 10^{-4}\%$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Tới $n = 4$ thì $|\varepsilon_a| < 0.0005\%$ nên dừng, $\sqrt{2} \approx 1.41421356$. Ở mỗi bước $|\varepsilon_t| < |\varepsilon_a|$, nên dừng theo $\varepsilon_a$ là an toàn.

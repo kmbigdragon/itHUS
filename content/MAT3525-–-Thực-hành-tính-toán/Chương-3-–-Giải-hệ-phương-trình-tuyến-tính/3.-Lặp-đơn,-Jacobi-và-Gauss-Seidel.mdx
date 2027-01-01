@@ -1,0 +1,547 @@
+---
+title: "3. Lặp đơn, Jacobi và Gauss-Seidel"
+author: "Trần Đăng Quang Minh"
+description: "Bài tập giải hệ bằng lặp đơn, Jacobi, Gauss-Seidel: điều kiện hội tụ, bảng từng bước, sai số tiên nghiệm và hậu nghiệm, đổi hàng để hội tụ."
+---
+
+Khử Gauss tốn cỡ $n^3$ phép tính. Với hệ lớn có nhiều số 0, ta đi từ một điểm đầu rồi sửa dần nghiệm.
+
+**▸ CÔNG THỨC**
+
+Các phương pháp đều có dạng $x^{(k)} = Bx^{(k-1)} + d$.
+
+<Formula title="Ước lượng sai số">
+
+Nếu $q = \|B\| < 1$ thì dãy hội tụ với mọi $x^{(0)}$ và
+
+- **Tiên nghiệm:** $\|x^{(k)} - x^*\| \le \dfrac{q^k}{1 - q}\|x^{(1)} - x^{(0)}\|$
+- **Hậu nghiệm:** $\|x^{(k)} - x^*\| \le \dfrac{q}{1 - q}\|x^{(k)} - x^{(k-1)}\|$
+
+</Formula>
+
+<Formula title="Jacobi">
+
+Rút $x_i$ từ phương trình thứ $i$, thay toàn bộ giá trị **cũ**:
+$$
+x_i^{(k)} = \frac{1}{a_{ii}}\left(b_i - \sum_{j \ne i} a_{ij}x_j^{(k-1)}\right), \qquad q = \max_i \sum_{j \ne i}\left|\frac{a_{ij}}{a_{ii}}\right|
+$$
+
+</Formula>
+
+<Formula title="Gauss-Seidel">
+
+Giống Jacobi nhưng dùng ngay các giá trị **vừa tính**:
+$$
+x_i^{(k)} = \frac{1}{a_{ii}}\left(b_i - \sum_{j < i} a_{ij}x_j^{(k)} - \sum_{j > i} a_{ij}x_j^{(k-1)}\right)
+$$
+$$
+q = \max_i \frac{\sum_{j > i}|a_{ij}/a_{ii}|}{1 - \sum_{j < i}|a_{ij}/a_{ii}|}
+$$
+
+</Formula>
+
+**Đường chéo trội:** $|a_{ii}| > \sum\limits_{j \ne i}|a_{ij}|$ với mọi $i$ thì cả Jacobi và Gauss-Seidel hội tụ.
+
+**▸ BÀI 1. LẶP ĐƠN**
+
+Giải hệ sau với sai số dưới $10^{-3}$, $x^{(0)} = (0, 0, 0)$:
+$$
+\begin{cases} 0.9x_1 - 0.2x_2 + 0.1x_3 = 0.6 \\ -0.2x_1 + 1.1x_2 - 0.2x_3 = 1.8 \\ -0.1x_1 - 0.1x_2 + 0.8x_3 = 0.5 \end{cases}
+$$
+
+**Áp dụng công thức.** Viết $x = (I - A)x + b$:
+$$
+B = I - A = \begin{bmatrix} 0.1 & 0.2 & -0.1 \\ 0.2 & -0.1 & 0.2 \\ 0.1 & 0.1 & 0.2 \end{bmatrix}, \qquad q = \|B\| = \max(0.4,\ 0.5,\ 0.4) = 0.5
+$$
+
+**Tiên nghiệm.** $x^{(1)} = b = (0.6, 1.8, 0.5)$ nên $\|x^{(1)} - x^{(0)}\| = 1.8$:
+$$
+\frac{0.5^k}{0.5} \cdot 1.8 \le 10^{-3} \iff k \ge \log_2 3600 \approx 11.8
+$$
+Cần nhiều nhất 12 bước.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$k$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_1$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_2$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_3$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\lVert x^{(k)} - x^{(k-1)} \rVert$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tiên nghiệm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hậu nghiệm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sai số thật</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.000000</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.600000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.800000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.500000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.800000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.800000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.800000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.500000</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.970000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.840000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.840000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.370000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.900000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.370000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.160000</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.981000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.978000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.949000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.138000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.450000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.138000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.051000</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.998800</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.988200</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.985700</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.036700</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.225000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.036700</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.014300</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.998950</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.998080</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.995840</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.010140</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.112500</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.010140</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.004160</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.999927</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.999150</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.998871</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.003031</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.056250</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.003031</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.001129</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.999936</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.999845</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.999682</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$8.11 \times 10^{-4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.028125</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$8.11 \times 10^{-4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3.18 \times 10^{-4}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Cận hậu nghiệm đạt yêu cầu ở $k = 7$. Nghiệm đúng là $(1, 2, 1)$.
+
+**▸ BÀI 2. JACOBI**
+
+Giải hệ sau với sai số dưới $10^{-4}$, $x^{(0)} = (0, 0, 0)$:
+$$
+\begin{cases} 10x_1 - x_2 + 2x_3 = 6 \\ -x_1 + 11x_2 - x_3 = 22 \\ 2x_1 - x_2 + 10x_3 = -10 \end{cases}
+$$
+
+**Kiểm tra.** $10 > 1 + 2$, $11 > 1 + 1$, $10 > 2 + 1$: đường chéo trội nên hội tụ.
+$$
+\begin{cases} x_1^{(k)} = \left(6 + x_2^{(k-1)} - 2x_3^{(k-1)}\right)/10 \\ x_2^{(k)} = \left(22 + x_1^{(k-1)} + x_3^{(k-1)}\right)/11 \\ x_3^{(k)} = \left(-10 - 2x_1^{(k-1)} + x_2^{(k-1)}\right)/10 \end{cases}
+$$
+$$
+q = \max\left(\tfrac{3}{10},\ \tfrac{2}{11},\ \tfrac{3}{10}\right) = 0.3
+$$
+
+**Tiên nghiệm.** $x^{(1)} = (0.6, 2, -1)$, $\|x^{(1)} - x^{(0)}\| = 2$. Cần $\dfrac{0.3^k}{0.7} \cdot 2 \le 10^{-4}$, tức $k \ge 8.52$, nhiều nhất 9 bước.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$k$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_1$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_2$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_3$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\lVert x^{(k)} - x^{(k-1)} \rVert$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tiên nghiệm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hậu nghiệm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sai số thật</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.000000</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.600000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.000000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1.000000$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.000000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.857143</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.857143</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.400000</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.000000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.963636</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.920000$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.400000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.257143</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.171429</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.080000</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.980364</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.007273</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1.003636$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.083636</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.077143</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.035844</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.019636</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.001455</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.997884</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.995345$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.021091</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.023143</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.009039</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.004655</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.998858</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.000555</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1.000502$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.005157</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.006943</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.002210</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.001142</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.000156</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.999850</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.999716$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.001299</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.002083</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$5.57 \times 10^{-4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.84 \times 10^{-4}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.999928</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.000040</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1.000046$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3.30 \times 10^{-4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$6.25 \times 10^{-4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.42 \times 10^{-4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$7.18 \times 10^{-5}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.000013</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.999989</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.999982$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$8.50 \times 10^{-5}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.87 \times 10^{-4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3.64 \times 10^{-5}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.84 \times 10^{-5}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Dừng ở $k = 8$. Nghiệm đúng là $(1, 2, -1)$.
+
+**▸ BÀI 3. GAUSS-SEIDEL**
+
+Giải lại bài 2 bằng Gauss-Seidel.
+
+**Áp dụng công thức.**
+$$
+q = \max\left(\frac{0.1 + 0.2}{1 - 0},\ \frac{1/11}{1 - 1/11},\ \frac{0}{1 - 0.3}\right) = \max(0.3,\ 0.1,\ 0) = 0.3
+$$
+
+Bước 1, mỗi dòng dùng ngay kết quả của dòng trên:
+
+- $x_1 = \dfrac{6 + 0 - 0}{10} = 0.6$
+- $x_2 = \dfrac{22 + 0.6 + 0}{11} \approx 2.054545$
+- $x_3 = \dfrac{-10 - 2 \cdot 0.6 + 2.054545}{10} \approx -0.914545$
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$k$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_1$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_2$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_3$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\lVert x^{(k)} - x^{(k-1)} \rVert$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tiên nghiệm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hậu nghiệm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sai số thật</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.000000</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.600000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.054545</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.914545$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.054545</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.880519</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.880519</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.400000</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.988364</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.006711</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.997002$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.388364</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.264156</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.166442</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.011636</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.000071</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.000279</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.999986$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.011708</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.079247</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.005018</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.79 \times 10^{-4}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.000025</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.000004</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1.000005$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.76 \times 10^{-4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.023774</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.18 \times 10^{-4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.52 \times 10^{-5}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.000001</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.000000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1.000000$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.39 \times 10^{-5}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.007132</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.02 \times 10^{-5}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.29 \times 10^{-6}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Dừng ở $k = 5$, nhanh hơn Jacobi 3 bước. Hai phương pháp có cùng $q$ nhưng sai số thật của Gauss-Seidel giảm nhanh hơn nhiều.
+
+**▸ BÀI 4. NHÌN TRÊN HÌNH**
+
+Hệ $\begin{cases} 3x_1 + 2x_2 = 8 \\ 2x_1 + 3x_2 = 7 \end{cases}$ là hai đường thẳng cắt nhau tại $(2, 1)$.
+
+![Jacobi nhảy qua lại quanh nghiệm, Gauss-Seidel đi bậc thang vào nghiệm](/content/MAT3525/C3/jacobi-seidel.gif)
+
+Ở đây $q = \dfrac{2}{3}$. Sau mỗi bước, sai số của Jacobi nhân với $\dfrac{2}{3}$, của Gauss-Seidel nhân với $\dfrac{4}{9}$: một bước Gauss-Seidel bằng hai bước Jacobi.
+
+**▸ BÀI 5. ĐỔI CHỖ PHƯƠNG TRÌNH**
+
+Cũng hệ đó nhưng viết phương trình thứ hai lên trước. Đường chéo thành $2, 2$, không còn trội:
+
+![Cùng hai đường thẳng nhưng đổi thứ tự thì bậc thang đi ra xa](/content/MAT3525/C3/seidel-phan-ky.gif)
+
+Áp dụng: giải hệ
+$$
+\begin{cases} 2x_1 + x_2 + 8x_3 = 11 \\ 9x_1 + 2x_2 - x_3 = 10 \\ x_1 - 7x_2 + 2x_3 = -4 \end{cases}
+$$
+
+Ẩn $x_1$ có hệ số lớn nhất ở dòng 2, $x_2$ ở dòng 3, $x_3$ ở dòng 1. Xếp lại thứ tự **2, 3, 1** thì $9 > 3$, $7 > 3$, $8 > 3$: đường chéo trội. Chạy Gauss-Seidel từ $(0, 0, 0)$:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$k$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_1$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_2$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_3$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sai số, đã xếp lại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sai số, giữ thứ tự cũ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.111111</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.730159</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.005952</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.70 \times 10^{-1}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$7.49 \times 10^{1}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.060626</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.010362</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.983548</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$6.06 \times 10^{-2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$5.17 \times 10^{3}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.995869</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.994709</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.001694</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$5.29 \times 10^{-3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3.56 \times 10^{5}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.001364</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.000679</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.999574</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.36 \times 10^{-3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.46 \times 10^{7}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.999802</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.999850</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.000068</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.98 \times 10^{-4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.70 \times 10^{9}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.000041</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.000025</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.999987</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4.09 \times 10^{-5}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.17 \times 10^{11}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Giữ thứ tự cũ thì sai số tăng rất nhanh.
+
+**▸ CHƯƠNG TRÌNH**
+
+```python title="lap_he.py"
+import numpy as np
+
+def lap(A, b, eps, seidel):
+    n = len(b)
+    T = abs(A / A.diagonal()[:, None])
+    np.fill_diagonal(T, 0)
+    if seidel:
+        q = max(T[i, i + 1:].sum() / (1 - T[i, :i].sum()) for i in range(n))
+    else:
+        q = T.sum(axis=1).max()
+    assert q < 1, "đường chéo không trội"
+    x = np.zeros(n)
+    for k in range(1, 1000):
+        cu = x.copy()
+        y = x if seidel else cu                  # Seidel ghi đè ngay lên x
+        for i in range(n):
+            x[i] = (b[i] - A[i] @ y + A[i, i] * y[i]) / A[i, i]
+        if q / (1 - q) * max(abs(x - cu)) < eps:  # cận hậu nghiệm
+            return x, k, q
+
+A = np.array([[10, -1, 2], [-1, 11, -1], [2, -1, 10]], float)
+b = np.array([6, 22, -10], float)
+for eps in (1e-4, 1e-8):
+    for ten, s in (("Jacobi", False), ("Gauss-Seidel", True)):
+        x, k, q = lap(A, b, eps, s)
+        print(f"eps = {eps:.0e}  {ten:12s} q = {q:.1f}  {k:2d} bước  x = {np.round(x, 9)}")
+```
+
+```output
+eps = 1e-04  Jacobi       q = 0.3   8 bước  x = [ 1.00001323  1.99998928 -0.99998165]
+eps = 1e-04  Gauss-Seidel q = 0.3   5 bước  x = [ 1.00000129  1.99999969 -1.00000029]
+eps = 1e-08  Jacobi       q = 0.3  15 bước  x = [ 1.  2. -1.]
+eps = 1e-08  Gauss-Seidel q = 0.3   8 bước  x = [ 1.  2. -1.]
+```
+
+**▸ BÀI TỰ LÀM**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hệ, sai số dưới $10^{-4}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Jacobi: $q$, số bước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Gauss-Seidel: $q$, số bước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghiệm đúng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\begin{cases} 5x_1 + x_2 + x_3 = 7 \\ x_1 + 6x_2 - 2x_3 = 5 \\ 2x_1 - x_2 + 7x_3 = 8 \end{cases}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5, 11 bước</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.4, 8 bước</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(1,\ 1,\ 1)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\begin{cases} 4x_1 + x_2 = 5 \\ x_1 + 4x_2 + x_3 = 6 \\ x_2 + 4x_3 = 5 \end{cases}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5, 11 bước</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.3333, 6 bước</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(1,\ 1,\ 1)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Chuẩn dùng để tính $q$ và chuẩn dùng để đo sai số phải cùng loại.
+- $q \ge 1$ chưa chắc phân kỳ, chỉ là chưa kết luận được. Thử xếp lại các phương trình trước.
+- Lý thuyết: [lặp đơn cho hệ](/subjects/mat2404-giai-tich-so/chuong-3-he-phuong-trinh-tuyen-tinh/6-phuong-phap-lap-don-cho-he), [Jacobi](/subjects/mat2404-giai-tich-so/chuong-3-he-phuong-trinh-tuyen-tinh/7-phuong-phap-jacobi), [Gauss-Seidel](/subjects/mat2404-giai-tich-so/chuong-3-he-phuong-trinh-tuyen-tinh/8-phuong-phap-gauss-seidel).

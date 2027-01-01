@@ -1,0 +1,298 @@
+---
+title: "1. Khử Gauss"
+author: "Trần Đăng Quang Minh"
+description: "Bài tập giải hệ bằng khử Gauss: từng phép biến đổi hàng, thế ngược, chọn phần tử trụ, số điều kiện và ước lượng sai số từ phần dư, ảnh động."
+---
+
+Đưa hệ $Ax = b$ về dạng **tam giác trên** bằng các phép biến đổi hàng, rồi tính ngược từ ẩn cuối lên.
+
+**▸ CÔNG THỨC**
+
+<Formula title="Khử xuôi">
+
+Với $k = 1, \ldots, n - 1$ và $i = k + 1, \ldots, n$:
+$$
+m_{ik} = \frac{a_{ik}}{a_{kk}}, \qquad H_i \leftarrow H_i - m_{ik}H_k
+$$
+
+</Formula>
+
+<Formula title="Thế ngược">
+
+$$
+x_i = \frac{1}{a_{ii}}\left(b_i - \sum_{j=i+1}^{n} a_{ij}x_j\right), \qquad i = n, n - 1, \ldots, 1
+$$
+
+</Formula>
+
+<Formula title="Ước lượng sai số">
+
+Số điều kiện $\kappa(A) = \|A\| \cdot \|A^{-1}\|$.
+
+- **Tiên nghiệm:** vế phải sai $\Delta b$ thì nghiệm sai $\Delta x$ với $\dfrac{\|\Delta x\|}{\|x\|} \le \kappa(A)\dfrac{\|\Delta b\|}{\|b\|}$
+- **Hậu nghiệm:** có nghiệm gần đúng $\hat{x}$, tính phần dư $r = b - A\hat{x}$, khi đó
+$$
+\frac{1}{\kappa(A)}\frac{\|r\|}{\|b\|} \le \frac{\|\hat{x} - x\|}{\|x\|} \le \kappa(A)\frac{\|r\|}{\|b\|}
+$$
+
+</Formula>
+
+Ở đây dùng chuẩn vô cùng: $\|x\| = \max|x_i|$, $\|A\|$ là tổng trị tuyệt đối lớn nhất theo hàng. Khử Gauss cần khoảng $\dfrac{2n^3}{3}$ phép tính.
+
+**▸ BÀI 1. KHỬ GAUSS**
+
+Giải hệ
+$$
+\begin{cases} 2x_1 + x_2 - x_3 = 8 \\ -3x_1 - x_2 + 2x_3 = -11 \\ -2x_1 + x_2 + 2x_3 = -3 \end{cases}
+$$
+
+![Từng phép biến đổi hàng rồi thế ngược](/content/MAT3525/C3/khu-gauss.gif)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phép biến đổi</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ma trận $[A \mid b]$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Ban đầu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\left[\begin{array}{ccc|c} 2 & 1 & -1 & 8 \\ -3 & -1 & 2 & -11 \\ -2 & 1 & 2 & -3 \end{array}\right]$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Khử cột 1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$m_{21} = -\frac{3}{2}$, $m_{31} = -1$; $H_2 - (-\frac{3}{2})H_1$, $H_3 - (-1)H_1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\left[\begin{array}{ccc|c} 2 & 1 & -1 & 8 \\[4pt] 0 & \frac{1}{2} & \frac{1}{2} & 1 \\[4pt] 0 & 2 & 1 & 5 \end{array}\right]$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Khử cột 2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$m_{32} = 4$; $H_3 - 4H_2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\left[\begin{array}{ccc|c} 2 & 1 & -1 & 8 \\[4pt] 0 & \frac{1}{2} & \frac{1}{2} & 1 \\[4pt] 0 & 0 & -1 & 1 \end{array}\right]$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Thế ngược.**
+
+- $x_3 = \dfrac{1}{-1} = -1$
+- $x_2 = \left(1 - \dfrac{1}{2} \cdot (-1)\right) : \dfrac{1}{2} = 3$
+- $x_1 = \dfrac{8 - 1 \cdot 3 - (-1) \cdot (-1)}{2} = 2$
+
+**Kiểm tra.** $r = b - A\hat{x} = (0, 0, 0)$, nghiệm đúng hoàn toàn. Tích các phần tử trụ cho luôn định thức: $\det A = 2 \cdot \dfrac{1}{2} \cdot (-1) = -1$.
+
+**▸ BÀI 2. PHẢI ĐỔI HÀNG**
+
+Giải hệ
+$$
+\begin{cases} x_1 + 2x_2 - x_3 = 3 \\ 2x_1 + 4x_2 + x_3 = 9 \\ 4x_1 - 2x_2 + 3x_3 = 5 \end{cases}
+$$
+
+Nếu khử thẳng thì hàng 2 thành $(0, 0, 3 \mid 3)$: phần tử trụ thứ hai bằng 0, không chia được.
+
+**Chọn phần tử trụ:** ở mỗi cột, tìm phần tử có trị tuyệt đối **lớn nhất** từ đường chéo trở xuống, đổi hàng đó lên rồi mới khử.
+
+![Trước mỗi bước khử, hàng có phần tử lớn nhất được đưa lên](/content/MAT3525/C3/khu-gauss-tru.gif)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cột</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Trị tuyệt đối các ứng viên</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đổi hàng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hệ số khử</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sau khi khử</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$, $2$, $4$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$H_1 \leftrightarrow H_3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$m_{21} = \frac{1}{2}$, $m_{31} = \frac{1}{4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\left[\begin{array}{ccc|c} 4 & -2 & 3 & 5 \\[4pt] 0 & 5 & -\frac{1}{2} & \frac{13}{2} \\[4pt] 0 & \frac{5}{2} & -\frac{7}{4} & \frac{7}{4} \end{array}\right]$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$5$, $\frac{5}{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không đổi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$m_{32} = \frac{1}{2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\left[\begin{array}{ccc|c} 4 & -2 & 3 & 5 \\[4pt] 0 & 5 & -\frac{1}{2} & \frac{13}{2} \\[4pt] 0 & 0 & -\frac{3}{2} & -\frac{3}{2} \end{array}\right]$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Thế ngược: $x_3 = 1$, $x_2 = \dfrac{7}{5}$, $x_1 = \dfrac{6}{5}$.
+
+**▸ BÀI 3. VÌ SAO CẦN PHẦN TỬ TRỤ LỚN**
+
+Giải $\begin{cases} 0.0003x_1 + 3x_2 = 2.0001 \\ x_1 + x_2 = 1 \end{cases}$, mỗi phép tính giữ $t$ chữ số có nghĩa. Nghiệm đúng là $x_1 = \dfrac{1}{3}$, $x_2 = \dfrac{2}{3}$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$t$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_2$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_1$, không đổi hàng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$|\varepsilon_t|$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_2$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_1$, có đổi hàng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$|\varepsilon_t|$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.667$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$100.00\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.667$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.333$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.10\%$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.6666$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$100.00\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.6667$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.3333$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.00 \times 10^{-2}\%$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.66666$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.33333$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.00 \times 10^{-3}\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.66667$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.33333$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.00 \times 10^{-3}\%$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.666666$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.333333$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.00 \times 10^{-4}\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.666667$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.333333$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.00 \times 10^{-4}\%$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.6666666$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.3333333$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.00 \times 10^{-5}\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.6666667$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.3333333$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.00 \times 10^{-5}\%$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Không đổi hàng thì $x_1 = \dfrac{2.0001 - 3x_2}{0.0003}$. Tử số là hiệu hai số gần bằng nhau, lại chia cho số rất bé, nên một sai số nhỏ của $x_2$ bị nhân lên $\dfrac{3}{0.0003} = 10^4$ lần. Với $t = 3, 4$ thì tử số làm tròn thành $0$. Từ $t = 5$ mới đủ chỗ giữ chữ số cuối của $2.0001$.
+
+**▸ BÀI 4. HỆ ĐIỀU KIỆN XẤU**
+
+Hệ $\begin{cases} x_1 + 2x_2 = 10 \\ 1.1x_1 + 2x_2 = 10.4 \end{cases}$ có nghiệm $(4, 3)$. Có người đưa ra $\hat{x} = (8, 1)$. Kiểm tra bằng phần dư.
+
+**Áp dụng công thức.**
+$$
+A^{-1} = \frac{1}{-0.2}\begin{bmatrix} 2 & -2 \\ -1.1 & 1 \end{bmatrix} = \begin{bmatrix} -10 & 10 \\ 5.5 & -5 \end{bmatrix}
+$$
+$$
+\|A\| = 3.1, \quad \|A^{-1}\| = 20, \quad \kappa(A) = 62
+$$
+$$
+r = b - A\hat{x} = (0,\ -0.4), \qquad \frac{\|r\|}{\|b\|} = \frac{0.4}{10.4} \approx 0.0385
+$$
+
+**Hậu nghiệm.** Sai số tương đối nằm giữa $\dfrac{0.0385}{62} \approx 0.0006$ và $62 \cdot 0.0385 \approx 2.38$. Sai số thật là $\dfrac{\|(4, -2)\|}{\|(4, 3)\|} = 1$, tức sai $100\%$.
+
+Phần dư chưa tới $4\%$ mà nghiệm sai hoàn toàn, vì $\kappa(A)$ lớn. **Phần dư nhỏ chỉ bảo đảm nghiệm tốt khi $\kappa(A)$ nhỏ.**
+
+**Tiên nghiệm.** Sửa $10.4$ thành $10.5$ thì $\dfrac{\|\Delta b\|}{\|b\|} \approx 0.96\%$, nghiệm có thể đổi tới $62 \cdot 0.96\% \approx 60\%$. Giải lại được $(5, 2.5)$: nghiệm đổi $25\%$.
+
+**▸ BÀI 5. MA TRẬN HILBERT**
+
+Ma trận $h_{ij} = \dfrac{1}{i + j - 1}$ có số điều kiện tăng rất nhanh. Lấy $b = H \cdot (1, \ldots, 1)^T$ rồi giải lại xem còn đúng mấy chữ số.
+
+```python title="hilbert.py"
+import numpy as np
+
+def gauss(A, b):
+    A, b = A.astype(float).copy(), b.astype(float).copy()
+    n = len(b)
+    for k in range(n - 1):
+        p = k + np.argmax(abs(A[k:, k]))            # chọn phần tử trụ
+        A[[k, p]], b[[k, p]] = A[[p, k]], b[[p, k]]
+        for i in range(k + 1, n):
+            m = A[i, k] / A[k, k]
+            A[i, k:] -= m * A[k, k:]
+            b[i] -= m * b[k]
+    x = np.zeros(n)
+    for i in range(n - 1, -1, -1):                  # thế ngược
+        x[i] = (b[i] - A[i, i + 1:] @ x[i + 1:]) / A[i, i]
+    return x
+
+print(" n   số điều kiện   phần dư     sai số thật")
+for n in (2, 4, 6, 8, 10, 12):
+    H = np.array([[1 / (i + j + 1) for j in range(n)] for i in range(n)])
+    b = H @ np.ones(n)
+    x = gauss(H, b)
+    print(f"{n:2d}   {np.linalg.cond(H, np.inf):.2e}       {max(abs(b - H @ x)):.1e}     {max(abs(x - 1)):.1e}")
+```
+
+```output
+ n   số điều kiện   phần dư     sai số thật
+ 2   2.70e+01       0.0e+00     6.7e-16
+ 4   2.84e+04       0.0e+00     1.5e-13
+ 6   2.91e+07       2.2e-16     3.2e-10
+ 8   3.39e+10       1.1e-16     7.0e-08
+10   3.54e+13       4.4e-16     1.6e-04
+12   3.99e+16       0.0e+00     5.2e-01
+```
+
+Máy có khoảng 16 chữ số. Số điều kiện $10^{k}$ thì mất khoảng $k$ chữ số.
+
+**▸ BÀI TỰ LÀM**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hệ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phần tử trụ, có đổi hàng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghiệm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\det A$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\begin{cases} x_1 + x_2 + x_3 = 6 \\ 2x_1 - x_2 + x_3 = 3 \\ x_1 + 2x_2 - x_3 = 2 \end{cases}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2$, $\frac{5}{2}$, $\frac{7}{5}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(1,\ 2,\ 3)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$7$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\begin{cases} 2x_2 + x_3 = 7 \\ x_1 + x_2 + x_3 = 6 \\ 2x_1 + x_2 - x_3 = 1 \end{cases}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2$, $2$, $\frac{5}{4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(1,\ 2,\ 3)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$5$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Đổi hàng thì phải đổi cả vế phải. Mỗi lần đổi hàng, định thức **đổi dấu**.
+- Khử Gauss cho kết quả sau hữu hạn bước nên không có sai số cắt cụt, chỉ có sai số làm tròn.
+- Lý thuyết: [khử Gauss](/subjects/mat2404-giai-tich-so/chuong-3-he-phuong-trinh-tuyen-tinh/1-phuong-phap-khu-gauss), [khử Gauss với phần tử trụ](/subjects/mat2404-giai-tich-so/chuong-3-he-phuong-trinh-tuyen-tinh/2-khu-gauss-voi-phan-tu-tru).

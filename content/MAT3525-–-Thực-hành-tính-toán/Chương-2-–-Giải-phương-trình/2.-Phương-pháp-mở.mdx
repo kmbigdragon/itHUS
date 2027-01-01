@@ -1,0 +1,628 @@
+---
+title: "2. Phương pháp mở"
+author: "Trần Đăng Quang Minh"
+description: "Bài tập lặp đơn, Newton và cát tuyến: chọn hàm lặp, kiểm tra điều kiện hội tụ, bảng từng bước, sai số tiên nghiệm và hậu nghiệm, ảnh động."
+---
+
+**Phương pháp mở** không giữ nghiệm trong đoạn nào cả, chỉ đi từ một hoặc hai điểm đầu. Nhanh hơn phương pháp đóng nhưng **có thể không hội tụ**.
+
+**▸ CÔNG THỨC**
+
+<Formula title="Lặp đơn">
+
+Viết $f(x) = 0$ thành $x = \varphi(x)$ rồi lặp $x_n = \varphi(x_{n-1})$.
+
+Hội tụ nếu $\varphi$ biến $[a, b]$ vào chính nó và $|\varphi'(x)| \le L < 1$ trên $[a, b]$.
+
+- **Tiên nghiệm:** $|x_n - x^*| \le \dfrac{L^n}{1 - L}|x_1 - x_0|$
+- **Hậu nghiệm:** $|x_n - x^*| \le \dfrac{L}{1 - L}|x_n - x_{n-1}|$
+
+</Formula>
+
+<Formula title="Newton">
+
+$$
+x_n = x_{n-1} - \frac{f(x_{n-1})}{f'(x_{n-1})}
+$$
+Gọi $m = \min|f'|$, $M = \max|f''|$ trên $[a, b]$, và $K = \dfrac{M}{2m}$.
+
+- **Tiên nghiệm:** $|x_n - x^*| \le \dfrac{1}{K}\left(K|x_0 - x^*|\right)^{2^n}$
+- **Hậu nghiệm:** $|x_n - x^*| \le K|x_n - x_{n-1}|^2$
+
+</Formula>
+
+<Formula title="Cát tuyến">
+
+Thay $f'$ trong Newton bằng hệ số góc qua hai điểm gần nhất:
+$$
+x_{n+1} = x_n - f(x_n)\frac{x_n - x_{n-1}}{f(x_n) - f(x_{n-1})}
+$$
+- **Hậu nghiệm:** $|x_n - x^*| \le \dfrac{|f(x_n)|}{m}$
+
+</Formula>
+
+Cận $\dfrac{|f(x_n)|}{m}$ dùng được cho **mọi** phương pháp.
+
+**▸ BÀI 1. LẶP ĐƠN**
+
+Giải $e^{-x} - x = 0$ bằng lặp đơn với $x_0 = 0.5$, sai số dưới $10^{-3}$.
+
+**Kiểm tra điều kiện.** Lấy $\varphi(x) = e^{-x}$ trên $[0.5, 0.65]$. $\varphi$ giảm, $\varphi(0.5) \approx 0.6065$, $\varphi(0.65) \approx 0.5220$, nên $\varphi$ biến đoạn này vào $[0.5220, 0.6065]$, vẫn nằm trong $[0.5, 0.65]$. Trên đoạn này $|\varphi'(x)| = e^{-x} \le e^{-0.5}$ nên $L \approx 0.6065 < 1$.
+
+**Tiên nghiệm.** $x_1 = e^{-0.5} \approx 0.606531$, $|x_1 - x_0| \approx 0.106531$:
+$$
+\frac{0.6065^n}{1 - 0.6065} \cdot 0.106531 \le 10^{-3} \iff n \ge 11.2
+$$
+Cần nhiều nhất 12 bước.
+
+![Đường gấp khúc xoắn vào giao điểm của y = x và y = e mũ trừ x](/content/MAT3525/C2/lap-don.gif)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$|x_n - x_{n-1}|$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tiên nghiệm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hậu nghiệm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$|E_t|$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.500000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.067143</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.606531</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.106531</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.164216</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.164216</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.039387</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.545239</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.061291</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.099602</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.094480</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.021904</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.579703</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.034464</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.060412</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.053126</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.012560</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.560065</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.019638</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.036642</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.030273</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.007079</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.571172</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.011108</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.022224</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.017122</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.004029</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.564863</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.006309</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.013480</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.009726</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.002280</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.568438</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.003575</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.008176</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.005511</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.001295</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.566409</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.002029</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.004959</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.003127</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.000734</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.567560</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.001150</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.003008</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.001773</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.000416</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.566907</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.000652</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.001824</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.001006</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.000236</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">11</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.567277</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.000370</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.001106</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.000570</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.000134</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">12</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.567067</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.000210</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.000671</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.000323</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.000076</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Theo cận hậu nghiệm thì dừng được ở $n = 11$, sớm hơn số bước tính trước. $x \approx 0.567277$.
+
+**▸ BÀI 2. CHỌN HÀM LẶP**
+
+Phương trình $x^3 + 4x^2 - 10 = 0$ có nghiệm $x^* \approx 1.365230$ trong $(1, 2)$. Viết thành $x = \varphi(x)$ theo bốn cách, cách nào dùng được? Lấy $x_0 = 1.5$.
+
+**Áp dụng công thức.** Tính $|\varphi'(x^*)|$. Bé hơn 1 thì hội tụ, càng bé càng nhanh.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hàm lặp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$|\varphi'(x^*)|$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết luận</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số bước để sai số dưới $10^{-6}$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\varphi_1 = x - x^3 - 4x^2 + 10$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">15.513</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không hội tụ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\varphi_2 = \sqrt{\dfrac{10}{x} - 4x}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3.43</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không hội tụ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\varphi_3 = \dfrac{1}{2}\sqrt{10 - x^3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.512</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hội tụ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">18</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\varphi_4 = \sqrt{\dfrac{10}{4 + x}}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.127</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hội tụ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Chạy thử vài bước:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\varphi_1$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\varphi_2$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\varphi_3$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\varphi_4$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.875000$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.816497</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.286954</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.348400</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6.732422</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.996909</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.402541</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.367376</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-469.720012$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không tính được</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.345458</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.364957</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.03 \times 10^{8}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.375170</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.365265</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.360094</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.365226</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Với $\varphi_2$, sau $x_2 = 2.996909$ thì số trong căn bị âm.
+
+Ví dụ khác: phương trình ở bài 1 mà viết thành $x = -\ln x$ thì $|\varphi'(x^*)| = \dfrac{1}{x^*} \approx 1.76 > 1$, dãy đi ra xa dù $x_0$ đã rất gần nghiệm:
+
+![Đường gấp khúc xoắn ra ngoài khi hệ số góc lớn hơn 1](/content/MAT3525/C2/lap-don-phan-ky.gif)
+
+**▸ BÀI 3. NEWTON**
+
+Giải $e^{-x} - x = 0$ bằng Newton với $x_0 = 0$, sai số dưới $10^{-6}$.
+
+**Áp dụng công thức.** $f'(x) = -e^{-x} - 1$, $f''(x) = e^{-x}$. Trên $[0, 1]$: $m = 1 + e^{-1} \approx 1.3679$, $M = 1$, $K = \dfrac{1}{2 \cdot 1.3679} \approx 0.3655$.
+$$
+x_n = x_{n-1} + \frac{e^{-x_{n-1}} - x_{n-1}}{e^{-x_{n-1}} + 1}
+$$
+
+**Tiên nghiệm.** Chưa biết $x^*$ nhưng $|x_0 - x^*| < 1$, nên $|x_n - x^*| \le K^{2^n - 1}$. Với $n = 4$: $K^{15} \approx 2.78 \times 10^{-7}$, đủ.
+
+![Tiếp tuyến tại mỗi điểm cắt trục Ox cho điểm tiếp theo](/content/MAT3525/C2/newton.gif)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$f(x_n)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$f'(x_n)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$|x_n - x_{n-1}|$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tiên nghiệm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hậu nghiệm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$|E_t|$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.567143</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5000000000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.106531</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1.606531$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$5.00 \times 10^{-1}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3.66 \times 10^{-1}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$9.14 \times 10^{-2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$6.71 \times 10^{-2}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5663110032</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.001305</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1.567616$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$6.63 \times 10^{-2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4.88 \times 10^{-2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.61 \times 10^{-3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$8.32 \times 10^{-4}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5671431650</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.96 \times 10^{-7}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1.567143$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$8.32 \times 10^{-4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$8.72 \times 10^{-4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.53 \times 10^{-7}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.25 \times 10^{-7}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5671432904</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4.44 \times 10^{-15}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1.567143$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.25 \times 10^{-7}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.78 \times 10^{-7}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$5.75 \times 10^{-15}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.78 \times 10^{-15}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Cận hậu nghiệm ở $n = 3$ đã dưới $10^{-6}$ nên dừng. Số chữ số đúng **tăng gấp đôi** sau mỗi bước.
+
+**▸ BÀI 4. CÁT TUYẾN**
+
+Giải bài trên bằng cát tuyến với $x_0 = 0$, $x_1 = 1$.
+$$
+x_2 = 1 - (-0.632121) \cdot \frac{1 - 0}{-0.632121 - 1} \approx 0.6127
+$$
+
+![Cát tuyến qua hai điểm mới nhất, không cần đạo hàm](/content/MAT3525/C2/cat-tuyen.gif)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$f(x_n)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\lvert f(x_n) \rvert / m$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$|E_t|$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.567143</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.632121$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.462117</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.432857</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.6126998368</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.070814$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$5.18 \times 10^{-2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4.56 \times 10^{-2}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5638383892</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.005182</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3.79 \times 10^{-3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3.30 \times 10^{-3}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5671703584</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-4.24 \times 10^{-5}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3.10 \times 10^{-5}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.71 \times 10^{-5}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5671433066</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-2.54 \times 10^{-8}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.86 \times 10^{-8}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.62 \times 10^{-8}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5671432904</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.24 \times 10^{-13}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$9.08 \times 10^{-14}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$7.93 \times 10^{-14}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Chậm hơn Newton một chút, nhưng mỗi bước chỉ tính **một** giá trị $f$ mới và không cần $f'$.
+
+**▸ BÀI 5. NEWTON KHÔNG HỘI TỤ**
+
+Áp dụng Newton cho $x^3 - 2x + 2 = 0$ với $x_0 = 0$.
+
+![Dãy Newton nhảy qua lại giữa 0 và 1](/content/MAT3525/C2/newton-vong.gif)
+
+$x_1 = 0 - \dfrac{2}{-2} = 1$, $x_2 = 1 - \dfrac{1}{1} = 0$, rồi lặp lại mãi. Phương trình có nghiệm $x^* \approx -1.769292$. Chọn $x_0 = -2$ thì:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$f(x_n)$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-2.000000$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1.80000000$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.232000$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1.76994819$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.004850$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1.76929266$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-2.28 \times 10^{-6}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1.76929235$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-5.05 \times 10^{-13}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Cách chọn điểm đầu an toàn: lấy $x_0 \in [a, b]$ mà $f(x_0)$ **cùng dấu** với $f''(x_0)$, và $f'$, $f''$ không đổi dấu trên $[a, b]$.
+
+**▸ SO SÁNH CÁC PHƯƠNG PHÁP**
+
+Cùng giải $e^{-x} - x = 0$ tới khi sai số thật dưới $10^{-8}$:
+
+```python title="so_sanh.py"
+import math
+
+f = lambda x: math.exp(-x) - x
+df = lambda x: -math.exp(-x) - 1
+nghiem = 0.5671432904097838
+
+def chay(ten, buoc, x):
+    n = 0
+    while abs(x[-1] - nghiem) >= 1e-8:
+        x = buoc(x)
+        n += 1
+    print(f"{ten:10s} {n:3d} bước   x = {x[-1]:.10f}")
+
+def chia_doi(x):
+    a, b = x[0], x[1]
+    c = (a + b) / 2
+    return (a, c, c) if f(a) * f(c) < 0 else (c, b, c)
+
+def day_cung(x):
+    a, b = x[0], x[1]
+    c = (a * f(b) - b * f(a)) / (f(b) - f(a))
+    return (a, c, c) if f(a) * f(c) < 0 else (c, b, c)
+
+chay("Chia đôi", chia_doi, (0, 1, 1))
+chay("Dây cung", day_cung, (0, 1, 1))
+chay("Lặp đơn", lambda x: [math.exp(-x[-1])], [0.5])
+chay("Cát tuyến", lambda x: [x[1], x[1] - f(x[1]) * (x[1] - x[0]) / (f(x[1]) - f(x[0]))], [0.0, 1.0])
+chay("Newton", lambda x: [x[-1] - f(x[-1]) / df(x[-1])], [0.0])
+```
+
+```output
+Chia đôi    25 bước   x = 0.5671432912
+Dây cung     8 bước   x = 0.5671432999
+Lặp đơn     28 bước   x = 0.5671432817
+Cát tuyến    5 bước   x = 0.5671432904
+Newton       4 bước   x = 0.5671432904
+```
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phương pháp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cần có</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chắc chắn hội tụ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tốc độ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Chia đôi</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$f$ đổi dấu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">sai số giảm 2 lần mỗi bước</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Dây cung</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$f$ đổi dấu</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">có</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bậc 1, tùy độ cong</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Lặp đơn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\lvert \varphi' \rvert \le L < 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">khi đủ điều kiện</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bậc 1, sai số nhân với khoảng $L$ mỗi bước</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Cát tuyến</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">hai điểm gần nghiệm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bậc $1.618$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Newton</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$f'$ và điểm đầu tốt</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">không</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bậc 2</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BÀI TỰ LÀM**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bài</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_1$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_2$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_3$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghiệm đúng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x = \cos x$, Newton, $x_0 = 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.7503639</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.7391129</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.7390851</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.739085133</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^2 - 5 = 0$, Newton, $x_0 = 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.2500000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.2361111</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.2360680</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.236067977</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x \ln x = 1$, Newton, $x_0 = 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.7718483</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.7632362</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.7632228</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.763222834</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Lặp đơn: luôn tính $|\varphi'|$ trước. Dãy chạy vài bước thấy gần nhau chưa chắc đã hội tụ.
+- Newton: $f'(x_n) \approx 0$ thì điểm tiếp theo văng rất xa.
+- Nghiệm kép làm Newton chậm lại, sai số chỉ giảm khoảng 2 lần mỗi bước.
+- Lý thuyết: [lặp đơn](/subjects/mat2404-giai-tich-so/chuong-2-phuong-trinh-phi-tuyen/4-phuong-phap-lap-don), [Newton](/subjects/mat2404-giai-tich-so/chuong-2-phuong-trinh-phi-tuyen/5-phuong-phap-newton).

@@ -1,0 +1,390 @@
+---
+title: "2. Phân tích LU, PLU và Cholesky"
+author: "Trần Đăng Quang Minh"
+description: "Bài tập phân tích LU, PLU có đổi hàng và Cholesky: tính từng phần tử, giải hai hệ tam giác, kiểm tra xác định dương, đánh giá sai số, ảnh động."
+---
+
+Tách $A$ thành tích hai ma trận tam giác. Khi vế phải $b$ thay đổi thì chỉ cần giải lại hai hệ tam giác, không phải khử lại.
+
+**▸ CÔNG THỨC**
+
+<Formula title="A = LU (L có đường chéo bằng 1)">
+
+$$
+u_{ij} = a_{ij} - \sum_{k=1}^{i-1} l_{ik}u_{kj} \quad (i \le j), \qquad l_{ij} = \frac{1}{u_{jj}}\left(a_{ij} - \sum_{k=1}^{j-1} l_{ik}u_{kj}\right) \quad (i > j)
+$$
+Giải $Ax = b$: thế xuôi $Ly = b$, rồi thế ngược $Ux = y$.
+
+</Formula>
+
+<Formula title="PA = LU">
+
+Có chọn phần tử trụ. $P$ ghi lại các lần đổi hàng. Giải $Ly = Pb$, rồi $Ux = y$.
+
+</Formula>
+
+<Formula title="Cholesky">
+
+$A$ đối xứng, xác định dương thì $A = LL^T$ với
+$$
+l_{jj} = \sqrt{a_{jj} - \sum_{k=1}^{j-1} l_{jk}^2}, \qquad l_{ij} = \frac{1}{l_{jj}}\left(a_{ij} - \sum_{k=1}^{j-1} l_{ik}l_{jk}\right) \quad (i > j)
+$$
+Giải $Ly = b$, rồi $L^Tx = y$.
+
+</Formula>
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khi nào dùng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phân tích</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mỗi vế phải</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">LU</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phần tử trụ khác 0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\approx 2n^3/3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\approx 2n^2$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">PLU</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$A$ khả nghịch bất kỳ</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\approx 2n^3/3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\approx 2n^2$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cholesky</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đối xứng, xác định dương</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\approx n^3/3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\approx 2n^2$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BÀI 1. PHÂN TÍCH LU**
+
+Cho $A = \begin{bmatrix} 2 & 1 & 1 \\ 4 & 3 & 3 \\ 8 & 7 & 9 \end{bmatrix}$. Phân tích $A = LU$ rồi giải $Ax = (4, 10, 24)^T$.
+
+![Hệ số khử được ghi vào L, phần còn lại là U](/content/MAT3525/C3/lu.gif)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phần tử</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Áp dụng công thức</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hàng 1 của $U$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{11}, u_{12}, u_{13}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2,\ 1,\ 1$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Cột 1 của $L$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$l_{21}, l_{31}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4/2 = 2,\ 8/2 = 4$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hàng 2 của $U$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{22}, u_{23}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3 - 2 \cdot 1 = 1,\ 3 - 2 \cdot 1 = 1$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Cột 2 của $L$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$l_{32}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(7 - 4 \cdot 1)/1 = 3$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Hàng 3 của $U$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$u_{33}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$9 - (4 \cdot 1 + 3 \cdot 1) = 2$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+$$
+L = \begin{bmatrix} 1 & 0 & 0 \\ 2 & 1 & 0 \\ 4 & 3 & 1 \end{bmatrix}, \qquad U = \begin{bmatrix} 2 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 2 \end{bmatrix}
+$$
+
+- **Thế xuôi** $Ly = b$: $y_1 = 4$, $y_2 = 10 - 2 \cdot 4 = 2$, $y_3 = 24 - 4 \cdot 4 - 3 \cdot 2 = 2$.
+- **Thế ngược** $Ux = y$: $x_3 = \dfrac{2}{2} = 1$, $x_2 = 2 - 1 = 1$, $x_1 = \dfrac{4 - 1 - 1}{2} = 1$.
+
+**▸ BÀI 2. ĐỔI VẾ PHẢI**
+
+Vẫn ma trận trên, giải $Ax = (5, 13, 31)^T$. Dùng lại $L$, $U$:
+
+- $y = (5,\ 13 - 10,\ 31 - 20 - 9) = (5, 3, 2)$.
+- $x_3 = 1$, $x_2 = 3 - 1 = 2$, $x_1 = \dfrac{5 - 2 - 1}{2} = 1$.
+
+Định thức: $\det A = 2 \cdot 1 \cdot 2 = 4$.
+
+**▸ BÀI 3. PHÂN TÍCH PLU**
+
+Cho $A = \begin{bmatrix} 0 & 2 & 1 \\ 2 & 1 & 3 \\ 4 & 4 & 2 \end{bmatrix}$, $b = (3, 6, 10)^T$. Vì $a_{11} = 0$ nên không có $A = LU$, phải đổi hàng.
+
+![Đổi hàng trong U, trong P và trong phần đã có của L](/content/MAT3525/C3/plu.gif)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Việc làm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Thứ tự hàng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cột 1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">lớn nhất là 4: $H_1 \leftrightarrow H_3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3, 2, 1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$l_{21} = 2/4 = \frac{1}{2}$, $l_{31} = 0/4 = 0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3, 2, 1</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cột 2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">còn $-1$ và $2$, lớn nhất là 2: $H_2 \leftrightarrow H_3$, đổi luôn $\frac{1}{2}$ và $0$ trong $L$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3, 1, 2</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$l_{32} = -1/2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3, 1, 2</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+$$
+P = \begin{bmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{bmatrix}, \quad L = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ \frac{1}{2} & -\frac{1}{2} & 1 \end{bmatrix}, \quad U = \begin{bmatrix} 4 & 4 & 2 \\ 0 & 2 & 1 \\ 0 & 0 & \frac{5}{2} \end{bmatrix}
+$$
+
+- $Pb = (10, 3, 6)$, lấy $b$ theo thứ tự hàng 3, 1, 2.
+- $y_1 = 10$, $y_2 = 3$, $y_3 = 6 - \dfrac{1}{2} \cdot 10 + \dfrac{1}{2} \cdot 3 = \dfrac{5}{2}$.
+- $x_3 = 1$, $x_2 = \dfrac{3 - 1}{2} = 1$, $x_1 = \dfrac{10 - 4 - 2}{4} = 1$.
+
+Hai lần đổi hàng nên $\det A = (-1)^2 \cdot 4 \cdot 2 \cdot \dfrac{5}{2} = 20$.
+
+**▸ BÀI 4. CHOLESKY**
+
+Cho $A = \begin{bmatrix} 4 & 2 & -2 \\ 2 & 10 & 2 \\ -2 & 2 & 6 \end{bmatrix}$, $b = (4, 14, 6)^T$.
+
+![Tính L từng cột: ô đường chéo lấy căn, ô dưới chia cho ô đường chéo](/content/MAT3525/C3/cholesky.gif)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phần tử</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Áp dụng công thức</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết quả</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$l_{11}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sqrt{4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$l_{21}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2 / 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$l_{31}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-2 / 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$l_{22}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sqrt{10 - 1^2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$l_{32}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(2 - (-1) \cdot 1) / 3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$l_{33}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sqrt{6 - (-1)^2 - 1^2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+- $Ly = b$: $y_1 = \dfrac{4}{2} = 2$, $y_2 = \dfrac{14 - 2}{3} = 4$, $y_3 = \dfrac{6 + 2 - 4}{2} = 2$.
+- $L^Tx = y$: $x_3 = \dfrac{2}{2} = 1$, $x_2 = \dfrac{4 - 1}{3} = 1$, $x_1 = \dfrac{2 - 1 + 1}{2} = 1$.
+
+**▸ BÀI 5. KIỂM TRA XÁC ĐỊNH DƯƠNG**
+
+Ma trận đối xứng $A = \begin{bmatrix} 1 & 2 & 0 \\ 2 & 3 & 1 \\ 0 & 1 & 4 \end{bmatrix}$ có xác định dương không?
+
+Chạy Cholesky: $l_{11} = 1$, $l_{21} = 2$, rồi $l_{22} = \sqrt{3 - 2^2} = \sqrt{-1}$. Số trong căn âm nên $A$ **không** xác định dương. Chạy được tới cuối thì xác định dương.
+
+**▸ BÀI 6. ĐÁNH GIÁ SAI SỐ**
+
+Giải hệ sau, mỗi phép tính giữ 4 chữ số có nghĩa, rồi đánh giá sai số:
+$$
+\begin{cases} 3x_1 - 0.1x_2 - 0.2x_3 = 7.85 \\ 0.1x_1 + 7x_2 - 0.3x_3 = -19.3 \\ 0.3x_1 - 0.2x_2 + 10x_3 = 71.4 \end{cases}
+$$
+
+$$
+L = \left[\begin{array}{ccc} 1 & 0 & 0 \\ 0.03333 & 1 & 0 \\ 0.1 & -0.02713 & 1 \end{array}\right], \qquad U = \left[\begin{array}{ccc} 3 & -0.1 & -0.2 \\ 0 & 7.003 & -0.2933 \\ 0 & 0 & 10.01 \end{array}\right]
+$$
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đại lượng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Giá trị</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$y$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(7.85,\ -19.56,\ 70.09)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\hat{x}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(3,\ -2.5,\ 7.002)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$r = b - A\hat{x}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(0.0004,\ 0.0006,\ -0.02)$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\kappa(A)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3.61</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Cận hậu nghiệm $\kappa(A) \lVert r \rVert / \lVert b \rVert$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.01 \times 10^{-3}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Sai số tương đối thật, với $x = (3, -2.5, 7)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.86 \times 10^{-4}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+$\kappa(A)$ nhỏ nên phần dư nhỏ bảo đảm nghiệm tốt.
+
+**▸ CHƯƠNG TRÌNH**
+
+```python title="phan_tich.py"
+import numpy as np
+
+def plu(A):
+    U = A.astype(float).copy()
+    n = len(U)
+    L, P = np.eye(n), np.eye(n)
+    for k in range(n - 1):
+        p = k + np.argmax(abs(U[k:, k]))
+        U[[k, p]], P[[k, p]] = U[[p, k]], P[[p, k]]
+        L[[k, p], :k] = L[[p, k], :k]
+        for i in range(k + 1, n):
+            L[i, k] = U[i, k] / U[k, k]
+            U[i] -= L[i, k] * U[k]
+    return P, L, U
+
+def cholesky(A):
+    n = len(A)
+    L = np.zeros((n, n))
+    for j in range(n):
+        d = A[j, j] - L[j, :j] @ L[j, :j]
+        if d <= 0:
+            raise ValueError("không xác định dương")
+        L[j, j] = d ** 0.5
+        for i in range(j + 1, n):
+            L[i, j] = (A[i, j] - L[i, :j] @ L[j, :j]) / L[j, j]
+    return L
+
+def giai(L, U, b):
+    n = len(b)
+    y, x = np.zeros(n), np.zeros(n)
+    for i in range(n):
+        y[i] = (b[i] - L[i, :i] @ y[:i]) / L[i, i]
+    for i in range(n - 1, -1, -1):
+        x[i] = (y[i] - U[i, i + 1:] @ x[i + 1:]) / U[i, i]
+    return x
+
+A = np.array([[0, 2, 1], [2, 1, 3], [4, 4, 2]])
+P, L, U = plu(A)
+print("L =", L, "U =", U, sep="\n")
+print("PA = LU:", np.allclose(P @ A, L @ U))
+print("x =", giai(L, U, P @ np.array([3, 6, 10])))
+
+B = np.array([[4, 2, -2], [2, 10, 2], [-2, 2, 6]])
+L = cholesky(B)
+print("Cholesky, L =", L, sep="\n")
+print("x =", giai(L, L.T, np.array([4, 14, 6])))
+```
+
+```output
+L =
+[[ 1.   0.   0. ]
+ [ 0.   1.   0. ]
+ [ 0.5 -0.5  1. ]]
+U =
+[[4.  4.  2. ]
+ [0.  2.  1. ]
+ [0.  0.  2.5]]
+PA = LU: True
+x = [1. 1. 1.]
+Cholesky, L =
+[[ 2.  0.  0.]
+ [ 1.  3.  0.]
+ [-1.  1.  2.]]
+x = [1. 1. 1.]
+```
+
+**▸ BÀI TỰ LÀM**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ma trận</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết quả</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\begin{bmatrix} 3 & 1 \\ 6 & 5 \end{bmatrix} = LU$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$L = \begin{bmatrix} 1 & 0 \\ 2 & 1 \end{bmatrix}$, $U = \begin{bmatrix} 3 & 1 \\ 0 & 3 \end{bmatrix}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$, $PA = LU$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$P = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$, $L = \begin{bmatrix} 1 & 0 \\ \frac{1}{3} & 1 \end{bmatrix}$, $U = \begin{bmatrix} 3 & 4 \\ 0 & \frac{2}{3} \end{bmatrix}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\left[\begin{array}{ccc} 1 & 2 & 3 \\ 2 & 5 & 8 \\ 3 & 8 & 14 \end{array}\right] = LL^T$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$L = \left[\begin{array}{ccc} 1 & 0 & 0 \\ 2 & 1 & 0 \\ 3 & 2 & 1 \end{array}\right]$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Trong PLU, khi đổi hàng của $U$ phải đổi cả phần **đã tính** của $L$, không đổi đường chéo.
+- Nhớ nhân $P$ vào $b$ trước khi thế xuôi.
+- Cholesky không cần chọn phần tử trụ.
+- Lý thuyết: [phân tích LU](/subjects/mat2404-giai-tich-so/chuong-3-he-phuong-trinh-tuyen-tinh/3-phan-tich-lu), [phân tích Cholesky](/subjects/mat2404-giai-tich-so/chuong-3-he-phuong-trinh-tuyen-tinh/4-phan-tich-cholesky). Bên đó viết $A = S^TS$ với $S = L^T$.

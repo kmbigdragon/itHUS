@@ -1,0 +1,524 @@
+---
+title: "2. Tối ưu hàm nhiều biến"
+author: "Trần Đăng Quang Minh"
+description: "Bài tập tối ưu hàm nhiều biến: điểm dừng và Hesse, giảm gradient, dốc nhất, Newton, bảng từng bước, sai số tiên nghiệm và hậu nghiệm."
+---
+
+Tìm $x^* \in \mathbb{R}^n$ làm $f(x)$ nhỏ nhất. Các phương pháp đều đi từng bước từ $x_0$ theo một hướng làm $f$ giảm.
+
+**▸ CÔNG THỨC**
+
+Gradient $\nabla f$ là vector các đạo hàm riêng, Hesse $H$ là ma trận các đạo hàm riêng cấp hai.
+
+<Formula title="Điều kiện cực trị">
+
+$\nabla f(x^*) = 0$. Xét $H$ tại $x^*$:
+- $H$ xác định dương: cực tiểu.
+- $H$ xác định âm: cực đại.
+- $H$ có cả giá trị riêng dương và âm: điểm yên ngựa.
+
+Hai biến: $\det H > 0$ và $f_{xx} > 0$ thì cực tiểu, $\det H < 0$ thì yên ngựa.
+
+</Formula>
+
+<Formula title="Các phương pháp">
+
+- **Giảm gradient:** $x_{k+1} = x_k - \alpha\nabla f(x_k)$, $\alpha$ cố định.
+- **Dốc nhất:** chọn $\alpha_k$ làm $f$ nhỏ nhất trên hướng đi. Với hàm bậc hai và $g = \nabla f(x_k)$:
+$$
+\alpha_k = \frac{g^Tg}{g^THg}
+$$
+- **Newton:** $x_{k+1} = x_k - H^{-1}\nabla f(x_k)$.
+
+</Formula>
+
+<Formula title="Ước lượng sai số">
+
+Gọi $m$, $L$ là giá trị riêng nhỏ nhất và lớn nhất của $H$, $\kappa = \dfrac{L}{m}$.
+
+- **Tiên nghiệm**, giảm gradient với $\alpha = \dfrac{2}{m + L}$:
+$$
+\|x_k - x^*\| \le \left(\frac{\kappa - 1}{\kappa + 1}\right)^k\|x_0 - x^*\|
+$$
+- **Hậu nghiệm**, mọi phương pháp: $\|x_k - x^*\| \le \dfrac{\|\nabla f(x_k)\|}{m}$
+
+</Formula>
+
+Ở đây $\|\cdot\|$ là độ dài vector thông thường. Giảm gradient hội tụ khi $0 < \alpha < \dfrac{2}{L}$.
+
+**▸ BÀI 1. TÌM VÀ PHÂN LOẠI ĐIỂM DỪNG**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$f(x, y)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\nabla f = 0$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$H$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết luận</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^2 + xy + 2y^2 - 4x - 9y$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\begin{cases} 2x + y = 4 \\ x + 4y = 9 \end{cases}$ nên $(1, 2)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\begin{bmatrix} 2 & 1 \\ 1 & 4 \end{bmatrix}$, $\det = 7$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cực tiểu, $f = -11$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^2 - y^2 + 2x$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(-1, 0)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\begin{bmatrix} 2 & 0 \\ 0 & -2 \end{bmatrix}$, $\det = -4$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">yên ngựa</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^4 + 2y^2 - 4xy$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$y = x$, $x^3 = x$ nên $(0,0), (1,1), (-1,-1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\begin{bmatrix} 12x^2 & -4 \\ -4 & 4 \end{bmatrix}$, $\det = 48x^2 - 16$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(0,0)$ yên ngựa, hai điểm kia cực tiểu, $f = -1$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ BÀI 2. GIẢM GRADIENT**
+
+Tìm cực tiểu của $f = x^2 + xy + 2y^2 - 4x - 9y$ từ $(4, 4)$.
+
+**Áp dụng công thức.** $\nabla f = (2x + y - 4,\ x + 4y - 9)$. Giá trị riêng của $H$ là $3 \pm \sqrt{2}$: $m \approx 1.5858$, $L \approx 4.4142$.
+$$
+\alpha = \frac{2}{m + L} = \frac{2}{6} = \frac{1}{3}, \qquad \frac{\kappa - 1}{\kappa + 1} = \frac{L - m}{L + m} = \frac{\sqrt{2}}{3} \approx 0.4714
+$$
+
+Bước 1: $\nabla f(4, 4) = (8, 11)$, $(x, y) = \left(4 - \dfrac{8}{3},\ 4 - \dfrac{11}{3}\right) = \left(\dfrac{4}{3}, \dfrac{1}{3}\right)$.
+
+![Ba độ dài bước: quá nhỏ thì chậm, vừa thì nhanh, quá lớn thì nhảy ra xa](/content/MAT3525/C5/giam-gradient.gif)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$k$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$y$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$f$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\lVert \nabla f \rVert$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tiên nghiệm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hậu nghiệm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sai số thật</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4.00000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4.00000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">12.00000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">13.60147</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3.60555</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8.57711</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3.60555</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.33333</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.33333</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-5.88889$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6.41179</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.69967</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4.04329</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.69967</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.66667</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.44444</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-9.86420$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3.02255</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.80123</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.90603</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.80123</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.07407</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.62963</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-10.74760$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.42484</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.37771</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.89851</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.37771</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.14815</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.09877</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-10.94391$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.67168</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.17805</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.42356</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.17805</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.01646</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.91770</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-10.98754$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.31663</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.08393</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.19967</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.08393</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.03292</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.02195</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-10.99723$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.14926</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.03957</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.09412</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.03957</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.00366</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.98171</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-10.99938$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.07036</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.01865</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.04437</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.01865</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Tiên nghiệm.** $\|x_0 - x^*\| = \sqrt{3^2 + 2^2} \approx 3.606$. Muốn sai số dưới $10^{-3}$: $k \ge \dfrac{\ln 3606}{-\ln 0.4714} \approx 10.9$, cần 11 bước.
+
+**▸ BÀI 3. DỐC NHẤT**
+
+Tìm cực tiểu của $f = \dfrac{1}{2}(x^2 + 9y^2)$ từ $(9, 1)$.
+
+**Áp dụng công thức.** $H = \begin{bmatrix} 1 & 0 \\ 0 & 9 \end{bmatrix}$, $g = (x, 9y)$. Bước đầu $g = (9, 9)$:
+$$
+\alpha_0 = \frac{9^2 + 9^2}{1 \cdot 9^2 + 9 \cdot 9^2} = \frac{162}{810} = 0.2, \qquad (x, y) = (9 - 1.8,\ 1 - 1.8) = (7.2, -0.8)
+$$
+
+![Dốc nhất đi gấp khúc trong thung lũng hẹp, Newton tới đáy sau một bước](/content/MAT3525/C5/doc-nhat-newton.gif)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$k$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$y$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$g$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\alpha_k$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$f$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9.00000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.00000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(9,\ 9)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">45.00000</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7.20000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.80000$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(7.2,\ -7.2)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">28.80000</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5.76000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.64000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(5.76,\ 5.76)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">18.43200</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4.60800</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.51200$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(4.608,\ -4.608)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">11.79648</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3.68640</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.40960</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(3.6864,\ 3.6864)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7.54975</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.94912</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.32768$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(2.9491,\ -2.9491)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4.83184</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.35930</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.26214</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(2.3593,\ 2.3593)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3.09238</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.88744</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.20972$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(1.8874,\ -1.8874)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.97912</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Hai hướng đi liên tiếp luôn **vuông góc** nên đường đi gấp khúc. Mỗi bước $f$ giảm còn $0.64$ lần, đúng bằng $\left(\dfrac{\kappa - 1}{\kappa + 1}\right)^2 = \left(\dfrac{8}{10}\right)^2$. $\kappa$ càng lớn thì thung lũng càng hẹp và càng chậm.
+
+**▸ BÀI 4. NEWTON**
+
+**a)** Hàm ở bài 3: $H^{-1}g = (9,\ 1)$ nên $x_1 = (9, 1) - (9, 1) = (0, 0)$. Hàm bậc hai thì Newton chỉ cần **một bước**.
+
+**b)** $f = x^4 + 2y^2 - 4xy$ từ $(2, 2)$.
+$$
+\nabla f = (4x^3 - 4y,\ 4y - 4x), \qquad H = \begin{bmatrix} 12x^2 & -4 \\ -4 & 4 \end{bmatrix}
+$$
+Tại $(2, 2)$: $\nabla f = (24, 0)$, $H = \begin{bmatrix} 48 & -4 \\ -4 & 4 \end{bmatrix}$. Giải $Hd = \nabla f$ được $d = \left(\dfrac{6}{11}, \dfrac{6}{11}\right)$, $x_1 = (2, 2) - d \approx (1.45455, 1.45455)$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$k$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$y$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$f$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\lVert \nabla f \rVert$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.000000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.000000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8.000000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">24.00000</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.454545</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.454545</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.244792</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6.49136</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.151047</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.151047</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.894434$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.49594</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.025326</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.025326</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.997369$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.21037</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.000908</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.000908</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.999997$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.00728</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.000001</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.000001</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1.000000$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$9.88 \times 10^{-6}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Dãy tiến tới cực tiểu $(1, 1)$. Số chữ số đúng tăng gấp đôi sau mỗi bước.
+
+**c)** Cùng hàm đó nhưng từ $(0.2, 0.3)$:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$k$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$y$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$f$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\lVert \nabla f \rVert$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.200000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.300000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.058400$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.23459</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.018182$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.018182$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-6.61 \times 10^{-4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.07270</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.000012</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.000012</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-2.90 \times 10^{-10}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4.81 \times 10^{-5}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.000000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.000000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-2.43 \times 10^{-29}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.39 \times 10^{-14}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Dãy đi vào điểm yên ngựa $(0, 0)$, $f$ còn tăng từ $-0.0584$ lên $0$. Ở đây $\det H = 48x^2 - 16 < 0$ nên $H$ không xác định dương, hướng Newton không chắc là hướng giảm. Cách xử lý: khi $H$ không xác định dương thì bước đó dùng giảm gradient.
+
+**▸ SO SÁNH**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phương pháp</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mỗi bước cần</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tốc độ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Lưu ý</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Giảm gradient</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\nabla f$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bậc 1, phụ thuộc $\kappa$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">phải chọn $\alpha < 2/L$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Dốc nhất</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\nabla f$ và tìm $\alpha_k$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bậc 1, phụ thuộc $\kappa$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">đi gấp khúc khi $\kappa$ lớn</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Newton</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\nabla f$, $H$, giải hệ $n$ ẩn</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">bậc 2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">cần $H$ xác định dương và $x_0$ gần nghiệm</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CHƯƠNG TRÌNH**
+
+```python title="cuc_tieu_nhieu_bien.py"
+import numpy as np
+
+def toi_uu(grad, hesse, x, eps, cach):
+    x = np.array(x, float)
+    for k in range(10000):
+        g, H = grad(x), hesse(x)
+        m, L = np.linalg.eigvalsh(H)[[0, -1]]
+        if np.linalg.norm(g) / m < eps:            # cận hậu nghiệm
+            return x, k
+        if cach == "Giảm gradient":
+            x = x - 2 / (m + L) * g
+        elif cach == "Dốc nhất":
+            x = x - (g @ g) / (g @ H @ g) * g
+        else:
+            x = x - np.linalg.solve(H, g)
+
+for kappa in (4, 9, 100):
+    H = np.diag([1.0, kappa])                      # f = (x^2 + kappa y^2) / 2
+    print(f"kappa = {kappa}")
+    for cach in ("Giảm gradient", "Dốc nhất", "Newton"):
+        x, k = toi_uu(lambda v: H @ v, lambda v: H, (kappa, 1), 1e-6, cach)
+        print(f"  {cach:14s} {k:4d} bước")
+```
+
+```output
+kappa = 4
+  Giảm gradient    31 bước
+  Dốc nhất         31 bước
+  Newton            1 bước
+kappa = 9
+  Giảm gradient    74 bước
+  Dốc nhất         74 bước
+  Newton            1 bước
+kappa = 100
+  Giảm gradient   939 bước
+  Dốc nhất        939 bước
+  Newton            1 bước
+```
+
+Điểm đầu $(\kappa, 1)$ là trường hợp xấu nhất của dốc nhất, nên hai phương pháp đầu có số bước bằng nhau.
+
+**▸ BÀI TỰ LÀM**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bài</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đáp án</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Phân loại điểm dừng của $x^3 - 3x + y^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(1, 0)$ cực tiểu, $(-1, 0)$ yên ngựa</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$f = x^2 + 2y^2$, giảm gradient, $\alpha = 0.25$, từ $(4, 2)$, hai bước</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(2, 0)$, $(1, 0)$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$f = 2x^2 + y^2 - 2xy - 2x$, Newton từ $(0, 0)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(1, 1)$ sau 1 bước, $f = -1$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$f = x^2 + 4y^2$, dốc nhất từ $(4, 1)$, một bước</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$g = (8, 8)$, $\alpha = 0.2$, tới $(2.4, -0.6)$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Đừng tính $H^{-1}$. Giải hệ $Hd = \nabla f$ bằng [Cholesky](/subjects/mat3525-thuc-hanh-tinh-toan/chuong-3-giai-he-phuong-trinh-tuyen-tinh/2-phan-tich-lu-plu-va-cholesky), vừa nhanh vừa biết luôn $H$ có xác định dương không.
+- $\|\nabla f\|$ nhỏ chưa chắc gần nghiệm khi $m$ rất bé. Đó là lý do chia cho $m$.
+- Bài toán [bình phương tối thiểu](/subjects/mat3525-thuc-hanh-tinh-toan/chuong-4-noi-suy-va-binh-phuong-toi-thieu/2-binh-phuong-toi-thieu) cũng là tối ưu không ràng buộc với $H = 2A^TA$.

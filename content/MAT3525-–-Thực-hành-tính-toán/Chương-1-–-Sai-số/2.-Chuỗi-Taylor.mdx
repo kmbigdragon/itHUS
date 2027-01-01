@@ -1,6 +1,7 @@
 ---
 title: "2. Chuỗi Taylor"
 author: "Trần Đăng Quang Minh"
+description: "Công thức Taylor và phần dư, ví dụ tính cos(π/3) từ π/4 với n từ 0 tới 6, bảng sai số từng bước, ảnh động và bài tập có lời giải."
 ---
 
 ### ▸ CHUỖI TAYLOR
@@ -27,3 +28,257 @@ với $\xi$ là một giá trị nào đó nằm giữa $x_i$ và $x_{i+1}$.
 ### ▸ VÍ DỤ
 Sử dụng khai triển chuỗi Taylor tại $x_0 = \dfrac{\pi}{4}$ với $n$ từ $0$ tới $6$ để tính xấp xỉ giá trị của hàm số
 $f(x) = cos(x)$ tại $x = \dfrac{\pi}{3}$. Cho biết giá trị thực của $f\left(\dfrac{\pi}{3}\right)$ là $0.5$. Hãy tính các sai số tương đối thực và sai số tương đối xấp xỉ tại mỗi bước.
+
+
+### ▸ LỜI GIẢI
+Đặt $h = x - x_0 = \dfrac{\pi}{3} - \dfrac{\pi}{4} = \dfrac{\pi}{12} \approx 0.261799$.
+
+Đạo hàm của $\cos x$ lặp lại sau 4 lần: $\cos x \to -\sin x \to -\cos x \to \sin x \to \cos x$. Tại $\dfrac{\pi}{4}$, cả $\sin$ và $\cos$ đều bằng $\dfrac{\sqrt{2}}{2} \approx 0.707107$ nên
+$$
+f\left(\dfrac{\pi}{3}\right) \approx \dfrac{\sqrt{2}}{2}\left(1 - h - \dfrac{h^2}{2!} + \dfrac{h^3}{3!} + \dfrac{h^4}{4!} - \dfrac{h^5}{5!} - \dfrac{h^6}{6!}\right)
+$$
+
+![Thêm từng số hạng, đa thức Taylor áp sát đồ thị của cos x](/content/MAT3525/C1/taylor-cos.gif)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$f^{(n)}(x)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số hạng bậc $n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\hat{x}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\varepsilon_t$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\varepsilon_a$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\cos x$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.7071068</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.707106781</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$41.421\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-\sin x$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.1851201$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.521986659</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4.397\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$35.465\%$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-\cos x$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.0242322$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.497754491</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.449\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4.868\%$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sin x$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.0021147</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.499869147</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-2.62 \times 10^{-2}\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.423\%$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\cos x$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.0001384</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.500007551</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.51 \times 10^{-3}\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-2.77 \times 10^{-2}\%$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-\sin x$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-7.25 \times 10^{-6}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.500000304</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$6.08 \times 10^{-5}\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.45 \times 10^{-3}\%$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-\cos x$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-3.16 \times 10^{-7}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.499999988</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-2.44 \times 10^{-6}\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$6.32 \times 10^{-5}\%$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### ▸ ƯỚC LƯỢNG SAI SỐ
+Mọi đạo hàm của $\cos x$ có trị tuyệt đối không quá $1$, nên biết trước được
+$$
+|R_n| \le \dfrac{1}{(n+1)!}\left(\dfrac{\pi}{12}\right)^{n+1}
+$$
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sai số thật $\lvert E_t \rvert$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cận của $\lvert R_n \rvert$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.07 \times 10^{-1}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.62 \times 10^{-1}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.20 \times 10^{-2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3.43 \times 10^{-2}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.25 \times 10^{-3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.99 \times 10^{-3}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.31 \times 10^{-4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.96 \times 10^{-4}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$7.55 \times 10^{-6}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.02 \times 10^{-5}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3.04 \times 10^{-7}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4.47 \times 10^{-7}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.22 \times 10^{-8}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.67 \times 10^{-8}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Muốn sai số dưới $10^{-6}$ thì tìm $n$ nhỏ nhất để cận dưới $10^{-6}$: $n = 5$.
+
+### ▸ BÀI TẬP
+**Bài 1.** Khai triển $f(x) = \ln x$ tại $x_0 = 1$, tính $\ln 1.2$ với $n$ từ $1$ tới $5$.
+
+Ta có $f^{(n)}(1) = (-1)^{n-1}(n-1)!$ nên số hạng bậc $n$ là $\dfrac{(-1)^{n-1}}{n} \cdot 0.2^n$. Cận sai số là $\dfrac{0.2^{n+1}}{n+1}$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số hạng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\hat{x}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\varepsilon_t$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\varepsilon_a$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cận</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\lvert E_t \rvert$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.200000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.2000000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$9.696\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.00 \times 10^{-2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.77 \times 10^{-2}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.020000$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.1800000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1.273\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$11.111\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.67 \times 10^{-3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.32 \times 10^{-3}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.002667</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.1826667</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.189\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1.460\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$4.00 \times 10^{-4}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3.45 \times 10^{-4}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.000400$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.1822667</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-3.01 \times 10^{-2}\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.219\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$6.40 \times 10^{-5}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$5.49 \times 10^{-5}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$6.40 \times 10^{-5}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.1823307</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$5.00 \times 10^{-3}\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-3.51 \times 10^{-2}\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.07 \times 10^{-5}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$9.11 \times 10^{-6}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Bài 2.** Khai triển $f(x) = x^3 - 3x^2 + 2$ tại $x_0 = 1$, tính $f(2)$.
+
+$f(1) = 0$, $f'(1) = -3$, $f''(1) = 0$, $f^{(3)}(1) = 6$, và $h = 1$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số hạng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\hat{x}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$E_t$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{6}{3!} = 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Đa thức bậc 3 khai triển tới bậc 3 thì đúng hoàn toàn, vì mọi đạo hàm bậc cao hơn đều bằng 0. Xem tiếp [sai số cắt cụt](/subjects/mat3525-thuc-hanh-tinh-toan/chuong-1-sai-so/4-sai-so-cat-cut).

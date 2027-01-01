@@ -1,0 +1,364 @@
+---
+title: "3. Sai số làm tròn"
+author: "Trần Đăng Quang Minh"
+description: "Bài tập về sai số làm tròn: giữ t chữ số có nghĩa, số máy, trừ hai số gần nhau, lan truyền sai số, có bảng từng bước và ảnh động."
+---
+
+Máy tính và máy bấm tay chỉ giữ được một số hữu hạn chữ số. Phần bị bỏ đi gây ra **sai số làm tròn**.
+
+**▸ CÔNG THỨC**
+
+Viết $x = \pm 0.d_1d_2d_3\ldots \times 10^{e}$ với $d_1 \ne 0$. Gọi $fl(x)$ là số giữ lại sau khi làm tròn.
+
+<Formula title="Giữ t chữ số có nghĩa">
+
+$$
+|fl(x) - x| \le \frac{1}{2} \times 10^{e-t}, \qquad \left|\frac{fl(x) - x}{x}\right| \le \frac{1}{2} \times 10^{1-t}
+$$
+
+</Formula>
+
+Nếu **cắt bỏ** các chữ số thừa thay vì làm tròn thì cả hai cận tăng gấp đôi.
+
+<Formula title="Số thực 64 bit trên máy">
+
+$$
+fl(x) = x(1 + \delta), \qquad |\delta| \le u = 2^{-53} \approx 1.11 \times 10^{-16}
+$$
+
+</Formula>
+
+<Formula title="Lan truyền sai số">
+
+Nếu $y = f(x_1, \ldots, x_n)$ và $x_i$ có sai số $\Delta x_i$ thì
+$$
+\Delta y \approx \sum_{i=1}^{n} \left|\frac{\partial f}{\partial x_i}\right| \Delta x_i
+$$
+
+- Cộng, trừ: **cộng** các sai số tuyệt đối.
+- Nhân, chia: **cộng** các sai số tương đối.
+
+</Formula>
+
+Các cận trên tính được trước khi làm phép tính nên là ước lượng **tiên nghiệm**.
+
+**▸ BÀI 1. LÀM TRÒN VÀ CẮT BỎ**
+
+Giữ 4 chữ số có nghĩa của $\pi$, $e$, $0.00123456$ và $98765.4$. Tính sai số tương đối và so với cận.
+
+**Áp dụng công thức.** Với $t = 4$: cận của làm tròn là $\frac{1}{2} \times 10^{-3} = 0.05\%$, cận của cắt bỏ là $0.1\%$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cắt bỏ</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$|\varepsilon_t|$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Làm tròn</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$|\varepsilon_t|$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\pi$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3.141</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.0189\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3.142</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.0130\%$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$e$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.718</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.0104\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.718</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.0104\%$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.00123456</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.001234</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.0454\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.001235</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.0356\%$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">98765.4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">98760</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.0055\%$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">98770</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.0047\%$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Mọi sai số đều nằm trong cận. Làm tròn không bao giờ tệ hơn cắt bỏ.
+
+**▸ BÀI 2. SỐ MÁY**
+
+Một máy chỉ giữ 3 chữ số nhị phân có nghĩa: các số dương có dạng $1.b_1b_2 \times 2^{E}$ với $E = -1, 0, 1, 2$. Lưu $0.68$, $2.7$, $5.3$ vào máy đó thì được số nào?
+
+**Áp dụng công thức.** Trên đoạn $[2^{E}, 2^{E+1})$ các số máy cách nhau $2^{E-2}$, nên sai số tuyệt đối không quá $2^{E-3}$. Sai số tương đối không quá $2^{-3} = 12.5\%$.
+
+![Các số máy thưa dần khi xa số 0, mỗi số thực được đưa về số máy gần nhất](/content/MAT3525/C1/so-may.gif)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$E$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Khoảng cách</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$fl(x)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cận $2^{E-3}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$|E_t|$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$|\varepsilon_t|$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.68</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.125</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.625</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.0625</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.055</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$8.1\%$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2.7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.25</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$7.4\%$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5.3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$5.7\%$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Sai số tuyệt đối lớn theo $x$, còn sai số tương đối thì không.
+
+**▸ BÀI 3. CỘNG MỘT SỐ LỚN VỚI NHIỀU SỐ BÉ**
+
+Máy giữ 4 chữ số có nghĩa. Tính $1000 + 0.4 + 0.4 + 0.4 + 0.4 + 0.4$ theo hai thứ tự.
+
+![Cộng từ lớn tới bé thì mất hết các số 0.4, cộng từ bé tới lớn thì đúng](/content/MAT3525/C1/mat-chu-so.gif)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bước</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Từ lớn tới bé</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Từ bé tới lớn</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.8</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.2</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.6</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.0</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1002</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Tổng đúng là 1002. Ở cột giữa, mỗi lần cộng được $1000.4$ rồi làm tròn về $1000$, nên cả năm số $0.4$ biến mất. **Cộng từ bé tới lớn** thì các số bé kịp dồn lại.
+
+**▸ BÀI 4. TRỪ HAI SỐ GẦN BẰNG NHAU**
+
+Giải $x^2 - 62.10x + 1 = 0$, mỗi phép tính giữ 4 chữ số có nghĩa. Nghiệm đúng là $x_1 \approx 62.08390$ và $x_2 \approx 0.01610723$.
+
+**Áp dụng công thức.** $x_{1,2} = \dfrac{62.10 \pm \sqrt{62.10^2 - 4}}{2}$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phép tính</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết quả giữ 4 chữ số</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$62.10^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3856</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$62.10^2 - 4$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3852</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sqrt{3852}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">62.06</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$62.10 + 62.06$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">124.2</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x_1 = 124.2 / 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">62.10</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$62.10 - 62.06$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.04</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x_2 = 0.04 / 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.02</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$x_2 = 1 / x_1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.01610</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Tiên nghiệm.** $62.10^2$ sai tối đa $0.5$ nên căn sai tối đa $\dfrac{0.5}{2 \cdot 62} \approx 0.004$. Làm tròn căn sai thêm tối đa $0.005$. Hiệu đúng chỉ khoảng $0.032$, nên sai số tương đối có thể tới $0.009 / 0.032 \approx 28\%$.
+
+**So với nghiệm đúng.**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Giá trị</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cách tính</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$|\varepsilon_t|$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x_1 = 62.10$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">công thức nghiệm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.0259\%$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$x_2 = 0.02$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">công thức nghiệm</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$24.2\%$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x_2 = 0.01610$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">Viète, $x_2 = 1 / x_1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.045\%$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Cách sửa: tính nghiệm có trị tuyệt đối lớn trước, rồi lấy nghiệm kia bằng **Viète** $x_1x_2 = c/a$. Cách khác là nhân liên hợp để phép trừ thành phép cộng.
+
+**▸ BÀI 5. LAN TRUYỀN SAI SỐ**
+
+Hình trụ có $r = 5.00 \pm 0.05$ cm, $h = 10.0 \pm 0.1$ cm. Tính thể tích và sai số.
+
+**Áp dụng công thức.** $V = \pi r^2 h \approx 785.4$. Đạo hàm riêng: $\dfrac{\partial V}{\partial r} = 2\pi rh$, $\dfrac{\partial V}{\partial h} = \pi r^2$.
+$$
+\Delta V \approx 2\pi rh\,\Delta r + \pi r^2\,\Delta h = 15.71 + 7.85 = 23.56
+$$
+Vậy $V = 785 \pm 24$ cm³, sai số tương đối $3\%$.
+
+**Tính nhanh.** $r$ sai $1\%$, $h$ sai $1\%$. Vì $V$ chứa $r^2$ nên sai số tương đối là $2 \cdot 1\% + 1\% = 3\%$.
+
+**Kiểm tra.** Lấy $r = 5.05$, $h = 10.1$ được $V = 809.2$, lệch $23.8$. Gần bằng ước lượng.
+
+**▸ BÀI 6. THỬ TRÊN MÁY**
+
+Tìm số $\varepsilon = 2^{-k}$ nhỏ nhất mà $1 + \varepsilon$ còn khác $1$, và cộng $0.1$ mười lần.
+
+```python title="lam_tron.py"
+eps = 1.0
+while 1.0 + eps / 2 != 1.0:
+    eps /= 2
+print("epsilon máy:", eps, "= 2^-52:", eps == 2**-52)
+
+s = sum_ = 0.0
+for _ in range(10):
+    s += 0.1
+print("0.1 cộng 10 lần:", s, "bằng 1:", s == 1.0)
+print("sai số:", s - 1.0)
+print("so bằng sai số cho phép:", abs(s - 1.0) < 1e-12)
+```
+
+```output
+epsilon máy: 2.220446049250313e-16 = 2^-52: True
+0.1 cộng 10 lần: 0.9999999999999999 bằng 1: False
+sai số: -1.1102230246251565e-16
+so bằng sai số cho phép: True
+```
+
+Số $0.1$ viết ở hệ nhị phân là vô hạn tuần hoàn nên không lưu đúng được.
+
+**▸ BÀI TỰ LÀM**
+
+Mỗi phép tính giữ 4 chữ số có nghĩa.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bài</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tính thẳng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Viết lại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết quả viết lại</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Giá trị đúng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1 - \cos 0.05$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1 - 0.9988 = 0.0012$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2\sin^2 0.025$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.250 \times 10^{-3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.250 \times 10^{-3}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$\sqrt{2026} - \sqrt{2025}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$45.01 - 45.00 = 0.01$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{1}{\sqrt{2026} + \sqrt{2025}}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.01111</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.01111</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Chỉ làm tròn ở kết quả cuối. Các bước giữa giữ thêm 2 tới 3 chữ số.
+- Không so sánh hai số thực bằng `==`. So sánh $|a - b|$ với một số bé.
+- Thấy phép trừ hai số gần bằng nhau thì tìm cách viết lại công thức.

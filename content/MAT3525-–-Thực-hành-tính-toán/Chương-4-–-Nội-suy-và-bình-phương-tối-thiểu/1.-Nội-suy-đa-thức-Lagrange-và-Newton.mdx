@@ -1,0 +1,477 @@
+---
+title: "1. Nội suy đa thức Lagrange và Newton"
+author: "Trần Đăng Quang Minh"
+description: "Bài tập nội suy đa thức Lagrange và Newton: lập bảng tỉ sai phân, thêm mốc, ước lượng sai số trước và sau khi tính, hiện tượng Runge, ảnh động."
+---
+
+Biết giá trị $y_i = f(x_i)$ tại $n + 1$ mốc khác nhau. Có **đúng một** đa thức bậc không quá $n$ đi qua cả $n + 1$ điểm. Lagrange và Newton là hai cách viết của cùng đa thức đó.
+
+**▸ CÔNG THỨC**
+
+<Formula title="Lagrange">
+
+$$
+P_n(x) = \sum_{i=0}^{n} y_i L_i(x), \qquad L_i(x) = \prod_{j \ne i} \frac{x - x_j}{x_i - x_j}
+$$
+
+</Formula>
+
+<Formula title="Newton">
+
+Tỉ sai phân:
+$$
+f[x_i, x_{i+1}] = \frac{f(x_{i+1}) - f(x_i)}{x_{i+1} - x_i}, \qquad f[x_i, \ldots, x_{i+k}] = \frac{f[x_{i+1}, \ldots, x_{i+k}] - f[x_i, \ldots, x_{i+k-1}]}{x_{i+k} - x_i}
+$$
+$$
+P_n(x) = f(x_0) + f[x_0, x_1](x - x_0) + \cdots + f[x_0, \ldots, x_n](x - x_0)\cdots(x - x_{n-1})
+$$
+
+</Formula>
+
+<Formula title="Ước lượng sai số">
+
+- **Tiên nghiệm:** với $M_{n+1} = \max|f^{(n+1)}|$ trên đoạn chứa các mốc và $x$:
+$$
+|f(x) - P_n(x)| \le \frac{M_{n+1}}{(n+1)!}|(x - x_0)(x - x_1)\cdots(x - x_n)|
+$$
+- **Hậu nghiệm:** thêm một mốc $x_{n+1}$, số hạng mới chính là ước lượng sai số của $P_n$:
+$$
+f(x) - P_n(x) \approx f[x_0, \ldots, x_{n+1}](x - x_0)\cdots(x - x_n)
+$$
+
+</Formula>
+
+**▸ BÀI 1. LAGRANGE**
+
+Tìm đa thức đi qua $(-1, -2)$, $(0, 1)$, $(2, 1)$, $(3, 10)$.
+
+**Áp dụng công thức.**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$i$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$y_i$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$L_i(x)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$y_iL_i(1)$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{x(x-2)(x-3)}{(-1)(-3)(-4)} = -\dfrac{x(x-2)(x-3)}{12}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-2 \cdot \left(-\dfrac{1}{6}\right) = \dfrac{1}{3}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{(x+1)(x-2)(x-3)}{1 \cdot (-2)(-3)} = \dfrac{(x+1)(x-2)(x-3)}{6}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{2}{3}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{(x+1)x(x-3)}{3 \cdot 2 \cdot (-1)} = -\dfrac{(x+1)x(x-3)}{6}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{2}{3}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\dfrac{(x+1)x(x-2)}{4 \cdot 3 \cdot 1} = \dfrac{(x+1)x(x-2)}{12}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$10 \cdot \left(-\dfrac{1}{6}\right) = -\dfrac{5}{3}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+![Mỗi mốc góp một đường cong bằng 0 tại các mốc khác, cộng lại thành đa thức nội suy](/content/MAT3525/C4/lagrange.gif)
+
+Cộng lại và rút gọn:
+$$
+P_3(x) = x^3 - 2x^2 + 1, \qquad P_3(1) = \frac{1}{3} + \frac{2}{3} + \frac{2}{3} - \frac{5}{3} = 0
+$$
+
+**▸ BÀI 2. NEWTON**
+
+Làm lại bài 1 bằng Newton.
+
+**Bảng tỉ sai phân.**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_i$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$f(x_i)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cấp 1</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cấp 2</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cấp 3</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbf{-2}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbf{3}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbf{-1}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$\mathbf{1}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$9$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$3$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$10$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Ví dụ: $f[x_0, x_1] = \dfrac{1 - (-2)}{0 - (-1)} = 3$, $\ f[x_0, x_1, x_2] = \dfrac{0 - 3}{2 - (-1)} = -1$.
+
+Lấy dòng đầu làm hệ số:
+$$
+P_3(x) = -2 + 3(x + 1) - (x + 1)x + (x + 1)x(x - 2) = x^3 - 2x^2 + 1
+$$
+
+![Thêm từng mốc: hệ số cũ giữ nguyên, chỉ thêm một số hạng](/content/MAT3525/C4/newton-noi-suy.gif)
+
+Thêm mốc $(1, 1)$ thì sao? Lagrange phải tính lại mọi $L_i$. Newton chỉ thêm một dòng vào bảng, tính được $f[x_0, \ldots, x_4] = \frac{1}{4}$ nên
+$$
+P_4(x) = P_3(x) + \frac{1}{4}(x + 1)x(x - 2)(x - 3)
+$$
+
+**▸ BÀI 3. ƯỚC LƯỢNG TIÊN NGHIỆM**
+
+Biết $\sqrt{100} = 10$, $\sqrt{121} = 11$, $\sqrt{144} = 12$. Tính $\sqrt{115}$ và ước lượng sai số.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_i$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$y_i$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cấp 1</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cấp 2</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">100</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.04761905</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-9.4109 \times 10^{-5}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">121</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">11</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.04347826</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">144</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">12</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+$$
+P_2(115) = 10 + 0.04761905 \cdot 15 - 9.4109 \times 10^{-5} \cdot 15 \cdot (-6) \approx 10.722756
+$$
+
+**Áp dụng công thức.** $f'''(x) = \dfrac{3}{8}x^{-5/2}$ giảm theo $x$ nên $M_3 = \dfrac{3}{8} \cdot 100^{-5/2} = 3.75 \times 10^{-6}$:
+$$
+|R| \le \frac{3.75 \times 10^{-6}}{3!} \cdot |15 \cdot (-6) \cdot (-29)| \approx 1.63 \times 10^{-3}
+$$
+
+Giá trị đúng $\sqrt{115} \approx 10.723805$, sai số thật $1.05 \times 10^{-3}$, nằm trong cận.
+
+**▸ BÀI 4. ƯỚC LƯỢNG HẬU NGHIỆM**
+
+Tính $\ln 2$ từ bảng $\ln x$ tại $x = 1, 3, 4, 2.5$, thêm từng mốc một.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_i$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\ln x_i$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cấp 1</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cấp 2</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Cấp 3</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.000000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.549306</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.087208$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.023934</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.098612</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.287682</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.051307$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.386294</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.313336</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2.5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.916291</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Tính tại $x = 2$:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Bậc $k$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$P_k(2)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Ước lượng $f(2) - P_k(2)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Sai số thật</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\varepsilon_t$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.000000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.549306</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.693147</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$100.00\%$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.549306</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.087208</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.143841</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$20.75\%$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.636514</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.047868</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.056633</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$8.17\%$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.684382</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.008765</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.26\%$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Cột thứ ba là số hạng tiếp theo trong công thức Newton. Nó cho biết cỡ của sai số, không cần biết $\ln 2$.
+
+**▸ BÀI 5. MỐC CÁCH ĐỀU**
+
+Với $x_i = x_0 + ih$, đặt $t = \dfrac{x - x_0}{h}$ và sai phân tiến $\Delta y_i = y_{i+1} - y_i$:
+
+<Formula title="Newton tiến">
+
+$$
+P_n(x) = y_0 + t\,\Delta y_0 + \frac{t(t-1)}{2!}\Delta^2 y_0 + \cdots + \frac{t(t-1)\cdots(t-n+1)}{n!}\Delta^n y_0
+$$
+
+</Formula>
+
+Cho bảng $e^x$ tại $1.0, 1.1, 1.2, 1.3$. Tính $e^{1.05}$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_i$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$y_i$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\Delta y_i$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\Delta^2 y_i$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\Delta^3 y_i$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.718282</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.285884</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.030067</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.003162</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1.1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3.004166</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.315951</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.033229</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3.320117</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.349180</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1.3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3.669297</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+$t = \dfrac{1.05 - 1}{0.1} = 0.5$:
+$$
+P_3 = 2.718282 + 0.5 \cdot 0.285884 + \frac{0.5 \cdot (-0.5)}{2} \cdot 0.030067 + \frac{0.5 \cdot (-0.5) \cdot (-1.5)}{6} \cdot 0.003162 \approx 2.857663
+$$
+
+**Tiên nghiệm.**
+$$
+|R| \le \frac{h^4}{4!}|t(t-1)(t-2)(t-3)| \cdot e^{1.3} \approx 1.43 \times 10^{-5}
+$$
+Giá trị đúng $e^{1.05} \approx 2.857651$, sai số thật $1.21 \times 10^{-5}$.
+
+**▸ BÀI 6. CHỌN BƯỚC CỦA BẢNG**
+
+Lập bảng $\sin x$ với bước $h$ rồi nội suy bậc 1 giữa hai mốc liền nhau. Chọn $h$ để sai số dưới $10^{-4}$.
+
+**Áp dụng công thức.** $|(x - x_i)(x - x_{i+1})|$ lớn nhất ở chính giữa, bằng $\dfrac{h^2}{4}$, và $|f''| \le 1$:
+$$
+|R| \le \frac{1}{2!} \cdot \frac{h^2}{4} = \frac{h^2}{8} \le 10^{-4} \iff h \le \sqrt{8 \times 10^{-4}} \approx 0.0283
+$$
+
+**▸ BÀI 7. NHIỀU MỐC CHƯA CHẮC ĐÃ TỐT**
+
+Nội suy $f(x) = \dfrac{1}{1 + 25x^2}$ trên $[-1, 1]$ bằng các mốc cách đều.
+
+![Mốc cách đều làm hai đầu dao động mạnh, mốc Chebyshev thì không](/content/MAT3525/C4/runge.gif)
+
+Tăng số mốc cách đều từ 3 lên 13 thì sai số lớn nhất tăng từ $0.65$ lên $3.66$. Đây là **hiện tượng Runge**. Cách tránh:
+
+- Dùng mốc Chebyshev $x_i = \cos\dfrac{(2i + 1)\pi}{2n + 2}$, dày hơn ở hai đầu.
+- Chia đoạn nhỏ rồi nội suy bậc thấp trên từng đoạn.
+
+**▸ CHƯƠNG TRÌNH**
+
+```python title="noi_suy.py"
+import math
+
+def lagrange(X, Y, x):
+    s = 0
+    for i, xi in enumerate(X):
+        L = 1
+        for j, xj in enumerate(X):
+            if j != i:
+                L *= (x - xj) / (xi - xj)
+        s += Y[i] * L
+    return s
+
+def he_so_newton(X, Y):
+    c = list(Y)
+    for k in range(1, len(X)):                     # cấp k
+        for i in range(len(X) - 1, k - 1, -1):
+            c[i] = (c[i] - c[i - 1]) / (X[i] - X[i - k])
+    return c                                       # dòng đầu của bảng
+
+def newton(X, c, x):
+    p = c[-1]
+    for k in range(len(c) - 2, -1, -1):            # lồng ngoặc như Horner
+        p = p * (x - X[k]) + c[k]
+    return p
+
+X, Y = [-1, 0, 2, 3], [-2, 1, 1, 10]
+c = he_so_newton(X, Y)
+print("hệ số Newton:", c)
+print("P(1) =", newton(X, c, 1), "và", round(lagrange(X, Y, 1), 12))
+
+X = [1, 3, 4, 2.5]
+c = he_so_newton(X, [math.log(v) for v in X])
+for k in range(1, 5):
+    p = newton(X[:k], c[:k], 2)
+    print(f"{k} mốc: {p:.6f}   sai số {math.log(2) - p:.6f}")
+```
+
+```output
+hệ số Newton: [-2, 3.0, -1.0, 1.0]
+P(1) = 0.0 và 0.0
+1 mốc: 0.000000   sai số 0.693147
+2 mốc: 0.549306   sai số 0.143841
+3 mốc: 0.636514   sai số 0.056633
+4 mốc: 0.684382   sai số 0.008765
+```
+
+**▸ BÀI TỰ LÀM**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Các điểm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hệ số Newton</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đa thức nội suy</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(0, 1), (1, 3), (2, 9)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1,\ 2,\ 2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2x^2 + 1$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$(-1, 6), (0, 2), (1, 0), (2, 6)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$6,\ -4,\ 1,\ 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^3 + x^2 - 4x + 2$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(1, 2), (2, 3), (4, 11)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2,\ 1,\ 1$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^2 - 2x + 3$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Thứ tự các mốc không ảnh hưởng tới đa thức, chỉ đổi các hệ số Newton ở giữa.
+- Không dùng đa thức nội suy để tính **ngoài** đoạn chứa các mốc. Ở đó tích $|(x - x_0)\cdots(x - x_n)|$ tăng rất nhanh.
+- Thay lại các mốc vào đa thức để kiểm tra trước khi dùng.

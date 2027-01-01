@@ -1,0 +1,478 @@
+---
+title: "2. Bình phương tối thiểu"
+author: "Trần Đăng Quang Minh"
+description: "Bài tập bình phương tối thiểu: lập hệ phương trình chuẩn cho đường thẳng, parabol, hàm mũ, bảng tính từng cột, hệ số xác định và sai số chuẩn."
+---
+
+Dữ liệu đo có nhiễu nên không bắt đồ thị đi qua mọi điểm. Ta tìm hàm đơn giản sao cho **tổng bình phương sai số** nhỏ nhất:
+$$
+S_r = \sum_{i=1}^{n} \left(y_i - \hat{y}_i\right)^2
+$$
+
+**▸ CÔNG THỨC**
+
+<Formula title="Đường thẳng">
+
+Với $\hat{y} = a_0 + a_1x$:
+$$
+a_1 = \frac{n\sum x_iy_i - \sum x_i \sum y_i}{n\sum x_i^2 - \left(\sum x_i\right)^2}, \qquad a_0 = \bar{y} - a_1\bar{x}
+$$
+
+</Formula>
+
+<Formula title="Hệ phương trình chuẩn">
+
+Với $\hat{y} = a_0\varphi_0(x) + \cdots + a_m\varphi_m(x)$, lập ma trận $A$ có $a_{ij} = \varphi_j(x_i)$:
+$$
+A^TA\,a = A^Ty
+$$
+
+</Formula>
+
+<Formula title="Đánh giá sai số">
+
+$$
+S_t = \sum (y_i - \bar{y})^2, \qquad r^2 = \frac{S_t - S_r}{S_t}, \qquad s_{y/x} = \sqrt{\frac{S_r}{n - (m + 1)}}
+$$
+$r^2$ càng gần 1 thì mô hình càng khớp. $s_{y/x}$ là độ lệch trung bình của các điểm quanh đường tìm được, $m + 1$ là số hệ số.
+
+</Formula>
+
+Bài này giải một lần ra nghiệm, không lặp, nên chỉ có đánh giá **hậu nghiệm**.
+
+**▸ BÀI 1. ĐƯỜNG THẲNG**
+
+Tìm đường thẳng khớp nhất với dữ liệu:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">1</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">2</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">3</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">4</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">5</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">6</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$y$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3.4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3.6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5.9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5.8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8.5</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Lập bảng tổng.**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$i$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_i$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$y_i$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_i^2$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_iy_i$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\hat{y}_i$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$e_i = y_i - \hat{y}_i$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$e_i^2$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$(y_i - \bar{y})^2$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.04</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">11.9025</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3.4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6.8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.6$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.36</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.8225</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3.6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10.8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4.1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.25</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.3225</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5.9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">16</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">23.6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5.4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.25</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.3225</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5.8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">25</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">29</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6.7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.9$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.81</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.1025</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8.5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">36</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">51</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.5$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.25</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">14.0625</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">**Tổng**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">21</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">28.5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">91</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">122.5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.96</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">31.535</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Áp dụng công thức.**
+$$
+a_1 = \frac{6 \cdot 122.5 - 21 \cdot 28.5}{6 \cdot 91 - 21^2} = \frac{136.5}{105} = 1.3, \qquad a_0 = 4.75 - 1.3 \cdot 3.5 = 0.2
+$$
+
+Vậy $\hat{y} = 0.2 + 1.3x$.
+
+![Đường thẳng đổi dần cho tới khi tổng diện tích các hình vuông nhỏ nhất](/content/MAT3525/C4/binh-phuong-thang.gif)
+
+**Đánh giá sai số.**
+$$
+r^2 = \frac{31.535 - 1.96}{31.535} \approx 0.938, \qquad s_{y/x} = \sqrt{\frac{1.96}{6 - 2}} = 0.7
+$$
+Đường thẳng giải thích được khoảng $94\%$ biến động của $y$. Các điểm lệch khỏi đường khoảng $0.7$ đơn vị.
+
+**Kiểm tra.** Với nghiệm đúng thì $\sum e_i = 0$ và $\sum x_ie_i = 0$: $- 0.2 + 1.2 - 1.5 + 2 - 4.5 + 3 = 0$.
+
+**▸ BÀI 2. PARABOL**
+
+Dữ liệu sau khớp với đường thẳng hay parabol hơn?
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">0</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">1</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">2</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">3</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">4</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">5</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$y$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4.4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7.6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">13.1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">19.4</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Áp dụng công thức.** Với $\hat{y} = a_0 + a_1x + a_2x^2$, hệ phương trình chuẩn là
+$$
+\begin{bmatrix} n & \sum x & \sum x^2 \\ \sum x & \sum x^2 & \sum x^3 \\ \sum x^2 & \sum x^3 & \sum x^4 \end{bmatrix}\begin{bmatrix} a_0 \\ a_1 \\ a_2 \end{bmatrix} = \begin{bmatrix} \sum y \\ \sum xy \\ \sum x^2y \end{bmatrix}
+$$
+$$
+\begin{bmatrix} 6 & 15 & 55 \\ 15 & 55 & 225 \\ 55 & 225 & 979 \end{bmatrix}\begin{bmatrix} a_0 \\ a_1 \\ a_2 \end{bmatrix} = \begin{bmatrix} 47.6 \\ 182.9 \\ 782.5 \end{bmatrix}
+$$
+Ma trận này đối xứng, xác định dương nên giải bằng [Cholesky](/subjects/mat3525-thuc-hanh-tinh-toan/chuong-3-giai-he-phuong-trinh-tuyen-tinh/2-phan-tich-lu-plu-va-cholesky) được: $a_0 \approx 1.1857$, $a_1 \approx 0.08$, $a_2 \approx 0.7143$.
+
+![Parabol bình phương tối thiểu cho 6 điểm](/content/MAT3525/C4/binh-phuong-parabol.gif)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Mô hình</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hàm tìm được</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$S_r$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$r^2$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$s_{y/x}$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">Đường thẳng</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1.1952 + 3.6514x$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">19.187</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.924</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.1902</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">Parabol</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.1857 + 0.08x + 0.7143x^2$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.1394</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.9994</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.2156</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Parabol tốt hơn hẳn: $s_{y/x}$ giảm khoảng 10 lần.
+
+**▸ BÀI 3. HÀM MŨ**
+
+Khớp $y = ae^{bx}$ với dữ liệu:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">0</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">1</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">2</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">3</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">4</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$y$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3.1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4.4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6.9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10.3</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Đưa về đường thẳng.** Lấy logarit: $\ln y = \ln a + bx$. Đặt $z = \ln y$ rồi dùng công thức đường thẳng cho $(x_i, z_i)$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_i$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$y_i$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$z_i = \ln y_i$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_i^2$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$x_iz_i$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\hat{y}_i = ae^{bx_i}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$y_i - \hat{y}_i$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.69315</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.010</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.010$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3.1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.1314</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.1314</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">3.023</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.077</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4.4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.4816</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.96321</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4.545</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.145$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6.9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.93152</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">5.79456</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">6.833</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.067</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10.3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2.33214</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">16</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">9.32858</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">10.274</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.026</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">**10**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**7.56982**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**30**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">**19.21775**</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+$$
+b = \frac{5 \cdot 19.21775 - 10 \cdot 7.56982}{5 \cdot 30 - 10^2} \approx 0.4078, \qquad \ln a = \frac{7.56982}{5} - 2b \approx 0.6983
+$$
+Vậy $y \approx 2.01\,e^{0.408x}$.
+
+Các hàm khác cũng đổi biến được:
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Hàm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đổi thành</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đường thẳng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$y = ae^{bx}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$z = \ln y$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$z = \ln a + bx$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$y = ax^b$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$z = \ln y$, $t = \ln x$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$z = \ln a + bt$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$y = \dfrac{ax}{b + x}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$z = \dfrac{1}{y}$, $t = \dfrac{1}{x}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$z = \dfrac{1}{a} + \dfrac{b}{a}t$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$y = \dfrac{1}{a + bx}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$z = \dfrac{1}{y}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$z = a + bx$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ CHƯƠNG TRÌNH**
+
+```python title="binh_phuong.py"
+import numpy as np
+
+def khop(x, y, bac):
+    A = np.vander(x, bac + 1, increasing=True)      # cột 1, x, x^2, ...
+    a = np.linalg.solve(A.T @ A, A.T @ y)           # hệ phương trình chuẩn
+    e = y - A @ a
+    Sr, St = e @ e, ((y - y.mean()) ** 2).sum()
+    s = (Sr / (len(x) - bac - 1)) ** 0.5
+    assert np.allclose(A.T @ e, 0)                  # phần dư vuông góc với các cột
+    return a, Sr, 1 - Sr / St, s
+
+x = np.array([0, 1, 2, 3, 4, 5], float)
+y = np.array([1.2, 1.9, 4.4, 7.6, 13.1, 19.4])
+for bac in (1, 2, 3, 4):
+    a, Sr, r2, s = khop(x, y, bac)
+    print(f"bậc {bac}: Sr = {Sr:.4f}  r2 = {r2:.5f}  s = {s:.4f}  a = {np.round(a, 4)}")
+```
+
+```output
+bậc 1: Sr = 19.1870  r2 = 0.92402  s = 2.1902  a = [-1.1952  3.6514]
+bậc 2: Sr = 0.1394  r2 = 0.99945  s = 0.2156  a = [1.1857 0.08   0.7143]
+bậc 3: Sr = 0.1392  r2 = 0.99945  s = 0.2638  a = [ 1.1913  0.0546  0.7282 -0.0019]
+bậc 4: Sr = 0.1335  r2 = 0.99947  s = 0.3654  a = [ 1.177   0.2927  0.4722  0.0815 -0.0083]
+```
+
+Tăng bậc thì $S_r$ luôn giảm. Nhìn $s_{y/x}$: nếu nó không giảm nữa thì bậc cao hơn là thừa.
+
+**▸ BÀI TỰ LÀM**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dữ liệu</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Đường thẳng</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$S_r$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$r^2$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(0, 1), (1, 2), (2, 2), (3, 4)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.9 + 0.9x$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.853</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$(1, 5), (2, 4), (3, 2), (4, 1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$6.5 - 1.4x$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.98</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$(-2, 7), (-1, 5), (0, 3), (1, 2), (2, -1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$3.2 - 1.9x$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.981</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**▸ ⚠️ LƯU Ý**
+
+- Lấy logarit rồi mới khớp thì tối thiểu sai số của $\ln y$, không phải của $y$. Hai kết quả khác nhau một chút.
+- $r^2$ cao chưa chắc mô hình đúng. Luôn vẽ dữ liệu ra xem.
+- Bậc cao thì $A^TA$ có số điều kiện rất lớn. Khi đó dùng [phân tích QR](/subjects/mat2404-giai-tich-so/chuong-5-xap-xi-binh-phuong-toi-thieu/2-tiep-can-bang-phan-tich-qr).
+- Lý thuyết: [bài toán bình phương tối thiểu](/subjects/mat2404-giai-tich-so/chuong-5-xap-xi-binh-phuong-toi-thieu/1-bai-toan-binh-phuong-toi-thieu).

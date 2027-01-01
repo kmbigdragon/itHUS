@@ -1,0 +1,526 @@
+---
+title: "1. Phương pháp đóng"
+author: "Trần Đăng Quang Minh"
+description: "Bài tập chia đôi và dây cung (vị trí sai) giải f(x) = 0: bảng từng bước, số bước cần thiết, ước lượng sai số tiên nghiệm và hậu nghiệm, ảnh động."
+---
+
+**Phương pháp đóng** giữ nghiệm trong một đoạn $[a, b]$ mà $f(a)$ và $f(b)$ trái dấu, rồi thu hẹp đoạn đó dần. Phương pháp này **luôn hội tụ**.
+
+**▸ CÔNG THỨC**
+
+$f$ liên tục trên $[a, b]$ và $f(a)f(b) < 0$ thì có nghiệm $x^*$ trong $(a, b)$.
+
+<Formula title="Chia đôi">
+
+$$
+c_n = \frac{a + b}{2}
+$$
+$f(a)f(c_n) < 0$ thì gán $b = c_n$, ngược lại gán $a = c_n$.
+
+- **Tiên nghiệm:** $|c_n - x^*| \le \dfrac{b_0 - a_0}{2^n}$, suy ra $n \ge \log_2 \dfrac{b_0 - a_0}{\varepsilon}$
+- **Hậu nghiệm:** $|c_n - x^*| \le |c_n - c_{n-1}|$ với $n \ge 2$
+
+</Formula>
+
+<Formula title="Dây cung (vị trí sai)">
+
+$$
+c_n = \frac{a f(b) - b f(a)}{f(b) - f(a)}
+$$
+Chọn đoạn mới giống chia đôi. Nếu $0 < m \le |f'(x)| \le M$ trên $[a, b]$ thì có hai cách ước lượng **hậu nghiệm**:
+$$
+|c_n - x^*| \le \frac{|f(c_n)|}{m}, \qquad |c_n - x^*| \le \frac{M - m}{m}|c_n - c_{n-1}|
+$$
+
+</Formula>
+
+Cận thứ hai dùng khi một đầu đứng yên suốt quá trình.
+
+**▸ BÀI 1. CHIA ĐÔI**
+
+Giải $e^{-x} - x = 0$ trên $(0, 1)$ với sai số không quá $10^{-3}$.
+
+**Kiểm tra.** $f(0) = 1 > 0$, $f(1) = e^{-1} - 1 \approx -0.632 < 0$, $f'(x) = -e^{-x} - 1 < 0$ nên có đúng một nghiệm.
+
+**Tiên nghiệm.** $n \ge \log_2 \dfrac{1}{10^{-3}} \approx 9.97$, cần **10 bước**.
+
+![Tám bước chia đôi đầu tiên, mỗi bước phóng to phần giữ lại](/content/MAT3525/C2/chia-doi.gif)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$a$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$b$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$c_n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dấu $f(c_n)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Tiên nghiệm</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$|c_n - c_{n-1}|$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$|E_t|$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$+$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.500000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.067143</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.75</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.250000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.250000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.182857</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.75</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.625</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.125000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.125000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.057857</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.625</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5625</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$+$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.062500</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.062500</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.004643</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5625</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.625</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.59375</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.031250</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.031250</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.026607</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5625</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.59375</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.578125</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.015625</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.015625</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.010982</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5625</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.578125</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5703125</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.007812</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.007812</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.003169</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5625</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5703125</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.56640625</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$+$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.003906</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.003906</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.000737</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">9</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.56640625</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5703125</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.568359375</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.001953</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.001953</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.001216</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.56640625</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.568359375</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.5673828125</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.000977</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.000977</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.000240</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Kết quả $x \approx 0.567383$ với sai số không quá $0.000977$. Nghiệm đúng là $0.567143$.
+
+Sai số thật **không giảm đều**: bước 4 gần nghiệm hơn bước 5. Chỉ có cận giảm đều một nửa.
+
+**▸ BÀI 2. DÂY CUNG**
+
+Giải lại bài 1 bằng dây cung, dừng khi cận sai số dưới $10^{-4}$.
+
+**Áp dụng công thức.** Trên $[0, 1]$: $|f'(x)| = 1 + e^{-x}$ nên $m = 1 + e^{-1} \approx 1.3679$, $M = 2$.
+$$
+c_1 = \frac{0 \cdot f(1) - 1 \cdot f(0)}{f(1) - f(0)} = \frac{-1}{-0.632121 - 1} \approx 0.6127
+$$
+
+![Đầu a = 0 đứng yên, dây cung tiến dần tới nghiệm từ bên phải](/content/MAT3525/C2/vi-tri-sai.gif)
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$a$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$b$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$c_n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$f(c_n)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\lvert f(c_n) \rvert / m$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$\frac{M-m}{m}\lvert c_n - c_{n-1} \rvert$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$|E_t|$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.000000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.612700</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.070814$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.051769</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.045557</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.612700</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.572181</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.007888$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.005767</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.018724</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.005038</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.572181</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.567703</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.000877$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.000641</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.002069</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.000560</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.567703</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.567206</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-9.76 \times 10^{-5}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$7.13 \times 10^{-5}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.000230</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$6.23 \times 10^{-5}$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.567206</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.567150</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1.09 \times 10^{-5}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$7.93 \times 10^{-6}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.56 \times 10^{-5}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$6.92 \times 10^{-6}$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.567150</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.567144</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-1.21 \times 10^{-6}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$8.82 \times 10^{-7}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.84 \times 10^{-6}$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$7.70 \times 10^{-7}$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Dừng ở $n = 4$: $x \approx 0.56721$. Chia đôi cần $\log_2 10^4 \approx 13.3$, tức 14 bước cho cùng yêu cầu.
+
+**▸ BÀI 3. QUẢ CẦU NỔI**
+
+Quả cầu bán kính 1 dm, khối lượng riêng bằng $0.6$ lần nước. Phần chìm sâu $h$ dm bao nhiêu? Dừng khi $|\varepsilon_a| < 1\%$.
+
+**Lập phương trình.** Thể tích phần chìm là $\dfrac{\pi h^2(3 - h)}{3}$, bằng $0.6$ lần thể tích cả quả cầu $\dfrac{4\pi}{3}$:
+$$
+f(h) = h^3 - 3h^2 + 2.4 = 0, \qquad 0 < h < 2
+$$
+
+$f(0) = 2.4 > 0$, $f(2) = -1.6 < 0$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$a$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$b$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$h_n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$f(h_n)$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$|\varepsilon_a|$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.40000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.97500$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$33.33\%$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.25</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.33438$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$20.00\%$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.25</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.125</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.02695</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$11.11\%$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.125</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.25</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.1875</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.15591$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$5.26\%$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">6</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.125</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.1875</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.15625</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.06494$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$2.70\%$</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.125</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.15625</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.140625</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$-0.01909$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$1.37\%$</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.125</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.140625</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.1328125</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.00391</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">$0.69\%$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Quả cầu chìm khoảng $1.13$ dm. Nghiệm đúng hơn là $1.13414$, sai số tương đối thật $0.12\%$, nhỏ hơn $|\varepsilon_a|$.
+
+**▸ BÀI 4. KHI DÂY CUNG CHẠY CHẬM**
+
+Giải $x^{10} - 1 = 0$ trên $(0, 1.3)$.
+
+![Đồ thị cong mạnh nên đầu 1.3 đứng yên, dây cung nhích từng chút](/content/MAT3525/C2/vi-tri-sai-cham.gif)
+
+Đồ thị gần như nằm ngang rồi dựng đứng, đầu $b = 1.3$ không bao giờ thay đổi, nên mỗi bước chỉ nhích được một chút.
+
+**Cách sửa (Illinois).** Một đầu đứng yên hai lần liên tiếp thì **chia đôi** giá trị $f$ tại đầu đó khi tính $c_n$.
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">$n$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Chia đôi</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dây cung</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Dây cung, có sửa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">1</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.650000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.094300</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.094300</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">2</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.975000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.181759</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.181759</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">3</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.137500</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.262874</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.333017</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">5</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.015625</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.407878</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.846364</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">8</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.000391</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.588145</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.982801</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">10</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.999121</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.686943</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.999676</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">12</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.000073</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.770099</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.000006</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">20</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.000000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.955334</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">40</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.000000</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.999762</td>
+        <td className="border border-primary/20 px-4 py-2 text-center"></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Số bước để sai số dưới $10^{-4}$: chia đôi 12, dây cung 44, dây cung có sửa 11.
+
+**▸ CHƯƠNG TRÌNH**
+
+```python title="phuong_phap_dong.py"
+import math
+
+def chia_doi(f, a, b, eps):
+    n = math.ceil(math.log2((b - a) / eps))      # số bước biết trước
+    for k in range(1, n + 1):
+        c = (a + b) / 2
+        if f(a) * f(c) <= 0:
+            b = c
+        else:
+            a = c
+    return c, n
+
+def day_cung(f, a, b, m, eps, toi_da=1000):
+    for k in range(1, toi_da + 1):
+        c = (a * f(b) - b * f(a)) / (f(b) - f(a))
+        if abs(f(c)) / m < eps:                  # cận hậu nghiệm
+            return c, k
+        if f(a) * f(c) < 0:
+            b = c
+        else:
+            a = c
+
+f = lambda x: math.exp(-x) - x
+for eps in (1e-3, 1e-6, 1e-9):
+    x, n = chia_doi(f, 0, 1, eps)
+    y, k = day_cung(f, 0, 1, 1 + math.exp(-1), eps)
+    print(f"eps = {eps:.0e}: chia đôi {x:.10f} sau {n} bước, dây cung {y:.10f} sau {k} bước")
+```
+
+```output
+eps = 1e-03: chia đôi 0.5673828125 sau 10 bước, dây cung 0.5677032142 sau 3 bước
+eps = 1e-06: chia đôi 0.5671434402 sau 20 bước, dây cung 0.5671440604 sau 6 bước
+eps = 1e-09: chia đôi 0.5671432903 sau 30 bước, dây cung 0.5671432905 sau 10 bước
+```
+
+**▸ BÀI TỰ LÀM**
+
+<div className="overflow-x-auto my-6">
+  <table className="border-collapse text-sm w-full">
+    <thead>
+      <tr className="bg-primary/10">
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Phương trình</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số bước chia đôi cho $10^{-4}$</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết quả</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Số bước dây cung</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Kết quả</th>
+        <th className="border border-primary/20 px-4 py-2 text-center font-semibold">Nghiệm đúng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x^3 + 4x^2 - 10 = 0$ trên $(1, 2)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">14</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.365173</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">7</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.365203</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.36523001</td>
+      </tr>
+      <tr className="bg-primary/5">
+        <td className="border border-primary/20 px-4 py-2 text-center">$x = \cos x$ trên $(0, 1)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">14</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.739075</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.739078</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">0.73908513</td>
+      </tr>
+      <tr>
+        <td className="border border-primary/20 px-4 py-2 text-center">$x \ln x = 1$ trên $(1, 2)$</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">14</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.763245</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">4</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.763220</td>
+        <td className="border border-primary/20 px-4 py-2 text-center">1.76322283</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Cận $m$ dùng cho dây cung lần lượt là $11$, $1$, $1$.
+
+**▸ ⚠️ LƯU Ý**
+
+- Phải kiểm tra $f(a)f(b) < 0$ trước. Nghiệm kép như $(x-1)^2 = 0$ không đổi dấu nên không dùng được.
+- $f$ đổi dấu qua điểm gián đoạn, ví dụ $\dfrac{1}{x}$ trên $(-1, 1)$, thì phương pháp vẫn chạy nhưng ra số sai.
+- Lý thuyết: [chia đôi](/subjects/mat2404-giai-tich-so/chuong-2-phuong-trinh-phi-tuyen/2-phuong-phap-chia-doi), [dây cung](/subjects/mat2404-giai-tich-so/chuong-2-phuong-trinh-phi-tuyen/3-phuong-phap-day-cung).
