@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://ithus.bigdragon.info.vn"),
   title: "itHUS - From Big DragoN",
   description:
-    "itHUS tổng hợp bài học các môn Toán - Tin tại Trường ĐH Khoa học Tự nhiên, ĐHQGHN (HUS): Lập trình cơ bản, Lập trình hướng đối tượng, Toán rời rạc, Lý thuyết Galois, Phương trình vi phân, Phương trình đạo hàm riêng, Học máy, Tối ưu hóa, Giải tích số, Thị giác máy tính, Hệ thống máy tính, Phân tích thống kê nhiều chiều, Khai phá dữ liệu lớn, Cơ sở dữ liệu.",
+    "itHUS tổng hợp bài học các môn Toán - Tin tại Trường ĐH Khoa học Tự nhiên, ĐHQGHN (HUS): Lập trình cơ bản, Lập trình hướng đối tượng, Toán rời rạc, Lý thuyết Galois, Phương trình vi phân, Phương trình đạo hàm riêng, Học máy, Tối ưu hóa, Giải tích số, Thực hành tính toán, Thị giác máy tính, Hệ thống máy tính, Phân tích thống kê nhiều chiều, Khai phá dữ liệu lớn, Cơ sở dữ liệu, Cấu trúc dữ liệu và thuật toán.",
   openGraph: { siteName: "itHUS", locale: "vi_VN", type: "website" },
 };
 

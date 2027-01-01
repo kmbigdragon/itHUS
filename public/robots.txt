@@ -14,6 +14,8 @@ Allow: /subjects/mat3409-giai-tich-ham-ung-dung
 Allow: /subjects/mat3452-phan-tich-thong-ke-nhieu-chieu
 Allow: /subjects/mat3500-toan-roi-rac
 Allow: /subjects/mat3507-co-so-du-lieu
+Allow: /subjects/mat3514-cau-truc-du-lieu-va-thuat-toan
+Allow: /subjects/mat3525-thuc-hanh-tinh-toan
 Allow: /subjects/mat3533-hoc-may
 Allow: /subjects/mat3562-thi-giac-may-tinh
 Allow: /subjects/mat3565-nhap-mon-khai-pha-cac-tap-du-lieu-lon

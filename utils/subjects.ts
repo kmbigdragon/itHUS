@@ -15,6 +15,8 @@ export const COMPLETED_SUBJECTS = [
   "MAT3452",
   "MAT3500",
   "MAT3507",
+  "MAT3514",
+  "MAT3525",
   "MAT3533",
   "MAT3562",
   "MAT3565",
