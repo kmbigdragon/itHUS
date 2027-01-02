@@ -6,7 +6,7 @@ export function Delta({ now, before }: { now: number; before: number }) {
   if (before === 0 && now === 0) return null;
   if (before === 0) {
     return (
-      <span className="inline-flex items-center gap-1 text-[#006c10]">
+      <span className="inline-flex items-center gap-1 text-up">
         <LuTrendingUp aria-hidden /> kỳ trước là 0
       </span>
     );
@@ -22,11 +22,11 @@ export function Delta({ now, before }: { now: number; before: number }) {
     );
   }
   return change > 0 ? (
-    <span className="inline-flex items-center gap-1 text-[#006c10]">
+    <span className="inline-flex items-center gap-1 text-up">
       <LuTrendingUp aria-hidden /> +{text}
     </span>
   ) : (
-    <span className="inline-flex items-center gap-1 text-[#b42324]">
+    <span className="inline-flex items-center gap-1 text-down">
       <LuTrendingDown aria-hidden /> −{text}
     </span>
   );
@@ -46,7 +46,7 @@ export function RankMove({ moved }: { moved: number | null }) {
   }
   return (
     <span
-      className={`text-xs whitespace-nowrap tabular-nums ${moved > 0 ? "text-[#006c10]" : "text-[#b42324]"}`}
+      className={`text-xs whitespace-nowrap tabular-nums ${moved > 0 ? "text-up" : "text-down"}`}
       aria-label={`${moved > 0 ? "tăng" : "giảm"} ${Math.abs(moved)} bậc`}
     >
       {moved > 0 ? "▲" : "▼"} {Math.abs(moved)}

@@ -19,6 +19,9 @@ import {
 import { SimplexTable } from "@/components/mdx/SimplexTable";
 import { SimplexSolver } from "@/components/mdx/SimplexSolver";
 import { TwoPhaseSimplexSolver } from "@/components/mdx/TwoPhaseSimplexSolver";
+import { Figure } from "@/components/mdx/Figure";
+import { Fourier } from "@/components/mdx/Fourier";
+import { FigureZoom } from "@/components/mdx/FigureZoom";
 import { Formula } from "@/components/mdx/Formula";
 import { CodeBlock, InlineCode } from "@/components/mdx/CodeBlock";
 import { remarkCodeFile } from "@/utils/remarkCodeFile";
@@ -127,7 +130,7 @@ export async function generateMetadata({
 ========================= */
 function Breadcrumb({ items }: { items: { name: string; href: string }[] }) {
   return (
-    <nav aria-label="Đường dẫn" className="mb-4 text-sm text-primary/60">
+    <nav aria-label="Đường dẫn" className="mb-3 text-xs sm:mb-4 sm:text-sm text-primary/60">
       <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
         <li>
           <Link
@@ -177,7 +180,7 @@ function ItemRow({ node }: { node: TreeNode }) {
     <li>
       <Link
         href={`/subjects/${node.path}`}
-        className="flex items-start gap-3 rounded-lg px-3 py-2 text-sm text-primary/85 transition-colors hover:bg-accent/15 hover:text-primary"
+        className="flex items-start gap-3 rounded-lg px-3 py-2.5 text-sm text-primary/85 sm:py-2 transition-colors hover:bg-accent/15 hover:text-primary"
       >
         <Icon aria-hidden className="mt-0.5 shrink-0 text-primary/40" />
         <span className="min-w-0 flex-1">{node.name}</span>
@@ -212,7 +215,7 @@ function FolderContents({ nodes }: { nodes: TreeNode[] }) {
         block.type === "files" ? (
           <ul
             key={block.items[0].path}
-            className="rounded-xl border border-primary/10 bg-white p-2"
+            className="rounded-xl border border-primary/10 bg-surface p-2"
           >
             {block.items.map((n) => (
               <ItemRow key={n.path} node={n} />
@@ -221,7 +224,7 @@ function FolderContents({ nodes }: { nodes: TreeNode[] }) {
         ) : (
           <section
             key={block.node.path}
-            className="overflow-hidden rounded-xl border border-primary/10 bg-white"
+            className="overflow-hidden rounded-xl border border-primary/10 bg-surface"
           >
             <Link
               href={`/subjects/${block.node.path}`}
@@ -297,29 +300,31 @@ export default async function Page({ params }: PageProps) {
         </>
       )}
 
-      <div className="w-full min-w-0 max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+      <div className="w-full min-w-0 max-w-4xl px-4 py-6 sm:px-6 sm:py-12">
         {!isSubjectRoot && <Breadcrumb items={breadcrumb.slice(0, -1)} />}
 
         {/* ================= FILE ================= */}
         {data && data.type === "mdx" && (
           <>
             <h1
-              className={`text-3xl font-bold text-primary wrap-break-word ${STATS_URL ? "mb-2" : "mb-6"}`}
+              className={`text-2xl sm:text-3xl font-bold text-primary wrap-break-word ${STATS_URL ? "mb-2" : "mb-6"}`}
             >
               {data.title}
             </h1>
             {STATS_URL && <LessonStats path={currentHref} className="mb-6" />}
 
-            <article className="leading-7 [&_h1]:text-3xl [&_h1]:font-bold [&_h1]:mb-4 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mt-8 [&_h2]:mb-3 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:mt-6 [&_h3]:mb-2 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-4 [&_li]:mb-1 [&_p]:mb-4 [&_a]:text-secondary [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-primary [&_hr]:my-8 [&_hr]:border-primary/10 [&_.katex-display]:overflow-x-auto [&_.katex-display]:overflow-y-hidden [&_.katex-display]:py-1 [&_.katex]:max-w-full max-w-none wrap-break-word">
+            <article className="text-[0.9375rem] leading-[1.7] sm:text-[1rem] sm:leading-7 [&_h1]:text-2xl sm:[&_h1]:text-3xl [&_h1]:font-bold [&_h1]:mb-4 [&_h2]:text-xl sm:[&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mt-8 [&_h2]:mb-3 dark:[&_h2]:text-secondary [&_h3]:text-lg sm:[&_h3]:text-xl [&_h3]:font-bold [&_h3]:mt-6 [&_h3]:mb-2 [&_ul]:list-disc [&_ul]:pl-5 sm:[&_ul]:pl-6 [&_ul]:mb-4 [&_ol]:list-decimal [&_ol]:pl-5 sm:[&_ol]:pl-6 [&_ol]:mb-4 [&_li]:mb-1 [&_p]:mb-4 [&_a]:text-secondary [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-primary [&_hr]:my-8 [&_hr]:border-primary/10 [&_.katex-display]:overflow-x-auto [&_.katex-display]:overflow-y-hidden [&_.katex-display]:py-1 [&_.katex]:max-w-full max-w-none wrap-break-word">
               <MDXRemote
                 source={data.content}
                 components={{
                   pre: CodeBlock,
                   code: InlineCode,
+                  img: Figure,
                   SimplexTable,
                   SimplexSolver,
                   TwoPhaseSimplexSolver,
                   Formula,
+                  Fourier,
                 }}
                 options={{
                   mdxOptions: {
@@ -329,6 +334,7 @@ export default async function Page({ params }: PageProps) {
                 }}
               />
             </article>
+            <FigureZoom />
             <AdSlot position="bottom" className="mt-12" />
           </>
         )}
@@ -337,7 +343,7 @@ export default async function Page({ params }: PageProps) {
           <>
             <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h1 className="text-3xl font-bold text-primary wrap-break-word">
+                <h1 className="text-2xl sm:text-3xl font-bold text-primary wrap-break-word">
                   {data.title}
                 </h1>
                 {STATS_URL && (
@@ -390,7 +396,7 @@ export default async function Page({ params }: PageProps) {
                     <CompletedBadge variant="label" />
                   )}
                 </div>
-                <h1 className="text-3xl font-bold text-primary wrap-break-word">
+                <h1 className="text-2xl sm:text-3xl font-bold text-primary wrap-break-word">
                   {getSubjectTitle(node.name)}
                 </h1>
                 <p className="mt-2 text-sm text-primary/60">
@@ -402,7 +408,7 @@ export default async function Page({ params }: PageProps) {
                     first && (
                       <Link
                         href={`/subjects/${first.path}`}
-                        className="mt-5 inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-accent/80"
+                        className="cta mt-5 inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold"
                       >
                         Bắt đầu đọc <LuArrowRight aria-hidden />
                       </Link>
@@ -412,7 +418,7 @@ export default async function Page({ params }: PageProps) {
               </header>
             ) : (
               <header className="mb-6">
-                <h1 className="text-2xl font-bold text-primary wrap-break-word">
+                <h1 className="text-xl sm:text-2xl font-bold text-primary wrap-break-word">
                   {node.name}
                 </h1>
                 <p className="mt-1 text-sm text-primary/60">

@@ -4,68 +4,89 @@ import { FaBook } from "react-icons/fa";
 import { LuArrowRight } from "react-icons/lu";
 import SocialButtons from "@/components/home/SocialButtons";
 import OpenSearchButton from "@/components/home/OpenSearchButton";
+import { Circuit } from "@/components/backdrop/Circuit";
+import { Logo } from "@/components/Logo";
 import { ContributeSection } from "@/components/home/ContributeSection";
 import { SubjectCard } from "@/components/subjects/SubjectCard";
 import { buildTree } from "@/utils/tree";
+import { pickFeatured } from "@/utils/featured";
 import { isCompletedSubject } from "@/utils/subjects";
 
 export const dynamic = "force-static";
 
-export default function Home() {
+// Vài ký hiệu trôi nhẹ ở khoảng trống hai bên ảnh
+const SYMBOLS = [
+  ["∫", "top-2 left-[6%] font-serif text-4xl italic md:text-5xl"],
+  ["</>", "top-[16%] right-[3%] font-mono text-xl font-semibold md:text-2xl"],
+  ["λ", "bottom-[8%] right-[9%] font-serif text-3xl italic md:text-4xl"],
+  ["01", "bottom-[20%] left-[3%] font-mono text-lg font-semibold md:text-xl"],
+];
+
+export default async function Home() {
   const subjects = buildTree().filter((n) => !n.isFile);
   const completed = subjects.filter((s) => isCompletedSubject(s.name));
+  const featured = await pickFeatured(completed, 8);
 
   return (
-    <div className="bg-base text-primary min-h-screen">
+    <div className="bg-tint text-primary min-h-screen">
       {/* HERO */}
-      <section className="flex flex-col items-center justify-center text-center px-6 py-20 md:py-28 bg-primary text-base">
-        <Image
-          src="/itHUS_LOGO.webp"
-          alt="itHUS"
-          width={1200}
-          height={600}
-          loading="eager"
-          className="w-64 md:w-80 h-auto mb-10 md:mb-14 transition-all duration-300 drop-shadow-[0_0_8px_var(--color-accent)]"
-        />
+      <section className="relative isolate overflow-hidden px-6 py-16 md:py-28 band-hero text-base">
+        <Circuit labels className="-z-10" />
 
-        <h1 className="text-4xl md:text-5xl font-bold mb-6">
-          Chào mừng bạn đến với itHUS
-        </h1>
+        <div className="flex flex-col items-center text-center">
+          <Logo
+            width={1200}
+            height={600}
+            className="w-60 md:w-80 h-auto mb-8 md:mb-14 drop-shadow-[0_0_8px_var(--color-accent)]"
+          />
 
-        <p className="max-w-2xl text-base/80 mb-8">
-          Nơi tổng hợp các kiến thức về Toán, Lập trình và nhiều lĩnh vực khác
-        </p>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 md:mb-6">
+            Chào mừng bạn đến với{" "}
+            <span className="dark:text-secondary">itHUS</span>
+          </h1>
 
-        {/* CTA */}
-        <div className="flex flex-col sm:flex-row items-center gap-3">
-          <Link
-            href="/subjects"
-            className="flex items-center gap-3 bg-accent text-primary px-6 py-3.5 rounded-xl font-semibold hover:bg-accent/85 transition-colors shadow-lg"
-          >
-            <FaBook /> Khám phá các Môn học
-          </Link>
-          <OpenSearchButton />
+          <p className="max-w-2xl text-base/80 mb-8">
+            Nơi tổng hợp các kiến thức về Toán, Lập trình và nhiều lĩnh vực khác
+          </p>
+
+          {/* CTA */}
+          <div className="flex flex-col sm:flex-row items-center gap-3">
+            <Link
+              href="/subjects"
+              className="cta flex items-center gap-3 px-6 py-3.5 rounded-xl font-semibold shadow-lg"
+            >
+              <FaBook /> Khám phá các Môn học
+            </Link>
+            <OpenSearchButton />
+          </div>
         </div>
       </section>
 
-      {/* MÔN ĐÃ HOÀN THÀNH */}
+      {/* MÔN TIÊU BIỂU */}
       {completed.length > 0 && (
-        <section className="bg-secondary/10 py-14 md:py-20 px-5 sm:px-6">
+        <section className="bg-secondary/10 dark:bg-band py-10 md:py-20 px-4 sm:px-6">
           <div className="max-w-6xl mx-auto">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
-              <h2 className="text-2xl font-bold">Môn đã hoàn thành</h2>
-              <Link
-                href="/subjects"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-secondary hover:underline"
-              >
-                Xem tất cả {subjects.length} môn <LuArrowRight aria-hidden />
-              </Link>
-            </div>
+            <h2 className="text-2xl font-bold">Môn đã hoàn thành</h2>
+            <p className="mt-1.5 mb-6 text-sm text-primary/70 sm:mb-8">
+              {featured.byViews
+                ? `Những môn được xem nhiều nhất trong ${completed.length} môn đã đủ bài`
+                : `Vài môn tiêu biểu trong ${completed.length} môn đã đủ bài`}
+            </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {completed.map((s) => (
+            {/* Luôn là 2 hàng: điện thoại 4 thẻ, máy tính 8 thẻ */}
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 max-lg:[&>:nth-child(n+5)]:hidden">
+              {featured.subjects.map((s) => (
                 <SubjectCard key={s.path} subject={s} />
               ))}
+            </div>
+
+            <div className="mt-8 text-center sm:mt-10">
+              <Link
+                href="/subjects"
+                className="cta inline-flex items-center gap-2 rounded-xl px-6 py-3 font-semibold shadow-lg"
+              >
+                Xem tất cả {subjects.length} môn học <LuArrowRight aria-hidden />
+              </Link>
             </div>
           </div>
         </section>
@@ -77,7 +98,17 @@ export default function Home() {
                     flex flex-col md:flex-row gap-10 md:gap-16 items-center"
       >
         {/* RIGHT (Avatar lên trước trên mobile) */}
-        <div className="flex-1 flex justify-center order-1 md:order-2">
+        <div className="relative w-full flex-1 flex justify-center order-1 md:order-2">
+          {SYMBOLS.map(([text, position], i) => (
+            <span
+              key={text}
+              aria-hidden
+              className={`symbol loop text-accent ${position}`}
+              style={{ animationDelay: `${-i * 2.6}s` }}
+            >
+              {text}
+            </span>
+          ))}
           <div
             className="w-48 h-48 sm:w-56 sm:h-56 md:w-80 md:h-80 
                     rounded-2xl bg-secondary/20 backdrop-blur 

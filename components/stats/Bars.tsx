@@ -40,7 +40,7 @@ export function Bars({
 /** Chú thích khi rê chuột lên một thanh. Phần tử cha cần có class "group relative". */
 export function BarHint({ children }: { children: ReactNode }) {
   return (
-    <span className="pointer-events-none absolute right-0 bottom-full z-10 w-max max-w-full rounded-lg border border-primary/10 bg-white px-3 py-1.5 text-sm text-primary opacity-0 shadow-lg transition-opacity group-hover:opacity-100">
+    <span className="pointer-events-none absolute right-0 bottom-full z-10 w-max max-w-full rounded-lg border border-primary/10 bg-surface px-3 py-1.5 text-sm text-primary opacity-0 shadow-lg transition-opacity group-hover:opacity-100">
       {children}
     </span>
   );

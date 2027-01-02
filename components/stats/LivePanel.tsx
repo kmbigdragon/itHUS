@@ -11,7 +11,7 @@ export function LivePanel() {
   useEffect(() => watchLive(), []);
 
   return (
-    <section className="flex min-w-0 flex-col rounded-xl border border-primary/10 bg-white p-4 sm:p-5">
+    <section className="flex min-w-0 flex-col rounded-xl border border-primary/10 bg-surface p-4 sm:p-5">
       <h2 className="flex items-center gap-2 font-semibold text-primary">
         <span
           aria-hidden

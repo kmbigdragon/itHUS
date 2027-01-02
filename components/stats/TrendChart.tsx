@@ -228,14 +228,14 @@ export function TrendChart({
             cx={x(index ?? points.length - 1)}
             cy={y(points[index ?? points.length - 1]?.[metric] ?? 0)}
             r={4.5}
-            className="fill-chart stroke-white stroke-2"
+            className="fill-chart stroke-surface stroke-2"
           />
         </svg>
       )}
 
       {point && index !== null && (
         <div
-          className="pointer-events-none absolute top-2 z-10 w-max rounded-lg border border-primary/10 bg-white px-3 py-2 text-sm shadow-lg"
+          className="pointer-events-none absolute top-2 z-10 w-max rounded-lg border border-primary/10 bg-surface px-3 py-2 text-sm shadow-lg"
           style={
             x(index) > width / 2
               ? { right: width - x(index) + 10 }

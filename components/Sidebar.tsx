@@ -36,7 +36,7 @@ export default function Sidebar({ tree }: { tree: TreeNode[] }) {
   return (
     <aside
       data-scroll-container
-      className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-72 shrink-0 self-start overflow-y-auto border-r border-primary/10 bg-primary/5 px-3 py-6 xl:block"
+      className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-72 shrink-0 self-start overflow-y-auto border-r border-primary/10 bg-primary/5 dark:bg-band px-3 py-6 xl:block"
     >
       <SubjectNav subject={subject} />
     </aside>
@@ -72,7 +72,7 @@ export function MobileSubjectBar({ tree }: { tree: TreeNode[] }) {
 
   return (
     <>
-      <div className="sticky top-16 z-30 border-b border-primary/10 bg-white xl:hidden">
+      <div className="sticky top-16 z-30 border-b border-primary/10 bg-page xl:hidden">
         <div className="mx-auto flex max-w-4xl items-center gap-3 px-4 py-2 sm:px-6">
           <button
             type="button"
@@ -102,7 +102,7 @@ export function MobileSubjectBar({ tree }: { tree: TreeNode[] }) {
             className="absolute inset-0 bg-black/40"
             onClick={() => setOpenPath(null)}
           />
-          <div className="absolute inset-y-0 left-0 flex w-80 max-w-[85vw] flex-col bg-white shadow-xl">
+          <div className="absolute inset-y-0 left-0 flex w-80 max-w-[85vw] flex-col bg-surface shadow-xl">
             <div className="flex items-center justify-between border-b border-primary/10 px-4 py-3">
               <span className="font-semibold text-primary">Mục lục</span>
               <button
@@ -233,15 +233,15 @@ function FileItem({
         href={href}
         onClick={onNavigate}
         aria-current={isActive ? "page" : undefined}
-        className={`flex items-start gap-2 rounded-md px-2 py-1.5 text-sm leading-snug transition-colors ${
+        className={`flex items-start gap-2 rounded-md px-2 py-2 text-sm leading-snug xl:py-1.5 transition-colors ${
           isActive
-            ? "bg-accent font-semibold text-primary"
+            ? "bg-accent font-semibold text-on-accent"
             : "text-primary/75 hover:bg-accent/15 hover:text-primary"
         }`}
       >
         <Icon
           aria-hidden
-          className={`mt-0.5 shrink-0 ${isActive ? "text-primary" : "text-primary/40"}`}
+          className={`mt-0.5 shrink-0 ${isActive ? "text-on-accent" : "text-primary/40"}`}
         />
         <span className="min-w-0">{node.name}</span>
       </Link>
@@ -279,7 +279,7 @@ function FolderItem({
           onClick={() => setToggle({ path: pathname, open: !open })}
           aria-expanded={open}
           aria-label={open ? `Thu gọn ${node.name}` : `Mở ${node.name}`}
-          className="mt-0.5 shrink-0 rounded-md p-1.5 text-primary/50 transition-colors hover:bg-accent/15 hover:text-primary"
+          className="mt-0.5 shrink-0 rounded-md p-2 text-primary/50 xl:p-1.5 transition-colors hover:bg-accent/15 hover:text-primary"
         >
           <LuChevronRight
             aria-hidden
@@ -290,7 +290,7 @@ function FolderItem({
           href={href}
           onClick={onNavigate}
           aria-current={isActive ? "page" : undefined}
-          className={`min-w-0 flex-1 rounded-md px-1.5 py-1.5 text-sm font-semibold leading-snug transition-colors ${
+          className={`min-w-0 flex-1 rounded-md px-1.5 py-2 text-sm font-semibold xl:py-1.5 leading-snug transition-colors ${
             isActive
               ? "bg-accent/25 text-primary"
               : "text-primary/90 hover:bg-accent/15 hover:text-primary"

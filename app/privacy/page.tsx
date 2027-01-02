@@ -62,7 +62,7 @@ export default function PrivacyPage() {
       <h1 className="text-3xl font-bold text-primary">
         Chính sách quyền riêng tư
       </h1>
-      <p className="mt-2 text-sm text-primary/60">Cập nhật ngày 29/12/2026</p>
+      <p className="mt-2 text-sm text-primary/60">Cập nhật ngày 02/01/2027</p>
 
       <p className="mt-6">
         Trang này áp dụng cho <strong>ithus.bigdragon.info.vn</strong> và{" "}
@@ -140,6 +140,17 @@ export default function PrivacyPage() {
         <p>
           Số liệu tổng hợp được công khai ở trang thống kê. Dữ liệu này không
           được bán hay chuyển cho bên quảng cáo.
+        </p>
+      </Section>
+
+      <Section title="Nền sáng, tối">
+        <p>
+          itHUS theo cài đặt sáng hoặc tối của máy. Nếu bạn bấm nút để chọn khác
+          với máy, trình duyệt nhớ lựa chọn đó trong localStorage với tên{" "}
+          <code className="rounded bg-primary/5 px-1.5 py-0.5 text-sm">
+            ithus-theme
+          </code>
+          . Lựa chọn này không được gửi đi đâu.
         </p>
       </Section>
 

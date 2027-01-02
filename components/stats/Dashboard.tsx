@@ -101,7 +101,7 @@ export function Dashboard({ subjects }: { subjects: SubjectOption[] }) {
       {failed && (
         <div
           role="alert"
-          className="flex flex-wrap items-center gap-3 rounded-xl border border-primary/15 bg-white px-4 py-3 text-sm text-primary"
+          className="flex flex-wrap items-center gap-3 rounded-xl border border-primary/15 bg-surface px-4 py-3 text-sm text-primary"
         >
           <LuTriangleAlert aria-hidden className="shrink-0 text-primary/60" />
           <span className="min-w-0 flex-1">
@@ -352,7 +352,7 @@ function Tile({
   pick?: (t: Totals) => number;
 }) {
   return (
-    <div className="rounded-xl border border-primary/10 bg-white px-4 py-3">
+    <div className="rounded-xl border border-primary/10 bg-surface px-4 py-3">
       <p className="text-sm text-primary/60">{label}</p>
       <p className="mt-1 text-2xl font-semibold text-primary">{value}</p>
       {(extra || before) && (

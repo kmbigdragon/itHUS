@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { FaGithub } from "react-icons/fa";
 import { LuArrowUpRight, LuBookOpen } from "react-icons/lu";
+import { Circuit } from "@/components/backdrop/Circuit";
+import { Terminal } from "@/components/home/Terminal";
 
 const REPO_URL = "https://github.com/kmbigdragon/itHUS";
 
@@ -57,8 +59,9 @@ export function ContributeSection() {
     <section
       id="dong-gop"
       aria-labelledby="dong-gop-title"
-      className="bg-primary px-5 py-16 text-base sm:px-6 md:py-24"
+      className="relative isolate overflow-hidden band-glow px-5 py-12 text-base sm:px-6 md:py-24"
     >
+      <Circuit sides className="-z-10 opacity-60" />
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
         {/* Nội dung */}
         <div>
@@ -66,7 +69,8 @@ export function ContributeSection() {
             id="dong-gop-title"
             className="text-2xl font-bold sm:text-3xl"
           >
-            Cùng đóng góp cho itHUS
+            Cùng đóng góp cho{" "}
+            <span className="dark:text-secondary">itHUS</span>
           </h2>
           <p className="mt-4 max-w-xl leading-relaxed text-base/75">
             itHUS là dự án mã nguồn mở. Nếu bạn thấy bài nào sai hoặc còn
@@ -98,7 +102,7 @@ export function ContributeSection() {
               href={REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-accent px-6 py-3.5 font-semibold text-primary transition-colors hover:bg-accent/85"
+              className="cta inline-flex items-center justify-center gap-2.5 rounded-xl px-6 py-3.5 font-semibold"
             >
               <FaGithub aria-hidden size={18} /> Xem trên GitHub
             </a>
@@ -150,22 +154,7 @@ export function ContributeSection() {
             />
           </a>
 
-          <pre className="overflow-x-auto px-5 py-5 font-mono text-[13px] leading-7">
-            <code>
-              {commands.map((line, i) => (
-                <span key={i} className="block min-h-7">
-                  {line.startsWith("#") ? (
-                    <span className="text-base/40">{line}</span>
-                  ) : line.startsWith("$") ? (
-                    <>
-                      <span className="select-none text-accent">$ </span>
-                      <span className="text-base/90">{line.slice(2)}</span>
-                    </>
-                  ) : null}
-                </span>
-              ))}
-            </code>
-          </pre>
+          <Terminal lines={commands} />
 
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-base/10 px-5 py-3 text-xs text-base/50">
             <span>Next.js · MDX · KaTeX · Tailwind CSS</span>

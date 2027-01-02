@@ -210,7 +210,7 @@ export function SearchBar() {
               role="dialog"
               aria-modal="true"
               aria-label="Tìm kiếm"
-              className="flex max-h-[75vh] w-full max-w-xl flex-col overflow-hidden rounded-xl bg-primary shadow-2xl"
+              className="flex max-h-[75vh] w-full max-w-xl flex-col overflow-hidden rounded-xl bg-band shadow-2xl dark:ring-1 dark:ring-accent/25"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Ô nhập */}
@@ -268,7 +268,7 @@ export function SearchBar() {
                           onClick={close}
                           onMouseMove={() => setActive(i)}
                           className={`flex items-start gap-3 rounded-lg px-3 py-2.5 ${
-                            i === active ? "bg-secondary" : ""
+                            i === active ? "bg-band-raised" : ""
                           }`}
                         >
                           <KindIcon kind={item.kind} />

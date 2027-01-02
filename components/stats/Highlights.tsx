@@ -67,7 +67,7 @@ export function Highlights({ stats }: { stats: Stats }) {
   }
 
   return (
-    <section className="min-w-0 rounded-xl border border-primary/10 bg-white p-4 sm:p-5">
+    <section className="min-w-0 rounded-xl border border-primary/10 bg-surface p-4 sm:p-5">
       <h2 className="mb-2 font-semibold text-primary">Vài con số khác</h2>
       <dl className="divide-y divide-primary/5 text-sm">
         {items.map(([name, value]) => (

@@ -7,7 +7,9 @@ import { useEffect, useRef, useState } from "react";
 import { FaXmark } from "react-icons/fa6";
 import { LuMenu, LuX } from "react-icons/lu";
 import { STATS_URL } from "@/utils/stats";
+import { Logo } from "./Logo";
 import { SearchBar } from "./SearchBar";
+import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
   { href: "/", label: "Trang chủ" },
@@ -45,21 +47,18 @@ export default function Navbar() {
   }, [menuOpen]);
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 bg-primary/90 backdrop-blur-md shadow-md">
+    <nav className="fixed top-0 left-0 w-full z-50 bg-band/90 backdrop-blur-md shadow-md dark:border-b dark:border-primary/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4 h-16">
         {/* Logo */}
         <Link
           href="/"
           aria-label="itHUS - Trang chủ"
-          className="flex shrink-0 items-center gap-3 group"
+          className="flex shrink-0 items-center gap-2 group sm:gap-3"
         >
-          <Image
-            src="/itHUS_LOGO.webp"
-            alt="itHUS"
+          <Logo
             width={120}
             height={60}
-            loading="eager"
-            className="h-9 w-auto transition-all duration-300 group-hover:drop-shadow-[0_0_8px_var(--color-accent)]"
+            className="h-8 w-auto transition-all duration-300 group-hover:drop-shadow-[0_0_8px_var(--color-accent)] sm:h-9"
           />
 
           <div className="flex pl-0.5 text-base/30 justify-center items-center">
@@ -72,11 +71,11 @@ export default function Navbar() {
             width={120}
             height={60}
             loading="eager"
-            className="h-9 w-auto transition-all duration-300 group-hover:drop-shadow-[0_0_8px_var(--color-accent)]"
+            className="h-8 w-auto sm:h-9 transition-all duration-300 group-hover:drop-shadow-[0_0_8px_var(--color-accent)]"
           />
         </Link>
 
-        <div className="flex items-center gap-2 md:gap-6">
+        <div className="flex items-center gap-0.5 md:gap-4">
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-1">
             {links.map((l) => {
@@ -99,6 +98,7 @@ export default function Navbar() {
           </div>
 
           <SearchBar />
+          <ThemeToggle />
 
           {/* Mobile Menu */}
           <div ref={menuRef} className="relative md:hidden">
@@ -113,7 +113,7 @@ export default function Navbar() {
             </button>
 
             {menuOpen && (
-              <div className="absolute right-0 mt-3 w-48 overflow-hidden rounded-lg bg-secondary shadow-lg">
+              <div className="absolute right-0 mt-3 w-48 overflow-hidden rounded-lg bg-band-raised shadow-lg">
                 <div className="flex flex-col p-1.5">
                   {links.map((l) => {
                     const active = isActive(pathname, l.href);
@@ -125,8 +125,8 @@ export default function Navbar() {
                         aria-current={active ? "page" : undefined}
                         className={`rounded-md px-3 py-2.5 transition-colors ${
                           active
-                            ? "bg-primary/40 font-medium text-base"
-                            : "text-base/75 hover:bg-primary/30 hover:text-base"
+                            ? "bg-band/40 font-medium text-base"
+                            : "text-base/75 hover:bg-band/30 hover:text-base"
                         }`}
                       >
                         {l.label}

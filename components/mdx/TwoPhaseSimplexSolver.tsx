@@ -205,7 +205,7 @@ function SetupForm({
         </div>
         <button
           onClick={initNames}
-          className="px-4 py-2 rounded-lg bg-accent text-background text-sm font-medium hover:bg-accent/80 transition"
+          className="px-4 py-2 rounded-lg bg-accent text-on-accent text-sm font-medium hover:bg-accent/80 transition"
         >
           Tiếp →
         </button>
@@ -305,7 +305,7 @@ function SetupForm({
           </button>
           <button
             onClick={initTableau}
-            className="px-4 py-2 rounded-lg bg-accent text-background text-sm font-medium hover:bg-accent/80 transition"
+            className="px-4 py-2 rounded-lg bg-accent text-on-accent text-sm font-medium hover:bg-accent/80 transition"
           >
             Tiếp →
           </button>
@@ -407,7 +407,7 @@ function SetupForm({
               ),
             })
           }
-          className="px-4 py-2 rounded-lg bg-accent text-background text-sm font-medium hover:bg-accent/80 transition"
+          className="px-4 py-2 rounded-lg bg-accent text-on-accent text-sm font-medium hover:bg-accent/80 transition"
         >
           Bắt đầu →
         </button>
@@ -549,7 +549,7 @@ function TwoPhaseTable({
             className={[
               "px-3 py-1 rounded-full text-xs font-semibold transition",
               phase === 1
-                ? "bg-accent text-background"
+                ? "bg-accent text-on-accent"
                 : "bg-primary/10 text-primary/50",
             ].join(" ")}
           >
@@ -560,7 +560,7 @@ function TwoPhaseTable({
             className={[
               "px-3 py-1 rounded-full text-xs font-semibold transition",
               phase === 2
-                ? "bg-accent text-background"
+                ? "bg-accent text-on-accent"
                 : "bg-primary/10 text-primary/50",
             ].join(" ")}
           >
@@ -600,14 +600,14 @@ function TwoPhaseTable({
         <button
           onClick={onNext}
           disabled={isOptimal || phase1FeasibleFailed}
-          className="px-3 py-1.5 rounded-lg bg-accent text-background text-sm font-medium hover:bg-accent/80 transition disabled:opacity-30 disabled:cursor-not-allowed"
+          className="px-3 py-1.5 rounded-lg bg-accent text-on-accent text-sm font-medium hover:bg-accent/80 transition disabled:opacity-30 disabled:cursor-not-allowed"
         >
           Tiếp →
         </button>
         {phase === 1 && phase1Done && !phase1FeasibleFailed && (
           <button
             onClick={onGoPhase2}
-            className="px-3 py-1.5 rounded-lg bg-base text-primary text-sm font-medium hover:bg-blue-600 transition"
+            className="px-3 py-1.5 rounded-lg bg-tint text-primary text-sm font-medium hover:bg-blue-600 transition dark:bg-band-raised dark:hover:bg-blue-300"
           >
             Sang Pha 2 →
           </button>
@@ -1121,7 +1121,7 @@ export function TwoPhaseSimplexSolver() {
             className={[
               "px-3 py-1.5 rounded-lg text-sm transition",
               mode === m
-                ? "bg-accent text-background font-medium"
+                ? "bg-accent text-on-accent font-medium"
                 : "border border-primary/20 text-primary/60 hover:border-accent/40",
             ].join(" ")}
           >

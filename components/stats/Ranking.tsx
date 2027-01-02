@@ -56,7 +56,7 @@ export function Ranking({ stats }: { stats: Stats }) {
   const { label } = RANK_METRICS[metric];
 
   return (
-    <section className="rounded-xl border border-primary/10 bg-white p-4 sm:p-5">
+    <section className="rounded-xl border border-primary/10 bg-surface p-4 sm:p-5">
       <header className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="font-semibold text-primary">Xếp hạng bài giảng</h2>
@@ -120,7 +120,7 @@ export function Ranking({ stats }: { stats: Stats }) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Tìm bài hoặc môn"
-            className="w-full rounded-lg border border-primary/15 bg-white py-2 pr-3 pl-9 text-sm text-primary placeholder:text-primary/40 hover:border-accent"
+            className="w-full rounded-lg border border-primary/15 bg-surface py-2 pr-3 pl-9 text-sm text-primary placeholder:text-primary/40 hover:border-accent"
           />
         </label>
       </div>

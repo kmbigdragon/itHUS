@@ -14,9 +14,10 @@ export const WEEKDAYS = [
 ];
 const SHORT = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
 
-// Một màu, càng đậm càng nhiều. Ô không có lượt xem dùng màu xám gần nền.
-const RAMP = ["#c9e9e4", "#93d0c8", "#57b3a9", "#009688", "#006f66", "#004a47"];
-const NONE = "#f0f4f3";
+// Một màu, càng khác nền càng nhiều. Ô không có lượt xem dùng màu xám gần nền.
+// Giá trị cho nền sáng và nền tối nằm trong app/globals.css.
+const RAMP = [1, 2, 3, 4, 5, 6].map((i) => `var(--heat-${i})`);
+const NONE = "var(--heat-0)";
 
 /** Lượt xem theo thứ trong tuần (hàng) và giờ trong ngày (cột). */
 export function Heatmap({ rows }: { rows: number[][] }) {
@@ -55,7 +56,7 @@ export function Heatmap({ rows }: { rows: number[][] }) {
 
         {cell && (
           <div
-            className="pointer-events-none absolute z-10 w-max rounded-lg border border-primary/10 bg-white px-3 py-2 text-sm shadow-lg"
+            className="pointer-events-none absolute z-10 w-max rounded-lg border border-primary/10 bg-surface px-3 py-2 text-sm shadow-lg"
             style={{
               // Hàng dưới thì hiện phía trên ô và ngược lại, để không che ô đang xem
               ...(cell.d < 3

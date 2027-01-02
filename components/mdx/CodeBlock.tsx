@@ -74,7 +74,7 @@ const languages: Record<string, Language> = {
 
 /** `code` trong dòng. Khối code nằm trong <pre> do CodeBlock vẽ. */
 export function InlineCode(props: ComponentPropsWithoutRef<"code">) {
-  return <code className="rounded bg-secondary/30 px-1.5 py-0.5 font-mono text-[0.9em]" {...props} />;
+  return <code className="rounded bg-secondary/30 dark:bg-secondary/20 box-decoration-clone px-1.5 py-0.5 font-mono text-[0.875em] sm:text-[0.9em]" {...props} />;
 }
 
 type FenceProps = {
@@ -103,10 +103,10 @@ export async function CodeBlock({ children }: ComponentPropsWithoutRef<"pre">) {
     <figure
       data-code-block
       data-lang={lang}
-      className="my-6 overflow-hidden rounded-lg bg-[#1e1e1e] shadow-md"
+      className="my-6 overflow-hidden rounded-lg bg-code shadow-md dark:ring-1 dark:ring-primary/10"
     >
-      <figcaption className="flex items-stretch justify-between gap-3 bg-[#252526] text-xs leading-5">
-        <span className="flex min-w-0 items-center gap-2 border-t-2 border-accent bg-[#1e1e1e] px-5 py-2.5 font-mono text-white">
+      <figcaption className="flex items-stretch justify-between gap-3 bg-code-bar text-xs leading-5">
+        <span className="flex min-w-0 items-center gap-2 border-t-2 border-accent bg-code px-4 py-2.5 font-mono sm:px-5 text-white">
           <span aria-hidden className="shrink-0 text-base">
             {icon}
           </span>
@@ -119,7 +119,7 @@ export async function CodeBlock({ children }: ComponentPropsWithoutRef<"pre">) {
       </figcaption>
       {/* Đệm đặt ở <code> rộng bằng dòng dài nhất, để cuộn ngang tới cuối vẫn còn lề phải */}
       <div
-        className="text-sm leading-relaxed [&_code]:block [&_code]:w-max [&_code]:min-w-full [&_code]:px-5 [&_code]:py-5 [&_pre]:font-mono [&_pre]:whitespace-pre [&_pre]:[tab-size:4] [&_pre]:[scrollbar-color:#4f4f4f_transparent] [&_pre]:[scrollbar-width:thin]"
+        className="text-[0.8125rem] leading-relaxed sm:text-sm [&_code]:block [&_code]:w-max [&_code]:min-w-full [&_code]:px-4 [&_code]:py-4 sm:[&_code]:px-5 sm:[&_code]:py-5 [&_pre]:font-mono [&_pre]:whitespace-pre [&_pre]:[tab-size:4] [&_pre]:[scrollbar-color:color-mix(in_oklab,var(--color-accent)_45%,transparent)_transparent] [&_pre]:[scrollbar-width:thin]"
         dangerouslySetInnerHTML={{ __html: html }}
       />
     </figure>

@@ -20,7 +20,7 @@ const ScrollToTop = () => {
       title="Lên đầu trang"
       tabIndex={isVisible ? 0 : -1}
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className={`fixed bottom-6 right-6 z-40 flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-base shadow-md transition-all duration-300 hover:bg-primary ${
+      className={`fixed right-4 bottom-4 sm:right-6 sm:bottom-6 z-40 flex h-10 w-10 items-center justify-center rounded-full bg-band-raised text-base shadow-md transition-all duration-300 hover:bg-band ${
         isVisible
           ? "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-10 opacity-0"

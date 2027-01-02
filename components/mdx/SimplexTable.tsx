@@ -198,7 +198,7 @@ export function SimplexTable({
           <button
             onClick={handleNext}
             disabled={!canNext}
-            className="px-3 py-1.5 rounded-lg bg-accent text-background text-sm font-medium hover:bg-accent/80 transition disabled:opacity-30 disabled:cursor-not-allowed"
+            className="px-3 py-1.5 rounded-lg bg-accent text-on-accent text-sm font-medium hover:bg-accent/80 transition disabled:opacity-30 disabled:cursor-not-allowed"
           >
             Tiếp →
           </button>

@@ -33,7 +33,7 @@ export function Card({
 
   return (
     <section
-      className={`min-w-0 rounded-xl border border-primary/10 bg-white p-4 sm:p-5 ${className}`}
+      className={`min-w-0 rounded-xl border border-primary/10 bg-surface p-4 sm:p-5 ${className}`}
     >
       <header className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div className="min-w-0">
@@ -71,7 +71,7 @@ function DataTable({ table, label }: { table: Table; label: string }) {
   return (
     <div className="max-h-96 overflow-auto">
       <table className="w-full text-sm" aria-label={label}>
-        <thead className="sticky top-0 bg-white">
+        <thead className="sticky top-0 bg-surface">
           <tr className="border-b border-primary/15 text-left text-primary/60">
             {table.head.map((h, i) => (
               <th

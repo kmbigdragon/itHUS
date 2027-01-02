@@ -153,7 +153,7 @@ function SetupForm({ onStart }: { onStart: (s: SetupState) => void }) {
           />
         </label>
       </div>
-      <button onClick={initNames} className="px-4 py-2 rounded-lg bg-accent text-background text-sm font-medium hover:bg-accent/80 transition">
+      <button onClick={initNames} className="px-4 py-2 rounded-lg bg-accent text-on-accent text-sm font-medium hover:bg-accent/80 transition">
         Tiếp theo →
       </button>
     </div>
@@ -188,7 +188,7 @@ function SetupForm({ onStart }: { onStart: (s: SetupState) => void }) {
       </div>
       <div className="flex gap-2">
         <button onClick={() => setStep("dims")} className="px-4 py-2 rounded-lg border border-primary/20 text-sm text-primary/60 hover:border-accent/40 transition">← Quay lại</button>
-        <button onClick={initTableau} className="px-4 py-2 rounded-lg bg-accent text-background text-sm font-medium hover:bg-accent/80 transition">Tiếp theo →</button>
+        <button onClick={initTableau} className="px-4 py-2 rounded-lg bg-accent text-on-accent text-sm font-medium hover:bg-accent/80 transition">Tiếp theo →</button>
       </div>
     </div>
   );
@@ -239,7 +239,7 @@ function SetupForm({ onStart }: { onStart: (s: SetupState) => void }) {
               tableau: tableau.map(r => r.map(v => String(parseFloat(v) || 0)))
             });
           }}
-          className="px-4 py-2 rounded-lg bg-accent text-background text-sm font-medium hover:bg-accent/80 transition"
+          className="px-4 py-2 rounded-lg bg-accent text-on-accent text-sm font-medium hover:bg-accent/80 transition"
         >
           Bắt đầu →
         </button>
@@ -317,7 +317,7 @@ function SolverTable({
         </div>
         <div className="flex gap-2">
           <button onClick={onBack} disabled={step === 0} className="px-3 py-1.5 rounded-lg border border-primary/20 text-sm text-primary/60 hover:border-accent/40 hover:text-accent transition disabled:opacity-30 disabled:cursor-not-allowed">← Trước</button>
-          <button onClick={onNext} disabled={!canNext} className="px-3 py-1.5 rounded-lg bg-accent text-background text-sm font-medium hover:bg-accent/80 transition disabled:opacity-30 disabled:cursor-not-allowed">Tiếp →</button>
+          <button onClick={onNext} disabled={!canNext} className="px-3 py-1.5 rounded-lg bg-accent text-on-accent text-sm font-medium hover:bg-accent/80 transition disabled:opacity-30 disabled:cursor-not-allowed">Tiếp →</button>
           <button onClick={onReset} className="px-3 py-1.5 rounded-lg border border-primary/20 text-sm text-primary/50 hover:border-primary/40 transition">Reset</button>
         </div>
       </div>
@@ -586,7 +586,7 @@ export function SimplexSolver() {
         {([["primal", "Đơn hình (1 pha)"]] as [Mode, string][]).map(([m, label]) => (
           <button key={m} onClick={() => { setMode(m); setStarted(false); setSetup(null); setHistory([]); }}
             className={["px-3 py-1.5 rounded-lg text-sm transition",
-              mode === m ? "bg-accent text-background font-medium" : "border border-primary/20 text-primary/60 hover:border-accent/40"
+              mode === m ? "bg-accent text-on-accent font-medium" : "border border-primary/20 text-primary/60 hover:border-accent/40"
             ].join(" ")}>{label}</button>
         ))}
       </div>

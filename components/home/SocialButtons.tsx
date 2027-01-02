@@ -13,9 +13,9 @@ const SocialButtons = () => {
           title="CV"
           rel="noopener noreferrer"
           className="w-32 h-11 font-semibold flex gap-2 items-center justify-center rounded-full
-                  bg-primary/60 border border-base/30 text-base
+                  bg-band/60 border border-base/30 text-base
                   transition-all duration-300
-                  hover:bg-accent hover:text-primary
+                  hover:bg-accent hover:text-on-accent
                   hover:shadow-[0_0_15px_var(--color-accent)]
                   hover:scale-105 active:scale-95"
         >
@@ -30,7 +30,7 @@ const SocialButtons = () => {
           title="Portfolio"
           rel="noopener noreferrer"
           className="w-32 h-11 font-semibold flex items-center justify-center rounded-full
-                  bg-primary/60 border border-base/30
+                  bg-band/60 border border-base/30
                   transition-all duration-300
                   hover:bg-accent
                   hover:shadow-[0_0_15px_var(--color-accent)]
@@ -54,9 +54,9 @@ const SocialButtons = () => {
           title="Facebook"
           rel="noopener noreferrer"
           className="w-11 h-11 flex items-center justify-center rounded-full
-                  bg-primary/60 border border-accent/30
+                  bg-band/60 border border-accent/30
                   transition-all duration-300
-                  hover:bg-accent hover:text-primary
+                  hover:bg-accent hover:text-on-accent
                   hover:shadow-[0_0_12px_var(--color-accent)]
                   hover:scale-110 active:scale-95"
         >
@@ -69,9 +69,9 @@ const SocialButtons = () => {
           title="LinkedIn"
           rel="noopener noreferrer"
           className="w-11 h-11 flex items-center justify-center rounded-full
-                  bg-primary/60 border border-accent/30
+                  bg-band/60 border border-accent/30
                   transition-all duration-300
-                  hover:bg-accent hover:text-primary
+                  hover:bg-accent hover:text-on-accent
                   hover:shadow-[0_0_12px_var(--color-accent)]
                   hover:scale-110 active:scale-95"
         >
@@ -84,9 +84,9 @@ const SocialButtons = () => {
           title="GitHub"
           rel="noopener noreferrer"
           className="w-11 h-11 flex items-center justify-center rounded-full
-                  bg-primary/60 border border-accent/30
+                  bg-band/60 border border-accent/30
                   transition-all duration-300
-                  hover:bg-accent hover:text-primary
+                  hover:bg-accent hover:text-on-accent
                   hover:shadow-[0_0_12px_var(--color-accent)]
                   hover:scale-110 active:scale-95"
         >

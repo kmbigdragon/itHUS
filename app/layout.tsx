@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Google_Sans, JetBrains_Mono } from "next/font/google";
 import { Footer } from "@/components/Footer";
 // import { Analytics } from "@vercel/analytics/next";
@@ -8,6 +8,7 @@ import "katex/dist/katex.min.css";
 import Navbar from "@/components/Navbar";
 import ScrollToTop from "@/components/ScrollToTop";
 import { NavigationProgress } from "@/components/NavigationProgress";
+import { THEME_SCRIPT } from "@/utils/theme";
 
 const googleSans = Google_Sans({
   variable: "--font-google-sans",
@@ -27,6 +28,11 @@ export const metadata: Metadata = {
   openGraph: { siteName: "itHUS", locale: "vi_VN", type: "website" },
 };
 
+export const viewport: Viewport = {
+  // Có ngay trong HTML nên máy đang ở nền tối không bị loé trắng lúc chờ CSS
+  colorScheme: "light dark",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -37,7 +43,12 @@ export default function RootLayout({
       lang="vi"
       className={`${googleSans.className} ${jetBrainsMono.variable} h-full antialiased scroll-smooth`}
       data-scroll-behavior="smooth"
+      // THEME_SCRIPT thêm data-theme trước khi React chạy
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="min-h-full flex flex-col">
         <NavigationProgress />
         <Navbar />

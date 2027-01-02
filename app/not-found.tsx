@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { Circuit } from "@/components/backdrop/Circuit";
 
 export default function NotFound() {
   return (
-    <div className="min-h-[80vh] flex flex-col items-center justify-center px-6">
+    <div className="relative isolate overflow-hidden min-h-[80vh] flex flex-col items-center justify-center px-6">
+      <Circuit labels className="-z-10" />
       {/* Content */}
       <div className="text-center flex flex-col items-center gap-6">
         {/* 404 số lớn */}
@@ -27,7 +29,7 @@ export default function NotFound() {
         <div className="flex flex-col sm:flex-row gap-3 mt-2">
           <Link
             href="/"
-            className="px-6 py-2.5 rounded-lg bg-accent text-primary text-sm font-semibold hover:bg-accent/85 transition-colors"
+            className="cta px-6 py-2.5 rounded-lg text-sm font-semibold"
           >
             Về trang chủ
           </Link>
