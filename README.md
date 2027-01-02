@@ -69,7 +69,7 @@ Với thay đổi lớn hơn (bài mới, hình minh hoạ, code), hãy chạy d
 
 ## Chạy dự án ở máy
 
-**Cần có:** [Node.js](https://nodejs.org) 20.9 trở lên, [Git](https://git-scm.com) và pnpm (cài bằng `npm install -g pnpm`).
+**Cần có:** [Node.js](https://nodejs.org) 22.22.1 trở lên, [Git](https://git-scm.com) và pnpm (cài bằng `npm install -g pnpm`).
 
 ```bash
 # 1. Fork kho mã trên GitHub, rồi lấy bản fork về máy
@@ -114,6 +114,7 @@ itHUS/
 │   ├── pdf/                  # File PDF, cùng cấu trúc thư mục với content/
 │   ├── sitemap.xml
 │   └── robots.txt
+├── scripts/                  # Kiểm tra bài viết trước khi commit
 ├── server/                   # Máy chủ đếm lượt xem viết bằng Go (không bắt buộc)
 └── utils/
     ├── slug.ts               # Tạo đường dẫn từ tên file, đọc nội dung
@@ -320,6 +321,8 @@ def gcd(a, b):
 - Dùng được SVG, PNG, GIF, WebP. Nên dùng SVG cho sơ đồ, đồ thị.
 - Với hình thuật toán, nên vẽ từng bước và lấy số liệu từ việc chạy thuật toán thật.
 - File SVG phải là XML hợp lệ: chữ `<` hoặc `&` trong nhãn phải viết `&lt;`, `&amp;`. Nếu không, hình sẽ không hiện dù đường dẫn đúng.
+- Vẽ hình trên **nền trắng** như bình thường. Ở nền tối, trang tự đảo sáng tối và giữ sắc màu (xanh vẫn là xanh, cam vẫn là cam).
+- Hình mà đen, trắng là nội dung (ảnh chụp, mức xám, cây đỏ đen) thì đảo sẽ sai. Hãy thêm một bản vẽ trên nền `#020a22`, đặt cạnh bản gốc với đuôi `.dark`, ví dụ `do-den.svg` và `do-den.dark.svg`. Trong bài vẫn chỉ ghi `do-den.svg`, trang tự chọn bản phù hợp.
 
 ### Component có sẵn
 
@@ -329,6 +332,7 @@ def gcd(a, b):
 | `<SimplexTable ... />` | Bảng đơn hình tương tác (môn MAT2407) |
 | `<SimplexSolver />` | Công cụ giải bằng thuật toán đơn hình 1 pha |
 | `<TwoPhaseSimplexSolver />` | Công cụ giải bằng thuật toán đơn hình 2 pha |
+| `<Fourier />` | Hình động: các vòng tròn quay cộng lại thành sóng vuông |
 
 `Formula` cần dòng trống sau thẻ mở và trước thẻ đóng thì công thức bên trong mới hiện đúng:
 
@@ -434,7 +438,17 @@ Bản chính thức khai báo cùng biến này trên Netlify. Giá trị đư�
    git commit -m "fix: sửa dấu sai trong MAT2407 chương 2.2"
    ```
 
-   `feat` là thêm mới, `fix` là sửa lỗi.
+   `feat` là thêm mới, `fix` là sửa lỗi. Ngoài ra còn có `docs`, `style`, `refactor`, `perf`, `chore`...
+
+   Mỗi lần commit, máy tự kiểm tra các file bạn vừa `git add` (husky, cài sẵn khi chạy `pnpm install`):
+
+   | Kiểm tra | Bắt lỗi gì |
+   | --- | --- |
+   | ESLint và TypeScript | Lỗi code, sai kiểu dữ liệu |
+   | `scripts/check-mdx.mjs` | Sai cú pháp MDX, công thức LaTeX không dịch được |
+   | commitlint | Lời nhắn commit sai dạng `loại: nội dung` |
+
+   Có lỗi thì commit bị chặn. Sửa theo thông báo, `git add` lại rồi commit lần nữa.
 
 5. Push lên bản fork của bạn và mở Pull Request vào nhánh `main` của [kmbigdragon/itHUS](https://github.com/kmbigdragon/itHUS). Ghi ngắn gọn bạn thêm hoặc sửa gì. Nếu đổi giao diện thì kèm ảnh chụp.
 
